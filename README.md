@@ -80,6 +80,7 @@ For an Assistant Professor post you need **Category 1 or 2**.
 | [Important facts](revision/important-facts.md) | Years, bodies, full forms |
 | [Mock test 1](mock-tests/mock-test-1.md) | After finishing all units once |
 | [Mock test 2](mock-tests/mock-test-2.md) | Two weeks before the exam |
+| [Previous papers](previous-papers/README.md) | Official papers with explained answers |
 
 ## How to study a unit
 

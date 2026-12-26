@@ -29,3 +29,7 @@
 - **Mock tests**
   - [Mock test 1](/mock-tests/mock-test-1.md)
   - [Mock test 2](/mock-tests/mock-test-2.md)
+- **Previous papers**
+  - [All sessions](/previous-papers/README.md)
+  - [July 2018, Paper 1](/previous-papers/july-2018-paper-1.md)
+  - [July 2018, Paper 2](/previous-papers/july-2018-paper-2.md)
