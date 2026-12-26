@@ -294,6 +294,8 @@ FIRST(A) = {a, ε}; FIRST(S) = {a, b}; FOLLOW(A) = {b}; FOLLOW(B) = {$}.
 
 ## 9. Practice MCQs
 
+More practice: [Q71 to Q80 on newer topics](../practice/paper-2-newer-topics.md).
+
 Original NET-style questions. Try all 25 in 30 minutes before opening the key.
 
 **Q1.** The minimal DFA for binary strings whose fourth symbol from the end is 1 has

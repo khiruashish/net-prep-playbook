@@ -78,6 +78,7 @@ For an Assistant Professor post you need **Category 1 or 2**.
 |---|---|
 | [Formula sheet](revision/formula-sheet.md) | Daily in the last month |
 | [Important facts](revision/important-facts.md) | Years, bodies, full forms |
+| [Paper 2: newer topics](practice/paper-2-newer-topics.md) | 100 questions; do 10 after each unit |
 | [Mock test 1](mock-tests/mock-test-1.md) | After finishing all units once |
 | [Mock test 2](mock-tests/mock-test-2.md) | Two weeks before the exam |
 | [Previous papers](previous-papers/README.md) | Official papers with explained answers |

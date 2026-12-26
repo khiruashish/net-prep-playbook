@@ -311,6 +311,8 @@ The shift is an *arithmetic* right shift of A, Q, Q₋₁; repeat n times. Runs 
 
 ## 9. Practice MCQs
 
+More practice: [Q11 to Q20 on newer topics](../practice/paper-2-newer-topics.md).
+
 Original NET-style questions. Try all 25 in 30 minutes before opening the key.
 
 **Q1.** The range of integers in 8-bit 2's complement form is

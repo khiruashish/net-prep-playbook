@@ -26,6 +26,8 @@
 - **Revision**
   - [Formula sheet](/revision/formula-sheet.md)
   - [Important facts](/revision/important-facts.md)
+- **Practice**
+  - [Paper 2: newer topics](/practice/paper-2-newer-topics.md)
 - **Mock tests**
   - [Mock test 1](/mock-tests/mock-test-1.md)
   - [Mock test 2](/mock-tests/mock-test-2.md)

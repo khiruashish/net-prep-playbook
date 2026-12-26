@@ -329,6 +329,8 @@ Three calls return **1, 2, 3** because s keeps its value.
 
 ## 9. Practice MCQs
 
+More practice: [Q21 to Q30 on newer topics](../practice/paper-2-newer-topics.md).
+
 Original NET-style questions. Try all 25 in 30 minutes before opening the key.
 
 **Q1.** What is the output?

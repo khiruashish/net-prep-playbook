@@ -327,6 +327,8 @@ FIFO with 3 frames: **9** faults; with 4 frames: **10**. This is Belady's anomal
 
 ## 9. Practice MCQs
 
+More practice: [Q41 to Q50 on newer topics](../practice/paper-2-newer-topics.md).
+
 Original NET-style questions. Try all 25 in 30 minutes before opening the key.
 
 **Q1.** In a two-pass assembler, the first pass mainly

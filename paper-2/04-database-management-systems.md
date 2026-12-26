@@ -392,6 +392,8 @@ n dimensions without hierarchies: **2ⁿ** cuboids.
 
 ## 9. Practice MCQs
 
+More practice: [Q31 to Q40 on newer topics](../practice/paper-2-newer-topics.md).
+
 Original NET-style questions. Try all 25 in 30 minutes before opening the key.
 
 **Q1.** Changing the conceptual schema without changing external schemas is

@@ -287,6 +287,8 @@ A-B-D-F = 14; A-C-E-F = 13. Critical path **A-B-D-F, 14**. Total float of C and 
 
 ## 9. Practice MCQs
 
+More practice: [Q1 to Q10 on newer topics](../practice/paper-2-newer-topics.md).
+
 Original NET-style questions. Try all 25 in 30 minutes before opening the key.
 
 **Q1.** The proposition p → q is logically equivalent to

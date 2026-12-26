@@ -344,6 +344,8 @@ n users need **n(n − 1)/2** symmetric keys but only 2n asymmetric keys.
 
 ## 9. Practice MCQs
 
+More practice: [Q81 to Q90 on newer topics](../practice/paper-2-newer-topics.md).
+
 Original NET-style questions. Try all 25 in 30 minutes before opening the key.
 
 **Q1.** A noiseless channel of bandwidth 4 kHz uses 8 signal levels. The maximum bit rate is
