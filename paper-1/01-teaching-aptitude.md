@@ -462,7 +462,7 @@ III. Programmed instruction allows self-pacing.
 
 1. **(D)** The student changes as a result of teaching. The teacher is the independent variable; method and content are intervening variables.
 2. **(A)** Reflective teaching asks learners to solve problems. Memory needs recall only, understanding sits between them, and conditioning is not one of the three levels.
-3. **(B)** Herbart goes with memory, Morrison with understanding and Hunt with reflection. The last wrong option gets only Herbart right.
+3. **(B)** Herbart goes with memory, Morrison with understanding and Hunt with reflection..
 4. **(A)** The order is Remember, Understand, Apply, Analyse, Evaluate, Create. Putting Create before Evaluate confuses the revised with the original taxonomy.
 5. **(A)** Feedback is exactly the reason it can improve learning during instruction, so R explains A.
 6. **(D)** A test may consistently measure the wrong thing, so A is false. R is the correct definition.

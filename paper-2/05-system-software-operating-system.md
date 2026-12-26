@@ -494,7 +494,7 @@ A. Read the page from disk, B. Trap to the OS, C. Restart the instruction, D. Up
 17. **(A)** RAID 6 has two independent parities. Levels 4 and 5 survive one failure and level 0 none.
 18. **(A)** 5 - 9 + 3 = -1, which means that one process is waiting.
 19. **(D)** Paging has internal, not external, fragmentation, so I is false.
-20. **(D)** The second description is Type 2, and the third concerns containers.
+20. **(D)** A Type 2 hypervisor runs on a host OS, and sharing a kernel describes containers.
 21. **(A)** N-1 requests and N-1 replies. Lamport's algorithm needs 3(N-1) and the centralised one 3.
 22. **(A)** rw- = 6, r-- = 4, r-- = 4. The value 755 is rwxr-xr-x.
 23. **(B)** A frame must be available before the read, and the table becomes valid only after the page arrives.

@@ -49,7 +49,7 @@ DFA = (Q, Σ, δ, q₀, F). DFA, NFA and ε-NFA accept the same class. An NFA wi
 
 **Moore:** output depends on state; input length n gives n + 1 outputs. **Mealy:** output depends on state and input; gives n outputs.
 
-**Regular expression identities:** (a + b)* = (a*b*)* = (a* + b*)*; ∅* = ε; r∅ = ∅; rε = r. **Arden:** R = Q + RP gives R = QP* (if P does not contain ε).
+**Regular expression identities:** `(a + b)* = (a*b*)* = (a* + b*)*`; `∅* = ε`; `r∅ = ∅`; `rε = r`. **Arden:** R = Q + RP gives `R = QP*` (if P does not contain ε).
 
 **Pumping lemma (regular):** if L is regular, there is p so that each w in L with |w| ≥ p is xyz, |xy| ≤ p, |y| ≥ 1, xyⁱz in L for all i ≥ 0. It is used to prove a language is **not** regular. Satisfying it does not prove regularity.
 
@@ -249,7 +249,7 @@ Original NET-style questions. Try all 25 in 30 minutes before opening the key.
 **Q2.** Which language is NOT context-free?
 
 - (A) {aⁿbᵐ : n ≠ m}
-- (B) {wwᴿ : w in {a, b}*}
+- (B) {wwᴿ : w in {a, b}\*}
 - (C) {aⁿbⁿ : n ≥ 0}
 - (D) {aⁿbⁿcⁿ : n ≥ 0}
 
@@ -356,7 +356,7 @@ A. LALR(1), B. LR(0), C. CLR(1), D. SLR(1)
 - (C) Inherited
 - (D) L-attributed only
 
-**Q17.** Replacing i * 4 inside a loop by a variable that is increased by 4 is
+**Q17.** Replacing i \* 4 inside a loop by a variable that is increased by 4 is
 
 - (A) Dead code elimination
 - (B) Loop unrolling
@@ -415,7 +415,7 @@ III. Yacc generates LALR(1) parsers.
 - (C) Triple
 - (D) Quadruple
 
-**Q25.** The regular expression (0 + 1)*00 describes binary strings that
+**Q25.** The regular expression (0 + 1)\*00 describes binary strings that
 
 - (A) Begin with 00
 - (B) Have even length
@@ -435,10 +435,10 @@ III. Yacc generates LALR(1) parsers.
 6. **(A)** Emptiness is tested by finding generating symbols. The other three are standard undecidable problems.
 7. **(B)** 2n-1 = 15: 7 steps A → BC and 8 steps A → a. In Greibach normal form it would be 8.
 8. **(A)** The construction proves that an NFA has no more power than a DFA.
-9. **(D)** {aⁿbⁿ} is a subset of the regular language a*b* but is not regular. R is true.
+9. **(D)** {aⁿbⁿ} is a subset of the regular language a\*b\* but is not regular. R is true.
 10. **(A)** Names are entered early and their types and addresses are used later.
 11. **(C)** S is followed by b in aSb, and $ follows the start symbol. ε is never in a FOLLOW set.
-12. **(C)** d must come first and the tail repeats. The third option is still left-recursive.
+12. **(C)** d must come first and the tail repeats. Rules such as A' → A'b are still left-recursive.
 13. **(C)** LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ CLR(1).
 14. **(D)** States with the same core have the same shifts, so a new shift-reduce conflict cannot arise.
 15. **(D)** It begins from the string and reduces handles. Top-down parsers produce leftmost derivations.

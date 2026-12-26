@@ -263,7 +263,7 @@ Original NET-style questions. Try all 25 in 30 minutes before opening the key.
 - (C) Uniform cost search
 - (D) Depth-first search
 
-**Q3.** In A* search, h(n) = 0 for all nodes makes it behave as
+**Q3.** In A\* search, h(n) = 0 for all nodes makes it behave as
 
 - (A) Depth-first search
 - (B) Greedy best-first search
@@ -337,7 +337,7 @@ a. IF-THEN, b. Slots and fillers, c. Stereotyped sequence of events, d. Nodes an
 - (C) 0.3
 - (D) 0.25
 
-**Q13.** The order and defining length of the schema *1*0*1* are
+**Q13.** The order and defining length of the schema \*1\*0\*1\* are
 
 - (A) 7 and 4
 - (B) 3 and 5
@@ -452,7 +452,7 @@ III. It is trained with labelled outputs by backpropagation.
 13. **(C)** Fixed positions are 2, 4 and 6, so the order is 3 and the defining length 6-2 = 4.
 14. **(D)** It introduces new material and helps escape local optima.
 15. **(C)** The winning neuron and neighbours are updated without target outputs.
-16. **(B)** 1 - f² is for tanh and the last is for ReLU.
+16. **(B)** 1 - f² is for tanh and the 0/1 step is for ReLU.
 17. **(A)** 30/50 and 30/40. Interchanging the denominators reverses them.
 18. **(B)** The add list contains the facts that become true.
 19. **(C)** Achieving one subgoal undoes another, so interleaving is required.

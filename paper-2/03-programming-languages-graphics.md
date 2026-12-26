@@ -305,14 +305,14 @@ int main(void) { int y = f(&x, x); printf("%d %d", x, y); }
 - (C) 5 10
 - (D) 5 14
 
-**Q2.** With #define CUBE(a) a*a*a, the value of CUBE(1+2) is
+**Q2.** With #define CUBE(a) a\*a\*a, the value of CUBE(1+2) is
 
 - (A) 11
 - (B) 27
 - (C) 7
 - (D) 9
 
-**Q3.** The declaration int (*p)[10]; means that p is
+**Q3.** The declaration int (\*p)[10]; means that p is
 
 - (A) An array of 10 pointers to integers
 - (B) A pointer to an array of 10 integers
@@ -486,9 +486,9 @@ III. A constructor cannot be virtual.
 <summary>Show answers</summary>
 
 1. **(B)** x is changed through the pointer to 7. The copy q was 5 before the call body, so 10 is returned.
-2. **(C)** It expands to 1+2*1+2*1+2 = 1+2+2+2 = 7. Brackets would be needed for 27.
-3. **(B)** The brackets bind * to p first. Without them, p would be an array of pointers.
-4. **(D)** Scope resolution cannot be overloaded, nor can ., .*, ?: and sizeof.
+2. **(C)** It expands to 1+2\*1+2\*1+2 = 1+2+2+2 = 7. Brackets would be needed for 27.
+3. **(B)** The brackets bind \* to p first. Without them, p would be an array of pointers.
+4. **(D)** Scope resolution cannot be overloaded, nor can ., .\*, ?: and sizeof.
 5. **(C)** Such a class cannot be instantiated. An ordinary virtual function does not make it abstract.
 6. **(D)** The base must exist before the derived part; destruction reverses the order.
 7. **(A)** The risk in R is exactly why the destructor is declared virtual.
@@ -501,7 +501,7 @@ III. A constructor cannot be virtual.
 14. **(D)** Rotating after a shift also rotates the shift. The other pairs always commute.
 15. **(D)** Degree is one less than the number of control points.
 16. **(A)** The codes are not both 0000 and their AND is 0000, so neither trivial case applies.
-17. **(C)** The first two find visible surfaces; the last two shade polygons.
+17. **(C)** Z-buffer and painter's find visible surfaces; Gouraud and Phong shade polygons.
 18. **(B)** 2¹⁰×2⁹×2 bytes = 2²⁰ bytes. The value 8 MB confuses bits with bytes.
 19. **(B)** It short-circuits, and its result is 0 or 1.
 20. **(A)** The area is multiplied by the determinant, 2×3 = 6.

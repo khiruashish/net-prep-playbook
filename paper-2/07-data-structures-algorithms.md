@@ -277,12 +277,12 @@ Original NET-style questions. Try all 25 in 30 minutes before opening the key.
 - (C) (log n)¹⁰⁰
 - (D) n!
 
-**Q3.** The postfix form of (A + B) * C - D / E is
+**Q3.** The postfix form of (A + B) \* C - D / E is
 
-- (A) A B + C * D E / -
-- (B) A B + C D * E / -
-- (C) A B C * + D E / -
-- (D) A B + C * D E - /
+- (A) A B + C \* D E / -
+- (B) A B + C D \* E / -
+- (C) A B C \* + D E / -
+- (D) A B + C \* D E - /
 
 **Q4.** A binary tree has 25 leaves. How many nodes have exactly two children?
 
@@ -453,7 +453,7 @@ A. n log n, B. √n, C. n², D. log n, E. n
 
 1. **(A)** f(n) = n^(log₂2) × log n, so one extra log factor appears.
 2. **(D)** Factorial grows faster than any exponential with a fixed base, and exponentials beat polynomials.
-3. **(A)** Bracket first, then *, then /, and the subtraction last. The second option multiplies B by C first.
+3. **(A)** Bracket first, then \*, then /, and the subtraction last. A B C \* + would multiply B by C first.
 4. **(A)** Leaves = two-child nodes + 1, regardless of the number of one-child nodes.
 5. **(B)** Root P; left subtree has Q with children S and T; right is R.
 6. **(B)** N(4) = N(3)+N(2)+1 = 7+4+1 = 12. The value 20 is for height 5.
