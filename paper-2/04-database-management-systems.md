@@ -1,0 +1,572 @@
+# Paper 2, Unit 4: Database Management Systems
+
+[Back to index](../README.md)
+
+## 1. Syllabus checklist
+
+- [ ] Database concepts and architecture: data models, schemas, instances, three-schema architecture, data independence
+- [ ] Data modelling: ER diagram, relational model constraints, relational algebra, relational calculus, Codd rules
+- [ ] SQL: DDL, DML, constraints, queries, views, triggers, PL/SQL, cursors
+- [ ] Normalization: functional dependencies, normal forms, decompositions
+- [ ] Query processing and optimization, transactions, concurrency control, recovery
+- [ ] File structures, hashing and indexing
+- [ ] Object and object-relational databases, security and authorisation
+- [ ] Enhanced models: temporal, multimedia, deductive, XML, mobile, GIS, genome, distributed
+- [ ] Data warehousing and data mining
+- [ ] Big data systems: characteristics, HDFS, MapReduce, Hadoop, YARN, NoSQL
+
+## 2. Concept notes
+
+### 2.1 Basics
+
+A **DBMS** reduces redundancy, controls sharing, enforces integrity and gives recovery and security.
+
+**Schema:** the design (rarely changes). **Instance:** data at a moment.
+
+```mermaid
+flowchart TD
+  E1[External view 1] --> C[Conceptual schema]
+  E2[External view 2] --> C
+  C --> I[Internal schema]
+  I --> D[(Stored data)]
+```
+
+- **Logical data independence:** change the conceptual schema without changing external views. Harder.
+- **Physical data independence:** change the internal schema without changing the conceptual one. Easier.
+
+Two-tier: client and server. Three-tier: client, application server, database server.
+
+### 2.2 ER model
+
+| Concept | Symbol (Chen) |
+|---|---|
+| Entity set | Rectangle; weak entity: double rectangle |
+| Relationship | Diamond; identifying: double diamond |
+| Attribute | Ellipse; key: underlined; multivalued: double ellipse; derived: dashed ellipse |
+| Total participation | Double line |
+
+**Weak entity:** has no key of its own; identified by its owner's key plus its **partial key** (discriminator). It participates totally.
+
+**ER to tables**
+
+| Situation | Result |
+|---|---|
+| Strong entity | One table |
+| Weak entity | Table with owner's key + partial key |
+| 1:N | Foreign key on the N side |
+| 1:1 | Foreign key on either side, preferably the totally participating one |
+| M:N | Separate table with both keys |
+| Multivalued attribute | Separate table |
+
+**EER:** specialisation (top-down), generalisation (bottom-up), aggregation (a relationship treated as an entity). Constraints: disjoint/overlapping, total/partial.
+
+### 2.3 Relational model
+
+**Relation** = set of tuples. *Degree* = number of attributes; *cardinality* = number of tuples.
+
+- **Super key:** identifies a tuple. **Candidate key:** a minimal super key. **Primary key:** the chosen one; no NULL. **Alternate:** the remaining ones. **Foreign key:** refers to a candidate key of another (or the same) relation.
+- **Entity integrity:** primary key not NULL. **Referential integrity:** a foreign key matches an existing key or is NULL.
+
+**Codd's rules:** 13 rules numbered 0 to 12.
+
+**Relational algebra**
+
+| Operator | Meaning |
+|---|---|
+| σ | Select rows |
+| π | Project columns, removes duplicates |
+| × | Cartesian product |
+| ∪, −, ∩ | Need union-compatible relations |
+| ⋈ | Join |
+| ÷ | "for all" queries |
+| ρ | Rename |
+
+**Basic (fundamental):** σ, π, ∪, −, ×, ρ. Join, intersection and division are derived.
+
+R(A,B) ÷ S(B) = π_A(R) − π_A((π_A(R) × S) − R).
+
+**Calculus:** *tuple* (variables are tuples) and *domain* (variables are values). Safe calculus has the same power as basic relational algebra. Neither can compute transitive closure.
+
+### 2.4 SQL
+
+| Group | Commands |
+|---|---|
+| DDL | CREATE, ALTER, DROP, TRUNCATE |
+| DML | SELECT, INSERT, UPDATE, DELETE |
+| DCL | GRANT, REVOKE |
+| TCL | COMMIT, ROLLBACK, SAVEPOINT |
+
+**Logical order:** FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY.
+
+- WHERE filters rows before grouping; HAVING filters groups.
+- **NULL:** comparisons give UNKNOWN. Use IS NULL. `COUNT(*)` counts rows, `COUNT(col)` ignores NULLs. `NOT IN` with a NULL in the list gives no rows.
+- UNION removes duplicates; UNION ALL keeps them.
+- **Joins:** inner, left/right/full outer, natural, cross, self.
+- **Correlated subquery** refers to the outer query and is conceptually run for each outer row.
+- `x > ALL(...)` greater than each; `x > ANY(...)` greater than at least one.
+- **View:** a stored query. Simple single-table views are normally updatable; those with aggregation are not.
+- **DELETE** removes rows, can use WHERE; **TRUNCATE** empties the table; **DROP** removes the table itself.
+- **ON DELETE** CASCADE, SET NULL, RESTRICT/NO ACTION.
+- **Trigger:** runs automatically on an event (BEFORE/AFTER, row/statement). **Cursor:** processes a result row by row. *Implicit* cursors are made by the system; *explicit* ones are declared, opened, fetched and closed.
+
+```sql
+SELECT dept, AVG(salary)
+FROM emp
+WHERE active = 1
+GROUP BY dept
+HAVING COUNT(*) >= 3;
+```
+
+### 2.5 Functional dependencies
+
+X → Y: equal X values force equal Y values.
+
+**Armstrong's axioms:** reflexivity, augmentation, transitivity. They are sound and complete. Derived: union, decomposition, pseudotransitivity.
+
+**Closure X⁺:** everything X determines. X is a super key if X⁺ contains all attributes. **To find keys:** an attribute that never appears on a right side must be in every key.
+
+**Minimal cover:** single attribute on the right, no extra attributes on the left, no redundant dependency.
+
+### 2.6 Normal forms
+
+| NF | Condition | Removes |
+|---|---|---|
+| 1NF | Atomic values | Repeating groups |
+| 2NF | No *partial* dependency of a non-prime attribute on part of a candidate key | Partial dependency |
+| 3NF | For each non-trivial X → A: X is a super key **or** A is prime | Transitive dependency |
+| BCNF | For each non-trivial X → A: X is a super key | Remaining FD anomalies |
+| 4NF | For each non-trivial X →→ Y: X is a super key | Multivalued dependency |
+| 5NF | Every join dependency is implied by candidate keys | Join dependency |
+
+- BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF.
+- If every candidate key is a single attribute, the relation (in 1NF) is in 2NF.
+- If all attributes are prime, it is at least in 3NF.
+- Every two-attribute relation is in BCNF.
+
+**Decomposition** must be **lossless** and should preserve dependencies. R into R1, R2 is lossless if R1 ∩ R2 → R1 or R1 ∩ R2 → R2. 3NF can always be reached with both properties. BCNF always lossless, but dependency preservation may fail.
+
+### 2.7 Transactions
+
+**ACID:** Atomicity (all or nothing; recovery), Consistency, Isolation (concurrency control), Durability (recovery).
+
+**States:** active, partially committed, committed, failed, aborted.
+
+**Problems:** dirty read (reads uncommitted data), unrepeatable read, phantom, lost update.
+
+| Isolation level | Dirty read | Non-repeatable read | Phantom |
+|---|---|---|---|
+| Read uncommitted | Possible | Possible | Possible |
+| Read committed | No | Possible | Possible |
+| Repeatable read | No | No | Possible |
+| Serializable | No | No | No |
+
+**Conflict:** two operations of different transactions on the same item, at least one a write.
+
+**Conflict serializable** if and only if the **precedence graph** has no cycle. View serializable is a larger class; a schedule that is view but not conflict serializable has a *blind write*.
+
+| Schedule | Meaning |
+|---|---|
+| Recoverable | If Tj reads from Ti, Ti commits before Tj commits |
+| Cascadeless (ACA) | Reads only committed data |
+| Strict | No read or write of an item until its last writer commits or aborts |
+
+Strict ⊂ cascadeless ⊂ recoverable.
+
+### 2.8 Concurrency control
+
+- **2PL:** growing phase, then shrinking phase. Guarantees conflict serializability; **deadlock is possible**.
+- **Strict 2PL:** holds exclusive locks until the end (avoids cascading rollback). **Rigorous:** holds all locks until the end. **Conservative:** takes all locks at the start (no deadlock).
+- S lock is compatible only with S.
+- **Timestamp ordering:** no deadlock. T reads X: reject if TS(T) < W-TS(X). T writes X: reject if TS(T) < R-TS(X) or TS(T) < W-TS(X). **Thomas write rule:** ignore an outdated write in the last case.
+- **Deadlock prevention**
+
+| | Older requests from younger | Younger requests from older |
+|---|---|---|
+| **Wait-die** | Older waits | Younger dies |
+| **Wound-wait** | Older wounds (aborts) younger | Younger waits |
+
+- **Optimistic (validation):** read, validate, write. Good when conflicts are rare.
+- **MVCC:** keeps versions, so readers do not block writers.
+
+### 2.9 Recovery
+
+**Write-ahead logging:** the log goes to disk before the data page.
+
+| Technique | Undo | Redo |
+|---|---|---|
+| Deferred update | No | Yes |
+| Immediate update (general) | Yes | Yes |
+| Immediate, all writes forced before commit | Yes | No |
+| Shadow paging | No | No |
+
+**Checkpoint** limits how much of the log is scanned. After a crash: transactions committed after the checkpoint are **redone**; those uncommitted are **undone**. **ARIES:** analysis, redo, undo.
+
+### 2.10 Files and indexes
+
+| Index | Ordered file? | Built on |
+|---|---|---|
+| Primary | Yes | Key (sparse, one entry for each block) |
+| Clustering | Yes | Non-key |
+| Secondary | No | Key or non-key; dense |
+
+A file can have only **one** primary or clustering index, but many secondary ones.
+
+| B-tree | B+ tree |
+|---|---|
+| Data pointers in all nodes | Data pointers only in leaves |
+| No repeated keys | Keys repeated in internal nodes |
+| Range search is awkward | Leaves linked: good for ranges |
+| | Higher fan-out, less height |
+
+**B+ tree of order p:** internal nodes have ⌈p/2⌉ to p children (the root at least 2).
+
+**Hashing:** static (overflow chains); *extendible* (directory doubles, global and local depth); *linear* (no directory).
+
+### 2.11 Query processing
+
+Parse, translate to algebra, optimise, execute. **Heuristics:** do selections early, projections early, the most restrictive joins first, and avoid Cartesian products.
+
+**Join cost in block transfers** (b_r, b_s blocks; n_r tuples; r is outer):
+
+- Nested loop: n_r × b_s + b_r
+- Block nested loop: b_r × b_s + b_r
+- Hash join: about 3(b_r + b_s)
+
+### 2.12 Enhanced models
+
+| Model | Point |
+|---|---|
+| Object-oriented | Objects with identity (OID), classes, methods |
+| Object-relational | Relational plus user-defined types and inheritance |
+| Temporal | *Valid time* (true in the world), *transaction time* (stored); both: bitemporal |
+| Deductive | Facts and rules (Datalog); can express recursion |
+| Spatial/GIS | R-tree index |
+| Multimedia | Content-based retrieval |
+| Mobile | Disconnection, limited power, caching |
+| Genome | Complex, fast-changing biological data |
+| XML | Semi-structured; XPath, XQuery |
+
+**Distributed databases:** *horizontal* fragmentation (rows; rebuild by union), *vertical* (columns with key; rebuild by join), replication, transparency. **Two-phase commit:** prepare/vote, then commit/abort; it can *block* if the coordinator fails.
+
+**Security:** *discretionary* (GRANT/REVOKE), *mandatory* (labels; Bell-LaPadula: no read up, no write down), *role-based*. **SQL injection** is prevented mainly with parameterised queries.
+
+### 2.13 Warehousing and mining
+
+**Data warehouse (Inmon):** subject-oriented, integrated, time-variant, non-volatile. **ETL:** extract, transform, load. **Data mart:** for one department.
+
+| OLTP | OLAP |
+|---|---|
+| Daily transactions | Analysis |
+| Current, detailed, normalised | Historical, summarised, often denormalised |
+| Short updates | Complex reads |
+
+**Schemas:** *star* (fact table with denormalised dimensions), *snowflake* (normalised dimensions), *fact constellation* (several fact tables).
+
+**OLAP operations:** roll-up (more summary), drill-down (more detail), slice (fix one dimension), dice (range on several), pivot (rotate).
+
+n dimensions without hierarchies: **2ⁿ** cuboids.
+
+**KDD steps:** cleaning, integration, selection, transformation, mining, evaluation, presentation.
+
+| Task | Algorithms |
+|---|---|
+| Association | Apriori, FP-growth |
+| Classification (supervised) | Decision tree (ID3: information gain; C4.5: gain ratio; CART: Gini), naive Bayes, k-NN, SVM |
+| Clustering (unsupervised) | k-means, k-medoids, hierarchical, DBSCAN |
+| Prediction | Regression |
+
+**Apriori property:** every subset of a frequent itemset is frequent.
+
+### 2.14 Big data and NoSQL
+
+**Hadoop:** **HDFS** (NameNode holds metadata, DataNodes hold blocks; default block 128 MB, replication 3), **YARN** (resource management), **MapReduce** (map, shuffle and sort, reduce).
+
+| NoSQL type | Example |
+|---|---|
+| Key-value | Redis, DynamoDB |
+| Document | MongoDB, CouchDB |
+| Column-family | Cassandra, HBase |
+| Graph | Neo4j |
+
+**CAP theorem:** when a network **partition** occurs, a distributed system must choose between consistency and availability. **BASE:** basically available, soft state, eventual consistency.
+
+## 3. Comparison to remember
+
+| 3NF | BCNF |
+|---|---|
+| Allows X → A if A is prime | Never allows it unless X is a super key |
+| Always dependency preserving possible | Not always |
+
+## 4. Formulas
+
+- Support(A ⇒ B) = P(A ∪ B together); confidence = support(A and B)/support(A); lift = confidence/support(B).
+- Entropy = −Σ pᵢ log₂ pᵢ; Gini = 1 − Σ pᵢ².
+- Blocking factor = ⌊block size/record size⌋. Blocks = ⌈records/bfr⌉.
+- Serial schedules of n transactions: n!. Schedules of transactions with n₁, n₂ operations: (n₁ + n₂)!/(n₁! n₂!).
+
+## 5. Solved examples
+
+**1. Candidate key.** R(A,B,C,D,E); A→B, BC→D, D→E. A and C never appear on the right. (AC)⁺ = A,C,B,D,E. The only key is **AC**. A→B is a partial dependency, so R is only in **1NF**.
+
+**2. 3NF but not BCNF.** R(S,T,C): ST→C, C→T. Keys ST and SC. In C→T, C is not a super key but T is prime. So **3NF, not BCNF**.
+
+**3. Lossless?** R(A,B,C), A→B. Into (A,B), (A,C): common attribute A determines AB. **Lossless**.
+
+**4. Serializability.** r1(X) w2(X) w1(X). T1 reads X before T2 writes (T1→T2), T2 writes before T1 writes (T2→T1). Cycle: **not conflict serializable**.
+
+**5. B+ tree order.** Block 1024 B, key 12 B, block pointer 8 B. p pointers and p − 1 keys: 8p + 12(p − 1) ≤ 1024, so p ≤ 1036/20 = 51.8. **p = 51**.
+
+**6. Primary index.** 30,000 records of 100 B, block 1024 B, unspanned: bfr 10, 3000 blocks. Index entry 15 B: 68 per block, so ⌈3000/68⌉ = 45 blocks. Binary search ⌈log₂45⌉ = 6, plus 1 = **7 accesses**.
+
+**7. Association.** 100 baskets; 40 have bread, 30 butter, 24 both. bread ⇒ butter: support **24%**, confidence 24/40 = **60%**, lift 0.6/0.3 = **2**.
+
+**8. Division.** Enrolled = {(s1,c1),(s1,c2),(s2,c1)}, Courses = {c1,c2}. Enrolled ÷ Courses = **{s1}**.
+
+**9. Entropy.** 4 yes and 4 no: **1 bit**. All yes: **0**.
+
+**10. NULL.** Column values 10, NULL, 20. COUNT(*) = 3, COUNT(col) = 2, AVG(col) = **15**, not 10.
+
+## 6. Common traps
+
+- 2NF concerns *non-prime* attributes and *any* candidate key.
+- 2PL ensures serializability, not freedom from deadlock.
+- In wait-die and wound-wait, the *younger* transaction is always the one rolled back.
+- HAVING without GROUP BY treats all rows as one group.
+- π removes duplicates; SELECT does not unless DISTINCT is used.
+- CAP does not mean "choose any two at all times"; the choice arises during a partition.
+
+## 7. Memory aids
+
+- 3NF: "the key, the whole key, and nothing but the key."
+- Wait-**die**: young **dies**. **Wound**-wait: old **wounds**.
+
+## 8. Quick revision
+
+- Logical independence is harder than physical.
+- Weak entity: owner's key + partial key.
+- Closure finds keys.
+- Acyclic precedence graph = conflict serializable.
+- Strict ⊂ cascadeless ⊂ recoverable.
+- B+ tree: data at leaves, linked.
+- Star: denormalised dimensions. Snowflake: normalised.
+- HDFS: NameNode metadata, DataNode data.
+
+## 9. Practice MCQs
+
+Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+
+**Q1.** Changing the conceptual schema without changing external schemas is
+
+- (A) Referential integrity
+- (B) Physical data independence
+- (C) Data abstraction at view level only
+- (D) Logical data independence
+
+**Q2.** R(A, B, C, D) has A→B, B→C, C→D. The highest normal form of R is
+
+- (A) BCNF
+- (B) 1NF
+- (C) 3NF
+- (D) 2NF
+
+**Q3.** R(A, B, C, D, E, F) has AB→C, C→D, D→E, E→F. The candidate key is
+
+- (A) A
+- (B) ABC
+- (C) C
+- (D) AB
+
+**Q4.** How many candidate keys does R(A, B, C) with A→B, B→C, C→A have?
+
+- (A) 6
+- (B) 1
+- (C) 3
+- (D) 2
+
+**Q5.** Which relational algebra operator is derived rather than basic?
+
+- (A) Projection
+- (B) Set difference
+- (C) Division
+- (D) Cartesian product
+
+**Q6.** A table T has a column c with values 5, NULL, 5, 8. What does SELECT COUNT(DISTINCT c) FROM T return?
+
+- (A) 4
+- (B) 2
+- (C) 3
+- (D) 1
+
+**Q7.** Which SQL clause filters groups after aggregation?
+
+- (A) HAVING
+- (B) ORDER BY
+- (C) WHERE
+- (D) DISTINCT
+
+**Q8.** **Assertion (A):** Every relation in BCNF is also in 3NF.<br>
+**Reason (R):** The 3NF definition allows every dependency that BCNF allows, plus those with a prime attribute on the right.
+
+- (A) Both A and R are true, and R is the correct explanation of A
+- (B) Both A and R are true, but R is not the correct explanation of A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+**Q9.** **Assertion (A):** Basic two-phase locking prevents all deadlocks.<br>
+**Reason (R):** Two-phase locking guarantees conflict serializability.
+
+- (A) Both A and R are true, and R is the correct explanation of A
+- (B) Both A and R are true, but R is not the correct explanation of A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+**Q10.** The schedule r1(A), w1(A), r2(A), w2(A), r1(B), w1(B), r2(B), w2(B) is
+
+- (A) Conflict serializable as T2, T1
+- (B) Not conflict serializable
+- (C) Serial
+- (D) Conflict serializable as T1, T2
+
+**Q11.** T2 reads a value written by T1 and commits before T1 commits. The schedule is
+
+- (A) Not recoverable
+- (B) Strict
+- (C) Cascadeless
+- (D) Recoverable but not cascadeless
+
+**Q12.** In the wound-wait scheme, an older transaction requesting an item held by a younger one
+
+- (A) Forces the younger one to roll back
+- (B) Reads the old version
+- (C) Waits
+- (D) Is rolled back
+
+**Q13.** Match the property with the mechanism mainly responsible.<br>
+I. Isolation, II. Durability, III. Entity integrity<br>
+a. Logging and recovery, b. NOT NULL unique primary key, c. Concurrency control
+
+- (A) I-b, II-a, III-c
+- (B) I-a, II-c, III-b
+- (C) I-c, II-a, III-b
+- (D) I-c, II-b, III-a
+
+**Q14.** A B+ tree internal node of order p holds up to p child pointers. Block size is 512 B, key 8 B and pointer 6 B. The largest p is
+
+- (A) 37
+- (B) 36
+- (C) 38
+- (D) 64
+
+**Q15.** A file can have at most how many clustering (or primary) indexes?
+
+- (A) Unlimited
+- (B) One per attribute
+- (C) Two
+- (D) One
+
+**Q16.** In 200 transactions, X occurs in 80, Y in 50, and both in 40. The confidence of X ⇒ Y is
+
+- (A) 40%
+- (B) 50%
+- (C) 20%
+- (D) 80%
+
+**Q17.** In a star schema, dimension tables are usually
+
+- (A) Larger than the fact table
+- (B) Without keys
+- (C) Fully normalised into sub-dimensions
+- (D) Denormalised
+
+**Q18.** Going from monthly sales to daily sales in OLAP is
+
+- (A) Slice
+- (B) Roll-up
+- (C) Drill-down
+- (D) Pivot
+
+**Q19.** In HDFS, the location and names of file blocks are managed by the
+
+- (A) NodeManager
+- (B) NameNode
+- (C) DataNode
+- (D) Reducer
+
+**Q20.** Which NoSQL system is a graph database?
+
+- (A) MongoDB
+- (B) Cassandra
+- (C) Neo4j
+- (D) Redis
+
+**Q21.** A 1:N relationship between Department (1) and Employee (N) without attributes is best mapped by
+
+- (A) Creating a table for each department
+- (B) Placing the department key as a foreign key in Employee
+- (C) Merging both into one table
+- (D) Placing the employee key in Department
+
+**Q22.** Arrange the logical order of evaluation of an SQL query.<br>
+A. SELECT, B. WHERE, C. FROM, D. HAVING, E. GROUP BY, F. ORDER BY
+
+- (A) A, C, B, E, D, F
+- (B) C, E, B, D, A, F
+- (C) C, B, D, E, A, F
+- (D) C, B, E, D, A, F
+
+**Q23.** Which phase follows the voting phase in two-phase commit?
+
+- (A) Decision (commit or abort)
+- (B) Growing
+- (C) Validation
+- (D) Shrinking
+
+**Q24.** Consider the statements.<br>
+I. Vertical fragments are rebuilt with a join.<br>
+II. Horizontal fragments are rebuilt with a union.<br>
+III. Deferred update needs undo after a crash.
+
+- (A) I and III only
+- (B) I and II only
+- (C) II and III only
+- (D) I, II and III
+
+**Q25.** k-means and DBSCAN are used for
+
+- (A) Regression
+- (B) Clustering
+- (C) Classification
+- (D) Association
+
+## 10. Answer key with explanations
+
+<details>
+<summary>Show answers</summary>
+
+1. **(D)** Physical independence concerns changes of the internal schema.
+2. **(D)** The only key is A, a single attribute, so no partial dependency exists. B→C is transitive, so 3NF fails.
+3. **(D)** A and B never appear on a right side, and (AB)⁺ contains everything. ABC is a super key but not minimal.
+4. **(C)** Each single attribute determines all others, so A, B and C are keys.
+5. **(C)** Division can be written with projection, product and difference.
+6. **(B)** NULL is ignored and duplicates count once, leaving 5 and 8.
+7. **(A)** WHERE works on rows before grouping. ORDER BY only sorts.
+8. **(A)** BCNF is a stricter condition, which directly explains the inclusion.
+9. **(D)** Two transactions may each hold a lock the other needs. Only the conservative form avoids deadlock.
+10. **(D)** All conflicts go from T1 to T2, so there is no cycle. It is interleaved, so it is not serial.
+11. **(A)** If T1 aborts, the committed T2 has used invalid data. Recoverability needs T1 to commit first.
+12. **(A)** The older transaction wounds the younger. Waiting would be the behaviour in wait-die.
+13. **(C)** Locks isolate, logs preserve committed results and primary-key rules give entity integrity.
+14. **(A)** 6p + 8(p-1) ≤ 512 gives p ≤ 520/14 = 37.1. Using 14p ≤ 512 gives 36, which counts one key too many.
+15. **(D)** Records can be physically ordered in only one way. Secondary indexes can be many.
+16. **(B)** 40/80 = 50%. The value 80% is the confidence of Y ⇒ X and 20% is the support.
+17. **(D)** Normalised dimensions make a snowflake schema. The fact table is normally the largest.
+18. **(C)** It moves to finer detail. Roll-up is the reverse.
+19. **(B)** DataNodes store the blocks. NodeManager belongs to YARN.
+20. **(C)** Redis is key-value, MongoDB document and Cassandra column-family.
+21. **(B)** Each employee has at most one department. The reverse would need several values in one field.
+22. **(D)** SELECT is written first but evaluated after grouping. HAVING needs groups, so GROUP BY comes before it.
+23. **(A)** Growing and shrinking belong to two-phase locking.
+24. **(B)** Deferred update writes to the database only after commit, so uncommitted transactions need no undo.
+25. **(B)** Both group unlabelled data. Classification needs labelled classes.
+
+</details>
