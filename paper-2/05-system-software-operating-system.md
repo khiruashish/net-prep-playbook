@@ -1,0 +1,504 @@
+# Paper 2, Unit 5: System Software and Operating System
+
+[Back to index](../README.md)
+
+## 1. Syllabus checklist
+
+- [ ] System software: machine, assembly and high-level languages, compilers, interpreters, assemblers, loading, linking, relocation, macros, debuggers
+- [ ] OS basics: structure, operations, system calls, design, boot
+- [ ] Process management: scheduling, operations, IPC, critical section, semaphores, monitors
+- [ ] Threads; CPU scheduling; deadlocks
+- [ ] Memory management: allocation, paging, segmentation, demand paging, replacement, thrashing
+- [ ] Storage: disk scheduling, RAID; file and input-output systems: directories, allocation, free space
+- [ ] Security: threats, access matrix, access control, programs and network threats, cryptography
+- [ ] Virtual machines; Linux; Windows; distributed systems
+
+## 2. Concept notes
+
+### 2.1 System software
+
+| Program | Input to output |
+|---|---|
+| Preprocessor | Source with macros to pure source |
+| Compiler | High-level to assembly/object |
+| Assembler | Assembly to object code |
+| Linker | Several object files to one executable; resolves external references |
+| Loader | Places the executable in memory |
+
+- **Two-pass assembler:** pass 1 makes the symbol table and assigns addresses; pass 2 generates code. This solves forward references.
+- **Loader tasks:** allocation, linking, relocation, loading. An *absolute loader* only loads. A *relocating loader* adjusts addresses.
+- **Static linking:** library copied into the executable. **Dynamic linking:** shared library joined at load or run time.
+- **Macro:** expanded inline before translation; no call overhead but larger code. A **subroutine** has one copy and a call overhead.
+- **Debugger:** breakpoints, single step, inspecting variables.
+
+### 2.2 OS basics
+
+**User mode vs kernel mode:** a mode bit protects the system. A **system call** moves from user to kernel through a trap.
+
+**Structures:** monolithic (Linux; fast), layered, **microkernel** (Mach, QNX; small kernel, services in user space, message passing), modular, hybrid (Windows).
+
+| Type | Feature |
+|---|---|
+| Batch | Jobs grouped, no interaction |
+| Multiprogramming | Several jobs in memory; aims at CPU utilisation |
+| Time sharing | Quick switching; aims at response time |
+| Real time | Hard (deadline must be met) or soft |
+| Distributed | Several machines appear as one system |
+
+**Boot:** power on, firmware (BIOS/UEFI), boot loader, kernel, first process.
+
+### 2.3 Processes and threads
+
+```mermaid
+stateDiagram-v2
+  New --> Ready
+  Ready --> Running: dispatch
+  Running --> Ready: interrupt
+  Running --> Waiting: I/O or event
+  Waiting --> Ready: completed
+  Running --> Terminated
+```
+
+**PCB** holds state, program counter, registers, scheduling and memory information. A **context switch** saves one PCB and loads another; it is pure overhead.
+
+**Schedulers:** long-term (admits jobs, controls the degree of multiprogramming), short-term (chooses the next for the CPU), medium-term (swapping).
+
+`fork()` returns 0 in the child and the child's PID in the parent. n successive unconditional forks give **2ⁿ** processes in total, that is 2ⁿ − 1 children. **Zombie:** finished but not yet waited for. **Orphan:** its parent has ended.
+
+**Threads share** code, data, heap and open files; each has its **own** stack, registers and program counter.
+
+| User-level threads | Kernel-level threads |
+|---|---|
+| Fast to switch; kernel does not know them | Slower; kernel schedules them |
+| One blocking system call may block all | Others can continue |
+
+Models: many-to-one, one-to-one, many-to-many.
+
+### 2.4 CPU scheduling
+
+- Turnaround = completion − arrival. Waiting = turnaround − burst. Response = first run − arrival.
+
+| Algorithm | Point |
+|---|---|
+| FCFS | Simple; **convoy effect** |
+| SJF | Minimum average waiting time among non-preemptive methods when all are available; starvation possible |
+| SRTF | Preemptive SJF; optimal average waiting time |
+| Priority | Starvation; cured by **aging** |
+| Round robin | Time quantum; good response. Very large quantum becomes FCFS; very small gives overhead |
+| Multilevel queue | Fixed queues |
+| Multilevel feedback queue | Processes move among queues |
+| HRRN | Response ratio = (waiting + service)/service; no starvation |
+
+### 2.5 Synchronisation
+
+**Critical section requirements:** mutual exclusion, progress, bounded waiting.
+
+- **Peterson's solution:** software, two processes; satisfies all three (under sequentially consistent memory).
+- **Hardware:** test-and-set, compare-and-swap.
+- **Semaphore:** wait/P decreases, signal/V increases, both atomic. *Binary* or *counting*. With blocking semaphores, a negative value's magnitude is the number of waiting processes.
+- **Monitor:** language construct; only one process active inside; condition variables with wait and signal.
+
+**Classical problems:** producer-consumer (mutex, empty = n, full = 0), readers-writers, dining philosophers.
+
+Producer: `wait(empty); wait(mutex); insert; signal(mutex); signal(full);` Reversing the first two waits can cause deadlock.
+
+**IPC:** shared memory (fast) or message passing (easier across machines). Also pipes, sockets, signals.
+
+### 2.6 Deadlock
+
+**Four necessary conditions (Coffman):** mutual exclusion, hold and wait, no preemption, circular wait.
+
+| Approach | Idea |
+|---|---|
+| Prevention | Break one condition (for example, order resources to stop circular wait) |
+| Avoidance | Stay in a **safe state** (Banker's algorithm) |
+| Detection and recovery | Find it, then kill or preempt |
+| Ignore | Ostrich approach |
+
+- Resource graph: no cycle, no deadlock. Cycle with **single** instances: deadlock. Cycle with several instances: *possible* deadlock.
+- An unsafe state is not necessarily a deadlock.
+- m identical resources, n processes each needing at most k: no deadlock if **m ≥ n(k − 1) + 1**.
+
+### 2.7 Main memory
+
+**Contiguous allocation:** first fit, best fit (smallest sufficient hole), worst fit (largest hole). *External* fragmentation: free memory is scattered; cured by compaction. *Internal*: unused space inside an allocated block.
+
+| Paging | Segmentation |
+|---|---|
+| Fixed-size pages | Variable logical units |
+| Internal fragmentation (last page) | External fragmentation |
+| Invisible to the programmer | Visible |
+| Address: page, offset | Address: segment, offset (checked with limit) |
+
+- Page table entries = 2^(virtual bits − offset bits).
+- **TLB** caches translations. **Multilevel** page tables save space for sparse address spaces. An **inverted** page table has one entry for each *frame*.
+
+### 2.8 Virtual memory
+
+**Demand paging** loads a page only when used. A **page fault** traps to the OS, which finds a frame, reads the page, updates the table and restarts the instruction.
+
+| Replacement | Rule | Belady's anomaly |
+|---|---|---|
+| FIFO | Oldest loaded | **Yes** |
+| Optimal | Not used for the longest time in future | No |
+| LRU | Not used for the longest time in the past | No |
+| Clock / second chance | FIFO + reference bit | Possible |
+| LFU, MFU | Counts | |
+
+**Belady's anomaly:** more frames give *more* faults. *Stack* algorithms (LRU, optimal) never show it.
+
+**Thrashing:** the system spends more time paging than executing, since processes lack enough frames for their locality. **Remedy:** reduce the degree of multiprogramming; working-set model; page-fault frequency.
+
+**Copy-on-write:** parent and child share pages until one writes.
+
+### 2.9 Disk
+
+| Algorithm | Rule |
+|---|---|
+| FCFS | In order of arrival |
+| SSTF | Nearest first; may starve |
+| SCAN (elevator) | To the disk's end, then reverse |
+| C-SCAN | To the end, jump to the start, same direction |
+| LOOK / C-LOOK | As above but only up to the last request |
+
+**RAID**
+
+| Level | Technique | Failure tolerated |
+|---|---|---|
+| 0 | Striping | 0 |
+| 1 | Mirroring | 1 in each pair |
+| 4 | Block striping, dedicated parity | 1 |
+| 5 | Distributed parity | 1 |
+| 6 | Double distributed parity | 2 |
+| 10 | Mirrors, then stripes | 1 in each pair |
+
+### 2.10 Files
+
+| Allocation | Random access | Problem |
+|---|---|---|
+| Contiguous | Excellent | External fragmentation, growth |
+| Linked | Poor | Pointers, reliability (FAT improves it) |
+| Indexed | Good | Index block overhead |
+
+**UNIX inode:** attributes and block addresses (direct, single, double, triple indirect); it does **not** store the file name. Directory entries hold names.
+
+**Free space:** bit vector, linked list, grouping, counting. **Directories:** single-level, two-level, tree, acyclic graph, general graph.
+
+**Hard link:** another name for the same inode. **Symbolic link:** a file containing a path; can cross file systems.
+
+### 2.11 Protection and security
+
+**Access matrix:** rows = domains (subjects), columns = objects. Stored by *column* it is an **access control list**; by *row* it is a **capability list**.
+
+Principle of **least privilege**. Threats: Trojan horse, trap door, logic bomb, stack/buffer overflow, virus, worm, denial of service. See Unit 9 for cryptography.
+
+### 2.12 Virtual machines
+
+**Type 1 hypervisor:** runs on hardware (Xen, ESXi, Hyper-V). **Type 2:** runs on a host OS (VirtualBox). **Containers** share the host's kernel and are lighter.
+
+**Paravirtualisation:** the guest is modified to cooperate with the hypervisor.
+
+### 2.13 Linux and Windows
+
+**Linux:** monolithic with loadable modules. Permissions `rwx` for user, group, others: 754 = rwxr-xr--. Commands: `ls`, `chmod`, `grep`, `ps`, `kill`. Everything is treated as a file; virtual file system layer; `clone()` creates processes and threads.
+
+**Windows:** hybrid kernel, HAL, registry, NTFS (master file table, journaling, ACLs), priority-based preemptive scheduling with 32 levels.
+
+### 2.14 Distributed systems
+
+Goals: resource sharing, transparency, scalability, fault tolerance.
+
+- **Lamport's logical clock:** if a → b then C(a) < C(b); the converse is not true. **Vector clocks** can detect concurrency.
+- **Mutual exclusion messages for each entry:** centralised 3; Lamport 3(N − 1); **Ricart-Agrawala 2(N − 1)**; token ring variable.
+- **Election:** bully, ring.
+- **RPC** uses stubs to hide communication. **DFS:** NFS, AFS.
+- **Byzantine agreement** (oral messages): at least **3m + 1** processes to tolerate m traitors.
+
+## 3. Comparison to remember
+
+| Process | Thread |
+|---|---|
+| Own address space | Shares the process's address space |
+| Costly to create and switch | Cheap |
+| Strong isolation | A fault may affect all |
+
+## 4. Formulas
+
+| Quantity | Formula |
+|---|---|
+| CPU utilisation (n jobs, I/O fraction p) | 1 − pⁿ |
+| EAT with TLB (single-level table) | h(t + m) + (1 − h)(t + 2m) |
+| EAT with page faults | (1 − p) × memory + p × fault service time |
+| Physical address | frame × page size + offset |
+| Best page size (overhead) | √(2se), s process size, e entry size |
+
+## 5. Solved examples
+
+**1. SRTF.** P1 (arrival 0, burst 8), P2 (1, 4), P3 (2, 9), P4 (3, 5).
+P1 0-1, P2 1-5, P4 5-10, P1 10-17, P3 17-26. Waiting: P1 9, P2 0, P3 15, P4 2. Average 26/4 = **6.5**.
+
+**2. Round robin, q = 4.** Bursts 24, 3, 3, all at time 0. P1 0-4, P2 4-7, P3 7-10, P1 10-30. Waiting: 6, 4, 7. Average 17/3 = **5.67**.
+
+**3. Page replacement.** String 1 2 3 4 1 2 5 1 2 3 4 5.
+FIFO with 3 frames: **9** faults; with 4 frames: **10**. This is Belady's anomaly. LRU with 3 frames: 10; with 4: 8. Optimal with 3: 7.
+
+**4. Banker's.** 12 units; P0 max 10 holds 5; P1 max 4 holds 2; P2 max 9 holds 2. Free 3. P1 needs 2, finishes, free 5. P0 needs 5, finishes, free 10. P2 needs 7. Safe sequence **P1, P0, P2**.
+
+**5. Deadlock-free resources.** 5 processes, each needs at most 3: 5 × 2 + 1 = **11** units.
+
+**6. TLB.** Hit ratio 0.9, TLB 10 ns, memory 100 ns: 0.9 × 110 + 0.1 × 210 = **120 ns**.
+
+**7. Disk.** Head 53, requests 98 183 37 122 14 124 65 67. SSTF: 53, 65, 67, 37, 14, 98, 122, 124, 183 = **236** cylinders. FCFS = **640**.
+
+**8. Page table.** 32-bit address, 4 KB pages, 4-byte entries: 2²⁰ entries, **4 MB** per process.
+
+**9. Inode.** Block 4 KB, pointer 4 B: 1024 pointers per block. 12 direct + single indirect = 1036 blocks = **4144 KB**.
+
+**10. Semaphore.** Value 7, then 20 P and 15 V operations: 7 − 20 + 15 = **2**.
+
+## 6. Common traps
+
+- SJF is optimal for average *waiting* time, not for response time.
+- Paging has no external fragmentation, but it has internal.
+- SCAN goes to the end of the disk; LOOK does not.
+- A safe state guarantees no deadlock; an unsafe state only allows it.
+- Zombie and orphan are opposite: one's child is done and waiting to be collected, the other lost its parent.
+- Threads do not share stacks.
+
+## 7. Memory aids
+
+- Deadlock: **M-H-N-C** (Mutual, Hold, No preemption, Circular).
+- **C**-list = **C**apability = ro**w** of a subject; ACL = per object.
+
+## 8. Quick revision
+
+- Pass 1: symbol table; pass 2: code.
+- n forks: 2ⁿ processes.
+- FIFO: Belady's anomaly. LRU, OPT: never.
+- RAID 5: one failure; RAID 6: two.
+- Inode does not hold the name.
+- Ricart-Agrawala: 2(N − 1) messages.
+- Thrashing: reduce multiprogramming.
+
+## 9. Practice MCQs
+
+Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+
+**Q1.** In a two-pass assembler, the first pass mainly
+
+- (A) Builds the symbol table and assigns addresses
+- (B) Generates final machine code
+- (C) Executes the program
+- (D) Loads the program into memory
+
+**Q2.** How many new processes are created by a program that calls fork() four times in succession, unconditionally?
+
+- (A) 15
+- (B) 16
+- (C) 4
+- (D) 8
+
+**Q3.** Threads of the same process do NOT share
+
+- (A) Open files
+- (B) Heap
+- (C) Code
+- (D) Stack
+
+**Q4.** Processes P1, P2, P3 arrive at time 0 with bursts 6, 2, 4. The average waiting time under SJF is
+
+- (A) 2
+- (B) 4
+- (C) 2.67
+- (D) 4.67
+
+**Q5.** Aging is used to
+
+- (A) Reduce the time quantum
+- (B) Prevent starvation in priority scheduling
+- (C) Detect deadlock
+- (D) Compact memory
+
+**Q6.** **Assertion (A):** Belady's anomaly cannot occur with LRU.<br>
+**Reason (R):** With LRU, the pages held in n frames are always a subset of those held in n+1 frames.
+
+- (A) Both A and R are true, and R is the correct explanation of A
+- (B) Both A and R are true, but R is not the correct explanation of A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+**Q7.** **Assertion (A):** Every unsafe state is a deadlock state.<br>
+**Reason (R):** In an unsafe state the system cannot guarantee that all processes will finish.
+
+- (A) Both A and R are true, and R is the correct explanation of A
+- (B) Both A and R are true, but R is not the correct explanation of A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+**Q8.** A system has 3 processes, each needing at most 4 units of the same resource. The minimum number of units that guarantees no deadlock is
+
+- (A) 11
+- (B) 10
+- (C) 9
+- (D) 12
+
+**Q9.** For the reference string 7 0 1 2 0 3 0 4 with 3 empty frames, FIFO produces how many page faults?
+
+- (A) 8
+- (B) 6
+- (C) 5
+- (D) 7
+
+**Q10.** Which condition is broken by requiring every process to request resources in increasing numerical order?
+
+- (A) Mutual exclusion
+- (B) No preemption
+- (C) Hold and wait
+- (D) Circular wait
+
+**Q11.** TLB hit ratio is 80%, TLB access 20 ns and memory access 100 ns, with a single-level page table. Effective access time is
+
+- (A) 120 ns
+- (B) 160 ns
+- (C) 220 ns
+- (D) 140 ns
+
+**Q12.** A logical address space has 64 pages of 1 KB and physical memory has 32 frames. The logical and physical addresses have
+
+- (A) 16 and 5 bits
+- (B) 16 and 15 bits
+- (C) 15 and 16 bits
+- (D) 6 and 5 bits
+
+**Q13.** Match the disk algorithm with its behaviour.<br>
+I. SSTF, II. SCAN, III. C-SCAN, IV. LOOK<br>
+a. Goes to the end, then returns to the start and services in one direction only<br>
+b. Reverses at the last request<br>
+c. Serves the nearest request<br>
+d. Goes to the end and reverses, serving both ways
+
+- (A) I-d, II-c, III-a, IV-b
+- (B) I-c, II-d, III-b, IV-a
+- (C) I-c, II-d, III-a, IV-b
+- (D) I-c, II-a, III-d, IV-b
+
+**Q14.** Head at cylinder 50; requests 82, 170, 43, 140, 24, 16, 190. The total head movement with SSTF is
+
+- (A) 314
+- (B) 642
+- (C) 208
+- (D) 332
+
+**Q15.** Thrashing is best reduced by
+
+- (A) Increasing the degree of multiprogramming
+- (B) Decreasing the degree of multiprogramming
+- (C) Using a faster printer
+- (D) Disabling the TLB
+
+**Q16.** An inode in UNIX does NOT contain
+
+- (A) Pointers to data blocks
+- (B) The file size
+- (C) The file name
+- (D) Permissions
+
+**Q17.** Which RAID level can survive the failure of any two disks?
+
+- (A) RAID 6
+- (B) RAID 4
+- (C) RAID 0
+- (D) RAID 5
+
+**Q18.** A counting semaphore is initialised to 5. After 9 wait operations and 3 signal operations, its value (blocking implementation) is
+
+- (A) -1
+- (B) 7
+- (C) -4
+- (D) 1
+
+**Q19.** Which statements are correct?<br>
+I. Paging suffers from external fragmentation.<br>
+II. Segmentation supports the user's logical view.<br>
+III. An inverted page table has one entry per physical frame.
+
+- (A) I and III only
+- (B) I and II only
+- (C) I, II and III
+- (D) II and III only
+
+**Q20.** A Type 1 hypervisor
+
+- (A) Shares the kernel among containers
+- (B) Is a file system
+- (C) Runs as an application on a host OS
+- (D) Runs directly on the hardware
+
+**Q21.** The Ricart-Agrawala algorithm with N processes needs how many messages for each critical section entry?
+
+- (A) 2(N - 1)
+- (B) 3(N - 1)
+- (C) N
+- (D) 3
+
+**Q22.** Permissions rw-r--r-- correspond to the octal mode
+
+- (A) 644
+- (B) 755
+- (C) 466
+- (D) 622
+
+**Q23.** Arrange the steps in handling a page fault.<br>
+A. Read the page from disk, B. Trap to the OS, C. Restart the instruction, D. Update the page table, E. Find a free frame
+
+- (A) B, A, E, D, C
+- (B) B, E, A, D, C
+- (C) B, E, D, A, C
+- (D) E, B, A, D, C
+
+**Q24.** An access matrix stored column by column with each object is called
+
+- (A) An access control list
+- (B) A page table
+- (C) A working set
+- (D) A capability list
+
+**Q25.** In a time-sharing system, if the round-robin quantum becomes extremely large, the algorithm behaves like
+
+- (A) SJF
+- (B) FCFS
+- (C) Priority scheduling
+- (D) SRTF
+
+## 10. Answer key with explanations
+
+<details>
+<summary>Show answers</summary>
+
+1. **(A)** Code generation is in pass 2, once forward references are known. Loading is the loader's job.
+2. **(A)** There are 2⁴ = 16 processes in total, one of which is the original.
+3. **(D)** Each thread has its own stack, registers and program counter.
+4. **(C)** Order P2, P3, P1: waits 0, 2, 6, average 8/3 = 2.67. FCFS waits are 0, 6, 8, average 4.67.
+5. **(B)** It slowly raises the priority of waiting processes.
+6. **(A)** This inclusion property defines stack algorithms and prevents extra faults with more frames.
+7. **(D)** An unsafe state may still avoid deadlock if processes ask for less than their maximum.
+8. **(B)** 3×(4-1)+1 = 10. With 9, each could hold 3 and wait.
+9. **(D)** 7,0,1 fault; 2 replaces 7; 0 hits; 3 replaces 0; 0 replaces 1; 4 replaces 2. Only one reference is a hit, so 7 of 8 fault.
+10. **(D)** With a global order, a cycle of waits cannot form. Processes may still hold and wait.
+11. **(D)** 0.8×120 + 0.2×220 = 96+44 = 140. The value 120 is the time for a hit.
+12. **(B)** 2⁶×2¹⁰ = 2¹⁶ and 2⁵×2¹⁰ = 2¹⁵. The values 6 and 5 omit the offset.
+13. **(C)** LOOK differs from SCAN because it does not travel to the physical end.
+14. **(C)** 50→43→24→16 = 34, then 16→190 = 174, total 208. (82 is 32 away from 50 while 43 is only 7.)
+15. **(B)** Fewer processes leave enough frames for each locality. More processes make it worse.
+16. **(C)** Names are kept in directory entries, which allows several hard links to one inode.
+17. **(A)** RAID 6 has two independent parities. Levels 4 and 5 survive one failure and level 0 none.
+18. **(A)** 5 - 9 + 3 = -1, which means that one process is waiting.
+19. **(D)** Paging has internal, not external, fragmentation, so I is false.
+20. **(D)** The second description is Type 2, and the third concerns containers.
+21. **(A)** N-1 requests and N-1 replies. Lamport's algorithm needs 3(N-1) and the centralised one 3.
+22. **(A)** rw- = 6, r-- = 4, r-- = 4. The value 755 is rwxr-xr-x.
+23. **(B)** A frame must be available before the read, and the table becomes valid only after the page arrives.
+24. **(A)** A capability list stores rows, one for each subject.
+25. **(B)** Every process completes in its first turn, in order of arrival.
+
+</details>
