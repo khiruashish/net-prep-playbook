@@ -73,6 +73,7 @@ Self-study notes for UGC NET **Paper 1** and **Paper 2, Computer Science and App
 
 ## About these notes
 
-- The unit list follows the ten-unit syllabus in use since 2019. The subtopics were written from general knowledge of that syllabus and have **not** been compared line by line with the official PDF. Compare them with the current syllabus on the UGC NET website.
+- The units and subtopics were compared with the official syllabus PDFs listed on the [UGC NET syllabus page](https://www.ugcnetonline.in/syllabus-new.php) (Paper 1, code 00; Computer Science and Applications, code 87) on 26 December 2026. Every named heading has at least a short explanation. Minor topics are covered briefly, so use a standard textbook when you want more depth.
+- The official Paper 1 syllabus says that **five questions are set from each of its ten units**, so no Paper 1 unit should be skipped.
 - All questions are original practice questions. None is presented as a previous-year question. **Also solve official previous papers**; they show the real difficulty and style.
 - Facts marked † change with time and carry a source and a check date.

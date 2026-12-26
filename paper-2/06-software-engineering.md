@@ -11,6 +11,9 @@
 - [ ] Estimation and scheduling: LOC, FP, COCOMO, risk, team
 - [ ] Testing: verification and validation, unit, integration, system, black-box, white-box, regression
 - [ ] Software configuration management: versions, change control, maintenance, reengineering
+- [ ] Further topics named in the official syllabus (section 2.10)
+
+Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
@@ -196,6 +199,54 @@ Testing can show the presence of errors, not their absence (Dijkstra).
 | Preventive | Prevent future problems |
 
 **Reengineering:** inventory analysis, document restructuring, **reverse engineering** (code to design), code restructuring, data restructuring, **forward engineering**. **Refactoring** changes structure without changing behaviour.
+
+### 2.10 Further topics named in the official syllabus
+
+**Generic process terms:** a *framework activity* contains actions; each action has a **task set** (work tasks, products, quality points, milestones). A **process pattern** describes a proven solution to a process problem (stage, task or phase pattern).
+
+**Specialised models**
+
+| Model | Idea |
+|---|---|
+| **Component-based development** | Build by selecting, adapting and joining existing components |
+| **Aspect-oriented** | Put *cross-cutting concerns* (logging, security) in separate aspects, joined by *weaving* |
+| **Formal methods** | Mathematical specification and proof (Z, VDM); for safety-critical systems |
+| **Unified process** | Use-case driven, architecture-centric, iterative; inception, elaboration, construction, transition |
+
+**Agile family**
+
+| Method | Remember |
+|---|---|
+| XP | Planning, design, coding, testing; pair programming |
+| **Adaptive Software Development** (Highsmith) | Speculate, collaborate, learn |
+| **DSDM** | Time-boxed; 80% of the value in 20% of the time; MoSCoW priorities (must, should, could, won't) |
+| **Feature Driven Development** | Develop overall model, build feature list, plan by feature, design by feature, build by feature |
+| **Crystal** (Cockburn) | A family chosen by team size and criticality; people and communication first |
+| Scrum | Sprints, backlog |
+
+**Web engineering:** web applications are network-intensive, content-driven, change continuously and need fast delivery and security. Activities: formulation, planning, analysis, design (interface, content, navigation), testing (content, compatibility, load, security).
+
+**Project management, the four Ps:** people, product, process, project.
+
+**Use case:** actor, goal, preconditions, main flow, alternative flows. `include` = always used part; `extend` = optional or exceptional part.
+
+**Component-level and data design:** decide data structures, interfaces and algorithms for each component. Tools: flowchart, decision table, pseudocode.
+
+**Sizing and scheduling**
+
+- LOC estimate from three values: (S_opt + 4S_likely + S_pess)/6.
+- **Work breakdown structure**, task network, then **timeline (Gantt) chart:** bars on a calendar, with diamonds for milestones. It shows overlaps clearly but dependencies less clearly.
+- **PNR (Putnam) view:** compressing the schedule increases effort sharply.
+
+*Example.* Optimistic 4000, likely 6000, pessimistic 14000 LOC: (4000 + 24000 + 14000)/6 = **7000 LOC**.
+
+**Control structure testing:** *condition* testing, *data-flow* testing (definition-use pairs) and *loop* testing. For a simple loop with maximum n passes, test 0, 1, 2, a typical m < n, and n − 1, n, n + 1 passes.
+
+**Basis path steps:** draw the flow graph, compute V(G), find that many independent paths, write a test for each.
+
+**Performance** testing measures speed under expected load; **stress** testing goes beyond the limits; **recovery** testing forces failure.
+
+**Reuse:** library, framework, component, design pattern, product line. Benefits: speed and tested quality. Costs: finding, understanding, adapting. **Version control:** centralised (Subversion) or distributed (Git); check-out, check-in, branch, merge. **Change control:** request, evaluation, decision by the change control board, change, audit, release.
 
 ## 3. Comparison to remember
 

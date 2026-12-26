@@ -15,6 +15,9 @@
 - [ ] Input-output: interface, asynchronous transfer, priority interrupt, DMA, serial communication
 - [ ] Memory hierarchy: main, auxiliary, associative, cache, virtual
 - [ ] Multiprocessors: interconnection, arbitration, synchronisation, cache coherence, multicore
+- [ ] Further topics named in the official syllabus (section 2.12)
+
+Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
@@ -206,6 +209,40 @@ Interconnections: shared bus, crossbar (n² switches), multistage (**Omega:** lo
 **Cache coherence:** snooping (bus) or directory (large systems). **MESI:** Modified, Exclusive, Shared, Invalid. *False sharing:* different variables in the same block cause needless invalidation.
 
 Synchronisation: test-and-set, compare-and-swap, semaphores.
+
+### 2.12 Further topics named in the official syllabus
+
+**Integrated circuits:** SSI (fewer than about 10 gates), MSI (tens), LSI (hundreds to thousands), VLSI (many thousands and more). Families: TTL (common), ECL (fastest, high power), MOS (dense), CMOS (low power).
+
+**Booth's multiplication** (signed numbers in 2's complement). Look at the current bit and the bit to its right (initially 0):
+
+| Q₀ Q₋₁ | Action |
+|---|---|
+| 00, 11 | Shift only |
+| 10 | A ← A − M, then shift |
+| 01 | A ← A + M, then shift |
+
+The shift is an *arithmetic* right shift of A, Q, Q₋₁; repeat n times. Runs of 1s need only two operations; alternating bits are the worst case.
+
+*Example.* M = 0011 (3), Q = 1110 (−2). Bit pairs from the right: 00 shift; 10 subtract; 11 shift; 11 shift. So the result is −3 × 2 = **−6** = 11111010.
+
+**Division:** *restoring* (subtract; if negative, add the divisor back) and *non-restoring* (if negative, add in the next step instead). **Floating-point addition:** align exponents (shift the smaller number), add mantissas, normalise, round.
+
+**Register transfer language:** `R3 <- R1 + R2`, `DR <- M[AR]`, `R1 <- shl R1`. *Selective set* is OR, *selective complement* is XOR, *mask* is AND.
+
+**Control memory sequencing:** the next address comes from incrementing, a branch (conditional or unconditional), mapping of the opcode, or a subroutine return.
+
+**Pipelines:** an *arithmetic* pipeline divides an operation such as floating-point addition (compare exponents, align, add, normalise). An *instruction* pipeline divides fetch, decode, execute and write-back.
+
+**Vector processing:** one instruction works on whole vectors, for example C(1:100) = A(1:100) + B(1:100). Memory interleaving supplies operands. An **attached array processor** assists a host; an **SIMD array processor** has many processing elements under one control unit.
+
+**Serial communication:** bits go one at a time. *Asynchronous* frames have a start bit, data, parity and stop bits. *Example:* at 9600 baud with 1 start + 8 data + 1 stop bit, 9600/10 = **960 characters per second**. *Synchronous* transfer sends blocks with a common clock.
+
+**Interprocessor arbitration:** serial (daisy chain) or parallel; priorities may be static, rotating, or first come first served.
+
+**Memory management hardware** maps logical to physical addresses (segment and page tables, TLB) and checks protection. **Multicore:** several cores on one chip, usually with private L1 caches and a shared last-level cache.
+
+**Program loops and subroutines (Mano):** ISZ controls a loop count; BSA stores the return address in the first word of the subroutine and BUN I returns.
 
 ## 3. Comparison to remember
 

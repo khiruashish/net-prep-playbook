@@ -12,6 +12,9 @@
 - [ ] Storage: disk scheduling, RAID; file and input-output systems: directories, allocation, free space
 - [ ] Security: threats, access matrix, access control, programs and network threats, cryptography
 - [ ] Virtual machines; Linux; Windows; distributed systems
+- [ ] Further topics named in the official syllabus (section 2.15)
+
+Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
@@ -213,6 +216,48 @@ Goals: resource sharing, transparency, scalability, fault tolerance.
 - **Election:** bully, ring.
 - **RPC** uses stubs to hide communication. **DFS:** NFS, AFS.
 - **Byzantine agreement** (oral messages): at least **3m + 1** processes to tolerate m traitors.
+
+### 2.15 Further topics named in the official syllabus
+
+**Threads in practice**
+
+- **Multicore programming:** *data* parallelism (same task, different data) and *task* parallelism. Concurrency is making progress on several tasks; parallelism is running at the same instant.
+- **Thread libraries:** Pthreads, Windows threads, Java threads.
+- **Implicit threading:** the compiler or run-time system creates threads: thread pools, OpenMP, Grand Central Dispatch.
+- **Issues:** meaning of fork() in a threaded program, signal delivery, cancellation (*asynchronous* or *deferred*), thread-local storage.
+
+**Thread scheduling:** *process contention scope* (user threads compete within a process) and *system contention scope* (kernel threads compete across the system).
+
+**Multiprocessor scheduling:** asymmetric (one processor schedules) or **symmetric** (each schedules itself). *Processor affinity* keeps a process on its CPU to reuse the cache; *load balancing* moves work by push or pull migration. The two goals conflict.
+
+**Real-time scheduling**
+
+| Rate monotonic | Earliest deadline first |
+|---|---|
+| Static priority: shorter period, higher priority | Dynamic priority: nearer deadline, higher priority |
+| Guaranteed if utilisation ≤ n(2^(1/n) − 1); about 69% for large n | Feasible up to 100% on one processor (independent, preemptive, deadline = period) |
+
+*Example.* Tasks (cost, period): (20, 50), (35, 100). U = 0.4 + 0.35 = **0.75** ≤ 0.828 for n = 2, so rate monotonic works.
+
+**Priority inversion:** a high-priority task waits for a low-priority one that holds a lock, while a medium one runs. Cure: **priority inheritance**.
+
+**Deadlock recovery:** abort all or one at a time, or preempt resources (choose a victim, roll back, prevent starvation of the same victim).
+
+**Memory:** *swapping* moves whole processes to disk. **Allocation of frames:** equal or proportional (process size/total size × frames); *global* replacement takes frames from any process, *local* only from its own. **Memory-mapped files** let ordinary memory access read and write a file, and allow sharing.
+
+**Files:** access methods are sequential, direct, indexed. **Mounting** attaches a file system at a directory (mount point). **Sharing** uses owner and group identities; remote sharing uses NFS or SMB. *Consistency semantics:* UNIX (writes visible at once), session (visible after close). **Recovery:** consistency check, *journaling* (log metadata changes first), backup.
+
+**I/O subsystem:** *controller* and its registers, polling, interrupts, DMA. Application interface: block and character devices, blocking and non-blocking calls. Kernel services: scheduling, buffering, caching, **spooling** (queue for a device such as a printer), error handling. The path of a read: system call, check the cache, device driver, controller, interrupt, copy to the process.
+
+**Security additions:** *revocation* of access rights is simple with access lists (delete the entry) and hard with capabilities (they are scattered). **Authentication** factors: something you know, have, are. Store passwords as **salted hashes**. *Defence in depth:* firewall, intrusion detection, updates, auditing.
+
+**Virtual machines:** *trap-and-emulate*, binary translation, hardware assistance (VT-x, AMD-V), nested page tables. **Live migration** moves a running guest. JVM is a *programming-environment* virtual machine.
+
+**Linux details:** kernel modules load at run time; the default scheduler for ordinary tasks has been CFS (fair share by virtual run time), replaced by EEVDF in recent kernels; the buddy system allocates page frames and the slab allocator kernel objects; ext4 is a common file system.
+
+**Windows details:** HAL, kernel, executive, subsystems; **terminal services** (Remote Desktop) and **fast user switching** let several users keep sessions open.
+
+**Distributed systems:** a *network* OS (users know the machines) and a *distributed* OS (users see one system). **Robustness:** detect failure with heartbeat messages and time-outs, reconfigure, recover. **DFS:** *location transparency* (name does not show the place) and *location independence* (name stays the same if the file moves); *stateful* or *stateless* servers.
 
 ## 3. Comparison to remember
 

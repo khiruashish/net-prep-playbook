@@ -11,6 +11,8 @@
 - [ ] Teaching support system: traditional, modern, ICT-based
 - [ ] Evaluation systems: elements, types, evaluation in CBCS, computer-based testing, innovations
 
+Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. It says that five questions are set from each unit.
+
 ## 2. Concept notes
 
 ### 2.1 What teaching is

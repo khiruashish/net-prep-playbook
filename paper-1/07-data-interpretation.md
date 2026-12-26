@@ -10,6 +10,8 @@
 - [ ] Data interpretation
 - [ ] Data and governance
 
+Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. It says that five questions are set from each unit.
+
 ## 2. Concept notes
 
 ### 2.1 Data and its sources

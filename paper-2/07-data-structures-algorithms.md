@@ -12,6 +12,9 @@
 - [ ] Complexity theory: P, NP, NP-hard, NP-complete, reductions
 - [ ] Selected topics: number theoretic algorithms, polynomial arithmetic, FFT, string matching
 - [ ] Advanced: parallel sorting, approximation, randomised algorithms
+- [ ] Further topics named in the official syllabus (section 2.12)
+
+Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
@@ -193,6 +196,43 @@ S is an independent set if and only if V − S is a vertex cover.
 - **Approximation ratio:** vertex cover **2**; metric TSP 2 (MST) and 1.5 (Christofides); set cover ln n; bin packing first-fit decreasing 11/9 asymptotically. General TSP has no constant ratio unless P = NP.
 - **Randomised:** *Las Vegas*, always right, time varies (randomised quicksort); *Monte Carlo*, time fixed, may err (Miller-Rabin).
 - **Parallel:** speedup S = T₁/T_p; efficiency S/p. Bitonic sort: O(log² n) time with n processors; odd-even transposition sort: O(n) with n processors. **PRAM:** EREW, CREW, CRCW.
+
+### 2.12 Further topics named in the official syllabus
+
+**Priority queue:** a heap gives insert and extract in O(log n) and find in O(1). A Fibonacci heap gives amortised O(1) insert and decrease-key, so Dijkstra becomes O(E + V log V).
+
+**B, B+, B\* trees:** a B* tree keeps non-root nodes at least **two thirds** full. Before splitting, it shares keys with a sibling; then two full nodes become three.
+
+*Bounds for a B-tree of order m* with root at height 0: at most mʰ⁺¹ − 1 keys in total; at least 2⌈m/2⌉ʰ − 1 keys. *Example:* m = 5, h = 2: from 2·9 − 1 = **17** to 125 − 1 = **124** keys.
+
+**Forest to binary tree:** left child = first child; right child = next sibling.
+
+**Sets:** bit vector (small universe), hash table, balanced tree. **Disjoint sets:** MAKE-SET, FIND, UNION.
+
+**Sparse matrix:** triples are better than a full array when 3 × (non-zero count + 1) is less than rows × columns.
+
+**Lower bounds:** *comparison (decision) tree:* a problem with L possible answers needs height ≥ ⌈log₂ L⌉. Searching a sorted array of n items by comparisons: ⌈log₂(n + 1)⌉. *By reduction:* if sorting reduces to problem X in linear time, X needs Ω(n log n). Example: convex hull.
+
+**Recurrence methods:** substitution (guess and prove), recursion tree, master theorem. **Akra-Bazzi** handles unequal parts, such as T(n/3) + T(2n/3) + n = Θ(n log n).
+
+**Number theory**
+
+- *Extended Euclid* finds x, y with ax + by = gcd(a, b); it gives modular inverses.
+- **Fermat:** aᵖ⁻¹ ≡ 1 (mod p) for prime p not dividing a. **Euler:** a^φ(n) ≡ 1 (mod n) for gcd(a, n) = 1.
+- **Chinese remainder theorem:** a unique solution modulo the product of pairwise coprime moduli.
+- *Example.* 7⁻¹ mod 26: 26 = 3·7 + 5, 7 = 5 + 2, 5 = 2·2 + 1. Back: 1 = 5 − 2·2 = 3·5 − 2·7 = 3·26 − 11·7, so the inverse is −11 = **15**. Check: 105 = 4·26 + 1.
+
+**Polynomials:** Horner's rule evaluates degree n with n multiplications. Coefficient form multiplies in O(n²), point-value form in O(n). The FFT converts between them in O(n log n), using complex roots of unity.
+
+**Parallel searching and merging**
+
+- Searching a sorted list with p processors (CREW): O(log n / log p) steps by (p + 1)-way search.
+- **Odd-even merge** (Batcher): O(log n) depth; sorting by it O(log² n) depth, O(n log² n) comparators.
+- *Merge by ranking* on a CREW PRAM: each element finds its rank in the other list by binary search, O(log n) time with n processors.
+- **Cost** = processors × time. *Cost-optimal* if equal to the best sequential time in order.
+- **Brent:** T_p ≤ W/p + D, where W is work and D depth.
+
+**0-1 principle:** a comparison network that sorts all 0-1 inputs sorts everything.
 
 ## 3. Comparison to remember
 

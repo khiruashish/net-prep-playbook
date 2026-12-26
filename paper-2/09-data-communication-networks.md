@@ -12,6 +12,9 @@
 - [ ] Network security: malware, cryptography, digital signature, VPN, firewall
 - [ ] Mobile technology: GSM, CDMA, GPRS, WAP, SMS, mobile IP, ad hoc networks
 - [ ] Cloud computing and IoT: service models, virtualisation, IoT architecture
+- [ ] Further topics named in the official syllabus (section 2.11)
+
+Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
@@ -222,6 +225,56 @@ n users need **n(n − 1)/2** symmetric keys but only 2n asymmetric keys.
 **Deployment:** public, private, community, hybrid. Also serverless/FaaS, edge and fog computing.
 
 **IoT layers:** perception (sensors), network, application (sometimes middleware). **Protocols:** MQTT (publish-subscribe, on TCP), CoAP (REST-like, on UDP), ZigBee (802.15.4), LoRaWAN, BLE, RFID, 6LoWPAN.
+
+### 2.11 Further topics named in the official syllabus
+
+**Performance words:** *bandwidth* is capacity, *throughput* is what is actually delivered, *latency* = transmission + propagation + queuing + processing time, *jitter* is variation in delay.
+
+*Example.* A 2,500-byte message on 1 Gbps over 12,000 km at 2.4 × 10⁸ m/s: propagation 50 ms, transmission 0.02 ms. Propagation dominates for short messages.
+
+**Baseband** sends the digital signal directly and uses the whole channel. **Broadband** modulates it on carriers, so several signals share the medium.
+
+**Line coding rates:** a constellation of L points carries log₂L bits, so 64-QAM carries **6** bits per symbol.
+
+**Error handling:** *ARQ* (detect and resend) or *forward error correction* (Hamming, Reed-Solomon, convolutional). Single-bit and burst errors.
+
+**HDLC:** bit-oriented. Frames: **I** (information), **S** (supervisory: RR, RNR, REJ, SREJ), **U** (unnumbered: set-up). Modes: normal response, asynchronous balanced. PPP is byte-oriented.
+
+**Access methods**
+
+| Group | Methods |
+|---|---|
+| Random | ALOHA, CSMA, CSMA/CD, CSMA/CA |
+| Controlled | **Reservation** (book a slot), **polling** (primary asks each station), **token passing** (hold the token to send) |
+| Channelisation | FDMA (frequency), TDMA (time), CDMA (code) |
+
+**CDMA:** stations use *orthogonal* chip codes; the receiver multiplies by the sender's code, adds and divides by the length. *Example:* codes A (1,1,1,1), B (1,−1,1,−1). A sends 1, B sends 0 (−1): channel (0, 2, 0, 2). Decode B: (0 − 2 + 0 − 2)/4 = **−1**, that is 0.
+
+**Backbone:** a bus or star backbone joins LANs. **VLAN (802.1Q):** groups stations logically; each VLAN is a separate **broadcast domain**; a router or layer-3 switch joins VLANs. The tag has a 12-bit ID.
+
+**Spanning tree protocol** (802.1D) removes loops among switches.
+
+**Delivery:** *direct* when source and destination are on the same network (ARP for the destination itself); *indirect* when a router is needed (ARP for the router). The IP addresses stay the same along the path (without NAT), while MAC addresses change at every hop.
+
+**IPv4 checksum** covers the *header only* and is recomputed by each router, because TTL changes. **IPv6 header fields:** version, traffic class, flow label, payload length, next header, hop limit, addresses. Transition: dual stack, tunnelling, translation.
+
+**SCTP:** message-oriented, four-way handshake with a *cookie* (resists SYN flooding), several streams (no head-of-line blocking between streams), multi-homing.
+
+**DNS reverse look-up:** address to name through a PTR record in `in-addr.arpa`. **E-mail:** user agent, transfer agent (SMTP), access agent (POP3, IMAP). **TELNET** gives remote login in *plain text*; use SSH.
+
+**Steganography** hides the *existence* of a message (for example in the low bits of an image); cryptography hides its *meaning*.
+
+**Mobile computing**
+
+- **Middleware** hides differences of devices and networks; a **gateway** links unlike networks (WAP gateway: WAP to HTTP).
+- **GSM channel structure:** 200 kHz carriers, 8 time slots. Interfaces: Um (phone to BTS), Abis (BTS to BSC), A (BSC to MSC). **SMS** goes through the SMSC and is limited to 160 seven-bit characters. **GPRS** adds SGSN and GGSN for packets.
+- **Satellites:** GEO about 35,786 km, appears fixed, high delay (about 250 ms for one trip up and down), 3 can cover most of the Earth; MEO (GPS, about 20,200 km); LEO (about 500 to 2,000 km), low delay, needs many satellites and handoffs.
+- **Geolocation:** GPS (needs 4 satellites for position and clock), cell ID, time of arrival, time difference, angle of arrival, Wi-Fi fingerprint.
+- **WLAN:** BSS (one access point), ESS (several), ad hoc (IBSS). **Topologies:** infrastructure, ad hoc, mesh.
+
+**Cluster size example.** i = 2, j = 1: N = 4 + 2 + 1 = **7**. With 490 channels, each cell has **70**.
+
+**Cloud terms:** *virtual server* (a VM), **storage** types: object (S3), block (disk of a VM), file; *database as a service*. **SLA:** agreed uptime, support and penalties. *Example:* 99.9% a month (30 days) allows about 43,200 × 0.001 = **43.2 minutes** of downtime. *Resource management:* scheduling, load balancing, auto-scaling (vertical = bigger machine, horizontal = more machines).
 
 ## 3. Comparison to remember
 

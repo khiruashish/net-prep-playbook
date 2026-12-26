@@ -11,6 +11,9 @@
 - [ ] Graph theory: types, Euler and Hamilton paths, planar graphs, trees, cut sets, flows
 - [ ] Boolean algebra
 - [ ] Optimization: linear programming, integer programming, transportation, assignment, PERT-CPM
+- [ ] Further topics named in the official syllabus (section 2.12)
+
+Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
@@ -184,6 +187,32 @@ Maximise Z = cx subject to Ax ≤ b, x ≥ 0. The feasible region is **convex**,
 - **Total float** = LS − ES. The critical path has zero float and is the **longest** path; it gives the shortest project time.
 - **Free float** = delay that does not affect the next activity's earliest start.
 - **Resource levelling:** smooth resource use, possibly extending the project; *smoothing* uses floats only.
+
+### 2.12 Further topics named in the official syllabus
+
+**Algebraic structures**
+
+- **Integral domain:** commutative ring with unity and no zero divisors (ab = 0 forces a = 0 or b = 0). Example: the integers. Every field is an integral domain; every *finite* integral domain is a field.
+- **Automorphism:** an isomorphism from a structure to itself. Example: x → −x on (Z, +).
+- **Direct product** G × H: pairs with component-wise operation; order |G|·|H|. Z_m × Z_n is cyclic if and only if gcd(m, n) = 1.
+- **Quotient group** G/N: cosets of a *normal* subgroup N; order |G|/|N|. First isomorphism theorem: G/ker f ≅ image of f.
+- **Applications:** error-correcting (group) codes, cryptography, symmetry and counting (Burnside).
+
+**Graphs and trees**
+
+- **Multigraph:** parallel edges allowed. **Weighted graph:** edges have costs; shortest paths by Dijkstra (see Unit 7).
+- **Rooted tree:** one vertex is the root, giving parent, child, level. **Prefix code:** no codeword is the beginning of another; it corresponds to leaves of a binary tree. Huffman's algorithm gives an optimal one.
+- **Cut-set:** a *minimal* set of edges whose removal disconnects the graph. Every cut-set shares at least one edge with every spanning tree, and an even number of edges with every circuit. A **bridge** is a single-edge cut-set; a **cut vertex** disconnects the graph when removed.
+
+**Dual simplex:** used when the solution is *optimal-looking but infeasible* (some right side is negative). First choose the **leaving** row (most negative right side), then the entering column by the ratio test. Ordinary simplex keeps feasibility and moves to optimality; dual simplex keeps optimality and moves to feasibility.
+
+**Sensitivity analysis:** how far can a cost or a right side change before the optimal basis changes? The **shadow price** of a constraint is the change in Z for one more unit of its resource. A constraint that is not tight has shadow price 0 (*complementary slackness*).
+
+*Example.* In solved example 7 (Max 3x + 5y), the optimum (2, 6) leaves x ≤ 4 slack, so its shadow price is **0**. Dual prices for 2y ≤ 12 and 3x + 2y ≤ 18 are **3/2** and **1**. Check: 12 × 1.5 + 18 × 1 = 36.
+
+**Network diagrams:** *activity on arrow* may need **dummy** activities (zero time) to show dependence; *activity on node* does not. Number events so that every arrow goes from a smaller to a larger number.
+
+**Project cost:** direct cost rises when activities are shortened; indirect cost falls. The minimum of their sum is the **optimum duration**. Crash the *critical* activity with the lowest cost slope first, then check whether a new path has become critical.
 
 ## 3. Comparison to remember
 

@@ -13,6 +13,9 @@
 - [ ] Computer graphics: displays, primitives, line, circle and ellipse algorithms, filling
 - [ ] 2D transformations and viewing, clipping
 - [ ] 3D representation, surfaces, projections, visible surface detection
+- [ ] Further topics named in the official syllabus (section 2.10)
+
+Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
@@ -216,6 +219,42 @@ Translation        Scaling            Rotation (anticlockwise)
 | Scan-line | Image | |
 
 **Shading:** *flat* (one intensity for each polygon), *Gouraud* (interpolates intensities), *Phong* (interpolates **normals**, better highlights, slower). **Phong illumination:** ambient + diffuse (Lambert, N·L) + specular ((R·V)ⁿ).
+
+### 2.10 Further topics named in the official syllabus
+
+**Syntax:** usually written in **BNF** (`<exp> ::= <exp> + <term> | <term>`) or EBNF with `{ }` for repetition and `[ ]` for options. **Semantics** may be *operational*, *denotational* or *axiomatic* (Hoare triples {P} S {Q}).
+
+**Stages in translation:** *analysis* (lexical, syntactic, semantic) and *synthesis* (optimisation, code generation, linking). **Formal translation models:** regular grammars and finite automata for tokens, context-free grammars and pushdown automata for structure, attribute grammars for meaning.
+
+**Virtual computer:** the machine a programmer appears to have, made of hardware plus software layers (for example the JVM). **Programming environment:** editor, compiler, debugger, libraries, version control.
+
+**Types and objects:** a *data object* has attributes (type, size), value, location and lifetime. *Scalar* types: numeric, character, Boolean, enumeration, pointer. *Composite* types: string, array, record, union, set, file.
+
+**C++ streams and files:** `cin`, `cout`, `cerr`; `ifstream` reads, `ofstream` writes, `fstream` both. Modes: `ios::in`, `out`, `app`, `ate`, `binary`, `trunc`. `seekg/tellg` for reading, `seekp/tellp` for writing.
+
+**Multifile programs:** declarations go in a header with include guards; definitions go in source files. `extern` declares a variable defined elsewhere; a file-level `static` name is private to its file.
+
+**Event handling:** the program registers a *listener* that runs when an event such as a click occurs. Java: source object, event object, listener interface (`ActionListener`). JavaScript: `addEventListener`; events *bubble* from the inner to the outer element.
+
+**Java:** platform-independent bytecode, automatic garbage collection, single inheritance of classes with several interfaces, no explicit pointers.
+
+**Graphics input devices:** mouse, tablet, light pen, joystick, trackball, touch panel, data glove. *Logical* classes: locator, stroke, string, valuator, choice, pick. Modes: request, sample, event.
+
+**Midpoint ellipse** (radii rx, ry), first quadrant, start (0, ry):
+
+- Region 1 (|slope| < 1): p₀ = ry² − rx²·ry + rx²/4; step in x.
+- Change when 2ry²x ≥ 2rx²y.
+- Region 2: p₀ = ry²(x + ½)² + rx²(y − 1)² − rx²ry²; step in y.
+
+**Viewing pipeline (2D):** modelling coordinates, world, viewing, normalised, device. **3D:** modelling, world, viewing, projection, normalised device, viewport.
+
+**3D transformations** use 4 × 4 matrices. Rotation about z changes x and y and leaves z fixed. For an *arbitrary axis*: translate to the origin, align the axis with a coordinate axis, rotate, undo the alignment, translate back.
+
+**Quadric surfaces:** sphere x² + y² + z² = r², ellipsoid, torus (strictly a quartic, usually taught together). **Bezier and B-spline surfaces:** tensor products of curves using a grid of control points; an (m + 1) × (n + 1) grid gives degree m by n for Bezier.
+
+**Spline continuity:** C⁰ (joined), C¹ (equal first derivatives), C² (equal second derivatives). G¹ needs only the same tangent *direction*.
+
+**3D clipping:** against a view volume, a box for parallel and a frustum for perspective projection; the Cohen-Sutherland code grows to **6 bits**.
 
 ## 3. Comparison to remember
 

@@ -12,6 +12,9 @@
 - [ ] Fuzzy sets: membership, operations, relations, defuzzification
 - [ ] Genetic algorithms: encoding, operators, fitness, cycle, convergence
 - [ ] Artificial neural networks: supervised, unsupervised, reinforcement; perceptron, self-organising maps, Hopfield
+- [ ] Further topics named in the official syllabus (section 2.12)
+
+Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
@@ -180,6 +183,45 @@ Neuron: net = Σwᵢxᵢ + b, y = f(net).
 - **Overfitting:** good on training data, poor on new data. Remedies: more data, regularisation, dropout, early stopping, cross-validation.
 
 **Evaluation:** precision = TP/(TP + FP); recall = TP/(TP + FN); F1 = 2PR/(P + R); accuracy = (TP + TN)/all.
+
+### 2.12 Further topics named in the official syllabus
+
+**State space representation:** (states, initial state, operators, goal test, path cost). *Example, water jugs* of 4 and 3 litres, goal 2 litres in the larger: (0,0), (0,3), (3,0), (3,3), (4,2), (0,2), **(2,0)**: six steps.
+
+**Planning system components:** choose a rule, apply it, detect a solution, detect dead ends, repair an almost correct plan. **Linear planning** solves goals one after another (goal stack). **Non-linear planning** interleaves subgoals. **Partial-order plan:** actions, ordering constraints, *causal links* and open preconditions. A **threat** to a causal link is removed by *promotion* or *demotion*.
+
+**Handling uncertainty:** *Bayesian network example:* P(Rain) = 0.2, P(Wet|Rain) = 0.9, P(Wet|no Rain) = 0.1. P(Wet) = 0.18 + 0.08 = 0.26; P(Rain|Wet) = 0.18/0.26 = **0.69**. *Non-monotonic reasoning* lets new facts withdraw earlier conclusions; a truth maintenance system records the reasons.
+
+**Agents compared**
+
+| Object | Agent | Expert system |
+|---|---|---|
+| Runs a method when called | Decides whether to act | Advises from rules |
+| Passive | Autonomous, may be proactive | Usually no direct contact with the environment |
+| One thread of control in the simple case | Own thread of control | Normally does not cooperate socially |
+
+**Generic multi-agent system:** agents, environment, interaction protocol, organisation, directory services. FIPA platforms have an agent management system, a *directory facilitator* (yellow pages) and a message transport.
+
+**Agent message:** a *performative* (ask, tell, inform, request), sender, receiver, content, language, **ontology**. A common ontology gives the terms the same meaning for both agents. **Development tools:** JADE, Jason, NetLogo, Repast.
+
+**Semantic Web:** data with machine-readable meaning. Layers: URI, XML, **RDF** (subject, predicate, object triples), RDFS, **OWL** (ontologies), rules, proof, trust. Query language: **SPARQL**.
+
+**Fuzzy additions**
+
+- **Membership functions:** triangular (a, b, c), trapezoidal, Gaussian, sigmoid. Triangular at x between a and b: (x − a)/(b − a). *Example:* (10, 20, 40): μ(15) = **0.5**, μ(30) = (40 − 30)/20 = **0.5**.
+- **Linguistic variable:** a variable whose values are words, such as temperature = {cold, warm, hot}. *Hedges:* very, more or less.
+- **Rule:** IF temperature is high AND humidity is low THEN fan is fast. AND is min, OR is max; the *firing strength* cuts (Mamdani) the output set; the cut sets are joined by max.
+- **Implication:** Mamdani min(a, b); Zadeh max(min(a, b), 1 − a); Lukasiewicz min(1, 1 − a + b).
+- **Extension principle** carries an ordinary function over to fuzzy inputs: if several x give the same y, take the maximum membership.
+- **Fuzzy relation properties:** reflexive μ(x, x) = 1; symmetric; max-min transitive. All three: *similarity* relation.
+
+**Solving a problem with a GA:** maximise f(x) = x² for x from 0 to 31. Encode x in 5 bits. Population 01101 (13), 11000 (24), 01000 (8), 10011 (19). Fitness 169, 576, 64, 361, total 1170. Selection probability of 24: 576/1170 = **0.49**. Crossover after bit 4 of 01101 and 11000 gives 01100 (12) and **11001 (25)**, better than both parents.
+
+**Multi-layer perceptron:** input, one or more hidden layers with non-linear activation, output. **Backpropagation:** forward pass, error, backward pass, update. For an output sigmoid unit δ = (t − y)y(1 − y); for a hidden unit δ = h(1 − h)Σδw. *Momentum* smooths updates. Without non-linear activation, many layers equal a single linear layer. *Vanishing gradients* slow learning in deep sigmoid networks.
+
+**XOR with a hidden layer:** h₁ = OR(x₁, x₂), h₂ = AND(x₁, x₂), y = h₁ AND NOT h₂.
+
+**Hopfield example.** Store (1, −1, 1): w₁₂ = −1, w₁₃ = 1, w₂₃ = −1, zero diagonal. Start at (1, 1, 1) and update unit 2: net = −1 − 1 = −2, so it becomes −1 and the stored pattern is recalled.
 
 ## 3. Comparison to remember
 

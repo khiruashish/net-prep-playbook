@@ -12,6 +12,9 @@
 - [ ] Compilers: lexical analysis, top-down and bottom-up parsing, LL, LR, SLR, LALR
 - [ ] Semantic analysis: attribute grammars, SDT; run-time systems: storage, activation records
 - [ ] Intermediate code: three-address code, DAG; code generation and optimisation: loops, local and global, register allocation
+- [ ] Further topics named in the official syllabus (section 2.10)
+
+Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
@@ -172,6 +175,60 @@ Dangling else: shift-reduce conflict; normally solved by *shift*.
 | Live variables, very busy expressions | Backward |
 
 **Register allocation:** graph colouring of the interference graph; *spill* to memory when registers run out.
+
+### 2.10 Further topics named in the official syllabus
+
+**Regular grammars:** right-linear (A → aB) or left-linear (A → Ba), but *mixing* both kinds may generate a non-regular language.
+
+**Equivalence of PDA and CFG:** any CFG becomes a one-state NPDA that expands variables and matches terminals; any NPDA becomes a CFG with variables [q, X, p].
+
+**Constructing a Turing machine for aⁿbⁿ:** change the leftmost a to X, move right to the first b, change it to Y, move left to the X, repeat. Accept when only X and Y remain. It takes O(n²) steps on one tape.
+
+**Universal Turing machine:** takes the description of a machine M and an input w, and simulates M on w. It is the idea behind the stored-program computer.
+
+**Classifying complexity:** *tractable* problems are in P. P ⊆ NP ⊆ PSPACE ⊆ EXPTIME, and P ≠ EXPTIME. **Savitch:** NSPACE(f) ⊆ DSPACE(f²), so PSPACE = NPSPACE. *Intractable* is not *undecidable*: an intractable problem can be solved, but not efficiently.
+
+**Precedence and associativity:** a grammar gives higher precedence to operators *lower* in the tree. Left recursion gives left associativity, right recursion right associativity.
+
+```text
+E -> E + T | T        (+ left associative, lowest)
+T -> T * F | F        (* left associative)
+F -> G ^ F | G        (^ right associative, highest)
+G -> ( E ) | id
+```
+
+**Recursive descent:** one procedure for each non-terminal. *Predictive* parsing is recursive descent without backtracking; the table-driven form uses a stack and an LL(1) table.
+
+**Filling the LL(1) table:** for A → α, put the rule in M[A, a] for every a in FIRST(α). If α can give ε, also in M[A, b] for every b in FOLLOW(A). Two entries in one cell: the grammar is not LL(1).
+
+**Dependency graph:** nodes are attributes, edges show which must be computed first. An evaluation order is a *topological sort*; a cycle makes evaluation impossible.
+
+**Type checking:** *static* or *dynamic*. A type expression may use array, pointer, record, product and function constructors. Type systems may allow coercion, overloading and polymorphism.
+
+**Activation tree:** nodes are procedure calls; control flow is a depth-first walk. The live activations at any time form a path from the root, which is the run-time stack.
+
+**Symbol table:** linear list, binary search tree or hash table; nested scopes use a stack of tables.
+
+**Translating control flow:** Boolean expressions use *short-circuit* jumps. **Backpatching** fills in jump targets later by keeping lists (`truelist`, `falselist`, `nextlist`), so one pass is sufficient.
+
+```text
+if (a < b) x = 1; else x = 2;
+
+100: if a < b goto 102
+101: goto 104
+102: x = 1
+103: goto 105
+104: x = 2
+105:
+```
+
+**Array reference:** A[i] with lower bound low and width w: base + (i − low) × w = i × w + (base − low × w). The bracket can be computed at compile time.
+
+**Flow graph and loops:** node d *dominates* n if each path from the entry to n passes d. A **back edge** n → d where d dominates n defines a *natural loop*.
+
+**Instruction scheduling:** reorder instructions to avoid pipeline stalls without breaking dependencies; *list scheduling* works within a block, *software pipelining* overlaps loop iterations.
+
+**Peephole examples:** remove a load just after a store of the same value, remove jumps to jumps, drop x = x + 0 and x = x * 1.
 
 ## 3. Comparison to remember
 

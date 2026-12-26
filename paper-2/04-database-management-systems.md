@@ -14,6 +14,9 @@
 - [ ] Enhanced models: temporal, multimedia, deductive, XML, mobile, GIS, genome, distributed
 - [ ] Data warehousing and data mining
 - [ ] Big data systems: characteristics, HDFS, MapReduce, Hadoop, YARN, NoSQL
+- [ ] Further topics named in the official syllabus (section 2.15)
+
+Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
@@ -289,6 +292,42 @@ n dimensions without hierarchies: **2ⁿ** cuboids.
 | Graph | Neo4j |
 
 **CAP theorem:** when a network **partition** occurs, a distributed system must choose between consistency and availability. **BASE:** basically available, soft state, eventual consistency.
+
+### 2.15 Further topics named in the official syllabus
+
+**Update operations and violations:** *insert* can violate domain, key, entity and referential integrity. *Delete* can violate only referential integrity. *Update* of a primary key acts like a delete plus an insert.
+
+**Languages and interfaces:** DDL, storage definition, view definition and DML. *Procedural* DML says how; *declarative* DML (SQL) says what.
+
+**Stored procedures and functions:** named code kept in the database. A function returns a value and can be used in an expression; a procedure is called and may return through OUT parameters. A trigger is started by an event, not by a call.
+
+**SQL injection:** user text becomes part of a command, such as `' OR '1'='1`. Defences: parameterised queries first, then input validation and least privilege.
+
+**Concept hierarchy:** levels of detail, such as day < month < quarter < year or city < state < country. Roll-up climbs it, drill-down descends.
+
+**More mining methods**
+
+| Method | Idea |
+|---|---|
+| **Support vector machine** | Finds the separating hyperplane with the **maximum margin**. The nearest points are *support vectors*. *Kernels* handle data that are not linearly separable |
+| **k-nearest neighbour** | "Lazy" learner: assigns the majority class of the k closest points. Small k is sensitive to noise; scale the features |
+| **Hidden Markov model** | Hidden states produce visible symbols. Parameters: transition, emission, initial probabilities. *Forward* algorithm: probability of a sequence; **Viterbi**: most likely state path; **Baum-Welch**: learning |
+| **Regression** | Predicts a number. Least squares line y = a + bx; *logistic* regression is for classes |
+| **Summarisation** | Compact description: averages, reports |
+| **Dependency modelling** | Finds dependencies among variables, for example a Bayesian network |
+| **Link analysis** | Uses links among items: **PageRank**, HITS (hubs and authorities) |
+| **Sequence analysis** | Ordered patterns: "phone, then case, then charger" (GSP, PrefixSpan) |
+| **Social network analysis** | *Degree*, *closeness* and *betweenness* centrality; communities |
+
+*k-NN example.* The three nearest neighbours of a point have classes A, B, A. With k = 3 it is **A**.
+
+**Types of big data:** structured (tables), semi-structured (JSON, XML, logs), unstructured (text, images, video). **Architecture:** sources, ingestion, storage, processing (*batch* or *stream*), analysis, presentation. The *Lambda* architecture has batch, speed and serving layers; *Kappa* uses streams only.
+
+**MapReduce word count:** map sends (word, 1) for every word; shuffle groups equal words; reduce adds them. A *combiner* does a local reduce to save network traffic.
+
+**NoSQL practice:** design tables by the *queries* expected, denormalise, and avoid joins. **Indexing:** partition key (which node), sort/clustering key (order within a partition), secondary index. Many stores use **LSM trees** (fast writes) with *Bloom filters* (may give a false positive, never a false negative). **Sharding** splits data by range or hash; *consistent hashing* moves few keys when a node joins. **In the cloud:** managed services such as DynamoDB, Bigtable, Cosmos DB.
+
+**Quorum:** with N replicas, reads see the latest write if **R + W > N**. Example: N = 3, W = 2, R = 2 works, since 4 > 3.
 
 ## 3. Comparison to remember
 
