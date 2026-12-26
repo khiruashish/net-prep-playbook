@@ -8,7 +8,7 @@
 
 The line beside each number only reminds you of the topic. The full question and options are in the official PDF.
 
-> **These are my worked answers, not the official key.** The official July 2018 key could not be opened when this page was written (26 December 2026). Answers marked "Check this one", "Disputed", "Judgement" or "Faulty" need extra care.
+> **These are my worked answers, not the official key.** I found no official July 2018 key that could be opened when this page was written (26 December 2026). Answers marked "Check this one", "Disputed", "Judgement" or "Faulty" need extra care.
 
 ## Questions and answers
 

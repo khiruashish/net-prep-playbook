@@ -9,8 +9,8 @@ Use a real paper as a test: open the official PDF, write your answers, then chec
 | Session | Paper 1 | Paper 2 Computer Science | Explained answers |
 |---|---|---|---|
 | July 2018 | [Set P](https://www.ugcnetonline.in/question_papers/July%202018/Paper%20I/08072018/J%2000018%20Paper%20I%20Set%20P.pdf) | [Paper 2](https://www.ugcnetonline.in/question_papers/July%202018/Paper%20II/08072018/J%2008718%20Paper%20II%20Computer%20Science.pdf) | [Paper 1](july-2018-paper-1.md), [Paper 2](july-2018-paper-2.md) |
-| November 2017 | [Set AAAA](https://www.ugcnetonline.in/question_papers/Nov%202017/Paper%20I/N%2000017%20Paper%20I%20Set%20AAAA.pdf) | [Paper 2](https://www.ugcnetonline.in/question_papers/Nov%202017/Paper%20II/N%2008717%20Paper%20II%20Computer%20Science.pdf) (the Paper 3 link on the UGC site is broken) | Not written yet |
-| December 2016 (held January 2017) | [Set W](https://www.ugcnetonline.in/question_papers/Jan%202017/Paper%20I/JA-0017_P1_Set-W.pdf) | [Paper 2](https://www.ugcnetonline.in/question_papers/Jan%202017/Paper%20II/JA-087-17-II.pdf), [Paper 3](https://www.ugcnetonline.in/question_papers/Jan%202017/Paper%20III/JA-087-17-III.pdf) | Not written yet |
+| November 2017 | [Set AAAA](https://www.ugcnetonline.in/question_papers/Nov%202017/Paper%20I/N%2000017%20Paper%20I%20Set%20AAAA.pdf) | [Paper 2](https://www.ugcnetonline.in/question_papers/Nov%202017/Paper%20II/N%2008717%20Paper%20II%20Computer%20Science.pdf) (the Paper 3 link on the UGC site is broken) | [Paper 1](november-2017-paper-1.md), [Paper 2](november-2017-paper-2.md) |
+| December 2016 (held January 2017) | [Set W](https://www.ugcnetonline.in/question_papers/Jan%202017/Paper%20I/JA-0017_P1_Set-W.pdf) | [Paper 2](https://www.ugcnetonline.in/question_papers/Jan%202017/Paper%20II/JA-087-17-II.pdf), [Paper 3](https://www.ugcnetonline.in/question_papers/Jan%202017/Paper%20III/JA-087-17-III.pdf) | [Paper 1](december-2016-paper-1.md), [Paper 2](december-2016-paper-2.md), [Paper 3](december-2016-paper-3.md) |
 
 Until 2017 the exam had three papers. Papers 2 and 3 were both on the subject. The present two-paper pattern began in July 2018, and the present syllabus in 2019.
 

@@ -33,3 +33,8 @@
   - [All sessions](/previous-papers/README.md)
   - [July 2018, Paper 1](/previous-papers/july-2018-paper-1.md)
   - [July 2018, Paper 2](/previous-papers/july-2018-paper-2.md)
+  - [Nov 2017, Paper 1](/previous-papers/november-2017-paper-1.md)
+  - [Nov 2017, Paper 2](/previous-papers/november-2017-paper-2.md)
+  - [Dec 2016, Paper 1](/previous-papers/december-2016-paper-1.md)
+  - [Dec 2016, Paper 2](/previous-papers/december-2016-paper-2.md)
+  - [Dec 2016, Paper 3](/previous-papers/december-2016-paper-3.md)
