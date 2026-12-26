@@ -156,20 +156,20 @@ Governments use data to plan, target benefits, monitor programmes and publish re
 
 Original NET-style questions. Try all 25 in 30 minutes before opening the key.
 
-**Q1.** **Table B (Q1 to Q6): sales of a bookshop in thousands of rupees**<br>
-<br><br>
-| Year | Textbooks | Novels | Stationery |<br>
-|---|---|---|---|<br>
-| 2022 | 120 | 80 | 50 |<br>
-| 2023 | 150 | 60 | 40 |<br>
-| 2024 | 180 | 90 | 80 |<br>
-<br><br>
+**Q1.** **Table B (Q1 to Q6): sales of a bookshop in thousands of rupees**
+
+| Year | Textbooks | Novels | Stationery |
+|---|---|---|---|
+| 2022 | 120 | 80 | 50 |
+| 2023 | 150 | 60 | 40 |
+| 2024 | 180 | 90 | 80 |
+
 What were the total sales in 2023?
 
 - (A) ₹250
-- (B) ₹2,50,000
-- (C) ₹3,50,000
-- (D) ₹2,10,000
+- (B) ₹2,10,000
+- (C) ₹2,50,000
+- (D) ₹3,50,000
 
 **Q2.** (Table B) By what percentage did textbook sales rise from 2022 to 2024?
 
@@ -348,7 +348,7 @@ a. Share of a whole, b. Relation of two variables, c. Regional values, d. Parts 
 <details>
 <summary>Show answers</summary>
 
-1. **(B)** 150+60+40 = 250 thousand rupees. Writing ₹250 ignores the unit.
+1. **(C)** 150+60+40 = 250 thousand rupees. Writing ₹250 ignores the unit.
 2. **(B)** 60/120 = 50%. Dividing by the new value 180 gives the wrong 33.3%.
 3. **(D)** 80/250 = 32%. The figure 80 is an amount, not a share.
 4. **(A)** Stationery doubled (100%). Novels rose 50% and textbooks 20%.
