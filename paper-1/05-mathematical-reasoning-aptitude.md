@@ -74,6 +74,20 @@ Total = average × number. When a person joins or leaves, work with **totals**.
 - Opposite directions: add speeds. Same direction: subtract.
 - If A finishes a work in a days, A does 1/a per day. Add rates, not days.
 
+### 2.9 Squares of two-digit numbers
+
+Pick a round base close to the number, and let d be the gap.
+
+| Number | Method | Example |
+|---|---|---|
+| 11 to 19 | Base 10: (n + d) × 10 + d² | 13² = 16 × 10 + 9 = **169** |
+| 30 to 70 | Base 50: (25 ± d), then d² in two digits | 52² = 27, 04 = **2704** |
+| 80 to 120 | Base 100: (n ± d), then d² in two digits | 97² = 94, 09 = **9409** |
+| Ends in 5 | Tens digit × next number, then 25 | 75² = 7 × 8, 25 = **5625** |
+| Any other | Nearest ten as the base | 73² = 76 × 70 + 9 = **5329** |
+
+Full method, tables and practice: [Math tricks: squares](../math-tricks/01-squares.md).
+
 ## 3. Comparison to remember
 
 | Simple interest | Compound interest | True discount | Banker's discount |
@@ -137,6 +151,7 @@ Banker's discount is always greater than true discount (for a positive rate and 
 - A price rise of 25% needs a **20%** cut to return, not 25%. In general, cut = R/(100 + R) × 100.
 - "Four times as many" and "four times more" may be used differently; follow the options.
 - Mixing metres with km/h.
+- Writing d² as one digit in the base 50 or 100 method. 52² is 27, **04** = 2704, not 274.
 
 ## 7. Memory aids
 
@@ -152,6 +167,7 @@ Banker's discount is always greater than true discount (for a positive rate and 
 - CI − SI for 2 years: P(R/100)².
 - TD on present worth, BD on face value.
 - Squares to 25 and cubes to 12 save time.
+- Squares near 50: 25 ± d, then d². Near 100: n ± d, then d². See 2.9.
 
 ## 9. Practice MCQs
 

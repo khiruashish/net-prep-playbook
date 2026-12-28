@@ -72,6 +72,12 @@ For an Assistant Professor post you need **Category 1 or 2**.
 | 9 | [Data Communication and Computer Networks](paper-2/09-data-communication-networks.md) |
 | 10 | [Artificial Intelligence](paper-2/10-artificial-intelligence.md) |
 
+## Math tricks
+
+| Topic | Notes |
+|---|---|
+| [Squares](math-tricks/01-squares.md) | Shortcuts for two- and three-digit numbers, with 20 practice questions |
+
 ## Revision and tests
 
 | File | Use |
