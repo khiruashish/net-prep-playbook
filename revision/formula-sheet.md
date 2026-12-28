@@ -24,6 +24,9 @@
 | Work together | ab/(a + b) |
 | Price rise R%, cut needed | R/(100 + R) × 100 |
 | Percentage change | (new − old)/old × 100 |
+| Square near 50 | (50 ± d)² = (25 ± d) × 100 + d² |
+| Square near 100 | (100 ± d)² = (100 ± 2d) × 100 + d² |
+| Square, any base B | (B ± d)² = B(B ± 2d) + d² |
 | Pie angle | % × 3.6° |
 | Mode (approx.) | 3 median − 2 mean |
 | GER | enrolled/population of the age group × 100 |
