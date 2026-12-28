@@ -3,12 +3,17 @@
 - [Progress tracker](/progress-tracker.md)
 - **Syllabus**
   - [Syllabus overview](/syllabus/README.md)
+  - [Detailed notes status](/syllabus/detailed-notes.md)
   - **Paper 1**
     - [1. Teaching Aptitude](/paper-1/01-teaching-aptitude.md)
     - [2. Research Aptitude](/paper-1/02-research-aptitude.md)
     - [3. Comprehension](/paper-1/03-comprehension.md)
     - [4. Communication](/paper-1/04-communication.md)
     - [5. Mathematical Reasoning and Aptitude](/paper-1/05-mathematical-reasoning-aptitude.md)
+      - [Reasoning, series and codes](/paper-1/unit-05/01-reasoning-series-codes.md)
+      - [Ratio, percentage and money](/paper-1/unit-05/02-ratio-percentage-money.md)
+      - [Time, distance and work](/paper-1/unit-05/03-time-distance-work.md)
+      - [Math tricks: squares](/paper-1/unit-05/04-squares.md)
     - [6. Logical Reasoning](/paper-1/06-logical-reasoning.md)
     - [7. Data Interpretation](/paper-1/07-data-interpretation.md)
     - [8. Information and Communication Technology](/paper-1/08-ict.md)
@@ -16,6 +21,13 @@
     - [10. Higher Education System](/paper-1/10-higher-education-system.md)
   - **Paper 2: Computer Science**
     - [1. Discrete Structures and Optimization](/paper-2/01-discrete-structures-optimization.md)
+      - [Mathematical logic](/paper-2/unit-01/01-mathematical-logic.md)
+      - [Sets and relations](/paper-2/unit-01/02-sets-and-relations.md)
+      - [Counting and probability](/paper-2/unit-01/03-counting-induction-probability.md)
+      - [Group theory](/paper-2/unit-01/04-group-theory.md)
+      - [Graph theory](/paper-2/unit-01/05-graph-theory.md)
+      - [Boolean algebra](/paper-2/unit-01/06-boolean-algebra.md)
+      - [Optimization](/paper-2/unit-01/07-optimization.md)
     - [2. Computer System Architecture](/paper-2/02-computer-system-architecture.md)
     - [3. Programming Languages and Computer Graphics](/paper-2/03-programming-languages-graphics.md)
     - [4. Database Management Systems](/paper-2/04-database-management-systems.md)
@@ -25,8 +37,6 @@
     - [8. Theory of Computation and Compilers](/paper-2/08-theory-of-computation-compilers.md)
     - [9. Data Communication and Computer Networks](/paper-2/09-data-communication-networks.md)
     - [10. Artificial Intelligence](/paper-2/10-artificial-intelligence.md)
-- **Math tricks**
-  - [Squares](/math-tricks/01-squares.md)
 - **Revision**
   - [Formula sheet](/revision/formula-sheet.md)
   - [Important facts](/revision/important-facts.md)

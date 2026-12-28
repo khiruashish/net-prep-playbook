@@ -13,6 +13,13 @@ Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. I
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [Reasoning, series and codes](unit-05/01-reasoning-series-codes.md)
+- [Ratio, percentage and money](unit-05/02-ratio-percentage-money.md)
+- [Time, distance and work](unit-05/03-time-distance-work.md)
+- [Math tricks: squares](unit-05/04-squares.md)
+
 ### 2.1 Types of reasoning
 
 - **Deductive:** from a general rule to a certain conclusion.
@@ -86,7 +93,7 @@ Pick a round base close to the number, and let d be the gap.
 | Ends in 5 | Tens digit × next number, then 25 | 75² = 7 × 8, 25 = **5625** |
 | Any other | Nearest ten as the base | 73² = 76 × 70 + 9 = **5329** |
 
-Full method, tables and practice: [Math tricks: squares](../math-tricks/01-squares.md).
+Full method, tables and practice: [Math tricks: squares](unit-05/04-squares.md).
 
 ## 3. Comparison to remember
 

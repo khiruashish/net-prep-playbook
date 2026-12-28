@@ -17,6 +17,16 @@ Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [Mathematical logic](unit-01/01-mathematical-logic.md)
+- [Sets and relations](unit-01/02-sets-and-relations.md)
+- [Counting and probability](unit-01/03-counting-induction-probability.md)
+- [Group theory](unit-01/04-group-theory.md)
+- [Graph theory](unit-01/05-graph-theory.md)
+- [Boolean algebra](unit-01/06-boolean-algebra.md)
+- [Optimization](unit-01/07-optimization.md)
+
 ### 2.1 Propositional logic
 
 A **proposition** is a statement that is either true or false.

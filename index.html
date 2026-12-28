@@ -12,6 +12,11 @@
   .markdown-section { max-width: 860px; }
   .markdown-section table { display: block; overflow-x: auto; }
   .markdown-section pre { overflow-x: auto; }
+  /* Show the detailed pages of a unit only while that unit is open. */
+  .sidebar-nav > ul > li > ul > li > ul > li > ul:not(.app-sub-sidebar) { display: none; }
+  .sidebar-nav > ul > li > ul > li > ul > li.active > ul:not(.app-sub-sidebar),
+  .sidebar-nav > ul > li > ul > li > ul > li:has(li.active) > ul:not(.app-sub-sidebar) { display: block; }
+  .markdown-section img { max-width: 100%; }
   .markdown-section .mermaid { text-align: center; overflow-x: auto; }
 </style>
 </head>
@@ -19,6 +24,10 @@
 <div id="app">Loading the notes…</div>
 <noscript>This site needs JavaScript. You can also read the notes at https://github.com/khiruashish/net-prep-playbook.</noscript>
 <script>
+  // The squares page moved into Paper 1, Unit 5. Keep the old link working.
+  if (location.hash.indexOf('#/math-tricks/01-squares') === 0) {
+    location.replace('#/paper-1/unit-05/04-squares');
+  }
   // The diagram library is large, so load it only when a page has a diagram.
   var mermaidReady;
   function loadMermaid() {

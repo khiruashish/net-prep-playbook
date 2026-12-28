@@ -44,7 +44,7 @@ For an Assistant Professor post you need **Category 1 or 2**.
 
 ## Syllabus
 
-All 20 units and their topics on one page: [syllabus overview](syllabus/README.md).
+All 20 units and their topics on one page: [syllabus overview](syllabus/README.md). Longer notes with diagrams are being added unit by unit: [detailed notes status](syllabus/detailed-notes.md).
 
 ### Paper 1
 
@@ -75,12 +75,6 @@ All 20 units and their topics on one page: [syllabus overview](syllabus/README.m
 | 8 | [Theory of Computation and Compilers](paper-2/08-theory-of-computation-compilers.md) |
 | 9 | [Data Communication and Computer Networks](paper-2/09-data-communication-networks.md) |
 | 10 | [Artificial Intelligence](paper-2/10-artificial-intelligence.md) |
-
-## Math tricks
-
-| Topic | Notes |
-|---|---|
-| [Squares](math-tricks/01-squares.md) | Shortcuts for two- and three-digit numbers, with 20 practice questions |
 
 ## Revision and tests
 
