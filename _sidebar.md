@@ -23,6 +23,8 @@
   - [8. Theory of Computation and Compilers](/paper-2/08-theory-of-computation-compilers.md)
   - [9. Data Communication and Computer Networks](/paper-2/09-data-communication-networks.md)
   - [10. Artificial Intelligence](/paper-2/10-artificial-intelligence.md)
+- **Math tricks**
+  - [Squares](/math-tricks/01-squares.md)
 - **Revision**
   - [Formula sheet](/revision/formula-sheet.md)
   - [Important facts](/revision/important-facts.md)

@@ -76,11 +76,7 @@ Total = average × number. When a person joins or leaves, work with **totals**.
 
 ### 2.9 Squares of two-digit numbers
 
-**One rule covers every number.** Pick a round base close to n. Let d be the gap between them.
-
-> **n² = (n moved away from the base by d) × base + d²**
-
-It works because (B ± d)² = B(B ± 2d) + d², and B ± 2d is n moved by d once more.
+Pick a round base close to the number, and let d be the gap.
 
 | Number | Method | Example |
 |---|---|---|
@@ -90,59 +86,7 @@ It works because (B ± d)² = B(B ± 2d) + d², and B ± 2d is n moved by d once
 | Ends in 5 | Tens digit × next number, then 25 | 75² = 7 × 8, 25 = **5625** |
 | Any other | Nearest ten as the base | 73² = 76 × 70 + 9 = **5329** |
 
-**Base 50 (30 to 70).** Above 50, add the gap to 25. Below 50, subtract it from 25. This is because (50 ± d)² = (25 ± d) × 100 + d².
-
-| Above 50 | 25 + d | d² | Square | Below 50 | 25 − d | d² | Square |
-|---|---|---|---|---|---|---|---|
-| 51 | 26 | 01 | **2601** | 49 | 24 | 01 | **2401** |
-| 52 | 27 | 04 | **2704** | 48 | 23 | 04 | **2304** |
-| 53 | 28 | 09 | **2809** | 47 | 22 | 09 | **2209** |
-| 54 | 29 | 16 | **2916** | 46 | 21 | 16 | **2116** |
-| 55 | 30 | 25 | **3025** | 45 | 20 | 25 | **2025** |
-| 56 | 31 | 36 | **3136** | 44 | 19 | 36 | **1936** |
-| 57 | 32 | 49 | **3249** | 43 | 18 | 49 | **1849** |
-| 58 | 33 | 64 | **3364** | 42 | 17 | 64 | **1764** |
-| 59 | 34 | 81 | **3481** | 41 | 16 | 81 | **1681** |
-
-**Carry when d is 10 or more.** Only two digits of d² stay on the right; the rest is added to the left.
-
-- 62²: d = 12, left 25 + 12 = 37, d² = 144. Carry 1: 38, 44 = **3844**.
-- 38²: d = 12, left 25 − 12 = 13, d² = 144. Carry 1: 14, 44 = **1444**.
-
-**Base 100 (80 to 120).** Move the number itself, not 25.
-
-- 88²: d = 12, left 88 − 12 = 76, d² = 144. Carry 1: 77, 44 = **7744**.
-- 104²: d = 4, left 104 + 4 = 108, d² = 16: **10816**.
-
-**Nearest ten (all remaining numbers).** Move one copy to the ten and the other the opposite way.
-
-- 23² = 20 × 26 + 3² = 520 + 9 = **529**.
-- 27² = 30 × 24 + 3² = 720 + 9 = **729**.
-- 84² = 80 × 88 + 4² = 7040 + 16 = **7056**.
-
-**Next to a known square.** Add n and n + 1: 71² = 70² + 70 + 71 = 4900 + 141 = **5041**.
-
-**Three-digit numbers use the same rule.**
-
-- 205² = 210 × 200 + 25 = **42025**.
-- 298² = 296 × 300 + 4 = **88804**.
-- 115² = 11 × 12, then 25 = **13225**.
-
-**Quick check on options.** A perfect square never ends in 2, 3, 7 or 8.
-
-**Table for self-testing** (row = tens digit, column = units digit):
-
-| | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| **1_** | 100 | 121 | 144 | 169 | 196 | 225 | 256 | 289 | 324 | 361 |
-| **2_** | 400 | 441 | 484 | 529 | 576 | 625 | 676 | 729 | 784 | 841 |
-| **3_** | 900 | 961 | 1024 | 1089 | 1156 | 1225 | 1296 | 1369 | 1444 | 1521 |
-| **4_** | 1600 | 1681 | 1764 | 1849 | 1936 | 2025 | 2116 | 2209 | 2304 | 2401 |
-| **5_** | 2500 | 2601 | 2704 | 2809 | 2916 | 3025 | 3136 | 3249 | 3364 | 3481 |
-| **6_** | 3600 | 3721 | 3844 | 3969 | 4096 | 4225 | 4356 | 4489 | 4624 | 4761 |
-| **7_** | 4900 | 5041 | 5184 | 5329 | 5476 | 5625 | 5776 | 5929 | 6084 | 6241 |
-| **8_** | 6400 | 6561 | 6724 | 6889 | 7056 | 7225 | 7396 | 7569 | 7744 | 7921 |
-| **9_** | 8100 | 8281 | 8464 | 8649 | 8836 | 9025 | 9216 | 9409 | 9604 | 9801 |
+Full method, tables and practice: [Math tricks: squares](../math-tricks/01-squares.md).
 
 ## 3. Comparison to remember
 

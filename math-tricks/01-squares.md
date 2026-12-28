@@ -1,0 +1,151 @@
+# Math tricks: squares
+
+[Back to index](../README.md)
+
+Fast ways to square a number without long multiplication. They help in number series, data interpretation and compound interest questions. Syllabus notes: [Paper 1, Unit 5](../paper-1/05-mathematical-reasoning-aptitude.md).
+
+## The one rule
+
+Pick a round base close to n. Let d be the gap between them.
+
+> **n² = (n moved away from the base by d) × base + d²**
+
+It works because (B ± d)² = B(B ± 2d) + d², and B ± 2d is n moved by d once more.
+
+## Which method to use
+
+| Number | Method | Example |
+|---|---|---|
+| 11 to 19 | Base 10: (n + d) × 10 + d² | 13² = 16 × 10 + 9 = **169** |
+| 30 to 70 | Base 50: (25 ± d), then d² in two digits | 52² = 27, 04 = **2704** |
+| 80 to 120 | Base 100: (n ± d), then d² in two digits | 97² = 94, 09 = **9409** |
+| Ends in 5 | Tens digit × next number, then 25 | 75² = 7 × 8, 25 = **5625** |
+| Any other | Nearest ten as the base | 73² = 76 × 70 + 9 = **5329** |
+
+## Base 50: numbers from 30 to 70
+
+Above 50, add the gap to 25. Below 50, subtract it from 25. This is because (50 ± d)² = (25 ± d) × 100 + d².
+
+| Above 50 | 25 + d | d² | Square | Below 50 | 25 − d | d² | Square |
+|---|---|---|---|---|---|---|---|
+| 51 | 26 | 01 | **2601** | 49 | 24 | 01 | **2401** |
+| 52 | 27 | 04 | **2704** | 48 | 23 | 04 | **2304** |
+| 53 | 28 | 09 | **2809** | 47 | 22 | 09 | **2209** |
+| 54 | 29 | 16 | **2916** | 46 | 21 | 16 | **2116** |
+| 55 | 30 | 25 | **3025** | 45 | 20 | 25 | **2025** |
+| 56 | 31 | 36 | **3136** | 44 | 19 | 36 | **1936** |
+| 57 | 32 | 49 | **3249** | 43 | 18 | 49 | **1849** |
+| 58 | 33 | 64 | **3364** | 42 | 17 | 64 | **1764** |
+| 59 | 34 | 81 | **3481** | 41 | 16 | 81 | **1681** |
+
+### Carry when d is 10 or more
+
+Only two digits of d² stay on the right; the rest is added to the left.
+
+- 62²: d = 12, left 25 + 12 = 37, d² = 144. Carry 1: 38, 44 = **3844**.
+- 38²: d = 12, left 25 − 12 = 13, d² = 144. Carry 1: 14, 44 = **1444**.
+
+## Base 100: numbers from 80 to 120
+
+Move the number itself, not 25.
+
+- 88²: d = 12, left 88 − 12 = 76, d² = 144. Carry 1: 77, 44 = **7744**.
+- 104²: d = 4, left 104 + 4 = 108, d² = 16: **10816**.
+
+## Numbers ending in 5
+
+Multiply the tens digit by the next number, then write 25.
+
+- 35²: 3 × 4 = 12, then 25 = **1225**.
+- 85²: 8 × 9 = 72, then 25 = **7225**.
+
+## Nearest ten: all other numbers
+
+Move one copy to the ten and the other the opposite way.
+
+- 23² = 20 × 26 + 3² = 520 + 9 = **529**.
+- 27² = 30 × 24 + 3² = 720 + 9 = **729**.
+- 84² = 80 × 88 + 4² = 7040 + 16 = **7056**.
+
+## Next to a known square
+
+Add n and n + 1: 71² = 70² + 70 + 71 = 4900 + 141 = **5041**.
+
+## Three-digit numbers
+
+The same rule works.
+
+- 205² = 210 × 200 + 25 = **42025**.
+- 298² = 296 × 300 + 4 = **88804**.
+- 115² = 11 × 12, then 25 = **13225**.
+
+## Quick check on options
+
+A perfect square never ends in 2, 3, 7 or 8.
+
+## Table of squares, 10 to 99
+
+The row is the tens digit and the column is the units digit.
+
+| | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **1_** | 100 | 121 | 144 | 169 | 196 | 225 | 256 | 289 | 324 | 361 |
+| **2_** | 400 | 441 | 484 | 529 | 576 | 625 | 676 | 729 | 784 | 841 |
+| **3_** | 900 | 961 | 1024 | 1089 | 1156 | 1225 | 1296 | 1369 | 1444 | 1521 |
+| **4_** | 1600 | 1681 | 1764 | 1849 | 1936 | 2025 | 2116 | 2209 | 2304 | 2401 |
+| **5_** | 2500 | 2601 | 2704 | 2809 | 2916 | 3025 | 3136 | 3249 | 3364 | 3481 |
+| **6_** | 3600 | 3721 | 3844 | 3969 | 4096 | 4225 | 4356 | 4489 | 4624 | 4761 |
+| **7_** | 4900 | 5041 | 5184 | 5329 | 5476 | 5625 | 5776 | 5929 | 6084 | 6241 |
+| **8_** | 6400 | 6561 | 6724 | 6889 | 7056 | 7225 | 7396 | 7569 | 7744 | 7921 |
+| **9_** | 8100 | 8281 | 8464 | 8649 | 8836 | 9025 | 9216 | 9409 | 9604 | 9801 |
+
+## Practice
+
+Find each square in your head. Aim for all 20 in 5 minutes, then open the answers.
+
+1. 53²
+2. 46²
+3. 58²
+4. 42²
+5. 61²
+6. 37²
+7. 66²
+8. 33²
+9. 96²
+10. 91²
+11. 89²
+12. 107²
+13. 113²
+14. 45²
+15. 95²
+16. 72²
+17. 28²
+18. 81²
+19. 195²
+20. 304²
+
+<details>
+<summary>Show answers</summary>
+
+1. **2809** (25 + 3 = 28, then 09)
+2. **2116** (25 − 4 = 21, then 16)
+3. **3364** (25 + 8 = 33, then 64)
+4. **1764** (25 − 8 = 17, then 64)
+5. **3721** (25 + 11 = 36, then 121; carry 1)
+6. **1369** (25 − 13 = 12, then 169; carry 1)
+7. **4356** (25 + 16 = 41, then 256; carry 2)
+8. **1089** (25 − 17 = 8, then 289; carry 2)
+9. **9216** (96 − 4 = 92, then 16)
+10. **8281** (91 − 9 = 82, then 81)
+11. **7921** (89 − 11 = 78, then 121; carry 1)
+12. **11449** (107 + 7 = 114, then 49)
+13. **12769** (113 + 13 = 126, then 169; carry 1)
+14. **2025** (4 × 5 = 20, then 25)
+15. **9025** (9 × 10 = 90, then 25)
+16. **5184** (70 × 74 + 4)
+17. **784** (30 × 26 + 4)
+18. **6561** (6400 + 80 + 81)
+19. **38025** (19 × 20 = 380, then 25)
+20. **92416** (300 × 308 + 16)
+
+</details>
