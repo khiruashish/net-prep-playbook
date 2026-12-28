@@ -42,7 +42,11 @@ For an Assistant Professor post you need **Category 1 or 2**.
 
 > **Source:** NTA, [Information Bulletin, UGC-NET December 2026](https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/10/20261016860019603.pdf), chapters 1 to 3 and 11, read on 26 December 2026. Rules can change for the next session, so read the new bulletin on [ugcnet.nta.nic.in](https://ugcnet.nta.nic.in/) before you apply.
 
-## Paper 1
+## Syllabus
+
+All 20 units and their topics on one page: [syllabus overview](syllabus/README.md).
+
+### Paper 1
 
 | Unit | Notes |
 |---|---|
@@ -57,7 +61,7 @@ For an Assistant Professor post you need **Category 1 or 2**.
 | 9 | [People, Development and Environment](paper-1/09-people-development-environment.md) |
 | 10 | [Higher Education System](paper-1/10-higher-education-system.md) |
 
-## Paper 2: Computer Science
+### Paper 2: Computer Science
 
 | Unit | Notes |
 |---|---|
