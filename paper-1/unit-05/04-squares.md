@@ -1,8 +1,8 @@
 # Math tricks: squares
 
-[Back to index](../README.md)
+[Back to Unit 5](../05-mathematical-reasoning-aptitude.md)
 
-Fast ways to square a number without long multiplication. They help in number series, data interpretation and compound interest questions. Syllabus notes: [Paper 1, Unit 5](../paper-1/05-mathematical-reasoning-aptitude.md).
+Fast ways to square a number without long multiplication. They help in number series, data interpretation and compound interest questions.
 
 ## The one rule
 
