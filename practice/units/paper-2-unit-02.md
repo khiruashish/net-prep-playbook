@@ -1,0 +1,1105 @@
+# Paper 2, Unit 2: questions on Computer System Architecture
+
+[All question sets](../README.md) · [Lessons for this unit](../../beginner/unit-02.md)
+
+56 questions in the order of the syllabus. They are original practice questions, **not** previous-year questions. Choose your answer first, then open the solution.
+
+**Topics**
+
+- 1. Logic gates and Boolean algebra: Q1 to Q4
+- 2. K-maps and combinational circuits: Q5 to Q8
+- 3. Flip-flops and sequential circuits: Q9 to Q12
+- 4. Data representation: Q13 to Q20
+- 5. Register transfer and microoperations: Q21 to Q24
+- 6. Basic computer organization: Q25 to Q28
+- 7. Assembly and microprogrammed control: Q29 to Q32
+- 8. Central processing unit: Q33 to Q36
+- 9. Pipelining and vector processing: Q37 to Q40
+- 10. Input-output organization: Q41 to Q44
+- 11. Memory hierarchy: Q45 to Q52
+- 12. Multiprocessors: Q53 to Q56
+
+## 1. Logic gates and Boolean algebra
+
+[Read the lesson first](../../beginner/unit-02/01-logic-gates-and-boolean-algebra.md)
+
+**Q1.** *Gates.* Match each gate with its rule.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | AND | **I** | 1 if the two inputs differ |
+| **B** | OR | **II** | 1 if the two inputs are equal |
+| **C** | XOR | **III** | 1 only if all inputs are 1 |
+| **D** | XNOR | **IV** | 0 only if all inputs are 0 |
+
+Options:
+
+- (A) A-IV, B-III, C-I, D-II
+- (B) A-III, B-IV, C-I, D-II
+- (C) A-III, B-I, C-IV, D-II
+- (D) A-I, B-IV, C-III, D-II
+
+<details><summary>Show answer</summary>
+
+**(B)** A-III, B-IV, C-I, D-II
+
+NAND and NOR are the opposites of AND and OR.
+
+</details>
+
+**Q2.** *De Morgan.* (A + B′)′ is equal to
+
+- (A) A′ + B
+- (B) A′B
+- (C) A′B′
+- (D) AB′
+
+<details><summary>Show answer</summary>
+
+**(B)** A′B
+
+Break the bar, change + into ·, and each letter changes: A′ · B.
+
+</details>
+
+**Q3.** *Simplify.* AB + AB′ + A′B simplifies to
+
+- (A) A
+- (B) A′ + B′
+- (C) A + B
+- (D) AB
+
+<details><summary>Show answer</summary>
+
+**(C)** A + B
+
+AB + AB′ = A. Then A + A′B = A + B.
+
+</details>
+
+**Q4.** *XOR facts.* Which are true?
+
+- **A.** A ⊕ 0 = A
+- **B.** A ⊕ A = 0
+- **C.** A ⊕ 1 = A′
+- **D.** A ⊕ B = A + B
+
+Options:
+
+- (A) B, C and D only
+- (B) A, B and D only
+- (C) All of them
+- (D) A, B and C only
+
+<details><summary>Show answer</summary>
+
+**(D)** A, B and C only
+
+When both are 1, XOR gives 0 and OR gives 1.
+
+</details>
+
+
+## 2. K-maps and combinational circuits
+
+[Read the lesson first](../../beginner/unit-02/02-k-maps-and-combinational-circuits.md)
+
+**Q5.** *Full adder.* In a full adder the inputs are 1, 1 and 1. What are sum and carry?
+
+- (A) 1 and 1
+- (B) 0 and 0
+- (C) 0 and 1
+- (D) 1 and 0
+
+<details><summary>Show answer</summary>
+
+**(A)** 1 and 1
+
+1 + 1 + 1 = 3 = 11 in binary.
+
+</details>
+
+**Q6.** *Circuits.* Match each circuit with its job.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Multiplexer | **I** | n inputs switch on one of 2ⁿ outputs |
+| **B** | Demultiplexer | **II** | Gives the number of the active input |
+| **C** | Decoder | **III** | One of many inputs goes to one output |
+| **D** | Encoder | **IV** | One input goes to one of many outputs |
+
+Options:
+
+- (A) A-III, B-I, C-IV, D-II
+- (B) A-II, B-IV, C-I, D-III
+- (C) A-II, B-IV, C-III, D-I
+- (D) A-III, B-IV, C-I, D-II
+
+<details><summary>Show answer</summary>
+
+**(D)** A-III, B-IV, C-I, D-II
+
+A priority encoder decides when several inputs are active.
+
+</details>
+
+**Q7.** *Group size.* In a K-map with 4 variables, a group of 8 ones gives a term with
+
+- (A) 3 letters
+- (B) 2 letters
+- (C) 1 letter
+- (D) 4 letters
+
+<details><summary>Show answer</summary>
+
+**(C)** 1 letter
+
+Each doubling of the group removes one letter: 4 − 3 = 1.
+
+</details>
+
+**Q8.** *Decoder size.* How many 3-to-8 decoders are needed to build a 6-to-64 decoder out of 3-to-8 decoders only?
+
+- (A) 16
+- (B) 9
+- (C) 8
+- (D) 7
+
+<details><summary>Show answer</summary>
+
+**(B)** 9
+
+8 for the outputs and 1 to choose among them.
+
+</details>
+
+
+## 3. Flip-flops and sequential circuits
+
+[Read the lesson first](../../beginner/unit-02/03-flip-flops-and-sequential-circuits.md)
+
+**Q9.** *Latch and flip-flop.* Which are true?
+
+- **A.** A latch follows its input while it is enabled
+- **B.** An edge-triggered flip-flop changes only at the clock edge
+- **C.** In an SR flip-flop, S = R = 1 is a normal way to toggle
+- **D.** One flip-flop stores one bit
+
+Options:
+
+- (A) A, B and D only
+- (B) B, C and D only
+- (C) D only
+- (D) A only
+
+<details><summary>Show answer</summary>
+
+**(A)** A, B and D only
+
+S = R = 1 is forbidden in an SR flip-flop. JK turns this case into toggling.
+
+</details>
+
+**Q10.** *Ripple counter.* A ripple counter has 5 flip-flops, each with a delay of 12 ns. What is the longest delay until the count is right?
+
+- (A) 60 ns
+- (B) 24 ns
+- (C) 32 ns
+- (D) 12 ns
+
+<details><summary>Show answer</summary>
+
+**(A)** 60 ns
+
+The change passes through all five, one after another: 5 × 12.
+
+</details>
+
+**Q11.** *Ring and Johnson.* With 6 flip-flops, a ring counter and a Johnson counter have how many states?
+
+- (A) 6 and 64
+- (B) 6 and 12
+- (C) 64 and 12
+- (D) 12 and 6
+
+<details><summary>Show answer</summary>
+
+**(B)** 6 and 12
+
+Ring: n. Johnson (twisted ring): 2n.
+
+</details>
+
+**Q12.** *Excitation.* A JK flip-flop shall go from 0 to 1. What must J and K be? (X = any value)
+
+- (A) J = 0, K = X
+- (B) J = X, K = 0
+- (C) J = 1, K = X
+- (D) J = X, K = 1
+
+<details><summary>Show answer</summary>
+
+**(C)** J = 1, K = X
+
+From 0, setting (1, 0) and toggling (1, 1) both give 1.
+
+</details>
+
+
+## 4. Data representation
+
+[Read the lesson first](../../beginner/unit-02/04-data-representation.md)
+
+**Q13.** *Base change.* The number (3F)₁₆ in octal is
+
+- (A) 63
+- (B) 37
+- (C) 76
+- (D) 77
+
+<details><summary>Show answer</summary>
+
+**(D)** 77
+
+3F = 0011 1111 = 111 111 in groups of three = 77. In decimal it is 63.
+
+</details>
+
+**Q14.** *Two's complement.* What is −45 in 8-bit two's complement?
+
+- (A) 11010011
+- (B) 10101101
+- (C) 11010010
+- (D) 00101101
+
+<details><summary>Show answer</summary>
+
+**(A)** 11010011
+
+45 = 00101101. Turn the bits: 11010010. Add 1: 11010011.
+
+</details>
+
+**Q15.** *Range.* Which numbers fit into 10-bit two's complement?
+
+- (A) −511 to 511
+- (B) 0 to 1023
+- (C) −512 to 512
+- (D) −512 to 511
+
+<details><summary>Show answer</summary>
+
+**(D)** −512 to 511
+
+−2⁹ to 2⁹ − 1. There is one more negative number than positive ones.
+
+</details>
+
+**Q16.** *Overflow.* Which 4-bit two's complement sum overflows?
+
+- (A) 0101 + 1100
+- (B) 0101 + 0100
+- (C) 1111 + 1110
+- (D) 0011 + 0010
+
+<details><summary>Show answer</summary>
+
+**(B)** 0101 + 0100
+
+5 + 4 = 9 is larger than 7. The others are 5 − 4 = 1, −1 − 2 = −3 and 3 + 2 = 5.
+
+</details>
+
+**Q17.** *Unknown base.* (34) in base b equals (22) in base 10. What is b?
+
+- (A) 5
+- (B) 7
+- (C) 6
+- (D) 8
+
+<details><summary>Show answer</summary>
+
+**(C)** 6
+
+3b + 4 = 22, so b = 6.
+
+</details>
+
+**Q18.** *Gray code.* What is the Gray code of binary 1101?
+
+- (A) 0100
+- (B) 1011
+- (C) 1001
+- (D) 1110
+
+<details><summary>Show answer</summary>
+
+**(B)** 1011
+
+Keep the first bit, then XOR neighbours: 1, 1⊕1 = 0, 1⊕0 = 1, 0⊕1 = 1.
+
+</details>
+
+**Q19.** *IEEE 754.* What does the 32-bit pattern with sign 1, exponent 10000001 and fraction 0100… mean?
+
+- (A) 5.0
+- (B) −2.5
+- (C) −5.0
+- (D) −1.25
+
+<details><summary>Show answer</summary>
+
+**(C)** −5.0
+
+The exponent is 129 − 127 = 2 and the number 1.01₂ = 1.25. So −1.25 × 4 = −5.
+
+</details>
+
+**Q20.** *Codes.* Match each code for the digit 7.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | 8421 BCD | **I** | 0100 |
+| **B** | Excess-3 | **II** | 0111 |
+| **C** | 2421 | **III** | 1101 |
+| **D** | 7 in Gray code | **IV** | 1010 |
+
+Options:
+
+- (A) A-II, B-IV, C-III, D-I
+- (B) A-IV, B-II, C-III, D-I
+- (C) A-II, B-III, C-I, D-IV
+- (D) A-II, B-IV, C-I, D-III
+
+<details><summary>Show answer</summary>
+
+**(A)** A-II, B-IV, C-III, D-I
+
+Excess-3 is 7 + 3 = 10. In 2421, 2 + 4 + 1 = 7.
+
+</details>
+
+
+## 5. Register transfer and microoperations
+
+[Read the lesson first](../../beginner/unit-02/05-register-transfer-and-microoperations.md)
+
+**Q21.** *Micro-operations.* Match each kind with an example.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Register transfer | **I** | R1 ← R1 ∧ R2 |
+| **B** | Arithmetic | **II** | R2 ← R1 |
+| **C** | Logic | **III** | R3 ← R1 + R2 |
+| **D** | Shift | **IV** | R1 ← shl R1 |
+
+Options:
+
+- (A) A-II, B-IV, C-III, D-I
+- (B) A-I, B-II, C-III, D-IV
+- (C) A-II, B-III, C-IV, D-I
+- (D) A-II, B-III, C-I, D-IV
+
+<details><summary>Show answer</summary>
+
+**(D)** A-II, B-III, C-I, D-IV
+
+One such step is done in one clock pulse.
+
+</details>
+
+**Q22.** *Arithmetic shift.* The 8-bit register holds 11010100 in two's complement. What does it hold after an arithmetic shift right?
+
+- (A) 10101000
+- (B) 11101010
+- (C) 11101011
+- (D) 01101010
+
+<details><summary>Show answer</summary>
+
+**(B)** 11101010
+
+The sign bit stays and is copied: −44 becomes −22.
+
+</details>
+
+**Q23.** *Common bus.* 16 registers of 32 bits share a bus made of multiplexers. How many multiplexers are needed and of which size?
+
+- (A) 32 of size 32 × 1
+- (B) 16 of size 32 × 1
+- (C) 32 of size 16 × 1
+- (D) 16 of size 16 × 1
+
+<details><summary>Show answer</summary>
+
+**(C)** 32 of size 16 × 1
+
+One for each bit, with one input for each register.
+
+</details>
+
+**Q24.** *Selective clear.* A = 1011 and B = 0110. Which bits stay in A if the 1s of B clear them (A ∧ B′)?
+
+- (A) 0010
+- (B) 1101
+- (C) 1111
+- (D) 1001
+
+<details><summary>Show answer</summary>
+
+**(D)** 1001
+
+B′ = 1001 and 1011 ∧ 1001 = 1001.
+
+</details>
+
+
+## 6. Basic computer organization
+
+[Read the lesson first](../../beginner/unit-02/06-basic-computer-organization.md)
+
+**Q25.** *Registers.* Match each register with its content.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | PC | **I** | The instruction being done |
+| **B** | IR | **II** | Address for the memory |
+| **C** | AR | **III** | Address of the next instruction |
+| **D** | AC | **IV** | Result of the calculation |
+
+Options:
+
+- (A) A-III, B-I, C-II, D-IV
+- (B) A-I, B-IV, C-II, D-III
+- (C) A-I, B-III, C-II, D-IV
+- (D) A-II, B-I, C-IV, D-III
+
+<details><summary>Show answer</summary>
+
+**(A)** A-III, B-I, C-II, D-IV
+
+The data register DR holds the operand from memory.
+
+</details>
+
+**Q26.** *Fetch and execute.* Put the steps in order.
+
+- **A.** AR ← PC
+- **B.** Find the effective address
+- **C.** Execute
+- **D.** Decode the operation code
+- **E.** IR ← M[AR], PC ← PC + 1
+
+Options:
+
+- (A) A, C, E, B, D
+- (B) E, A, D, C, B
+- (C) E, C, D, A, B
+- (D) A, E, D, B, C
+
+<details><summary>Show answer</summary>
+
+**(D)** A, E, D, B, C
+
+The effective address is needed only by instructions that use memory.
+
+</details>
+
+**Q27.** *Stored program.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** Instructions and data can lie in the same memory.
+- **Reason R:** Both are stored as binary words.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(A)** Both A and R are true, and R explains A
+
+This is the idea of the stored-program (von Neumann) computer.
+
+</details>
+
+**Q28.** *Control unit.* Compared with a hardwired control unit, a microprogrammed one is
+
+- (A) easier to change but slower
+- (B) faster but harder to change
+- (C) slower and harder to change
+- (D) faster and easier to change
+
+<details><summary>Show answer</summary>
+
+**(A)** easier to change but slower
+
+Its control signals are read from a control memory, and this costs time.
+
+</details>
+
+
+## 7. Assembly and microprogrammed control
+
+[Read the lesson first](../../beginner/unit-02/07-assembly-and-microprogrammed-control.md)
+
+**Q29.** *Assembler directives.* Which one is a pseudo-instruction, which gives no machine code?
+
+- (A) HLT
+- (B) END
+- (C) ADD
+- (D) LDA
+
+<details><summary>Show answer</summary>
+
+**(B)** END
+
+END and ORG only tell the assembler something.
+
+</details>
+
+**Q30.** *Subroutines.* Which are true?
+
+- **A.** The return address must be saved at the call
+- **B.** A stack allows a subroutine to call itself
+- **C.** Each call copies the subroutine into the main program
+- **D.** Parameters can be passed in registers
+
+Options:
+
+- (A) B, C and D only
+- (B) A, B and C only
+- (C) A, B and D only
+- (D) B only
+
+<details><summary>Show answer</summary>
+
+**(C)** A, B and D only
+
+Copying the text at each use is what a **macro** does.
+
+</details>
+
+**Q31.** *Microinstruction.* A control memory has 512 words. How many bits has the address of the next microinstruction?
+
+- (A) 10
+- (B) 8
+- (C) 9
+- (D) 512
+
+<details><summary>Show answer</summary>
+
+**(C)** 9
+
+2⁹ = 512.
+
+</details>
+
+**Q32.** *Two kinds of microcode.* Match each with its property.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Horizontal | **I** | Chooses the next address |
+| **B** | Vertical | **II** | Short words, needs decoders |
+| **C** | Control memory | **III** | Holds the microprogram |
+| **D** | Sequencer | **IV** | Long words, many signals at once |
+
+Options:
+
+- (A) A-III, B-II, C-I, D-IV
+- (B) A-IV, B-II, C-III, D-I
+- (C) A-I, B-II, C-IV, D-III
+- (D) A-II, B-IV, C-III, D-I
+
+<details><summary>Show answer</summary>
+
+**(B)** A-IV, B-II, C-III, D-I
+
+Horizontal microcode is quicker, vertical microcode saves memory.
+
+</details>
+
+
+## 8. Central processing unit
+
+[Read the lesson first](../../beginner/unit-02/08-central-processing-unit.md)
+
+**Q33.** *Stack machine.* How does a zero-address machine work out (A + B) × C?
+
+- (A) PUSH A, PUSH B, ADD, PUSH C, MUL
+- (B) PUSH A, PUSH B, PUSH C, ADD, MUL
+- (C) PUSH A, ADD, PUSH B, MUL, PUSH C
+- (D) ADD A, B, MUL C
+
+<details><summary>Show answer</summary>
+
+**(A)** PUSH A, PUSH B, ADD, PUSH C, MUL
+
+It is the postfix form A B + C ×.
+
+</details>
+
+**Q34.** *Effective address.* The program counter (already moved on) is 804 and the relative address is −12. Which address is used?
+
+- (A) 816
+- (B) 804
+- (C) 780
+- (D) 792
+
+<details><summary>Show answer</summary>
+
+**(D)** 792
+
+804 − 12 = 792.
+
+</details>
+
+**Q35.** *RISC.* Which fit a RISC processor?
+
+- **A.** Only load and store use the memory
+- **B.** Many registers
+- **C.** Instructions of many different lengths
+- **D.** Easy to use with a pipeline
+
+Options:
+
+- (A) A only
+- (B) B and D only
+- (C) A, B and D only
+- (D) D only
+
+<details><summary>Show answer</summary>
+
+**(C)** A, B and D only
+
+Different lengths and many addressing modes are typical of CISC.
+
+</details>
+
+**Q36.** *Flags.* Match each status flag with its meaning.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Z | **I** | The result does not fit in two's complement |
+| **B** | S | **II** | The result is negative |
+| **C** | C | **III** | A carry left the highest bit |
+| **D** | V | **IV** | The result is 0 |
+
+Options:
+
+- (A) A-III, B-IV, C-II, D-I
+- (B) A-IV, B-II, C-III, D-I
+- (C) A-IV, B-I, C-II, D-III
+- (D) A-I, B-II, C-III, D-IV
+
+<details><summary>Show answer</summary>
+
+**(B)** A-IV, B-II, C-III, D-I
+
+Conditional jumps test these flags.
+
+</details>
+
+
+## 9. Pipelining and vector processing
+
+[Read the lesson first](../../beginner/unit-02/09-pipelining-and-vector-processing.md)
+
+**Q37.** *Pipeline time.* A pipeline has 6 stages of 5 ns each. How long do 95 instructions take without stalls?
+
+- (A) 500 ns
+- (B) 505 ns
+- (C) 475 ns
+- (D) 2850 ns
+
+<details><summary>Show answer</summary>
+
+**(A)** 500 ns
+
+(6 + 95 − 1) × 5 = 500.
+
+</details>
+
+**Q38.** *Hazards.* Match each hazard with its cause.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Structural | **I** | A result is needed before it is ready |
+| **B** | Data | **II** | The target of a jump is not known yet |
+| **C** | Control | **III** | Two instructions need the same unit |
+| **D** | Forwarding | **IV** | Passes a result on early: a cure |
+
+Options:
+
+- (A) A-IV, B-III, C-II, D-I
+- (B) A-III, B-II, C-IV, D-I
+- (C) A-III, B-I, C-IV, D-II
+- (D) A-III, B-I, C-II, D-IV
+
+<details><summary>Show answer</summary>
+
+**(D)** A-III, B-I, C-II, D-IV
+
+Branch prediction helps against control hazards.
+
+</details>
+
+**Q39.** *Stalls.* The ideal CPI is 1. 25% of the instructions are loads, and 40% of the loads cause 1 stall. What is the real CPI?
+
+- (A) 1.65
+- (B) 1.10
+- (C) 1.40
+- (D) 1.25
+
+<details><summary>Show answer</summary>
+
+**(B)** 1.10
+
+0.25 × 0.4 × 1 = 0.1 extra.
+
+</details>
+
+**Q40.** *Flynn's classes.* Match each class with an example.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | SISD | **I** | Vector or array processor |
+| **B** | SIMD | **II** | Classic one-processor computer |
+| **C** | MISD | **III** | Multicore computer |
+| **D** | MIMD | **IV** | Hardly ever built |
+
+Options:
+
+- (A) A-II, B-I, C-IV, D-III
+- (B) A-III, B-I, C-IV, D-II
+- (C) A-I, B-IV, C-II, D-III
+- (D) A-III, B-II, C-IV, D-I
+
+<details><summary>Show answer</summary>
+
+**(A)** A-II, B-I, C-IV, D-III
+
+S is single and M is multiple; I is instruction and D is data.
+
+</details>
+
+
+## 10. Input-output organization
+
+[Read the lesson first](../../beginner/unit-02/10-input-output-organization.md)
+
+**Q41.** *Modes of transfer.* Match each mode with its behaviour.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Programmed I/O | **I** | Devices use memory addresses |
+| **B** | Interrupt-driven | **II** | The CPU keeps asking the device |
+| **C** | DMA | **III** | Blocks move without the CPU |
+| **D** | Memory-mapped I/O | **IV** | The device calls when it is ready |
+
+Options:
+
+- (A) A-I, B-II, C-III, D-IV
+- (B) A-II, B-III, C-IV, D-I
+- (C) A-II, B-IV, C-I, D-III
+- (D) A-II, B-IV, C-III, D-I
+
+<details><summary>Show answer</summary>
+
+**(D)** A-II, B-IV, C-III, D-I
+
+The last one is a way of addressing, not of moving data.
+
+</details>
+
+**Q42.** *Cycle stealing.* In cycle stealing the DMA controller
+
+- (A) reads the registers of the CPU
+- (B) changes the clock speed
+- (C) takes the bus for one memory cycle at a time
+- (D) stops the CPU for the whole transfer
+
+<details><summary>Show answer</summary>
+
+**(C)** takes the bus for one memory cycle at a time
+
+Taking the bus for a whole block is called **burst mode**.
+
+</details>
+
+**Q43.** *Serial line.* A line runs at 9600 baud. Each character uses 1 start bit, 8 data bits and 1 stop bit. How many characters pass in a second?
+
+- (A) 1200
+- (B) 1066
+- (C) 9600
+- (D) 960
+
+<details><summary>Show answer</summary>
+
+**(D)** 960
+
+9600/10 = 960.
+
+</details>
+
+**Q44.** *Interrupts.* Which are true?
+
+- **A.** In daisy chaining the device nearest to the CPU has the highest priority
+- **B.** A non-maskable interrupt cannot be switched off
+- **C.** In polling, special hardware finds the device
+- **D.** A vectored interrupt brings the address of its routine
+
+Options:
+
+- (A) A, B and D only
+- (B) A and B only
+- (C) A, C and D only
+- (D) A only
+
+<details><summary>Show answer</summary>
+
+**(A)** A, B and D only
+
+In **polling**, software asks the devices one after another.
+
+</details>
+
+
+## 11. Memory hierarchy
+
+[Read the lesson first](../../beginner/unit-02/11-memory-hierarchy.md)
+
+**Q45.** *Average time.* A cache answers in 4 ns with a hit rate of 95%. A miss costs 60 ns more. What is the average time?
+
+- (A) 5 ns
+- (B) 7 ns
+- (C) 6.8 ns
+- (D) 64 ns
+
+<details><summary>Show answer</summary>
+
+**(B)** 7 ns
+
+4 + 0.05 × 60 = 7 ns.
+
+</details>
+
+**Q46.** *Address bits.* How many address and data lines has a 64K × 8 memory?
+
+- (A) 6 and 8
+- (B) 16 and 3
+- (C) 16 and 8
+- (D) 64 and 8
+
+<details><summary>Show answer</summary>
+
+**(C)** 16 and 8
+
+64K = 2¹⁶ places, each with 8 bits.
+
+</details>
+
+**Q47.** *Chips.* How many 4K × 4 chips make a 32K × 8 memory?
+
+- (A) 8
+- (B) 4
+- (C) 32
+- (D) 16
+
+<details><summary>Show answer</summary>
+
+**(D)** 16
+
+8 times as many words and 2 times as wide: 8 × 2 = 16.
+
+</details>
+
+**Q48.** *Set-associative.* A 4-way cache has 256 blocks of 16 bytes. Addresses have 24 bits. How many tag bits are there?
+
+- (A) 16
+- (B) 14
+- (C) 12
+- (D) 10
+
+<details><summary>Show answer</summary>
+
+**(B)** 14
+
+256/4 = 64 sets: 6 bits. Offset: 4 bits. 24 − 6 − 4 = 14.
+
+</details>
+
+**Q49.** *Mapping.* Match each way of placing blocks with its fact.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Direct | **I** | Any line inside one set |
+| **B** | Fully associative | **II** | Memory is updated when the line leaves |
+| **C** | Set-associative | **III** | Any line, needs many comparators |
+| **D** | Write-back | **IV** | Exactly one possible line |
+
+Options:
+
+- (A) A-II, B-III, C-I, D-IV
+- (B) A-IV, B-II, C-I, D-III
+- (C) A-IV, B-III, C-I, D-II
+- (D) A-IV, B-III, C-II, D-I
+
+<details><summary>Show answer</summary>
+
+**(C)** A-IV, B-III, C-I, D-II
+
+The last one is a way of writing, not of placing.
+
+</details>
+
+**Q50.** *Speed.* Order these from quickest to slowest.
+
+- **A.** Magnetic disk
+- **B.** L1 cache
+- **C.** Main memory
+- **D.** Register
+
+Options:
+
+- (A) D, B, C, A
+- (B) C, D, B, A
+- (C) A, B, C, D
+- (D) C, B, D, A
+
+<details><summary>Show answer</summary>
+
+**(A)** D, B, C, A
+
+The quicker a memory is, the smaller and dearer it is.
+
+</details>
+
+**Q51.** *RAM and ROM.* Which statements are true?
+
+- **A.** DRAM must be refreshed
+- **B.** SRAM is quicker than DRAM
+- **C.** DRAM needs more transistors for each bit than SRAM
+- **D.** EEPROM keeps its data without power
+
+Options:
+
+- (A) A only
+- (B) All of them
+- (C) B, C and D only
+- (D) A, B and D only
+
+<details><summary>Show answer</summary>
+
+**(D)** A, B and D only
+
+A DRAM bit needs one transistor and a capacitor. An SRAM bit needs about six transistors.
+
+</details>
+
+**Q52.** *Locality.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** A small cache can answer most memory requests.
+- **Reason R:** Cache memory is usually built from SRAM.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(B)** Both A and R are true, but R does not explain A
+
+Both are true. The reason for A is locality: programs use the same and neighbouring addresses again soon.
+
+</details>
+
+
+## 12. Multiprocessors
+
+[Read the lesson first](../../beginner/unit-02/12-multiprocessors.md)
+
+**Q53.** *Connections.* Match each network with its property.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Shared bus | **I** | Small switches in several steps |
+| **B** | Crossbar | **II** | Any free pair can talk, but it is costly |
+| **C** | Hypercube | **III** | 2ⁿ nodes with n neighbours each |
+| **D** | Multistage network | **IV** | Cheap, but only one transfer at a time |
+
+Options:
+
+- (A) A-IV, B-I, C-III, D-II
+- (B) A-IV, B-II, C-III, D-I
+- (C) A-IV, B-II, C-I, D-III
+- (D) A-II, B-IV, C-III, D-I
+
+<details><summary>Show answer</summary>
+
+**(B)** A-IV, B-II, C-III, D-I
+
+The Omega network is a multistage network.
+
+</details>
+
+**Q54.** *Amdahl.* 90% of a program can run in parallel. What is the speed-up with 9 processors?
+
+- (A) 10
+- (B) 8.1
+- (C) 5
+- (D) 9
+
+<details><summary>Show answer</summary>
+
+**(C)** 5
+
+1/(0.1 + 0.9/9) = 1/0.2 = 5.
+
+</details>
+
+**Q55.** *Memory of multiprocessors.* Which are true?
+
+- **A.** In UMA, all memory is equally far from every processor
+- **B.** In NUMA, the own memory is quicker
+- **C.** In a loosely coupled system all processors share one memory
+- **D.** Private caches can cause coherence problems
+
+Options:
+
+- (A) A, B and D only
+- (B) A only
+- (C) D only
+- (D) A, C and D only
+
+<details><summary>Show answer</summary>
+
+**(A)** A, B and D only
+
+Loosely coupled processors have their own memory and send messages.
+
+</details>
+
+**Q56.** *Test and set.* Why must "test and set" be one step that cannot be divided?
+
+- (A) So that the clock can be slower
+- (B) So that the program becomes shorter
+- (C) So that two processors cannot both see the lock free
+- (D) So that the cache is emptied
+
+<details><summary>Show answer</summary>
+
+**(C)** So that two processors cannot both see the lock free
+
+Between a separate test and a separate set, another processor could slip in.
+
+</details>
+
+---
+
+[Previous: Unit 1](paper-2-unit-01.md) · [Next: Unit 3](paper-2-unit-03.md)

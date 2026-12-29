@@ -4,6 +4,8 @@
 
 This unit has 8 lessons and 88 detailed sub-topics.
 
+**Practise the whole unit:** [44 questions in the same order](../practice/units/paper-2-unit-01.md).
+
 ## [1. Mathematical logic](unit-01/01-mathematical-logic.md)
 
 Rules for deciding if a statement is true: propositions, quantifiers (“for all”, “there exists”), normal forms, inference

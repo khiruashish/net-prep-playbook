@@ -4,6 +4,8 @@
 
 This unit has 11 lessons and 91 detailed sub-topics.
 
+**Practise the whole unit:** [56 questions in the same order](../practice/units/paper-2-unit-05.md).
+
 ## [1. System software](unit-05/01-system-software.md)
 
 Helper programs: assemblers, macro processors, compilers, interpreters, linkers, loaders, debuggers

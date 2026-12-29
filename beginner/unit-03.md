@@ -4,6 +4,8 @@
 
 This unit has 9 lessons and 90 detailed sub-topics.
 
+**Practise the whole unit:** [40 questions in the same order](../practice/units/paper-2-unit-03.md).
+
 ## [1. Language design and translation](unit-03/01-language-design-and-translation.md)
 
 How languages are designed and turned into machine steps: models, binding, virtual computers

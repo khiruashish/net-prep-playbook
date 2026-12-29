@@ -1,10 +1,49 @@
-# Practice on the most asked lessons
+# Practice questions
 
 [Back to index](../README.md)
 
+All questions on these pages are original practice questions with explained answers. They are **not** previous-year questions.
+
+## Paper 1, unit by unit
+
+157 questions in the order of the syllabus. The notes of each unit have 25 more.
+
+| Unit | Questions | Topics |
+|---|---|---|
+| [1. Teaching Aptitude](units/paper-1-unit-01.md) | 19 | 4 |
+| [2. Research Aptitude](units/paper-1-unit-02.md) | 17 | 4 |
+| [3. Comprehension](units/paper-1-unit-03.md) | 10 | 2 |
+| [4. Communication](units/paper-1-unit-04.md) | 13 | 3 |
+| [5. Mathematical Reasoning and Aptitude](units/paper-1-unit-05.md) | 19 | 4 |
+| [6. Logical Reasoning](units/paper-1-unit-06.md) | 16 | 4 |
+| [7. Data Interpretation](units/paper-1-unit-07.md) | 15 | 4 |
+| [8. Information and Communication Technology](units/paper-1-unit-08.md) | 14 | 3 |
+| [9. People, Development and Environment](units/paper-1-unit-09.md) | 18 | 4 |
+| [10. Higher Education System](units/paper-1-unit-10.md) | 16 | 4 |
+
+## Paper 2, unit by unit
+
+476 questions in the order of the 91 beginner lessons. Every lesson is covered.
+
+| Unit | Questions | Topics |
+|---|---|---|
+| [1. Discrete Structures and Optimization](units/paper-2-unit-01.md) | 44 | 8 |
+| [2. Computer System Architecture](units/paper-2-unit-02.md) | 56 | 12 |
+| [3. Programming Languages and Computer Graphics](units/paper-2-unit-03.md) | 40 | 9 |
+| [4. Database Management Systems](units/paper-2-unit-04.md) | 48 | 9 |
+| [5. System Software and Operating System](units/paper-2-unit-05.md) | 56 | 11 |
+| [6. Software Engineering](units/paper-2-unit-06.md) | 40 | 7 |
+| [7. Data Structures and Algorithms](units/paper-2-unit-07.md) | 44 | 9 |
+| [8. Theory of Computation and Compilers](units/paper-2-unit-08.md) | 52 | 9 |
+| [9. Data Communication and Computer Networks](units/paper-2-unit-09.md) | 48 | 8 |
+| [10. Artificial Intelligence](units/paper-2-unit-10.md) | 48 | 9 |
+
+## The most asked lessons of Paper 2
+
+The same questions as on the unit pages, in short sets for one lesson at a time.
+
 224 questions: 8 for each of 28 lessons, among them the 25 that were asked most in 19 past papers ([see the count](../previous-papers/most-asked-topics.md)). They use the styles of the exam: single choice, match the lists, put in order, several statements, assertion and reason, numbers and program output.
 
-- These are original practice questions. They are **not** previous-year questions.
 - Suggested time: 10 minutes for each set. Choose your answers first, then open the solutions.
 - A score of 6 or more out of 8 is a fair sign to go on. With less, read the lesson again.
 
@@ -39,4 +78,6 @@
 | 27 | 4 | [SQL](most-asked/04-sql.md) | [Read first](../beginner/unit-04/03-sql.md) |
 | 28 | 2 | [Memory hierarchy](most-asked/02-memory-hierarchy.md) | [Read first](../beginner/unit-02/11-memory-hierarchy.md) |
 
-More practice: [100 questions on newer topics](paper-2-newer-topics.md) · [Mock test 1](../mock-tests/mock-test-1.md) · [Mock test 2](../mock-tests/mock-test-2.md) · [Mock test 3: Paper 2 only](../mock-tests/mock-test-3.md)
+## More practice
+
+[100 questions on newer topics](paper-2-newer-topics.md) · [Mock test 1](../mock-tests/mock-test-1.md) · [Mock test 2](../mock-tests/mock-test-2.md) · [Mock test 3: Paper 2 only](../mock-tests/mock-test-3.md)

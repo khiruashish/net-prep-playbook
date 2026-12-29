@@ -4,6 +4,8 @@
 
 This unit has 9 lessons and 82 detailed sub-topics.
 
+**Practise the whole unit:** [48 questions in the same order](../practice/units/paper-2-unit-04.md).
+
 ## [1. Database concepts and architecture](unit-04/01-database-concepts-and-architecture.md)
 
 A database is an organised store of facts: schemas, instances, three levels, data independence

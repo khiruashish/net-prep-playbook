@@ -4,6 +4,8 @@
 
 This unit has 9 lessons and 71 detailed sub-topics.
 
+**Practise the whole unit:** [52 questions in the same order](../practice/units/paper-2-unit-08.md).
+
 ## [1. Theory of computation basics](unit-08/01-theory-of-computation-basics.md)
 
 What can a machine compute? Alphabets, strings, languages, countable sets
