@@ -19,6 +19,14 @@ Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [Language design and data types](unit-03/01-language-design-and-types.md)
+- [Programming in C](unit-03/02-programming-in-c.md)
+- [Object orientation, C++ and web programming](unit-03/03-oop-cpp-web.md)
+- [Computer graphics: display, drawing and 2-D](unit-03/04-graphics-basics-and-2d.md)
+- [Computer graphics: 3-D](unit-03/05-graphics-3d.md)
+
 ### 2.1 Language design
 
 | Paradigm | Idea | Examples |

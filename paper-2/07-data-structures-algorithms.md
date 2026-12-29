@@ -18,6 +18,17 @@ Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [Arrays, stacks, queues and linked lists](unit-07/01-linear-structures.md)
+- [Trees and heaps](unit-07/02-trees-and-heaps.md)
+- [Hashing, sets, searching and sorting](unit-07/03-hashing-searching-sorting.md)
+- [Performance analysis and recurrences](unit-07/04-analysis-and-recurrences.md)
+- [Algorithm design techniques](unit-07/05-design-techniques.md)
+- [Graph algorithms](unit-07/06-graph-algorithms.md)
+- [Lower bounds and complexity theory](unit-07/07-lower-bounds-and-complexity.md)
+- [Selected topics and advanced algorithms](unit-07/08-selected-and-advanced-topics.md)
+
 ### 2.1 Asymptotic notation
 
 | Notation | Meaning | Like |

@@ -15,6 +15,13 @@ Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. I
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [Teaching: concept, objectives and levels](unit-01/01-teaching-levels-and-objectives.md)
+- [Learners and the factors that affect teaching](unit-01/02-learners-and-factors.md)
+- [Teaching methods and support systems](unit-01/03-methods-and-support-systems.md)
+- [Evaluation systems](unit-01/04-evaluation-systems.md)
+
 ### 2.1 What teaching is
 
 Teaching is a planned interaction in which a teacher arranges experiences so that a learner changes in knowledge, skill or attitude. The aim is **learning**, not merely "covering the syllabus". If nobody learned, information was delivered but teaching did not succeed.

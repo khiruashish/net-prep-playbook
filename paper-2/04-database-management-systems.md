@@ -20,6 +20,16 @@ Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [Database concepts and data modelling](unit-04/01-concepts-and-data-modelling.md)
+- [SQL](unit-04/02-sql.md)
+- [Normalisation](unit-04/03-normalisation.md)
+- [Files, indexes and query processing](unit-04/04-query-processing-indexing.md)
+- [Transactions, concurrency, recovery and security](unit-04/05-transactions-recovery-security.md)
+- [Object, distributed and other enhanced databases](unit-04/06-enhanced-data-models.md)
+- [Data warehousing, mining, big data and NoSQL](unit-04/07-warehousing-mining-bigdata-nosql.md)
+
 ### 2.1 Basics
 
 A **DBMS** reduces redundancy, controls sharing, enforces integrity and gives recovery and security.

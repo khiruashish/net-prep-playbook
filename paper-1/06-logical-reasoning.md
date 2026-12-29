@@ -17,6 +17,13 @@ Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. I
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [Arguments and propositions](unit-06/01-arguments-and-propositions.md)
+- [Syllogism, mood, figure and Venn diagrams](unit-06/02-syllogism-and-venn.md)
+- [Fallacies](unit-06/03-fallacies.md)
+- [Indian logic](unit-06/04-indian-logic.md)
+
 ### 2.1 Arguments
 
 An **argument** has premises (reasons) and a conclusion. Conclusion words: therefore, so, hence. Premise words: because, since, for.

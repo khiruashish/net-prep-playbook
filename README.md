@@ -44,7 +44,7 @@ For an Assistant Professor post you need **Category 1 or 2**.
 
 ## Syllabus
 
-All 20 units and their topics on one page: [syllabus overview](syllabus/README.md). Longer notes with diagrams are being added unit by unit: [detailed notes status](syllabus/detailed-notes.md).
+All 20 units and their topics on one page: [syllabus overview](syllabus/README.md). Every unit also has detailed notes with diagrams: [list of detailed notes](syllabus/detailed-notes.md).
 
 ### Paper 1
 

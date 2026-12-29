@@ -18,6 +18,13 @@ Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. I
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [Development, environment and human impact](unit-09/01-development-and-sdgs.md)
+- [Pollution, waste and human health](unit-09/02-pollution-waste-health.md)
+- [Climate, energy, resources and disasters](unit-09/03-climate-energy-disasters.md)
+- [Environmental laws and agreements](unit-09/04-laws-and-agreements.md)
+
 ### 2.1 Sustainable development
 
 "Development that meets the needs of the present without compromising the ability of future generations to meet their own needs." This is from the **Brundtland Report**, *Our Common Future* (1987). It balances three pillars: **economic, social, environmental**.

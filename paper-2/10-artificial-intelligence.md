@@ -18,6 +18,14 @@ Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [AI approaches, search and game playing](unit-10/01-search-and-games.md)
+- [Knowledge representation and uncertainty](unit-10/02-knowledge-and-uncertainty.md)
+- [Planning, language and multi-agent systems](unit-10/03-planning-nlp-agents.md)
+- [Fuzzy sets and genetic algorithms](unit-10/04-fuzzy-and-genetic.md)
+- [Artificial neural networks](unit-10/05-neural-networks.md)
+
 ### 2.1 Approaches and agents
 
 Four views of AI: thinking humanly, acting humanly (**Turing test**, 1950), thinking rationally (logic), acting rationally (**rational agents**). The term *Artificial Intelligence* is linked with John McCarthy and the Dartmouth workshop (1956).

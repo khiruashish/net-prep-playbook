@@ -15,6 +15,13 @@ Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. I
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [Research: meaning, types and approaches](unit-02/01-research-meaning-and-types.md)
+- [Methods of research](unit-02/02-research-methods.md)
+- [Steps of research, sampling and testing](unit-02/03-steps-sampling-statistics.md)
+- [Thesis writing, ICT in research and ethics](unit-02/04-writing-ict-ethics.md)
+
 ### 2.1 Meaning and characteristics
 
 Research is a systematic, controlled and critical search for new knowledge or for a better answer to a problem. It is **systematic** (ordered steps), **empirical** (based on evidence), **objective**, **replicable** (others can repeat it), **logical**, and **cumulative** (builds on earlier work).

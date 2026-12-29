@@ -1,0 +1,142 @@
+# Internet, e-mail and conferencing
+
+[Back to Unit 8](../08-ict.md)
+
+**Syllabus covered:** basics of internet, intranet, e-mail, audio and video conferencing; safety on the internet.
+
+## Internet and Web
+
+**Start here.** The internet is the *road system*. The World Wide Web is one kind of *traffic* on it; e-mail is another.
+
+| Year | Event |
+|---|---|
+| 1969 | ARPANET, first network |
+| 1983 | TCP/IP becomes its standard |
+| 1989–91 | **Tim Berners-Lee** creates the Web at CERN |
+| 1995 | Public internet in India (VSNL, 15 August) |
+
+| | Internet | Intranet | Extranet |
+|---|---|---|---|
+| Open to | All | Members of an organisation | Members and chosen partners |
+| Example | Any public site | College staff portal | Supplier portal |
+
+All three use the same technology. A **VPN** lets a member enter the intranet safely from outside.
+
+**What happens when you open a page?**
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant D as DNS
+  participant W as Web server
+  B->>D: Where is www.example.ac.in?
+  D->>B: IP address
+  B->>W: HTTPS request
+  W->>B: Page
+```
+
+**Parts of a URL:** `https://www.example.ac.in/library/index.html`: protocol, host, path, file.
+
+| Domain | For |
+|---|---|
+| .com, .org, .net | Commercial, organisation, network |
+| .edu, .ac.in, .edu.in | Education |
+| .gov.in, .nic.in | Government of India |
+
+| Term | Means |
+|---|---|
+| Browser | Program that shows pages (Chrome, Firefox) |
+| Search engine | *Website* that finds pages (Google, Bing) |
+| Cookie | Small file kept by a site in your browser |
+| Cache | Copies kept for speed |
+| Blog, wiki, podcast | Diary pages; pages that many edit; audio episodes |
+| Web 1.0, 2.0, 3.0 | Read; read and write; meaning and decentralised |
+| Deep web | Not found by search engines (your bank page) |
+| Dark web | A small hidden part that needs special software |
+
+**Trap.** A browser is not a search engine. *Deep* web is mostly harmless.
+
+**Connections:** dial-up, DSL, cable, **fibre** (fastest), mobile, satellite. *Bandwidth* is capacity.
+
+**Search tips:** quotation marks for an exact phrase, `site:ac.in`, `filetype:pdf`, minus sign to leave out a word.
+
+## E-mail
+
+`student@example.ac.in` = **user name** @ **domain**.
+
+| Protocol | Job |
+|---|---|
+| **SMTP** | Sends |
+| **POP3** | Downloads, usually to one device |
+| **IMAP** | Keeps mail on the server; all devices agree |
+| MIME | Lets mail carry pictures and files |
+
+| Field | Who sees it? |
+|---|---|
+| To | All |
+| **Cc** (carbon copy) | All |
+| **Bcc** (blind carbon copy) | Others **cannot** see these names |
+
+**Good e-mail:** clear subject, short, polite, one topic, check the attachment, do not use *Reply all* without need. CAPITALS look like shouting. **Netiquette** = good manners online.
+
+## Conferencing
+
+| | Audio | Video | Web conference (webinar) |
+|---|---|---|---|
+| Carries | Voice | Voice and picture | + shared screen, chat, polls |
+| Needs | Phone or internet | Camera, more bandwidth | Browser or app |
+| Time | Synchronous | Synchronous | Synchronous; may be recorded |
+
+*Point-to-point* joins two places. *Multipoint* joins several through a control unit.
+
+| Good for teaching | Difficult |
+|---|---|
+| An expert from far away | Bandwidth |
+| Saves travel | Less body language |
+| Can be recorded | "Screen fatigue" |
+
+**Tips:** mute when you do not speak, light from the front, look at the camera, keep a second plan ready.
+
+## Safety
+
+| Threat | Is | Protection |
+|---|---|---|
+| Virus, worm, trojan | Harmful programs | Antivirus, updates |
+| **Phishing** | False message to get your password | Check the address; never give an OTP |
+| Vishing, smishing | The same by phone, by SMS | Same |
+| Ransomware | Locks your files | **Backup** |
+| Spyware, keylogger | Watches you | Antivirus |
+| Spoofing | False identity | Check the source |
+| Denial of service | Too many requests | Filtering |
+| Cyberbullying, stalking | Harms people | Save proof, block, report |
+
+**Good habits:** long and different passwords, two-factor login, updates, backups (**3-2-1**: three copies, two kinds of media, one elsewhere), HTTPS, no important work on open Wi-Fi.
+
+| Word | Means |
+|---|---|
+| Encryption | Unreadable without the key |
+| Digital signature | Shows *who* sent it and that it is unchanged |
+| CAPTCHA | Tells people from programs |
+| Firewall | Filters traffic |
+| Plagiarism, copyright, **Creative Commons** | Theft of ideas; owner's right; licences that allow sharing |
+
+In India, financial cyber fraud can be reported on the helpline **1930** or at [cybercrime.gov.in](https://cybercrime.gov.in/) (check that the number is still current).
+
+**Expert note.** HTTPS shows only that the *connection* is private. A cheating site can have it too. More on the technology is in [Networks and security](../../paper-2/unit-09/05-www-and-security.md).
+
+## Check yourself
+
+1. You write to 50 students and want to hide their addresses. Which field do you use?
+2. Which protocol keeps mail on the server for all your devices?
+3. Is Firefox a search engine?
+4. "Your account closes today, click here." What is this?
+
+<details>
+<summary>Show answers</summary>
+
+1. **Bcc**.
+2. **IMAP**.
+3. **No**, a browser.
+4. **Phishing**.
+
+</details>

@@ -21,6 +21,14 @@ Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [Digital logic circuits and components](unit-02/01-digital-logic.md)
+- [Data representation and computer arithmetic](unit-02/02-data-representation-arithmetic.md)
+- [Register transfer, basic computer and control](unit-02/03-basic-computer-and-control.md)
+- [CPU, pipelining and vector processing](unit-02/04-cpu-pipeline-vector.md)
+- [Input-output, memory and multiprocessors](unit-02/05-io-memory-multiprocessors.md)
+
 ### 2.1 Combinational circuits
 
 Output depends only on the *present* inputs.

@@ -17,6 +17,13 @@ Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [Software process models](unit-06/01-process-models.md)
+- [Requirements and design](unit-06/02-requirements-and-design.md)
+- [Quality, risk, estimation and scheduling](unit-06/03-quality-risk-estimation.md)
+- [Testing and configuration management](unit-06/04-testing-and-configuration.md)
+
 ### 2.1 Software and process
 
 Software is developed, not manufactured. It does not wear out but *deteriorates* through change. **Software engineering** applies a systematic, disciplined, quantifiable approach to development, operation and maintenance.

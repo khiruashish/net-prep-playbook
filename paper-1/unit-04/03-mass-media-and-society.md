@@ -1,0 +1,120 @@
+# Mass media and society
+
+[Back to Unit 4](../04-communication.md)
+
+**Syllabus covered:** mass media and society.
+
+## What is mass communication?
+
+**Start here.** A teacher sees the faces in her class. A newsreader sees only a camera; a million people watch, and she knows none of them. That is mass communication.
+
+**Marks:** large, mixed and unknown audience; quick; one source to many; **late feedback**; *gatekeepers* choose what is shown.
+
+| Media | Examples | Strong point |
+|---|---|---|
+| Print | Newspaper, magazine | Depth, record |
+| Electronic | Radio, television, film | Speed; radio needs no reading |
+| New media | Websites, social media, podcasts | Two-way, personal, at any time |
+| Folk | Puppet, street play, folk song | Near to local people |
+
+**Four functions**
+
+| Function | Example |
+|---|---|
+| Surveillance (information) | Cyclone warning |
+| Correlation (interpretation) | Editorial |
+| Transmission of culture | Festivals, language |
+| Entertainment | Film |
+
+The first three are from Lasswell; Charles Wright added entertainment. **Dysfunction:** too much information can make people passive (*narcotising dysfunction*).
+
+## How strong is the effect?
+
+```mermaid
+flowchart LR
+  A["1920s–40s: very strong (magic bullet)"] --> B["1940s–60s: limited (two-step flow)"] --> C["1970s on: strong again, but slow (agenda, cultivation)"]
+```
+
+| Theory | Says | Names |
+|---|---|---|
+| **Magic bullet**, hypodermic needle | Media hit everybody directly | (Lasswell's time) |
+| **Two-step flow** | Media → **opinion leaders** → people | Lazarsfeld, Katz |
+| **Uses and gratifications** | What do *people do with media*? The audience is active | Katz, Blumler |
+| **Agenda setting** | Media tell us not *what to think* but **what to think about** | McCombs, Shaw |
+| **Cultivation** | Much television makes the world look like television (*mean world*) | **Gerbner** |
+| **Spiral of silence** | People who feel in the minority stay silent | **Noelle-Neumann** |
+| Gatekeeping | Someone chooses the news | Lewin, White |
+| Framing | *How* it is told shapes the meaning | Entman, Goffman |
+| Knowledge gap | The educated gain faster from new information | Tichenor and others |
+| Diffusion of innovations | New ideas spread through groups | **Rogers** |
+| Dependency | The more we need media, the stronger they are | Ball-Rokeach, DeFleur |
+
+**Rogers' groups:** innovators 2.5%, early adopters 13.5%, early majority 34%, late majority 34%, laggards 16%.
+
+**McLuhan:** "**The medium is the message**" and "**global village**". *Hot* media fill one sense with much detail (radio, film). *Cool* media ask the audience to fill in (telephone, television of his day).
+
+**Press theories** (Siebert, Peterson, Schramm): authoritarian, libertarian, social responsibility, Soviet communist. McQuail added development and democratic-participant.
+
+## Media in India
+
+| Year | Event |
+|---|---|
+| 1780 | *Bengal Gazette* of J. A. Hicky, first newspaper |
+| 1913 | *Raja Harishchandra*, by Dadasaheb Phalke |
+| 1927 | Regular radio broadcasting begins |
+| 1936 | Name All India Radio (Akashvani later) |
+| 1959 | Television begins in Delhi |
+| 1975–76 | **SITE**: satellite television for villages |
+| 1982 | Colour television, national network |
+| 1997 | Prasar Bharati starts work (Act of 1990) |
+
+| Body | Role |
+|---|---|
+| Prasar Bharati | Public broadcaster: Akashvani and Doordarshan |
+| Press Council of India | Watches over the standards of the press; has moral authority |
+| PIB | Government information to the press |
+| TRAI | Regulator of telecom and broadcasting carriage |
+| CBFC | Film certificates |
+
+*Community radio* is run by and for a local community. **Development communication** uses media for social change, as in health and farming. (These bodies are stable, but their rules change; check before the exam.)
+
+**Freedom of the press** follows from **Article 19(1)(a)**, freedom of speech and expression. It is not named separately. Reasonable limits are in Article 19(2). The media are often called the **fourth pillar** of democracy.
+
+## Media and society today
+
+| Helps | Harms |
+|---|---|
+| Education, awareness | Fake news |
+| Democracy, watching power | Media trials, sensation |
+| Voice for the weak | Consumerism, stereotypes |
+| Quick help in disaster | Addiction, privacy loss |
+
+| Term | Means |
+|---|---|
+| Misinformation | False, but shared **without** bad intent |
+| **Disinformation** | False, shared **to deceive** |
+| Malinformation | True, used to harm |
+| Echo chamber, filter bubble | You meet only views like your own |
+| Deepfake | False picture, sound or video made by AI |
+| Clickbait | A headline that promises too much |
+| Paid news | Advertisement that looks like news |
+| Yellow journalism | Sensation instead of facts |
+
+**Media literacy:** *access, analyse, evaluate, create*. Before you share, ask: who says it, how do they know, who else reports it, what is the date?
+
+## Check yourself
+
+1. "The media tell us what to think about." Which theory is this?
+2. Who gave the phrase "global village"?
+3. People hide their opinion because they feel alone. Which theory is it?
+4. An uncle forwards a false health tip and believes it. Is it misinformation or disinformation?
+
+<details>
+<summary>Show answers</summary>
+
+1. **Agenda setting**.
+2. **Marshall McLuhan**.
+3. **Spiral of silence**.
+4. **Misinformation**.
+
+</details>

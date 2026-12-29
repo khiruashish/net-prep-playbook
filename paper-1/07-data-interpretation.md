@@ -14,6 +14,12 @@ Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. I
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [Data: sources, acquisition and classification](unit-07/01-data-and-classification.md)
+- [Charts and mapping of data](unit-07/02-charts-and-mapping.md)
+- [Data interpretation: solved sets](unit-07/03-solved-sets.md)
+
 ### 2.1 Data and its sources
 
 **Data** are raw facts. When organised and given meaning they become **information**. (Datum is singular.)
