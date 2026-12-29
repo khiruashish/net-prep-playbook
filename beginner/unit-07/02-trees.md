@@ -4,7 +4,9 @@
 
 *Family-tree shaped data: binary, search, AVL, B, B+, heaps, tries, forests*
 
-**In this lesson:** the basics; Tree words and counts; Rebuilding a tree, worked; Forest and general trees; Threaded binary tree; Binary search tree: insert and delete; AVL rotations, worked; B tree, B+ tree and B\* tree; Heaps, worked; Counting nodes and leaves; Red-black trees and other balanced trees; B+ tree by insertion, worked; AVL limits, word trees and heap insert.
+**In this lesson:** the basics; Tree words and counts; Rebuilding a tree, worked; Forest and general trees; Threaded binary tree; Binary search tree: insert and delete; AVL rotations, worked; B tree, B+ tree and B\* tree; Heaps, worked; Counting nodes and leaves; Red-black trees and other balanced trees; B+ tree by insertion, worked; AVL limits, word trees and heap insert; 2-3-4 trees, labelled trees and weighted paths.
+
+**Exam weight:** 45 questions in 18 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -177,6 +179,18 @@ In a B+ tree a leaf split **copies** the key up. In a B tree the key **moves** u
 **Insert in a min-heap:** put it at the end; while it is smaller than its parent, swap. Example: 5 into [3, 8, 6, 12]: it lands under 8; 5 &lt; 8, swap; 5 > 3, stop: [3, 5, 6, 12, 8].
 
 **Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q106, Q108, Q110, Q111; June 2023 Q31, Q88 (from an unofficial copy); June 2019 Q37 (from an unofficial copy).
+
+## 2-3-4 trees, labelled trees and weighted paths
+
+A **2-3-4 tree** (B-tree of order 4) and a **red-black tree** are two pictures of the same thing.
+
+**How many binary trees with n nodes?** Shapes: C(2n, n)/(n + 1). With labels: × n!. Example: n = 3: 5 shapes, 30 labelled trees; binary search trees: 5.
+
+**Smallest weighted path:** join the two smallest weights again and again (Huffman); the answer is the sum of the joined values. Example: 2, 3, 5, 7: 5, 10, 17: total **32**.
+
+**Join two balanced search trees** with m and n items: write both in order, merge, build again: O(m + n).
+
+**Asked in:** [December 2023](../../previous-papers/questions-by-lesson.md) Q28; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q27, Q42; [November 2021](../../previous-papers/questions-by-lesson.md) Q43; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q25.
 
 ## Previous-year questions on this lesson
 

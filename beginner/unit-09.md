@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/09-data-communication-networks.md)
 
-This unit has 8 lessons and 82 detailed sub-topics.
+This unit has 8 lessons and 90 detailed sub-topics.
 
 ## [1. Data communication](unit-09/01-data-communication.md)
 
@@ -19,6 +19,7 @@ Sending bits: signals, bandwidth, Nyquist and Shannon, modulation, multiplexing,
 - Transmission errors
 - Frequency and period
 - RZ coding and choosing a line code
+- TDM speed, and baud in Manchester code
 
 ## [2. Networks and topologies](unit-09/02-networks-and-topologies.md)
 
@@ -31,6 +32,7 @@ How computers are joined: LAN, MAN, WAN, star, ring, bus, mesh, wireless
 - Backbone networks and virtual LANs
 - Bridges, switches and loops
 - Token ring and bit length
+- X.25, frame relay and ATM
 
 ## [3. Network models](unit-09/03-network-models.md)
 
@@ -62,6 +64,7 @@ Framing, error control, flow control, medium access, routing, congestion control
 - What a CRC can catch
 - CDMA with Walsh codes
 - Wi-Fi waiting times and hidden nodes
+- Choke packets, code distance and CRC facts
 
 ## [5. Protocols and addressing](unit-09/05-protocols-and-addressing.md)
 
@@ -82,6 +85,8 @@ The rules and addresses: IPv4, IPv6, subnetting, TCP, UDP, DNS, HTTP, email
 - Binary addresses and largest sizes
 - Reading IPv4 header numbers, worked
 - SMTP reply codes, and a DNS question in order
+- Longest prefix match
+- DHCP, mail access, sockets and names
 
 ## [6. Network security](unit-09/06-network-security.md)
 
@@ -99,6 +104,7 @@ Keeping messages private: attacks, encryption, RSA, digital signatures, firewall
 - Caesar and columnar transposition, worked
 - Challenge and response
 - Speed of the two kinds of keys; IP spoofing
+- Inside one DES round; key lengths; cipher kinds
 
 ## [7. Mobile technology](unit-09/07-mobile-technology.md)
 
@@ -113,6 +119,7 @@ GSM, CDMA, handoff, mobile IP, SMS, wireless ad hoc networks
 - Communication satellites
 - Ad hoc networks and geolocation
 - Mobile generations
+- Wireless numbers, MANET and satellites
 
 ## [8. Cloud and Internet of Things](unit-09/08-cloud-and-internet-of-things.md)
 
@@ -125,3 +132,4 @@ Renting computers over the internet (SaaS, PaaS, IaaS), and everyday objects tha
 - Resource management and SLA
 - IoT: layers, devices and protocols
 - What makes virtual servers possible?
+- Service agreement and virtual machines, in order

@@ -4,7 +4,9 @@
 
 *Simple units that learn from examples: perceptron, layers, supervised and unsupervised learning*
 
-**In this lesson:** the basics; Learning AND with a perceptron, worked; Why XOR needs a hidden layer; Backpropagation, one step worked; Supervised, unsupervised and reinforcement learning; Learning rules; Self-organising maps, worked; Hopfield network, worked; Deep networks in brief; Net input and networks by learning type; Training in order, sigmoid slope and rewards.
+**In this lesson:** the basics; Learning AND with a perceptron, worked; Why XOR needs a hidden layer; Backpropagation, one step worked; Supervised, unsupervised and reinforcement learning; Learning rules; Self-organising maps, worked; Hopfield network, worked; Deep networks in brief; Net input and networks by learning type; Training in order, sigmoid slope and rewards; What networks can learn; learning from rewards.
+
+**Exam weight:** 30 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -162,6 +164,26 @@ Each change lowers the **energy**, so with one-at-a-time updates it always settl
 **Supervised** learning uses labelled data; **unsupervised** needs **no** labels and is used for exploring and summarising data.
 
 **Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q104, Q133, Q141; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q136; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q123, Q129; June 2019 Q34, Q45, Q85 (from an unofficial copy).
+
+## What networks can learn; learning from rewards
+
+**Universal approximation theorem:** a network with one hidden layer and enough neurons can come as close as you like to any **continuous** function on a closed range.
+
+**Learning from rewards:**
+
+| Method | Needs a model? | Idea |
+|---|---|---|
+| Adaptive dynamic programming | Learns one | Then solves the Markov decision process |
+| Temporal difference | No | Corrects values after each step |
+| Q-learning | No | Learns the value of each action |
+
+**Gradient descent:** new weight = old weight − rate × slope of the error. The minus sign walks **downhill**.
+
+**Worked example.** A linear neuron with factor 2, inputs 1, 3, weights 4, 5: 2 × (4 + 15) = 38.
+
+**Expert systems:** diagnosis. **NLP:** text summaries. **Computer vision:** images.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q124, Q128, Q130; [December 2019](../../previous-papers/questions-by-lesson.md) Q63; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q40.
 
 ## Previous-year questions on this lesson
 

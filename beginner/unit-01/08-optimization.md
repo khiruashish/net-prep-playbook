@@ -4,7 +4,9 @@
 
 *Finding the best plan within limits: linear programming, simplex, transportation, assignment, PERT-CPM*
 
-**In this lesson:** the basics; Writing the mathematical model; The simplex method in plain steps; Duality and the dual simplex method; Sensitivity analysis; Integer programming; Transportation problem, worked; Assignment problem: the Hungarian method; PERT and CPM, worked; Standard form and basic feasible solutions; Transportation: loops and degeneracy; Convex sets and functions; Which method for which problem?.
+**In this lesson:** the basics; Writing the mathematical model; The simplex method in plain steps; Duality and the dual simplex method; Sensitivity analysis; Integer programming; Transportation problem, worked; Assignment problem: the Hungarian method; PERT and CPM, worked; Standard form and basic feasible solutions; Transportation: loops and degeneracy; Convex sets and functions; Which method for which problem?; Merge and burst events, and basic solutions.
+
+**Exam weight:** 25 questions in 14 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -180,6 +182,22 @@ A **convex function** curves up like a bowl. Every local minimum is then a **glo
 **Dual when variables have no sign limit:** for max cx with Ax ≤ b and x free, the dual is min by with Aᵀy **= c**, y ≥ 0. If x ≥ 0 is given, it is Aᵀy **≥ c**.
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q60; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q65; June 2019 Q53 (from an unofficial copy).
+
+## Merge and burst events, and basic solutions
+
+**Merge event:** several activities **end** there. **Burst event:** several activities **start** there. PERT mainly looks at time, with three guesses for each activity.
+
+**Basic solution:** with m equations and n unknowns, set n − m unknowns to 0 and solve the rest. An answer with more non-zero unknowns than equations is not basic.
+
+**Worked example.** x + y + z = 6, x − y = 2: with z = 0: x = 4, y = 2 (basic). x = 3, y = 1, z = 2 also solves it, but three non-zero values for two equations: not basic.
+
+**Transportation, m sources and n places:** a non-degenerate basic answer fills exactly **m + n − 1** boxes, in independent positions.
+
+**Diet problem:** make the cost small, with "at least" limits. Its dual makes a profit large, with "at most" limits.
+
+**Integer linear programming** has no known quick method; ordinary linear programming has.
+
+**Asked in:** [December 2018](../../previous-papers/questions-by-lesson.md) Q8; [December 2019](../../previous-papers/questions-by-lesson.md) Q1; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q76; [December 2023](../../previous-papers/questions-by-lesson.md) Q91, Q94; [December 2024](../../previous-papers/questions-by-lesson.md) Q7.
 
 ## Previous-year questions on this lesson
 

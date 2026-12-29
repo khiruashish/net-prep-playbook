@@ -4,7 +4,9 @@
 
 *Dots joined by lines, like cities and roads: trees, Euler and Hamilton paths, shortest path, colouring, cut sets*
 
-**In this lesson:** the basics; Kinds of graphs; Euler and Hamilton, side by side; Trees, rooted trees and traversals; Prefix codes and Huffman trees; Shortest path and spanning trees; Cut sets, bridges and connectivity; Planar graphs and colouring; Edge counts for forests and connected graphs; Sufficient conditions for a Hamilton circuit; Edges from degrees, and crossing numbers.
+**In this lesson:** the basics; Kinds of graphs; Euler and Hamilton, side by side; Trees, rooted trees and traversals; Prefix codes and Huffman trees; Shortest path and spanning trees; Cut sets, bridges and connectivity; Planar graphs and colouring; Edge counts for forests and connected graphs; Sufficient conditions for a Hamilton circuit; Edges from degrees, and crossing numbers; Leaves from degrees, and ordering famous graphs.
+
+**Exam weight:** 25 questions in 12 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -154,6 +156,28 @@ For Kₘ,ₙ (small cases) it is ⌊m/2⌋⌊(m−1)/2⌋⌊n/2⌋⌊(n−1)/2�
 **Ways to describe a tree:** connected with no loop; connected with n − 1 lines; no loop and n − 1 lines; connected, but any removal breaks it. All mean the same.
 
 **Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q58, Q105; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q57; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q83.
+
+## Leaves from degrees, and ordering famous graphs
+
+In a tree the degrees add up to 2(V − 1).
+
+**Worked example.** 3 dots of degree 3, 2 dots of degree 2, L leaves: 9 + 4 + L = 2(5 + L − 1), so L = **5**.
+
+| Graph | Lines | For n = 4 |
+|---|---|---|
+| Cycle Cₙ | n | 4 |
+| Complete Kₙ | n(n − 1)/2 | 6 |
+| Wheel Wₙ | 2n | 8 |
+| Complete bipartite Kₙ,ₙ | n² | 16 |
+| Cube Qₙ | n × 2ⁿ⁻¹ | 32 |
+
+The order of Kₙ and Wₙ changes with n: they are equal at n = 5. A wheel is regular only when n = 3 (it is K₄).
+
+**With k separate parts,** a simple graph has at least n − k lines and at most (n − k)(n − k + 1)/2.
+
+**The handshake puzzle:** 3 couples meet, nobody greets their own partner, and one man hears 5 different answers from the others. The answers must be 0, 1, 2, 3, 4. The person with 4 is married to the one with 0, 3 goes with 1, so his partner shook **2** hands.
+
+**Asked in:** [December 2019](../../previous-papers/questions-by-lesson.md) Q7; [November 2021](../../previous-papers/questions-by-lesson.md) Q26; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q76; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q3; [December 2024](../../previous-papers/questions-by-lesson.md) Q58.
 
 ## Previous-year questions on this lesson
 

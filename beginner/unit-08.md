@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/08-theory-of-computation-compilers.md)
 
-This unit has 9 lessons and 66 detailed sub-topics.
+This unit has 9 lessons and 70 detailed sub-topics.
 
 ## [1. Theory of computation basics](unit-08/01-theory-of-computation-basics.md)
 
@@ -27,6 +27,7 @@ Patterns a simple machine can check: DFA, NFA, regular expressions, pumping lemm
 - Reading regular expressions from UNIX tools
 - When are two machines equivalent?
 - More rules for regular languages
+- Homomorphisms, substrings and final states
 
 ## [3. Context-free languages](unit-08/03-context-free-languages.md)
 
@@ -41,6 +42,7 @@ Grammars and machines with a stack: ambiguity, normal forms, pushdown automata
 - Linear and deterministic context-free languages
 - Height and steps of a derivation
 - Which counts can one stack check?
+- Cleaning a grammar in the safe order
 
 ## [4. Turing machines](unit-08/04-turing-machines.md)
 
@@ -54,6 +56,7 @@ The simplest model of a full computer, and context-sensitive languages
 - The universal Turing machine
 - Machines compared by power
 - Primitive recursion and Ackermann's function
+- Turing machines with several tapes
 
 ## [5. Unsolvable problems](unit-08/05-unsolvable-problems.md)
 
@@ -78,6 +81,7 @@ A compiler reads words, then grammar: tokens, top-down LL, bottom-up LR parsing
 - Operator precedence and error recovery
 - What each compiler part produces
 - FIRST, FOLLOW and table counting, worked
+- Finding handles
 
 ## [7. Semantic analysis](unit-08/07-semantic-analysis.md)
 

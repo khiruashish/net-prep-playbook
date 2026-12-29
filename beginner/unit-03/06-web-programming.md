@@ -4,7 +4,9 @@
 
 *Making web pages: HTML, DHTML, XML, scripting, Java, servlets, applets*
 
-**In this lesson:** the basics; A complete small web page; CSS and the DOM; XML, DTD and schema; Scripting: client side and server side; Java, applets and servlets; JavaScript scope and closures; HTML alignment, and CSS and XML facts.
+**In this lesson:** the basics; A complete small web page; CSS and the DOM; XML, DTD and schema; Scripting: client side and server side; Java, applets and servlets; JavaScript scope and closures; HTML alignment, and CSS and XML facts; Java web names and useful HTML tags.
+
+**Exam weight:** 21 questions in 13 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -128,6 +130,29 @@ A function remembers the variables around the place where it was **written**. Th
 - **Well-formed** = correct syntax. **Valid** = well-formed and follows its DTD or schema.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q1; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q41, Q42.
+
+## Java web names and useful HTML tags
+
+| Name | Meaning |
+|---|---|
+| JVM | Runs byte code |
+| JRE | JVM plus libraries: enough to run |
+| JDK | JRE plus compiler: needed to develop |
+| JNDI | Finds things by name (naming and directory) |
+| RMI | Calls a method on another computer |
+| JDBC | Talks to databases |
+
+**A servlet session** goes on when the user refreshes the page. It ends after a time-out or invalidate(). HTTP itself remembers nothing, so cookies or URL rewriting carry the session number.
+
+| Tag | Use |
+|---|---|
+| &lt;map> | Clickable areas on an image |
+| &lt;ul>, &lt;ol>, &lt;dl> | Bullet, numbered and definition list |
+| &lt;tr> | One table row |
+| valign | Up-down position in a cell |
+| alt | Text for people who cannot see the image |
+
+**Asked in:** [November 2020](../../previous-papers/questions-by-lesson.md) Q10; [November 2021](../../previous-papers/questions-by-lesson.md) Q1, Q4; [December 2019](../../previous-papers/questions-by-lesson.md) Q85; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q12, Q47.
 
 ## Previous-year questions on this lesson
 

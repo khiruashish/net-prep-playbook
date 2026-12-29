@@ -4,7 +4,9 @@
 
 *Writing numbers in bits: number systems, complements, fixed point, floating point, error detection codes*
 
-**In this lesson:** the basics; Changing between number systems; Codes: BCD, Excess-3, Gray and ASCII; Complements and subtraction; Floating point (IEEE 754), worked; Multiplication: shift-add and Booth; Division: restoring and non-restoring; Error-detecting and error-correcting codes; Adding and subtracting in other bases; Fractions and quick base changes; Hamming distance and the Hamming bound.
+**In this lesson:** the basics; Changing between number systems; Codes: BCD, Excess-3, Gray and ASCII; Complements and subtraction; Floating point (IEEE 754), worked; Multiplication: shift-add and Booth; Division: restoring and non-restoring; Error-detecting and error-correcting codes; Adding and subtracting in other bases; Fractions and quick base changes; Hamming distance and the Hamming bound; Finding the base from an equation; codes that complement themselves.
+
+**Exam weight:** 27 questions in 16 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -164,6 +166,23 @@ Detect d − 1; correct ⌊(d − 1)/2⌋. So to correct t errors you need d ≥
 **Worked example.** Hamming (7, 4): 2⁴ × (1 + 7) = 128 = 2⁷. It is perfect.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q64, Q65; [July 2018](../../previous-papers/july-2018-paper-2.md) Q49.
+
+## Finding the base from an equation; codes that complement themselves
+
+**Base from the roots:** the numbers in the equation are written in an unknown base b, and the roots are one digit each.
+
+**Worked example.** x² − 11x + 22 = 0 has roots 3 and 6. Sum 9 = (11) in base b = b + 1, so b = **8**. Check: product 18 = 2 × 8 + 2.
+
+**Self-complementing code:** changing every 0 to 1 and every 1 to 0 gives the code of 9 − digit.
+
+| Digit | 8421 | 2421 | Excess-3 |
+|---|---|---|---|
+| 3 | 0011 | 0011 | 0110 |
+| 6 | 0110 | 1100 | 1001 |
+
+2421 and excess-3 are self-complementing; 8421 is not.
+
+**Asked in:** [December 2019](../../previous-papers/questions-by-lesson.md) Q69; [November 2020](../../previous-papers/questions-by-lesson.md) Q8; [November 2021](../../previous-papers/questions-by-lesson.md) Q81.
 
 ## Previous-year questions on this lesson
 

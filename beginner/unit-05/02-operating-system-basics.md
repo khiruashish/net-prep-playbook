@@ -4,7 +4,9 @@
 
 *The manager between you and the hardware: structure, services, system calls, booting*
 
-**In this lesson:** the basics; What the operating system does for you; System calls, step by step; Structures compared; Policy and mechanism; System boot; Memory-mapped I/O and protection; Real-time operating systems.
+**In this lesson:** the basics; What the operating system does for you; System calls, step by step; Structures compared; Policy and mechanism; System boot; Memory-mapped I/O and protection; Real-time operating systems; Passing values to a system call, and layers.
+
+**Exam weight:** 13 questions in 10 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -109,6 +111,16 @@ An **RTOS** must answer within a fixed time. It has several tasks with **priorit
 **Library call or system call?** strlen works in user mode only. read enters the kernel. printf is a library function that calls write inside.
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q84, Q86; June 2023 Q6, Q90 (from an unofficial copy).
+
+## Passing values to a system call, and layers
+
+**Three ways:** in **registers** (few values); in a **block in memory**, giving its address; on the **stack**. The last two allow any number of values.
+
+**Starting a computer:** power on → self-test → BIOS or UEFI finds the disk → boot loader → kernel → first process → login.
+
+**Microkernel:** keeps only messages, basic scheduling and memory in the kernel. It lets **client** programs talk to **services** that run as ordinary programs.
+
+**Asked in:** [December 2019](../../previous-papers/questions-by-lesson.md) Q31; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q18, Q80.
 
 ## Previous-year questions on this lesson
 

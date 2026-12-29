@@ -4,7 +4,9 @@
 
 *Truth in between, like “fairly tall”: membership, operations, fuzzy rules, defuzzification*
 
-**In this lesson:** the basics; Membership functions, worked; More operations; Linguistic variables and hedges; Fuzzy relations and composition, worked; Fuzzy control: a fan, worked; Defuzzification methods; Composition with larger relations, worked; Pairs of fuzzy operations.
+**In this lesson:** the basics; Membership functions, worked; More operations; Linguistic variables and hedges; Fuzzy relations and composition, worked; Fuzzy control: a fan, worked; Defuzzification methods; Composition with larger relations, worked; Pairs of fuzzy operations; Crossover point, λ-cuts and more pairs.
+
+**Exam weight:** 11 questions in 7 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -152,6 +154,24 @@ A t-norm (AND) and a t-conorm (OR, also called s-norm) form a **dual pair** if D
 **Parts of a fuzzy system:** fuzzifier, rule base, inference engine, defuzzifier.
 
 **Asked in:** June 2019 Q11, Q13, Q50 (from an unofficial copy); June 2023 Q8 (from an unofficial copy).
+
+## Crossover point, λ-cuts and more pairs
+
+- **Core:** membership 1. **Support:** more than 0. **Crossover point:** exactly **0.5**.
+- **λ-cut of a relation:** put 1 where the value is at least λ, otherwise 0. The cut of a union is the union of the cuts; the same for intersection. For the **complement** it fails, except at λ = 0.5.
+
+| Operation | Formula |
+|---|---|
+| Bounded sum | min(1, a + b) |
+| Bounded difference | max(0, a − b) |
+| Algebraic sum | a + b − ab |
+| Algebraic product | ab |
+
+**A less common dual pair:** AND = ab/(a + b − ab), OR = (a + b − 2ab)/(1 − ab).
+
+**Rule models:** Mamdani (the answer is a fuzzy set), Takagi-Sugeno-Kang (a formula), Kosko's standard additive model. The last two are called **additive** rule models, because they add up the results of the rules.
+
+**Asked in:** [December 2023](../../previous-papers/questions-by-lesson.md) Q38; [June 2025](../../previous-papers/questions-by-lesson.md) Q60, Q74; [December 2019](../../previous-papers/questions-by-lesson.md) Q61, Q62.
 
 ## Previous-year questions on this lesson
 

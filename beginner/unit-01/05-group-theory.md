@@ -4,7 +4,9 @@
 
 *Sets with one operation that follow fixed rules: groups, subgroups, cosets, homomorphism, rings, fields*
 
-**In this lesson:** the basics; From semigroup to group; Reading a Cayley table; Subgroups, cosets and Lagrange's theorem; Homomorphism, isomorphism and automorphism; Normal subgroups, quotients and products; Rings, integral domains and fields; Inverses, identity and orders; Automorphisms of the integers, and quasigroups.
+**In this lesson:** the basics; From semigroup to group; Reading a Cayley table; Subgroups, cosets and Lagrange's theorem; Homomorphism, isomorphism and automorphism; Normal subgroups, quotients and products; Rings, integral domains and fields; Inverses, identity and orders; Automorphisms of the integers, and quasigroups; Quick facts about groups; Subrings, ideals, integral domains and fields.
+
+**Exam weight:** 15 questions in 10 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -122,6 +124,28 @@ An automorphism of (ℤ, +) must send the generator 1 to a generator: 1 or −1.
 **The sign map** sends each non-zero real number to +1 or −1. It is a homomorphism, because sign(ab) = sign(a) × sign(b). Its kernel is the positive numbers.
 
 **Asked in:** June 2023 Q43, Q47, Q82 (from an unofficial copy); [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q63.
+
+## Quick facts about groups
+
+- The inverse of xy is y⁻¹x⁻¹: the order turns round. = If x⁵ = e and y³ = e, the inverse of x²y is y²x³.
+- If (xy)² = x²y² for all x and y, the group is **commutative**.
+- A non-empty **finite** set inside a group that is closed under the operation is already a subgroup.
+- The size of a subgroup divides the size of the group. So does the order of every element.
+- A group with an even number of elements has an element a ≠ e with a ∗ a = e.
+- The only idempotent (a ∗ a = a) in a group is e. In a semigroup there can be many.
+
+**Asked in:** [December 2019](../../previous-papers/questions-by-lesson.md) Q66; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q41; [December 2023](../../previous-papers/questions-by-lesson.md) Q86; [December 2024](../../previous-papers/questions-by-lesson.md) Q40; [June 2025](../../previous-papers/questions-by-lesson.md) Q53.
+
+## Subrings, ideals, integral domains and fields
+
+- **Subring:** a smaller ring inside a ring. Check that subtraction and multiplication stay inside.
+- **Left ideal:** multiplying from the left by **any** element of the big ring stays inside. **Right ideal:** the same from the right.
+- **Integral domain:** if ab = 0, then a = 0 or b = 0. = In ℤ₆, 2 × 3 = 0, so it is not one.
+- **Field:** every non-zero element has an inverse.
+
+Every field is an integral domain. The integers are an integral domain but **not** a field. A **finite** integral domain is always a field. ℤₙ is a field exactly when n is prime.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q51, Q52, Q53.
 
 ---
 

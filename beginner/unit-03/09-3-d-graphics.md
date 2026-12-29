@@ -4,7 +4,9 @@
 
 *Curves, surfaces, 3-D transforms, projection, and hiding surfaces you cannot see*
 
-**In this lesson:** the basics; Polygon and quadric surfaces; 3-D transformations; Bézier curves, worked; B-spline curves and continuity; Projections; Visible surface detection; Illumination and shading; Painter's algorithm and back faces; Quadric surface equations.
+**In this lesson:** the basics; Polygon and quadric surfaces; 3-D transformations; Bézier curves, worked; B-spline curves and continuity; Projections; Visible surface detection; Illumination and shading; Painter's algorithm and back faces; Quadric surface equations; The middle of a Bézier curve; what projections keep.
+
+**Exam weight:** 18 questions in 10 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -136,6 +138,24 @@ Light on a surface has three parts:
 **Shading:** Gouraud **interpolates** colours. **Painter's** is also called **depth sort**. A Z-buffer keeps the **nearest** depth.
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q63, Q68, Q69; June 2023 Q58 (from an unofficial copy).
+
+## The middle of a Bézier curve; what projections keep
+
+For four control points, at t = ½: P = (P₀ + 3P₁ + 3P₂ + P₃)/8.
+
+**Worked example.** (0, 0), (0, 4), (4, 4), (4, 0): x = (0 + 0 + 12 + 4)/8 = 2, y = (0 + 12 + 12 + 0)/8 = 3. The point is **(2, 3)**.
+
+The curve touches only the **first and last** control points, and stays inside the shape around all four.
+
+| Property | Perspective | Orthographic |
+|---|---|---|
+| Straight lines stay straight | Yes | Yes |
+| Parallel lines stay parallel | No, unless parallel to the screen | Yes |
+| Far things look smaller | Yes | No |
+
+**Back-face culling** works on the object (object precision). **Z-buffer** works on pixels (image precision).
+
+**Asked in:** [November 2021](../../previous-papers/questions-by-lesson.md) Q9; [November 2020](../../previous-papers/questions-by-lesson.md) Q46, Q76; [December 2018](../../previous-papers/questions-by-lesson.md) Q44, Q45; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q12.
 
 ## Previous-year questions on this lesson
 

@@ -4,7 +4,9 @@
 
 *Is it good? McCall’s factors, ISO 9126, reviews, CMM levels, reliability*
 
-**In this lesson:** the basics; McCall and ISO 9126 side by side; Quality control, assurance and cost of quality; Reviews and defect removal; Risk management; RMMM with an example; Software reliability; CMM levels and availability, worked; Static and dynamic metrics; reliability from failures.
+**In this lesson:** the basics; McCall and ISO 9126 side by side; Quality control, assurance and cost of quality; Reviews and defect removal; Risk management; RMMM with an example; Software reliability; CMM levels and availability, worked; Static and dynamic metrics; reliability from failures; Naming risks; when must it be repaired?.
+
+**Exam weight:** 21 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -125,6 +127,22 @@ Hardware wears out, giving a **bathtub curve**: many early failures, few in the 
 **Security risk = chance × loss.** Common web risks: injection, broken login, wrong settings, scripts put in by others (XSS).
 
 **Asked in:** June 2023 Q3, Q49 (from an unofficial copy); June 2019 Q54 (from an unofficial copy).
+
+## Naming risks; when must it be repaired?
+
+| Risk | Example |
+|---|---|
+| Project | Staff leave, money runs out |
+| Technical | The design cannot be built |
+| Business | Nobody wants the product |
+| Known / predictable | Seen in past projects |
+| Unpredictable | Comes as a surprise |
+
+**Availability** = MTBF/(MTBF + MTTR). Example: Failure every 1000 minutes, wanted 99.9%: MTTR ≈ 1000 × 0.001/0.999 ≈ **1 minute**.
+
+**Quality control:** checks the **product** (reviews, tests). **Quality assurance:** checks and reports on the **process**.
+
+**Asked in:** [December 2024](../../previous-papers/questions-by-lesson.md) Q8; [November 2021](../../previous-papers/questions-by-lesson.md) Q15; [November 2020](../../previous-papers/questions-by-lesson.md) Q85.
 
 ## Previous-year questions on this lesson
 

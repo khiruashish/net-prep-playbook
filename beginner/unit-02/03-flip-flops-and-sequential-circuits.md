@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Latch and flip-flop; Excitation tables and conversion; Designing a sequential circuit; Shift registers, worked; Counters, worked; Memory unit: address and data lines; Designing a down counter with JK flip-flops; Set-up time, hold time and clock speed; Joining counters.
 
+**Exam weight:** 8 questions in 6 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 **Sequential circuits** remember the past, like a lift that knows its floor. A **flip-flop** keeps one bit, called Q, until a clock pulse tells it to change. The **clock** is a steady tick that keeps every part in step.

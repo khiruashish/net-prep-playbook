@@ -4,7 +4,9 @@
 
 *Algebra with 0 and 1, and simplifying functions*
 
-**In this lesson:** the basics; Building a function from a truth table; Simplifying by algebra, step by step; Complement, dual and self-dual; Functionally complete sets; The laws in one place, with names.
+**In this lesson:** the basics; Building a function from a truth table; Simplifying by algebra, step by step; Complement, dual and self-dual; Functionally complete sets; The laws in one place, with names; Which lattices are Boolean algebras?.
+
+**Exam weight:** 7 questions in 6 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -99,6 +101,19 @@ These are the axioms and theorems that define a Boolean algebra. Proofs and pict
 | · | ∧ | ∩ |
 | ′ | ¬ | Complement |
 | 0 and 1 | False and true | ∅ and U |
+
+## Which lattices are Boolean algebras?
+
+- A finite Boolean algebra has 2ⁿ elements. So none has 5 or 6 elements.
+- Every element has exactly **one** complement.
+- It is distributive and complemented, and also relatively complemented.
+- **Distributive → modular,** but not the other way.
+
+**Modular lattice rule:** if a ≤ c, then a ∨ (b ∧ c) = (a ∨ b) ∧ c.
+
+Two Boolean algebras with the same number of atoms have the same shape.
+
+**Asked in:** [December 2018](../../previous-papers/questions-by-lesson.md) Q5; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q42; [September 2022](../../previous-papers/questions-by-lesson.md) Q93.
 
 ---
 

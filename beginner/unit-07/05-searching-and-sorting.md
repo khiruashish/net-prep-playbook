@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Searching in detail; Bubble, selection and insertion, worked on 5, 1, 4, 2; Merge sort, worked; Quick sort, worked; Heap, counting, radix, bucket and shell sort; Which sort should I choose?; Sorting strings, and passes of radix sort; The second smallest, and small facts.
 
+**Exam weight:** 13 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 **Searching**

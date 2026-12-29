@@ -4,7 +4,9 @@
 
 *Planning tables: ER diagrams, relational model, keys, constraints, relational algebra and calculus*
 
-**In this lesson:** the basics; Attributes in an ER diagram; Weak entities and extended ER; From ER diagram to tables, worked; Constraints and what breaks them; Counting super keys; Relational algebra, worked; Relational calculus and Codd's rules; How the kinds of keys relate; Specialisation and generalisation, in exam words.
+**In this lesson:** the basics; Attributes in an ER diagram; Weak entities and extended ER; From ER diagram to tables, worked; Constraints and what breaks them; Counting super keys; Relational algebra, worked; Relational calculus and Codd's rules; How the kinds of keys relate; Specialisation and generalisation, in exam words; Kinds of attributes, and counting join rows.
+
+**Exam weight:** 45 questions in 17 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -131,6 +133,26 @@ A relationship set is a subset of the **Cartesian product** of the entity sets.
 **ON DELETE CASCADE, worked:** R(A, C), where C refers to A: (2,4), (3,4), (4,3), (5,2), (7,2). Delete (2,4). Then rows with C = 2 go: (5,2), (7,2). Then rows with C = 5 or 7: none. In all, **3** rows go.
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q71; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q89; June 2019 Q78 (from an unofficial copy).
+
+## Kinds of attributes, and counting join rows
+
+| Attribute | Example |
+|---|---|
+| Simple | Age |
+| Composite (has parts) | Address: street, city, PIN |
+| Multivalued | Phone numbers |
+| Derived | Age, worked out from date of birth |
+| Complex | Composite and multivalued mixed |
+
+**Join counts:** X has 5 rows and Y has 3. The product has 15. A natural join has from 0 to 15.
+
+**Worked example.** Keys in X: a, b, c, d. Keys in Y: b, c, e. Inner join 2; left outer 4; right outer 3; full outer 5.
+
+**Degree** = number of columns. **Cardinality** = number of rows.
+
+**Alternate key:** a candidate key that was not chosen as the primary key.
+
+**Asked in:** [September 2022](../../previous-papers/questions-by-lesson.md) Q89; [December 2023](../../previous-papers/questions-by-lesson.md) Q96, Q98, Q99, Q100; [December 2024](../../previous-papers/questions-by-lesson.md) Q11, Q65; [December 2019](../../previous-papers/questions-by-lesson.md) Q21.
 
 ## Previous-year questions on this lesson
 

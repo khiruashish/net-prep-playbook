@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Function points, worked; LOC-based estimation, worked; COCOMO in detail; Other estimation models; Scheduling, staffing and timeline charts; Earned value; Cost and team-size questions, worked; COCOMO with a schedule limit, worked.
 
+**Exam weight:** 20 questions in 12 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 Before starting we must guess **size, effort, time and cost**.

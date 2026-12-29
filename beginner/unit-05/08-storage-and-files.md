@@ -4,7 +4,9 @@
 
 *Disk scheduling, disk structure, file access, directories, allocation methods, free space*
 
-**In this lesson:** the basics; Disk capacity and transfer time; All disk scheduling methods on one example; RAID levels; Directories, mounting and sharing; Allocation methods, worked; Free space, efficiency and recovery; I/O hardware and the kernel I/O subsystem; Files on tape: the best order; Linked allocation and seek facts.
+**In this lesson:** the basics; Disk capacity and transfer time; All disk scheduling methods on one example; RAID levels; Directories, mounting and sharing; Allocation methods, worked; Free space, efficiency and recovery; I/O hardware and the kernel I/O subsystem; Files on tape: the best order; Linked allocation and seek facts; Layers of a file system; largest file; tape; RAID levels to match; SCAN and LOOK.
+
+**Exam weight:** 33 questions in 15 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -136,6 +138,34 @@ If they are used with different chances, sort by length ÷ chance, smallest firs
 **Seek time** depends on how far the arm must move and on its inertia: it has to start and stop.
 
 **Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q86, Q93; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q83; June 2019 Q62 (from an unofficial copy); June 2023 Q12 (from an unofficial copy).
+
+## Layers of a file system; largest file; tape
+
+**From program to device:** application → logical file system (names, rights) → file organisation module (logical to physical blocks) → basic file system (commands) → I/O control (drivers) → device.
+
+**Largest file with an inode, worked:** blocks of 1 KB, addresses of 4 bytes, so 256 addresses in a block. 12 direct: 12 KB. Single indirect: 256 KB. Double indirect: 256 × 256 KB = 64 MB. Total about **64.3 MB**.
+
+**Tape, worked:** 100 inches/s, 1000 bytes/inch, 50,000 bytes in blocks of 1000 with a gap of 0.5 inch. Data 50 inches, 50 gaps 25 inches: 75 inches: **0.75 s**. A larger blocking factor means fewer gaps.
+
+**Asked in:** [June 2025](../../previous-papers/questions-by-lesson.md) Q19; [November 2020](../../previous-papers/questions-by-lesson.md) Q17; [September 2022](../../previous-papers/questions-by-lesson.md) Q64.
+
+## RAID levels to match; SCAN and LOOK
+
+| Level | Key phrase |
+|---|---|
+| 0 | Striping only |
+| 1 | Mirror; good for log files |
+| 2 | Memory-style error-correcting code |
+| 3 | Bit-interleaved parity |
+| 4 | Block-interleaved parity, one parity disk |
+| 5 | Block-interleaved, **distributed** parity |
+| 6 | P + Q, survives two failures |
+
+**Worked example.** Head 50, moving up, tracks 0–199, requests 10, 40, 70, 120. **C-LOOK:** 50 → 120, jump to 10, → 40: 70 + 110 + 30 = 210. **C-SCAN:** 50 → 199, 0, → 40: 149 + 199 + 40 = 388.
+
+Some books do not count the jump: read the question.
+
+**Asked in:** [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q15, Q80; [December 2024](../../previous-papers/questions-by-lesson.md) Q41; [June 2025](../../previous-papers/questions-by-lesson.md) Q64, Q96, Q97.
 
 ## Previous-year questions on this lesson
 

@@ -4,7 +4,9 @@
 
 *The language for asking a database questions: create, insert, select, join, views, triggers, injection*
 
-**In this lesson:** the basics; Data types and constraints; Queries on a sample table; Joins; Subqueries: IN, EXISTS, ANY, ALL; Views, procedures, functions and triggers; SQL injection and how to stop it; Storage, aggregates and nested queries; Query language facts.
+**In this lesson:** the basics; Data types and constraints; Queries on a sample table; Joins; Subqueries: IN, EXISTS, ANY, ALL; Views, procedures, functions and triggers; SQL injection and how to stop it; Storage, aggregates and nested queries; Query language facts; Changing tables, comparing with ALL, and "every".
+
+**Exam weight:** 30 questions in 15 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -161,6 +163,32 @@ A **view** is a virtual table. To change values use **UPDATE**; to change the st
 - **Expressive power:** relational algebra, safe tuple calculus and safe domain calculus are **equal**. SQL is stronger, because it can count, add and repeat (recursive queries).
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q78; June 2019 Q90 (from an unofficial copy); [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q85.
+
+## Changing tables, comparing with ALL, and "every"
+
+```sql
+ALTER TABLE emp DROP COLUMN salary;
+UPDATE emp SET salary = salary * 1.1
+ WHERE dept IN (SELECT id FROM dept WHERE name = 'LAB');
+SELECT name FROM emp
+ WHERE salary > ALL (SELECT salary FROM emp WHERE dept = 5);
+```
+
+**> ALL** means more than the largest. **> ANY** means more than the smallest.
+
+**"Students who passed every course"** uses NOT EXISTS twice: there is no course that this student has not passed.
+
+```sql
+SELECT s.name FROM student s WHERE NOT EXISTS
+ (SELECT * FROM course c WHERE NOT EXISTS
+  (SELECT * FROM pass p WHERE p.sid = s.id AND p.cid = c.id));
+```
+
+In relational algebra this is **division**.
+
+**char(10)** always uses 10 places, filled with spaces. **varchar(10)** uses only as many as needed. "cat" takes 10 places or 3.
+
+**Asked in:** [November 2020](../../previous-papers/questions-by-lesson.md) Q98, Q99, Q100; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q96, Q97, Q100; [December 2018](../../previous-papers/questions-by-lesson.md) Q77; [June 2025](../../previous-papers/questions-by-lesson.md) Q17.
 
 ## Previous-year questions on this lesson
 

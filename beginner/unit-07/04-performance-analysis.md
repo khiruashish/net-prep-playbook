@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Time and space complexity; Reading loops, a small table; Little-o and little-omega; Solving recurrences three ways; Amortised analysis; When the master theorem has a log below; Largest input in a given time.
 
+**Exam weight:** 24 questions in 15 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 We compare methods by how the work **grows** as the input grows, not by seconds on one machine.

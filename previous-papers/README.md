@@ -14,7 +14,7 @@ Use a real paper as a test: open the official PDF, write your answers, then chec
 
 Until 2017 the exam had three papers. Papers 2 and 3 were both on the subject. The present two-paper pattern began in July 2018, and the present syllabus in 2019.
 
-To study first, see [which lesson teaches each question](questions-by-lesson.md).
+To study first, see [which lesson teaches each question](questions-by-lesson.md) and the [most asked topics](most-asked-topics.md).
 
 ## Sessions since December 2018
 
@@ -33,6 +33,8 @@ NTA has published final answer keys for some sessions. They list *question IDs*,
 ### Copies on another website
 
 These are not official links. On 29 December 2026 the site [ntaexampapers.com](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) showed Computer Science papers for August 2024, June 2025, December 2025 (held January 2026) and June 2026. The beginner lessons name the question numbers from three of them (not June 2025) beside the matching concepts. For June 2019 and June 2023 the numbers come from solved copies on other sites. Numbers for these sessions may differ in your copy, because the online exam can show questions in another order.
+
+For every session from December 2018 to June 2026, the page [questions by lesson](questions-by-lesson.md) lists the question numbers of the Physics Wallah PDFs or of the NTA file, and says which. Where a lesson links a session name to that page, it uses those numbers.
 
 ## Why the full questions are not copied here
 

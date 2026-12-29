@@ -4,7 +4,9 @@
 
 *How computers are joined: LAN, MAN, WAN, star, ring, bus, mesh, wireless*
 
-**In this lesson:** the basics; Topologies, with pictures; LAN, MAN, WAN and the Internet; Ethernet and its frame; Wireless LANs; Backbone networks and virtual LANs; Bridges, switches and loops; Token ring and bit length.
+**In this lesson:** the basics; Topologies, with pictures; LAN, MAN, WAN and the Internet; Ethernet and its frame; Wireless LANs; Backbone networks and virtual LANs; Bridges, switches and loops; Token ring and bit length; X.25, frame relay and ATM.
+
+**Exam weight:** 4 questions in 4 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -120,6 +122,18 @@ A switch **learns**: it notes which address came from which port. If it does not
 **CSMA/CD order:** listen → send if free → notice a clash → wait a random time → try again.
 
 **Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q66; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q128, Q132, Q133; June 2023 Q68 (from an unofficial copy).
+
+## X.25, frame relay and ATM
+
+| | X.25 | Frame relay | ATM |
+|---|---|---|---|
+| Type | Virtual circuits | Virtual circuits | Virtual circuits |
+| Unit | Packet | Frame of changing size | Cell of 53 bytes |
+| Errors | Repairs at every step | Only **detects** and drops | Little checking |
+
+**Datagram network:** each packet finds its own way; routers keep no facts about connections. **Virtual circuit:** the path is set first and each router keeps a line for it; packets stay in order.
+
+**Asked in:** [November 2021](../../previous-papers/questions-by-lesson.md) Q99; [December 2023](../../previous-papers/questions-by-lesson.md) Q90; [December 2024](../../previous-papers/questions-by-lesson.md) Q70; [June 2025](../../previous-papers/questions-by-lesson.md) Q61.
 
 ---
 

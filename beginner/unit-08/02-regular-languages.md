@@ -4,7 +4,9 @@
 
 *Patterns a simple machine can check: DFA, NFA, regular expressions, pumping lemma, minimisation*
 
-**In this lesson:** the basics; DFA, formally and by example; NFA to DFA, worked; Minimising a DFA, worked; Regular expressions; Regular grammars; Pumping lemma, worked; Lexical analysis as an application; Reading regular expressions from UNIX tools; When are two machines equivalent?; More rules for regular languages.
+**In this lesson:** the basics; DFA, formally and by example; NFA to DFA, worked; Minimising a DFA, worked; Regular expressions; Regular grammars; Pumping lemma, worked; Lexical analysis as an application; Reading regular expressions from UNIX tools; When are two machines equivalent?; More rules for regular languages; Homomorphisms, substrings and final states.
+
+**Exam weight:** 47 questions in 19 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -167,6 +169,22 @@ Two finite machines are **equivalent** if they accept exactly the same strings (
 **Order of a pumping proof:** assume regular → choose a long string → consider every split xyz → pump and find a contradiction.
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q99, Q101, Q103, Q105; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q113; June 2023 Q51 (from an unofficial copy).
+
+## Homomorphisms, substrings and final states
+
+**Homomorphism:** replace each letter by a fixed word. Example: h(a) = 01, h(b) = 2: h(aba) = 01201, and h of (a + b)\*a is (01 + 2)\*01. Regular and context-free languages stay in their family.
+
+**Substrings** of a word with n different letters: n(n + 1)/2 non-empty ones. Example: n = 4: 10; with ε: 11.
+
+**A DFA with n states** can have from 0 to n accepting states. It has exactly **one** start state.
+
+**"The first half of the words of a regular language"** is again regular. So is "the first third".
+
+**Moore and Mealy** machines can do the same work. Mealy needs n outputs for n letters, Moore n + 1.
+
+**Order in regular expressions, low to high:** union, joining, star.
+
+**Asked in:** [December 2019](../../previous-papers/questions-by-lesson.md) Q46; [December 2018](../../previous-papers/questions-by-lesson.md) Q33, Q34; [December 2023](../../previous-papers/questions-by-lesson.md) Q31, Q55; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q83.
 
 ## Previous-year questions on this lesson
 

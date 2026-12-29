@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/10-artificial-intelligence.md)
 
-This unit has 9 lessons and 74 detailed sub-topics.
+This unit has 9 lessons and 81 detailed sub-topics.
 
 ## [1. Approaches to AI](unit-10/01-approaches-to-ai.md)
 
@@ -15,6 +15,7 @@ What it means for a machine to be intelligent: Turing test, agents
 - Kinds of environment, with examples
 - What makes an environment uncertain?
 - Names from the history of AI
+- Four ways to define AI; kinds of environment
 
 ## [2. Problem solving and search](unit-10/02-problem-solving-and-search.md)
 
@@ -45,6 +46,7 @@ Storing facts so a machine can reason: logic, semantic networks, frames, product
 - Building a knowledge base
 - Horn clauses
 - Modal logic and referential opacity
+- Reading a joint table; building a knowledge base
 
 ## [4. Planning](unit-10/04-planning.md)
 
@@ -57,6 +59,7 @@ Choosing a series of actions to reach a goal
 - Partial order planning
 - Hierarchical planning
 - Planning graphs
+- Planning when you cannot see everything
 
 ## [5. Natural language processing](unit-10/05-natural-language-processing.md)
 
@@ -69,6 +72,7 @@ Working with human language: grammar, parsing, meaning
 - Pragmatics and discourse
 - Language models, worked
 - Order of the language pipeline
+- FASTUS: pulling facts out of text
 
 ## [6. Multi-agent systems](unit-10/06-multi-agent-systems.md)
 
@@ -95,6 +99,7 @@ Truth in between, like “fairly tall”: membership, operations, fuzzy rules, d
 - Defuzzification methods
 - Composition with larger relations, worked
 - Pairs of fuzzy operations
+- Crossover point, λ-cuts and more pairs
 
 ## [8. Genetic algorithms](unit-10/08-genetic-algorithms.md)
 
@@ -107,6 +112,7 @@ Improving answers as nature does: encoding, fitness, selection, crossover, mutat
 - Fitness functions and limits
 - Schema theorem, worked
 - Problems solved with GA
+- Choosing parents, and when to stop
 
 ## [9. Artificial neural networks](unit-10/09-artificial-neural-networks.md)
 
@@ -122,3 +128,4 @@ Simple units that learn from examples: perceptron, layers, supervised and unsupe
 - Deep networks in brief
 - Net input and networks by learning type
 - Training in order, sigmoid slope and rewards
+- What networks can learn; learning from rewards

@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; State space representation, worked; Blind search compared; Heuristics, worked with the 8-puzzle; A\* step by step; Local search and its traps; Constraint satisfaction and means-ends analysis; Min-max with alpha-beta, worked; Joining heuristics, and what A\* expands; AND-OR graphs, worked.
 
+**Exam weight:** 29 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 Many AI problems are a **search**: start here, reach the goal, choose steps between. A **state space** is all possible situations.

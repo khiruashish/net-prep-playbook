@@ -4,7 +4,9 @@
 
 *Networks of points, and finding data instantly from a computed address*
 
-**In this lesson:** the basics; Adjacency matrix and list, worked; Hash functions; Collision methods, worked; Sets and union-find, worked; Universal hashing.
+**In this lesson:** the basics; Adjacency matrix and list, worked; Hash functions; Collision methods, worked; Sets and union-find, worked; Universal hashing; Two facts about hashing and one about graphs.
+
+**Exam weight:** 13 questions in 10 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -102,6 +104,14 @@ If someone knows your hash function, they can choose keys that all collide. **Un
 **Worked example.** Linear probing, h = k mod 7: insert 15, 8, 22, 3. 15 → 1. 8 → 1, taken → 2. 22 → 1, 2 taken → 3. 3 → 3, taken → **4**.
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q24; [July 2018](../../previous-papers/july-2018-paper-2.md) Q23, Q70.
+
+## Two facts about hashing and one about graphs
+
+**Universal hashing:** choose the hash function by chance from a good family. With n keys in a table of size **n²**, the chance of any collision is **less than ½**.
+
+**Adjacency matrix** = "sequential representation"; adjacency list = "linked representation".
+
+**Asked in:** [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q28; [June 2025](../../previous-papers/questions-by-lesson.md) Q48.
 
 ## Previous-year questions on this lesson
 

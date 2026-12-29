@@ -4,7 +4,9 @@
 
 *Improving answers as nature does: encoding, fitness, selection, crossover, mutation*
 
-**In this lesson:** the basics; The GA cycle; Encoding strategies; One full generation, worked; Genetic operators in detail; Fitness functions and limits; Schema theorem, worked; Problems solved with GA.
+**In this lesson:** the basics; The GA cycle; Encoding strategies; One full generation, worked; Genetic operators in detail; Fitness functions and limits; Schema theorem, worked; Problems solved with GA; Choosing parents, and when to stop.
+
+**Exam weight:** 12 questions in 7 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -112,6 +114,25 @@ A schema is a pattern with \* for "anything". 1\*\*0 stands for 2² = 4 strings.
 Timetables, routes (travelling salesman), aircraft parts, choosing features, training networks. **Use it when** the search space is huge and there is no exact quick method. **Do not** when a direct method exists. It does not promise the best answer.
 
 **Relatives:** evolution strategies, genetic programming, **particle swarm** and **ant colony** optimisation.
+
+## Choosing parents, and when to stop
+
+**Roulette wheel:** the chance is your fitness ÷ the total. Example: Fitness 9, 16, 25: total 50: 18%, 32%, 50%.
+
+**Other ways:** tournament (best of a small random group), rank, Boltzmann, truncation.
+
+| Stop when | Meaning |
+|---|---|
+| Best individual | One is good enough |
+| Worst individual | Even the weakest is good enough |
+| Sum of fitness | The whole group is good enough |
+| Median fitness | At least half are good enough |
+
+**Order:** first population → fitness → choose parents → crossover → mutation → new generation.
+
+**Order of a schema:** the number of fixed places. Example: 1∗∗0∗1 has order 3 and length 5.
+
+**Asked in:** [June 2025](../../previous-papers/questions-by-lesson.md) Q16, Q40, Q47; [December 2019](../../previous-papers/questions-by-lesson.md) Q64, Q65; [December 2023](../../previous-papers/questions-by-lesson.md) Q39.
 
 ---
 

@@ -4,7 +4,9 @@
 
 *A big store for analysis, and finding patterns: OLAP, association rules, classification, clustering*
 
-**In this lesson:** the basics; OLTP and OLAP compared; Data cube and concept hierarchy; Steps of data mining (KDD); Association rules with Apriori, worked; Classification methods; Clustering, worked with k-means; Regression, hidden Markov models and sequences; Summarisation, dependency, link and social network analysis; Choosing the right mining task; Fuzzy c-means, PCA and overfitting.
+**In this lesson:** the basics; OLTP and OLAP compared; Data cube and concept hierarchy; Steps of data mining (KDD); Association rules with Apriori, worked; Classification methods; Clustering, worked with k-means; Regression, hidden Markov models and sequences; Summarisation, dependency, link and social network analysis; Choosing the right mining task; Fuzzy c-means, PCA and overfitting; Data scrubbing, and rules from a decision tree.
+
+**Exam weight:** 18 questions in 13 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -142,6 +144,20 @@ A **hidden Markov model (HMM)** has states you cannot see and signs you can. You
 **Overfitting:** good on old data, bad on new. **Apriori** uses: every subset of a frequent set is frequent.
 
 **Asked in:** June 2023 Q76 (from an unofficial copy); June 2019 Q29 (from an unofficial copy); [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q73.
+
+## Data scrubbing, and rules from a decision tree
+
+**Data scrubbing (cleaning)** improves the quality of data **before** it goes into the warehouse: spelling, duplicates, missing values. Then an **upgrade** or load follows. A warehouse also keeps **summary** data that daily systems do not have.
+
+**Tree to rules:** follow a branch and join its tests with **AND**; join different branches with **OR**.
+
+**Worked example.** "Rain = no AND holiday = yes → go out" OR "Rain = yes AND car = yes → go out".
+
+**C4.5** builds decision trees. **Linear regression** gives a number; **logistic regression** gives a class.
+
+**DBSCAN, in order:** find neighbours and mark core points → start a cluster at a core point → add everything reachable → leave the rest as noise.
+
+**Asked in:** [December 2018](../../previous-papers/questions-by-lesson.md) Q78, Q81; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q16; [December 2024](../../previous-papers/questions-by-lesson.md) Q15; [December 2019](../../previous-papers/questions-by-lesson.md) Q81; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q64, Q75.
 
 ## Previous-year questions on this lesson
 

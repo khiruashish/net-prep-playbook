@@ -4,7 +4,9 @@
 
 *Counting without listing: permutations, combinations, pigeonhole, inclusion-exclusion, mathematical induction*
 
-**In this lesson:** the basics; Which counting rule should I use?; Pigeonhole principle in detail; Inclusion-exclusion for three sets; Mathematical induction, a full proof; Binomial theorem and recurrence; Clock (modular) arithmetic; Counting multiples in a range; Arrangements with repeated letters, and poker hands; Working out a recurrence forwards and backwards; Stars and bars, worked; Prime factors and divisors.
+**In this lesson:** the basics; Which counting rule should I use?; Pigeonhole principle in detail; Inclusion-exclusion for three sets; Mathematical induction, a full proof; Binomial theorem and recurrence; Clock (modular) arithmetic; Counting multiples in a range; Arrangements with repeated letters, and poker hands; Working out a recurrence forwards and backwards; Stars and bars, worked; Prime factors and divisors; Onto functions, equal boxes and climbing stairs.
+
+**Exam weight:** 30 questions in 13 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -154,6 +156,22 @@ Every whole number above 1 is a product of primes in only one way.
 **Triangles from dots:** choose 3 dots, then subtract those on one line. Example: 10 dots with 4 on a line: C(10,3) − C(4,3) = 120 − 4 = 116.
 
 **Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q53; June 2023 Q59 (from an unofficial copy).
+
+## Onto functions, equal boxes and climbing stairs
+
+**Every person gets at least one job.** Count all ways, then use inclusion and exclusion.
+
+**Worked example.** 4 different jobs, 3 people: 3⁴ − 3 × 2⁴ + 3 × 1⁴ = 81 − 48 + 3 = **36**.
+
+**Equal books in equal boxes:** only the group sizes matter. Example: 5 equal books in at most 3 equal boxes: 5; 4+1; 3+2; 3+1+1; 2+2+1: **5** ways.
+
+**Stairs, one or two at a time:** the last move was 1 or 2, so ways(n) = ways(n − 1) + ways(n − 2): 1, 2, 3, 5, 8. Example: 5 stairs: 8 ways (Fibonacci numbers).
+
+**Several letters in a power:** the number in front of xᵃyᵇzᶜ in (x + y + z)ⁿ is n!/(a! b! c!). Example: x²yz in the 4th power: 24/2 = **12**.
+
+**Always divisible:** n³ − n = (n − 1)n(n + 1), three neighbours, so 6 divides it.
+
+**Asked in:** [November 2020](../../previous-papers/questions-by-lesson.md) Q2, Q80; [November 2021](../../previous-papers/questions-by-lesson.md) Q23, Q25; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q2, Q3.
 
 ## Previous-year questions on this lesson
 

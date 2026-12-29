@@ -4,7 +4,9 @@
 
 *A running program and its life: scheduling, communication, synchronisation, critical section, semaphores*
 
-**In this lesson:** the basics; Process states, with a picture; Creating processes; Interprocess communication; Race condition, worked; Peterson's solution, line by line; Semaphores and the classic problems; Counting with semaphores, more cases; What a PCB holds, and the four schedulers.
+**In this lesson:** the basics; Process states, with a picture; Creating processes; Interprocess communication; Race condition, worked; Peterson's solution, line by line; Semaphores and the classic problems; Counting with semaphores, more cases; What a PCB holds, and the four schedulers; Parts of a process; when a parent ends.
+
+**Exam weight:** 25 questions in 16 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -142,6 +144,23 @@ P and V must be **atomic**. The **dispatcher** hands the CPU to the process that
 **Monitor:** a module in which only one process can be active at a time. **Critical region:** a language form of the same idea.
 
 **Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q110, Q112; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q85; June 2023 Q69 (from an unofficial copy).
+
+## Parts of a process; when a parent ends
+
+| Part | Holds |
+|---|---|
+| Text | Program code |
+| Data | Global variables |
+| Heap | Memory asked for while running (malloc, new) |
+| Stack | Function calls, local variables |
+
+**Cascading termination:** some systems end all children when the parent ends. In Linux an orphan is given to another process instead.
+
+**clone()** in Linux makes a task and lets you choose what is shared: memory, files, signals. **fork()** shares the least.
+
+**n forks in a row** make 2ⁿ processes. Example: Three forks and then one print: 8 lines.
+
+**Asked in:** [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q18; [September 2022](../../previous-papers/questions-by-lesson.md) Q22; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q17; [November 2020](../../previous-papers/questions-by-lesson.md) Q84.
 
 ## Previous-year questions on this lesson
 

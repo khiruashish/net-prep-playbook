@@ -4,7 +4,9 @@
 
 *Choosing a series of actions to reach a goal*
 
-**In this lesson:** the basics; Parts of a planning system; STRIPS in the blocks world, worked; Goal stack planning; Linear and non-linear planning: the Sussman anomaly; Partial order planning; Hierarchical planning; Planning graphs.
+**In this lesson:** the basics; Parts of a planning system; STRIPS in the blocks world, worked; Goal stack planning; Linear and non-linear planning: the Sussman anomaly; Partial order planning; Hierarchical planning; Planning graphs; Planning when you cannot see everything.
+
+**Exam weight:** 6 questions in 6 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -111,6 +113,20 @@ flowchart LR
 **Ignore delete lists:** another heuristic. Pretend that actions never undo anything; the easier problem gives a guess.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q57; [July 2018](../../previous-papers/july-2018-paper-2.md) Q78.
+
+## Planning when you cannot see everything
+
+| Planning | When |
+|---|---|
+| Classical | Everything is known and certain |
+| **Conformant** (sensorless) | No observations at all: a plan that always works |
+| **Contingency** | Observe, then branch: if door shut, open it |
+| **Replanning / online** | Watch while acting and plan again if needed |
+| Hierarchical | Big steps first, then small ones |
+
+**A classical problem has:** initial state, actions, goal.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q119; [December 2024](../../previous-papers/questions-by-lesson.md) Q73; [June 2025](../../previous-papers/questions-by-lesson.md) Q81.
 
 ## Previous-year questions on this lesson
 

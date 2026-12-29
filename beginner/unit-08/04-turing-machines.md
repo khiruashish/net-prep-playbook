@@ -4,7 +4,9 @@
 
 *The simplest model of a full computer, and context-sensitive languages*
 
-**In this lesson:** the basics; A Turing machine at work; Variations of the Turing machine; Models of computation and the Church-Turing thesis; Recursive and recursively enumerable, compared; Grammars and the Chomsky hierarchy; The universal Turing machine; Machines compared by power; Primitive recursion and Ackermann's function.
+**In this lesson:** the basics; A Turing machine at work; Variations of the Turing machine; Models of computation and the Church-Turing thesis; Recursive and recursively enumerable, compared; Grammars and the Chomsky hierarchy; The universal Turing machine; Machines compared by power; Primitive recursion and Ackermann's function; Turing machines with several tapes.
+
+**Exam weight:** 28 questions in 14 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -119,6 +121,16 @@ In the same way pred gives subtraction, and mul gives powers. All of them stop f
 **One step of a Turing machine:** read → write → move → change state. **Families, small to large:** regular, context-free, Turing-decidable, Turing-acceptable (RE).
 
 **Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q116, Q118; June 2023 Q45 (from an unofficial copy); [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q100.
+
+## Turing machines with several tapes
+
+With k tapes, δ takes the state and **k** symbols, and gives a new state, k symbols and k moves: δ : Q × Γᵏ → Q × Γᵏ × {L, R, S}ᵏ.
+
+It is **not stronger** than one tape, only quicker: one tape needs about the square of the time.
+
+**Turing machine for aⁿbⁿ:** mark an a as X → go right, mark a b as Y → go back → repeat → at the end only X and Y are left.
+
+**Asked in:** [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q29, Q96; [December 2024](../../previous-papers/questions-by-lesson.md) Q37; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q89.
 
 ## Previous-year questions on this lesson
 

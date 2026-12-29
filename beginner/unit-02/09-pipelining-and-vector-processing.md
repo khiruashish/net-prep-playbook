@@ -4,7 +4,9 @@
 
 *Starting the next instruction before the last ends, like a factory line; hazards and array processors*
 
-**In this lesson:** the basics; Parallel processing and Flynn's classes; The instruction pipeline picture; Arithmetic pipeline; Speed-up, efficiency and throughput; Hazards and stalls, worked; Vector and array processors; Reservation table and collisions; Pipelined multiplication: carry-save adders; Latency, delay and throughput.
+**In this lesson:** the basics; Parallel processing and Flynn's classes; The instruction pipeline picture; Arithmetic pipeline; Speed-up, efficiency and throughput; Hazards and stalls, worked; Vector and array processors; Reservation table and collisions; Pipelined multiplication: carry-save adders; Latency, delay and throughput; A pipeline for multiplication.
+
+**Exam weight:** 12 questions in 9 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -129,6 +131,16 @@ To multiply, make partial products and add them. An ordinary adder waits for car
 A pipeline raises **throughput**. It does **not** make a single instruction quicker; the latch time even makes each one a little slower.
 
 **Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q70; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q135.
+
+## A pipeline for multiplication
+
+A **carry-save adder (CSA)** turns three numbers into two without waiting for carries. A **carry-propagate adder (CPA)** makes the final sum.
+
+**8-bit multiply, stage by stage:** make 8 partial products → CSAs bring 8 numbers to 4 → CSAs bring 4 to 2 → a CPA adds the last two.
+
+A **reservation table** shows which stage is busy in which step. It matters most when data goes back to an earlier stage (non-linear pipeline).
+
+**Asked in:** [December 2024](../../previous-papers/questions-by-lesson.md) Q9, Q24.
 
 ---
 

@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; All the laws of Boolean algebra, one by one; Naming the laws: a favourite question; Commutative, associative and distributive laws, explained; De Morgan's laws, proved and drawn; Absorption, idempotent and consensus, proved; Laws of XOR and XNOR; Gates with more than two inputs; Building other gates from NAND; Integrated circuits and logic families.
 
+**Exam weight:** 13 questions in 10 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 A computer is made of millions of tiny switches. Each switch is off or on. We write off as **0** and on as **1**. One 0 or 1 is a **bit**. Numbers, letters, photos and songs are all stored as long rows of bits.

@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Storage organisation; Activation tree and activation records; Parameter passing mechanisms; Symbol table; Heap management and garbage collection; Translating assignments and arrays; Translating conditions, loops and calls; Quadruples, triples and DAG, worked.
 
+**Exam weight:** 10 questions in 5 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 **Run-time memory** of a program has four areas: **code**, **static** (global data), **stack** (function calls, grows and shrinks) and **heap** (memory asked for while running).

@@ -4,7 +4,9 @@
 
 *Storing facts so a machine can reason: logic, semantic networks, frames, production rules*
 
-**In this lesson:** the basics; From English to logic; Resolution with clauses, worked; Semantic networks and frames; Scripts and conceptual dependency; Rules and conflict resolution; Ontologies and expert systems; Handling uncertainty; Models, entailment and logical consequence; Building a knowledge base; Horn clauses; Modal logic and referential opacity.
+**In this lesson:** the basics; From English to logic; Resolution with clauses, worked; Semantic networks and frames; Scripts and conceptual dependency; Rules and conflict resolution; Ontologies and expert systems; Handling uncertainty; Models, entailment and logical consequence; Building a knowledge base; Horn clauses; Modal logic and referential opacity; Reading a joint table; building a knowledge base.
+
+**Exam weight:** 27 questions in 12 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -181,6 +183,25 @@ Ordinary logic lets you replace a name by another name for the same thing. This 
 **Good knowledge representation has:** representational adequacy (can say it), inferential adequacy (can conclude from it), inferential efficiency (quickly) and acquisitional efficiency (easy to add to).
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q120; June 2023 Q98 (from an unofficial copy).
+
+## Reading a joint table; building a knowledge base
+
+| | Late | Not late |
+|---|---|---|
+| **Rain** | 0.12 | 0.08 |
+| **Dry** | 0.16 | 0.64 |
+
+- P(late) = 0.12 + 0.16 = **0.28** (marginal)
+- P(rain or late) = 0.12 + 0.08 + 0.16 = **0.36**
+- P(rain given late) = 0.12/0.28 ≈ **0.43**
+
+**Building a knowledge base, in order:** choose the task domain → choose atoms for its facts → tell the system what is true (axioms) → ask questions about the intended meaning.
+
+**α ⊨ β** means α **entails** β: β is true in every model of α.
+
+**Dempster-Shafer:** belief in A and belief in not A need not add to 1: Bel(A) + Bel(¬A) **≤ 1**. The rest is "we do not know".
+
+**Asked in:** [November 2021](../../previous-papers/questions-by-lesson.md) Q56, Q57, Q59; [December 2018](../../previous-papers/questions-by-lesson.md) Q100; [December 2024](../../previous-papers/questions-by-lesson.md) Q44, Q45; [June 2025](../../previous-papers/questions-by-lesson.md) Q7; [December 2019](../../previous-papers/questions-by-lesson.md) Q58.
 
 ## Previous-year questions on this lesson
 

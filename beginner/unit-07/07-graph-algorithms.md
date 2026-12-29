@@ -4,7 +4,9 @@
 
 *BFS, DFS, Dijkstra, Bellman-Ford, spanning trees, maximum flow*
 
-**In this lesson:** the basics; BFS and DFS, worked; Topological sort; Dijkstra, worked with a table; Bellman-Ford and Floyd-Warshall; Prim and Kruskal, worked; Maximum flow, worked; True or false facts about spanning trees; Graph methods by speed and use.
+**In this lesson:** the basics; BFS and DFS, worked; Topological sort; Dijkstra, worked with a table; Bellman-Ford and Floyd-Warshall; Prim and Kruskal, worked; Maximum flow, worked; True or false facts about spanning trees; Graph methods by speed and use; What DFS and BFS trees look like.
+
+**Exam weight:** 30 questions in 13 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -140,6 +142,17 @@ With all weights different:
 **Rules of a flow network:** **capacity** (flow ≤ limit), **conservation** (in = out, except at the source and sink), **skew symmetry** (f(u, v) = −f(v, u)).
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q92, Q93, Q94, Q95, Q98; June 2019 Q49, Q79 (from an unofficial copy); [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q135.
+
+## What DFS and BFS trees look like
+
+In an **undirected** graph:
+
+- A DFS tree leaves only **back** edges. There are no cross edges.
+- In a BFS tree, the ends of any edge are on the same level or on neighbouring levels: the difference is 0 or 1.
+
+**Best-first search** always opens the node that looks nearest to the goal. **Prim's order:** always add the cheapest line that leaves the tree so far.
+
+**Asked in:** [November 2020](../../previous-papers/questions-by-lesson.md) Q78, Q86; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q82; [November 2021](../../previous-papers/questions-by-lesson.md) Q45.
 
 ## Previous-year questions on this lesson
 

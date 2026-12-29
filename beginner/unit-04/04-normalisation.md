@@ -4,7 +4,9 @@
 
 *Splitting tables to avoid repeated facts: functional dependency, 1NF to 5NF, BCNF*
 
-**In this lesson:** the basics; Why bad tables hurt: anomalies; Rules for functional dependencies; Finding candidate keys, worked; Minimal (canonical) cover, worked; Testing the normal form, worked; Lossless join and dependency preservation; Fourth and fifth normal forms; Lossless or not? Three quick cases; Several candidate keys, worked.
+**In this lesson:** the basics; Why bad tables hurt: anomalies; Rules for functional dependencies; Finding candidate keys, worked; Minimal (canonical) cover, worked; Testing the normal form, worked; Lossless join and dependency preservation; Fourth and fifth normal forms; Lossless or not? Three quick cases; Several candidate keys, worked; Minimal cover, worked.
+
+**Exam weight:** 33 questions in 18 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -131,6 +133,20 @@ R(A, B, C, D, E) with A → B, BC → D, D → A.
 **5NF** is about **join dependency**; **4NF** about multivalued dependency; **DKNF** about domains and keys.
 
 **Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q74, Q79, Q80; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q88; June 2023 Q28 (from an unofficial copy).
+
+## Minimal cover, worked
+
+Make the smallest set of rules that means the same.
+
+1. One letter on each right side.
+2. Remove letters from the left side that are not needed.
+3. Remove rules that follow from the others.
+
+**Worked example.** A → BC, B → C, AB → D. Step 1: A → B, A → C, B → C, AB → D. Step 2: A gives B, so AB → D becomes A → D. Step 3: A → C follows from A → B → C, so drop it. Answer: **A → B, B → C, A → D**.
+
+**Match quickly:** BCNF: every FD comes from a key. 4NF: every MVD. 5NF (project-join normal form): every join dependency. 1NF: single values only.
+
+**Asked in:** [December 2019](../../previous-papers/questions-by-lesson.md) Q96, Q99; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q50; [September 2022](../../previous-papers/questions-by-lesson.md) Q61; [December 2023](../../previous-papers/questions-by-lesson.md) Q69; [December 2024](../../previous-papers/questions-by-lesson.md) Q78.
 
 ## Previous-year questions on this lesson
 

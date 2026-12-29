@@ -4,7 +4,9 @@
 
 *The rules and addresses: IPv4, IPv6, subnetting, TCP, UDP, DNS, HTTP, email*
 
-**In this lesson:** the basics; The IPv4 header; Subnetting, worked; Fragmentation, worked; IPv6; ARP, ICMP and delivery; UDP and TCP segments; TCP flow, error and congestion control; SCTP; WWW: URL and HTTP; DNS; E-mail, TELNET and FTP; DHCP step by step, and booting; Binary addresses and largest sizes; Reading IPv4 header numbers, worked; SMTP reply codes, and a DNS question in order.
+**In this lesson:** the basics; The IPv4 header; Subnetting, worked; Fragmentation, worked; IPv6; ARP, ICMP and delivery; UDP and TCP segments; TCP flow, error and congestion control; SCTP; WWW: URL and HTTP; DNS; E-mail, TELNET and FTP; DHCP step by step, and booting; Binary addresses and largest sizes; Reading IPv4 header numbers, worked; SMTP reply codes, and a DNS question in order; Longest prefix match; DHCP, mail access, sockets and names.
+
+**Exam weight:** 61 questions in 18 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -248,6 +250,40 @@ Header begins 45 00 02 58 … 40 06 …
 **If a TCP server crashes and restarts,** it has forgotten the connection. When old data arrives it answers with **RST** (reset).
 
 **Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q124; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q103; June 2023 Q24 (from an unofficial copy).
+
+## Longest prefix match
+
+A router chooses the matching line with the **longest** mask.
+
+**Worked example.** Lines: 10.1.0.0/16 → R1, 10.1.8.0/21 → R2, otherwise R3. Packet to 10.1.9.5: it fits /16, and also /21 (10.1.8.0 to 10.1.15.255). It goes to **R2**.
+
+**Which subnet mask?** = Need 200 subnets from a class B: 8 bits (256): mask 255.255.255.0.
+
+**Two hosts, each with its own mask,** may disagree about being in the same network. Test with **each** mask.
+
+**Asked in:** [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q62; [December 2019](../../previous-papers/questions-by-lesson.md) Q53; [November 2021](../../previous-papers/questions-by-lesson.md) Q95; [December 2018](../../previous-papers/questions-by-lesson.md) Q87.
+
+## DHCP, mail access, sockets and names
+
+**DHCP, new address:** Discover → Offer → Request → Acknowledge (DORA). **Renewal:** at half of the lease time the client sends a Request; the server acknowledges.
+
+**POP3** has a delete mode and a keep mode. **IMAP** leaves mail on the server with folders. **MIME** lets mail carry pictures and sound. **SMTP** pushes mail.
+
+| Socket call | Does |
+|---|---|
+| SOCKET | Makes an end point |
+| BIND | Gives it an address |
+| LISTEN | Ready for callers, sets the queue length |
+| ACCEPT | Waits until a caller arrives |
+| CONNECT | Calls the server |
+
+**ICANN:** Internet Corporation for Assigned Names and Numbers.
+
+**MAC address:** if the first byte is odd, it is a **group** (multicast) address. Example: 4B:… : B = 1011, last bit 1: group. FF:FF:FF:FF:FF:FF is broadcast.
+
+**UDP header in hex:** source port, destination port, length, checksum: 4 hex digits each. Example: 0035…: port 53.
+
+**Asked in:** [December 2023](../../previous-papers/questions-by-lesson.md) Q84; [December 2024](../../previous-papers/questions-by-lesson.md) Q88; [November 2020](../../previous-papers/questions-by-lesson.md) Q59; [September 2022](../../previous-papers/questions-by-lesson.md) Q51, Q83; [December 2019](../../previous-papers/questions-by-lesson.md) Q57; [June 2025](../../previous-papers/questions-by-lesson.md) Q15.
 
 ## Previous-year questions on this lesson
 

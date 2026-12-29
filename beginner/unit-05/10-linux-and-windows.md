@@ -4,7 +4,9 @@
 
 *How two real systems do all of the above*
 
-**In this lesson:** the basics; Linux design and kernel modules; Linux processes and scheduling; Linux memory, files and network; Windows design and components; Terminal services and fast user switching; NTFS and Windows networking; The UNIX file system on disk; UNIX commands and vi; The four objects of Linux VFS.
+**In this lesson:** the basics; Linux design and kernel modules; Linux processes and scheduling; Linux memory, files and network; Windows design and components; Terminal services and fast user switching; NTFS and Windows networking; The UNIX file system on disk; UNIX commands and vi; The four objects of Linux VFS; Interrupt levels and small facts about Linux.
+
+**Exam weight:** 16 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -136,6 +138,18 @@ A file **name** is in the directory, not in the inode.
 **Pipes:** ls ∣ wc -l counts files.
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q80; June 2019 Q75 (from an unofficial copy).
+
+## Interrupt levels and small facts about Linux
+
+**Priority, low to high:** user programs → kernel system service routines → **bottom half** handlers → **top half** handlers.
+
+The **top half** answers the device quickly. The **bottom half** does the slow rest later.
+
+**Users** are listed in /etc/passwd. The secret (hashed) passwords are today kept in /etc/shadow, which only root can read. Exams often still give /etc/passwd as the answer.
+
+**lpr** prints a file. **kill** sends a signal. **exec** loads a new program into the present process.
+
+**Asked in:** [December 2023](../../previous-papers/questions-by-lesson.md) Q19, Q80; [June 2025](../../previous-papers/questions-by-lesson.md) Q30; [December 2018](../../previous-papers/questions-by-lesson.md) Q68; [November 2021](../../previous-papers/questions-by-lesson.md) Q74.
 
 ## Previous-year questions on this lesson
 
