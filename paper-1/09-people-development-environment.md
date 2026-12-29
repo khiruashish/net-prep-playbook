@@ -1,10 +1,23 @@
-# Paper 1, Unit 9: People, Development and Environment
+# Unit 9: People, Development and Environment
 
-[Back to index](../README.md)
+[Paper 1](README.md)
+
+## Topics
+
+| Topic | Practice questions |
+|---|---|
+| [1. Development, environment and human impact](unit-09/01-development-and-sdgs.md) | 4 |
+| [2. Pollution, waste and human health](unit-09/02-pollution-waste-health.md) | 5 |
+| [3. Climate, energy, resources and disasters](unit-09/03-climate-energy-disasters.md) | 5 |
+| [4. Environmental laws and agreements](unit-09/04-laws-and-agreements.md) | 4 |
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
 
 > Facts marked † change with time. They were checked on 26 December 2026 through web search summaries of the sources listed at the end. Verify them again before the exam.
 
-## 1. Syllabus checklist
+### Syllabus checklist
 
 - [ ] Development and environment: MDGs and SDGs
 - [ ] Human and environment interaction: anthropogenic activities and impacts
@@ -16,16 +29,9 @@
 
 Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. It says that five questions are set from each unit.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [Development, environment and human impact](unit-09/01-development-and-sdgs.md)
-- [Pollution, waste and human health](unit-09/02-pollution-waste-health.md)
-- [Climate, energy, resources and disasters](unit-09/03-climate-energy-disasters.md)
-- [Environmental laws and agreements](unit-09/04-laws-and-agreements.md)
-
-### 2.1 Sustainable development
+#### Sustainable development
 
 "Development that meets the needs of the present without compromising the ability of future generations to meet their own needs." This is from the **Brundtland Report**, *Our Common Future* (1987). It balances three pillars: **economic, social, environmental**.
 
@@ -48,7 +54,7 @@ This section is the short version for revision. For step-by-step explanations wi
 
 **The 8 MDGs:** poverty and hunger; universal primary education; gender equality; child mortality; maternal health; HIV/AIDS, malaria and other diseases; environmental sustainability; global partnership.
 
-### 2.2 Humans and environment
+#### Humans and environment
 
 **Anthropogenic** means caused by people: burning fossil fuels, deforestation, intensive farming, mining, urbanisation.
 
@@ -56,7 +62,7 @@ This section is the short version for revision. For step-by-step explanations wi
 
 **Impact:** I = P × A × T (population × affluence × technology). **Ecological footprint:** the biologically productive area needed to support a lifestyle. **Carrying capacity:** the largest population an environment can support continuously.
 
-### 2.3 Air pollution
+#### Air pollution
 
 **Primary pollutants** are released directly: CO, SO₂, NO, particulates. **Secondary pollutants** form in air: ground-level ozone, PAN, sulphuric acid.
 
@@ -88,7 +94,7 @@ PM₁₀ has diameter up to 10 micrometres; PM₂.₅ up to 2.5 micrometres.
 
 **Control:** electrostatic precipitator and bag filter (particles), scrubber (gases), catalytic converter (vehicles).
 
-### 2.4 Water pollution
+#### Water pollution
 
 - **BOD** (biochemical oxygen demand): oxygen used by microbes to break down organic matter. Higher BOD means *more* pollution. **COD** measures all chemically oxidisable matter and is normally higher than BOD.
 - **DO** (dissolved oxygen): falls when organic pollution rises.
@@ -107,7 +113,7 @@ PM₁₀ has diameter up to 10 micrometres; PM₂.₅ up to 2.5 micrometres.
 
 Water-borne infections: cholera, typhoid, hepatitis A, dysentery. **Malaria and dengue are vector-borne**, not water-borne.
 
-### 2.5 Soil and noise
+#### Soil and noise
 
 **Soil:** pesticides, salinity from over-irrigation, plastics, heavy metals, erosion. **Remedies:** organic farming, crop rotation, bioremediation (microbes), phytoremediation (plants).
 
@@ -122,7 +128,7 @@ Water-borne infections: cholera, typhoid, hepatitis A, dysentery. **Malaria and 
 
 A silence zone is an area of at least 100 metres around hospitals, educational institutions and courts. Decibels are **logarithmic**: +10 dB means ten times the sound intensity.
 
-### 2.6 Waste
+#### Waste
 
 | Type | Example | Handling |
 |---|---|---|
@@ -138,7 +144,7 @@ A silence zone is an area of at least 100 metres around hospitals, educational i
 
 **Waste hierarchy (best first):** refuse/reduce, reuse, recycle, recover energy, dispose.
 
-### 2.7 Climate change
+#### Climate change
 
 **Greenhouse gases:** water vapour, CO₂, CH₄, N₂O, O₃, fluorinated gases. They absorb outgoing **infrared** radiation. The natural effect keeps the Earth near +15 °C rather than about −18 °C; the *enhanced* effect is the problem.
 
@@ -150,7 +156,7 @@ A silence zone is an area of at least 100 metres around hospitals, educational i
 
 **Ozone depletion is a different problem.** CFCs release chlorine that destroys *stratospheric* ozone, allowing more UV-B. Thickness is measured in **Dobson units**.
 
-### 2.8 Energy and natural resources
+#### Energy and natural resources
 
 | Source | Renewable? | Points |
 |---|---|---|
@@ -169,7 +175,7 @@ India's three-stage nuclear programme (Homi Bhabha) aims to use thorium in the t
 
 **Hydrogen colours:** green (electrolysis with renewable electricity), blue (gas with carbon capture), grey (gas without capture).
 
-### 2.9 Hazards and disasters
+#### Hazards and disasters
 
 A **hazard** is a threat. It becomes a **disaster** when it hits a vulnerable community. Risk rises with hazard, exposure and vulnerability, and falls with capacity.
 
@@ -186,7 +192,7 @@ A **hazard** is a threat. It becomes a **disaster** when it hits a vulnerable co
 - Disaster Management Act, **2005**; **NDMA** is chaired by the Prime Minister.
 - **Sendai Framework** 2015 to 2030 followed the Hyogo Framework 2005 to 2015.
 
-### 2.10 Laws and agreements
+#### Laws and agreements
 
 **India**
 
@@ -230,7 +236,7 @@ A **hazard** is a threat. It becomes a **disaster** when it hits a vulnerable co
 
 **COP31** † was held at Antalya, Türkiye, 9 to 22 November 2026. The proposed Antalya Pact was not adopted.
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | Ozone depletion | Global warming |
 |---|---|
@@ -238,14 +244,14 @@ A **hazard** is a threat. It becomes a **disaster** when it hits a vulnerable co
 | More UV-B | More heat retained |
 | Montreal Protocol | Kyoto, Paris |
 
-## 4. Formulas
+### Formulas
 
 - I = P × A × T
 - Wind power = ½ ρ A v³ (ρ air density, A swept area, v speed)
 - CO₂ equivalent = mass of gas × GWP
 - Doubling time ≈ 70 / growth rate in %
 
-## 5. Solved examples
+### Solved examples
 
 1. Wind speed doubles: power becomes 2³ = **8 times**.
 2. 2 tonnes of a gas with GWP 28 = **56 tonnes CO₂e**.
@@ -253,7 +259,7 @@ A **hazard** is a threat. It becomes a **disaster** when it hits a vulnerable co
 4. A sound rises from 50 to 70 dB: +20 dB = 10² = **100 times** the intensity.
 5. A river's BOD rises from 3 to 30 mg/L. It is **more polluted**, and DO will tend to fall.
 
-## 6. Common traps
+### Common traps
 
 - Ground-level ozone is harmful; stratospheric ozone is protective.
 - High BOD = bad; high DO = good.
@@ -262,12 +268,12 @@ A **hazard** is a threat. It becomes a **disaster** when it hits a vulnerable co
 - SDGs have 17 goals and **169** targets.
 - Nuclear energy is low-carbon but not renewable in the usual sense.
 
-## 7. Memory aids
+### Memory aids
 
 - Odd SDG anchors: 3 health, 4 education, 5 gender, 6 water, 7 energy, 13 climate, 14 water life, 15 land life.
 - **M**inamata = **M**ercury.
 
-## 8. Quick revision
+### Quick revision
 
 - Brundtland 1987: sustainable development.
 - PM₂.₅ is more dangerous than PM₁₀ because it reaches deeper.
@@ -279,9 +285,9 @@ A **hazard** is a threat. It becomes a **disaster** when it hits a vulnerable co
 
 **Sources for changing facts (†):** [PIB on the Solid Waste Management Rules, 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2219676&reg=3&lang=1); [COP31 overview, Wikipedia](https://en.wikipedia.org/wiki/2026_United_Nations_Climate_Change_Conference); [COP31 and India, Next IAS](https://www.nextias.com/ca/current-affairs/02-12-2026/cop31-global-climate-governance). For India's 2035 targets, confirm with the official UNFCCC submission.
 
-## 9. Practice MCQs
+## Unit test
 
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** The definition of sustainable development in "Our Common Future" (1987) is associated with
 
@@ -466,7 +472,7 @@ III. Fair sharing of benefits from genetic resources
 - (C) Environmental determinism
 - (D) Possibilism
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

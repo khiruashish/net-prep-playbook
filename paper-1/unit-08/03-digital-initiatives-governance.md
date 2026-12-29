@@ -1,12 +1,14 @@
 # Digital initiatives and ICT in governance
 
-[Back to Unit 8](../08-ict.md)
+[Unit 8: Information and Communication Technology (ICT)](../08-ict.md)
 
 **Syllabus covered:** digital initiatives in higher education; ICT and governance.
 
+## Learn
+
 > Schemes change. The list follows the [Unit 8 notes](../08-ict.md), checked on 26 December 2026. Look at [education.gov.in](https://www.education.gov.in/) again before your exam.
 
-## A map of the initiatives
+### A map of the initiatives
 
 **Start here.** Do not learn a list of names. Ask what a student needs: *courses, books, laboratories, research, certificates*. Each initiative answers one need.
 
@@ -19,7 +21,7 @@ flowchart TD
   N --> P["Records: ABC, DigiLocker, NAD, APAAR"]
 ```
 
-### Courses
+#### Courses
 
 | | Is | Remember |
 |---|---|---|
@@ -41,7 +43,7 @@ flowchart TD
 | AICTE | Self-paced, international |
 | NITTTR | Teacher training |
 
-### Content
+#### Content
 
 | | Is |
 |---|---|
@@ -50,7 +52,7 @@ flowchart TD
 | e-Gyankosh | Material of IGNOU |
 | CEC, Vidya-Mitra | Undergraduate videos; portal for e-content |
 
-### Practice
+#### Practice
 
 | | Is |
 |---|---|
@@ -59,7 +61,7 @@ flowchart TD
 | FOSSEE | Free and open software (IIT Bombay) |
 | Spoken Tutorial | Short audio-video lessons in Indian languages (IIT Bombay) |
 
-### Research
+#### Research
 
 | | Is |
 |---|---|
@@ -74,7 +76,7 @@ flowchart TD
 
 **Trap.** Shodh**ganga** = finished theses. Shodh**Gangotri** = plans. The river Ganga begins at Gangotri: the plan comes first.
 
-### Records and networks
+#### Records and networks
 
 | | Is |
 |---|---|
@@ -87,7 +89,7 @@ flowchart TD
 
 **OER** = open educational resources: free to use and change. **LMS** = learning management system, such as Moodle.
 
-## E-governance
+### E-governance
 
 **Start here.** For a birth certificate, a citizen once had to stand in three lines. Now she applies by phone and gets a message. *Government with the help of ICT* is e-governance.
 
@@ -111,7 +113,7 @@ flowchart LR
 
 These are Gartner's four stages.
 
-### Digital India (from 1 July 2015)
+#### Digital India (from 1 July 2015)
 
 **Three vision areas**
 
@@ -134,7 +136,7 @@ These are Gartner's four stages.
 | e-NAM | Market for farm goods |
 | CPGRAMS | Complaints |
 
-### Laws
+#### Laws
 
 | Law | About |
 |---|---|
@@ -144,7 +146,7 @@ These are Gartner's four stages.
 
 † [PIB on the DPDP Rules](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf). Section 66A of the IT Act was struck down in 2015 (Shreya Singhal case).
 
-### Good and bad
+#### Good and bad
 
 | Helps | Problem |
 |---|---|
@@ -157,7 +159,11 @@ These are Gartner's four stages.
 
 **Expert note.** *ICT in teaching* can only replace the old way, or change it. **SAMR** (Puentedura) gives four levels: *substitution* (PDF in place of a book), *augmentation* (with a dictionary), *modification* (shared notes), *redefinition* (work with a class abroad).
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. Where would you look for a finished PhD thesis of an Indian university?
 2. A company files its GST return online. Which model is it?
@@ -171,5 +177,94 @@ These are Gartner's four stages.
 2. **G2B** (from the side of business, B2G).
 3. **Academic Bank of Credits**.
 4. **SWAYAM Prabha**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Initiatives.* Match each initiative with its purpose.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | SWAYAM | **I** | One search for books and papers |
+| **B** | National Digital Library of India | **II** | Electronic journals for institutions |
+| **C** | Shodhganga | **III** | Online courses |
+| **D** | e-ShodhSindhu | **IV** | Store of Indian PhD theses |
+
+Options:
+
+- (A) A-I, B-II, C-IV, D-III
+- (B) A-III, B-II, C-IV, D-I
+- (C) A-III, B-IV, C-II, D-I
+- (D) A-III, B-I, C-IV, D-II
+
+<details><summary>Show answer</summary>
+
+**(D)** A-III, B-I, C-IV, D-II
+
+Shodh Shuddhi offers software that finds copied text.
+
+</details>
+
+**Q2.** *E-governance.* Match each short form with its partners.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | G2C | **I** | Government and citizens |
+| **B** | G2B | **II** | Between government offices |
+| **C** | G2G | **III** | Government and companies |
+| **D** | G2E | **IV** | Government and its employees |
+
+Options:
+
+- (A) A-II, B-I, C-III, D-IV
+- (B) A-I, B-III, C-II, D-IV
+- (C) A-IV, B-I, C-II, D-III
+- (D) A-II, B-III, C-IV, D-I
+
+<details><summary>Show answer</summary>
+
+**(B)** A-I, B-III, C-II, D-IV
+
+Paying a tax online is G2C. An online tender is G2B.
+
+</details>
+
+**Q3.** *Virtual Labs.* The Virtual Labs project mainly offers
+
+- (A) money for new buildings
+- (B) entrance examinations
+- (C) experiments through the internet
+- (D) printed laboratory books
+
+<details><summary>Show answer</summary>
+
+**(C)** experiments through the internet
+
+Students of science and engineering can practise without a real laboratory.
+
+</details>
+
+**Q4.** *Benefits.* Which are benefits of e-governance?
+
+- **A.** Services at any time
+- **B.** Less travelling for citizens
+- **C.** An end of the digital divide by itself
+- **D.** More openness about decisions
+
+Options:
+
+- (A) A, B and D only
+- (B) A and D only
+- (C) B, C and D only
+- (D) A, B and C only
+
+<details><summary>Show answer</summary>
+
+**(A)** A, B and D only
+
+People without access or skills can be left behind unless they get help.
 
 </details>

@@ -1,10 +1,12 @@
 # Learning programmes, skills and value education
 
-[Back to Unit 10](../10-higher-education-system.md)
+[Unit 10: Higher Education System](../10-higher-education-system.md)
 
 **Syllabus covered:** oriental, conventional and non-conventional learning programmes; professional, technical and skill-based education; value education and environmental education.
 
-## Three kinds of programmes
+## Learn
+
+### Three kinds of programmes
 
 | | Oriental | Conventional | Non-conventional |
 |---|---|---|---|
@@ -22,7 +24,7 @@
 
 UGC's **Distance Education Bureau** looks after the quality of open and distance programmes. **Otto Peters** compared distance education with industrial production; **Michael Moore** spoke of *transactional distance*: more structure and less dialogue make the distance greater.
 
-## Professional, technical, skill-based
+### Professional, technical, skill-based
 
 | | Prepares for | Watched by |
 |---|---|---|
@@ -48,7 +50,7 @@ UGC's **Distance Education Bureau** looks after the quality of open and distance
 
 **Trap.** *Education* asks why; *training* asks how. A profession needs both.
 
-## Value education
+### Value education
 
 **Start here.** A clever person without values can do more harm than a simple one. Value education asks *what should I do?*, not only *what can I do?*
 
@@ -74,7 +76,7 @@ UGC's **Distance Education Bureau** looks after the quality of open and distance
 
 UGC has a guideline called **Mulya Pravah** on human values and professional ethics.
 
-## Environmental education
+### Environmental education
 
 | Year | Step |
 |---|---|
@@ -96,7 +98,11 @@ The third is the final aim.
 
 **Expert note.** *Hidden curriculum:* what the school teaches without saying so. A college that teaches ecology but burns its leaves teaches two lessons, and the second is stronger.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. Which was India's first open university?
 2. Name the four pillars of the Delors Report.
@@ -110,5 +116,83 @@ The third is the final aim.
 2. Learning **to know, to do, to live together, to be**.
 3. **Tbilisi, 1977**.
 4. **Open**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Learning programmes.* Match each kind with an example.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Oriental | **I** | Course for electricians |
+| **B** | Professional | **II** | Law |
+| **C** | Technical | **III** | Classical Sanskrit studies |
+| **D** | Skill-based | **IV** | Engineering |
+
+Options:
+
+- (A) A-I, B-II, C-III, D-IV
+- (B) A-III, B-II, C-IV, D-I
+- (C) A-III, B-I, C-IV, D-II
+- (D) A-IV, B-II, C-III, D-I
+
+<details><summary>Show answer</summary>
+
+**(B)** A-III, B-II, C-IV, D-I
+
+Conventional programmes are the usual BA, BSc and BCom.
+
+</details>
+
+**Q2.** *Distance learning.* India's national open university, set up by an Act of Parliament, is
+
+- (A) University of Delhi
+- (B) JNU
+- (C) IGNOU
+- (D) BHU
+
+<details><summary>Show answer</summary>
+
+**(C)** IGNOU
+
+It was set up by an Act of Parliament in 1985.
+
+</details>
+
+**Q3.** *Value education.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** Values are learned best by example and practice.
+- **Reason R:** Students notice what teachers do more than what they say.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(A)** Both A and R are true, and R explains A
+
+Lessons on values stay empty if the daily behaviour contradicts them.
+
+</details>
+
+**Q4.** *Environmental education.* Environmental studies for all undergraduate courses were made compulsory in India mainly after
+
+- (A) directions of the Supreme Court
+- (B) a request by the World Bank
+- (C) the Sargent Report
+- (D) a decision of the Olympic Committee
+
+<details><summary>Show answer</summary>
+
+**(A)** directions of the Supreme Court
+
+The case of M. C. Mehta led to these directions.
 
 </details>

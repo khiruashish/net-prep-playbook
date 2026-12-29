@@ -1,10 +1,12 @@
 # Charts and mapping of data
 
-[Back to Unit 7](../07-data-interpretation.md)
+[Unit 7: Data Interpretation](../07-data-interpretation.md)
 
 **Syllabus covered:** graphical representation: bar chart, histogram, pie chart, table chart and line chart; mapping of data.
 
-## Which chart?
+## Learn
+
+### Which chart?
 
 ```mermaid
 flowchart TD
@@ -19,7 +21,7 @@ flowchart TD
 
 ![Four chart types with small examples](../../assets/diagrams/chart-types.svg)
 
-## Bar chart and histogram
+### Bar chart and histogram
 
 | | Bar chart | Histogram |
 |---|---|---|
@@ -38,7 +40,7 @@ If classes have *different* widths, the height of a histogram must be the **freq
 
 **Frequency polygon:** join the tops at the class marks. **Ogive:** the *cumulative* curve; it gives the **median**. The "less than" and "more than" ogives cross at the median. The **mode** comes from the histogram.
 
-## Pie chart
+### Pie chart
 
 > Angle = share × 360°. So 1% = **3.6°**.
 
@@ -52,15 +54,15 @@ If classes have *different* widths, the height of a histogram must be the **freq
 
 **Trap.** Two pies with different totals cannot be compared by angle. 30% of a large pie may be more than 50% of a small one.
 
-## Line chart
+### Line chart
 
 Shows a *trend*. A steeper line means a quicker change. On a **log scale** a straight line means a constant *percentage* growth.
 
-## Table
+### Table
 
 Parts: number, title, *stub* (row names), *caption* (column names), body, head note, foot note, source.
 
-## Others
+### Others
 
 | Chart | Shows |
 |---|---|
@@ -73,7 +75,7 @@ Parts: number, title, *stub* (row names), *caption* (column names), body, head n
 
 **Outlier rule:** below Q1 − 1.5 × IQR or above Q3 + 1.5 × IQR.
 
-## Mapping of data
+### Mapping of data
 
 | Map | Shows by | Good for |
 |---|---|---|
@@ -88,7 +90,7 @@ Parts: number, title, *stub* (row names), *caption* (column names), body, head n
 
 **GIS** joins maps with tables in layers. *Data mapping* in computing has another meaning: matching the fields of two systems.
 
-## Charts that mislead
+### Charts that mislead
 
 | Trick | Effect |
 |---|---|
@@ -100,7 +102,11 @@ Parts: number, title, *stub* (row names), *caption* (column names), body, head n
 
 *Example.* Values 50 and 52 with an axis from 48: the bars look like 2 and 4, twice as high. The real difference is **4%**.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. What percentage is an angle of 54°?
 2. Which chart has no gaps between the bars?
@@ -114,5 +120,83 @@ Parts: number, title, *stub* (row names), *caption* (column names), body, head n
 2. **Histogram**.
 3. **Isohyets**.
 4. **Ogive**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Charts.* Match each chart with its best use.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Pie chart | **I** | Link between two measured things |
+| **B** | Line chart | **II** | Shares of a whole |
+| **C** | Histogram | **III** | How often values fall into classes |
+| **D** | Scatter plot | **IV** | Change over time |
+
+Options:
+
+- (A) A-IV, B-I, C-III, D-II
+- (B) A-I, B-IV, C-III, D-II
+- (C) A-I, B-IV, C-II, D-III
+- (D) A-II, B-IV, C-III, D-I
+
+<details><summary>Show answer</summary>
+
+**(D)** A-II, B-IV, C-III, D-I
+
+A bar chart compares separate things.
+
+</details>
+
+**Q2.** *Pie chart.* Of 720 students, 180 study science. What angle does science get in a pie chart?
+
+- (A) 25°
+- (B) 90°
+- (C) 45°
+- (D) 180°
+
+<details><summary>Show answer</summary>
+
+**(B)** 90°
+
+180/720 = 1/4 of 360°.
+
+</details>
+
+**Q3.** *Ogive.* A curve of cumulative frequencies (ogive) is useful for reading
+
+- (A) the mode only
+- (B) the range only
+- (C) the correlation
+- (D) the median
+
+<details><summary>Show answer</summary>
+
+**(D)** the median
+
+Go to half of the total on the vertical axis and read the value below.
+
+</details>
+
+**Q4.** *Histogram.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** A bar chart has gaps between the bars and a histogram has none.
+- **Reason R:** A histogram shows continuous classes that touch each other.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(A)** Both A and R are true, and R explains A
+
+In a bar chart the things are separate, so the gaps are right.
 
 </details>

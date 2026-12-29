@@ -1,10 +1,12 @@
 # Fallacies
 
-[Back to Unit 6](../06-logical-reasoning.md)
+[Unit 6: Logical Reasoning](../06-logical-reasoning.md)
 
 **Syllabus covered:** formal and informal fallacies.
 
-## Two families
+## Learn
+
+### Two families
 
 **Start here.** A fallacy is an argument that *looks* right but is not. Like a false coin, it has the shape and not the value.
 
@@ -16,7 +18,7 @@
 
 Formal ones are on the pages [Arguments](01-arguments-and-propositions.md) and [Syllogism](02-syllogism-and-venn.md).
 
-## Informal fallacies
+### Informal fallacies
 
 ```mermaid
 flowchart TD
@@ -26,7 +28,7 @@ flowchart TD
   F --> A["Ambiguity: words change meaning"]
 ```
 
-### Relevance
+#### Relevance
 
 | Name | Trick | Example |
 |---|---|---|
@@ -42,7 +44,7 @@ flowchart TD
 | **Ignoratio elenchi** | Proves something else | Proves that theft is bad, not that *he* stole |
 | Genetic | Judges by origin | "The idea is from a rival firm, so it is bad" |
 
-### Weak induction
+#### Weak induction
 
 | Name | Trick | Example |
 |---|---|---|
@@ -54,7 +56,7 @@ flowchart TD
 | **Slippery slope** | One step leads to disaster, without proof | "Allow one late entry, and discipline is finished" |
 | Weak analogy | Alike in unimportant ways | "Employees are like nails: hit them on the head" |
 
-### Presumption
+#### Presumption
 
 | Name | Trick | Example |
 |---|---|---|
@@ -63,7 +65,7 @@ flowchart TD
 | **False dilemma** | Only two choices are shown | "Either with us or against us" |
 | Suppressed evidence | An important fact is hidden | An advertisement without the side effects |
 
-### Ambiguity
+#### Ambiguity
 
 | Name | Trick | Example |
 |---|---|---|
@@ -73,7 +75,7 @@ flowchart TD
 | **Composition** | Parts → **whole** | "Each player is excellent, so the team is" |
 | **Division** | Whole → **parts** | "The firm is rich, so its clerks are" |
 
-## How to choose between look-alikes
+### How to choose between look-alikes
 
 | Pair | Question to ask |
 |---|---|
@@ -87,7 +89,11 @@ flowchart TD
 
 **Expert note.** The *fallacist's fallacy:* "His argument is bad, so his conclusion is false." No: a true conclusion may have a bad argument.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. "Each atom of the desk is invisible, so the desk is invisible."
 2. "You cannot prove that my app has bugs, so it has none."
@@ -101,5 +107,78 @@ flowchart TD
 2. **Ad ignorantiam**.
 3. **Begging the question**.
 4. **Ad hominem**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Informal fallacies.* Match each fallacy with an example.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Ad hominem | **I** | "Everyone buys it, so it is good" |
+| **B** | Ad populum | **II** | "One day off, and soon nobody will work" |
+| **C** | False cause | **III** | "He is rude, so his theory is wrong" |
+| **D** | Slippery slope | **IV** | "I wore a red shirt, so we won" |
+
+Options:
+
+- (A) A-I, B-IV, C-III, D-II
+- (B) A-III, B-II, C-IV, D-I
+- (C) A-III, B-I, C-IV, D-II
+- (D) A-III, B-I, C-II, D-IV
+
+<details><summary>Show answer</summary>
+
+**(C)** A-III, B-I, C-IV, D-II
+
+In each case the reason given does not support the claim.
+
+</details>
+
+**Q2.** *Begging the question.* "This book is true because it says so itself." The fallacy is
+
+- (A) hasty generalisation
+- (B) circular reasoning
+- (C) straw man
+- (D) equivocation
+
+<details><summary>Show answer</summary>
+
+**(B)** circular reasoning
+
+The claim is used to prove itself.
+
+</details>
+
+**Q3.** *Analogy.* Doctor is to hospital as teacher is to
+
+- (A) school
+- (B) student
+- (C) book
+- (D) lesson
+
+<details><summary>Show answer</summary>
+
+**(A)** school
+
+Person and place of work.
+
+</details>
+
+**Q4.** *Equivocation.* "Only man is rational. No woman is a man. So no woman is rational." The word **man** is used
+
+- (A) as a circular proof
+- (B) as an appeal to pity
+- (C) to attack a person
+- (D) in two different meanings
+
+<details><summary>Show answer</summary>
+
+**(D)** in two different meanings
+
+First it means "human being", then "male person".
 
 </details>

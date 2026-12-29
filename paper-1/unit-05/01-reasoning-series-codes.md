@@ -1,10 +1,12 @@
 # Reasoning, series, codes and relationships
 
-[Back to Unit 5](../05-mathematical-reasoning-aptitude.md)
+[Unit 5: Mathematical Reasoning and Aptitude](../05-mathematical-reasoning-aptitude.md)
 
 **Syllabus covered:** types of reasoning; number series; letter series; codes; relationships.
 
-## Types of reasoning
+## Learn
+
+### Types of reasoning
 
 **Start here.** Reasoning means moving from what you know to something new. The types differ in the direction you move and in how sure the result is.
 
@@ -27,7 +29,7 @@ flowchart LR
 
 **Expert note.** Mathematical induction is **deductive**, despite its name. It proves a result for every natural number with certainty.
 
-## Number series
+### Number series
 
 **Start here.** A series follows a hidden rule. Your job is to find it with a fixed order of checks, not by staring.
 
@@ -60,7 +62,7 @@ flowchart TD
 
 **Trap.** Three terms fit many rules. Always test your rule on *every* given term.
 
-## Letter series
+### Letter series
 
 **Start here.** Change letters to numbers (A = 1 to Z = 26) and solve a number series.
 
@@ -72,7 +74,7 @@ flowchart TD
 
 **Groups of letters.** Solve each place separately. In AZ, CX, EV the first letters go +2 and the second go −2. The next group is **GT**.
 
-## Codes
+### Codes
 
 | Type | How it works | Example |
 |---|---|---|
@@ -87,9 +89,9 @@ flowchart TD
 
 **Worked example.** If TEACH is coded UGDGM, the shifts are +1, +2, +3, +4, +5. So LEARN becomes M, G, D, V, S = **MGDVS**.
 
-## Relationships
+### Relationships
 
-### Blood relations
+#### Blood relations
 
 **Start here.** Draw a tree. Put each generation on its own row and mark gender only when it is given.
 
@@ -115,17 +117,21 @@ flowchart TD
 
 **Coded relations.** If P + Q means "P is the father of Q" and P × Q means "P is the sister of Q", then A × B + C means A is the sister of B, and B is the father of C. A is the **aunt** of C.
 
-### Directions
+#### Directions
 
 Draw every move. Right turns go north, east, south, west. Left turns go the other way. Use Pythagoras for the straight distance.
 
 **Worked example.** Walk 5 km south, turn left and walk 12 km. A left turn from south is east. The distance is √(25 + 144) = **13 km**, to the south-east.
 
-### Order and ranking
+#### Order and ranking
 
 Total = rank from the left + rank from the right − 1. If Ravi is 9th from the left and 14th from the right, there are 9 + 14 − 1 = **22** people.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. 5, 11, 24, 51, ?
 2. D, H, L, P, ?
@@ -141,5 +147,84 @@ Total = rank from the left + rank from the right − 1. If Ravi is 9th from the 
 3. **CPPL**. Each letter moves by +1.
 4. **34**. 7 + 28 − 1.
 5. **Inductive**. It moves from past cases to a probable claim.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Number series.* Find the next number: 2, 3, 5, 9, 17, ?
+
+- (A) 27
+- (B) 33
+- (C) 34
+- (D) 31
+
+<details><summary>Show answer</summary>
+
+**(B)** 33
+
+Each step is × 2 − 1: 17 × 2 − 1 = 33.
+
+</details>
+
+**Q2.** *Letter series.* Find the next term: B, D, G, K, ?
+
+- (A) P
+- (B) Q
+- (C) N
+- (D) O
+
+<details><summary>Show answer</summary>
+
+**(A)** P
+
+The jumps are 2, 3, 4 and 5: K (11) + 5 = 16 = P.
+
+</details>
+
+**Q3.** *Coding.* If ROAD is written as URDG, how is LAMP written?
+
+- (A) OCPS
+- (B) ODPS
+- (C) PDPS
+- (D) NCOR
+
+<details><summary>Show answer</summary>
+
+**(B)** ODPS
+
+Each letter moves 3 places: L → O, A → D, M → P, P → S.
+
+</details>
+
+**Q4.** *Blood relation.* A is the brother of B. B is the daughter of C. D is the father of C. What is D to A?
+
+- (A) Grandfather
+- (B) Brother
+- (C) Uncle
+- (D) Father
+
+<details><summary>Show answer</summary>
+
+**(A)** Grandfather
+
+A and B are children of C, and D is C's father.
+
+</details>
+
+**Q5.** *Directions.* Meera walks 9 m east, then 12 m north. How far is she from the start?
+
+- (A) 21 m
+- (B) 13 m
+- (C) 15 m
+- (D) 3 m
+
+<details><summary>Show answer</summary>
+
+**(C)** 15 m
+
+√(81 + 144) = √225 = 15.
 
 </details>

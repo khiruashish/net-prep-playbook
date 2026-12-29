@@ -1,10 +1,12 @@
 # Steps of research, sampling and testing
 
-[Back to Unit 2](../02-research-aptitude.md)
+[Unit 2: Research Aptitude](../02-research-aptitude.md)
 
 **Syllabus covered:** steps of research, with the ideas of sampling, hypothesis and data analysis that they need.
 
-## The steps
+## Learn
+
+### The steps
 
 ```mermaid
 flowchart TD
@@ -18,7 +20,7 @@ flowchart TD
 
 **Operational definition:** says how a thing is measured. "Achievement = marks in the final test."
 
-## Hypothesis
+### Hypothesis
 
 A testable guess about a relation.
 
@@ -31,7 +33,7 @@ A testable guess about a relation.
 
 A hypothesis must be testable, clear and specific. Not every study needs one: exploratory, historical and much qualitative research begins with **questions**.
 
-## Sampling
+### Sampling
 
 **Start here.** To taste a pot of soup, one spoon is enough, *if you stir first*. A sample is the spoon; randomness is the stirring.
 
@@ -58,7 +60,7 @@ A hypothesis must be testable, clear and specific. Not every study needs one: ex
 
 *Population → parameter (μ, σ). Sample → statistic (x̄, s).*
 
-## Levels of measurement (Stevens)
+### Levels of measurement (Stevens)
 
 | Level | Order | Equal steps | True zero | Example | Centre |
 |---|---|---|---|---|---|
@@ -69,7 +71,7 @@ A hypothesis must be testable, clear and specific. Not every study needs one: ex
 
 40 °C is not "twice as hot" as 20 °C. 40 kg is twice 20 kg.
 
-## Describing data
+### Describing data
 
 For 2, 4, 4, 6, 9: mean **5**, median **4**, mode **4**, range **7**.
 
@@ -89,7 +91,7 @@ One very large value moves the **mean**, hardly the median. That is why income i
 
 **Correlation r** runs from −1 to +1. r = −0.9 is *stronger* than +0.5. r² is the shared variance: r = 0.8 gives **64%**.
 
-## Testing a hypothesis
+### Testing a hypothesis
 
 **Start here.** A court says "innocent until proved guilty". H₀ is "innocent". You reject it only with strong evidence.
 
@@ -121,7 +123,11 @@ One very large value moves the **mean**, hardly the median. That is why income i
 
 **Expert note.** Three separate t-tests for three groups raise the chance of a false alarm to about 1 − 0.95³ = 14%. So use ANOVA. A small p does not mean a *large* effect: report the effect size too.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. Every 10th customer is asked. Which sampling is it?
 2. p = 0.08 and α = 0.05. What do you decide?
@@ -135,5 +141,108 @@ One very large value moves the **mean**, hardly the median. That is why income i
 2. **Do not reject H₀**.
 3. **Nominal**: the numbers are only names.
 4. **ANOVA**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Steps.* Put these steps in order.
+
+- **A.** Collect data
+- **B.** Find the problem
+- **C.** Study earlier work
+- **D.** Draw conclusions
+- **E.** Form a hypothesis
+
+Options:
+
+- (A) D, E, B, A, C
+- (B) B, C, D, E, A
+- (C) C, D, E, B, A
+- (D) B, C, E, A, D
+
+<details><summary>Show answer</summary>
+
+**(D)** B, C, E, A, D
+
+Analysis comes between collecting data and drawing conclusions.
+
+</details>
+
+**Q2.** *Sampling.* Match each kind with its rule.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Simple random | **I** | Everyone has the same chance |
+| **B** | Stratified | **II** | Divide into groups, then draw from each |
+| **C** | Cluster | **III** | Fill fixed numbers without chance |
+| **D** | Quota | **IV** | Choose whole groups, such as schools |
+
+Options:
+
+- (A) A-I, B-III, C-II, D-IV
+- (B) A-I, B-II, C-IV, D-III
+- (C) A-I, B-II, C-III, D-IV
+- (D) A-III, B-II, C-I, D-IV
+
+<details><summary>Show answer</summary>
+
+**(B)** A-I, B-II, C-IV, D-III
+
+The first three are probability methods. Quota sampling is not.
+
+</details>
+
+**Q3.** *Scales.* Temperature in °C is measured on which scale?
+
+- (A) Interval
+- (B) Ratio
+- (C) Nominal
+- (D) Ordinal
+
+<details><summary>Show answer</summary>
+
+**(A)** Interval
+
+The steps are equal, but 0 °C does not mean "no temperature". Weight has a true zero, so it is on a ratio scale.
+
+</details>
+
+**Q4.** *Z-score.* The mean is 60 and the standard deviation 8. What is the z-score of 76?
+
+- (A) 16
+- (B) 1.5
+- (C) 2
+- (D) 0.5
+
+<details><summary>Show answer</summary>
+
+**(C)** 2
+
+(76 − 60)/8 = 2: two standard deviations above the mean.
+
+</details>
+
+**Q5.** *Errors in testing.* Which are true?
+
+- **A.** Type I: rejecting a true null hypothesis
+- **B.** Type II: keeping a false null hypothesis
+- **C.** A smaller significance level makes Type I errors more likely
+- **D.** The power of a test is 1 − β
+
+Options:
+
+- (A) A and B only
+- (B) B, C and D only
+- (C) B only
+- (D) A, B and D only
+
+<details><summary>Show answer</summary>
+
+**(D)** A, B and D only
+
+A smaller α makes Type I errors **rarer**, but Type II errors more likely.
 
 </details>

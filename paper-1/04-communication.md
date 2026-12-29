@@ -1,8 +1,20 @@
-# Paper 1, Unit 4: Communication
+# Unit 4: Communication
 
-[Back to index](../README.md)
+[Paper 1](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions |
+|---|---|
+| [1. Communication: meaning, types and models](unit-04/01-meaning-types-models.md) | 5 |
+| [2. Effective and classroom communication, and barriers](unit-04/02-effective-and-classroom-communication.md) | 4 |
+| [3. Mass media and society](unit-04/03-mass-media-and-society.md) | 4 |
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] Meaning, types and characteristics of communication
 - [ ] Effective communication: verbal, non-verbal, inter-cultural, group, classroom
@@ -11,15 +23,9 @@
 
 Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. It says that five questions are set from each unit.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [Communication: meaning, types and models](unit-04/01-meaning-types-models.md)
-- [Effective and classroom communication, and barriers](unit-04/02-effective-and-classroom-communication.md)
-- [Mass media and society](unit-04/03-mass-media-and-society.md)
-
-### 2.1 Meaning and process
+#### Meaning and process
 
 The word comes from the Latin *communicare* or *communis* ("to share", "common"). Communication is the process of creating **shared meaning**, not just sending words.
 
@@ -44,7 +50,7 @@ flowchart LR
 
 **Characteristics:** two-way, continuous, dynamic, symbolic, purposeful, influenced by context, and *irreversible* (words cannot be unsaid).
 
-### 2.2 Models
+#### Models
 
 | Model | Main idea |
 |---|---|
@@ -57,7 +63,7 @@ flowchart LR
 
 Linear = one way. Interactive = with feedback. Transactional = simultaneous.
 
-### 2.3 Types
+#### Types
 
 **By participants**
 
@@ -81,7 +87,7 @@ Linear = one way. Interactive = with feedback. Transactional = simultaneous.
 
 **By expression:** verbal (oral, written) and non-verbal.
 
-### 2.4 Non-verbal communication
+#### Non-verbal communication
 
 | Term | Study of |
 |---|---|
@@ -97,7 +103,7 @@ Linear = one way. Interactive = with feedback. Transactional = simultaneous.
 
 If words and body language conflict, people often trust the non-verbal cue. The famous "7% words, 38% voice, 55% face" result of Mehrabian applies only to messages about feelings with conflicting signals, not to all communication.
 
-### 2.5 Effective communication
+#### Effective communication
 
 **Seven Cs:** clear, concise, concrete, correct, coherent, complete, courteous.
 
@@ -114,7 +120,7 @@ If words and body language conflict, people often trust the non-verbal cue. The 
 
 **Classroom communication:** know the learners, use simple language, move from known to unknown, give examples, vary voice, pause, use eye contact, ask open questions, and act on feedback. The teacher's credibility affects how the message is received.
 
-### 2.6 Barriers
+#### Barriers
 
 | Barrier | Example |
 |---|---|
@@ -127,7 +133,7 @@ If words and body language conflict, people often trust the non-verbal cue. The 
 
 **Filtering:** the sender changes information to please the receiver. **Information overload:** more than the receiver can process. **Selective perception:** noticing only what fits one's views.
 
-### 2.7 Mass media and society
+#### Mass media and society
 
 **Functions:** inform, educate, entertain, persuade, link society, and watch over power (the "**fourth estate**").
 
@@ -148,7 +154,7 @@ If words and body language conflict, people often trust the non-verbal cue. The 
 
 **Indian bodies:** Press Council of India (print), Prasar Bharati (public broadcaster: Akashvani and Doordarshan), CBFC (films), PIB (government information).
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | Interpersonal | Mass communication |
 |---|---|
@@ -156,11 +162,11 @@ If words and body language conflict, people often trust the non-verbal cue. The 
 | Known receiver | Large, scattered, anonymous audience |
 | Personal | Through an organisation and technology |
 
-## 4. Useful rule
+### Useful rule
 
 Channels in a fully connected group of n people = **n(n − 1)/2**. Here n is the number of people. It shows why communication becomes harder as a group grows.
 
-## 5. Solved examples
+### Solved examples
 
 1. **Channels:** 6 members: 6 × 5 / 2 = **15**. For 12 members: **66**, more than four times as many.
 2. **Classify:** A student looks at the clock during a lecture. This is non-verbal **feedback**.
@@ -168,7 +174,7 @@ Channels in a fully connected group of n people = **n(n − 1)/2**. Here n is th
 4. **Lasswell:** "AIR broadcasts a health talk to farmers, who then vaccinate cattle." Who: AIR. What: health talk. Channel: radio. Whom: farmers. Effect: vaccination.
 5. **Theory:** Repeated headlines make voters consider prices the main issue. **Agenda setting**.
 
-## 6. Common traps
+### Common traps
 
 - Intrapersonal (within one) vs interpersonal (between people).
 - Silence is communication too.
@@ -176,12 +182,12 @@ Channels in a fully connected group of n people = **n(n − 1)/2**. Here n is th
 - Agenda setting tells what to think *about*, not *what to think*.
 - Paralanguage is about *how* words are said, so it is non-verbal even though the voice is used.
 
-## 7. Memory aids
+### Memory aids
 
 - Proxemics: **prox**imity. Chronemics: **chron**ology. Haptics: phone **haptic** vibration.
 - SMCR: **S**end **M**y **C**all **R**ight.
 
-## 8. Quick revision
+### Quick revision
 
 - Communication is complete when meaning is understood; feedback shows it.
 - Shannon-Weaver added noise; Berlo is SMCR; Barnlund is transactional.
@@ -191,9 +197,9 @@ Channels in a fully connected group of n people = **n(n − 1)/2**. Here n is th
 - Fourth estate: the press.
 - McLuhan: medium is the message.
 
-## 9. Practice MCQs
+## Unit test
 
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** In communication, converting an idea into words or symbols is called
 
@@ -378,7 +384,7 @@ A. Decoding, B. Feedback, C. Encoding, D. Transmission through channel
 - (C) Uses and gratifications theory
 - (D) Hypodermic needle theory
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

@@ -1,10 +1,12 @@
 # Teaching: concept, objectives and levels
 
-[Back to Unit 1](../01-teaching-aptitude.md)
+[Unit 1: Teaching Aptitude](../01-teaching-aptitude.md)
 
 **Syllabus covered:** teaching: concept, objectives, levels (memory, understanding, reflective), characteristics and basic requirements.
 
-## What is teaching?
+## Learn
+
+### What is teaching?
 
 **Start here.** A senior engineer shows a new joiner how to fix a failing build. She explains, asks questions, lets him try, and corrects him. In the end he can do it alone. That is teaching: *planned help that causes learning*. If he learned nothing, she talked but did not teach.
 
@@ -29,7 +31,7 @@ This is the **teaching continuum** of Thomas Green. Conditioning and training wo
 
 **Trap.** All instruction is not teaching, and learning can take place without teaching.
 
-## Characteristics
+### Characteristics
 
 Good teaching is purposeful, planned, interactive, learner-centred, flexible, and open to correction. It is an **art** (style, feeling for the class) and a **science** (tested methods).
 
@@ -41,7 +43,7 @@ Good teaching is purposeful, planned, interactive, learner-centred, flexible, an
 | Dependent | Learner |
 | Intervening | Content, method, motivation, environment |
 
-## Phases and operations
+### Phases and operations
 
 | Phase (Jackson) | Work |
 |---|---|
@@ -51,7 +53,7 @@ Good teaching is purposeful, planned, interactive, learner-centred, flexible, an
 
 *Exam pattern.* "Preparing a test before the course" is pre-active. "Changing an example when faces look puzzled" is interactive.
 
-## Aims and objectives
+### Aims and objectives
 
 | Aim | Objective |
 |---|---|
@@ -62,7 +64,7 @@ Good teaching is purposeful, planned, interactive, learner-centred, flexible, an
 
 **Trap.** "Understand", "know" and "appreciate" cannot be observed. "List", "explain" and "solve" can.
 
-### Bloom's taxonomy
+#### Bloom's taxonomy
 
 **Start here.** To judge a recipe you must first be able to cook, and to cook you must remember the ingredients. Thinking grows in levels.
 
@@ -93,7 +95,7 @@ The new version uses verbs and exchanges the top two. It also adds four kinds of
 
 *Example, psychomotor.* A new driver copies the instructor (imitation); years later she drives without thinking (naturalisation).
 
-## Levels of teaching
+### Levels of teaching
 
 **Start here.** You can *repeat* a formula, *see why* it works, or *use it to attack a new problem*. These are the three levels.
 
@@ -123,7 +125,11 @@ The new version uses verbs and exchanges the top two. It also adds four kinds of
 
 **Expert note.** **Bruner:** knowledge grows *enactive* (doing) → *iconic* (pictures) → *symbolic* (words, formulas), and any subject can be taught in an honest form at any age through a *spiral curriculum*. **Ausubel:** meaningful learning links new ideas to old ones; an *advance organiser* prepares the link.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. "The student will know the OSI model." Why is this a weak objective?
 2. Which level of revised Bloom is "compare two scheduling algorithms"?
@@ -137,5 +143,105 @@ The new version uses verbs and exchanges the top two. It also adds four kinds of
 2. **Analyse**.
 3. **Reflective**.
 4. **Post-active**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Nature of teaching.* Teaching is called a **tripolar** process because it links
+
+- (A) planning, action and evaluation
+- (B) memory, understanding and reflection
+- (C) the teacher, the learner and the subject matter
+- (D) the teacher, the parent and the learner
+
+<details><summary>Show answer</summary>
+
+**(C)** the teacher, the learner and the subject matter
+
+John Dewey and others saw the subject matter as the third pole beside teacher and learner.
+
+</details>
+
+**Q2.** *Levels of teaching.* Match each level with what the learner mainly does.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Memory level | **I** | Learns freely by own interest |
+| **B** | Understanding level | **II** | Solves an open problem |
+| **C** | Reflective level | **III** | Sees links and explains with examples |
+| **D** | Autonomous development level | **IV** | Repeats facts |
+
+Options:
+
+- (A) A-IV, B-III, C-II, D-I
+- (B) A-IV, B-II, C-III, D-I
+- (C) A-II, B-III, C-I, D-IV
+- (D) A-II, B-IV, C-III, D-I
+
+<details><summary>Show answer</summary>
+
+**(A)** A-IV, B-III, C-II, D-I
+
+The first three are linked with Herbart, Morrison and Hunt.
+
+</details>
+
+**Q3.** *Revised Bloom.* Put these verbs in order from the lowest to the highest level of the revised taxonomy.
+
+- **A.** Design
+- **B.** Compare
+- **C.** Explain
+- **D.** List
+
+Options:
+
+- (A) B, C, D, A
+- (B) D, C, A, B
+- (C) D, A, B, C
+- (D) D, C, B, A
+
+<details><summary>Show answer</summary>
+
+**(D)** D, C, B, A
+
+They stand for remember, understand, analyse and create.
+
+</details>
+
+**Q4.** *Domains of learning.* "The student handles the microscope without damaging the slide." Which domain is this?
+
+- (A) Cognitive
+- (B) Psychomotor
+- (C) Affective
+- (D) Social
+
+<details><summary>Show answer</summary>
+
+**(B)** Psychomotor
+
+It is a skill of the hands. Knowledge is cognitive, and feelings and values are affective.
+
+</details>
+
+**Q5.** *Teaching and learning.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** Teaching can take place without learning.
+- **Reason R:** Learning depends also on the readiness and effort of the learner.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(A)** Both A and R are true, and R explains A
+
+A lesson can be given and still not be understood, because the learner also has to do a part.
 
 </details>

@@ -1,0 +1,550 @@
+# Graph theory
+
+[Unit 1: Discrete Structures and Optimization](../01-discrete-structures-optimization.md)
+
+*Dots joined by lines, like cities and roads: trees, Euler and Hamilton paths, shortest path, colouring, cut sets*
+
+**Exam weight:** 27 questions in 14 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+A **graph** is dots (**vertices**) joined by lines (**edges**), like cities and roads. The **degree** of a dot is how many lines touch it.
+
+- **Handshaking rule:** the sum of all degrees = 2 × edges, because every line has two ends.
+- **Complete graph Kₙ:** every dot joins every other, with n(n−1)/2 edges.
+- **Bipartite graph:** dots split into two teams, and lines only go between teams.
+- **Tree:** connected with no loops. A tree with n dots has n − 1 edges.
+
+**Euler path** uses every **edge** once, like drawing a shape without lifting the pen. An Euler circuit exists if the graph is connected and every degree is even. With exactly two odd dots there is a path but no circuit. **Hamilton path** visits every **vertex** once.
+
+**Planar graph:** can be drawn with no crossing lines. Euler's formula for a connected one: V − E + F = 2, where F counts the regions, including the outside.
+
+**Colouring:** neighbours need different colours. The fewest colours is the **chromatic number**. Kₙ needs n, a tree with an edge needs 2, and any planar graph needs at most 4.
+
+A **cut set** is a smallest group of edges whose removal splits the graph.
+
+**Worked example.** A connected planar graph has 6 vertices and 9 edges. Regions: F = 2 − 6 + 9 = 5.
+
+**Exam tip.** K₅ and K₃,₃ are the two basic non-planar graphs. A simple planar graph has E ≤ 3V − 6.
+
+**Quick check.** Can a graph have exactly three vertices of odd degree?
+
+<details>
+<summary>Show the answer</summary>
+
+No. The degrees must add up to an even number, so the count of odd vertices is always even.
+
+</details>
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q28; [November 2021](../../previous-papers/sessions/november-2021.md) Q46; [June 2026](../../previous-papers/sessions/june-2026.md) Q58, Q114.
+
+### Kinds of graphs
+
+- **Simple graph:** no loops and at most one line between two dots.
+- **Multigraph:** several lines may join the same two dots.
+- **Directed graph:** lines have arrows. **In-degree** counts arrows coming in, **out-degree** arrows going out. The two totals are equal.
+- **Weighted graph:** each line has a number, such as distance or cost.
+- **Regular graph:** every dot has the same degree.
+- **Isomorphic graphs:** the same graph drawn differently. Their dots, lines and degrees must match, but matching these is not always enough.
+
+A simple graph on n labelled dots can be made in 2^(n(n−1)/2) ways, since each possible line is in or out. For n = 3 that is 8.
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q36.
+
+### Euler and Hamilton, side by side
+
+| | Euler | Hamilton |
+|---|---|---|
+| Uses once | Every edge | Every vertex |
+| Circuit exists if | Connected, all degrees even | No simple exact test |
+| Path only if | Exactly two odd degrees | No simple exact test |
+
+**Dirac's rule:** a simple graph with n ≥ 3 dots, each of degree at least n/2, has a Hamilton circuit. The reverse need not hold: a 6-dot ring has a Hamilton circuit with degree only 2.
+
+**Worked example.** K₅: each degree is 4, which is even, so it has an Euler circuit. K₄: each degree is 3, and there are four odd dots, so it has no Euler path.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q5.
+
+### Trees, rooted trees and traversals
+
+A **rooted tree** has a starting dot. The **level** of a dot is its distance from the root. In a **full binary tree** every inner dot has exactly two children; with i inner dots there are i + 1 leaves.
+
+```mermaid
+flowchart TD
+  A --> B
+  A --> C
+  B --> D
+  B --> E
+```
+
+- Preorder (root first): A B D E C
+- Inorder (root in the middle): D B E A C
+- Postorder (root last): D E B C A
+
+**Cayley's formula:** n labelled dots can form nⁿ⁻² different trees. For 4 dots: 4² = 16.
+
+### Prefix codes and Huffman trees
+
+In a **prefix code** no code begins another code, so a message can be read without gaps. {0, 10, 11} is a prefix code. {0, 01} is not, because 0 begins 01.
+
+On a tree, put letters only at the leaves. Left is 0 and right is 1. **Huffman's method** joins the two rarest letters again and again, which gives short codes to common letters.
+
+**Worked example.** Frequencies a 45, b 25, c 20, d 10. Join d + c = 30, then b + 30 = 55, then a + 55 = 100. Lengths: a 1, b 2, c 3, d 3. Average = 0.45 + 0.5 + 0.6 + 0.3 = **1.85 bits**.
+
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q86.
+
+### Shortest path and spanning trees
+
+A **spanning tree** keeps all the dots and just enough lines to stay connected. The complete graph K₄ has 16 of them. The **minimum** spanning tree has the least total weight.
+
+The **shortest path** between two dots is a different question: the best route between two places need not lie on the minimum spanning tree. The step-by-step methods (Dijkstra, Prim, Kruskal) are taught in [graph algorithms](../unit-07/07-graph-algorithms.md).
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q28.
+
+### Cut sets, bridges and connectivity
+
+A **bridge** is a single line whose removal splits the graph. A **cut vertex** is a dot whose removal does so. In a tree every line is a bridge.
+
+A **cut set** is a set of lines that splits the graph, where no smaller part of it would. **Edge connectivity** is the size of the smallest cut set. It is never more than the smallest degree, because you can always cut off one dot by removing its own lines.
+
+### Planar graphs and colouring
+
+Euler's formula V − E + F = 2 works for connected planar graphs. From it come two quick tests for simple graphs with at least 3 dots:
+
+- E ≤ 3V − 6
+- If there are no triangles, E ≤ 2V − 4
+
+**Worked example.** K₅ has V = 5 and E = 10. The limit is 9, so it is not planar. K₃,₃ has V = 6, E = 9 and no triangles. The limit is 8, so it is not planar.
+
+**Kuratowski:** a graph is non-planar exactly when it contains a stretched copy of K₅ or K₃,₃.
+
+**Colouring uses:** exam timetables. Subjects sharing a student get different slots. A ring with an even number of dots needs 2 colours, and with an odd number it needs 3.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q4; [November 2020](../../previous-papers/sessions/november-2020.md) Q53; [November 2021](../../previous-papers/sessions/november-2021.md) Q27; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q66; [December 2024](../../previous-papers/sessions/december-2024.md) Q69; [June 2026](../../previous-papers/sessions/june-2026.md) Q59.
+
+### Edge counts for forests and connected graphs
+
+- A connected graph with n dots has at least **n − 1** edges.
+- A forest with n dots and k separate trees has **n − k** edges.
+- A simple graph with n dots and k parts has at most (n − k)(n − k + 1)/2 edges.
+- If a simple graph has more than (n − 1)(n − 2)/2 edges, it must be connected.
+- A tree with at least 2 dots has at least 2 leaves.
+
+**Worked example.** 10 dots and 3 trees: 7 edges.
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q41.
+
+### Sufficient conditions for a Hamilton circuit
+
+| Name | Condition for a simple graph with n ≥ 3 dots |
+|---|---|
+| Dirac | Every degree ≥ n/2 |
+| Ore | deg(u) + deg(v) ≥ n for every pair not joined |
+| Edge count | At least (n − 1)(n − 2)/2 + 2 edges |
+
+Each one guarantees a circuit, but none is **necessary**: a ring of 5 dots has a Hamilton circuit and fails all three.
+
+**Number of Hamilton circuits in Kₙ:** (n − 1)!/2. For K₅ it is 12. **Perfect matching:** pairs that use every dot. K₂ₙ has (2n)!/(2ⁿ n!). For 4 dots: 3.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q5; [December 2018](../../previous-papers/sessions/december-2018.md) Q20; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q34.
+
+### Edges from degrees, and crossing numbers
+
+If n dots each have degree d, the number of lines is **nd/2**. Example: 8 dots of degree 5: 20 lines.
+
+**Crossing number:** the fewest crossings when a graph is drawn on paper. Planar graphs have 0.
+
+| Graph | Crossings |
+|---|---|
+| K₅ | 1 |
+| K₆ | 3 |
+| K₇ | 9 |
+| K₃,₃ | 1 |
+| K₄,₄ | 4 |
+| K₅,₅ | 16 |
+
+For Kₘ,ₙ (small cases) it is ⌊m/2⌋⌊(m−1)/2⌋⌊n/2⌋⌊(n−1)/2⌋.
+
+**Ways to describe a tree:** connected with no loop; connected with n − 1 lines; no loop and n − 1 lines; connected, but any removal breaks it. All mean the same.
+
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q58; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q78; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q57; [June 2026](../../previous-papers/sessions/june-2026.md) Q58, Q105.
+
+### Leaves from degrees, and ordering famous graphs
+
+In a tree the degrees add up to 2(V − 1).
+
+**Worked example.** 3 dots of degree 3, 2 dots of degree 2, L leaves: 9 + 4 + L = 2(5 + L − 1), so L = **5**.
+
+| Graph | Lines | For n = 4 |
+|---|---|---|
+| Cycle Cₙ | n | 4 |
+| Complete Kₙ | n(n − 1)/2 | 6 |
+| Wheel Wₙ | 2n | 8 |
+| Complete bipartite Kₙ,ₙ | n² | 16 |
+| Cube Qₙ | n × 2ⁿ⁻¹ | 32 |
+
+The order of Kₙ and Wₙ changes with n: they are equal at n = 5. A wheel is regular only when n = 3 (it is K₄).
+
+**With k separate parts,** a simple graph has at least n − k lines and at most (n − k)(n − k + 1)/2.
+
+**The handshake puzzle:** 3 couples meet, nobody greets their own partner, and one man hears 5 different answers from the others. The answers must be 0, 1, 2, 3, 4. The person with 4 is married to the one with 0, 3 goes with 1, so his partner shook **2** hands.
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q7; [November 2021](../../previous-papers/sessions/november-2021.md) Q26; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q76; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q3; [December 2024](../../previous-papers/sessions/december-2024.md) Q58.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Basic terms
+
+**Start here.** A graph is a set of points (*vertices*) and the links between them (*edges*). Cities and roads, or services and the calls between them, are graphs.
+
+| Kind | Parallel edges | Loops | Extra |
+|---|---|---|---|
+| Simple | No | No | – |
+| Multigraph | Yes | No (some books allow them) | – |
+| Pseudograph | Yes | Yes | – |
+| Weighted | – | – | Each edge has a number |
+| Directed | – | – | Each edge has a direction |
+
+- **Degree** = number of edge ends at a vertex. A loop counts as 2.
+- **Handshaking lemma:** the sum of degrees = 2E. So the number of odd-degree vertices is **even**.
+- In a directed graph, the sum of in-degrees = the sum of out-degrees = E.
+
+| Graph | Vertices | Edges |
+|---|---|---|
+| Complete Kₙ | n | n(n − 1)/2 |
+| Complete bipartite Kₘ,ₙ | m + n | mn |
+| Cycle Cₙ | n | n |
+| Wheel (hub and rim of n) | n + 1 | 2n |
+| Hypercube Qₙ | 2ⁿ | n·2ⁿ⁻¹ |
+
+There are 2^(n(n − 1)/2) labelled simple graphs on n vertices.
+
+**Degree sequence test (Havel-Hakimi).** Remove the largest degree d and subtract 1 from the next d numbers. Repeat. 3, 3, 2, 2, 2 → 2, 1, 1, 2 → sort 2, 2, 1, 1 → 1, 0, 1 → sort 1, 1, 0 → 0, 0. All zeros, so it is a **valid** simple graph.
+
+### Paths, circuits and connection
+
+| Term | Vertices may repeat | Edges may repeat |
+|---|---|---|
+| Walk | Yes | Yes |
+| Trail | Yes | No |
+| Path | No | No |
+| Circuit | Yes, closed | No |
+| Cycle | Only the first = the last | No |
+
+- **Cut vertex** or **bridge:** removing it disconnects the graph.
+- Vertex connectivity ≤ edge connectivity ≤ minimum degree.
+- A simple graph with n vertices and k components has at most (n − k)(n − k + 1)/2 edges. So more than (n − 1)(n − 2)/2 edges forces a **connected** graph.
+- In Aᵏ (the adjacency matrix to the power k), entry (i, j) counts the **walks** of length k.
+
+### Shortest paths
+
+**Dijkstra's idea.** Always settle the nearest unsettled vertex, then try to improve its neighbours. It needs weights that are not negative.
+
+```mermaid
+flowchart LR
+  A((A)) ---|4| B((B))
+  A ---|2| C((C))
+  C ---|1| B
+  B ---|5| D((D))
+  C ---|8| D
+  D ---|3| E((E))
+```
+
+| Settled | A | B | C | D | E |
+|---|---|---|---|---|---|
+| Start | 0 | ∞ | ∞ | ∞ | ∞ |
+| A | 0 | 4 | 2 | ∞ | ∞ |
+| C | 0 | **3** | 2 | 10 | ∞ |
+| B | 0 | 3 | 2 | **8** | ∞ |
+| D | 0 | 3 | 2 | 8 | 11 |
+
+The shortest path from A to E is A, C, B, D, E with length **11**. The direct edge A to B (4) loses to A, C, B (3). Unit 7 covers Bellman-Ford and Floyd-Warshall.
+
+### Eulerian and Hamiltonian
+
+**Start here.** Euler = every **edge** once (a postman). Hamilton = every **vertex** once (a delivery van).
+
+| | Euler | Hamilton |
+|---|---|---|
+| Visits once | Every edge | Every vertex |
+| Circuit exists if | Connected and **all** degrees even | No simple exact test |
+| Open path exists if | Exactly **two** odd vertices, which are the ends | – |
+| Difficulty | Easy, O(E) | NP-complete |
+
+- **Directed Euler circuit:** connected, and in-degree = out-degree at each vertex.
+- **Dirac:** n ≥ 3 and every degree ≥ n/2 is *enough* for a Hamiltonian circuit. **Ore:** deg u + deg v ≥ n for each non-adjacent pair is enough. Neither is necessary: C₆ has a circuit but fails both.
+- Kₙ has (n − 1)!/2 different Hamiltonian circuits for n ≥ 3. It has an Euler circuit if n is **odd**.
+- Kₘ,ₙ has a Hamiltonian circuit if and only if m = n ≥ 2.
+
+### Bipartite graphs
+
+The vertices split into two groups, and edges only go *between* the groups. Workers and jobs are an example.
+
+```mermaid
+flowchart LR
+  W1[Asha] --- J1[Testing]
+  W1 --- J2[Design]
+  W2[Ravi] --- J2
+  W3[Meena] --- J2
+  W3 --- J3[Coding]
+```
+
+- A graph is bipartite **if and only if it has no odd cycle**. It is the same as being 2-colourable. All trees are bipartite.
+- Most edges on n vertices: ⌊n²/4⌋.
+- **Hall's theorem:** every worker can get a separate job if and only if every group of k workers together knows at least k jobs.
+
+### Planar graphs
+
+**Start here.** A graph is planar if it *can* be drawn with no crossing edges. One messy drawing proves nothing.
+
+![K4 drawn with a crossing and again without one](../../assets/diagrams/k4-planar.svg)
+
+> **Euler's formula** for a connected planar graph: V − E + F = 2, where F includes the outer region.
+
+- With k components: V − E + F = k + 1.
+- Simple planar with V ≥ 3: **E ≤ 3V − 6**. With no triangles: **E ≤ 2V − 4**.
+- K₅ has 10 edges but 3·5 − 6 = 9. K₃,₃ has 9 but 2·6 − 4 = 8. So neither is planar.
+- **Kuratowski:** a graph is planar if and only if it has no subdivision of K₅ or K₃,₃.
+
+**Trap.** E ≤ 3V − 6 can only *disprove* planarity. K₃,₃ passes it (9 ≤ 12) and still is not planar.
+
+**Dual graph:** one vertex for each region, one edge across each edge. Faces and vertices swap; E stays the same.
+
+### Colouring
+
+Adjacent vertices need different colours. The smallest number is the **chromatic number** χ. Exam timetables use this: subjects that share students need different slots.
+
+| Graph | χ |
+|---|---|
+| No edges | 1 |
+| Bipartite with an edge | 2 |
+| Cycle, even / odd | 2 / 3 |
+| Kₙ | n |
+| Wheel, even / odd rim | 3 / 4 |
+| Planar | ≤ 4 |
+
+- **Bounds:** largest clique ≤ χ ≤ maximum degree + 1. **Brooks:** χ ≤ maximum degree for a connected graph that is not complete or an odd cycle.
+- **Chromatic polynomial** (number of ways with k colours): a tree k(k − 1)ⁿ⁻¹; Kₙ k(k − 1)…(k − n + 1); a cycle (k − 1)ⁿ + (−1)ⁿ(k − 1).
+- **Edge colouring (Vizing):** maximum degree or maximum degree + 1.
+
+### Trees
+
+A tree is connected and has no cycle. For a graph with n vertices these say the same thing:
+
+- connected with n − 1 edges;
+- no cycle and n − 1 edges;
+- exactly one path between any two vertices.
+
+**Rooted m-ary tree.** In a *full* m-ary tree with i internal vertices: n = mi + 1 and leaves = (m − 1)i + 1. A knockout with 64 players is a full binary tree with 64 leaves, so it has **63** matches.
+
+**Traversals**
+
+```mermaid
+flowchart TD
+  A((−)) --> B((×))
+  A --> C((d))
+  B --> D((+))
+  B --> E((c))
+  D --> F((a))
+  D --> G((b))
+```
+
+| Order | Rule | Result |
+|---|---|---|
+| Preorder (prefix) | Root, left, right | − × + a b c d |
+| Inorder (infix) | Left, root, right | ((a + b) × c) − d |
+| Postorder (postfix) | Left, right, root | a b + c × d − |
+
+### Prefix codes and Huffman
+
+**Start here.** Give short codes to common letters. In a *prefix code* no code is the start of another, so no separator is needed.
+
+**Worked example.** Frequencies a 5, b 3, c 2, d 1. Join the two smallest each time: d + c = 3, then b + 3 = 6, then a + 6 = 11.
+
+```mermaid
+flowchart TD
+  R((11)) -->|0| A["a : 5"]
+  R -->|1| X((6))
+  X -->|0| B["b : 3"]
+  X -->|1| Y((3))
+  Y -->|0| C["c : 2"]
+  Y -->|1| D["d : 1"]
+```
+
+Codes: a = 0, b = 10, c = 110, d = 111. Total bits = 5 + 6 + 6 + 3 = **20**, which is also 3 + 6 + 11. Two-bit fixed codes need 22.
+
+**Kraft:** a binary prefix code with lengths l₁, l₂, … exists if and only if Σ 2^(−lᵢ) ≤ 1.
+
+### Spanning trees and cut-sets
+
+A **spanning tree** joins all vertices with n − 1 edges. A *minimum* one has the least total weight.
+
+**Kruskal on the graph of the shortest-path section:** take 1 (B–C), 2 (A–C), 3 (D–E). Skip 4 (A–B), which makes a cycle. Take 5 (B–D). Total = **11**.
+
+- **Cayley:** Kₙ has nⁿ⁻² labelled spanning trees. K₄ has **16**. Kₘ,ₙ has mⁿ⁻¹·nᵐ⁻¹.
+- **Kirchhoff:** any cofactor of (degree matrix − adjacency matrix) counts the spanning trees.
+- **Trap.** A minimum spanning tree does not give shortest paths.
+
+A **cut-set** is a *smallest possible* set of edges whose removal disconnects the graph: no part of it does the job alone.
+
+- Every cut-set shares at least one edge with every spanning tree.
+- A cut-set and a cycle share an **even** number of edges.
+- For a spanning tree: n − 1 *fundamental cut-sets* (one for each tree edge) and E − n + 1 *fundamental cycles* (one for each other edge).
+
+### Expert notes
+
+- **Isomorphism:** equal V, E and degree sequence are *necessary*, not enough. C₆ and two separate triangles agree on all three.
+- A graph is **self-complementary** only if n mod 4 is 0 or 1.
+- **König:** in a bipartite graph, maximum matching = minimum vertex cover.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. A simple graph has 9 edges and every vertex has degree 3. How many vertices are there?
+2. A connected planar graph has 10 vertices and 15 edges. How many regions are there?
+3. Does K₄ have an Euler circuit?
+4. How many labelled spanning trees does K₅ have?
+5. A full binary tree has 20 internal vertices. How many leaves does it have?
+
+<details>
+<summary>Show answers</summary>
+
+1. **6**. 18/3.
+2. **7**. 2 − 10 + 15.
+3. **No**. Each vertex has degree 3, which is odd.
+4. **125**. 5³.
+5. **21**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Handshaking.* A simple graph has the degrees 4, 3, 3, 2, 2, 2. How many edges has it?
+
+- (A) 6
+- (B) 8
+- (C) 16
+- (D) 9
+
+<details><summary>Show answer</summary>
+
+**(B)** 8
+
+The sum 16 counts each edge twice.
+
+</details>
+
+**Q2.** *Euler and Hamilton.* Which statements are true for connected graphs?
+
+- **A.** All degrees even: there is an Euler circuit
+- **B.** Exactly two odd degrees: there is an Euler path
+- **C.** A Hamilton circuit uses every edge once
+- **D.** K₅ has both an Euler and a Hamilton circuit
+
+Options:
+
+- (A) B only
+- (B) A, B and D only
+- (C) A, C and D only
+- (D) A only
+
+<details><summary>Show answer</summary>
+
+**(B)** A, B and D only
+
+Hamilton visits every **vertex** once. Euler uses every **edge** once.
+
+</details>
+
+**Q3.** *Planar limit.* What is the largest number of edges of a simple planar graph with 7 vertices?
+
+- (A) 12
+- (B) 21
+- (C) 14
+- (D) 15
+
+<details><summary>Show answer</summary>
+
+**(D)** 15
+
+3V − 6 = 15.
+
+</details>
+
+**Q4.** *Bipartite.* Which graph is bipartite?
+
+- (A) A cycle with 5 vertices
+- (B) K₄
+- (C) A cycle with 8 vertices
+- (D) K₃
+
+<details><summary>Show answer</summary>
+
+**(C)** A cycle with 8 vertices
+
+A graph is bipartite exactly when it has no cycle of odd length.
+
+</details>
+
+**Q5.** *Prefix code.* Which set of codewords is a prefix code?
+
+- (A) {1, 10, 00}
+- (B) {0, 01, 11}
+- (C) {0, 10, 110, 111}
+- (D) {00, 0, 11}
+
+<details><summary>Show answer</summary>
+
+**(C)** No codeword may begin another. In the other sets, 0 begins 01, 1 begins 10 and 0 begins 00.
+
+</details>
+
+**Q6.** *Cut-set.* In a connected graph, the number of edges common to a cut-set and a circuit is always
+
+- (A) Odd
+- (B) At least two
+- (C) Exactly one
+- (D) Even
+
+<details><summary>Show answer</summary>
+
+**(D)** A circuit that crosses from one side to the other must come back, so it crosses an even number of times. The number may be zero.
+
+</details>
+
+## Past papers
+
+26 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2026](../../previous-papers/sessions/june-2026.md) | 58, 59, 105, 114 |
+| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 57 |
+| [June 2025](../../previous-papers/sessions/june-2025.md) | 86 |
+| [December 2024](../../previous-papers/sessions/december-2024.md) | 58, 69 |
+| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 34, 78 |
+| [December 2023](../../previous-papers/sessions/december-2023.md) | 58 |
+| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 3, 28, 41, 66 |
+| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 76 |
+| [November 2021](../../previous-papers/sessions/november-2021.md) | 26, 27, 46 |
+| [November 2020](../../previous-papers/sessions/november-2020.md) | 53 |
+| [December 2019](../../previous-papers/sessions/december-2019.md) | 7, 36 |
+| [June 2019](../../previous-papers/sessions/june-2019.md) | 4, 5 |
+| [December 2018](../../previous-papers/sessions/december-2018.md) | 20, 28 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q5: Conditions on a Hamiltonian graph.

@@ -1,0 +1,366 @@
+# Assembly and microprogrammed control
+
+[Unit 2: Computer System Architecture](../02-computer-system-architecture.md)
+
+*Short word codes for machine instructions, and control signals stored as small programs*
+
+**Exam weight:** 22 questions in 13 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+**Machine language** is only 0s and 1s. **Assembly language** replaces those with short words, such as ADD, LDA (load) and STA (store). A program called an **assembler** changes it back to machine code.
+
+**Worked example.** Add two numbers in a simple assembly language: LDA A (load A), ADD B (add B), STA C (store the answer in C), HLT (stop).
+
+- A **label** is a name for a memory place.
+- A **pseudo-instruction** (such as ORG or END) guides the assembler and does not become machine code.
+- A **two-pass assembler** first notes where each label is, then translates. It needs two passes because a label may be used before it is defined.
+
+**Microprogrammed control.** Every machine instruction needs several tiny control signals. We can store those signals as rows in a **control memory**. One row is a **microinstruction**, and a full list for one instruction is a **microprogram**.
+
+- **Horizontal format:** one bit per signal. Wide, fast, many signals at once.
+- **Vertical format:** signals are encoded. Narrow, but needs a decoder and is slower.
+
+**Worked example.** 64 signals of which only one is active at a time: horizontal needs 64 bits, vertical needs 6 bits, because 2⁶ = 64.
+
+**Exam tip.** Control memory is usually ROM. The part that picks the next microinstruction is called the **microprogram sequencer**.
+
+**Quick check.** Which control unit is easier to change later?
+
+<details>
+<summary>Show the answer</summary>
+
+Microprogrammed, because you only change what is stored.
+
+</details>
+
+### A complete assembly program with a loop
+
+This adds 10 numbers stored from place A, in the teaching computer's style.
+
+```text
+      LDA ADS     / load the address of the first number
+      STA PTR     / keep it as a pointer
+      LDA NBR     / load -10
+      STA CTR     / use it as a counter
+      CLA         / total = 0
+LOP,  ADD PTR I   / add the number the pointer shows
+      ISZ PTR     / move the pointer
+      ISZ CTR     / count up; skip the next line at 0
+      BUN LOP     / go back
+      STA SUM     / store the total
+      HLT
+```
+
+The counter starts at −10 and goes up, because the machine has "add 1 and skip if zero".
+
+### How a two-pass assembler works
+
+**Pass 1** reads the program and notes the address of each label in a **symbol table**. It counts places with a **location counter**. **Pass 2** reads it again and writes the machine code, using the table.
+
+**Worked example.** A jump to label END on line 2 is unknown at first. After pass 1 the table says END = 105, so pass 2 can fill it in.
+
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q84.
+
+### Subroutines
+
+A **subroutine** is a block of code used from many places, such as "print a character". Calling it must save the **return address**. Simple machines store it at the start of the subroutine; modern ones push it on a **stack**, which also allows a subroutine to call itself.
+
+**Passing data (parameters):** in registers (fast), in memory places after the call, or on the stack.
+
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q8.
+
+### Input-output programming
+
+A program waits for a **flag** that says "a character is ready".
+
+```text
+CIF,  SKI        / skip the next line if input is ready
+      BUN CIF    / not ready: check again
+      INP        / read the character
+      OUT        / show it
+      STA CHR    / store it
+```
+
+This waiting loop is **programmed I/O**. The better way is an interrupt.
+
+### Control memory and address sequencing
+
+The **control memory** holds microinstructions. The **control address register** holds the address of the next one. That address comes from one of four places:
+
+- The next row (+1)
+- A branch, if some condition is true
+- **Mapping:** the opcode is changed into the address of its microprogram
+- A return from a micro-subroutine
+
+**Worked example.** If the opcode has 4 bits and each microprogram has 4 rows, the mapping 0-opcode-00 gives a 7-bit address. Opcode 1011 starts at 0101100 = 44.
+
+### Horizontal and vertical microinstructions, worked
+
+**Worked example.** A machine has 3 groups of signals with 10, 20 and 30 signals, and at most one from each group is active. **Horizontal:** 60 bits. **Vertical:** each group is encoded with room for "none": 4 + 5 + 5 = 14 bits, because 11 ≤ 16, 21 ≤ 32 and 31 ≤ 32.
+
+Horizontal is wide but quick. Vertical is narrow but needs decoders.
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q11; [September 2022](../../previous-papers/sessions/september-2022.md) Q100.
+
+### The 8085 microprocessor in brief
+
+Older papers use the **8085**, an 8-bit processor. (The 5 means that it needs only a +5 V supply.)
+
+- **Data bus** 8 bits, **address bus** 16 bits, so 64 KB of memory.
+- **Registers:** A (accumulator), B, C, D, E, H, L (8 bits each), and SP and PC (16 bits). B-C, D-E and H-L work as pairs.
+- **Flags:** sign, zero, auxiliary carry, parity, carry.
+
+| Instruction | Does |
+|---|---|
+| MVI B, 30H | B = 30H |
+| LXI H, 2000H | HL pair = 2000H |
+| LDA 2050H | A = memory at 2050H |
+| STA 2051H | Memory at 2051H = A |
+| MOV A, M | A = memory at the address in HL |
+| ADD B | A = A + B |
+| INR C, DCR C | C + 1, C − 1 |
+| INX H | HL + 1 |
+| JNZ label | Jump if the result was not zero |
+| CMP B | Compare A with B; only the flags change |
+
+```text
+LDA 2050H     / A = 25H, say
+MVI B, 30H
+ADD B         / A = 55H
+STA 2051H
+HLT
+```
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q5, Q6; [July 2018](../../previous-papers/july-2018-paper-2.md) Q100; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q67; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q67.
+
+### Shift, rotate and carry, worked
+
+**SHL / SHR:** shift; the bit that falls off goes to the carry flag. **ROL / ROR:** rotate; it comes back at the other end. **RCL / RCR:** rotate through the carry flag, so 9 bits go round. **ADC:** add with the carry. **STC** sets the carry.
+
+**Worked example.** AL = 1010 0110, carry = 1.
+
+| Do | AL | Carry |
+|---|---|---|
+| ROL 1 | 0100 1101 | 1 |
+| RCL 1 (from the start) | 0100 1101 | 1 |
+| SHR 1 (from the start) | 0101 0011 | 0 |
+
+Here ROL and RCL agree only because the old carry (1) equals the first bit (1).
+
+**XOR AX, AX** makes AX zero. **A loop that begins at 0 and subtracts 1:** 0 − 1 = FFFFH, not −1 on paper. After 10 rounds AX = FFF6H.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q32; [November 2017](../../previous-papers/november-2017-paper-2.md) Q31, Q32; [December 2018](../../previous-papers/sessions/december-2018.md) Q15.
+
+### Blocks of a microprogrammed control unit
+
+```mermaid
+flowchart LR
+  I[External input, status] --> S[Sequencer: next address] --> C[Control address register] --> M[Control memory] --> D[Control data register] --> W[Control word]
+  D --> S
+```
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q3; [June 2019](../../previous-papers/sessions/june-2019.md) Q14; [December 2019](../../previous-papers/sessions/december-2019.md) Q88; [November 2021](../../previous-papers/sessions/november-2021.md) Q90.
+
+### Rewriting the slow part in assembly, worked
+
+A small part of a program often takes most of the running time, so only that part is written in assembly.
+
+**Worked example.** A program of 5000 lines: one person writes 50 lines a day in either language. In a high-level language it needs 1000 lines, so 20 days. Rewriting 2% of it (20 lines) in assembly needs five times as many lines, 100: 2 more days. The writing time grows by **10%**.
+
+**Worked example.** If that 2% took half of the running time and assembly makes it 5 times quicker: new time = 50 + 50/5 = 60. The program is **40%** quicker.
+
+**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q141, Q142, Q143, Q144, Q145.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Programming the basic computer
+
+| Level | Add two numbers |
+|---|---|
+| Machine | 2004, 1005, 3006 in hex |
+| Assembly | LDA A / ADD B / STA C |
+| High level | C = A + B |
+
+**Assembler, two passes**
+
+1. **First pass:** give an address to every line and put labels in the symbol table.
+2. **Second pass:** translate with the table. Two passes are needed because a label may be used before it is defined.
+
+**Pseudo-instructions** guide the assembler and are not machine instructions: ORG, END, DEC, HEX.
+
+**Loop:** load −n in a counter word; ISZ at the end of the loop leaves it after n rounds.
+
+**Subroutine:** `BSA SUB` stores the return address in the *first word* of SUB. `BUN SUB I` returns through it. **Trap:** a recursive call would overwrite that word, so recursion fails without a stack.
+
+### Control unit
+
+**Start here.** The control unit is the conductor. In each clock step it tells the registers, the ALU and memory what to do.
+
+| | Hardwired | Microprogrammed |
+|---|---|---|
+| Made of | Gates and counters | A small ROM of *microinstructions* |
+| Speed | Faster | Slower |
+| Changes | Rewire | Rewrite the ROM |
+| Typical of | RISC | CISC |
+
+```mermaid
+flowchart LR
+  IR[Opcode in IR] --> M[Mapping]
+  M --> CAR[Control address register]
+  CAR --> CM[(Control memory)]
+  CM --> CDR[Control data register]
+  CDR -->|control signals| DP[Data path]
+  CDR -->|next address| S[Sequencer]
+  S --> CAR
+```
+
+**Next address** can be: current + 1; a branch (with or without a condition); a mapping from the opcode; or a return from a subroutine. *Mapping example:* opcode 1011 → 0 **1011** 00 gives each routine 4 words.
+
+| | Horizontal | Vertical |
+|---|---|---|
+| Bits | One for each signal, wide | Encoded fields, narrow |
+| Parallel actions | Many | Few |
+| Needs decoders | No | Yes |
+
+**Exam example.** 40 signals in groups of 7, 15 and 18 of which at most one per group is active. Horizontal: 40 bits. Vertical: ⌈log₂ 8⌉ + ⌈log₂ 16⌉ + ⌈log₂ 19⌉ = 3 + 4 + 5 = **12 bits** (one code in each group means "none").
+
+**Size of control memory** = number of microinstructions × (control bits + condition bits + address bits). For 1,024 words the address field is 10 bits.
+
+## Practice
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Assembler directives.* Which one is a pseudo-instruction, which gives no machine code?
+
+- (A) HLT
+- (B) END
+- (C) ADD
+- (D) LDA
+
+<details><summary>Show answer</summary>
+
+**(B)** END
+
+END and ORG only tell the assembler something.
+
+</details>
+
+**Q2.** *Subroutines.* Which are true?
+
+- **A.** The return address must be saved at the call
+- **B.** A stack allows a subroutine to call itself
+- **C.** Each call copies the subroutine into the main program
+- **D.** Parameters can be passed in registers
+
+Options:
+
+- (A) B, C and D only
+- (B) A, B and C only
+- (C) A, B and D only
+- (D) B only
+
+<details><summary>Show answer</summary>
+
+**(C)** A, B and D only
+
+Copying the text at each use is what a **macro** does.
+
+</details>
+
+**Q3.** *Microinstruction.* A control memory has 512 words. How many bits has the address of the next microinstruction?
+
+- (A) 10
+- (B) 8
+- (C) 9
+- (D) 512
+
+<details><summary>Show answer</summary>
+
+**(C)** 9
+
+2⁹ = 512.
+
+</details>
+
+**Q4.** *Two kinds of microcode.* Match each with its property.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Horizontal | **I** | Chooses the next address |
+| **B** | Vertical | **II** | Short words, needs decoders |
+| **C** | Control memory | **III** | Holds the microprogram |
+| **D** | Sequencer | **IV** | Long words, many signals at once |
+
+Options:
+
+- (A) A-III, B-II, C-I, D-IV
+- (B) A-IV, B-II, C-III, D-I
+- (C) A-I, B-II, C-IV, D-III
+- (D) A-II, B-IV, C-III, D-I
+
+<details><summary>Show answer</summary>
+
+**(B)** A-IV, B-II, C-III, D-I
+
+Horizontal microcode is quicker, vertical microcode saves memory.
+
+</details>
+
+**Q5.** *Programming the basic computer.* In Mano's basic computer, a loop that runs a fixed number of times usually stores a negative count and tests it with
+
+- (A) BSA
+- (B) CLA
+- (C) STA
+- (D) ISZ
+
+<details><summary>Show answer</summary>
+
+**(D)** ISZ (increment and skip if zero) adds 1 to the count and skips the branch back when it reaches 0. BSA calls a subroutine.
+
+</details>
+
+## Past papers
+
+15 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2026](../../previous-papers/sessions/june-2026.md) | 141, 142, 143, 144, 145 |
+| [December 2023](../../previous-papers/sessions/december-2023.md) | 8 |
+| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 67 |
+| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 67 |
+| [September 2022](../../previous-papers/sessions/september-2022.md) | 100 |
+| [November 2021](../../previous-papers/sessions/november-2021.md) | 84, 90 |
+| [December 2019](../../previous-papers/sessions/december-2019.md) | 11, 88 |
+| [June 2019](../../previous-papers/sessions/june-2019.md) | 14 |
+| [December 2018](../../previous-papers/sessions/december-2018.md) | 15 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q32: Assembly: xor, shift by 3, add 90H, adc.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q3: Blocks B and C of a microprogrammed control unit.
+- Q5: What does the 5 in 8085 mean?
+- Q6: 8085: load a register pair with immediate data.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q31: Loop that decrements ax ten times from 0.
+- Q32: stc, rcl 3, rol 4, shr 2, mul 2 on 11010110.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q100: 8085: LDA, MVI B 30H, ADD B, STA.

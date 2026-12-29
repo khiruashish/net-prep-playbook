@@ -1,8 +1,20 @@
-# Paper 1, Unit 7: Data Interpretation
+# Unit 7: Data Interpretation
 
-[Back to index](../README.md)
+[Paper 1](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions |
+|---|---|
+| [1. Data: sources, acquisition and classification](unit-07/01-data-and-classification.md) | 6 |
+| [2. Charts and mapping of data](unit-07/02-charts-and-mapping.md) | 4 |
+| [3. Data interpretation: solved sets](unit-07/03-solved-sets.md) | 5 |
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] Sources, acquisition and classification of data
 - [ ] Quantitative and qualitative data
@@ -12,15 +24,9 @@
 
 Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. It says that five questions are set from each unit.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [Data: sources, acquisition and classification](unit-07/01-data-and-classification.md)
-- [Charts and mapping of data](unit-07/02-charts-and-mapping.md)
-- [Data interpretation: solved sets](unit-07/03-solved-sets.md)
-
-### 2.1 Data and its sources
+#### Data and its sources
 
 **Data** are raw facts. When organised and given meaning they become **information**. (Datum is singular.)
 
@@ -32,7 +38,7 @@ This section is the short version for revision. For step-by-step explanations wi
 
 The same data can be primary for one person and secondary for another. Census data are primary for the census office and secondary for you.
 
-### 2.2 Classification
+#### Classification
 
 | Basis | Example |
 |---|---|
@@ -43,7 +49,7 @@ The same data can be primary for one person and secondary for another. Census da
 
 **Quantitative data** may be **discrete** (counted: number of students) or **continuous** (measured: height). **Qualitative data** are categories or descriptions.
 
-### 2.3 Choosing a chart
+#### Choosing a chart
 
 | Chart | Use for | Watch for |
 |---|---|---|
@@ -61,7 +67,7 @@ The same data can be primary for one person and secondary for another. Census da
 
 The **mode** is estimated from a histogram; the **median** from an ogive.
 
-### 2.4 How to solve a data set
+#### How to solve a data set
 
 1. Read the title, units, years and footnotes.
 2. Read all questions quickly.
@@ -69,13 +75,13 @@ The **mode** is estimated from a histogram; the **median** from an ogive.
 4. **Approximate** if the options are far apart.
 5. Do not calculate what you can compare by looking.
 
-### 2.5 Averages and spread
+#### Averages and spread
 
 - **Mean** is affected by extreme values. **Median** is the middle value, better for income. **Mode** is the most frequent.
 - **Range** = highest − lowest. **Standard deviation** shows spread around the mean.
 - For a moderately skewed distribution: mode ≈ 3 median − 2 mean.
 
-### 2.6 Data and governance
+#### Data and governance
 
 Governments use data to plan, target benefits, monitor programmes and publish results.
 
@@ -93,7 +99,7 @@ Governments use data to plan, target benefits, monitor programmes and publish re
 
 **Big data Vs:** volume, velocity, variety, plus veracity and value.
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | Bar chart | Histogram |
 |---|---|
@@ -102,7 +108,7 @@ Governments use data to plan, target benefits, monitor programmes and publish re
 | Order of bars can change | Order is fixed |
 | Height matters | Area matters |
 
-## 4. Formulas
+### Formulas
 
 | Quantity | Formula |
 |---|---|
@@ -113,7 +119,7 @@ Governments use data to plan, target benefits, monitor programmes and publish re
 | Average growth rate (simple) | total % change / years |
 | Average annual (compound) growth | (end/start)^(1/n) − 1 |
 
-## 5. Solved examples
+### Solved examples
 
 **Table A. Students enrolled by department**
 
@@ -138,7 +144,7 @@ Governments use data to plan, target benefits, monitor programmes and publish re
 
 **7. Percentage points.** If pass rate moves from 40% to 50%, it rises by **10 percentage points** and by **25 percent**.
 
-## 6. Common traps
+### Common traps
 
 - Dividing by the new value instead of the old value.
 - Comparing pie slices of two charts with different totals.
@@ -146,12 +152,12 @@ Governments use data to plan, target benefits, monitor programmes and publish re
 - "By how much" (difference) vs "by what percent".
 - Assuming that a rising share means a rising quantity. The total may have fallen.
 
-## 7. Memory aids
+### Memory aids
 
 - 1% of a circle = 3.6°; 25% = 90°; 10% = 36°.
 - **H**istogram **H**as no gaps.
 
-## 8. Quick revision
+### Quick revision
 
 - Primary: first-hand. Secondary: already existing.
 - Discrete: counted. Continuous: measured.
@@ -160,9 +166,9 @@ Governments use data to plan, target benefits, monitor programmes and publish re
 - Read units first, approximate second, calculate last.
 - Know fractions: 1/7 = 14.29%, 1/9 = 11.11%, 1/11 = 9.09%, 1/12 = 8.33%.
 
-## 9. Practice MCQs
+## Unit test
 
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** **Table B (Q1 to Q6): sales of a bookshop in thousands of rupees**
 
@@ -351,7 +357,7 @@ a. Share of a whole, b. Relation of two variables, c. Regional values, d. Parts 
 - (C) Differences look larger than they are
 - (D) The data become qualitative
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

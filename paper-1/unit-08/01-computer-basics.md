@@ -1,12 +1,14 @@
 # Computer basics and terminology
 
-[Back to Unit 8](../08-ict.md)
+[Unit 8: Information and Communication Technology (ICT)](../08-ict.md)
 
 **Syllabus covered:** ICT: general abbreviations and terminology.
 
+## Learn
+
 This unit will be easy for you as an engineer. The risk is in full forms and in simple definitions, so practise those.
 
-## What is ICT?
+### What is ICT?
 
 **Start here.** ICT is every technology that helps to *create, store, process, send and share* information: from radio to a cloud service. IT is about processing; the C adds **communication**.
 
@@ -25,7 +27,7 @@ flowchart LR
 | 4 | Microprocessor (VLSI) | 1971 on |
 | 5 | Artificial intelligence | Present and future |
 
-## Memory
+### Memory
 
 | | RAM | ROM |
 |---|---|---|
@@ -52,7 +54,7 @@ flowchart LR
 
 **Speed units:** Hz (clock), MIPS, FLOPS; data in **bits** per second. 100 Mbps moves 12.5 megabytes each second at best.
 
-## Number systems
+### Number systems
 
 | | Base | Digits | One digit = |
 |---|---|---|---|
@@ -61,11 +63,11 @@ flowchart LR
 | Decimal | 10 | 0–9 | – |
 | Hexadecimal | 16 | 0–9, A–F | 4 bits |
 
-*Example.* 45 = 101101₂ = 55₈ = 2D₁₆. More in [Data representation](../../paper-2/unit-02/02-data-representation-arithmetic.md).
+*Example.* 45 = 101101₂ = 55₈ = 2D₁₆. More in [Data representation](../../paper-2/unit-02/04-data-representation.md).
 
 **Codes:** ASCII (7 bits, 128 characters), Extended ASCII (8 bits), **Unicode** (all scripts; UTF-8 is the common form).
 
-## Devices
+### Devices
 
 | Input | Output | Both |
 |---|---|---|
@@ -79,7 +81,7 @@ flowchart LR
 
 **Printers:** *impact* (dot matrix, daisy wheel) and *non-impact* (inkjet, laser).
 
-## Software
+### Software
 
 | System | Application |
 |---|---|
@@ -96,7 +98,7 @@ flowchart LR
 
 **Spreadsheet facts:** `=A1+B1` is relative; `=$A$1` is absolute. Shortcuts: Ctrl + C, V, X, Z, S, P, F.
 
-## Newer terms
+### Newer terms
 
 | Term | In one line |
 |---|---|
@@ -110,7 +112,7 @@ flowchart LR
 | AR, VR | Adds to the real world; replaces it |
 | Quantum computing | Uses qubits |
 
-## Full forms by group
+### Full forms by group
 
 | Hardware | | Network | |
 |---|---|---|---|
@@ -126,7 +128,11 @@ flowchart LR
 | OMR | Optical Mark Recognition | VPN | Virtual Private Network |
 | MICR | Magnetic Ink Character Recognition | WWW | World Wide Web |
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. Which memory is erased by ultraviolet light?
 2. How many bytes are in 4 KB?
@@ -140,5 +146,111 @@ flowchart LR
 2. **4,096**.
 3. **26**.
 4. **System software**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Memory units.* Match each unit with its size.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | 1 byte | **I** | 1024 bytes |
+| **B** | 1 KB | **II** | 1024 KB |
+| **C** | 1 MB | **III** | 8 bits |
+| **D** | 1 nibble | **IV** | 4 bits |
+
+Options:
+
+- (A) A-II, B-I, C-III, D-IV
+- (B) A-IV, B-I, C-III, D-II
+- (C) A-III, B-I, C-II, D-IV
+- (D) A-IV, B-III, C-II, D-I
+
+<details><summary>Show answer</summary>
+
+**(C)** A-III, B-I, C-II, D-IV
+
+In networks and on disks, kilo often means 1000.
+
+</details>
+
+**Q2.** *Number system.* The binary form of decimal 45 is
+
+- (A) 110101
+- (B) 101101
+- (C) 101011
+- (D) 100101
+
+<details><summary>Show answer</summary>
+
+**(B)** 101101
+
+32 + 8 + 4 + 1 = 45.
+
+</details>
+
+**Q3.** *Software.* Match each kind with an example.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | System software | **I** | Operating system |
+| **B** | Application software | **II** | Compiler |
+| **C** | Utility | **III** | Word processor |
+| **D** | Programming tool | **IV** | Virus scanner |
+
+Options:
+
+- (A) A-II, B-I, C-IV, D-III
+- (B) A-III, B-I, C-IV, D-II
+- (C) A-I, B-II, C-III, D-IV
+- (D) A-I, B-III, C-IV, D-II
+
+<details><summary>Show answer</summary>
+
+**(D)** A-I, B-III, C-IV, D-II
+
+Utilities look after the computer itself.
+
+</details>
+
+**Q4.** *Full forms.* Match each short form with its meaning.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | ROM | **I** | Universal serial bus |
+| **B** | CPU | **II** | Portable document format |
+| **C** | USB | **III** | Central processing unit |
+| **D** | PDF | **IV** | Read only memory |
+
+Options:
+
+- (A) A-IV, B-III, C-II, D-I
+- (B) A-IV, B-III, C-I, D-II
+- (C) A-I, B-IV, C-III, D-II
+- (D) A-II, B-III, C-I, D-IV
+
+<details><summary>Show answer</summary>
+
+**(B)** A-IV, B-III, C-I, D-II
+
+RAM is random access memory and loses its content without power.
+
+</details>
+
+**Q5.** *Input or output.* Which device is used for both input **and** output?
+
+- (A) Touch screen
+- (B) Mouse
+- (C) Scanner
+- (D) Printer
+
+<details><summary>Show answer</summary>
+
+**(A)** Touch screen
+
+It shows a picture and accepts touches.
 
 </details>

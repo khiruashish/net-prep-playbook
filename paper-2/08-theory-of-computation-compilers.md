@@ -1,8 +1,28 @@
-# Paper 2, Unit 8: Theory of Computation and Compilers
+# Unit 8: Theory of Computation and Compilers
 
-[Back to index](../README.md)
+[Paper 2](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions | Asked in past papers |
+|---|---|---|
+| [1. Theory of computation basics](unit-08/01-theory-of-computation-basics.md) | 6 | 0 |
+| [2. Regular languages](unit-08/02-regular-languages.md) | 9 | 49 |
+| [3. Context-free languages](unit-08/03-context-free-languages.md) | 8 | 42 |
+| [4. Turing machines](unit-08/04-turing-machines.md) | 8 | 29 |
+| [5. Unsolvable problems](unit-08/05-unsolvable-problems.md) | 6 | 12 |
+| [6. Lexical and syntax analysis](unit-08/06-lexical-and-syntax-analysis.md) | 8 | 28 |
+| [7. Semantic analysis](unit-08/07-semantic-analysis.md) | 5 | 1 |
+| [8. Run-time system and intermediate code](unit-08/08-run-time-system-and-intermediate-code.md) | 7 | 11 |
+| [9. Code generation and optimization](unit-08/09-code-generation-and-optimization.md) | 5 | 10 |
+
+The last column counts questions in 19 papers, December 2016 to June 2026.
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] Formal languages, Chomsky hierarchy, non-computational problems, diagonal argument, Russell's paradox
 - [ ] Regular languages: DFA, NFA, regular expressions, pumping lemma, closure, minimisation
@@ -16,17 +36,9 @@
 
 Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [Formal languages and regular languages](unit-08/01-regular-languages.md)
-- [Context-free languages](unit-08/02-context-free-languages.md)
-- [Turing machines and undecidability](unit-08/03-turing-machines-and-undecidability.md)
-- [Syntax analysis](unit-08/04-syntax-analysis.md)
-- [Semantic analysis, run time and code](unit-08/05-semantics-runtime-code.md)
-
-### 2.1 Languages and hierarchy
+#### Languages and hierarchy
 
 An **alphabet** Σ is a finite set of symbols. A **language** is any set of strings over Σ. Σ* is countable; the set of *all* languages over Σ is **uncountable** (diagonal argument). Since Turing machines are countable, some languages have no machine.
 
@@ -49,7 +61,7 @@ Regular ⊂ DCFL ⊂ CFL ⊂ CSL ⊂ recursive ⊂ RE.
 | aⁿbⁿcⁿ; ww | CSL, not CFL |
 | Halting set | RE, not recursive |
 
-### 2.2 Finite automata
+#### Finite automata
 
 DFA = (Q, Σ, δ, q₀, F). DFA, NFA and ε-NFA accept the same class. An NFA with n states may need up to **2ⁿ** DFA states.
 
@@ -64,7 +76,7 @@ DFA = (Q, Σ, δ, q₀, F). DFA, NFA and ε-NFA accept the same class. An NFA wi
 
 **Pumping lemma (regular):** if L is regular, there is p so that each w in L with |w| ≥ p is xyz, |xy| ≤ p, |y| ≥ 1, xyⁱz in L for all i ≥ 0. It is used to prove a language is **not** regular. Satisfying it does not prove regularity.
 
-### 2.3 Context-free languages
+#### Context-free languages
 
 - **Ambiguous grammar:** some string has two parse trees (equivalently two leftmost derivations). **Inherently ambiguous language:** every grammar for it is ambiguous, for example {aⁱbʲcᵏ : i = j or j = k}.
 - **CNF:** A → BC or A → a. A string of length n needs **2n − 1** steps. **CYK** uses CNF, O(n³).
@@ -83,7 +95,7 @@ DFA = (Q, Σ, δ, q₀, F). DFA, NFA and ε-NFA accept the same class. An NFA wi
 | Kleene star | Y | N | Y | Y | Y |
 | Intersection with regular | Y | Y | Y | Y | Y |
 
-### 2.4 Turing machines
+#### Turing machines
 
 Multi-tape, multi-track, two-way infinite and nondeterministic machines have the **same** power as the basic TM. They may differ in speed.
 
@@ -92,7 +104,7 @@ Multi-tape, multi-track, two-way infinite and nondeterministic machines have the
 - **Recursive (decidable):** a TM halts on every input. **RE (semi-decidable):** it halts and accepts members, may loop on others.
 - **L is recursive if and only if both L and its complement are RE.**
 
-### 2.5 Decidability
+#### Decidability
 
 | Problem | Regular | CFL | Recursive | RE |
 |---|---|---|---|---|
@@ -112,7 +124,7 @@ Multi-tape, multi-track, two-way infinite and nondeterministic machines have the
 
 **Russell's paradox** (the set of all sets that do not contain themselves) and Cantor's diagonal argument share the self-reference idea of the halting proof.
 
-### 2.6 Compiler phases
+#### Compiler phases
 
 ```mermaid
 flowchart LR
@@ -129,7 +141,7 @@ The **symbol table** and **error handler** serve all phases. *Front end:* depend
 
 **Token** (class), **lexeme** (actual text), **pattern** (rule).
 
-### 2.7 Parsing
+#### Parsing
 
 **Top-down** needs no left recursion and usually left factoring.
 
@@ -152,14 +164,14 @@ LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ CLR(1). States: LR(0) = SLR = LALR ≤ CLR. Eve
 
 Dangling else: shift-reduce conflict; normally solved by *shift*.
 
-### 2.8 Semantics and run time
+#### Semantics and run time
 
 - **Synthesised** attributes: from children. **Inherited:** from parent or siblings.
 - **S-attributed:** only synthesised; evaluated bottom-up. **L-attributed:** inherited attributes depend only on the parent and *left* siblings; evaluated in one left-to-right depth-first pass. Every S-attributed definition is L-attributed.
 
 **Storage:** *static* (no recursion), *stack* (activation records, recursion), *heap* (arbitrary lifetime; garbage collection).
 
-### 2.9 Intermediate code and optimisation
+#### Intermediate code and optimisation
 
 **Three-address code** forms: *quadruple* (op, arg1, arg2, result), *triple* (op, arg1, arg2; refers to positions), *indirect triple* (list of pointers to triples). Quadruples are easier to reorder.
 
@@ -184,7 +196,7 @@ Dangling else: shift-reduce conflict; normally solved by *shift*.
 
 **Register allocation:** graph colouring of the interference graph; *spill* to memory when registers run out.
 
-### 2.10 Further topics named in the official syllabus
+#### Further topics named in the official syllabus
 
 **Regular grammars:** right-linear (A → aB) or left-linear (A → Ba), but *mixing* both kinds may generate a non-regular language.
 
@@ -238,7 +250,7 @@ if (a < b) x = 1; else x = 2;
 
 **Peephole examples:** remove a load just after a store of the same value, remove jumps to jumps, drop x = x + 0 and x = x * 1.
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | LL parser | LR parser |
 |---|---|
@@ -246,14 +258,14 @@ if (a < b) x = 1; else x = 2;
 | No left recursion | Left recursion is fine |
 | Simpler | More powerful |
 
-## 4. Formulas
+### Formulas
 
 - DFA states from NFA: ≤ 2ⁿ
 - Product automaton for intersection: ≤ m × n states
 - CNF derivation: 2n − 1 steps; GNF: n steps
 - Substrings of a string of length n with distinct symbols: n(n + 1)/2 + 1 (including ε)
 
-## 5. Solved examples
+### Solved examples
 
 **1. DFA count.** Binary strings with even 0s and odd 1s: 2 × 2 = **4 states**.
 
@@ -276,7 +288,7 @@ FIRST(A) = {a, ε}; FIRST(S) = {a, b}; FOLLOW(A) = {b}; FOLLOW(B) = {$}.
 
 **10. Decidability.** "Does TM M accept a finite language?" is a non-trivial language property: **undecidable** by Rice. "Does M have more than 10 states?" is **decidable**.
 
-## 6. Common traps
+### Common traps
 
 - A subset of a regular language need not be regular.
 - Every finite language is regular.
@@ -285,12 +297,12 @@ FIRST(A) = {a, ε}; FIRST(S) = {a, b}; FOLLOW(A) = {b}; FOLLOW(B) = {$}.
 - FOLLOW does not include ε.
 - LALR and SLR have equal numbers of states; they differ in lookaheads.
 
-## 7. Memory aids
+### Memory aids
 
 - S-attributed: **S**ynthesised. L-attributed: **L**eft to right.
 - CFL fails **I**ntersection and **C**omplement: "**IC** problem".
 
-## 8. Quick revision
+### Quick revision
 
 - DFA = NFA in power; DPDA < NPDA; DTM = NTM in power.
 - L and its complement RE ⇒ recursive.
@@ -300,11 +312,9 @@ FIRST(A) = {a, ε}; FIRST(S) = {a, b}; FOLLOW(A) = {b}; FOLLOW(B) = {$}.
 - Live variables: backward. Reaching definitions: forward.
 - Quadruple has a result field; triple has not.
 
-## 9. Practice MCQs
+## Unit test
 
-More practice: [Q71 to Q80 on newer topics](../practice/paper-2-newer-topics.md).
-
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** The minimal DFA for binary strings whose fourth symbol from the end is 1 has
 
@@ -489,7 +499,7 @@ III. Yacc generates LALR(1) parsers.
 - (C) Contain 00 only once
 - (D) End in 00
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

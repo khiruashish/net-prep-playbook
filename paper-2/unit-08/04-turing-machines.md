@@ -1,0 +1,418 @@
+# Turing machines
+
+[Unit 8: Theory of Computation and Compilers](../08-theory-of-computation-compilers.md)
+
+*The simplest model of a full computer, and context-sensitive languages*
+
+**Exam weight:** 29 questions in 14 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+A **Turing machine (TM)** is the simplest model of a full computer. It has an endless **tape** of cells, a **head** that reads, writes and moves left or right, and a set of states. Imagine a person with a very long paper strip, a pencil, an eraser and a small rule book.
+
+Each rule says: in this state, seeing this symbol → write this, move this way, go to that state.
+
+**Worked example.** Check aⁿbⁿ: mark the first a as X, go right to the first b and mark it Y, come back, repeat. If all are marked together, accept.
+
+**Results:** the machine may **accept**, **reject**, or **run forever**.
+
+- **Recursive (decidable) language:** some TM always stops with yes or no.
+- **Recursively enumerable (RE):** some TM says yes for members, but may run forever for the others.
+
+**Church-Turing thesis:** anything that can be worked out by a step-by-step method can be done by a Turing machine.
+
+**Same power as the basic TM:** many tapes, many heads, non-deterministic, two-way endless tape. They may be faster, but cannot solve more. A PDA with **two stacks** is also equal to a TM.
+
+**Universal Turing machine:** reads the description of another machine and copies its behaviour. This is the idea behind stored programs.
+
+**Context-sensitive languages** are accepted by a **linear bounded automaton**: a TM that may use only the space of its input. aⁿbⁿcⁿ is one. In its grammar rules, the right side is never shorter than the left.
+
+**Exam tip.** If a language and its complement are both RE, then the language is recursive.
+
+**Quick check.** Is every recursive language also RE?
+
+<details>
+<summary>Show the answer</summary>
+
+Yes. The reverse is not true.
+
+</details>
+
+### A Turing machine at work
+
+Add 1 to a binary number: go to the right end, then change 1s to 0 while moving left; when you meet 0 or a blank, write 1 and stop.
+
+**Worked example.** 1011: last 1 → 0, next 1 → 0, then 0 → 1. Result 1100. (11 + 1 = 12.)
+
+| State | Read | Write | Move | Next |
+|---|---|---|---|---|
+| right | 0 or 1 | same | R | right |
+| right | blank | blank | L | carry |
+| carry | 1 | 0 | L | carry |
+| carry | 0 or blank | 1 | stay | done |
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q96, Q97, Q98, Q99, Q100; [December 2024](../../previous-papers/sessions/december-2024.md) Q37.
+
+### Variations of the Turing machine
+
+Many tapes, many heads, a two-way endless tape, a two-dimensional tape, a "stay" move, non-determinism: all have **the same power**. They differ only in speed. A many-tape machine with t steps can be copied on one tape in about t² steps. Copying a non-deterministic one may take exponential time.
+
+**Weaker:** read-only head (only regular languages), tape limited to the input (**LBA**).
+
+### Models of computation and the Church-Turing thesis
+
+Lambda calculus, recursive functions, Post systems, two-stack machines, counter machines with two counters, and your laptop with endless memory can all compute the same things. This is why we believe the **Church-Turing thesis**. It is a thesis and not a theorem, because "step-by-step method" is not a mathematical term.
+
+### Recursive and recursively enumerable, compared
+
+| | Recursive | RE |
+|---|---|---|
+| Machine on "yes" | Stops | Stops |
+| Machine on "no" | Stops | May run for ever |
+| Complement | Recursive | RE only if the language is recursive |
+| Union, intersection | Closed | Closed |
+| Also called | Decidable | Semi-decidable |
+
+**Useful facts:** if L and its complement are both RE, both are recursive: run the two machines side by side. An **enumerator** is a machine that prints all strings of an RE language.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q76, Q80; [November 2020](../../previous-papers/sessions/november-2020.md) Q71.
+
+### Grammars and the Chomsky hierarchy
+
+| Type | Rules | Machine | Example |
+|---|---|---|---|
+| 0 Unrestricted | Any α → β | Turing machine | Halting language |
+| 1 Context-sensitive | Right side not shorter | LBA | aⁿbⁿcⁿ |
+| 2 Context-free | One variable on the left | PDA | aⁿbⁿ |
+| 3 Regular | Variable at one end | DFA | a\*b\* |
+
+Every type is properly inside the one above it (leaving aside the empty string for type 1).
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q50; [September 2022](../../previous-papers/sessions/september-2022.md) Q78; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q30; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q77; [December 2024](../../previous-papers/sessions/december-2024.md) Q56; [June 2025](../../previous-papers/sessions/june-2025.md) Q14, Q76; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q108; [June 2026](../../previous-papers/sessions/june-2026.md) Q120.
+
+### The universal Turing machine
+
+Write a machine's table as a string of 0s and 1s and put it on the tape with the input. A **universal** machine reads both and acts as that machine. So one machine can run all programs, as your phone does.
+
+### Machines compared by power
+
+| Machine | Does non-determinism add power? |
+|---|---|
+| Finite automaton | No |
+| Pushdown automaton | **Yes** |
+| Linear bounded automaton | Not known |
+| Turing machine | No |
+
+**Adding memory:** finite automaton + 1 stack = PDA. + 2 stacks = Turing machine. + 3 or more stacks: still a Turing machine. A finite automaton with one **queue** is also as strong as a Turing machine.
+
+**Counting languages:** RE languages are countable. **Non-RE** languages are uncountable.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q62, Q63; [July 2018](../../previous-papers/july-2018-paper-2.md) Q33, Q37; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q89; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q102.
+
+### Primitive recursion and Ackermann's function
+
+Start with zero, "add one" and "pick an input", and combine them by composition and by **primitive recursion**:
+
+```text
+add(x, 0) = x          add(x, y + 1) = add(x, y) + 1
+mul(x, 0) = 0          mul(x, y + 1) = mul(x, y) + x
+```
+
+In the same way pred gives subtraction, and mul gives powers. All of them stop for certain.
+
+**Ackermann's function** always stops too, but grows too fast to be primitive recursive. So: primitive recursive ⊂ total recursive ⊂ partial recursive (= Turing machines).
+
+**One step of a Turing machine:** read → write → move → change state. **Families, small to large:** regular, context-free, Turing-decidable, Turing-acceptable (RE).
+
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q73; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q63; [June 2026](../../previous-papers/sessions/june-2026.md) Q116, Q118.
+
+### Turing machines with several tapes
+
+With k tapes, δ takes the state and **k** symbols, and gives a new state, k symbols and k moves: δ : Q × Γᵏ → Q × Γᵏ × {L, R, S}ᵏ.
+
+It is **not stronger** than one tape, only quicker: one tape needs about the square of the time.
+
+**Turing machine for aⁿbⁿ:** mark an a as X → go right, mark a b as Y → go back → repeat → at the end only X and Y are left.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q89; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q29, Q96; [December 2024](../../previous-papers/sessions/december-2024.md) Q37.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Turing machine
+
+**Start here.** Imagine a clerk with an endless paper strip. He looks at one square, may change it, moves one step left or right, and remembers which rule he is using. This simple clerk can do everything that any computer can.
+
+δ(q, X) = (p, Y, L or R): in state q reading X, write Y, move, go to state p.
+
+**Three results:** accept, reject, or run for ever.
+
+#### Machine for aⁿbⁿ
+
+Mark one a, go right and mark one b, come back, repeat.
+
+| State | a | b | X | Y | Blank |
+|---|---|---|---|---|---|
+| q₀ | X, R, q₁ | – | – | Y, R, q₃ | – |
+| q₁ | a, R, q₁ | Y, L, q₂ | – | Y, R, q₁ | – |
+| q₂ | a, L, q₂ | – | X, R, q₀ | Y, L, q₂ | – |
+| q₃ | – | – | – | Y, R, q₃ | **accept** |
+
+On aabb the tape becomes: Xabb → XaYb → XXYb → **XXYY**, accept. It takes O(n²) steps.
+
+**Variations with equal power:** many tapes, two-way tape, many heads, nondeterminism, stay move, two stacks, a queue. They change only the *speed*: k tapes cost at most a square; nondeterminism seems to cost an exponential.
+
+**Less power:** a machine that cannot write = DFA. A tape limited to the input = *linear bounded automaton*.
+
+**Universal machine:** reads the *description* of a machine M and an input w, and imitates M. It is the idea of the stored program, as the JVM reads bytecode.
+
+**Church-Turing thesis:** whatever can be computed by any clear step-by-step method can be computed by a Turing machine. It is a *thesis*, not a theorem, because "clear method" has no formal definition.
+
+### Two kinds of languages
+
+| | Recursive (decidable) | Recursively enumerable (RE) |
+|---|---|---|
+| For w in L | Halts and accepts | Halts and accepts |
+| For w not in L | Halts and rejects | Rejects **or runs for ever** |
+
+> L is recursive **if and only if** both L and its complement are RE.
+
+| Closed under | Recursive | RE |
+|---|---|---|
+| Union, intersection | Yes | Yes |
+| Complement | **Yes** | **No** |
+
+If L is RE but not recursive, its complement is **not** RE.
+
+### Chomsky hierarchy
+
+| Type | Language | Grammar | Machine |
+|---|---|---|---|
+| 0 | RE | Unrestricted | Turing machine |
+| 1 | Context-sensitive | αAβ → αγβ, never shorter | Linear bounded automaton |
+| 2 | Context-free | A → γ | NPDA |
+| 3 | Regular | A → aB, A → a | Finite automaton |
+
+```mermaid
+flowchart LR
+  R[Regular] --> D[Deterministic CFL] --> C[CFL] --> S[Context-sensitive] --> E[Recursive] --> RE[RE] --> A[All languages]
+```
+
+Each is a *proper* part of the next. Examples: aⁿbⁿcⁿ is context-sensitive; the halting problem is RE but not recursive.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. Which machine accepts context-sensitive languages?
+
+<details>
+<summary>Show answers</summary>
+
+1. **Linear bounded automaton**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Which class.* A Turing machine halts on every input. The language it accepts is
+
+- (A) Recursively enumerable but not recursive
+- (B) Always regular
+- (C) Not computable
+- (D) Recursive (decidable)
+
+<details><summary>Show answer</summary>
+
+**(D)** Recursive (decidable)
+
+Always halting means that it always answers yes or no.
+
+</details>
+
+**Q2.** *Complement.* L and its complement are both recursively enumerable. Then L is
+
+- (A) Not recursive
+- (B) Regular
+- (C) Recursive
+- (D) Context-free
+
+<details><summary>Show answer</summary>
+
+**(C)** Recursive
+
+Run both machines side by side. One of them must say yes, so there is always an answer.
+
+</details>
+
+**Q3.** *Same power.* Which changes give a Turing machine **more** power than the standard one?
+
+- **A.** Several tapes
+- **B.** A tape without end on both sides
+- **C.** Non-deterministic moves
+- **D.** Several heads on one tape
+
+Options:
+
+- (A) None of them
+- (B) D only
+- (C) B only
+- (D) A and D only
+
+<details><summary>Show answer</summary>
+
+**(A)** None of them
+
+None of them. They can make a machine quicker or easier to build, but it accepts the same languages.
+
+</details>
+
+**Q4.** *Closure.* Recursively enumerable languages are closed under
+
+- **A.** Union
+- **B.** Intersection
+- **C.** Complement
+- **D.** Joining (concatenation)
+
+Options:
+
+- (A) A only
+- (B) A, B and C only
+- (C) A and B only
+- (D) A, B and D only
+
+<details><summary>Show answer</summary>
+
+**(D)** A, B and D only
+
+If they were closed under complement, the halting problem could be solved.
+
+</details>
+
+**Q5.** *Chomsky's families.* Order from smallest to largest.
+
+- **A.** Context-sensitive
+- **B.** Context-free
+- **C.** Recursively enumerable
+- **D.** Regular
+
+Options:
+
+- (A) C, B, A, D
+- (B) D, B, A, C
+- (C) B, D, A, C
+- (D) D, A, B, C
+
+<details><summary>Show answer</summary>
+
+**(B)** D, B, A, C
+
+Each family contains the one before it. (For context-free inside context-sensitive, the empty word is treated separately.)
+
+</details>
+
+**Q6.** *One move.* Put one step of a Turing machine in order.
+
+- **A.** Write the new symbol
+- **B.** Move the head and take the new state
+- **C.** Read the symbol under the head
+- **D.** Look up the rule for state and symbol
+
+Options:
+
+- (A) C, D, A, B
+- (B) D, A, C, B
+- (C) B, C, A, D
+- (D) D, B, A, C
+
+<details><summary>Show answer</summary>
+
+**(A)** C, D, A, B
+
+The rule δ(q, a) = (p, b, R) holds all of this in one line.
+
+</details>
+
+**Q7.** *Grammar types.* Match each type with the shape of its rules.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Type 3 | **I** | The right side is never shorter than the left |
+| **B** | Type 2 | **II** | A → aB or A → a |
+| **C** | Type 1 | **III** | One variable on the left, anything on the right |
+| **D** | Type 0 | **IV** | No limits, except a variable on the left |
+
+Options:
+
+- (A) A-IV, B-III, C-II, D-I
+- (B) A-II, B-IV, C-III, D-I
+- (C) A-I, B-II, C-III, D-IV
+- (D) A-II, B-III, C-I, D-IV
+
+<details><summary>Show answer</summary>
+
+**(D)** A-II, B-III, C-I, D-IV
+
+Every step to a lower number allows more.
+
+</details>
+
+**Q8.** *Linear bounded automaton.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** No linear bounded automaton accepts {aⁿbⁿcⁿ ∣ n ≥ 1}.
+- **Reason R:** A linear bounded automaton may use only as much tape as the input needs.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(D)** A is false, but R is true
+
+It can cross off one a, one b and one c in each round on the same cells, so it does accept the language.
+
+</details>
+
+## Past papers
+
+25 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2026](../../previous-papers/sessions/june-2026.md) | 116, 118, 120 |
+| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 102, 108 |
+| [June 2025](../../previous-papers/sessions/june-2025.md) | 14, 76 |
+| [December 2024](../../previous-papers/sessions/december-2024.md) | 37, 56 |
+| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 63, 77 |
+| [June 2023](../../previous-papers/sessions/june-2023.md) | 73 |
+| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 29, 96, 97, 98, 99, 100 |
+| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 30, 89 |
+| [September 2022](../../previous-papers/sessions/september-2022.md) | 78 |
+| [November 2020](../../previous-papers/sessions/november-2020.md) | 71 |
+| [December 2019](../../previous-papers/sessions/december-2019.md) | 50 |
+| [June 2019](../../previous-papers/sessions/june-2019.md) | 76, 80 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q62: Which pair differs in power?
+- Q63: Which is false?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q33: How many auxiliary memories (stacks) make a PDA equal to a Turing machine?
+- Q37: Which machine recognises context-sensitive languages?

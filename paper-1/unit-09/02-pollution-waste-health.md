@@ -1,12 +1,14 @@
 # Pollution, waste and human health
 
-[Back to Unit 9](../09-people-development-environment.md)
+[Unit 9: People, Development and Environment](../09-people-development-environment.md)
 
 **Syllabus covered:** environmental issues: air, water, soil and noise pollution; waste: solid, liquid, biomedical, hazardous, electronic; impacts of pollutants on human health.
 
+## Learn
+
 > Facts with † were checked on 26 December 2026. See the sources on the [Unit 9 page](../09-people-development-environment.md).
 
-## What is a pollutant?
+### What is a pollutant?
 
 **Start here.** Salt is good in food and bad in a well. A pollutant is *a substance in the wrong place or in too large an amount*.
 
@@ -17,7 +19,7 @@
 
 *Point source:* one pipe. *Non-point source:* fertiliser from many fields; harder to control.
 
-## Air
+### Air
 
 | Pollutant | From | Harms |
 |---|---|---|
@@ -57,7 +59,7 @@ flowchart LR
 
 **Control:** electrostatic precipitator (dust), scrubber (gases), catalytic converter (CO → CO₂, NOₓ → N₂), clean fuel. **NCAP** (2019) is the national clean air programme.
 
-## Water
+### Water
 
 | Measure | Clean water | Dirty water |
 |---|---|---|
@@ -89,7 +91,7 @@ flowchart LR
 
 **Sewage treatment:** *primary* (physical: settle) → *secondary* (**biological**: bacteria; activated sludge) → *tertiary* (chemical: remove N, P, germs).
 
-## Soil and noise
+### Soil and noise
 
 **Soil:** pesticides, salt from too much irrigation, plastics, heavy metals, erosion. **Cures:** organic farming, crop rotation, *bioremediation* (microbes), *phytoremediation* (plants), terraces.
 
@@ -106,7 +108,7 @@ Day is 6 am to 10 pm. Decibels are logarithmic: +10 dB is 10 times the intensity
 
 **Others:** light, thermal (warm water holds less oxygen), radioactive, plastic. *Microplastics* are smaller than 5 mm.
 
-## Waste
+### Waste
 
 ```mermaid
 flowchart TD
@@ -144,7 +146,11 @@ flowchart TD
 
 **Expert note.** The *polluter pays* principle and the *precautionary* principle were made part of Indian law by the Supreme Court in the **Vellore Citizens** case (1996). *Absolute liability* comes from the Oleum gas leak case (M. C. Mehta, 1987).
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. Is ground-level ozone a primary or secondary pollutant?
 2. River A has a BOD of 2 mg/l, B 20 mg/l. Which is cleaner?
@@ -158,5 +164,106 @@ flowchart TD
 2. **A**.
 3. **White**, puncture-proof.
 4. **Cadmium**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Pollutants.* Match each pollutant with a main source or effect.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Carbon monoxide | **I** | Blocks the transport of oxygen in the blood |
+| **B** | Sulphur dioxide | **II** | Blue baby syndrome |
+| **C** | Nitrates in water | **III** | Acid rain |
+| **D** | Fluoride in water | **IV** | Damaged teeth and bones |
+
+Options:
+
+- (A) A-III, B-IV, C-II, D-I
+- (B) A-I, B-III, C-II, D-IV
+- (C) A-IV, B-III, C-II, D-I
+- (D) A-I, B-II, C-III, D-IV
+
+<details><summary>Show answer</summary>
+
+**(B)** A-I, B-III, C-II, D-IV
+
+Carbon monoxide comes from burning with too little air.
+
+</details>
+
+**Q2.** *Fine dust.* PM2.5 means particles with a diameter of up to
+
+- (A) 2.5 millimetres
+- (B) 2.5 nanometres
+- (C) 2.5 micrometres
+- (D) 25 micrometres
+
+<details><summary>Show answer</summary>
+
+**(C)** 2.5 micrometres
+
+They are small enough to go deep into the lungs.
+
+</details>
+
+**Q3.** *Lake.* Too much fertiliser flows into a lake, algae grow and the fish die. This is
+
+- (A) eutrophication
+- (B) desalination
+- (C) biomagnification
+- (D) stratification
+
+<details><summary>Show answer</summary>
+
+**(A)** eutrophication
+
+Dead algae rot, and that uses up the oxygen.
+
+</details>
+
+**Q4.** *Waste.* Put these ways of handling waste from most to least desirable.
+
+- **A.** Recycle the material
+- **B.** Recover energy
+- **C.** Dump it
+- **D.** Avoid it
+- **E.** Use the thing again
+
+Options:
+
+- (A) B, D, E, A, C
+- (B) D, E, A, B, C
+- (C) C, D, A, B, E
+- (D) A, C, D, B, E
+
+<details><summary>Show answer</summary>
+
+**(B)** D, E, A, B, C
+
+This is the waste hierarchy.
+
+</details>
+
+**Q5.** *Noise.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** Noise is counted as a kind of pollution.
+- **Reason R:** Long loud noise harms hearing and health.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(A)** Both A and R are true, and R explains A
+
+In India sound levels are regulated by special rules since 2000.
 
 </details>

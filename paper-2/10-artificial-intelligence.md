@@ -1,8 +1,28 @@
-# Paper 2, Unit 10: Artificial Intelligence
+# Unit 10: Artificial Intelligence
 
-[Back to index](../README.md)
+[Paper 2](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions | Asked in past papers |
+|---|---|---|
+| [1. Approaches to AI](unit-10/01-approaches-to-ai.md) | 4 | 15 |
+| [2. Problem solving and search](unit-10/02-problem-solving-and-search.md) | 8 | 29 |
+| [3. Knowledge representation](unit-10/03-knowledge-representation.md) | 11 | 28 |
+| [4. Planning](unit-10/04-planning.md) | 5 | 6 |
+| [5. Natural language processing](unit-10/05-natural-language-processing.md) | 4 | 4 |
+| [6. Multi-agent systems](unit-10/06-multi-agent-systems.md) | 5 | 2 |
+| [7. Fuzzy sets](unit-10/07-fuzzy-sets.md) | 7 | 11 |
+| [8. Genetic algorithms](unit-10/08-genetic-algorithms.md) | 4 | 12 |
+| [9. Artificial neural networks](unit-10/09-artificial-neural-networks.md) | 10 | 34 |
+
+The last column counts questions in 19 papers, December 2016 to June 2026.
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] Approaches to AI: Turing test, rational agents, state space, heuristic search, game playing, min-max, alpha-beta
 - [ ] Knowledge representation: logic, semantic networks, frames, scripts, conceptual dependency, ontologies, expert systems, uncertain knowledge
@@ -12,21 +32,13 @@
 - [ ] Fuzzy sets: membership, operations, relations, defuzzification
 - [ ] Genetic algorithms: encoding, operators, fitness, cycle, convergence
 - [ ] Artificial neural networks: supervised, unsupervised, reinforcement; perceptron, self-organising maps, Hopfield
-- [ ] Further topics named in the official syllabus (section 2.12)
+- [ ] Further topics named in the official syllabus
 
 Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [AI approaches, search and game playing](unit-10/01-search-and-games.md)
-- [Knowledge representation and uncertainty](unit-10/02-knowledge-and-uncertainty.md)
-- [Planning, language and multi-agent systems](unit-10/03-planning-nlp-agents.md)
-- [Fuzzy sets and genetic algorithms](unit-10/04-fuzzy-and-genetic.md)
-- [Artificial neural networks](unit-10/05-neural-networks.md)
-
-### 2.1 Approaches and agents
+#### Approaches and agents
 
 Four views of AI: thinking humanly, acting humanly (**Turing test**, 1950), thinking rationally (logic), acting rationally (**rational agents**). The term *Artificial Intelligence* is linked with John McCarthy and the Dartmouth workshop (1956).
 
@@ -44,7 +56,7 @@ Four views of AI: thinking humanly, acting humanly (**Turing test**, 1950), thin
 
 **Environments:** fully/partially observable, deterministic/stochastic, episodic/sequential, static/dynamic, discrete/continuous, single/multi-agent.
 
-### 2.2 Uninformed search
+#### Uninformed search
 
 b = branching factor, d = depth of the shallowest goal, m = maximum depth.
 
@@ -57,7 +69,7 @@ b = branching factor, d = depth of the shallowest goal, m = maximum depth.
 | **Iterative deepening** | Yes | Yes, equal costs | O(bᵈ) | **O(bd)** |
 | Bidirectional | Yes (with BFS) | Yes, equal costs | O(b^(d/2)) | O(b^(d/2)) |
 
-### 2.3 Informed search
+#### Informed search
 
 - g(n): cost so far. h(n): estimated cost to the goal.
 - **Greedy best-first:** f = h. Not optimal.
@@ -70,13 +82,13 @@ b = branching factor, d = depth of the shallowest goal, m = maximum depth.
 
 **CSP:** variables, domains, constraints. Backtracking with **MRV** (fewest legal values), degree heuristic, least constraining value, forward checking, arc consistency (AC-3).
 
-### 2.4 Games
+#### Games
 
 **Minimax:** MAX chooses the largest, MIN the smallest; time O(bᵐ).
 
 **Alpha-beta pruning:** α = best for MAX so far, β = best for MIN so far. **Prune when α ≥ β.** The result is the *same* as minimax. With perfect ordering: O(b^(m/2)).
 
-### 2.5 Knowledge representation
+#### Knowledge representation
 
 | Scheme | Idea |
 |---|---|
@@ -102,11 +114,11 @@ b = branching factor, d = depth of the shallowest goal, m = maximum depth.
 
 **Uncertainty:** Bayesian networks (DAG with conditional probability tables; a node is independent of non-descendants given its parents), certainty factors, Dempster-Shafer (belief and plausibility), fuzzy logic.
 
-### 2.6 Planning
+#### Planning
 
 **STRIPS action:** preconditions, add list, delete list. **Goal stack planning** may fail to give a short plan because of the **Sussman anomaly** (interacting subgoals). **Partial-order (non-linear) planning** uses *least commitment*. **Hierarchical (HTN)** splits tasks. **Frame problem:** describing what does *not* change.
 
-### 2.7 Natural language processing
+#### Natural language processing
 
 **Levels:** phonology, morphology, lexical, **syntax** (structure), **semantics** (meaning), discourse, **pragmatics** (use in context).
 
@@ -114,11 +126,11 @@ b = branching factor, d = depth of the shallowest goal, m = maximum depth.
 
 **Steps:** tokenising, stop-word removal, stemming (crude cutting) or lemmatisation (dictionary form), POS tagging, parsing, named-entity recognition. **TF-IDF** = tf × log(N/df). **n-gram** models predict from the previous n − 1 words. Transition networks: RTN, ATN. **CYK** parsing. Modern systems use word embeddings and **transformers** (attention).
 
-### 2.8 Multi-agent systems
+#### Multi-agent systems
 
 **Agent properties:** autonomy, reactivity, pro-activeness, social ability. **Architectures:** deliberative (**BDI**: belief, desire, intention), reactive (subsumption, Brooks), hybrid. **Communication:** KQML, FIPA-ACL, based on speech acts. **Coordination:** contract net, auctions, negotiation, blackboard.
 
-### 2.9 Fuzzy sets
+#### Fuzzy sets
 
 A membership μ(x) is between 0 and 1. It is a **degree of truth**, not a probability.
 
@@ -138,7 +150,7 @@ A membership μ(x) is between 0 and 1. It is a **degree of truth**, not a probab
 
 **Fuzzy controller:** fuzzification, rule base, inference, **defuzzification** (centroid, bisector, mean of maxima, weighted average). **Mamdani:** fuzzy output. **Sugeno:** output is a function or constant.
 
-### 2.10 Genetic algorithms
+#### Genetic algorithms
 
 John Holland; based on natural selection.
 
@@ -157,7 +169,7 @@ flowchart LR
 - **Mutation** (small probability): keeps diversity, avoids premature convergence.
 - **Schema** (0, 1, *): *order* = fixed positions; *defining length* = distance between the first and last fixed positions. The schema theorem says short, low-order, above-average schemata grow.
 
-### 2.11 Neural networks
+#### Neural networks
 
 Neuron: net = Σwᵢxᵢ + b, y = f(net).
 
@@ -192,7 +204,7 @@ Neuron: net = Σwᵢxᵢ + b, y = f(net).
 
 **Evaluation:** precision = TP/(TP + FP); recall = TP/(TP + FN); F1 = 2PR/(P + R); accuracy = (TP + TN)/all.
 
-### 2.12 Further topics named in the official syllabus
+#### Further topics named in the official syllabus
 
 **State space representation:** (states, initial state, operators, goal test, path cost). *Example, water jugs* of 4 and 3 litres, goal 2 litres in the larger: (0,0), (0,3), (3,0), (3,3), (4,2), (0,2), **(2,0)**: six steps.
 
@@ -231,14 +243,14 @@ Neuron: net = Σwᵢxᵢ + b, y = f(net).
 
 **Hopfield example.** Store (1, −1, 1): w₁₂ = −1, w₁₃ = 1, w₂₃ = −1, zero diagonal. Start at (1, 1, 1) and update unit 2: net = −1 − 1 = −2, so it becomes −1 and the stored pattern is recalled.
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | Fuzzy membership | Probability |
 |---|---|
 | Degree of belonging | Chance of an event |
 | Need not sum to 1 | Sums to 1 |
 
-## 4. Formulas
+### Formulas
 
 - A*: f(n) = g(n) + h(n)
 - Q-learning: Q(s,a) ← Q(s,a) + α[r + γ max Q(s',a') − Q(s,a)]
@@ -246,7 +258,7 @@ Neuron: net = Σwᵢxᵢ + b, y = f(net).
 - Centroid (discrete): Σxμ(x)/Σμ(x)
 - Bayes: P(H|E) = P(E|H)P(H)/P(E)
 
-## 5. Solved examples
+### Solved examples
 
 **1. A\*.** S→A 1, S→B 4, A→B 2, A→G 12, B→G 5; h(A) = 7, h(B) = 5. f(A) = 8, f(B) = 9. Expand A: B with g = 3, f = 8; G with f = 13. Expand B: G with g = **8**. Path **S-A-B-G**.
 
@@ -270,7 +282,7 @@ Neuron: net = Σwᵢxᵢ + b, y = f(net).
 
 **11. CNN.** 32 × 32 input, 5 × 5 filter, padding 0, stride 1: (32 − 5)/1 + 1 = **28**.
 
-## 6. Common traps
+### Common traps
 
 - Admissible = never *over*estimates.
 - Alpha-beta changes the work, not the answer.
@@ -279,12 +291,12 @@ Neuron: net = Σwᵢxᵢ + b, y = f(net).
 - Mutation in a GA is rare; a high rate makes it random search.
 - The delta rule uses the net input before thresholding; the perceptron rule uses the final output.
 
-## 7. Memory aids
+### Memory aids
 
 - **PEAS** for agents. **BDI** for deliberative agents.
 - **F**orward: from **F**acts. **B**ackward: from the goal **B**ack.
 
-## 8. Quick revision
+### Quick revision
 
 - IDDFS: BFS completeness with DFS memory.
 - A* with admissible h: optimal (tree search).
@@ -295,11 +307,9 @@ Neuron: net = Σwᵢxᵢ + b, y = f(net).
 - SOM unsupervised; Hopfield associative memory.
 - GA: selection, crossover, mutation.
 
-## 9. Practice MCQs
+## Unit test
 
-More practice: [Q91 to Q100 on newer topics](../practice/paper-2-newer-topics.md).
-
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** A heuristic h is admissible if, for every node, it
 
@@ -484,7 +494,7 @@ III. It is trained with labelled outputs by backpropagation.
 - (C) Beliefs, desires and intentions
 - (D) Branch, depth and iteration
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

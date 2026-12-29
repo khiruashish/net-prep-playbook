@@ -1,6 +1,6 @@
 # Mock Test 3: Paper 2 only
 
-[Back to index](../README.md) · [Take it with a timer](mock-tests/paper-2-mock.html ':ignore')
+[Back to index](../README.md) · [Take it with a timer](https://khiruashish.github.io/net-prep-playbook/mock-tests/paper-2-mock.html)
 
 **Time:** 120 minutes | **Questions:** 100 | **Marks:** 200 (2 each, no negative marking)
 
@@ -1133,202 +1133,202 @@ An institute is given the block 198.51.96.0/20. It cuts the block from the start
 
 ## Solutions
 
-**Q1. (D)** The quantifiers change places in kind (∀ and ∃), and De Morgan turns ∧ into ∨. The opposite of x &lt; y is x ≥ y. [Lesson: Mathematical logic](../beginner/unit-01/01-mathematical-logic.md)
+**Q1. (D)** The quantifiers change places in kind (∀ and ∃), and De Morgan turns ∧ into ∨. The opposite of x &lt; y is x ≥ y. [Topic: Mathematical logic](../paper-2/unit-01/01-mathematical-logic.md)
 
-**Q2. (C)** (p → r) ∧ (q → r) means (p ∨ q) → r, which is stronger. The one with ¬r is the contrapositive with De Morgan's law. [Lesson: Mathematical logic](../beginner/unit-01/01-mathematical-logic.md)
+**Q2. (C)** (p → r) ∧ (q → r) means (p ∨ q) → r, which is stronger. The one with ¬r is the contrapositive with De Morgan's law. [Topic: Mathematical logic](../paper-2/unit-01/01-mathematical-logic.md)
 
-**Q3. (B)** Each of the 3 pairs (x, x) is in or out: 2³. Each of the 3 pairs of different items has 3 choices: one way, the other way or neither: 3³. 8 × 27 = 216. [Lesson: Sets and relations](../beginner/unit-01/02-sets-and-relations.md)
+**Q3. (B)** Each of the 3 pairs (x, x) is in or out: 2³. Each of the 3 pairs of different items has 3 choices: one way, the other way or neither: 3³. 8 × 27 = 216. [Topic: Sets and relations](../paper-2/unit-01/02-sets-and-relations.md)
 
-**Q4. (A)** 2x never gives an odd number. ⌊x/2⌋ gives 1 for both 2 and 3. x² + 1 gives 2 for both 1 and −1, and never gives 0. [Lesson: Sets and relations](../beginner/unit-01/02-sets-and-relations.md)
+**Q4. (A)** 2x never gives an odd number. ⌊x/2⌋ gives 1 for both 2 and 3. x² + 1 gives 2 for both 1 and −1, and never gives 0. [Topic: Sets and relations](../paper-2/unit-01/02-sets-and-relations.md)
 
-**Q5. (D)** Last digit 0: 9 × 8 × 7 = 504. Last digit 2, 4, 6 or 8: 4 × 8 × 8 × 7 = 1792. Together 2296. [Lesson: Counting and induction](../beginner/unit-01/03-counting-and-induction.md)
+**Q5. (D)** Last digit 0: 9 × 8 × 7 = 504. Last digit 2, 4, 6 or 8: 4 × 8 × 8 × 7 = 1792. Together 2296. [Topic: Counting and induction](../paper-2/unit-01/03-counting-and-induction.md)
 
-**Q6. (C)** These are derangements: 5! × (1 − 1 + 1/2 − 1/6 + 1/24 − 1/120) = 44. [Lesson: Counting and induction](../beginner/unit-01/03-counting-and-induction.md)
+**Q6. (C)** These are derangements: 5! × (1 − 1 + 1/2 − 1/6 + 1/24 − 1/120) = 44. [Topic: Counting and induction](../paper-2/unit-01/03-counting-and-induction.md)
 
-**Q7. (A)** Bad from A: 0.012. Bad from B: 0.020. So 0.020/0.032 = 0.625. [Lesson: Probability](../beginner/unit-01/04-probability.md)
+**Q7. (A)** Bad from A: 0.012. Bad from B: 0.020. So 0.020/0.032 = 0.625. [Topic: Probability](../paper-2/unit-01/04-probability.md)
 
-**Q8. (B)** An element k generates ℤ₂₀ when gcd(k, 20) = 1: 1, 3, 7, 9, 11, 13, 17, 19. [Lesson: Group theory](../beginner/unit-01/05-group-theory.md)
+**Q8. (B)** An element k generates ℤ₂₀ when gcd(k, 20) = 1: 1, 3, 7, 9, 11, 13, 17, 19. [Topic: Group theory](../paper-2/unit-01/05-group-theory.md)
 
-**Q9. (B)** V − E + F = 2, so F = 2 − 10 + 15 = 7. [Lesson: Graph theory](../beginner/unit-01/06-graph-theory.md)
+**Q9. (B)** V − E + F = 2, so F = 2 − 10 + 15 = 7. [Topic: Graph theory](../paper-2/unit-01/06-graph-theory.md)
 
-**Q10. (C)** An odd cycle needs 3 colours. The hub of the wheel touches all of them, so it needs a fourth. [Lesson: Graph theory](../beginner/unit-01/06-graph-theory.md)
+**Q10. (C)** An odd cycle needs 3 colours. The hub of the wheel touches all of them, so it needs a fourth. [Topic: Graph theory](../paper-2/unit-01/06-graph-theory.md)
 
-**Q11. (D)** Corners: (0, 5) gives 15, (2, 3) gives 17 and (8, 0) gives 32. (0, 4) gives 12 but breaks x + y ≥ 5. [Lesson: Optimization](../beginner/unit-01/08-optimization.md)
+**Q11. (D)** Corners: (0, 5) gives 15, (2, 3) gives 17 and (8, 0) gives 32. (0, 4) gives 12 but breaks x + y ≥ 5. [Topic: Optimization](../paper-2/unit-01/08-optimization.md)
 
-**Q12. (A)** Take N = (A NAND B). Then (A NAND N) NAND (B NAND N) is A ⊕ B. That uses 4 gates. [Lesson: Logic gates and Boolean algebra](../beginner/unit-02/01-logic-gates-and-boolean-algebra.md)
+**Q12. (A)** Take N = (A NAND B). Then (A NAND N) NAND (B NAND N) is A ⊕ B. That uses 4 gates. [Topic: Logic gates and Boolean algebra](../paper-2/unit-02/01-logic-gates-and-boolean-algebra.md)
 
-**Q13. (B)** 1, 3, 5 and 7 make one group: C. 6 joins with 7: AB. [Lesson: K-maps and combinational circuits](../beginner/unit-02/02-k-maps-and-combinational-circuits.md)
+**Q13. (B)** 1, 3, 5 and 7 make one group: C. 6 joins with 7: AB. [Topic: K-maps and combinational circuits](../paper-2/unit-02/02-k-maps-and-combinational-circuits.md)
 
-**Q14. (A)** JK is an SR flip-flop that also allows both inputs to be 1. T turns Q over when T = 1. [Lesson: Flip-flops and sequential circuits](../beginner/unit-02/03-flip-flops-and-sequential-circuits.md)
+**Q14. (A)** JK is an SR flip-flop that also allows both inputs to be 1. T turns Q over when T = 1. [Topic: Flip-flops and sequential circuits](../paper-2/unit-02/03-flip-flops-and-sequential-circuits.md)
 
-**Q15. (D)** 163 − 92 = 71 = 4 × 16 + 7. [Lesson: Data representation](../beginner/unit-02/04-data-representation.md)
+**Q15. (D)** 163 − 92 = 71 = 4 × 16 + 7. [Topic: Data representation](../paper-2/unit-02/04-data-representation.md)
 
-**Q16. (C)** 120 operations need 7 bits. Two registers need 2 × 6 = 12 bits. 32 − 7 − 12 = 13. [Lesson: Central processing unit](../beginner/unit-02/08-central-processing-unit.md)
+**Q16. (C)** 120 operations need 7 bits. Two registers need 2 × 6 = 12 bits. 32 − 7 − 12 = 13. [Topic: Central processing unit](../paper-2/unit-02/08-central-processing-unit.md)
 
-**Q17. (C)** Relative mode adds a small number to the program counter, so the code still works at another place in memory. [Lesson: Central processing unit](../beginner/unit-02/08-central-processing-unit.md)
+**Q17. (C)** Relative mode adds a small number to the program counter, so the code still works at another place in memory. [Topic: Central processing unit](../paper-2/unit-02/08-central-processing-unit.md)
 
-**Q18. (A)** The clock follows the slowest stage: 10 + 1 = 11 ns. 40/11 ≈ 3.64. [Lesson: Pipelining and vector processing](../beginner/unit-02/09-pipelining-and-vector-processing.md)
+**Q18. (A)** The clock follows the slowest stage: 10 + 1 = 11 ns. 40/11 ≈ 3.64. [Topic: Pipelining and vector processing](../paper-2/unit-02/09-pipelining-and-vector-processing.md)
 
-**Q19. (D)** The CPU is needed only at the start and at the end. That is the gain of DMA. [Lesson: Input-output organization](../beginner/unit-02/10-input-output-organization.md)
+**Q19. (D)** The CPU is needed only at the start and at the end. That is the gain of DMA. [Topic: Input-output organization](../paper-2/unit-02/10-input-output-organization.md)
 
-**Q20. (B)** 2 + 0.1 × (10 + 0.2 × 100) = 2 + 0.1 × 30 = 5 ns. [Lesson: Memory hierarchy](../beginner/unit-02/11-memory-hierarchy.md)
+**Q20. (B)** 2 + 0.1 × (10 + 0.2 × 100) = 2 + 0.1 × 30 = 5 ns. [Topic: Memory hierarchy](../paper-2/unit-02/11-memory-hierarchy.md)
 
-**Q21. (A)** Write-**invalidate** cancels the other copies. Write-**update** sends the new value. The last effect is called false sharing. [Lesson: Multiprocessors](../beginner/unit-02/12-multiprocessors.md)
+**Q21. (A)** Write-**invalidate** cancels the other copies. Write-**update** sends the new value. The last effect is called false sharing. [Topic: Multiprocessors](../paper-2/unit-02/12-multiprocessors.md)
 
-**Q22. (A)** One complex CISC instruction may equal several simple ones. RISC gains because the simple ones run fast in a pipeline. [Lesson: Central processing unit](../beginner/unit-02/08-central-processing-unit.md)
+**Q22. (A)** One complex CISC instruction may equal several simple ones. RISC gains because the simple ones run fast in a pipeline. [Topic: Central processing unit](../paper-2/unit-02/08-central-processing-unit.md)
 
-**Q23. (C)** The first printf runs on the way in: 5 2 1. The second runs on the way back: 1 2 5. [Lesson: Programming in C](../beginner/unit-03/03-programming-in-c.md)
+**Q23. (C)** The first printf runs on the way in: 5 2 1. The second runs on the way back: 1 2 5. [Topic: Programming in C](../paper-2/unit-03/03-programming-in-c.md)
 
-**Q24. (B)** s + 3 starts at the fourth letter: "work". \*(s + 1) is 'e', and 'e' + 1 is 'f'. [Lesson: Programming in C](../beginner/unit-03/03-programming-in-c.md)
+**Q24. (B)** s + 3 starts at the fourth letter: "work". \*(s + 1) is 'e', and 'e' + 1 is 'f'. [Topic: Programming in C](../paper-2/unit-03/03-programming-in-c.md)
 
-**Q25. (D)** A constructor cannot be virtual, because the exact type must already be known when an object is made. [Lesson: Programming in C++](../beginner/unit-03/05-programming-in-c.md)
+**Q25. (D)** A constructor cannot be virtual, because the exact type must already be known when an object is made. [Topic: Programming in C++](../paper-2/unit-03/05-programming-in-cpp.md)
 
-**Q26. (D)** Overriding is decided while running, overloading while compiling. [Lesson: Object-oriented programming](../beginner/unit-03/04-object-oriented-programming.md)
+**Q26. (D)** Overriding is decided while running, overloading while compiling. [Topic: Object-oriented programming](../paper-2/unit-03/04-object-oriented-programming.md)
 
-**Q27. (C)** Building goes from parent to child. Taking down goes the other way. [Lesson: Programming in C++](../beginner/unit-03/05-programming-in-c.md)
+**Q27. (C)** Building goes from parent to child. Taking down goes the other way. [Topic: Programming in C++](../paper-2/unit-03/05-programming-in-cpp.md)
 
-**Q28. (A)** A servlet, in contrast, runs on the server. [Lesson: Web programming](../beginner/unit-03/06-web-programming.md)
+**Q28. (A)** A servlet, in contrast, runs on the server. [Topic: Web programming](../paper-2/unit-03/06-web-programming.md)
 
-**Q29. (B)** dx = 6 and dy = 3, so there are 6 steps of (1, 0.5). 3 steps: (2 + 3, 3 + 1.5). [Lesson: Graphics basics](../beginner/unit-03/07-graphics-basics.md)
+**Q29. (B)** dx = 6 and dy = 3, so there are 6 steps of (1, 0.5). 3 steps: (2 + 3, 3 + 1.5). [Topic: Graphics basics](../paper-2/unit-03/07-graphics-basics.md)
 
-**Q30. (A)** The point is below the window (bottom = 1) and to its right (right = 1). [Lesson: 2-D geometry and viewing](../beginner/unit-03/08-2-d-geometry-and-viewing.md)
+**Q30. (A)** The point is below the window (bottom = 1) and to its right (right = 1). [Topic: 2-D geometry and viewing](../paper-2/unit-03/08-2-d-geometry-and-viewing.md)
 
-**Q31. (C)** Move: (3, 1). Turn: (x, y) → (−y, x) gives (−1, 3). Move back: (0, 4). [Lesson: 2-D geometry and viewing](../beginner/unit-03/08-2-d-geometry-and-viewing.md)
+**Q31. (C)** Move: (3, 1). Turn: (x, y) → (−y, x) gives (−1, 3). Move back: (0, 4). [Topic: 2-D geometry and viewing](../paper-2/unit-03/08-2-d-geometry-and-viewing.md)
 
-**Q32. (D)** The Z-buffer needs extra memory, but the faces may come in any order. [Lesson: 3-D graphics](../beginner/unit-03/09-3-d-graphics.md)
+**Q32. (D)** The Z-buffer needs extra memory, but the faces may come in any order. [Topic: 3-D graphics](../paper-2/unit-03/09-3-d-graphics.md)
 
-**Q33. (B)** **Logical** data independence means that the conceptual level can change while the users' views stay. [Lesson: Database concepts and architecture](../beginner/unit-04/01-database-concepts-and-architecture.md)
+**Q33. (B)** **Logical** data independence means that the conceptual level can change while the users' views stay. [Topic: Database concepts and architecture](../paper-2/unit-04/01-database-concepts-and-architecture.md)
 
-**Q34. (A)** In two-phase locking, two transactions can each wait for the other's lock. With timestamps nobody waits for a lock. [Lesson: Transactions and concurrency](../beginner/unit-04/05-transactions-and-concurrency.md)
+**Q34. (A)** In two-phase locking, two transactions can each wait for the other's lock. With timestamps nobody waits for a lock. [Topic: Transactions and concurrency](../paper-2/unit-04/05-transactions-and-concurrency.md)
 
-**Q35. (D)** A slice fixes one dimension. A dice chooses ranges on two or more. [Lesson: Data warehousing and mining](../beginner/unit-04/08-data-warehousing-and-mining.md)
+**Q35. (D)** A slice fixes one dimension. A dice chooses ranges on two or more. [Topic: Data warehousing and mining](../paper-2/unit-04/08-data-warehousing-and-mining.md)
 
-**Q36. (C)** Confidence = 120/300 = 0.4. Biscuits alone: 0.2. Lift = 0.4/0.2 = 2: tea buyers take biscuits twice as often as people in general. [Lesson: Data warehousing and mining](../beginner/unit-04/08-data-warehousing-and-mining.md)
+**Q36. (C)** Confidence = 120/300 = 0.4. Biscuits alone: 0.2. Lift = 0.4/0.2 = 2: tea buyers take biscuits twice as often as people in general. [Topic: Data warehousing and mining](../paper-2/unit-04/08-data-warehousing-and-mining.md)
 
-**Q37. (B)** The symbol table made in pass 1 lets pass 2 fill in addresses, even for labels that come later in the text. [Lesson: System software](../beginner/unit-05/01-system-software.md)
+**Q37. (B)** The symbol table made in pass 1 lets pass 2 fill in addresses, even for labels that come later in the text. [Topic: System software](../paper-2/unit-05/01-system-software.md)
 
-**Q38. (B)** P1 0–1, P2 1–2, P3 2–4, P2 4–7, P1 7–14. Waits: 6, 2 and 0. The sum 8 divided by 3 is 2.67. [Lesson: CPU scheduling](../beginner/unit-05/05-cpu-scheduling.md)
+**Q38. (B)** P1 0–1, P2 1–2, P3 2–4, P2 4–7, P1 7–14. Waits: 6, 2 and 0. The sum 8 divided by 3 is 2.67. [Topic: CPU scheduling](../paper-2/unit-05/05-cpu-scheduling.md)
 
-**Q39. (C)** P1 0–3, P2 3–6, P3 6–9, P1 9–11, P3 11–12. They end at 11, 6 and 12: 29/3 = 9.67. [Lesson: CPU scheduling](../beginner/unit-05/05-cpu-scheduling.md)
+**Q39. (C)** P1 0–3, P2 3–6, P3 6–9, P1 9–11, P3 11–12. They end at 11, 6 and 12: 29/3 = 9.67. [Topic: CPU scheduling](../paper-2/unit-05/05-cpu-scheduling.md)
 
-**Q40. (A)** 3 drives are free. Only B (needs 3 more) can go first. Then 6 are free, enough for A (6 more) or C (5 more). So B, A, C and B, C, A. [Lesson: Deadlocks](../beginner/unit-05/06-deadlocks.md)
+**Q40. (A)** 3 drives are free. Only B (needs 3 more) can go first. Then 6 are free, enough for A (6 more) or C (5 more). So B, A, C and B, C, A. [Topic: Deadlocks](../paper-2/unit-05/06-deadlocks.md)
 
-**Q41. (D)** The names are mutual exclusion, progress and bounded waiting. Nothing may be assumed about speed. [Lesson: Process management](../beginner/unit-05/03-process-management.md)
+**Q41. (D)** The names are mutual exclusion, progress and bounded waiting. Nothing may be assumed about speed. [Topic: Process management](../paper-2/unit-05/03-process-management.md)
 
-**Q42. (D)** 1, 2, 3 fault. 1 hits. 4 replaces 2. 2 replaces 3. 5 replaces 1. 1 replaces 4. 2 hits. That makes 7 faults and 2 hits. [Lesson: Memory management](../beginner/unit-05/07-memory-management.md)
+**Q42. (D)** 1, 2, 3 fault. 1 hits. 4 replaces 2. 2 replaces 3. 5 replaces 1. 1 replaces 4. 2 hits. That makes 7 faults and 2 hits. [Topic: Memory management](../paper-2/unit-05/07-memory-management.md)
 
-**Q43. (B)** exec and wait also belong to process control. [Lesson: Operating system basics](../beginner/unit-05/02-operating-system-basics.md)
+**Q43. (B)** exec and wait also belong to process control. [Topic: Operating system basics](../paper-2/unit-05/02-operating-system-basics.md)
 
-**Q44. (C)** SCAN goes to the end of the disk: 70 → 0 is 70. Then 0 → 120 is 120. LOOK would turn at 20 and need only 150. [Lesson: Storage and files](../beginner/unit-05/08-storage-and-files.md)
+**Q44. (C)** SCAN goes to the end of the disk: 70 → 0 is 70. Then 0 → 120 is 120. LOOK would turn at 20 and need only 150. [Topic: Storage and files](../paper-2/unit-05/08-storage-and-files.md)
 
-**Q45. (B)** Both are true. The reason for A is that threads of one process share the same memory, so the memory map does not change. [Lesson: Threads](../beginner/unit-05/04-threads.md)
+**Q45. (B)** Both are true. The reason for A is that threads of one process share the same memory, so the memory map does not change. [Topic: Threads](../paper-2/unit-05/04-threads.md)
 
-**Q46. (A)** If no frame is free, a page is removed first, and written back if it was changed. [Lesson: Memory management](../beginner/unit-05/07-memory-management.md)
+**Q46. (A)** If no frame is free, a page is removed first, and written back if it was changed. [Topic: Memory management](../paper-2/unit-05/07-memory-management.md)
 
-**Q47. (B)** In practice the activities overlap and repeat, but this is the main direction. [Lesson: Requirements](../beginner/unit-06/02-requirements.md)
+**Q47. (B)** In practice the activities overlap and repeat, but this is the main direction. [Topic: Requirements](../paper-2/unit-06/02-requirements.md)
 
-**Q48. (C)** The last three are non-functional: they say **how well** the system works, not what it does. [Lesson: Requirements](../beginner/unit-06/02-requirements.md)
+**Q48. (C)** The last three are non-functional: they say **how well** the system works, not what it does. [Topic: Requirements](../paper-2/unit-06/02-requirements.md)
 
-**Q49. (A)** Factor = 0.65 + 0.01 × 40 = 1.05. 120 × 1.05 = 126. [Lesson: Estimation and scheduling](../beginner/unit-06/05-estimation-and-scheduling.md)
+**Q49. (A)** Factor = 0.65 + 0.01 × 40 = 1.05. 120 × 1.05 = 126. [Topic: Estimation and scheduling](../paper-2/unit-06/05-estimation-and-scheduling.md)
 
-**Q50. (D)** 10^1.05 ≈ 11.22 and 2.4 × 11.22 ≈ 26.9. [Lesson: Estimation and scheduling](../beginner/unit-06/05-estimation-and-scheduling.md)
+**Q50. (D)** 10^1.05 ≈ 11.22 and 2.4 × 11.22 ≈ 26.9. [Topic: Estimation and scheduling](../paper-2/unit-06/05-estimation-and-scheduling.md)
 
-**Q51. (C)** The other two qualities in ISO 9126 are functionality and usability. [Lesson: Software quality](../beginner/unit-06/04-software-quality.md)
+**Q51. (C)** The other two qualities in ISO 9126 are functionality and usability. [Topic: Software quality](../paper-2/unit-06/04-software-quality.md)
 
-**Q52. (B)** The purpose of configuration management is that every change can be traced. [Lesson: Configuration management](../beginner/unit-06/07-configuration-management.md)
+**Q52. (B)** The purpose of configuration management is that every change can be traced. [Topic: Configuration management](../paper-2/unit-06/07-configuration-management.md)
 
-**Q53. (A)** Decisions: loop 1, a and b 2, cases 4 (the default adds none): 7. Complexity = 7 + 1 = 8. [Lesson: Testing](../beginner/unit-06/06-testing.md)
+**Q53. (A)** Decisions: loop 1, a and b 2, cases 4 (the default adds none): 7. Complexity = 7 + 1 = 8. [Topic: Testing](../paper-2/unit-06/06-testing.md)
 
-**Q54. (D)** Functional cohesion is the best kind. Logical cohesion only puts similar jobs in one module, and a flag chooses between them. [Lesson: Software design](../beginner/unit-06/03-software-design.md)
+**Q54. (D)** Functional cohesion is the best kind. Logical cohesion only puts similar jobs in one module, and a flag chooses between them. [Topic: Software design](../paper-2/unit-06/03-software-design.md)
 
-**Q55. (D)** Over the life of a system, perfective work often takes the largest share. [Lesson: Configuration management](../beginner/unit-06/07-configuration-management.md)
+**Q55. (D)** Over the life of a system, perfective work often takes the largest share. [Topic: Configuration management](../paper-2/unit-06/07-configuration-management.md)
 
-**Q56. (A)** Places 6, 7, 0, 1, 2, 3 are used. By formula: (3 − 6 + 8) mod 8 + 1 = 6. [Lesson: Arrays, stacks, queues, linked lists](../beginner/unit-07/01-arrays-stacks-queues-linked-lists.md)
+**Q56. (A)** Places 6, 7, 0, 1, 2, 3 are used. By formula: (3 − 6 + 8) mod 8 + 1 = 6. [Topic: Arrays, stacks, queues, linked lists](../paper-2/unit-07/01-arrays-stacks-queues-linked-lists.md)
 
-**Q57. (B)** First B C +, then multiply by A. D E / comes before the final minus. [Lesson: Arrays, stacks, queues, linked lists](../beginner/unit-07/01-arrays-stacks-queues-linked-lists.md)
+**Q57. (B)** First B C +, then multiply by A. D E / comes before the final minus. [Topic: Arrays, stacks, queues, linked lists](../paper-2/unit-07/01-arrays-stacks-queues-linked-lists.md)
 
-**Q58. (C)** 1 + 5 + 25 = 31 nodes with 4 keys each: 124. [Lesson: Trees](../beginner/unit-07/02-trees.md)
+**Q58. (C)** 1 + 5 + 25 = 31 nodes with 4 keys each: 124. [Topic: Trees](../paper-2/unit-07/02-trees.md)
 
-**Q59. (D)** Join 10 + 15 = 25, 25 + 30 = 55, 55 + 45 = 100. The sum of the joined values is 25 + 55 + 100 = 180. [Lesson: Trees](../beginner/unit-07/02-trees.md)
+**Q59. (D)** Join 10 + 15 = 25, 25 + 30 = 55, 55 + 45 = 100. The sum of the joined values is 25 + 55 + 100 = 180. [Topic: Trees](../paper-2/unit-07/02-trees.md)
 
-**Q60. (D)** 15 goes to 1. 22 wants 1 and gets 2. 8 wants 1 and gets 3. 2 wants 2, finds 2 and 3 full, and gets 4. [Lesson: Graphs and hashing](../beginner/unit-07/03-graphs-and-hashing.md)
+**Q60. (D)** 15 goes to 1. 22 wants 1 and gets 2. 8 wants 1 and gets 3. 2 wants 2, finds 2 and 3 full, and gets 4. [Topic: Graphs and hashing](../paper-2/unit-07/03-graphs-and-hashing.md)
 
-**Q61. (C)** For very large n any power of n beats a logarithm, and 2ⁿ beats every power. [Lesson: Performance analysis](../beginner/unit-07/04-performance-analysis.md)
+**Q61. (C)** For very large n any power of n beats a logarithm, and 2ⁿ beats every power. [Topic: Performance analysis](../paper-2/unit-07/04-performance-analysis.md)
 
-**Q62. (A)** n to the power log₂ 4 is n², the same as the extra work. So every level costs n², and there are log n levels. [Lesson: Performance analysis](../beginner/unit-07/04-performance-analysis.md)
+**Q62. (A)** n to the power log₂ 4 is n², the same as the extra work. So every level costs n², and there are log n levels. [Topic: Performance analysis](../paper-2/unit-07/04-performance-analysis.md)
 
-**Q63. (B)** Dynamic programming keeps the answers of smaller problems that are needed again. [Lesson: Design techniques](../beginner/unit-07/06-design-techniques.md)
+**Q63. (B)** Dynamic programming keeps the answers of smaller problems that are needed again. [Topic: Design techniques](../paper-2/unit-07/06-design-techniques.md)
 
-**Q64. (C)** Heap sort works in place. Counting sort uses the keys as positions, so the n log n limit does not hold for it. [Lesson: Searching and sorting](../beginner/unit-07/05-searching-and-sorting.md)
+**Q64. (C)** Heap sort works in place. Counting sort uses the keys as positions, so the n log n limit does not hold for it. [Topic: Searching and sorting](../paper-2/unit-07/05-searching-and-sorting.md)
 
-**Q65. (A)** A quick method for one of them would therefore solve all problems in NP quickly. [Lesson: Complexity theory](../beginner/unit-07/08-complexity-theory.md)
+**Q65. (A)** A quick method for one of them would therefore solve all problems in NP quickly. [Topic: Complexity theory](../paper-2/unit-07/08-complexity-theory.md)
 
-**Q66. (B)** Some of the 6 remainders act alike. Dividing by 6 means dividing by 3 and ending in 0. Remainders 1 and 4 join, and so do 2 and 5, which leaves 0, 3, {1, 4} and {2, 5}. [Lesson: Regular languages](../beginner/unit-08/02-regular-languages.md)
+**Q66. (B)** Some of the 6 remainders act alike. Dividing by 6 means dividing by 3 and ending in 0. Remainders 1 and 4 join, and so do 2 and 5, which leaves 0, 3, {1, 4} and {2, 5}. [Topic: Regular languages](../paper-2/unit-08/02-regular-languages.md)
 
-**Q67. (A)** After 11 no 0 can follow, because in the first part every 1 is followed directly by 0. [Lesson: Regular languages](../beginner/unit-08/02-regular-languages.md)
+**Q67. (A)** After 11 no 0 can follow, because in the first part every 1 is followed directly by 0. [Topic: Regular languages](../paper-2/unit-08/02-regular-languages.md)
 
-**Q68. (D)** The c marks the middle, so no guessing is needed. A Turing machine can say yes when a program halts, but it cannot always say no. [Lesson: Turing machines](../beginner/unit-08/04-turing-machines.md)
+**Q68. (D)** The c marks the middle, so no guessing is needed. A Turing machine can say yes when a program halts, but it cannot always say no. [Topic: Turing machines](../paper-2/unit-08/04-turing-machines.md)
 
-**Q69. (C)** For a grammar, check which variables can end in a word. Equality of grammars and all interesting questions on the language of a Turing machine are undecidable. [Lesson: Unsolvable problems](../beginner/unit-08/05-unsolvable-problems.md)
+**Q69. (C)** For a grammar, check which variables can end in a word. Equality of grammars and all interesting questions on the language of a Turing machine are undecidable. [Topic: Unsolvable problems](../paper-2/unit-08/05-unsolvable-problems.md)
 
-**Q70. (A)** Each step adds one letter on both sides, and the middle is a single letter. So the length is always odd. [Lesson: Context-free languages](../beginner/unit-08/03-context-free-languages.md)
+**Q70. (A)** Each step adds one letter on both sides, and the middle is a single letter. So the length is always odd. [Topic: Context-free languages](../paper-2/unit-08/03-context-free-languages.md)
 
-**Q71. (D)** The first four make the program file. The loader brings it into memory when you start it. [Lesson: Code generation and optimization](../beginner/unit-08/09-code-generation-and-optimization.md)
+**Q71. (D)** The first four make the program file. The loader brings it into memory when you start it. [Topic: Code generation and optimization](../paper-2/unit-08/09-code-generation-and-optimization.md)
 
-**Q72. (B)** A dear operation is replaced by a cheaper one with the same result. Constant folding would work out something like 4 \* 8 beforehand. [Lesson: Code generation and optimization](../beginner/unit-08/09-code-generation-and-optimization.md)
+**Q72. (B)** A dear operation is replaced by a cheaper one with the same result. Constant folding would work out something like 4 \* 8 beforehand. [Topic: Code generation and optimization](../paper-2/unit-08/09-code-generation-and-optimization.md)
 
-**Q73. (A)** Quadruples are easier to move around during optimisation, because results have names. [Lesson: Run-time system and intermediate code](../beginner/unit-08/08-run-time-system-and-intermediate-code.md)
+**Q73. (A)** Quadruples are easier to move around during optimisation, because results have names. [Topic: Run-time system and intermediate code](../paper-2/unit-08/08-run-time-system-and-intermediate-code.md)
 
-**Q74. (B)** C passes by value. C++ also has references. [Lesson: Run-time system and intermediate code](../beginner/unit-08/08-run-time-system-and-intermediate-code.md)
+**Q74. (B)** C passes by value. C++ also has references. [Topic: Run-time system and intermediate code](../paper-2/unit-08/08-run-time-system-and-intermediate-code.md)
 
-**Q75. (D)** L-attributed means that information flows from **left** to right. So one pass from left to right is enough. [Lesson: Semantic analysis](../beginner/unit-08/07-semantic-analysis.md)
+**Q75. (D)** L-attributed means that information flows from **left** to right. So one pass from left to right is enough. [Topic: Semantic analysis](../paper-2/unit-08/07-semantic-analysis.md)
 
-**Q76. (C)** S is the start, so $ belongs to it. Inside the brackets ")" comes after S. The last S only repeats FOLLOW(S). [Lesson: Lexical and syntax analysis](../beginner/unit-08/06-lexical-and-syntax-analysis.md)
+**Q76. (C)** S is the start, so $ belongs to it. Inside the brackets ")" comes after S. The last S only repeats FOLLOW(S). [Topic: Lexical and syntax analysis](../paper-2/unit-08/06-lexical-and-syntax-analysis.md)
 
-**Q77. (C)** C = B × log₂(1 + SNR) = 4000 × log₂ 256 = 4000 × 8. [Lesson: Data communication](../beginner/unit-09/01-data-communication.md)
+**Q77. (C)** C = B × log₂(1 + SNR) = 4000 × log₂ 256 = 4000 × 8. [Topic: Data communication](../paper-2/unit-09/01-data-communication.md)
 
-**Q78. (B)** An amplifier cures attenuation, but it makes the noise stronger too. [Lesson: Data communication](../beginner/unit-09/01-data-communication.md)
+**Q78. (B)** An amplifier cures attenuation, but it makes the noise stronger too. [Topic: Data communication](../paper-2/unit-09/01-data-communication.md)
 
-**Q79. (A)** After five 1s in a row a 0 is added, both times: 011111**0**1011111**0**. [Lesson: Functions of the layers](../beginner/unit-09/04-functions-of-the-layers.md)
+**Q79. (A)** After five 1s in a row a 0 is added, both times: 011111**0**1011111**0**. [Topic: Functions of the layers](../paper-2/unit-09/04-functions-of-the-layers.md)
 
-**Q80. (D)** A hash has no key and no way back. Diffie-Hellman needs signatures or certificates to prove who is at the other end. [Lesson: Network security](../beginner/unit-09/06-network-security.md)
+**Q80. (D)** A hash has no key and no way back. Diffie-Hellman needs signatures or certificates to prove who is at the other end. [Topic: Network security](../paper-2/unit-09/06-network-security.md)
 
-**Q81. (A)** A call to a mobile first asks the HLR where the subscriber is now. [Lesson: Mobile technology](../beginner/unit-09/07-mobile-technology.md)
+**Q81. (A)** A call to a mobile first asks the HLR where the subscriber is now. [Topic: Mobile technology](../paper-2/unit-09/07-mobile-technology.md)
 
-**Q82. (C)** From IaaS to SaaS the customer looks after less and less. [Lesson: Cloud and Internet of Things](../beginner/unit-09/08-cloud-and-internet-of-things.md)
+**Q82. (C)** From IaaS to SaaS the customer looks after less and less. [Topic: Cloud and Internet of Things](../paper-2/unit-09/08-cloud-and-internet-of-things.md)
 
-**Q83. (D)** 1 + 3 + 9 + 27 = 40. [Lesson: Problem solving and search](../beginner/unit-10/02-problem-solving-and-search.md)
+**Q83. (D)** 1 + 3 + 9 + 27 = 40. [Topic: Problem solving and search](../paper-2/unit-10/02-problem-solving-and-search.md)
 
-**Q84. (B)** x must be Ravi. Then f(x) is f(Ravi), and y takes this value. [Lesson: Knowledge representation](../beginner/unit-10/03-knowledge-representation.md)
+**Q84. (B)** x must be Ravi. Then f(x) is f(Ravi), and y takes this value. [Topic: Knowledge representation](../paper-2/unit-10/03-knowledge-representation.md)
 
-**Q85. (B)** Frames describe things. Scripts describe events that follow one another. [Lesson: Knowledge representation](../beginner/unit-10/03-knowledge-representation.md)
+**Q85. (B)** Frames describe things. Scripts describe events that follow one another. [Topic: Knowledge representation](../paper-2/unit-10/03-knowledge-representation.md)
 
-**Q86. (A)** Then the new generation is judged, and everything after the first step repeats. [Lesson: Genetic algorithms](../beginner/unit-10/08-genetic-algorithms.md)
+**Q86. (A)** Then the new generation is judged, and everything after the first step repeats. [Topic: Genetic algorithms](../paper-2/unit-10/08-genetic-algorithms.md)
 
-**Q87. (C)** B′ is 0.4, 0.7, 0.1. The smaller of each pair is 0.2, 0.7, 0.1, and the largest of these is 0.7. [Lesson: Fuzzy sets](../beginner/unit-10/07-fuzzy-sets.md)
+**Q87. (C)** B′ is 0.4, 0.7, 0.1. The smaller of each pair is 0.2, 0.7, 0.1, and the largest of these is 0.7. [Topic: Fuzzy sets](../paper-2/unit-10/07-fuzzy-sets.md)
 
-**Q88. (D)** Take 11 from the first, 11 from the second and 10 from the first: 11 11 10. [Lesson: Genetic algorithms](../beginner/unit-10/08-genetic-algorithms.md)
+**Q88. (D)** Take 11 from the first, 11 from the second and 10 from the first: 11 11 10. [Topic: Genetic algorithms](../paper-2/unit-10/08-genetic-algorithms.md)
 
-**Q89. (D)** Zero training error often means that the network has learned the examples by heart. [Lesson: Artificial neural networks](../beginner/unit-10/09-artificial-neural-networks.md)
+**Q89. (D)** Zero training error often means that the network has learned the examples by heart. [Topic: Artificial neural networks](../paper-2/unit-10/09-artificial-neural-networks.md)
 
-**Q90. (C)** They are separate parts: the knowledge base holds the rules and the engine uses them. The system can list the rules it used. [Lesson: Approaches to AI](../beginner/unit-10/01-approaches-to-ai.md)
+**Q90. (C)** They are separate parts: the knowledge base holds the rules and the engine uses them. The system can list the rules it used. [Topic: Approaches to AI](../paper-2/unit-10/01-approaches-to-ai.md)
 
-**Q91. (B)** Asha (1) and Chitra (3) live in Pune. Each has two loans. [Lesson: SQL](../beginner/unit-04/03-sql.md)
+**Q91. (B)** Asha (1) and Chitra (3) live in Pune. Each has two loans. [Topic: SQL](../paper-2/unit-04/03-sql.md)
 
-**Q92. (C)** The inner query lists members with loans, and NOT IN keeps the rest: Dev. Comparing with &lt;> pairs every member with other people's loans. [Lesson: SQL](../beginner/unit-04/03-sql.md)
+**Q92. (C)** The inner query lists members with loans, and NOT IN keeps the rest: Dev. Comparing with &lt;> pairs every member with other people's loans. [Topic: SQL](../paper-2/unit-04/03-sql.md)
 
-**Q93. (A)** Only book 20 has more than one loan: 7 + 3 + 9 = 19 days. [Lesson: SQL](../beginner/unit-04/03-sql.md)
+**Q93. (A)** Only book 20 has more than one loan: 7 + 3 + 9 = 19 days. [Topic: SQL](../paper-2/unit-04/03-sql.md)
 
-**Q94. (D)** The Maths books are 20 and 30. Asha and Bala have only 20. This is the division operation. [Lesson: Data modelling](../beginner/unit-04/02-data-modelling.md)
+**Q94. (D)** The Maths books are 20 and 30. Asha and Bala have only 20. This is the division operation. [Topic: Data modelling](../paper-2/unit-04/02-data-modelling.md)
 
-**Q95. (A)** bid alone decides title, and bid is only a part of the key (mid, bid). This partial dependency breaks 2NF. [Lesson: Normalisation](../beginner/unit-04/04-normalisation.md)
+**Q95. (A)** bid alone decides title, and bid is only a part of the key (mid, bid). This partial dependency breaks 2NF. [Topic: Normalisation](../paper-2/unit-04/04-normalisation.md)
 
-**Q96. (C)** 32 − 20 = 12 bits are free: 2¹² = 4096. [Lesson: Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md)
+**Q96. (C)** 32 − 20 = 12 bits are free: 2¹² = 4096. [Topic: Protocols and addressing](../paper-2/unit-09/05-protocols-and-addressing.md)
 
-**Q97. (B)** 2¹⁰ − 2 = 1022 is enough for 900 devices, and 2⁹ − 2 = 510 is not. 32 − 10 = 22. [Lesson: Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md)
+**Q97. (B)** 2¹⁰ − 2 = 1022 is enough for 900 devices, and 2⁹ − 2 = 510 is not. 32 − 10 = 22. [Topic: Protocols and addressing](../paper-2/unit-09/05-protocols-and-addressing.md)
 
-**Q98. (C)** The lab takes 198.51.96.0 to 198.51.99.255. The next free address is 198.51.100.0. 400 devices need 9 bits: /23. [Lesson: Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md)
+**Q98. (C)** The lab takes 198.51.96.0 to 198.51.99.255. The next free address is 198.51.100.0. 400 devices need 9 bits: /23. [Topic: Protocols and addressing](../paper-2/unit-09/05-protocols-and-addressing.md)
 
-**Q99. (B)** The office ends at 198.51.101.255, so the store starts at 198.51.102.0. 100 devices need 7 bits: /25, which holds 128 addresses. [Lesson: Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md)
+**Q99. (B)** The office ends at 198.51.101.255, so the store starts at 198.51.102.0. 100 devices need 7 bits: /25, which holds 128 addresses. [Topic: Protocols and addressing](../paper-2/unit-09/05-protocols-and-addressing.md)
 
-**Q100. (A)** 198.51.100.0/23 covers 198.51.100.0 to 198.51.101.255. [Lesson: Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md)
+**Q100. (A)** 198.51.100.0/23 covers 198.51.100.0 to 198.51.101.255. [Topic: Protocols and addressing](../paper-2/unit-09/05-protocols-and-addressing.md)

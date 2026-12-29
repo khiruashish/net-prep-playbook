@@ -1,0 +1,327 @@
+# Operating system basics
+
+[Unit 5: System Software and Operating System](../05-system-software-operating-system.md)
+
+*The manager between you and the hardware: structure, services, system calls, booting*
+
+**Exam weight:** 12 questions in 9 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+The **operating system (OS)** is the manager between you and the hardware. It decides which program runs, how memory is shared, and how files are saved. Windows, Linux and Android are examples.
+
+**Types:**
+
+- **Batch:** jobs run in groups without a user.
+- **Multiprogramming:** several programs in memory; when one waits, another runs.
+- **Time-sharing (multitasking):** each gets a small turn, so all seem to run together.
+- **Real-time:** must answer in time. **Hard** (airbag) can never be late; **soft** (video) may slip a little.
+- **Distributed** and **multiprocessor** systems.
+
+**Two modes:** **user mode** for ordinary programs, **kernel mode** for the OS. This stops a faulty app from damaging the system. The **mode bit** shows which: 0 for kernel, 1 for user.
+
+A **system call** is how a program asks the OS for a service, such as opening a file. In Linux, **fork** makes a new process.
+
+**Structures:** **monolithic** (everything in one kernel, fast), **layered**, **microkernel** (a tiny kernel, the rest outside; safer but slower), **modular** and **hybrid**.
+
+**Booting:** power on → firmware (BIOS or UEFI) checks the hardware → the **bootstrap loader** loads the kernel → the kernel starts the services.
+
+**Worked example.** How many processes exist after calling fork() 3 times in a row? Each call doubles them: 2³ = 8 in total, so 7 are new.
+
+**Exam tip.** Privileged instructions (I/O, changing the timer, disabling interrupts) run only in kernel mode.
+
+**Quick check.** Which OS type suits a pacemaker?
+
+<details>
+<summary>Show the answer</summary>
+
+Hard real-time.
+
+</details>
+
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q16.
+
+### What the operating system does for you
+
+**For users:** runs programs, input and output, files, communication, finding errors. **For the system:** sharing resources, accounting, protection.
+
+You reach it through a **command line**, a **graphical screen** or, for programs, **system calls**.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q42; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q57; [June 2026](../../previous-papers/sessions/june-2026.md) Q98.
+
+### System calls, step by step
+
+```mermaid
+sequenceDiagram
+  Program->>Library: printf("Hi")
+  Library->>Kernel: write() - trap, switch to kernel mode
+  Kernel->>Screen: show the text
+  Kernel->>Program: return, back to user mode
+```
+
+| Group | Linux examples |
+|---|---|
+| Processes | fork, exec, wait, exit |
+| Files | open, read, write, close |
+| Devices | ioctl |
+| Information | getpid, time |
+| Communication | pipe, socket |
+| Protection | chmod |
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q86.
+
+### Structures compared
+
+| Structure | Good | Bad | Example |
+|---|---|---|---|
+| Simple | Small | No protection | MS-DOS |
+| Monolithic | Fast | One bug may crash all | Traditional UNIX |
+| Layered | Easy to test | Slow, hard to divide | THE |
+| Microkernel | Safe, easy to extend | Many messages | Mach, QNX |
+| Modular | Flexible | More complex | Linux, Solaris |
+
+### Policy and mechanism
+
+**Mechanism** is how; **policy** is what. A timer is a mechanism. "Each program gets 10 ms" is a policy. Keeping them apart lets you change the rule without rewriting the machine.
+
+### System boot
+
+1. Power on; firmware in ROM starts.
+2. **POST** (power-on self-test) checks memory and devices.
+3. The firmware finds the boot disk and reads the first small program.
+4. The **boot loader** (GRUB in Linux) loads the kernel.
+5. The kernel starts the drivers and the first process, which starts everything else.
+
+Dual-mode, a **timer** that stops endless loops, and memory limits protect the system from then on.
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q80.
+
+### Memory-mapped I/O and protection
+
+With special I/O instructions, the OS makes them **privileged**. With memory-mapped I/O there is no special instruction, so the OS keeps the device addresses **out of the user's address space**, and the memory hardware enforces it.
+
+| System | Users | Tasks |
+|---|---|---|
+| MS-DOS | One | One |
+| OS/2 | One | Many |
+| XENIX, UNIX, Linux | Many | Many |
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q66; [July 2018](../../previous-papers/july-2018-paper-2.md) Q54.
+
+### Real-time operating systems
+
+An **RTOS** must answer within a fixed time. It has several tasks with **priorities**, quick interrupts that the programmer can define, pre-emptive scheduling by priority or deadline, small size and predictable delays. Good ones go on with less service after a fault (**graceful degradation**).
+
+**I/O protection:** user programs cannot touch devices directly; a try causes a **trap** to the OS.
+
+**Library call or system call?** strlen works in user mode only. read enters the kernel. printf is a library function that calls write inside.
+
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q9; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q84, Q86.
+
+### Passing values to a system call, and layers
+
+**Three ways:** in **registers** (few values); in a **block in memory**, giving its address; on the **stack**. The last two allow any number of values.
+
+**Starting a computer:** power on → self-test → BIOS or UEFI finds the disk → boot loader → kernel → first process → login.
+
+**Microkernel:** keeps only messages, basic scheduling and memory in the kernel. It lets **client** programs talk to **services** that run as ordinary programs.
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q31; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q18, Q80.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### What is an operating system?
+
+**Start here.** An OS is like a hotel manager. It gives rooms (memory), shares the lift (CPU), keeps guests apart (protection) and gives one simple desk for all requests (system calls).
+
+| Type | Aim |
+|---|---|
+| Batch | Run jobs one after another |
+| Multiprogramming | Keep the CPU **busy** |
+| Time sharing | Quick **response** |
+| Real-time | Meet **deadlines**: *hard* (airbag) or *soft* (video) |
+| Distributed | Many machines act as one |
+
+**CPU use.** If each process waits for I/O a fraction p of the time, n processes keep the CPU busy 1 − pⁿ. For p = 0.8 and n = 4: 1 − 0.41 = **59%**.
+
+### Two modes and system calls
+
+A mode bit protects the machine: *user mode* cannot run privileged instructions (I/O, changing the timer, turning off interrupts).
+
+```mermaid
+sequenceDiagram
+  participant U as User program
+  participant L as Library
+  participant K as Kernel
+  U->>L: read(file)
+  L->>K: trap, call number
+  Note over K: kernel mode: check, do the work
+  K->>L: result
+  L->>U: data
+```
+
+| Event | Cause |
+|---|---|
+| Interrupt | Outside hardware, any time |
+| Trap | The program itself: a system call |
+| Exception | An error, such as division by zero |
+
+| Group | Unix calls |
+|---|---|
+| Process | fork, exec, wait, exit |
+| File | open, read, write, close |
+| Communication | pipe, shmget, socket |
+| Protection | chmod, chown |
+
+### Structures
+
+| Kernel | Idea | For | Against |
+|---|---|---|---|
+| Monolithic | All services in one kernel (Linux) | Fast | A fault can stop everything |
+| Layered | Each layer uses only the one below | Clear | Slow; layers are hard to define |
+| **Microkernel** | Small kernel; services are user processes (Mach, QNX) | Reliable, easy to extend | Message cost |
+| Modular | Parts loaded when needed | Flexible | – |
+| Hybrid | A mix (Windows, macOS) | Practical | – |
+
+**Design rule:** separate **policy** (what: "the quantum is 10 ms") from **mechanism** (how: the timer).
+
+### System boot
+
+```mermaid
+flowchart LR
+  P[Power on] --> F["Firmware: BIOS or UEFI, self test"] --> B["Boot loader: GRUB"] --> K[Kernel] --> I["First process: init or systemd"] --> L[Login]
+```
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. With 50% I/O wait, how many processes keep the CPU at least 90% busy?
+2. Is a system call an interrupt from hardware?
+
+<details>
+<summary>Show answers</summary>
+
+1. **4**. 1 − 0.5⁴ = 93.75%.
+2. **No**. It is a trap made by the program.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Kinds of systems.* Match each system with its aim.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Batch | **I** | Many users get quick answers |
+| **B** | Time-sharing | **II** | Jobs run one after another without the user |
+| **C** | Real-time | **III** | Several computers appear as one |
+| **D** | Distributed | **IV** | Answers within a fixed time |
+
+Options:
+
+- (A) A-II, B-I, C-IV, D-III
+- (B) A-I, B-IV, C-II, D-III
+- (C) A-I, B-III, C-IV, D-II
+- (D) A-IV, B-II, C-I, D-III
+
+<details><summary>Show answer</summary>
+
+**(A)** A-II, B-I, C-IV, D-III
+
+An anti-lock brake needs a **hard** real-time system.
+
+</details>
+
+**Q2.** *System call.* Put the steps in order.
+
+- **A.** A trap switches to kernel mode
+- **B.** The mode bit goes back to user mode
+- **C.** The program calls a library function
+- **D.** The kernel does the work
+
+Options:
+
+- (A) A, C, D, B
+- (B) C, D, B, A
+- (C) D, A, B, C
+- (D) C, A, D, B
+
+<details><summary>Show answer</summary>
+
+**(D)** C, A, D, B
+
+The switch protects the hardware from faulty programs.
+
+</details>
+
+**Q3.** *Kernel structures.* Which are true?
+
+- **A.** A microkernel keeps only the most necessary parts in the kernel
+- **B.** A monolithic kernel has all services in one large program
+- **C.** In a layered system each layer may use every layer above it
+- **D.** Linux loads modules into its kernel while running
+
+Options:
+
+- (A) A, B and C only
+- (B) A, B and D only
+- (C) B only
+- (D) D only
+
+<details><summary>Show answer</summary>
+
+**(B)** A, B and D only
+
+In a layered system each layer uses only the layers **below**.
+
+</details>
+
+**Q4.** *Privileged.* Which action must be **privileged**?
+
+- (A) Reading the own variables
+- (B) Switching off interrupts
+- (C) Calling an own function
+- (D) Adding two numbers
+
+<details><summary>Show answer</summary>
+
+**(B)** Switching off interrupts
+
+A user program that switches off interrupts could keep the CPU for ever.
+
+</details>
+
+## Past papers
+
+10 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2026](../../previous-papers/sessions/june-2026.md) | 98 |
+| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 84, 86 |
+| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 16, 57 |
+| [June 2023](../../previous-papers/sessions/june-2023.md) | 9 |
+| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 18, 80 |
+| [December 2019](../../previous-papers/sessions/december-2019.md) | 31 |
+| [June 2019](../../previous-papers/sessions/june-2019.md) | 42 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q66: Which of MS-DOS, XENIX and OS/2 lack multi-user support?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q54: How is I/O protected with memory-mapped I/O?

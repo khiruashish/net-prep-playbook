@@ -1,12 +1,14 @@
 # After independence and NEP 2020
 
-[Back to Unit 10](../10-higher-education-system.md)
+[Unit 10: Higher Education System](../10-higher-education-system.md)
 
 **Syllabus covered:** evolution of higher learning and research in post-independence India; policies.
 
+## Learn
+
 > Facts with † change. They were checked on 26 December 2026; the sources are on the [Unit 10 page](../10-higher-education-system.md).
 
-## The story in four parts
+### The story in four parts
 
 ```mermaid
 flowchart LR
@@ -15,7 +17,7 @@ flowchart LR
 
 **Start here.** In 1950 India had fewer than 30 universities. The first question was *how to build*. Then came *how to be equal*, then *how to pay and grow*, and now *how to be good and flexible*.
 
-## Commissions and policies
+### Commissions and policies
 
 | Year | Name | Chair | Main point |
 |---|---|---|---|
@@ -43,11 +45,11 @@ flowchart LR
 
 **Research bodies:** CSIR (1942), ICAR (1929), ICMR, ICSSR (1969), ICHR (1972), ICPR (1977), DST (1971), and now the **ANRF**.
 
-## NEP 2020
+### NEP 2020
 
 **Five pillars:** access, equity, quality, affordability, accountability.
 
-### School
+#### School
 
 | 5 | 3 | 3 | 4 |
 |---|---|---|---|
@@ -55,7 +57,7 @@ flowchart LR
 
 Mother tongue or local language as the medium at least up to Grade 5. Vocational experience from Grade 6.
 
-### Higher education
+#### Higher education
 
 | Aim | Detail |
 |---|---|
@@ -109,7 +111,11 @@ Medical and legal education stay outside. The idea is that one body should not m
 
 **Trow's stages:** *elite* (under 15%), *mass* (15 to 50%), *universal* (over 50%). India is in the mass stage.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. Which commission recommended the 10+2+3 pattern?
 2. What does a student get who leaves after two years under NEP 2020?
@@ -123,5 +129,101 @@ Medical and legal education stay outside. The idea is that one body should not m
 2. A **diploma**.
 3. **NAC**.
 4. The **Concurrent List**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Commissions.* Match each commission with its main field.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Radhakrishnan (1948–49) | **I** | University education |
+| **B** | Mudaliar (1952–53) | **II** | Renewal of higher education |
+| **C** | Kothari (1964–66) | **III** | All levels of education |
+| **D** | Yashpal Committee (2009) | **IV** | Secondary education |
+
+Options:
+
+- (A) A-IV, B-III, C-I, D-II
+- (B) A-I, B-IV, C-III, D-II
+- (C) A-I, B-II, C-III, D-IV
+- (D) A-IV, B-II, C-III, D-I
+
+<details><summary>Show answer</summary>
+
+**(B)** A-I, B-IV, C-III, D-II
+
+The report of the Kothari Commission is called "Education and National Development".
+
+</details>
+
+**Q2.** *Education policies.* Put the national policies in order.
+
+- **A.** National Policy on Education under Rajiv Gandhi
+- **B.** Programme of Action
+- **C.** National Education Policy with a four-year degree
+- **D.** First National Policy on Education
+
+Options:
+
+- (A) D, A, B, C
+- (B) C, A, B, D
+- (C) B, A, C, D
+- (D) A, C, B, D
+
+<details><summary>Show answer</summary>
+
+**(A)** D, A, B, C
+
+The years are 1968, 1986, 1992 and 2020.
+
+</details>
+
+**Q3.** *NEP 2020: leaving points.* Match the years of study with the award.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | 1 year | **I** | Bachelor's degree |
+| **B** | 2 years | **II** | Certificate |
+| **C** | 3 years | **III** | Diploma |
+| **D** | 4 years | **IV** | Bachelor's degree with honours or research |
+
+Options:
+
+- (A) A-II, B-III, C-IV, D-I
+- (B) A-II, B-IV, C-III, D-I
+- (C) A-II, B-III, C-I, D-IV
+- (D) A-IV, B-II, C-I, D-III
+
+<details><summary>Show answer</summary>
+
+**(C)** A-II, B-III, C-I, D-IV
+
+The Academic Bank of Credits keeps the earned credits.
+
+</details>
+
+**Q4.** *NEP 2020.* Which belong to the NEP 2020?
+
+- **A.** Multidisciplinary institutions
+- **B.** Several points of entry and exit
+- **C.** Separate streams that can never be mixed
+- **D.** The new school structure 5 + 3 + 3 + 4
+
+Options:
+
+- (A) B, C and D only
+- (B) A and B only
+- (C) B only
+- (D) A, B and D only
+
+<details><summary>Show answer</summary>
+
+**(D)** A, B and D only
+
+The policy wants to remove hard walls between arts and sciences.
 
 </details>

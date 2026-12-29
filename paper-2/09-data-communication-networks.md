@@ -1,8 +1,27 @@
-# Paper 2, Unit 9: Data Communication and Computer Networks
+# Unit 9: Data Communication and Computer Networks
 
-[Back to index](../README.md)
+[Paper 2](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions | Asked in past papers |
+|---|---|---|
+| [1. Data communication](unit-09/01-data-communication.md) | 4 | 18 |
+| [2. Networks and topologies](unit-09/02-networks-and-topologies.md) | 5 | 6 |
+| [3. Network models](unit-09/03-network-models.md) | 8 | 28 |
+| [4. Functions of the layers](unit-09/04-functions-of-the-layers.md) | 9 | 42 |
+| [5. Protocols and addressing](unit-09/05-protocols-and-addressing.md) | 11 | 59 |
+| [6. Network security](unit-09/06-network-security.md) | 9 | 28 |
+| [7. Mobile technology](unit-09/07-mobile-technology.md) | 6 | 10 |
+| [8. Cloud and Internet of Things](unit-09/08-cloud-and-internet-of-things.md) | 6 | 7 |
+
+The last column counts questions in 19 papers, December 2016 to June 2026.
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] Data communication: components, analog and digital signals, bandwidth, noise, bit rate, baud, multiplexing, switching, media, encoding
 - [ ] Computer networks: topologies, LAN, MAN, WAN, wireless, internet
@@ -16,18 +35,9 @@
 
 Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [Data communication](unit-09/01-data-communication.md)
-- [Networks, models and switching](unit-09/02-networks-and-models.md)
-- [Data link layer and LANs](unit-09/03-data-link-and-lans.md)
-- [Network and transport layers](unit-09/04-network-and-transport.md)
-- [World Wide Web and network security](unit-09/05-www-and-security.md)
-- [Mobile technology, cloud computing and IoT](unit-09/06-mobile-cloud-iot.md)
-
-### 2.1 Signals and capacity
+#### Signals and capacity
 
 **Components:** message, sender, receiver, medium, protocol. **Modes:** simplex (one way), half duplex (one at a time), full duplex (both).
 
@@ -56,7 +66,7 @@ This section is the short version for revision. For step-by-step explanations wi
 
 **Media:** twisted pair (RJ-45), coaxial, optical fibre (total internal reflection; single-mode for long distance, multimode for short), radio, microwave, infrared.
 
-### 2.2 Topologies and devices
+#### Topologies and devices
 
 Mesh of n nodes: **n(n − 1)/2** links and n − 1 ports each. Star: n links. Bus, ring, tree, hybrid.
 
@@ -67,7 +77,7 @@ Mesh of n nodes: **n(n − 1)/2** links and n − 1 ports each. Star: n links. B
 | Router | 3 | Yes | Yes |
 | Gateway | up to 7 | Converts protocols | |
 
-### 2.3 Models
+#### Models
 
 | OSI layer | Unit | Main job | Example |
 |---|---|---|---|
@@ -83,7 +93,7 @@ TCP/IP: application, transport, internet, network access (sometimes shown as fiv
 
 **Addresses:** physical (MAC, 48 bits), logical (IP), port (16 bits), application-specific (e-mail).
 
-### 2.4 Data link layer
+#### Data link layer
 
 **Framing:** byte stuffing, **bit stuffing** (HDLC flag 01111110: add 0 after five 1s).
 
@@ -112,7 +122,7 @@ a = propagation time/transmission time.
 
 **Binary exponential backoff:** after collision n choose from 0 to 2ⁿ − 1 (n capped at 10); give up after 16.
 
-### 2.5 Network layer
+#### Network layer
 
 **IPv4 classes**
 
@@ -153,7 +163,7 @@ a = propagation time/transmission time.
 
 **Traffic shaping:** *leaky bucket* gives constant output; *token bucket* permits bursts. QoS: IntServ (RSVP), DiffServ.
 
-### 2.6 Transport layer
+#### Transport layer
 
 | TCP | UDP |
 |---|---|
@@ -175,13 +185,13 @@ The sender's limit is min(congestion window, receiver window). **Silly window:**
 
 **Ports:** FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, TFTP 69, HTTP 80, POP3 110, IMAP 143, SNMP 161, HTTPS 443.
 
-### 2.7 Application layer
+#### Application layer
 
 - **DNS:** recursive or iterative; records A, AAAA, MX, CNAME, NS. Mainly UDP 53; TCP for large answers and zone transfers.
 - **HTTP** is stateless. 1.1 has persistent connections; 2 multiplexes on TCP; 3 runs on QUIC (UDP). Codes: 200 OK, 301 moved, 404 not found, 500 server error.
 - **FTP** uses two connections: control (21) and data (20 in active mode).
 
-### 2.8 Security
+#### Security
 
 **CIA:** confidentiality, integrity, availability. **Passive attack:** eavesdropping, traffic analysis. **Active:** masquerade, replay, modification, denial of service.
 
@@ -205,7 +215,7 @@ n users need **n(n − 1)/2** symmetric keys but only 2n asymmetric keys.
 - **Kerberos** gives tickets using symmetric keys. **X.509** certificates.
 - **Firewall:** packet filter, stateful, proxy. **IPSec:** AH (authentication), ESP (also encryption); transport and tunnel modes. **VPN:** private tunnel over a public network. **PGP:** e-mail security.
 
-### 2.9 Mobile technology
+#### Mobile technology
 
 | Generation | Feature |
 |---|---|
@@ -221,7 +231,7 @@ n users need **n(n − 1)/2** symmetric keys but only 2n asymmetric keys.
 
 **Mobile IP:** home agent, foreign agent, care-of address, tunnelling; *triangular routing*. **MANET:** no fixed infrastructure. Routing: proactive (DSDV), reactive (AODV, DSR). **Hidden terminal** is eased by RTS/CTS.
 
-### 2.10 Cloud and IoT
+#### Cloud and IoT
 
 **NIST characteristics:** on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.
 
@@ -235,7 +245,7 @@ n users need **n(n − 1)/2** symmetric keys but only 2n asymmetric keys.
 
 **IoT layers:** perception (sensors), network, application (sometimes middleware). **Protocols:** MQTT (publish-subscribe, on TCP), CoAP (REST-like, on UDP), ZigBee (802.15.4), LoRaWAN, BLE, RFID, 6LoWPAN.
 
-### 2.11 Further topics named in the official syllabus
+#### Further topics named in the official syllabus
 
 **Performance words:** *bandwidth* is capacity, *throughput* is what is actually delivered, *latency* = transmission + propagation + queuing + processing time, *jitter* is variation in delay.
 
@@ -285,14 +295,14 @@ n users need **n(n − 1)/2** symmetric keys but only 2n asymmetric keys.
 
 **Cloud terms:** *virtual server* (a VM), **storage** types: object (S3), block (disk of a VM), file; *database as a service*. **SLA:** agreed uptime, support and penalties. *Example:* 99.9% a month (30 days) allows about 43,200 × 0.001 = **43.2 minutes** of downtime. *Resource management:* scheduling, load balancing, auto-scaling (vertical = bigger machine, horizontal = more machines).
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | Flow control | Congestion control |
 |---|---|
 | Protects the receiver | Protects the network |
 | Receiver window | Congestion window |
 
-## 4. Formulas
+### Formulas
 
 | Quantity | Formula |
 |---|---|
@@ -305,7 +315,7 @@ n users need **n(n − 1)/2** symmetric keys but only 2n asymmetric keys.
 | CSMA/CD minimum frame | 2 × propagation time × bandwidth |
 | PCM bit rate | 2 f_max × bits per sample |
 
-## 5. Solved examples
+### Solved examples
 
 **1. Nyquist.** B = 3 kHz, 4 levels: 2 × 3000 × 2 = **12 kbps**.
 
@@ -327,7 +337,7 @@ n users need **n(n − 1)/2** symmetric keys but only 2n asymmetric keys.
 
 **10. Slow start.** Window 1, ssthresh 8: after RTTs 1, 2, 4, 8, 9, 10. The sixth value is **10**.
 
-## 6. Common traps
+### Common traps
 
 - 1 Kbps in networks is 1000 bps; 1 KB in memory is usually 1024 bytes.
 - Convert dB to a ratio before Shannon.
@@ -336,12 +346,12 @@ n users need **n(n − 1)/2** symmetric keys but only 2n asymmetric keys.
 - HTTP runs on TCP in versions 1 and 2 but on QUIC/UDP in 3.
 - Fragment offset is in 8-byte units.
 
-## 7. Memory aids
+### Memory aids
 
 - OSI down: **A**ll **P**eople **S**eem **T**o **N**eed **D**ata **P**rocessing.
 - GBN: 2ᵏ − 1; SR: half of 2ᵏ.
 
-## 8. Quick revision
+### Quick revision
 
 - Mesh: n(n − 1)/2 links.
 - Slotted ALOHA doubles pure ALOHA.
@@ -351,11 +361,9 @@ n users need **n(n − 1)/2** symmetric keys but only 2n asymmetric keys.
 - Timeout: window to 1. Three duplicate ACKs (Reno): to half.
 - IaaS, PaaS, SaaS: user manages less and less.
 
-## 9. Practice MCQs
+## Unit test
 
-More practice: [Q81 to Q90 on newer topics](../practice/paper-2-newer-topics.md).
-
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** A noiseless channel of bandwidth 4 kHz uses 8 signal levels. The maximum bit rate is
 
@@ -540,7 +548,7 @@ III. TCP flow control protects routers from overload.
 - (C) 15
 - (D) 16
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

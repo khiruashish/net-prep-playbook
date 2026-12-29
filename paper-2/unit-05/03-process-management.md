@@ -1,0 +1,530 @@
+# Process management
+
+[Unit 5: System Software and Operating System](../05-system-software-operating-system.md)
+
+*A running program and its life: scheduling, communication, synchronisation, critical section, semaphores*
+
+**Exam weight:** 28 questions in 17 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+A **program** is a recipe on paper. A **process** is the cooking itself: the program running now, with its data.
+
+**States:** new → **ready** (waiting for the CPU) → **running** → **waiting** (for input or disk) → ready again → terminated.
+
+The **PCB** (process control block) is its record: ID, state, program counter, registers, memory details. A **context switch** saves one PCB and loads another. No useful work is done during it.
+
+**Communication:** **shared memory** (fast, both read one area) or **message passing** (send and receive, simpler across machines).
+
+**Synchronisation.** If two processes change the same data together, the result may be wrong. This is a **race condition**. The code that touches shared data is the **critical section**. A solution needs: **mutual exclusion** (one at a time), **progress** (no needless blocking) and **bounded waiting** (nobody waits forever).
+
+**Semaphore:** a counter with two actions. **wait (P)** reduces it and may block. **signal (V)** increases it and may wake someone. A **binary semaphore** is 0 or 1. A **counting semaphore** guards several copies.
+
+**Worked example.** Semaphore S = 7. After 10 P and 4 V actions: 7 − 10 + 4 = 1.
+
+**Famous problems:** producer-consumer (bounded buffer), readers-writers, dining philosophers, sleeping barber. A **monitor** is a safer, built-in way to protect shared data.
+
+**Peterson's solution** works for two processes, using a flag for each and one turn variable.
+
+**Exam tip.** For a bounded buffer of size n: mutex = 1, empty = n, full = 0.
+
+**Quick check.** A process finishes reading from disk. Which state does it go to?
+
+<details>
+<summary>Show the answer</summary>
+
+Ready, not running.
+
+</details>
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q74; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q52, Q70; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q5.
+
+### Process states, with a picture
+
+```mermaid
+stateDiagram-v2
+  [*] --> New
+  New --> Ready: admitted
+  Ready --> Running: chosen by the scheduler
+  Running --> Ready: time up
+  Running --> Waiting: needs input or disk
+  Waiting --> Ready: input arrived
+  Running --> [*]: finished
+```
+
+A process cannot go straight from waiting to running, or from ready to waiting.
+
+**Schedulers:** **long-term** (which jobs enter memory), **short-term** (which gets the CPU; runs very often), **medium-term** (swaps out and in).
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q75; [June 2025](../../previous-papers/sessions/june-2025.md) Q2.
+
+### Creating processes
+
+```c
+int pid = fork();
+if (pid == 0) printf("child");
+else { wait(NULL); printf("parent"); }   // prints childparent
+```
+
+After fork there are two processes, each with its own copy of the variables. If one changes x, the other does not see it. Actual copying is delayed until a write (**copy-on-write**).
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q76; [November 2020](../../previous-papers/sessions/november-2020.md) Q84; [November 2021](../../previous-papers/sessions/november-2021.md) Q74.
+
+### Interprocess communication
+
+| | Shared memory | Message passing |
+|---|---|---|
+| Speed | Fast after setup | Slower; the kernel helps each time |
+| Clash handling | You must do it | Done for you |
+| Across machines | No | Yes |
+
+**Direct:** send to a named process. **Indirect:** through a mailbox. **Blocking (synchronous):** wait until done. **Non-blocking:** go on.
+
+**Client-server:** **pipes** (parent and child on one machine), **sockets** (IP address + port), **remote procedure calls**.
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q29; [June 2026](../../previous-papers/sessions/june-2026.md) Q97.
+
+### Race condition, worked
+
+count = 5. One process adds 1, another subtracts 1. Each does: read, change, write.
+
+1. P reads 5. Q reads 5.
+2. P writes 6.
+3. Q writes 4.
+
+The right answer is 5, but we got **4**. In another order we would get 6. So the three steps must run without interruption.
+
+### Peterson's solution, line by line
+
+```text
+flag[i] = true          / I want to enter
+turn = j                / but you go first
+while (flag[j] and turn == j) wait
+   ... critical section ...
+flag[i] = false
+```
+
+It works for two processes. If both want to enter, turn has only one value, so exactly one waits. It gives all three: mutual exclusion, progress and bounded waiting. Modern CPUs may reorder memory steps, so real systems use hardware help such as **test-and-set** or **compare-and-swap**.
+
+### Semaphores and the classic problems
+
+```text
+Producer                 Consumer
+wait(empty)              wait(full)
+wait(mutex)              wait(mutex)
+  add an item              take an item
+signal(mutex)            signal(mutex)
+signal(full)             signal(empty)
+```
+
+Swapping the first two waits can cause deadlock: the producer holds mutex and waits for space that the consumer can never make.
+
+- **Readers-writers:** many may read together, but a writer must be alone.
+- **Dining philosophers:** five people, five forks, each needs two. If all take the left fork, all starve. Fixes: allow only four at the table, or make one take the right fork first.
+
+**Busy waiting (spinlock)** keeps checking. It is fine for very short waits on multicore systems.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q69; [June 2023](../../previous-papers/sessions/june-2023.md) Q54; [December 2023](../../previous-papers/sessions/december-2023.md) Q53; [June 2025](../../previous-papers/sessions/june-2025.md) Q58.
+
+### Counting with semaphores, more cases
+
+Value after = start − (number of P) + (number of V). A negative value −k means k processes are waiting (in the blocking version).
+
+**Worked example.** Start 1, three P and two V: 1 − 3 + 2 = 0.
+
+**Worked example.** Start 10, then 12 P and x V, final 7: 10 − 12 + x = 7, so x = 9.
+
+P and V must be **atomic**. The **dispatcher** hands the CPU to the process that the short-term scheduler has chosen; the time it takes is the **dispatch latency**.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q36; [November 2017](../../previous-papers/november-2017-paper-2.md) Q39, Q40; [July 2018](../../previous-papers/july-2018-paper-2.md) Q51, Q60; [June 2019](../../previous-papers/sessions/june-2019.md) Q46; [December 2019](../../previous-papers/sessions/december-2019.md) Q24; [June 2023](../../previous-papers/sessions/june-2023.md) Q58.
+
+### What a PCB holds, and the four schedulers
+
+**In the PCB:** process ID, state, program counter, CPU registers, scheduling facts, memory facts (page tables), open files, accounting. **Not** in it: the program's code and data themselves.
+
+| Scheduler | Does |
+|---|---|
+| Long-term (job) | Lets jobs into the ready queue; controls how many are in memory |
+| Medium-term | Swaps processes out and in |
+| Short-term (CPU) | Chooses the next to run |
+| I/O | Orders the device requests |
+
+**Monitor:** a module in which only one process can be active at a time. **Critical region:** a language form of the same idea.
+
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q75; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q85.
+
+### Parts of a process; when a parent ends
+
+| Part | Holds |
+|---|---|
+| Text | Program code |
+| Data | Global variables |
+| Heap | Memory asked for while running (malloc, new) |
+| Stack | Function calls, local variables |
+
+**Cascading termination:** some systems end all children when the parent ends. In Linux an orphan is given to another process instead.
+
+**clone()** in Linux makes a task and lets you choose what is shared: memory, files, signals. **fork()** shares the least.
+
+**n forks in a row** make 2ⁿ processes. Example: Three forks and then one print: 8 lines.
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q84; [September 2022](../../previous-papers/sessions/september-2022.md) Q22; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q18; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q17.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Process
+
+**Start here.** A program is a recipe on paper. A *process* is the cooking: ingredients, tools, and the step you are at.
+
+| Memory part | Holds |
+|---|---|
+| Text | Code |
+| Data | Global and static variables |
+| Heap | `malloc`, `new`; grows up |
+| Stack | Calls and local variables; grows down |
+
+```mermaid
+stateDiagram-v2
+  New --> Ready: admitted
+  Ready --> Running: dispatched
+  Running --> Ready: time is up
+  Running --> Waiting: asks for I/O
+  Waiting --> Ready: I/O done
+  Running --> Terminated: exit
+```
+
+A waiting process goes to **ready**, never directly to running.
+
+The **process control block** (PCB) keeps the state, program counter, registers, memory limits and open files. A **context switch** saves one PCB and loads another. It is pure overhead.
+
+| Scheduler | Chooses | Runs |
+|---|---|---|
+| Long-term | Which jobs enter memory | Rarely |
+| Medium-term | Which to swap out | Sometimes |
+| Short-term | Who gets the CPU next | Very often |
+
+#### fork
+
+`fork()` makes a copy. It returns **0 in the child** and the child's number in the parent.
+
+n calls in a row give **2ⁿ** processes. For `fork(); fork(); fork(); printf("x");`, x is printed **8** times.
+
+**Worked example.** `if (fork() && fork()) printf("x");` The parent's first call is non-zero, so it calls again. Only the original parent sees two non-zero values, so x is printed **once**; there are 3 processes.
+
+**Zombie:** has ended, but the parent has not called `wait`. **Orphan:** the parent ended first; init adopts it.
+
+### Interprocess communication
+
+| | Shared memory | Message passing |
+|---|---|---|
+| Speed | Fast after set-up | A system call each time |
+| Synchronisation | Your job | Done by the kernel |
+| Across machines | No | Yes |
+
+**Client-server:** sockets (IP address + port), remote procedure calls (a *stub* packs the parameters), pipes. An ordinary pipe is one-way and joins related processes; a *named* pipe joins any.
+
+### The critical-section problem
+
+**Start here.** Two people take money from one account at the same time. `count++` is really three steps: read, add, write. If they mix, one update is lost. This is a **race condition**.
+
+With count = 5, one ++ and one −− can leave 4, 5 or 6.
+
+**A correct solution needs**
+
+1. **Mutual exclusion:** at most one inside.
+2. **Progress:** if nobody is inside, the choice is not blocked by those who do not want to enter.
+3. **Bounded waiting:** nobody waits for ever.
+
+#### Peterson's solution (two processes)
+
+```c
+flag[i] = true;          // I want to enter
+turn = j;                // but you may go first
+while (flag[j] && turn == j) ;   // wait
+/* critical section */
+flag[i] = false;
+```
+
+`turn` can hold only one value, so both cannot pass. All three conditions hold. Strict alternation with only `turn` fails **progress**; only `flag` can **deadlock**. On modern CPUs it also needs memory barriers.
+
+**Hardware help:** test-and-set, compare-and-swap. A simple test-and-set lock does not give bounded waiting.
+
+### Semaphores
+
+A semaphore is an integer with two *atomic* operations.
+
+- **wait (P):** subtract 1; if the result is negative, sleep.
+- **signal (V):** add 1; if someone sleeps, wake one.
+
+With this definition a value of −3 means **3 processes are waiting**.
+
+| Use | Start value |
+|---|---|
+| Mutual exclusion | 1 |
+| Counting n resources | n |
+| Order: B after A | 0 |
+
+**Exam pattern.** S = 7, then 20 waits and 15 signals: 7 − 20 + 15 = **2**.
+
+#### Producer and consumer
+
+mutex = 1, empty = n, full = 0
+
+| Producer | Consumer |
+|---|---|
+| wait(empty) | wait(full) |
+| wait(mutex) | wait(mutex) |
+| add an item | remove an item |
+| signal(mutex) | signal(mutex) |
+| signal(full) | signal(empty) |
+
+**Trap.** If the first two waits are exchanged, a producer may hold mutex while the buffer is full: **deadlock**. The order of the signals does not matter for safety.
+
+#### Other classic problems
+
+- **Readers-writers:** many readers *or* one writer. The first version can starve writers.
+- **Dining philosophers:** five people, five forks. If all take the left fork, deadlock. Cures: allow only four to sit, take both forks at once, or let one person take the right fork first.
+
+**Monitor:** a class in which only one thread at a time can be active, with *condition variables* (wait, signal). Java's `synchronized`, `wait` and `notify` follow it.
+
+| | Semaphore signal | Condition signal |
+|---|---|---|
+| Nobody waiting | Remembered (+1) | **Lost** |
+
+**Expert note.** A **spinlock** wastes CPU, but is good for very short waits on a multicore. **Priority inversion:** a low-priority thread holds a lock that a high one needs, while a medium one runs. *Priority inheritance* cures it.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. How many *new* processes do four fork() calls in a row create?
+2. S starts at 3. After 5 waits, how many processes are blocked?
+3. A solution lets P0 and P1 enter only in strict turns. Which condition fails?
+
+<details>
+<summary>Show answers</summary>
+
+1. **15**.
+2. **2**.
+3. **Progress**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Counting semaphore.* A semaphore starts at 6. Then 14 wait and 11 signal operations are done. What is its value?
+
+- (A) 3
+- (B) 5
+- (C) 31
+- (D) 1
+
+<details><summary>Show answer</summary>
+
+**(A)** 3
+
+6 − 14 + 11 = 3.
+
+</details>
+
+**Q2.** *Waiting processes.* A semaphore has the value −4. What does this mean, if negative values are allowed?
+
+- (A) 4 places are free
+- (B) 4 processes are inside
+- (C) An error has happened
+- (D) 4 processes are waiting
+
+<details><summary>Show answer</summary>
+
+**(D)** 4 processes are waiting
+
+The size of a negative value is the number of processes in the queue.
+
+</details>
+
+**Q3.** *Child processes.* What does this program print?
+
+```c
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/wait.h>
+int main(void) {
+    int x = 5;
+    if (fork() == 0) { x = x + 3; return 0; }
+    wait(0);
+    printf("%d", x);
+    return 0;
+}
+```
+
+- (A) 8
+- (B) 13
+- (C) 5
+- (D) 58
+
+<details><summary>Show answer</summary>
+
+**(C)** 5
+
+The child has its own copy of x. Its change does not reach the parent.
+
+</details>
+
+**Q4.** *Life of a process.* Put the states in the order of a process that waits once for the disk.
+
+- **A.** New
+- **B.** Waiting
+- **C.** Running
+- **D.** Ready
+
+Options:
+
+- (A) B, D, A, C
+- (B) C, A, D, B
+- (C) A, D, C, B
+- (D) D, C, A, B
+
+<details><summary>Show answer</summary>
+
+**(C)** A, D, C, B
+
+After waiting it goes back to ready, not directly to running.
+
+</details>
+
+**Q5.** *Schedulers.* Match each scheduler with its job.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Long-term | **I** | Swaps processes out and in again |
+| **B** | Medium-term | **II** | Lets jobs into memory |
+| **C** | Short-term | **III** | Gives the CPU to a ready process |
+| **D** | Dispatcher | **IV** | Does the actual switch |
+
+Options:
+
+- (A) A-IV, B-I, C-II, D-III
+- (B) A-II, B-I, C-IV, D-III
+- (C) A-IV, B-I, C-III, D-II
+- (D) A-II, B-I, C-III, D-IV
+
+<details><summary>Show answer</summary>
+
+**(D)** A-II, B-I, C-III, D-IV
+
+The short-term scheduler works most often, so it must be quick.
+
+</details>
+
+**Q6.** *Ways to talk.* Match each way of communication with its fact.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Shared memory | **I** | Quickest, but needs synchronisation |
+| **B** | Pipe | **II** | A short notice, such as "stop" |
+| **C** | Message queue | **III** | One-way stream between related processes |
+| **D** | Signal | **IV** | Messages wait until they are read |
+
+Options:
+
+- (A) A-I, B-III, C-IV, D-II
+- (B) A-IV, B-III, C-I, D-II
+- (C) A-IV, B-III, C-II, D-I
+- (D) A-II, B-III, C-I, D-IV
+
+<details><summary>Show answer</summary>
+
+**(A)** A-I, B-III, C-IV, D-II
+
+Shared memory is quick because the kernel helps only at the start.
+
+</details>
+
+**Q7.** *Busy waiting.* Which statements are true?
+
+- **A.** A spinlock keeps testing in a loop
+- **B.** A spinlock is useful when the wait is very short
+- **C.** A spinlock is a good choice on a machine with one CPU
+- **D.** A blocked process uses no CPU time
+
+Options:
+
+- (A) B and D only
+- (B) A, B and D only
+- (C) B only
+- (D) B, C and D only
+
+<details><summary>Show answer</summary>
+
+**(B)** A, B and D only
+
+With one CPU the waiting loop only keeps the owner of the lock from running.
+
+</details>
+
+**Q8.** *Context switch.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** Very frequent context switches make a system slower.
+- **Reason R:** The PCB stores the program counter of a process.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(B)** Both A and R are true, but R does not explain A
+
+Both are true. The reason for A is that no user work is done during a switch, and the caches have to be filled again.
+
+</details>
+
+## Past papers
+
+23 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2026](../../previous-papers/sessions/june-2026.md) | 97 |
+| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 85 |
+| [June 2025](../../previous-papers/sessions/june-2025.md) | 2, 58 |
+| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 5, 75 |
+| [December 2023](../../previous-papers/sessions/december-2023.md) | 53 |
+| [June 2023](../../previous-papers/sessions/june-2023.md) | 54, 58 |
+| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 17, 52, 70 |
+| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 18 |
+| [September 2022](../../previous-papers/sessions/september-2022.md) | 22 |
+| [November 2021](../../previous-papers/sessions/november-2021.md) | 74 |
+| [November 2020](../../previous-papers/sessions/november-2020.md) | 84 |
+| [December 2019](../../previous-papers/sessions/december-2019.md) | 24, 29 |
+| [June 2019](../../previous-papers/sessions/june-2019.md) | 46 |
+| [December 2018](../../previous-papers/sessions/december-2018.md) | 69, 74, 75, 76 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q36: Semaphore 1; three waits, two signals.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q39: Who hands the CPU to the chosen process?
+- Q40: Two atomic semaphore operations.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q51: Semaphore 10, then 12 P and x V, final value 7.
+- Q60: Where does (forced) context switching never happen?

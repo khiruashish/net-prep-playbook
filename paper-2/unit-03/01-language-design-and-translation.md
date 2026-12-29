@@ -1,0 +1,306 @@
+# Language design and translation
+
+[Unit 3: Programming Languages and Computer Graphics](../03-programming-languages-graphics.md)
+
+*How languages are designed and turned into machine steps: models, binding, virtual computers*
+
+**Exam weight:** 2 questions in 2 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+A **program** is a set of instructions. People write it in a **high-level language** such as C or Java. The machine understands only 0s and 1s, so it must be translated.
+
+- A **compiler** translates the whole program first, then you run it. Like translating a full book.
+- An **interpreter** translates and runs line by line. Like a live translator.
+
+**Language styles (paradigms):**
+
+- **Imperative / procedural:** give steps in order (C).
+- **Object-oriented:** objects with data and actions (C++, Java).
+- **Functional:** build answers from functions (Lisp, Haskell).
+- **Logic:** state facts and rules, then ask questions (Prolog).
+
+**Syntax** is the grammar of the language. **Semantics** is the meaning. "The chair ate Monday" has correct syntax and no sensible meaning.
+
+**Binding** means fixing a property, such as a variable's type or address. **Static binding** happens before running. **Dynamic binding** happens while running.
+
+A **virtual computer** is a machine imagined in software. Java programs run on the Java Virtual Machine, so the same program runs on many systems.
+
+Good languages are clear, consistent, easy to read, reliable, portable and cheap to use.
+
+**Worked example.** Find the binding times for "int x = 5" as a local variable in C: the type int is bound at compile time. The memory address of a local x is bound at run time, when the function starts.
+
+**Exam tip.** Early binding is usually faster. Late binding is more flexible.
+
+**Quick check.** Which shows errors one line at a time as it runs?
+
+<details>
+<summary>Show the answer</summary>
+
+An interpreter.
+
+</details>
+
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q5.
+
+### Language models and programming environments
+
+A **programming environment** is the set of tools you work with: editor, compiler, debugger, library. An **IDE** puts them together, such as Eclipse or VS Code.
+
+**A good language has:** clarity, **orthogonality** (features combine freely without special exceptions), support for abstraction, easy checking, portability and low cost of use.
+
+### Binding times
+
+A **binding** joins a name to a property. Its time matters.
+
+| Time | Example |
+|---|---|
+| Language design | + means addition |
+| Language implementation | How many bytes an int has |
+| Compile | x is an int |
+| Link | Which code printf refers to |
+| Load | Address of a global variable |
+| Run | Value of x; address of a local variable |
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q9.
+
+### Syntax: BNF and EBNF
+
+Grammar is written in **BNF** (Backus-Naur form). ::= means "is made of".
+
+```text
+<digit>  ::= 0 | 1 | 2 | ... | 9
+<number> ::= <digit> | <digit> <number>
+```
+
+**EBNF** adds { } for repeat and [ ] for optional: number = digit { digit }. **Syntax diagrams** show the same with arrows.
+
+**Regular grammars** describe words (tokens). **Context-free grammars** describe sentences (statements).
+
+### Stages in translation
+
+```mermaid
+flowchart LR
+  S[Source code] --> L[Lexical: words] --> P[Syntax: structure] --> M[Semantic: meaning] --> O[Optimise] --> C[Generate code] --> K[Link and load]
+```
+
+The first three are the **analysis** (front end). The rest are the **synthesis** (back end). See [lexical and syntax analysis](../unit-08/06-lexical-and-syntax-analysis.md).
+
+### Formal translation models
+
+Theory gives each stage a machine: a **finite automaton** for words, a **pushdown automaton** for grammar, and **attribute grammars** for meaning.
+
+**Three ways to define meaning (semantics):**
+
+- **Operational:** show what a simple machine would do.
+- **Denotational:** treat the program as a mathematical function.
+- **Axiomatic:** use logic. {P} S {Q} means: if P is true before S, then Q is true after it (**Hoare logic**).
+
+**Worked example.** {x = 5} x := x + 1 {x = 6}. This is true, so the statement is correct for this purpose.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Paradigms
+
+**Start here.** A paradigm is a way of thinking about a program. For "sum of the even numbers":
+
+| Paradigm | You describe | Languages |
+|---|---|---|
+| Imperative | Steps that change memory | C, Pascal |
+| Object-oriented | Objects that exchange messages | Java, C++, Smalltalk |
+| Functional | Functions without side effects | Haskell, Lisp, ML |
+| Logic | Facts and rules; the system searches | Prolog |
+
+Java streams are functional in style: `list.stream().filter(x -> x % 2 == 0).mapToInt(x -> x).sum()`.
+
+**A good language** is clear, orthogonal (features combine freely), natural for its use, easy to verify, portable and cheap to use.
+
+**Environment:** editor, compiler, debugger, libraries. Separate compilation needs *interfaces*, such as C header files.
+
+### Virtual computers and binding
+
+**Start here.** A *virtual computer* is a machine made by software. The JVM is one: the program sees its bytecode instructions, not the real processor.
+
+```mermaid
+flowchart BT
+  H[Hardware] --> OS[Operating system] --> J[JVM] --> S[Spring application] --> U[Your business rules]
+```
+
+**Binding** = fixing a property of a name.
+
+| Binding time | Example |
+|---|---|
+| Language definition | `+` means addition |
+| Language implementation | Size of `int` in C |
+| Compile time | Type of a variable in Java |
+| Link time | Address of a library function |
+| Load time | Address of a C global variable |
+| Run time | Value of a variable; which overridden method runs |
+
+**Early binding** = faster and safer. **Late binding** = more flexible.
+
+### Syntax and translation
+
+*Syntax* is the form; *semantics* is the meaning. Syntax is written in **BNF**:
+
+```text
+<expr> ::= <expr> + <term> | <term>
+<term> ::= <term> * <factor> | <factor>
+<factor> ::= ( <expr> ) | id
+```
+
+Here `*` is deeper in the grammar, so it binds **more strongly**. Left recursion makes `+` **left-associative**. EBNF adds { } for repetition and [ ] for optional parts.
+
+```mermaid
+flowchart LR
+  A[Source] --> B[Lexical] --> C[Syntax] --> D[Semantic] --> E[Optimise] --> F[Generate code] --> G[Link and load]
+  B -.- S[(Symbol table)]
+  C -.- S
+  D -.- S
+  F -.- S
+```
+
+**Formal transition models:** finite automata recognise *tokens*; pushdown automata recognise *nested structure*. See Unit 8.
+
+**Describing meaning:** *operational* (steps on a machine), *denotational* (mathematical functions), *axiomatic* (logic: {P} S {Q}). *Example:* the weakest precondition of `x = x + 1` for x > 5 is **x > 4**.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. When is the size of `int` in C fixed?
+2. Which paradigm is Prolog?
+
+<details>
+<summary>Show answers</summary>
+
+1. **Language implementation time**.
+2. **Logic**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Paradigms.* Match each paradigm with a language.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Imperative | **I** | Haskell |
+| **B** | Object-oriented | **II** | Prolog |
+| **C** | Functional | **III** | C |
+| **D** | Logic | **IV** | Smalltalk |
+
+Options:
+
+- (A) A-III, B-I, C-IV, D-II
+- (B) A-III, B-IV, C-I, D-II
+- (C) A-IV, B-II, C-I, D-III
+- (D) A-II, B-IV, C-I, D-III
+
+<details><summary>Show answer</summary>
+
+**(B)** A-III, B-IV, C-I, D-II
+
+Many modern languages, such as Python, mix several paradigms.
+
+</details>
+
+**Q2.** *Binding times.* Order these from early to late binding.
+
+- **A.** Value of a variable while running
+- **B.** Type of a C variable at compile time
+- **C.** Meaning of + is fixed when the language is designed
+- **D.** Address of a library function at link time
+
+Options:
+
+- (A) C, B, D, A
+- (B) A, C, D, B
+- (C) A, B, D, C
+- (D) C, D, A, B
+
+<details><summary>Show answer</summary>
+
+**(A)** C, B, D, A
+
+Early binding is quick. Late binding is flexible.
+
+</details>
+
+**Q3.** *BNF.* ⟨n⟩ ::= ⟨d⟩ ∣ ⟨n⟩⟨d⟩ and ⟨d⟩ ::= 0 ∣ 1. What does ⟨n⟩ describe?
+
+- (A) All binary words, including the empty one
+- (B) Only 0 and 1
+- (C) Only words of even length
+- (D) All binary words with at least one digit
+
+<details><summary>Show answer</summary>
+
+**(D)** All binary words with at least one digit
+
+The rule can be repeated, but it always starts with one digit.
+
+</details>
+
+**Q4.** *Interpreter.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** An interpreter is handy for trying out a program.
+- **Reason R:** An interpreted program is usually faster than a compiled one.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(C)** A is true, but R is false
+
+It starts at once, but it translates again while running, so it is usually slower.
+
+</details>
+
+**Q5.** *Syntax and associativity.* A grammar has the rule `<exp> ::= <num> - <exp> | <num>`. The value it gives to 8 - 3 - 2 is
+
+- (A) 1
+- (B) 7
+- (C) 9
+- (D) 3
+
+<details><summary>Show answer</summary>
+
+**(B)** The rule is right-recursive, so − is right-associative: 8 − (3 − 2) = 7. Left recursion would give 3.
+
+</details>
+
+**Q6.** *Semantics.* The notation {P} S {Q}, with a precondition and a postcondition, belongs to
+
+- (A) Operational semantics
+- (B) Lexical analysis
+- (C) Axiomatic semantics
+- (D) Denotational semantics
+
+<details><summary>Show answer</summary>
+
+**(C)** It is a Hoare triple. Operational semantics describes execution on a machine, and denotational semantics maps programs to mathematical functions.
+
+</details>
+
+## Past papers
+
+2 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 9 |
+| [November 2021](../../previous-papers/sessions/november-2021.md) | 5 |

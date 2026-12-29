@@ -1,10 +1,12 @@
 # Syllogism, mood, figure and Venn diagrams
 
-[Back to Unit 6](../06-logical-reasoning.md)
+[Unit 6: Logical Reasoning](../06-logical-reasoning.md)
 
 **Syllabus covered:** mood and figure; Venn diagram: simple and multiple use for establishing the validity of arguments.
 
-## The syllogism
+## Learn
+
+### The syllogism
 
 **Start here.** Two sentences share a middle word. The middle word is a bridge: it joins the other two and then disappears.
 
@@ -38,7 +40,7 @@ There are 4³ = 64 moods × 4 figures = **256** forms. **15** are valid without 
 
 EIO is valid in all four figures. Only figure 1 can prove an A conclusion.
 
-## The rules
+### The rules
 
 | Rule | Fallacy if broken |
 |---|---|
@@ -57,7 +59,7 @@ EIO is valid in all four figures. Only figure 1 can prove an A conclusion.
 2. *All poets are dreamers. No engineers are poets. So no engineers are dreamers.* "Dreamers" is distributed in the conclusion (E) but not in the premise (predicate of A). **Illicit major.**
 3. *Light comes from the sun. Feathers are light. So feathers come from the sun.* "Light" has two meanings. **Four terms.**
 
-## Venn diagrams
+### Venn diagrams
 
 **Start here.** Draw one circle for each class. **Shade** what is empty. Put **×** where something exists. Then look: is the conclusion already there?
 
@@ -68,7 +70,7 @@ EIO is valid in all four figures. Only figure 1 can prove an A conclusion.
 | I: Some S are P | × in the overlap |
 | O: Some S are not P | × in S outside P |
 
-### Method for three circles
+#### Method for three circles
 
 ```mermaid
 flowchart LR
@@ -85,7 +87,7 @@ flowchart LR
 
 **Right, invalid.** All P are M; some S are M. The × belongs in S ∩ M, but it may be inside or outside P, so it stands on the line. "Some S are P" cannot be seen.
 
-### Exam-style conclusions
+#### Exam-style conclusions
 
 *Statements:* All pens are books. Some books are red.
 
@@ -97,13 +99,17 @@ I does not follow: the red books may be other books. II follows by conversion. *
 
 **Possibility questions.** "All pens may be red" is *possible* if no statement forbids it.
 
-## Counting with Venn diagrams
+### Counting with Venn diagrams
 
-In a class of 60: 35 read English, 30 read Hindi, 12 read both. At least one: 35 + 30 − 12 = **53**. None: **7**. Only English: **23**. More in [Counting](../../paper-2/unit-01/03-counting-induction-probability.md).
+In a class of 60: 35 read English, 30 read Hindi, 12 read both. At least one: 35 + 30 − 12 = **53**. None: **7**. Only English: **23**. More in [Counting](../../paper-2/unit-01/03-counting-and-induction.md).
 
 **Expert note: other arguments.** A **sorites** is a chain of syllogisms with the middle conclusions left out. An **enthymeme** has one part unsaid: "He is a politician, so he can speak well" hides "All politicians can speak well". A **dilemma**: "If I speak, they are angry; if I am silent, they are angry; I speak or am silent; so they are angry." It can be answered by *going between the horns* (a third choice) or *taking it by the horns* (denying an if-part).
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. M is the subject of both premises. Which figure is it?
 2. No A are B. Some C are A. What follows?
@@ -117,5 +123,81 @@ In a class of 60: 35 read English, 30 read Hindi, 12 read both. At least one: 35
 2. **Some C are not B** (EIO).
 3. **No**.
 4. **No**: undistributed middle.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Conclusion.* No birds are mammals. All sparrows are birds. What follows?
+
+- (A) All mammals are birds
+- (B) No sparrows are mammals
+- (C) Nothing follows
+- (D) Some sparrows are mammals
+
+<details><summary>Show answer</summary>
+
+**(B)** No sparrows are mammals
+
+This is the valid form EAE of the first figure.
+
+</details>
+
+**Q2.** *Rules of the syllogism.* Which are true?
+
+- **A.** The middle term must be distributed at least once
+- **B.** Two negative premises give no conclusion
+- **C.** Two particular premises can give a valid conclusion
+- **D.** If one premise is negative, the conclusion is negative
+
+Options:
+
+- (A) A only
+- (B) A and B only
+- (C) A, B and D only
+- (D) All of them
+
+<details><summary>Show answer</summary>
+
+**(C)** A, B and D only
+
+From "some … some" nothing certain follows.
+
+</details>
+
+**Q3.** *Venn.* Of 80 students, 50 play cricket, 40 play football and 20 play both. How many play neither?
+
+- (A) 20
+- (B) 0
+- (C) 30
+- (D) 10
+
+<details><summary>Show answer</summary>
+
+**(D)** 10
+
+50 + 40 − 20 = 70 play at least one game. 80 − 70 = 10.
+
+</details>
+
+**Q4.** *Middle term.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** The middle term appears in both premises.
+- **Reason R:** The middle term does not appear in the conclusion.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(B)** Both A and R are true, but R does not explain A
+
+Both are true. The reason for A is that the middle term has to link the other two terms.
 
 </details>

@@ -1,0 +1,319 @@
+# Configuration management
+
+[Unit 6: Software Engineering](../06-software-engineering.md)
+
+*Tracking every change: versions, change control, audits, maintenance*
+
+**Exam weight:** 18 questions in 11 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+Software changes all the time. **Software configuration management (SCM)** keeps the changes under control, so that nobody loses work and any old version can be brought back.
+
+- **Configuration item:** anything we track: code, documents, tests.
+- **Baseline:** an approved version. After that, changes need permission.
+- **Version control:** stores every version. **Git** is the common tool. A **branch** is a separate line of work, and **merge** joins it back.
+- **Change control:** request → study the effect → a **change control board (CCB)** decides → make the change → check → release.
+- **Audit:** checks that the approved change was really made. **Status report:** what happened, who did it, when.
+
+**Check-out** takes a copy to work on. **Check-in** puts it back. Locking or merging stops two people overwriting each other.
+
+**Maintenance** is work after delivery, and often costs more than building:
+
+- **Corrective:** fix bugs.
+- **Adaptive:** fit a new system or law.
+- **Perfective:** add or improve features. Usually the largest share.
+- **Preventive:** tidy up to avoid future trouble.
+
+**Re-engineering** rebuilds old software. **Reverse engineering** recovers the design from the code. **Refactoring** improves the inside without changing what it does.
+
+**Worked example.** Tax rules change, so the billing program is updated. That is adaptive maintenance. Fixing a wrong total is corrective.
+
+**Exam tip.** A **version** differs in function; a **release** is a version given to customers.
+
+**Quick check.** Moving an app from Windows 10 to Windows 11 is which maintenance?
+
+<details>
+<summary>Show the answer</summary>
+
+Adaptive.
+
+</details>
+
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q70.
+
+### Change control, step by step
+
+```mermaid
+flowchart LR
+  A[Change request] --> B[Study: cost, risk, effect] --> C{CCB decides}
+  C -->|No| D[Tell the person]
+  C -->|Yes| E[Check out] --> F[Change and test] --> G[Check in] --> H[Audit and release]
+```
+
+Before a baseline, changes are informal. After it, they follow this path.
+
+### Version control in practice
+
+```text
+git clone <url>          copy the project
+git checkout -b login    make a branch
+git commit -m "..."      save a version
+git push                 send it
+git merge login          join it to the main line
+```
+
+A **conflict** appears when two people change the same line; a person must choose. **Centralised** systems (SVN) keep one main copy. **Distributed** ones (Git) give everyone the full history.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q55.
+
+### Software reuse
+
+Reuse code, designs, tests and even documents. **Benefits:** quicker, cheaper, already tested. **Difficulties:** finding the right part, understanding it, trusting it, and small mismatches. **Levels:** functions, classes, components, frameworks, whole products (**COTS**, commercial off-the-shelf).
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q54; [June 2023](../../previous-papers/sessions/june-2023.md) Q19.
+
+### Maintenance and Lehman's laws
+
+Of all maintenance work, perfective is usually said to be about half, and corrective only about a fifth.
+
+**Lehman's laws:** a program in use must keep changing or it becomes less useful. As it changes, it becomes more complex, unless someone works to tidy it.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q53; [June 2019](../../previous-papers/sessions/june-2019.md) Q58; [November 2020](../../previous-papers/sessions/november-2020.md) Q20; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q23.
+
+### Re-engineering and reverse engineering
+
+| Term | From → to |
+|---|---|
+| Forward engineering | Needs → design → code |
+| Reverse engineering | Code → design → needs |
+| Restructuring | Better code, same level |
+| Re-engineering | Old system → understood → rebuilt |
+
+**Steps:** list the systems, rebuild the documents, reverse engineer, restructure the code, restructure the data, forward engineer.
+
+Choose it when the software still matters to the business but is hard to change.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q58; [June 2025](../../previous-papers/sessions/june-2025.md) Q18.
+
+### Version, release and variant
+
+| Word | Meaning |
+|---|---|
+| Version | Differs from others in some way |
+| Release | A version given to customers |
+| Variant | Same work on another platform or setting |
+
+**Source code management** gives history, branches, merging and copies (forks). It does not give syntax highlighting; the editor does that.
+
+**Refactoring** changes the structure, not the behaviour. It improves design and helps to find bugs. **Re-engineering** makes an old system easier to maintain.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q45; [November 2017](../../previous-papers/november-2017-paper-2.md) Q42; [July 2018](../../previous-papers/july-2018-paper-2.md) Q13, Q18, Q20.
+
+### Software maturity index
+
+SMI = (M − (added + changed + deleted))/M, where M is the number of modules in the **present** release.
+
+**Worked example.** Present release 500 modules: 20 added, 40 changed, 10 deleted: (500 − 70)/500 = **0.86**. When it comes near 1, the product is becoming stable.
+
+**What belongs in version control?** Source, documents, build files, tests. **Not** output files that can be made again.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q57; [November 2021](../../previous-papers/sessions/november-2021.md) Q16.
+
+### What "open source" means
+
+The Open Source Definition lists conditions for a licence. The main ones:
+
+- Anyone may pass the software on, free or **for money**.
+- The source code must be available.
+- Changed versions are allowed.
+- The licence may protect the author's own source, for example by asking that changes are given as patches or under another name.
+- No person, group or field of work may be shut out.
+
+So **open source does not mean that selling is forbidden.** **Freeware** costs nothing, but often gives no source code.
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q55.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Maintenance
+
+| Type | Reason | Share |
+|---|---|---|
+| Corrective | A fault | About a fifth |
+| Adaptive | New environment or law | About a quarter |
+| **Perfective** | New wishes, better speed | The largest, about half |
+| Preventive | Easier future changes | Small |
+
+### Configuration management
+
+**Start here.** "It worked yesterday. What changed, who changed it, and why?" Configuration management can answer.
+
+- **Configuration item:** anything under control: code, documents, tests, data.
+- **Baseline:** an agreed version; it changes only by a formal procedure.
+
+**Five tasks:** identification, version control, change control, configuration audit, status reporting.
+
+```mermaid
+flowchart LR
+  R[Change request] --> E[Study effect and cost] --> C{Change control board}
+  C -->|No| N[Inform the user]
+  C -->|Yes| O[Check out] --> M[Change and test] --> I[Check in] --> B[New baseline]
+```
+
+**Version** = a changed copy in time. **Variant** = for another platform at the same time. **Release** = given to customers. *Access control* decides who may change; *synchronisation control* prevents overwriting. **Git** is distributed; Subversion is centralised.
+
+### Reuse and re-engineering
+
+| Term | Direction |
+|---|---|
+| Forward engineering | Design → code |
+| **Reverse engineering** | Code → design, to understand |
+| Restructuring | Better code at the same level |
+| **Re-engineering** | Reverse + restructure + forward |
+
+Steps of re-engineering: inventory analysis, document restructuring, reverse engineering, code restructuring, data restructuring, forward engineering.
+
+**Reuse** saves time and brings tested parts, but the part must be found, understood and trusted. Levels: code, design (patterns), architecture (product lines), whole products (COTS).
+
+**Lehman's laws:** a used program must keep changing, and its complexity grows unless work is done to reduce it.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. The tax law changes, and the program is changed too. Which maintenance is it?
+
+<details>
+<summary>Show answers</summary>
+
+1. **Adaptive**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Change control.* Put the steps of a change in order.
+
+- **A.** Request for a change
+- **B.** New version is released
+- **C.** Change and test
+- **D.** Study of the effects
+- **E.** Decision by the change board
+
+Options:
+
+- (A) A, D, E, C, B
+- (B) A, C, E, B, D
+- (C) B, D, A, C, E
+- (D) A, B, C, D, E
+
+<details><summary>Show answer</summary>
+
+**(A)** A, D, E, C, B
+
+The change board (CCB) prevents uncontrolled changes.
+
+</details>
+
+**Q2.** *Words.* Match each word with its meaning.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Baseline | **I** | Agreed state that needs control |
+| **B** | Version | **II** | Version for another platform or customer |
+| **C** | Release | **III** | Version given to customers |
+| **D** | Variant | **IV** | One state in the life of an item |
+
+Options:
+
+- (A) A-II, B-I, C-III, D-IV
+- (B) A-I, B-IV, C-III, D-II
+- (C) A-I, B-III, C-II, D-IV
+- (D) A-I, B-II, C-IV, D-III
+
+<details><summary>Show answer</summary>
+
+**(B)** A-I, B-IV, C-III, D-II
+
+A tool such as Git keeps all versions.
+
+</details>
+
+**Q3.** *Reverse engineering.* Which belong to reverse engineering?
+
+- **A.** Recovering a class diagram from code
+- **B.** Finding out how a data file is built
+- **C.** Writing new requirements for a new product
+- **D.** Understanding a program without documents
+
+Options:
+
+- (A) All of them
+- (B) B only
+- (C) A, B and D only
+- (D) B, C and D only
+
+<details><summary>Show answer</summary>
+
+**(C)** A, B and D only
+
+Changing the system afterwards is part of **re-engineering**.
+
+</details>
+
+**Q4.** *Lehman.* One of Lehman's laws says that a program in use
+
+- (A) becomes simpler by itself
+- (B) never needs a change
+- (C) loses its bugs with time
+- (D) must be changed again and again to stay useful
+
+<details><summary>Show answer</summary>
+
+**(D)** must be changed again and again to stay useful
+
+Another law says that it grows more complex unless work is done against it.
+
+</details>
+
+## Past papers
+
+13 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2025](../../previous-papers/sessions/june-2025.md) | 18 |
+| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 70 |
+| [June 2023](../../previous-papers/sessions/june-2023.md) | 19 |
+| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 23, 55 |
+| [November 2021](../../previous-papers/sessions/november-2021.md) | 16 |
+| [November 2020](../../previous-papers/sessions/november-2020.md) | 20 |
+| [June 2019](../../previous-papers/sessions/june-2019.md) | 54, 55, 58 |
+| [December 2018](../../previous-papers/sessions/december-2018.md) | 53, 57, 58 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q45: Version, release, variant.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q42: What is software re-engineering?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q13: What does source code management *not* usually provide?
+- Q18: Why re-engineer software?
+- Q20: Two statements on refactoring.

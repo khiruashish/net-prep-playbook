@@ -1,8 +1,31 @@
-# Paper 2, Unit 2: Computer System Architecture
+# Unit 2: Computer System Architecture
 
-[Back to index](../README.md)
+[Paper 2](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions | Asked in past papers |
+|---|---|---|
+| [1. Logic gates and Boolean algebra](unit-02/01-logic-gates-and-boolean-algebra.md) | 4 | 12 |
+| [2. K-maps and combinational circuits](unit-02/02-k-maps-and-combinational-circuits.md) | 4 | 16 |
+| [3. Flip-flops and sequential circuits](unit-02/03-flip-flops-and-sequential-circuits.md) | 4 | 11 |
+| [4. Data representation](unit-02/04-data-representation.md) | 11 | 27 |
+| [5. Register transfer and microoperations](unit-02/05-register-transfer-and-microoperations.md) | 5 | 2 |
+| [6. Basic computer organization](unit-02/06-basic-computer-organization.md) | 4 | 14 |
+| [7. Assembly and microprogrammed control](unit-02/07-assembly-and-microprogrammed-control.md) | 5 | 22 |
+| [8. Central processing unit](unit-02/08-central-processing-unit.md) | 4 | 10 |
+| [9. Pipelining and vector processing](unit-02/09-pipelining-and-vector-processing.md) | 6 | 13 |
+| [10. Input-output organization](unit-02/10-input-output-organization.md) | 6 | 19 |
+| [11. Memory hierarchy](unit-02/11-memory-hierarchy.md) | 9 | 26 |
+| [12. Multiprocessors](unit-02/12-multiprocessors.md) | 4 | 12 |
+
+The last column counts questions in 19 papers, December 2016 to June 2026.
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] Digital logic circuits and components: gates, K-map, flip-flops, sequential circuits, ICs, decoders, multiplexers, registers, counters, memory
 - [ ] Data representation: number systems, complements, fixed and floating point, error detection codes
@@ -15,21 +38,13 @@
 - [ ] Input-output: interface, asynchronous transfer, priority interrupt, DMA, serial communication
 - [ ] Memory hierarchy: main, auxiliary, associative, cache, virtual
 - [ ] Multiprocessors: interconnection, arbitration, synchronisation, cache coherence, multicore
-- [ ] Further topics named in the official syllabus (section 2.12)
+- [ ] Further topics named in the official syllabus
 
 Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [Digital logic circuits and components](unit-02/01-digital-logic.md)
-- [Data representation and computer arithmetic](unit-02/02-data-representation-arithmetic.md)
-- [Register transfer, basic computer and control](unit-02/03-basic-computer-and-control.md)
-- [CPU, pipelining and vector processing](unit-02/04-cpu-pipeline-vector.md)
-- [Input-output, memory and multiprocessors](unit-02/05-io-memory-multiprocessors.md)
-
-### 2.1 Combinational circuits
+#### Combinational circuits
 
 Output depends only on the *present* inputs.
 
@@ -46,7 +61,7 @@ NAND and NOR are universal. XOR using only NAND: 4 gates. XNOR using only NOR: 4
 
 **Ripple-carry adder:** delay grows as O(n). **Carry look-ahead:** Gᵢ = AᵢBᵢ, Pᵢ = Aᵢ ⊕ Bᵢ, Cᵢ₊₁ = Gᵢ + PᵢCᵢ; faster but more hardware.
 
-### 2.2 Sequential circuits
+#### Sequential circuits
 
 Output depends on present inputs *and* stored state.
 
@@ -63,7 +78,7 @@ Output depends on present inputs *and* stored state.
 
 **Shift registers:** SISO, SIPO, PISO, PIPO.
 
-### 2.3 Data representation
+#### Data representation
 
 **n-bit integer ranges**
 
@@ -89,7 +104,7 @@ Normalised value = (−1)ˢ × 1.F × 2^(E − bias). E all 0: zero or denormal.
 
 **Error codes:** a minimum Hamming distance d detects **d − 1** errors and corrects **⌊(d − 1)/2⌋**. Hamming single-error correction needs r parity bits with 2ʳ ≥ m + r + 1 (m data bits).
 
-### 2.4 Register transfer and micro-operations
+#### Register transfer and micro-operations
 
 R2 ← R1 is a register transfer. `P: R2 ← R1` happens only if control P = 1.
 
@@ -97,7 +112,7 @@ Micro-operations: transfer, arithmetic, logic, shift (logical, circular, arithme
 
 **Common bus:** k registers of n bits need **n multiplexers** of size k × 1.
 
-### 2.5 Mano's basic computer
+#### Mano's basic computer
 
 - 4096 × 16 memory, so 12-bit address. Instruction: 1 bit I (indirect), 3-bit opcode, 12-bit address.
 - Registers: DR 16, AR 12, AC 16, IR 16, PC 12, TR 16, INPR 8, OUTR 8.
@@ -113,7 +128,7 @@ T2: decode, AR <- IR(0-11), I <- IR(15)
 
 **Assembler:** *first pass* builds the symbol table; *second pass* translates. A pseudo-instruction (ORG, END, DEC, HEX) directs the assembler and produces no machine operation.
 
-### 2.6 Control unit
+#### Control unit
 
 | Hardwired | Microprogrammed |
 |---|---|
@@ -124,7 +139,7 @@ T2: decode, AR <- IR(0-11), I <- IR(15)
 
 **Horizontal** microinstruction: one bit per control signal, wide, much parallelism. **Vertical:** encoded fields, short, needs decoding. The *sequencer* finds the next address; *mapping* converts an opcode into a microprogram address.
 
-### 2.7 CPU, formats, addressing
+#### CPU, formats, addressing
 
 | Format | Z = X + Y style | Machine |
 |---|---|---|
@@ -157,7 +172,7 @@ Stack machines evaluate **postfix**. (A + B) × C is AB+C×.
 
 **Register windows** (overlapped): window size = L + 2C + G; total registers = (L + C)W + G.
 
-### 2.8 Pipelining
+#### Pipelining
 
 A k-stage pipeline with cycle time t completes n tasks in **(k + n − 1)t**. Cycle time = slowest stage + latch delay.
 
@@ -171,7 +186,7 @@ A k-stage pipeline with cycle time t completes n tasks in **(k + n − 1)t**. Cy
 
 **Amdahl's law:** speedup = 1/((1 − f) + f/s), where f is the fraction improved and s its speedup. The limit is 1/(1 − f).
 
-### 2.9 Input-output
+#### Input-output
 
 | Method | CPU involvement |
 |---|---|
@@ -185,7 +200,7 @@ DMA modes: **burst**, **cycle stealing**, transparent. DMA requests are served a
 
 **Asynchronous transfer:** strobe or handshaking. **Priority interrupt:** daisy chaining (nearest device to CPU has the highest priority) or parallel priority. **Vectored** interrupt: the device gives the address of the routine.
 
-### 2.10 Memory hierarchy
+#### Memory hierarchy
 
 **Locality:** temporal (used again soon), spatial (neighbours used soon).
 
@@ -208,7 +223,7 @@ DMA modes: **burst**, **cycle stealing**, transparent. DMA requests are served a
 
 **Interleaving:** consecutive addresses in different modules, so accesses overlap.
 
-### 2.11 Multiprocessors
+#### Multiprocessors
 
 Interconnections: shared bus, crossbar (n² switches), multistage (**Omega:** log₂n stages of n/2 switches, blocking), hypercube (2ⁿ nodes, degree and diameter **n**).
 
@@ -218,7 +233,7 @@ Interconnections: shared bus, crossbar (n² switches), multistage (**Omega:** lo
 
 Synchronisation: test-and-set, compare-and-swap, semaphores.
 
-### 2.12 Further topics named in the official syllabus
+#### Further topics named in the official syllabus
 
 **Integrated circuits:** SSI (fewer than about 10 gates), MSI (tens), LSI (hundreds to thousands), VLSI (many thousands and more). Families: TTL (common), ECL (fastest, high power), MOS (dense), CMOS (low power).
 
@@ -252,14 +267,14 @@ The shift is an *arithmetic* right shift of A, Q, Q₋₁; repeat n times. Runs 
 
 **Program loops and subroutines (Mano):** ISZ controls a loop count; BSA stores the return address in the first word of the subroutine and BUN I returns.
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | Interrupt | Subroutine call |
 |---|---|
 | Starts from hardware or an event, at any time | Starts from an instruction |
 | Saves state including status | Mainly return address |
 
-## 4. Formulas
+### Formulas
 
 | Quantity | Formula |
 |---|---|
@@ -272,7 +287,7 @@ The shift is an *arithmetic* right shift of A, Q, Q₋₁; repeat n times. Runs 
 | Disk access | seek + ½ rotation + transfer |
 | Chips for memory | (words needed/words per chip) × (bits needed/bits per chip) |
 
-## 5. Solved examples
+### Solved examples
 
 **1. 2's complement of 20 in 8 bits.** 20 = 00010100, inverted 11101011, plus 1: **11101100** = −20.
 
@@ -294,7 +309,7 @@ The shift is an *arithmetic* right shift of A, Q, Q₋₁; repeat n times. Runs 
 
 **10. Disk.** 7200 rpm, seek 5 ms. One rotation = 60000/7200 = 8.33 ms, half = 4.17 ms. Before transfer: **9.17 ms**.
 
-## 6. Common traps
+### Common traps
 
 - Carry and overflow are different. Carry matters for unsigned, overflow for signed numbers.
 - A bigger pipeline depth does not give proportional speedup, because of hazards and latches.
@@ -302,12 +317,12 @@ The shift is an *arithmetic* right shift of A, Q, Q₋₁; repeat n times. Runs 
 - PC in relative mode is normally the address of the *next* instruction.
 - Associativity up: conflict misses fall, but comparison hardware grows.
 
-## 7. Memory aids
+### Memory aids
 
 - RAW is the only **R**eal data dependency.
 - **J**ohnson: **J**ust double (2n).
 
-## 8. Quick revision
+### Quick revision
 
 - 2's complement range −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1.
 - Bias: 127, 1023.
@@ -317,11 +332,9 @@ The shift is an *arithmetic* right shift of A, Q, Q₋₁; repeat n times. Runs 
 - Hypercube: degree = diameter = log₂(nodes).
 - Distance d: detect d − 1, correct ⌊(d − 1)/2⌋.
 
-## 9. Practice MCQs
+## Unit test
 
-More practice: [Q11 to Q20 on newer topics](../practice/paper-2-newer-topics.md).
-
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** The range of integers in 8-bit 2's complement form is
 
@@ -506,7 +519,7 @@ III. Sequential instruction fetch benefits from spatial locality.
 - (C) 104.5 ns
 - (D) 15 ns
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

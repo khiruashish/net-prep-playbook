@@ -1,10 +1,12 @@
 # Higher learning from ancient India to 1947
 
-[Back to Unit 10](../10-higher-education-system.md)
+[Unit 10: Higher Education System](../10-higher-education-system.md)
 
 **Syllabus covered:** institutions of higher learning and education in ancient India; the British period as background.
 
-## Three systems
+## Learn
+
+### Three systems
 
 **Start here.** Ask the same four questions of each system: *who* could learn, *where*, *how* and *for what*?
 
@@ -32,7 +34,7 @@
 
 **Types of teacher:** *acharya* (taught without fixed fee), *upadhyaya* (taught a part, for a living). *Charaka* = a wandering scholar. *Parishad* = an assembly of learned men.
 
-## The great centres
+### The great centres
 
 ```mermaid
 timeline
@@ -60,7 +62,7 @@ timeline
 
 **Pairs that are often mixed up:** Nalanda = *Mahayana*, Valabhi = *Hinayana*, Vikramashila = *Vajrayana*. Nalanda is a UNESCO World Heritage Site since **2016**. The new Nalanda University began under an Act of 2010.
 
-## British period
+### British period
 
 **Start here.** For about 40 years people disputed. *Orientalists* (Prinsep, H. H. Wilson) wanted Sanskrit, Persian and Arabic. *Anglicists* (Macaulay, Trevelyan) wanted English. In 1835 the second group won.
 
@@ -101,7 +103,11 @@ timeline
 
 **Expert note.** William Adam's reports (1835–38) and later **Dharampal's** *The Beautiful Tree* describe a wide net of village schools before British rule. Historians still discuss how far these figures can be generalised.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. Which centre is linked with Vajrayana Buddhism?
 2. Which ceremony began Buddhist education?
@@ -115,5 +121,85 @@ timeline
 2. **Pabbajja**.
 3. **Wood's Despatch, 1854**.
 4. **D. K. Karve**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Ancient centres.* Match each centre with its present region.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Takshashila | **I** | Bihar |
+| **B** | Nalanda | **II** | Pakistan |
+| **C** | Valabhi | **III** | Bihar, founded by a Pala king |
+| **D** | Odantapuri | **IV** | Gujarat |
+
+Options:
+
+- (A) A-II, B-IV, C-III, D-I
+- (B) A-II, B-I, C-IV, D-III
+- (C) A-III, B-I, C-II, D-IV
+- (D) A-II, B-III, C-I, D-IV
+
+<details><summary>Show answer</summary>
+
+**(B)** A-II, B-I, C-IV, D-III
+
+Takshashila lies near Rawalpindi. Nalanda and Vikramashila were also in today's Bihar.
+
+</details>
+
+**Q2.** *British period.* Put these in the order of their years.
+
+- **A.** Hunter Commission
+- **B.** Wood's Despatch
+- **C.** Sargent Report
+- **D.** Macaulay's Minute
+
+Options:
+
+- (A) D, C, B, A
+- (B) B, D, A, C
+- (C) B, C, A, D
+- (D) D, B, A, C
+
+<details><summary>Show answer</summary>
+
+**(D)** D, B, A, C
+
+The years are 1835, 1854, 1882 and 1944.
+
+</details>
+
+**Q3.** *Macaulay.* Macaulay's Minute of 1835 supported
+
+- (A) only Sanskrit and Arabic learning
+- (B) a ban on universities
+- (C) English as the language of higher education
+- (D) free schools for all children
+
+<details><summary>Show answer</summary>
+
+**(C)** English as the language of higher education
+
+His "downward filtration" idea hoped that a small educated group would pass on knowledge.
+
+</details>
+
+**Q4.** *Calcutta.* The Sadler Commission (1917 to 1919) studied the problems of
+
+- (A) Calcutta University
+- (B) Banaras Hindu University
+- (C) Aligarh Muslim University
+- (D) Madras University
+
+<details><summary>Show answer</summary>
+
+**(A)** Calcutta University
+
+It suggested moving the intermediate classes out of the universities.
 
 </details>

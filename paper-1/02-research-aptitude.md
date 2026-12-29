@@ -1,8 +1,21 @@
-# Paper 1, Unit 2: Research Aptitude
+# Unit 2: Research Aptitude
 
-[Back to index](../README.md)
+[Paper 1](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions |
+|---|---|
+| [1. Research: meaning, types and approaches](unit-02/01-research-meaning-and-types.md) | 4 |
+| [2. Methods of research](unit-02/02-research-methods.md) | 4 |
+| [3. Steps of research, sampling and testing](unit-02/03-steps-sampling-statistics.md) | 5 |
+| [4. Thesis writing, ICT in research and ethics](unit-02/04-writing-ict-ethics.md) | 4 |
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] Research: meaning, types, characteristics; positivism and post-positivism
 - [ ] Methods: experimental, descriptive, historical, qualitative, quantitative
@@ -13,22 +26,15 @@
 
 Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. It says that five questions are set from each unit.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [Research: meaning, types and approaches](unit-02/01-research-meaning-and-types.md)
-- [Methods of research](unit-02/02-research-methods.md)
-- [Steps of research, sampling and testing](unit-02/03-steps-sampling-statistics.md)
-- [Thesis writing, ICT in research and ethics](unit-02/04-writing-ict-ethics.md)
-
-### 2.1 Meaning and characteristics
+#### Meaning and characteristics
 
 Research is a systematic, controlled and critical search for new knowledge or for a better answer to a problem. It is **systematic** (ordered steps), **empirical** (based on evidence), **objective**, **replicable** (others can repeat it), **logical**, and **cumulative** (builds on earlier work).
 
 **Method vs methodology:** a method is a technique (survey). Methodology is the reasoning about why particular methods are suitable.
 
-### 2.2 Philosophical approaches
+#### Philosophical approaches
 
 | Point | Positivism | Post-positivism | Interpretivism / constructivism |
 |---|---|---|---|
@@ -40,7 +46,7 @@ Research is a systematic, controlled and critical search for new knowledge or fo
 
 *Ontology* asks what reality is. *Epistemology* asks how we know. *Axiology* asks what role values play.
 
-### 2.3 Types of research
+#### Types of research
 
 | Basis | Types |
 |---|---|
@@ -52,7 +58,7 @@ Research is a systematic, controlled and critical search for new knowledge or fo
 
 **Action research** cycle: plan, act, observe, reflect. It is linked with Kurt Lewin and, in education, Stephen Corey.
 
-### 2.4 Methods
+#### Methods
 
 **Experimental:** the researcher *manipulates* an independent variable, *controls* others and observes the dependent variable. Random assignment separates a **true experiment** from a **quasi-experiment**. It is the strongest method for showing cause and effect.
 
@@ -89,7 +95,7 @@ Research is a systematic, controlled and critical search for new knowledge or fo
 
 **Triangulation** uses several methods, sources, investigators or theories to check a finding.
 
-### 2.5 Steps of research
+#### Steps of research
 
 ```mermaid
 flowchart TD
@@ -113,7 +119,7 @@ Real research moves back and forth, but exam sequences follow this order.
 
 The **significance level** α is the chosen risk of a Type I error, often 0.05. Reject H0 if p ≤ α.
 
-### 2.6 Sampling
+#### Sampling
 
 *Population* is the whole group; *sampling frame* is the list; *sample* is the selected part. A **statistic** describes a sample; a **parameter** describes a population.
 
@@ -128,7 +134,7 @@ The **significance level** α is the chosen risk of a Type I error, often 0.05. 
 
 **Sampling error** falls as sample size rises. **Non-sampling error** (bad questions, recording mistakes) may not.
 
-### 2.7 Scales and statistics
+#### Scales and statistics
 
 | Scale | Property | Example | Suitable average |
 |---|---|---|---|
@@ -149,7 +155,7 @@ The **significance level** α is the chosen risk of a Type I error, often 0.05. 
 
 **Normal curve:** mean = median = mode; about 68%, 95% and 99.7% lie within 1, 2 and 3 standard deviations.
 
-### 2.8 Thesis, article and referencing
+#### Thesis, article and referencing
 
 **Thesis order:** title page, declaration/certificate, acknowledgement, contents, list of tables, introduction, literature review, methodology, results, discussion, conclusion, references, appendices. **IMRaD** for articles: Introduction, Methods, Results and Discussion.
 
@@ -166,7 +172,7 @@ The **significance level** α is the chosen risk of a Type I error, often 0.05. 
 - An **abstract** is a short summary of the entire paper.
 - **Seminar:** academic discussion around a presented paper. **Workshop:** hands-on. **Conference:** larger meeting on a theme. **Symposium:** several experts speak on aspects of one topic.
 
-### 2.9 ICT in research
+#### ICT in research
 
 | Task | Tools |
 |---|---|
@@ -180,7 +186,7 @@ The **significance level** α is the chosen risk of a Type I error, often 0.05. 
 
 **Metrics:** the **h-index** is h when h papers each have at least h citations. The **i10-index** counts papers with at least 10 citations. The **journal impact factor** for year Y is citations in Y to items from the previous two years, divided by the number of citable items in those two years. **DOI** identifies a document, **ISSN** a serial, **ISBN** a book, **ORCID** a researcher.
 
-### 2.10 Ethics
+#### Ethics
 
 - Informed consent, confidentiality, anonymity, avoiding harm, honest reporting, disclosure of conflicts of interest.
 - **Fabrication:** inventing data. **Falsification:** changing data. **Plagiarism:** using others' words or ideas without credit. Together: **FFP**.
@@ -195,7 +201,7 @@ The **significance level** α is the chosen risk of a Type I error, often 0.05. 
 | 2 | Above 40% to 60% | Debarred from submitting a revised script for 1 year |
 | 3 | Above 60% | Registration cancelled |
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | Reliability | Validity |
 |---|---|
@@ -204,7 +210,7 @@ The **significance level** α is the chosen risk of a Type I error, often 0.05. 
 
 **Internal validity:** the effect is truly due to the treatment. **External validity:** the result can be generalised.
 
-## 4. Formulas
+### Formulas
 
 | Quantity | Formula | Use |
 |---|---|---|
@@ -216,7 +222,7 @@ The **significance level** α is the chosen risk of a Type I error, often 0.05. 
 | Chi-square | Σ(O − E)² / E | Observed vs expected counts |
 | Contingency df | (r − 1)(c − 1) | Chi-square table |
 
-## 5. Solved examples
+### Solved examples
 
 **Example 1 (systematic sampling).** N = 1200, n = 60. k = 1200/60 = **20**. If the random start is 7, the sample is 7, 27, 47, ...
 
@@ -232,7 +238,7 @@ The **significance level** α is the chosen risk of a Type I error, often 0.05. 
 
 **Example 7 (degrees of freedom).** A 3 × 4 table has (3 − 1)(4 − 1) = **6**.
 
-## 6. Common traps
+### Common traps
 
 - "Fail to reject H0" does not mean "H0 is proved".
 - Lowering α reduces Type I error but, other things equal, raises Type II error.
@@ -241,12 +247,12 @@ The **significance level** α is the chosen risk of a Type I error, often 0.05. 
 - Zero degrees Celsius is not "no temperature", so Celsius is interval, not ratio.
 - Ex post facto research does not manipulate the independent variable.
 
-## 7. Memory aids
+### Memory aids
 
 - Scales from weak to strong: **NOIR** (Nominal, Ordinal, Interval, Ratio).
 - Type **I**: **I**nnocent convicted (true H0 rejected). Type II: guilty freed.
 
-## 8. Quick revision
+### Quick revision
 
 - Research is systematic, empirical, replicable.
 - Positivism: Comte. Falsification: Popper.
@@ -258,9 +264,9 @@ The **significance level** α is the chosen risk of a Type I error, often 0.05. 
 - Shodhganga: theses. Shodhgangotri: synopses.
 - FFP is serious misconduct.
 
-## 9. Practice MCQs
+## Unit test
 
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** A teacher studies why students in her own class miss deadlines, tries a reminder system and reflects on the result. This is
 
@@ -445,7 +451,7 @@ III. Non-sampling error always disappears with a larger sample.
 - (C) Researchers never have bias
 - (D) Reality exists, but can be known only imperfectly
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

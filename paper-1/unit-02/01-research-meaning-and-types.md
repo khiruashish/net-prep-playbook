@@ -1,10 +1,12 @@
 # Research: meaning, types and approaches
 
-[Back to Unit 2](../02-research-aptitude.md)
+[Unit 2: Research Aptitude](../02-research-aptitude.md)
 
 **Syllabus covered:** meaning, types and characteristics of research; positivism and post-positivistic approach.
 
-## What is research?
+## Learn
+
+### What is research?
 
 **Start here.** Your service is slow on Mondays. You may guess, or you may ask a clear question, collect logs, test one cause at a time and report so that others can check. The second way is research: **a systematic search for new, checked knowledge**.
 
@@ -15,7 +17,7 @@
 | Research *methods* | The techniques: survey, interview, t-test |
 | Research *methodology* | The reasons for choosing them |
 
-## Types
+### Types
 
 ```mermaid
 flowchart TD
@@ -53,14 +55,14 @@ flowchart TD
 | Cross-sectional | Many people, once |
 | Longitudinal | The same or a similar group over years: *trend, cohort, panel* |
 
-## Two directions of logic
+### Two directions of logic
 
 | | Deductive | Inductive |
 |---|---|---|
 | Path | Theory → hypothesis → data | Data → pattern → theory |
 | Usual with | Quantitative | Qualitative |
 
-## Positivism and after
+### Positivism and after
 
 **Start here.** Ask, "Is there one truth out there, and can I see it without colouring it?" The *positivist* says yes to both. The *post-positivist* says that there is a truth, but we see it only in part. The *interpretivist* says that people build meanings, so there are several.
 
@@ -82,7 +84,11 @@ flowchart TD
 
 **Expert note.** *Pragmatism* asks which method answers the question best, and is the usual base for mixed methods. *Critical theory* aims to change unfair conditions, not only to describe them.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. A teacher tries group work to reduce noise in her own class and studies the effect. Which type is it?
 2. Who gave falsification as the mark of science?
@@ -96,5 +102,85 @@ flowchart TD
 2. **Karl Popper**.
 3. A **longitudinal panel** study.
 4. **Interpretivism** (constructivism).
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Meaning.* Which best describes research?
+
+- (A) Copying facts from several sources
+- (B) Proving that one's own opinion is right
+- (C) A systematic search for new knowledge about a question
+- (D) Collecting as many books as possible
+
+<details><summary>Show answer</summary>
+
+**(C)** A systematic search for new knowledge about a question
+
+Key words are systematic, objective, based on evidence and open to checking.
+
+</details>
+
+**Q2.** *Types by purpose.* Match each type with an example.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Fundamental | **I** | Studying how memory works, without a use in mind |
+| **B** | Applied | **II** | A teacher improves her own class |
+| **C** | Action | **III** | Has the scholarship scheme reached its aims? |
+| **D** | Evaluative | **IV** | Finding a better way to teach reading |
+
+Options:
+
+- (A) A-II, B-I, C-IV, D-III
+- (B) A-II, B-IV, C-III, D-I
+- (C) A-II, B-IV, C-I, D-III
+- (D) A-I, B-IV, C-II, D-III
+
+<details><summary>Show answer</summary>
+
+**(D)** A-I, B-IV, C-II, D-III
+
+Fundamental research builds theory. Applied research uses it.
+
+</details>
+
+**Q3.** *Positivism.* Which fit positivism?
+
+- **A.** There is one reality that can be measured
+- **B.** The researcher should stay neutral
+- **C.** Meaning is made by each person, so numbers are of no use
+- **D.** Hypotheses are tested with data
+
+Options:
+
+- (A) A, B and D only
+- (B) A and D only
+- (C) B and D only
+- (D) A and B only
+
+<details><summary>Show answer</summary>
+
+**(A)** A, B and D only
+
+The third sentence fits an interpretive (constructivist) view.
+
+</details>
+
+**Q4.** *Two directions.* Going from many observations to a general rule is
+
+- (A) induction
+- (B) deduction
+- (C) reduction
+- (D) replication
+
+<details><summary>Show answer</summary>
+
+**(A)** induction
+
+Deduction goes the other way, from a theory to a prediction that is tested.
 
 </details>

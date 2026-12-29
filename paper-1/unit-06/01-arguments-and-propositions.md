@@ -1,10 +1,12 @@
 # Arguments and propositions
 
-[Back to Unit 6](../06-logical-reasoning.md)
+[Unit 6: Logical Reasoning](../06-logical-reasoning.md)
 
 **Syllabus covered:** structure of arguments; argument forms; categorical propositions; uses of language; connotation and denotation; classical square of opposition; deductive and inductive reasoning; analogies.
 
-## What is an argument?
+## Learn
+
+### What is an argument?
 
 **Start here.** In daily life an argument is a quarrel. In logic it is a **claim with reasons**. The reasons are *premises*; the claim is the *conclusion*.
 
@@ -16,7 +18,7 @@
 
 **Not arguments:** a report, an explanation of a known fact, a command, a conditional sentence alone ("If it rains, we stay").
 
-## Valid, sound, strong
+### Valid, sound, strong
 
 | Word | Used for | Means |
 |---|---|---|
@@ -35,7 +37,7 @@
 
 **Kinds of induction:** generalisation, statistical, causal (Mill's methods), prediction, analogy.
 
-## Argument forms
+### Argument forms
 
 | Valid | Form |
 |---|---|
@@ -51,7 +53,7 @@
 
 *Example.* "If it rains, the road is wet. The road is wet. So it rained." Invalid: a water tanker may have passed. More in [Mathematical logic](../../paper-2/unit-01/01-mathematical-logic.md).
 
-## Categorical propositions
+### Categorical propositions
 
 A sentence about two classes, **S** (subject) and **P** (predicate).
 
@@ -66,7 +68,7 @@ A sentence about two classes, **S** (subject) and **P** (predicate).
 
 "Some" means **at least one**. It does not exclude "all".
 
-### Into standard form
+#### Into standard form
 
 | Daily sentence | Standard |
 |---|---|
@@ -75,7 +77,7 @@ A sentence about two classes, **S** (subject) and **P** (predicate).
 | Nobody but Ravi came | All who came are Ravi |
 | Every student is not lazy | Unclear: "none is" or "not all are" |
 
-### Immediate inference
+#### Immediate inference
 
 | Step | How | Valid for |
 |---|---|---|
@@ -85,7 +87,7 @@ A sentence about two classes, **S** (subject) and **P** (predicate).
 
 *Example.* "All cats are animals." Obverse: "No cats are non-animals." Contrapositive: "All non-animals are non-cats." Wrong converse: "All animals are cats."
 
-## Square of opposition
+### Square of opposition
 
 **Start here.** If "All buses are red" is true, what do you know about "Some buses are red" or "No buses are red"? The square answers.
 
@@ -113,7 +115,7 @@ A sentence about two classes, **S** (subject) and **P** (predicate).
 
 **Expert note: Boole.** Modern logic does not assume that S has members. Then only the contradictories (the diagonals) remain. The *classical* square of the syllabus assumes that S exists.
 
-## Language
+### Language
 
 | Use | Purpose | Example |
 |---|---|---|
@@ -131,7 +133,7 @@ More properties, fewer things: "book" → "old book" → "old Sanskrit book". In
 
 **Definitions:** stipulative (new), lexical (dictionary), precising (removes vagueness), theoretical, persuasive. *Ambiguous* = several meanings. *Vague* = no sharp border.
 
-## Analogy
+### Analogy
 
 **Start here.** "The heart is like a pump." The argument: they are alike in some ways, so they are alike in one more. It is **inductive**.
 
@@ -144,7 +146,11 @@ More properties, fewer things: "book" → "old book" → "old Sanskrit book". In
 
 **Word analogies:** say the relation in a sentence. *Author : novel* = "an author writes a novel", so *composer :* **symphony**.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. Which proposition distributes both terms?
 2. "Some students are poets" is false. What follows for "No students are poets"?
@@ -158,5 +164,87 @@ More properties, fewer things: "book" → "old book" → "old Sanskrit book". In
 2. It is **true** (contradictory).
 3. **Yes**, if at least one premise is false.
 4. **No mammals are birds**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Four propositions.* Match each letter with its form.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | A | **I** | Some S are P |
+| **B** | E | **II** | Some S are not P |
+| **C** | I | **III** | All S are P |
+| **D** | O | **IV** | No S is P |
+
+Options:
+
+- (A) A-I, B-III, C-IV, D-II
+- (B) A-IV, B-II, C-I, D-III
+- (C) A-I, B-IV, C-II, D-III
+- (D) A-III, B-IV, C-I, D-II
+
+<details><summary>Show answer</summary>
+
+**(D)** A-III, B-IV, C-I, D-II
+
+A and I are positive (from Latin \*affirmo\*), E and O negative (from \*nego\*).
+
+</details>
+
+**Q2.** *Distribution.* Which proposition distributes only its **predicate**?
+
+- (A) I: some S are P
+- (B) O: some S are not P
+- (C) E: no S is P
+- (D) A: all S are P
+
+<details><summary>Show answer</summary>
+
+**(B)** O: some S are not P
+
+A distributes the subject, E both, I none.
+
+</details>
+
+**Q3.** *Opposition.* Match each pair with its relation.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | A and O | **I** | Subaltern: if the first is true, so is the second |
+| **B** | A and E | **II** | Subcontrary: not both false |
+| **C** | I and O | **III** | Contradictory: exactly one is true |
+| **D** | A and I | **IV** | Contrary: not both true |
+
+Options:
+
+- (A) A-III, B-IV, C-II, D-I
+- (B) A-II, B-IV, C-III, D-I
+- (C) A-II, B-IV, C-I, D-III
+- (D) A-III, B-IV, C-I, D-II
+
+<details><summary>Show answer</summary>
+
+**(A)** A-III, B-IV, C-II, D-I
+
+In the modern view with empty classes, only the contradictories remain.
+
+</details>
+
+**Q4.** *Inductive.* "The sun has risen every day, so it will rise tomorrow." The argument is
+
+- (A) inductive
+- (B) deductive and valid
+- (C) deductive and invalid
+- (D) circular
+
+<details><summary>Show answer</summary>
+
+**(A)** inductive
+
+The conclusion is very probable, but it goes beyond the evidence.
 
 </details>

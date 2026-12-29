@@ -1,10 +1,12 @@
 # Data interpretation: solved sets
 
-[Back to Unit 7](../07-data-interpretation.md)
+[Unit 7: Data Interpretation](../07-data-interpretation.md)
 
 **Syllabus covered:** data interpretation. All data on this page are invented for practice.
 
-## Method
+## Learn
+
+### Method
 
 **Start here.** Five questions come from one set. The arithmetic is easy; the mistakes come from reading.
 
@@ -23,7 +25,7 @@
 
 Quick percentages are in [Ratio, percentage and money](../unit-05/02-ratio-percentage-money.md).
 
-## Set 1: table (easy)
+### Set 1: table (easy)
 
 Books lent by a library, in hundreds.
 
@@ -51,7 +53,7 @@ Books lent by a library, in hundreds.
 
 </details>
 
-## Set 2: pie and table (medium)
+### Set 2: pie and table (medium)
 
 A college has 2,400 students. Shares: Arts 35%, Science 25%, Commerce 30%, Law 10%. The share of women: Arts 60%, Science 45%, Commerce 40%, Law 50%.
 
@@ -72,7 +74,7 @@ A college has 2,400 students. Shares: Arts 35%, Science 25%, Commerce 30%, Law 1
 
 </details>
 
-## Set 3: two lines (medium)
+### Set 3: two lines (medium)
 
 Income and expenditure of a firm, ₹ lakh.
 
@@ -100,7 +102,7 @@ Profit % = (income − expenditure)/**expenditure** × 100.
 
 </details>
 
-## Set 4: is the data enough? (hard)
+### Set 4: is the data enough? (hard)
 
 | State | Population (lakh) | Literate % | Urban % |
 |---|---|---|---|
@@ -123,7 +125,7 @@ Profit % = (income − expenditure)/**expenditure** × 100.
 
 </details>
 
-## Set 5: growth (hard)
+### Set 5: growth (hard)
 
 | Year | Production (tonnes) | Growth over the year before |
 |---|---|---|
@@ -145,7 +147,7 @@ Profit % = (income − expenditure)/**expenditure** × 100.
 
 </details>
 
-## The five usual mistakes
+### The five usual mistakes
 
 | Mistake | Cure |
 |---|---|
@@ -154,3 +156,94 @@ Profit % = (income − expenditure)/**expenditure** × 100.
 | Forgetting lakh, thousand | Write the unit |
 | Percentage and percentage points | 40% to 50% is 10 *points*, or 25% |
 | Reading the wrong line of the chart | Put a finger on the legend |
+
+## Practice
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Table: Visitors to three museums**
+
+The table shows the visitors in thousands.
+
+| Year | Art | Science | Rail |
+|---|---|---|---|
+| 2022 | 40 | 60 | 20 |
+| 2023 | 50 | 66 | 24 |
+| 2024 | 60 | 54 | 36 |
+
+**Q1.** *Total.* What was the total number of visitors in 2023, in thousands?
+
+- (A) 140
+- (B) 136
+- (C) 150
+- (D) 120
+
+<details><summary>Show answer</summary>
+
+**(A)** 140
+
+50 + 66 + 24 = 140.
+
+</details>
+
+**Q2.** *Growth.* By what percentage did the visitors of the Rail museum grow from 2022 to 2024?
+
+- (A) 180%
+- (B) 16%
+- (C) 80%
+- (D) 44%
+
+<details><summary>Show answer</summary>
+
+**(C)** 80%
+
+(36 − 20)/20 = 0.8.
+
+</details>
+
+**Q3.** *Share.* What was the share of Science in the visitors of 2024?
+
+- (A) 36%
+- (B) 33%
+- (C) 54%
+- (D) 40%
+
+<details><summary>Show answer</summary>
+
+**(A)** 36%
+
+54 of 150 = 0.36.
+
+</details>
+
+**Q4.** *Ratio.* What is the ratio of Art to Science over all three years?
+
+- (A) 10 : 11
+- (B) 5 : 6
+- (C) 2 : 3
+- (D) 6 : 5
+
+<details><summary>Show answer</summary>
+
+**(B)** 5 : 6
+
+150 : 180 = 5 : 6.
+
+</details>
+
+**Q5.** *Largest change.* Which museum had the largest **percentage** rise from 2023 to 2024?
+
+- (A) Art
+- (B) Art and Rail were equal
+- (C) Science
+- (D) Rail
+
+<details><summary>Show answer</summary>
+
+**(D)** Rail
+
+Rail: 12/24 = 50%. Art: 10/50 = 20%. Science fell.
+
+</details>

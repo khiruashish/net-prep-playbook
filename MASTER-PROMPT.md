@@ -1,21 +1,20 @@
-# Master prompt for detailed notes
+# Master prompt for topic pages
 
 [Back to index](README.md)
 
-Use this prompt with an AI assistant to write or improve the detailed notes. Fill in the three values, then paste everything in the box. Give the assistant access to this repository so that it can follow the finished units.
+Use this prompt with an AI assistant to write or improve the topic pages. Fill in the three values, then paste everything in the box. Give the assistant access to this repository so that it can follow the finished units.
 
 ```text
 PAPER: <1 or 2>
 UNIT: <number and name>
 OFFICIAL SYLLABUS TEXT FOR THIS UNIT: <paste it from the official PDF>
 
-You are writing detailed UGC NET study notes for this repository. The reader
-is an experienced software engineer who may be new to the topic. The notes
-must take the reader from beginner to expert level.
+You are writing UGC NET topic pages for this repository. The reader
+is a beginner with no computer background. The page must take the reader from
+zero to exam level.
 
 BEFORE WRITING
-1. Read the existing short notes for the unit, and one finished detailed unit
-   (paper-2/unit-01) for the style.
+1. Read the unit page, and one finished unit (paper-2/unit-01) for the style.
 2. List every heading and subtopic in the official syllabus text. Each one
    must appear in the notes. Do not add topics outside the syllabus except in
    an "Expert note".
@@ -33,8 +32,8 @@ EACH PAGE
   f. Traps: the usual wrong answer, and why it is wrong.
 - One "Expert note" for each page or main topic: proof idea, limits, links to
   other units or real systems.
-- End with "Check yourself": 4 or 5 original questions. Put the answers, with
-  a one-line reason, inside a <details> block.
+- End with 4 or 5 "Quick check" questions and at least 4 multiple-choice
+  questions, all original, with explained answers.
 
 DIAGRAMS
 - Use Mermaid for flows, trees, graphs, states and sequences.
@@ -58,10 +57,27 @@ ACCURACY
 - If you are not sure about something, say so in your report. Do not guess.
 
 FILES
-- Save pages as paper-N/unit-NN/01-short-name.md, 02-short-name.md, and so on.
-- Link them in _sidebar.md under the unit, in section 2 of the unit page, and
-  in syllabus/detailed-notes.md.
-- Keep the short notes and the 25 MCQs. They are for revision.
+- One page for each topic: paper-N/unit-NN/01-short-name.md, 02-short-name.md.
+- The page has these parts, as "##" headings, in this order. Leave out a part
+  that has nothing in it.
+    ## Learn         the lesson, from zero, in "###" sections
+    ## Exam notes    (Paper 2) the short, dense version: rules, tables, traps
+    ## Practice      "### Quick check", then "### Questions"
+    ## Past papers   (Paper 2) session and question numbers only
+- A question looks like this. Keep the format, because the site turns it into
+  buttons:
+    **Q1.** *Label.* The question
+    (blank line)
+    - (A) ...   four options, one line each
+    (blank line)
+    <details><summary>Show answer</summary>
+    (blank line)
+    **(B)** The answer, then the reason.
+    (blank line)
+    </details>
+- The unit page paper-N/NN-unit-name.md has ## Topics, ## Revision notes and
+  ## Unit test. Add the new topic to its table.
+- Run "python3 tools/build_site.py". It rebuilds the menu and the search.
 
 FINISH
 - Check each syllabus subtopic against the pages and list anything missing.
