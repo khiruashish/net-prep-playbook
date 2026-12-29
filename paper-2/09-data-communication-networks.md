@@ -18,6 +18,15 @@ Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [Data communication](unit-09/01-data-communication.md)
+- [Networks, models and switching](unit-09/02-networks-and-models.md)
+- [Data link layer and LANs](unit-09/03-data-link-and-lans.md)
+- [Network and transport layers](unit-09/04-network-and-transport.md)
+- [World Wide Web and network security](unit-09/05-www-and-security.md)
+- [Mobile technology, cloud computing and IoT](unit-09/06-mobile-cloud-iot.md)
+
 ### 2.1 Signals and capacity
 
 **Components:** message, sender, receiver, medium, protocol. **Modes:** simplex (one way), half duplex (one at a time), full duplex (both).

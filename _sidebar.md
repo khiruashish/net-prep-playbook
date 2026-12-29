@@ -66,6 +66,12 @@
       - [Selected topics and advanced algorithms](/paper-2/unit-07/08-selected-and-advanced-topics.md)
     - [8. Theory of Computation and Compilers](/paper-2/08-theory-of-computation-compilers.md)
     - [9. Data Communication and Computer Networks](/paper-2/09-data-communication-networks.md)
+      - [Data communication](/paper-2/unit-09/01-data-communication.md)
+      - [Networks, models and switching](/paper-2/unit-09/02-networks-and-models.md)
+      - [Data link layer and LANs](/paper-2/unit-09/03-data-link-and-lans.md)
+      - [Network and transport layers](/paper-2/unit-09/04-network-and-transport.md)
+      - [World Wide Web and network security](/paper-2/unit-09/05-www-and-security.md)
+      - [Mobile technology, cloud computing and IoT](/paper-2/unit-09/06-mobile-cloud-iot.md)
     - [10. Artificial Intelligence](/paper-2/10-artificial-intelligence.md)
 - **Revision**
   - [Formula sheet](/revision/formula-sheet.md)
