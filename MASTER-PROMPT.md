@@ -77,7 +77,8 @@ FILES
     </details>
 - The unit page paper-N/NN-unit-name.md has ## Topics, ## Revision notes and
   ## Unit test. Add the new topic to its table.
-- Run "python3 tools/build_site.py". It rebuilds the menu and the search.
+- Run "python3 tools/build_site.py". It rebuilds the menu, the search and the
+  pages in questions/. Never edit questions/ by hand: change the topic page.
 
 FINISH
 - Check each syllabus subtopic against the pages and list anything missing.

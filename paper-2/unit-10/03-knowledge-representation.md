@@ -43,7 +43,7 @@ Backward.
 
 </details>
 
-**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q49.
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q49.
 
 ### From English to logic
 
@@ -54,7 +54,7 @@ Backward.
 | Everyone has a mother | ∀x ∃y Mother(y, x) |
 | Nobody likes taxes | ¬∃x Likes(x, taxes) |
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q99; [November 2020](../../previous-papers/sessions/november-2020.md) Q37, Q61; [November 2021](../../previous-papers/sessions/november-2021.md) Q55; [September 2022](../../previous-papers/sessions/september-2022.md) Q99.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q99; [November 2020](../../previous-papers/2020.md?id=november-2020) Q37, Q61; [November 2021](../../previous-papers/2021.md?id=november-2021) Q55; [September 2022](../../previous-papers/2022.md?id=september-2022) Q99.
 
 ### Resolution with clauses, worked
 
@@ -108,7 +108,7 @@ A **script** is a typical story: restaurant = enter, order, eat, pay, leave. If 
 
 A **production system** has rules, a working memory and a control part: **match → choose → act**. If several rules fit, choose by order, most specific, or newest fact. The **Rete** algorithm makes matching quick.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q75.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q75.
 
 ### Ontologies and expert systems
 
@@ -124,7 +124,7 @@ flowchart LR
 
 **MYCIN** (blood infections) used about 450 rules and certainty factors. **DENDRAL** found chemical structures. An expert system **shell** is one with an empty knowledge base. Getting knowledge out of people is the slow part: the **knowledge acquisition bottleneck**.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q79.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q79.
 
 ### Handling uncertainty
 
@@ -136,7 +136,7 @@ flowchart LR
 
 **Dempster-Shafer** keeps "I do not know" apart from "no". **Fuzzy logic** handles vague words. **Non-monotonic logic** allows taking back a conclusion.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q1.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q1.
 
 ### Models, entailment and logical consequence
 
@@ -151,7 +151,7 @@ A **model** is a row of the truth table where the sentence is true. **KB ⊨ α*
 
 **Sound:** proves only true things. **Complete:** can prove every true thing. Resolution is sound and refutation-complete.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q59; [July 2018](../../previous-papers/july-2018-paper-2.md) Q75, Q76, Q77; [November 2020](../../previous-papers/sessions/november-2020.md) Q62; [December 2024](../../previous-papers/sessions/december-2024.md) Q45.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q59; [July 2018](../../previous-papers/july-2018-paper-2.md) Q75, Q76, Q77; [November 2020](../../previous-papers/2020.md?id=november-2020) Q62; [December 2024](../../previous-papers/2024.md?id=december-2024) Q45.
 
 ### Building a knowledge base
 
@@ -182,7 +182,7 @@ With Horn clauses, **forward** and **backward chaining** work in linear time. PR
 
 **Worked example.** Facts A, B. Rules A ∧ B → C, C → D. Forward chaining adds C, then D.
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q131.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q131.
 
 ### Modal logic and referential opacity
 
@@ -192,7 +192,7 @@ Ordinary logic lets you replace a name by another name for the same thing. This 
 
 **Good knowledge representation has:** representational adequacy (can say it), inferential adequacy (can conclude from it), inferential efficiency (quickly) and acquisitional efficiency (easy to add to).
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q30; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q120.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q30; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q120.
 
 ### Reading a joint table; building a knowledge base
 
@@ -211,7 +211,7 @@ Ordinary logic lets you replace a name by another name for the same thing. This 
 
 **Dempster-Shafer:** belief in A and belief in not A need not add to 1: Bel(A) + Bel(¬A) **≤ 1**. The rest is "we do not know".
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q100; [December 2019](../../previous-papers/sessions/december-2019.md) Q58; [November 2021](../../previous-papers/sessions/november-2021.md) Q56, Q57, Q58, Q59, Q60; [December 2024](../../previous-papers/sessions/december-2024.md) Q44, Q45; [June 2025](../../previous-papers/sessions/june-2025.md) Q7.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q100; [December 2019](../../previous-papers/2019.md?id=december-2019) Q58; [November 2021](../../previous-papers/2021.md?id=november-2021) Q56, Q57, Q58, Q59, Q60; [December 2024](../../previous-papers/2024.md?id=december-2024) Q44, Q45; [June 2025](../../previous-papers/2025.md?id=june-2025) Q7.
 
 ### Generalised modus ponens
 
@@ -223,7 +223,7 @@ It works with definite clauses, and it is the heart of forward and backward chai
 
 **Sound:** derives only sentences that really follow. **Complete:** derives **every** sentence that follows.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q38.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q38.
 
 ## Exam notes
 
@@ -574,16 +574,16 @@ Exceptions, such as a penguin that cannot fly, are stored directly at the specia
 
 | Session | Question numbers |
 |---|---|
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 120, 131 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 7 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 44, 45, 49 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 30, 75 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 38 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 1, 79, 99 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 55, 56, 57, 58, 59, 60 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 37, 61, 62 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 58 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 99, 100 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 120, 131 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 7 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 44, 45, 49 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 30, 75 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 38 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 1, 79, 99 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 55, 56, 57, 58, 59, 60 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 37, 61, 62 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 58 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 99, 100 |
 
 ### Official papers, 2016 to 2018
 

@@ -156,7 +156,7 @@ XOR.
 
 </details>
 
-**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q51.
+**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q51.
 
 ### All the laws of Boolean algebra, one by one
 
@@ -180,7 +180,7 @@ Think of A and B as switches. "+" means OR and "·" means AND. Every law has two
 
 **Duality:** change + to ·, · to +, 0 to 1 and 1 to 0, and one form becomes the other.
 
-**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q6, Q10; [July 2018](../../previous-papers/july-2018-paper-2.md) Q93, Q99; [December 2018](../../previous-papers/sessions/december-2018.md) Q11.
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q6, Q10; [July 2018](../../previous-papers/july-2018-paper-2.md) Q93, Q99; [December 2018](../../previous-papers/2018.md?id=december-2018) Q11.
 
 ### Naming the laws: a favourite question
 
@@ -200,7 +200,7 @@ Recent papers give a list of laws and a list of formulas to match. Look for the 
 
 **Trap:** x + y·z = (x + y)·(x + z) is **distributive**, although it looks strange.
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q59; [June 2026](../../previous-papers/sessions/june-2026.md) Q138.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q59; [June 2026](../../previous-papers/2026.md?id=june-2026) Q138.
 
 ### Commutative, associative and distributive laws, explained
 
@@ -247,7 +247,7 @@ Columns 4 and 5 match, and so do columns 7 and 8. That is a full proof.
 
 **Worked example.** (A′ + B)′ = A·B′. **Wrong answer to avoid:** A + B′, where the sign was not changed.
 
-**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q8; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q44; [December 2024](../../previous-papers/sessions/december-2024.md) Q59.
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q8; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q44; [December 2024](../../previous-papers/2024.md?id=december-2024) Q59.
 
 ### Absorption, idempotent and consensus, proved
 
@@ -263,7 +263,7 @@ Columns 4 and 5 match, and so do columns 7 and 8. That is a full proof.
 3. Absorption: B swallows A·B and B·C
 4. F = **B + A·C**
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q7; [December 2019](../../previous-papers/sessions/december-2019.md) Q3.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q7; [December 2019](../../previous-papers/2019.md?id=december-2019) Q3.
 
 ### Laws of XOR and XNOR
 
@@ -281,7 +281,7 @@ XOR is commutative and associative. If A ⊕ B = C, then A ⊕ C = B: this is wh
 
 AND distributes over XOR: A·(B ⊕ C) = A·B ⊕ A·C. OR does not.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q35.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q35.
 
 ### Gates with more than two inputs
 
@@ -289,7 +289,7 @@ AND, OR, NAND and NOR extend easily: a 3-input AND gives 1 only when all three a
 
 **Worked example.** A = 1, B = 1, C = 1. XOR: there are three 1s, an odd number, so the output is 1.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q6.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q6.
 
 ### Building other gates from NAND
 
@@ -306,7 +306,7 @@ With NOR gates, swap the pairs: OR needs 2, AND needs 3, NAND needs 4, XNOR need
 
 **Worked example.** OR from NAND: A + B = (A′·B′)′. Two NANDs make A′ and B′, and a third joins them.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q17.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q17.
 
 ### Integrated circuits and logic families
 
@@ -319,7 +319,7 @@ An **integrated circuit (IC)** is a small chip holding many gates. Chips are gro
 
 **Positive logic** treats the high voltage as 1. **Negative logic** treats the low voltage as 1. A positive AND gate is a negative OR gate.
 
-**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q67.
+**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q67.
 
 ## Exam notes
 
@@ -433,15 +433,15 @@ When both are 1, XOR gives 0 and OR gives 1.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 67 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 59 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 51 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 59 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 35 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 44 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 6 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 3 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 7, 11, 17 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 67 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 59 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 51 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 59 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 35 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 44 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 6 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 3 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 7, 11, 17 |
 
 ### Official papers, 2016 to 2018
 

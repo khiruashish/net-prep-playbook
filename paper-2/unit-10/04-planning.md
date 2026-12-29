@@ -50,7 +50,7 @@ Partial-order.
 
 </details>
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q93.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q93.
 
 ### Parts of a planning system
 
@@ -69,7 +69,7 @@ Choose a rule → apply it → notice a solution → notice a dead end → repai
 
 **Worked example.** Start: B on A, A on the table. Goal: A on B. Plan: Unstack(B, A), PutDown(B), PickUp(A), Stack(A, B): 4 steps.
 
-**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q81.
+**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q81.
 
 ### Goal stack planning
 
@@ -130,7 +130,7 @@ flowchart LR
 
 **A classical problem has:** initial state, actions, goal.
 
-**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q73; [June 2025](../../previous-papers/sessions/june-2025.md) Q81; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q119.
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q73; [June 2025](../../previous-papers/2025.md?id=june-2025) Q81; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q119.
 
 ## Exam notes
 
@@ -295,10 +295,10 @@ Big steps are planned first and then split up.
 
 | Session | Question numbers |
 |---|---|
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 119 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 81 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 73 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 93 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 119 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 81 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 73 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 93 |
 
 ### Official papers, 2016 to 2018
 

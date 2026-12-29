@@ -34,7 +34,7 @@
 
 </details>
 
-**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q1; [June 2025](../../previous-papers/sessions/june-2025.md) Q27.
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q1; [June 2025](../../previous-papers/2025.md?id=june-2025) Q27.
 
 ### Sample space and events
 
@@ -46,7 +46,7 @@ Two dice give 6 × 6 = 36 outcomes. "The sum is 7" has 6 of them: (1,6), (2,5), 
 
 **Worked example.** Roll a die 4 times. P(at least one 6) = 1 − (5/6)⁴ = 1 − 625/1296 ≈ 0.518.
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q45, Q72.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q45, Q72.
 
 ### Mutually exclusive and independent are different
 
@@ -54,7 +54,7 @@ Two dice give 6 × 6 = 36 outcomes. "The sum is 7" has 6 of them: (1,6), (2,5), 
 
 If two events can each happen (probability above 0), they cannot be both exclusive and independent. If one happened, you would know that the other did not.
 
-**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q22.
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q22.
 
 ### Conditional probability with a picture
 
@@ -74,7 +74,7 @@ flowchart LR
 
 Positive tests in total: 0.009 + 0.0495 = 0.0585. P(ill given positive) = 0.009/0.0585 ≈ **0.154**. Even with a good test, most positives here are well, because the illness is rare.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q2.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q2.
 
 ### Random variables and common distributions
 
@@ -101,7 +101,7 @@ In a simple one-server queue (M/M/1) with arrival rate λ and service rate μ: u
 
 **Worked example.** λ = 8, μ = 10 an hour: ρ = 0.8, 4 customers on average, 0.5 hour each.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q53; [June 2023](../../previous-papers/sessions/june-2023.md) Q57.
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q53; [June 2023](../../previous-papers/2023.md?id=june-2023) Q57.
 
 ### A probability from a formula
 
@@ -119,7 +119,7 @@ If p(i) is given by a rule, add p over the values you want. First check that all
 
 **Three coins, one or two heads:** 3 + 3 = 6 of 8: 3/4.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q3; [June 2026](../../previous-papers/sessions/june-2026.md) Q137.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q3; [June 2026](../../previous-papers/2026.md?id=june-2026) Q137.
 
 ## Exam notes
 
@@ -261,14 +261,14 @@ If one excludes the other, knowing A tells you a lot about B: they are dependent
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 137 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 27 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 22 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 45, 72 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 1 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 57 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 2 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 3 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 137 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 27 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 22 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 45, 72 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 1 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 57 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 2 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 3 |
 
 ### Official papers, 2016 to 2018
 

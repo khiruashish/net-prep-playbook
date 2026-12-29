@@ -47,7 +47,7 @@ PaaS.
 
 </details>
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q58.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q58.
 
 ### IaaS, PaaS and SaaS: who manages what
 
@@ -58,7 +58,7 @@ PaaS.
 | Runtime, OS | You | You | Provider | Provider |
 | Machines, network | You | Provider | Provider | Provider |
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q64.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q64.
 
 ### Public, private, community and hybrid cloud
 
@@ -124,7 +124,7 @@ A **sensor** measures; an **actuator** acts. **RFID** tags identify things witho
 
 The **hypervisor**. A load balancer only shares requests; a firewall only filters; DNS only finds addresses.
 
-**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q135.
+**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q135.
 
 ### Service agreement and virtual machines, in order
 
@@ -132,7 +132,7 @@ The **hypervisor**. A load balancer only shares requests; a firewall only filter
 
 **Order:** put a hypervisor on the server → create virtual machines → give them CPU and memory → run separate work on them.
 
-**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q68; [June 2025](../../previous-papers/sessions/june-2025.md) Q26.
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q68; [June 2025](../../previous-papers/2025.md?id=june-2025) Q26.
 
 ### Cloud product names, and serverless
 
@@ -147,7 +147,7 @@ The **hypervisor**. A load balancer only shares requests; a firewall only filter
 
 **Serverless (function as a service, FaaS):** you upload one small function. It runs only when something calls it, and you pay only for those moments. Servers still exist, but the provider looks after them.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q78.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q78.
 
 ## Exam notes
 
@@ -334,12 +334,12 @@ Resources grow and shrink with the need, and only the used time is paid.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 135 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 26 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 68 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 58 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 78 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 64 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 135 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 26 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 68 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 58 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 78 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 64 |
 
 ### Official papers, 2016 to 2018
 

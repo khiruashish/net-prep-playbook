@@ -47,7 +47,7 @@ The heap.
 
 </details>
 
-**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q30, Q54.
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q30, Q54.
 
 ### Storage organisation
 
@@ -82,7 +82,7 @@ An **activation tree** shows who called whom. At any moment the stack holds the 
 
 **Display:** an array of pointers, one for each nesting level. It is quicker than following access links.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q67; [December 2024](../../previous-papers/sessions/december-2024.md) Q36; [June 2026](../../previous-papers/sessions/june-2026.md) Q99.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q67; [December 2024](../../previous-papers/2024.md?id=december-2024) Q36; [June 2026](../../previous-papers/2026.md?id=june-2026) Q99.
 
 ### Parameter passing mechanisms
 
@@ -105,7 +105,7 @@ It stores each name with its type, scope, address and size.
 
 For nested blocks, keep a stack of tables: look in the innermost first.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q71; [November 2020](../../previous-papers/sessions/november-2020.md) Q41; [December 2023](../../previous-papers/sessions/december-2023.md) Q23.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q71; [November 2020](../../previous-papers/2020.md?id=november-2020) Q41; [December 2023](../../previous-papers/2023.md?id=december-2023) Q23.
 
 ### Heap management and garbage collection
 
@@ -154,7 +154,7 @@ a = b \* −c + b \* −c
 
 A **DAG** notices that b \* −c is repeated and keeps one copy: only minus, \*, + remain.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q72; [November 2020](../../previous-papers/sessions/november-2020.md) Q30; [December 2024](../../previous-papers/sessions/december-2024.md) Q43.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q72; [November 2020](../../previous-papers/2020.md?id=november-2020) Q30; [December 2024](../../previous-papers/2024.md?id=december-2024) Q43.
 
 ## Exam notes
 
@@ -361,9 +361,9 @@ The repeated part a + b is drawn only once: one + and one ×.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 99 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 36, 43 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 23, 30, 54 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 67 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 30, 41 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 71, 72 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 99 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 36, 43 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 23, 30, 54 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 67 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 30, 41 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 71, 72 |

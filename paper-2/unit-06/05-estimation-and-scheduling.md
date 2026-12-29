@@ -44,7 +44,7 @@ Function points.
 
 </details>
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q22.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q22.
 
 ### Function points, worked
 
@@ -76,7 +76,7 @@ With 620 lines per person-month it needs about 11 person-months. At ₹80,000 a 
 
 **Intermediate:** multiply by the **effort adjustment factor (EAF)** from 15 cost drivers, such as reliability needed and staff skill. **COCOMO II** is the newer version, with application composition, early design and post-architecture stages.
 
-**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q32.
+**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q32.
 
 ### Other estimation models
 
@@ -86,7 +86,7 @@ With 620 lines per person-month it needs about 11 person-months. At ₹80,000 a 
 
 **Expert judgement (Delphi):** experts guess alone, compare and guess again. **Decomposition:** split and add up.
 
-**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q13.
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q13.
 
 ### Scheduling, staffing and timeline charts
 
@@ -101,7 +101,7 @@ This is a **timeline (Gantt) chart**: easy to read, but it does not clearly show
 
 **40-20-40 rule:** about 40% of the effort for analysis and design, 20% for code and 40% for testing. Staff numbers rise, peak near delivery and fall (**Rayleigh curve**).
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q34.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q34.
 
 ### Earned value
 
@@ -113,7 +113,7 @@ This is a **timeline (Gantt) chart**: easy to read, but it does not clearly show
 
 **Worked example.** PV ₹100, EV ₹80, AC ₹90 (thousands): SPI = 0.8 (late), CPI = 0.89 (over the budget).
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q6.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q6.
 
 ### Cost and team-size questions, worked
 
@@ -125,7 +125,7 @@ This is a **timeline (Gantt) chart**: easy to read, but it does not clearly show
 
 **Always:** effort = size ÷ productivity; time = effort ÷ people; cost = effort × monthly rate.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q46, Q48; [July 2018](../../previous-papers/july-2018-paper-2.md) Q11; [November 2020](../../previous-papers/sessions/november-2020.md) Q21, Q22; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q25, Q89.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q46, Q48; [July 2018](../../previous-papers/july-2018-paper-2.md) Q11; [November 2020](../../previous-papers/2020.md?id=november-2020) Q21, Q22; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q25, Q89.
 
 ### COCOMO with a schedule limit, worked
 
@@ -140,7 +140,7 @@ This is a **timeline (Gantt) chart**: easy to read, but it does not clearly show
 
 **Hours:** = 1200 person-hours with 5 people at 8 hours a day: 1200/40 = 30 days.
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q66; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q141, Q142, Q143, Q144, Q145.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q66; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q141, Q142, Q143, Q144, Q145.
 
 ### Size-oriented metrics
 
@@ -154,7 +154,7 @@ Divide a measure by the size of the software (in KLOC), so that projects can be 
 
 **Weak point:** they depend on the programming language, because one line of Python may do the work of five lines of C. **Function-oriented metrics** divide by function points instead, which do not depend on the language.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q41.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q41.
 
 ## Exam notes
 
@@ -373,15 +373,15 @@ With n people there are n(n − 1)/2 possible links.
 
 | Session | Question numbers |
 |---|---|
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 141, 142, 143, 144, 145 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 32 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 13 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 25, 66, 89 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 6 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 22 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 41 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 21, 22 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 34 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 141, 142, 143, 144, 145 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 32 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 13 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 25, 66, 89 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 6 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 22 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 41 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 21, 22 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 34 |
 
 ### Official papers, 2016 to 2018
 

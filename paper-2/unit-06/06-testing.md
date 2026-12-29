@@ -47,7 +47,7 @@ Boundary value analysis.
 
 </details>
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q20; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q54, Q71; [December 2023](../../previous-papers/sessions/december-2023.md) Q32.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q20; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q54, Q71; [December 2023](../../previous-papers/2023.md?id=december-2023) Q32.
 
 ### Error, fault, bug and failure
 
@@ -69,7 +69,7 @@ flowchart LR
 
 **Smoke testing:** a quick daily check that the main functions work.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q11; [September 2022](../../previous-papers/sessions/september-2022.md) Q28; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q55; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q81; [June 2025](../../previous-papers/sessions/june-2025.md) Q85; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q138.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q11; [September 2022](../../previous-papers/2022.md?id=september-2022) Q28; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q55; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q81; [June 2025](../../previous-papers/2025.md?id=june-2025) Q85; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q138.
 
 ### Basis path testing, worked
 
@@ -87,7 +87,7 @@ Decisions: while and if = 2. V(G) = 2 + 1 = **3**. Three independent paths: the 
 
 **Three ways to get V(G):** E − N + 2; decisions + 1; number of regions of the flow graph. Up to 10 is usually called acceptable.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q91, Q92, Q93, Q94, Q95; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q24.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q91, Q92, Q93, Q94, Q95; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q24.
 
 ### Control structure testing
 
@@ -97,7 +97,7 @@ Decisions: while and if = 2. V(G) = 2 + 1 = **3**. Three independent paths: the 
 
 **Strength:** path coverage includes branch coverage, which includes statement coverage.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q56; [June 2019](../../previous-papers/sessions/june-2019.md) Q53.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q56; [June 2019](../../previous-papers/2019.md?id=june-2019) Q53.
 
 ### Black-box methods, worked
 
@@ -113,7 +113,7 @@ A form accepts marks from 0 to 100.
 
 **Worked example.** Boundary value analysis for n inputs gives 4n + 1 tests. For 2 inputs: 9. **Robust** testing also goes just outside: 6n + 1 = 13.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q51; [June 2025](../../previous-papers/sessions/june-2025.md) Q43.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q51; [June 2025](../../previous-papers/2025.md?id=june-2025) Q43.
 
 ### System tests and after a change
 
@@ -144,7 +144,7 @@ Testing shows that something is wrong. Debugging finds why. **Brute force:** pri
 
 **Order:** unit → integration → system → acceptance. A higher **cyclomatic complexity** means more independent paths, so more tests.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q60; [June 2023](../../previous-papers/sessions/june-2023.md) Q7, Q15; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q137.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q60; [June 2023](../../previous-papers/2023.md?id=june-2023) Q7, Q15; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q137.
 
 ### Volume test and testability
 
@@ -160,7 +160,7 @@ Testing shows that something is wrong. Debugging finds why. **Brute force:** pri
 
 **Boundary value cases for n inputs:** 4n + 1. Example: 3 inputs: 13. Robust testing: 6n + 1 = 19.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q27; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q71; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q24; [December 2024](../../previous-papers/sessions/december-2024.md) Q28.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q27; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q71; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q24; [December 2024](../../previous-papers/2024.md?id=december-2024) Q28.
 
 ## Exam notes
 
@@ -460,20 +460,20 @@ Testing can show that mistakes exist, not that there are none.
 
 | Session | Question numbers |
 |---|---|
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 137, 138 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 43, 85 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 28 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 81 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 32 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 7, 15 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 24 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 24, 54, 55, 71 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 27, 28 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 11, 20 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 51 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 91, 92, 93, 94, 95 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 53, 60 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 56 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 137, 138 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 43, 85 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 28 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 81 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 32 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 7, 15 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 24 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 24, 54, 55, 71 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 27, 28 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 11, 20 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 51 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 91, 92, 93, 94, 95 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 53, 60 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 56 |
 
 ### Official papers, 2016 to 2018
 

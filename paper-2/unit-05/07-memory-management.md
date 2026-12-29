@@ -41,7 +41,7 @@ Paging, in the last page.
 
 </details>
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q27; [November 2020](../../previous-papers/sessions/november-2020.md) Q18; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q86; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q43; [June 2023](../../previous-papers/sessions/june-2023.md) Q26; [December 2023](../../previous-papers/sessions/december-2023.md) Q14.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q27; [November 2020](../../previous-papers/2020.md?id=november-2020) Q18; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q86; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q43; [June 2023](../../previous-papers/2023.md?id=june-2023) Q26; [December 2023](../../previous-papers/2023.md?id=december-2023) Q14.
 
 ### Swapping and contiguous allocation
 
@@ -67,7 +67,7 @@ Paging, in the last page.
 
 **Worked example.** Two-level paging without a TLB needs 3 memory visits for each data access: 2 tables + the data.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q76, Q77, Q78; [December 2024](../../previous-papers/sessions/december-2024.md) Q47.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q76, Q77, Q78; [December 2024](../../previous-papers/2024.md?id=december-2024) Q47.
 
 ### Segmentation, worked
 
@@ -87,7 +87,7 @@ Steps of a page fault: trap → find a free frame → read the page from disk �
 
 **Worked example.** Memory 200 ns, page fault 8 ms, fault rate p. Effective time = (1 − p) × 200 + p × 8,000,000 ns. If 1 in 1000 faults, it is about 8200 ns: **about 40 times slower**. So faults must be very rare.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q53.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q53.
 
 ### Page replacement, worked three ways
 
@@ -101,7 +101,7 @@ Pages 7, 0, 1, 2, 0, 3, 0, 4, 2, 3 with 3 frames.
 
 LRU is a good, practical guess at Optimal. True LRU is costly, so systems use the **clock (second chance)** method: a page used recently gets one more chance.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q72; [June 2019](../../previous-papers/sessions/june-2019.md) Q44; [November 2020](../../previous-papers/sessions/november-2020.md) Q15; [September 2022](../../previous-papers/sessions/september-2022.md) Q63; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q19; [June 2023](../../previous-papers/sessions/june-2023.md) Q13, Q38; [June 2026](../../previous-papers/sessions/june-2026.md) Q94.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q72; [June 2019](../../previous-papers/2019.md?id=june-2019) Q44; [November 2020](../../previous-papers/2020.md?id=november-2020) Q15; [September 2022](../../previous-papers/2022.md?id=september-2022) Q63; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q19; [June 2023](../../previous-papers/2023.md?id=june-2023) Q13, Q38; [June 2026](../../previous-papers/2026.md?id=june-2026) Q94.
 
 ### Frame allocation, thrashing and memory-mapped files
 
@@ -111,7 +111,7 @@ LRU is a good, practical guess at Optimal. True LRU is costly, so systems use th
 
 **Memory-mapped file:** a file appears as part of memory, so reading a variable reads the file. Two processes can share it.
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q82.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q82.
 
 ### Swap time and page table entries
 
@@ -125,7 +125,7 @@ LRU is a good, practical guess at Optimal. True LRU is costly, so systems use th
 
 **Internal** fragmentation: fixed blocks and paging. **External:** variable blocks and segmentation.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q49; [December 2016](../../previous-papers/december-2016-paper-2.md) Q37; [July 2018](../../previous-papers/july-2018-paper-2.md) Q56, Q57, Q58; [November 2021](../../previous-papers/sessions/november-2021.md) Q71, Q79; [December 2023](../../previous-papers/sessions/december-2023.md) Q18; [June 2025](../../previous-papers/sessions/june-2025.md) Q62.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q49; [December 2016](../../previous-papers/december-2016-paper-2.md) Q37; [July 2018](../../previous-papers/july-2018-paper-2.md) Q56, Q57, Q58; [November 2021](../../previous-papers/2021.md?id=november-2021) Q71, Q79; [December 2023](../../previous-papers/2023.md?id=december-2023) Q18; [June 2025](../../previous-papers/2025.md?id=june-2025) Q62.
 
 ### Rows or columns first? Page faults, worked
 
@@ -146,7 +146,7 @@ The same work, 64 times more faults. Go through arrays in the order in which the
 
 **Thrashing** comes when **too many** programs run with too few frames each.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q47; [June 2023](../../previous-papers/sessions/june-2023.md) Q91, Q92, Q93, Q94, Q95; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q82.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q47; [June 2023](../../previous-papers/2023.md?id=june-2023) Q91, Q92, Q93, Q94, Q95; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q82.
 
 ### Page tables for very large memories
 
@@ -163,7 +163,7 @@ The same work, 64 times more faults. Go through arrays in the order in which the
 
 **With page faults:** average = (1 − p) × memory time + p × fault time. Example: 100 ns, 10 ms, p = 1 in 10,000: about 1100 ns.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q71, Q77, Q79; [December 2024](../../previous-papers/sessions/december-2024.md) Q47; [June 2025](../../previous-papers/sessions/june-2025.md) Q56, Q62.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q71, Q77, Q79; [December 2024](../../previous-papers/2024.md?id=december-2024) Q47; [June 2025](../../previous-papers/2025.md?id=june-2025) Q56, Q62.
 
 ### Which page is best to throw out?
 
@@ -178,7 +178,7 @@ The same work, 64 times more faults. Go through arrays in the order in which the
 
 **Internal gap:** = a 37 KB process with 4 KB pages needs 10 pages, so 3 KB is wasted.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q80; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q70; [December 2023](../../previous-papers/sessions/december-2023.md) Q70.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q80; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q70; [December 2023](../../previous-papers/2023.md?id=december-2023) Q70.
 
 ## Exam notes
 
@@ -493,20 +493,20 @@ CPU use falls further. The cure is to run fewer processes or add memory.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 94 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 82 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 56, 62 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 47 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 14, 18, 70 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 13, 26, 38, 91, 92, 93, 94, 95 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 43 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 19, 53, 70, 86 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 63 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 71, 76, 77, 78, 79, 80 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 15, 18 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 27 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 44, 47 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 72 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 94 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 82 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 56, 62 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 47 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 14, 18, 70 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 13, 26, 38, 91, 92, 93, 94, 95 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 43 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 19, 53, 70, 86 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 63 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 71, 76, 77, 78, 79, 80 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 15, 18 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 27 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 44, 47 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 72 |
 
 ### Official papers, 2016 to 2018
 

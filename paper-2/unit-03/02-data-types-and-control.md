@@ -59,7 +59,7 @@ A **data object** is a place that holds a value while the program runs. A **vari
 | Subrange | A part of another type: 1..100 |
 | Pointer | An address |
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q10.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q10.
 
 ### Composite types
 
@@ -135,7 +135,7 @@ char, short → int → unsigned int → long → unsigned long → float → do
 | char, unsigned char | %c |
 | address | %p |
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q65; [June 2026](../../previous-papers/sessions/june-2026.md) Q79, Q81.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q65; [June 2026](../../previous-papers/2026.md?id=june-2026) Q79, Q81.
 
 ## Exam notes
 
@@ -303,9 +303,9 @@ A scalar type holds a single value.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 79, 81 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 65 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 10 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 79, 81 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 65 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 10 |
 
 ### Official papers, 2016 to 2018
 

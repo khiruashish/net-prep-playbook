@@ -49,7 +49,7 @@ No. It needs a hidden layer.
 
 </details>
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q85; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q85; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q92, Q94, Q95; [December 2024](../../previous-papers/sessions/december-2024.md) Q42.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q85; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q85; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q92, Q94, Q95; [December 2024](../../previous-papers/2024.md?id=december-2024) Q42.
 
 ### Learning AND with a perceptron, worked
 
@@ -64,7 +64,7 @@ Output 1 if w₁x₁ + w₂x₂ + b > 0. Try w₁ = w₂ = 1 and b = −1.5.
 
 For **OR** use b = −0.5. The **perceptron convergence theorem:** if a straight line can separate the classes, the learning rule finds one in a finite number of steps.
 
-**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q36.
+**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q36.
 
 ### Why XOR needs a hidden layer
 
@@ -82,7 +82,7 @@ flowchart LR
 
 Two hidden units draw two lines, and the output takes the area between them.
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q65; [December 2024](../../previous-papers/sessions/december-2024.md) Q85.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q65; [December 2024](../../previous-papers/2024.md?id=december-2024) Q85.
 
 ### Backpropagation, one step worked
 
@@ -96,7 +96,7 @@ For a hidden unit, δ = y(1 − y) × the sum of (δ of the next layer × weight
 
 **Learning rate:** too large jumps about; too small is slow. **Momentum** adds part of the last step. **Vanishing gradient:** in deep sigmoid networks the error fades; ReLU helps.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q90; [December 2023](../../previous-papers/sessions/december-2023.md) Q40; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q91.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q90; [December 2023](../../previous-papers/2023.md?id=december-2023) Q40; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q91.
 
 ### Supervised, unsupervised and reinforcement learning
 
@@ -111,7 +111,7 @@ For a hidden unit, δ = y(1 − y) × the sum of (δ of the next layer × weight
 
 **Explore or exploit?** Try something new, or use what works? ε-greedy does a random action with a small chance ε.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q64, Q75; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q73; [December 2024](../../previous-papers/sessions/december-2024.md) Q15; [June 2026](../../previous-papers/sessions/june-2026.md) Q140.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q64, Q75; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q73; [December 2024](../../previous-papers/2024.md?id=december-2024) Q15; [June 2026](../../previous-papers/2026.md?id=june-2026) Q140.
 
 ### Learning rules
 
@@ -122,7 +122,7 @@ For a hidden unit, δ = y(1 − y) × the sum of (δ of the next layer × weight
 | Delta (Widrow-Hoff, LMS) | η × (t − net) × x | Supervised |
 | Competitive | η × (x − w), winner only | Unsupervised |
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q13.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q13.
 
 ### Self-organising maps, worked
 
@@ -134,7 +134,7 @@ A **Kohonen map** puts similar inputs near each other on a grid, with no teacher
 
 **Worked example.** Input (1, 0). Weights A (0.8, 0.2), B (0.3, 0.9). Squared distances: A 0.08, B 1.30. A wins. With η = 0.5, A becomes (0.9, 0.1).
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q98; [June 2025](../../previous-papers/sessions/june-2025.md) Q80.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q98; [June 2025](../../previous-papers/2025.md?id=june-2025) Q80.
 
 ### Hopfield network, worked
 
@@ -150,7 +150,7 @@ Each change lowers the **energy**, so with one-at-a-time updates it always settl
 
 **Overfitting cures:** more data, **dropout**, early stopping, smaller weights (**regularisation**). Keep three data sets: training, validation, test.
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q93.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q93.
 
 ### Net input and networks by learning type
 
@@ -179,7 +179,7 @@ Each change lowers the **energy**, so with one-at-a-time updates it always settl
 
 **Supervised** learning uses labelled data; **unsupervised** needs **no** labels and is used for exploring and summarising data.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q99, Q100; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q39; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q123, Q129; [June 2026](../../previous-papers/sessions/june-2026.md) Q136.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q99, Q100; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q39; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q123, Q129; [June 2026](../../previous-papers/2026.md?id=june-2026) Q136.
 
 ### What networks can learn; learning from rewards
 
@@ -199,7 +199,7 @@ Each change lowers the **energy**, so with one-at-a-time updates it always settl
 
 **Expert systems:** diagnosis. **NLP:** text summaries. **Computer vision:** images.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q63; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q40; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q124, Q128, Q130.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q63; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q40; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q124, Q128, Q130.
 
 ## Exam notes
 
@@ -556,16 +556,16 @@ Both are true for plain backpropagation. The reason for A is that big steps jump
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 136, 140 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 123, 124, 128, 129, 130 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 36, 80 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 15, 42, 85 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 13, 39, 73, 91, 92, 93, 94, 95 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 40 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 40, 65, 85 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 64, 75, 85, 90 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 63 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 98, 99, 100 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 136, 140 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 123, 124, 128, 129, 130 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 36, 80 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 15, 42, 85 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 13, 39, 73, 91, 92, 93, 94, 95 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 40 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 40, 65, 85 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 64, 75, 85, 90 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 63 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 98, 99, 100 |
 
 ### Official papers, 2016 to 2018
 

@@ -45,7 +45,7 @@ Uniform cost.
 
 </details>
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q92; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q82.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q92; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q82.
 
 ### State space representation, worked
 
@@ -57,7 +57,7 @@ Uniform cost.
 
 **Worked example.** The 8-puzzle has 9! = 362,880 arrangements, but only half, 181,440, can be reached.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q35.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q35.
 
 ### Blind search compared
 
@@ -71,7 +71,7 @@ Uniform cost.
 
 **Worked example.** b = 10, d = 6: BFS makes about 1.1 million nodes; bidirectional about 2200.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q93; [November 2021](../../previous-papers/sessions/november-2021.md) Q52; [December 2023](../../previous-papers/sessions/december-2023.md) Q75.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q93; [November 2021](../../previous-papers/2021.md?id=november-2021) Q52; [December 2023](../../previous-papers/2023.md?id=december-2023) Q75.
 
 ### Heuristics, worked with the 8-puzzle
 
@@ -93,7 +93,7 @@ Edges: S–A 1, S–B 4, A–B 2, A–G 12, B–G 5. Guesses h: S 7, A 6, B 4, G
 
 Best path **S-A-B-G**, cost 8.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q94; [November 2020](../../previous-papers/sessions/november-2020.md) Q73; [November 2021](../../previous-papers/sessions/november-2021.md) Q54; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q37; [December 2023](../../previous-papers/sessions/december-2023.md) Q73.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q94; [November 2020](../../previous-papers/2020.md?id=november-2020) Q73; [November 2021](../../previous-papers/2021.md?id=november-2021) Q54; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q37; [December 2023](../../previous-papers/2023.md?id=december-2023) Q73.
 
 ### Local search and its traps
 
@@ -109,7 +109,7 @@ Best path **S-A-B-G**, cost 8.
 
 **Beam search** keeps the best k states only.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q80.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q80.
 
 ### Constraint satisfaction and means-ends analysis
 
@@ -119,7 +119,7 @@ Best path **S-A-B-G**, cost 8.
 
 **AO\*:** for problems that split into parts that must **all** be solved.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q69.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q69.
 
 ### Min-max with alpha-beta, worked
 
@@ -133,7 +133,7 @@ Max chooses **3**. Two leaves were never looked at.
 
 **Alpha:** best so far for Max. **Beta:** best so far for Min. Cut when alpha ≥ beta. Real games stop at some depth and use an **evaluation function**.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q97; [June 2019](../../previous-papers/sessions/june-2019.md) Q91; [December 2019](../../previous-papers/sessions/december-2019.md) Q60; [November 2020](../../previous-papers/sessions/november-2020.md) Q63; [November 2021](../../previous-papers/sessions/november-2021.md) Q53; [September 2022](../../previous-papers/sessions/september-2022.md) Q70; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q39; [December 2023](../../previous-papers/sessions/december-2023.md) Q65.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q97; [June 2019](../../previous-papers/2019.md?id=june-2019) Q91; [December 2019](../../previous-papers/2019.md?id=december-2019) Q60; [November 2020](../../previous-papers/2020.md?id=november-2020) Q63; [November 2021](../../previous-papers/2021.md?id=november-2021) Q53; [September 2022](../../previous-papers/2022.md?id=september-2022) Q70; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q39; [December 2023](../../previous-papers/2023.md?id=december-2023) Q65.
 
 ### Joining heuristics, and what A\* expands
 
@@ -141,7 +141,7 @@ If you have several admissible heuristics and none is always best, use **h(n) = 
 
 Let C\* be the best cost. A\* expands **all** nodes with f &lt; C\*, **some** with f = C\*, and **none** with f > C\*.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q73, Q74; [December 2018](../../previous-papers/sessions/december-2018.md) Q95; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q37.
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q73, Q74; [December 2018](../../previous-papers/2018.md?id=december-2018) Q95; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q37.
 
 ### AND-OR graphs, worked
 
@@ -154,7 +154,7 @@ Choose C and D: **11**. **AO\*** repeats this, updating costs upwards whenever a
 
 **For game playing** use min-max with alpha-beta; not hill climbing or plain best-first search.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q56, Q58; [December 2018](../../previous-papers/sessions/december-2018.md) Q96; [November 2020](../../previous-papers/sessions/november-2020.md) Q90.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q56, Q58; [December 2018](../../previous-papers/2018.md?id=december-2018) Q96; [November 2020](../../previous-papers/2020.md?id=november-2020) Q90.
 
 ## Exam notes
 
@@ -445,15 +445,15 @@ Because it works depth-first, it stores only one path and the brothers along it.
 
 | Session | Question numbers |
 |---|---|
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 65, 73, 75 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 37, 39 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 37, 82 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 70 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 52, 53, 54 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 35, 63, 69, 73, 90 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 60, 80 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 91, 92 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 93, 94, 95, 96, 97 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 65, 73, 75 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 37, 39 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 37, 82 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 70 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 52, 53, 54 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 35, 63, 69, 73, 90 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 60, 80 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 91, 92 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 93, 94, 95, 96, 97 |
 
 ### Official papers, 2016 to 2018
 

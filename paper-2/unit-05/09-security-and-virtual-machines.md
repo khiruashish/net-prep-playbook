@@ -54,7 +54,7 @@ With the file.
 
 Special rights: **copy** (pass a right on), **owner** (change the column), **control** (change a row).
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q17.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q17.
 
 ### Taking rights back
 
@@ -328,4 +328,4 @@ Containers share the kernel of the host and are lighter.
 
 | Session | Question numbers |
 |---|---|
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 17 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 17 |

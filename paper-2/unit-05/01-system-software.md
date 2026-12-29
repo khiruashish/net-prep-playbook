@@ -50,7 +50,7 @@ The linker.
 | Portable | No | No | Yes |
 | Speed of writing | Very slow | Slow | Fast |
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q9.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q9.
 
 ### From source to running program
 
@@ -127,13 +127,13 @@ A **debugger** lets you stop at a breakpoint, run one step, look at variables an
 | Linker | Joins object files |
 | Cross compiler | Runs on machine A, makes code for machine B |
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q90; [June 2026](../../previous-papers/sessions/june-2026.md) Q96.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q90; [June 2026](../../previous-papers/2026.md?id=june-2026) Q96.
 
 ### Load-and-go assembler
 
 It writes the machine code **straight into memory** and starts it. No object file is made, so it is quick for small student programs, but the program must be assembled again every time.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q97.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q97.
 
 ## Exam notes
 
@@ -309,10 +309,10 @@ The price is that the library must be there when the program starts.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 96 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 90 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 9 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 97 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 96 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 90 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 9 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 97 |
 
 ### Official papers, 2016 to 2018
 

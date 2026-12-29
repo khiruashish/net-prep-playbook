@@ -62,7 +62,7 @@ The counter starts at −10 and goes up, because the machine has "add 1 and skip
 
 **Worked example.** A jump to label END on line 2 is unknown at first. After pass 1 the table says END = 105, so pass 2 can fill it in.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q84.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q84.
 
 ### Subroutines
 
@@ -70,7 +70,7 @@ A **subroutine** is a block of code used from many places, such as "print a char
 
 **Passing data (parameters):** in registers (fast), in memory places after the call, or on the stack.
 
-**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q8.
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q8.
 
 ### Input-output programming
 
@@ -103,7 +103,7 @@ The **control memory** holds microinstructions. The **control address register**
 
 Horizontal is wide but quick. Vertical is narrow but needs decoders.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q11; [September 2022](../../previous-papers/sessions/september-2022.md) Q100.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q11; [September 2022](../../previous-papers/2022.md?id=september-2022) Q100.
 
 ### The 8085 microprocessor in brief
 
@@ -134,7 +134,7 @@ STA 2051H
 HLT
 ```
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q5, Q6; [July 2018](../../previous-papers/july-2018-paper-2.md) Q100; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q67; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q67.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q5, Q6; [July 2018](../../previous-papers/july-2018-paper-2.md) Q100; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q67; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q67.
 
 ### Shift, rotate and carry, worked
 
@@ -152,7 +152,7 @@ Here ROL and RCL agree only because the old carry (1) equals the first bit (1).
 
 **XOR AX, AX** makes AX zero. **A loop that begins at 0 and subtracts 1:** 0 − 1 = FFFFH, not −1 on paper. After 10 rounds AX = FFF6H.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q32; [November 2017](../../previous-papers/november-2017-paper-2.md) Q31, Q32; [December 2018](../../previous-papers/sessions/december-2018.md) Q15.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q32; [November 2017](../../previous-papers/november-2017-paper-2.md) Q31, Q32; [December 2018](../../previous-papers/2018.md?id=december-2018) Q15.
 
 ### Blocks of a microprogrammed control unit
 
@@ -162,7 +162,7 @@ flowchart LR
   D --> S
 ```
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q3; [June 2019](../../previous-papers/sessions/june-2019.md) Q14; [December 2019](../../previous-papers/sessions/december-2019.md) Q88; [November 2021](../../previous-papers/sessions/november-2021.md) Q90.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q3; [June 2019](../../previous-papers/2019.md?id=june-2019) Q14; [December 2019](../../previous-papers/2019.md?id=december-2019) Q88; [November 2021](../../previous-papers/2021.md?id=november-2021) Q90.
 
 ### Rewriting the slow part in assembly, worked
 
@@ -172,7 +172,7 @@ A small part of a program often takes most of the running time, so only that par
 
 **Worked example.** If that 2% took half of the running time and assembly makes it 5 times quicker: new time = 50 + 50/5 = 60. The program is **40%** quicker.
 
-**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q141, Q142, Q143, Q144, Q145.
+**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q141, Q142, Q143, Q144, Q145.
 
 ## Exam notes
 
@@ -332,15 +332,15 @@ Horizontal microcode is quicker, vertical microcode saves memory.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 141, 142, 143, 144, 145 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 8 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 67 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 67 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 100 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 84, 90 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 11, 88 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 14 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 15 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 141, 142, 143, 144, 145 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 8 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 67 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 67 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 100 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 84, 90 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 11, 88 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 14 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 15 |
 
 ### Official papers, 2016 to 2018
 

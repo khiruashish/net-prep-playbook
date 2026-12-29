@@ -54,7 +54,7 @@ Linux makes a thread and a process with nearly the same call, **clone**; flags s
 
 For normal jobs Linux long used the **completely fair scheduler (CFS)**: the job that has had the least CPU time runs next, kept in a red-black tree. Recent kernels (6.6 onwards) use a related method called EEVDF. The **nice** value from −20 (most favoured) to 19 changes the share. Real-time jobs use FIFO or round robin and come first.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q26.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q26.
 
 ### Linux memory, files and network
 
@@ -66,7 +66,7 @@ For normal jobs Linux long used the **completely fair scheduler (CFS)**: the job
 
 **Permissions:** r = 4, w = 2, x = 1, for owner, group and others. chmod 754 = rwxr-xr--.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q23.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q23.
 
 ### Windows design and components
 
@@ -90,7 +90,7 @@ In **NTFS** everything is a file, described in the **master file table (MFT)**. 
 
 **Networking:** **SMB** for shared folders and printers, **domains** and **Active Directory** for managing many computers together.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q67.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q67.
 
 ### The UNIX file system on disk
 
@@ -143,7 +143,7 @@ A file **name** is in the directory, not in the inode.
 
 **Pipes:** ls ∣ wc -l counts files.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q50; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q80.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q50; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q80.
 
 ### Interrupt levels and small facts about Linux
 
@@ -155,7 +155,7 @@ The **top half** answers the device quickly. The **bottom half** does the slow r
 
 **lpr** prints a file. **kill** sends a signal. **exec** loads a new program into the present process.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q68; [November 2021](../../previous-papers/sessions/november-2021.md) Q74; [December 2023](../../previous-papers/sessions/december-2023.md) Q19, Q80; [June 2025](../../previous-papers/sessions/june-2025.md) Q30.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q68; [November 2021](../../previous-papers/2021.md?id=november-2021) Q74; [December 2023](../../previous-papers/2023.md?id=december-2023) Q19, Q80; [June 2025](../../previous-papers/2025.md?id=june-2025) Q30.
 
 ## Exam notes
 
@@ -278,13 +278,13 @@ fork copies the process. exec loads a new program.
 
 | Session | Question numbers |
 |---|---|
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 80 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 30 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 19, 80 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 23 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 26 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 50 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 67, 68 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 80 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 30 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 19, 80 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 23 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 26 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 50 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 67, 68 |
 
 ### Official papers, 2016 to 2018
 

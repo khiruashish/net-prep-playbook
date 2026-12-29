@@ -39,7 +39,7 @@ No. It is abstract.
 
 </details>
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q64.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q64.
 
 ### A small C++ class, line by line
 
@@ -80,7 +80,7 @@ delete p;                           // correct only with a virtual destructor
 
 Each class with virtual functions has a table of addresses, the **vtable**. Each object keeps a hidden pointer to it. Constructors cannot be virtual; destructors can.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q11; [December 2023](../../previous-papers/sessions/december-2023.md) Q10; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q29, Q48.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q11; [December 2023](../../previous-papers/2023.md?id=december-2023) Q10; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q29, Q48.
 
 ### Overloading rules
 
@@ -131,7 +131,7 @@ A large program has a **header file** (.h) with declarations and **source files*
 
 **Right to left:** unary operators, ?:, assignment. **Left to right:** most others, including [ ] and ->.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q11, Q12, Q14; [November 2017](../../previous-papers/november-2017-paper-2.md) Q12, Q13, Q14, Q15; [December 2019](../../previous-papers/sessions/december-2019.md) Q71; [December 2024](../../previous-papers/sessions/december-2024.md) Q64.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q11, Q12, Q14; [November 2017](../../previous-papers/november-2017-paper-2.md) Q12, Q13, Q14, Q15; [December 2019](../../previous-papers/2019.md?id=december-2019) Q71; [December 2024](../../previous-papers/2024.md?id=december-2024) Q64.
 
 ### Which swap works?
 
@@ -142,7 +142,7 @@ void s3(int &a, int &b) { int t = a; a = b; b = t; }     // yes: s3(x, y)
 void s4(int *a, int *b) { int *t = a; a = b; b = t; }    // no: swaps copied pointers
 ```
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q5; [December 2018](../../previous-papers/sessions/december-2018.md) Q47; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q42.
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q5; [December 2018](../../previous-papers/2018.md?id=december-2018) Q47; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q42.
 
 ### Constructor facts, and copy constructors
 
@@ -159,7 +159,7 @@ void s4(int *a, int *b) { int *t = a; a = b; b = t; }    // no: swaps copied poi
 
 **With a virtual destructor,** deleting a child through a parent pointer prints: parent constructor, child constructor, child destructor, parent destructor.
 
-**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q48; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q23; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q62, Q64, Q67; [June 2026](../../previous-papers/sessions/june-2026.md) Q80.
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q48; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q23; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q62, Q64, Q67; [June 2026](../../previous-papers/2026.md?id=june-2026) Q80.
 
 ### File modes, protected inheritance and explicit
 
@@ -186,7 +186,7 @@ So with protected inheritance, an **object** of the child cannot use the base cl
 
 A **friend** can use private data, but is not a member.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q15; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q11; [December 2023](../../previous-papers/sessions/december-2023.md) Q87; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q70.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q15; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q11; [December 2023](../../previous-papers/2023.md?id=december-2023) Q87; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q70.
 
 ### Ways to make a string in C++
 
@@ -203,7 +203,7 @@ A **friend** can use private data, but is not a member.
 
 Some books call string s{7} an error, because 7 is not a letter. Compilers of today accept it and use the character with the code 7. In an exam, follow the book's rule.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q47.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q47.
 
 ## Exam notes
 
@@ -423,15 +423,15 @@ catch(…) at the end would accept every exception.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 80 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 62, 64, 67, 70 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 64 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 23, 29, 42, 48 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 10, 48, 87 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 11 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 11, 47 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 15, 71 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 47 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 80 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 62, 64, 67, 70 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 64 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 23, 29, 42, 48 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 10, 48, 87 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 11 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 11, 47 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 15, 71 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 47 |
 
 ### Official papers, 2016 to 2018
 

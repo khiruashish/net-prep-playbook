@@ -73,7 +73,7 @@ Agents, a shared environment, links between them, and rules of the society.
 
 **FIPA platform:** a **directory facilitator** (yellow pages: who offers what), an **agent management system** (white pages: who exists) and a **message transport**.
 
-**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q37.
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q37.
 
 ### Agent communication
 
@@ -124,7 +124,7 @@ Whatever B does, A gains by confessing (0 > −1 and −5 > −10). The same is 
 
 They **are** autonomous, act on their own, and interact with each other and the environment. They **need not** be identical or share one goal, and are **not** controlled by one central boss.
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q125.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q125.
 
 ## Exam notes
 
@@ -295,5 +295,5 @@ FIPA ACL is another language for messages.
 
 | Session | Question numbers |
 |---|---|
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 125 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 37 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 125 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 37 |

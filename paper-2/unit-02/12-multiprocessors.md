@@ -42,7 +42,7 @@ A **multiprocessor** is one computer with several processors sharing the work, l
 
 </details>
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q20; [June 2023](../../previous-papers/sessions/june-2023.md) Q62; [June 2026](../../previous-papers/sessions/june-2026.md) Q73.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q20; [June 2023](../../previous-papers/2023.md?id=june-2023) Q62; [June 2026](../../previous-papers/2026.md?id=june-2026) Q73.
 
 ### Characteristics of multiprocessors
 
@@ -56,7 +56,7 @@ Sharing work gives speed, and if one processor fails the others can go on. Work 
 
 **UMA:** every processor reaches all memory equally fast. **NUMA:** its own part is nearer.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q44; [September 2022](../../previous-papers/sessions/september-2022.md) Q80; [December 2023](../../previous-papers/sessions/december-2023.md) Q51.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q44; [September 2022](../../previous-papers/2022.md?id=september-2022) Q80; [December 2023](../../previous-papers/2023.md?id=december-2023) Q51.
 
 ### Interconnection structures compared
 
@@ -70,13 +70,13 @@ Sharing work gives speed, and if one processor fails the others can go on. Work 
 
 **Worked example.** Omega network for 8: 3 stages × 4 switches = 12 small 2 × 2 switches. A crossbar needs 64 crosspoints.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q4.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q4.
 
 ### Interprocessor arbitration
 
 Only one may use the shared bus. **Static** priority is fixed, such as a daisy chain. **Dynamic** priority changes: **time slice** (equal turns), **rotating** (the last user goes to the end), **LRU** (the one that waited longest since its last use), **FIFO** (order of asking).
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q17.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q17.
 
 ### Communication and synchronisation
 
@@ -106,7 +106,7 @@ When P1 writes, its copy becomes Modified and P2's becomes Invalid. When P2 read
 
 **Directory-based** schemes keep a list of who has each block. They suit large machines with no shared bus to watch.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q88.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q88.
 
 ### Multicore processors and false sharing
 
@@ -130,7 +130,7 @@ Time = serial part + parallel part ÷ n.
 
 **Worked example.** Serial 300 cycles, parallel 900 cycles, 9 processors: 300 + 100 = **400**. Speed-up = 1200/400 = 3.
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q84.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q84.
 
 ## Exam notes
 
@@ -298,14 +298,14 @@ Between a separate test and a separate set, another processor could slip in.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 73 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 84 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 51 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 62 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 4, 80 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 88 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 44 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 17, 20 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 73 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 84 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 51 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 62 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 4, 80 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 88 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 44 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 17, 20 |
 
 ### Official papers, 2016 to 2018
 

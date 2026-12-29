@@ -43,7 +43,7 @@ Syntax analysis.
 
 </details>
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q39; [November 2021](../../previous-papers/sessions/november-2021.md) Q40; [December 2023](../../previous-papers/sessions/december-2023.md) Q81.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q39; [November 2021](../../previous-papers/2021.md?id=november-2021) Q40; [December 2023](../../previous-papers/2023.md?id=december-2023) Q81.
 
 ### Associativity and precedence
 
@@ -69,7 +69,7 @@ X  → else S | ε
 
 A top-down parser would loop for ever on left recursion, and could not choose between two rules that begin alike.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q40; [June 2026](../../previous-papers/sessions/june-2026.md) Q149.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q40; [June 2026](../../previous-papers/2026.md?id=june-2026) Q149.
 
 ### FIRST and FOLLOW, worked
 
@@ -89,7 +89,7 @@ F → ( E ) | id
 
 **FOLLOW rules:** put $ after the start symbol. In A → αBβ, FOLLOW(B) gets FIRST(β) without ε. If β can vanish, it also gets FOLLOW(A).
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q18; [June 2026](../../previous-papers/sessions/june-2026.md) Q146, Q147.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q18; [June 2026](../../previous-papers/2026.md?id=june-2026) Q146, Q147.
 
 ### Building and using an LL(1) table
 
@@ -135,7 +135,7 @@ An **item** has a dot that shows how far we have read: E → E · + T. A set of 
 
 Joining CLR states into LALR can create a new **reduce-reduce** conflict but never a new shift-reduce one.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q48; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q1; [June 2026](../../previous-papers/sessions/june-2026.md) Q150.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q48; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q1; [June 2026](../../previous-papers/2026.md?id=june-2026) Q150.
 
 ### Operator precedence and error recovery
 
@@ -156,7 +156,7 @@ Joining CLR states into LALR can create a new **reduce-reduce** conflict but nev
 
 A **top-down** parser gives a **leftmost** derivation. A **bottom-up** parser gives a **rightmost** derivation in reverse.
 
-**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q35; [July 2018](../../previous-papers/july-2018-paper-2.md) Q39; [June 2023](../../previous-papers/sessions/june-2023.md) Q60; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q71; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q100.
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q35; [July 2018](../../previous-papers/july-2018-paper-2.md) Q39; [June 2023](../../previous-papers/2023.md?id=june-2023) Q60; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q71; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q100.
 
 ### FIRST, FOLLOW and table counting, worked
 
@@ -176,7 +176,7 @@ Row B has 3 filled boxes and D has 2. No box has two rules, so it is **LL(1)**.
 
 **What goes into each phase?** Characters → lexical; tokens → syntax; syntax tree → semantic; intermediate code → code generator. **Shift-reduce parser parts:** stack, input buffer, parsing table.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q74; [December 2023](../../previous-papers/sessions/december-2023.md) Q71; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q107; [June 2026](../../previous-papers/sessions/june-2026.md) Q147, Q148.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q74; [December 2023](../../previous-papers/2023.md?id=december-2023) Q71; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q107; [June 2026](../../previous-papers/2026.md?id=june-2026) Q147, Q148.
 
 ### Finding handles
 
@@ -188,7 +188,7 @@ A **handle** is the piece to be reduced next in bottom-up parsing.
 
 **yacc** makes **LALR(1)** parsers. **Weak to strong:** LR(0), SLR(1), LALR(1), LR(1).
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q91; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q31; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q31; [June 2023](../../previous-papers/sessions/june-2023.md) Q68; [December 2023](../../previous-papers/sessions/december-2023.md) Q24; [December 2024](../../previous-papers/sessions/december-2024.md) Q74; [June 2025](../../previous-papers/sessions/june-2025.md) Q88.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q91; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q31; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q31; [June 2023](../../previous-papers/2023.md?id=june-2023) Q68; [December 2023](../../previous-papers/2023.md?id=december-2023) Q24; [December 2024](../../previous-papers/2024.md?id=december-2024) Q74; [June 2025](../../previous-papers/2025.md?id=june-2025) Q88.
 
 ### Start and end of LL and LR parsing
 
@@ -203,7 +203,7 @@ w is the input and $ marks the end. The top of the stack is written on the right
 
 **Why so different?** LL begins with the start symbol and breaks it down. LR begins with an empty stack and builds up to the start symbol.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q73.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q73.
 
 ## Exam notes
 
@@ -522,19 +522,19 @@ Nested brackets are not regular, so they are left to the parser.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 146, 147, 148, 149, 150 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 100, 107 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 88 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 74 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 1, 18, 71 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 24, 71, 81 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 48, 60, 68 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 31 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 31, 73 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 91 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 40 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 74 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 39, 40 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 146, 147, 148, 149, 150 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 100, 107 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 88 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 74 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 1, 18, 71 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 24, 71, 81 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 48, 60, 68 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 31 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 31, 73 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 91 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 40 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 74 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 39, 40 |
 
 ### Official papers, 2016 to 2018
 

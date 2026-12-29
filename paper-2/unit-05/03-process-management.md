@@ -39,7 +39,7 @@ Ready, not running.
 
 </details>
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q74; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q52, Q70; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q5.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q74; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q52, Q70; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q5.
 
 ### Process states, with a picture
 
@@ -58,7 +58,7 @@ A process cannot go straight from waiting to running, or from ready to waiting.
 
 **Schedulers:** **long-term** (which jobs enter memory), **short-term** (which gets the CPU; runs very often), **medium-term** (swaps out and in).
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q75; [June 2025](../../previous-papers/sessions/june-2025.md) Q2.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q75; [June 2025](../../previous-papers/2025.md?id=june-2025) Q2.
 
 ### Creating processes
 
@@ -70,7 +70,7 @@ else { wait(NULL); printf("parent"); }   // prints childparent
 
 After fork there are two processes, each with its own copy of the variables. If one changes x, the other does not see it. Actual copying is delayed until a write (**copy-on-write**).
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q76; [November 2020](../../previous-papers/sessions/november-2020.md) Q84; [November 2021](../../previous-papers/sessions/november-2021.md) Q74.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q76; [November 2020](../../previous-papers/2020.md?id=november-2020) Q84; [November 2021](../../previous-papers/2021.md?id=november-2021) Q74.
 
 ### Interprocess communication
 
@@ -84,7 +84,7 @@ After fork there are two processes, each with its own copy of the variables. If 
 
 **Client-server:** **pipes** (parent and child on one machine), **sockets** (IP address + port), **remote procedure calls**.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q29; [June 2026](../../previous-papers/sessions/june-2026.md) Q97.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q29; [June 2026](../../previous-papers/2026.md?id=june-2026) Q97.
 
 ### Race condition, worked
 
@@ -126,7 +126,7 @@ Swapping the first two waits can cause deadlock: the producer holds mutex and wa
 
 **Busy waiting (spinlock)** keeps checking. It is fine for very short waits on multicore systems.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q69; [June 2023](../../previous-papers/sessions/june-2023.md) Q54; [December 2023](../../previous-papers/sessions/december-2023.md) Q53; [June 2025](../../previous-papers/sessions/june-2025.md) Q58.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q69; [June 2023](../../previous-papers/2023.md?id=june-2023) Q54; [December 2023](../../previous-papers/2023.md?id=december-2023) Q53; [June 2025](../../previous-papers/2025.md?id=june-2025) Q58.
 
 ### Counting with semaphores, more cases
 
@@ -138,7 +138,7 @@ Value after = start − (number of P) + (number of V). A negative value −k mea
 
 P and V must be **atomic**. The **dispatcher** hands the CPU to the process that the short-term scheduler has chosen; the time it takes is the **dispatch latency**.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q36; [November 2017](../../previous-papers/november-2017-paper-2.md) Q39, Q40; [July 2018](../../previous-papers/july-2018-paper-2.md) Q51, Q60; [June 2019](../../previous-papers/sessions/june-2019.md) Q46; [December 2019](../../previous-papers/sessions/december-2019.md) Q24; [June 2023](../../previous-papers/sessions/june-2023.md) Q58.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q36; [November 2017](../../previous-papers/november-2017-paper-2.md) Q39, Q40; [July 2018](../../previous-papers/july-2018-paper-2.md) Q51, Q60; [June 2019](../../previous-papers/2019.md?id=june-2019) Q46; [December 2019](../../previous-papers/2019.md?id=december-2019) Q24; [June 2023](../../previous-papers/2023.md?id=june-2023) Q58.
 
 ### What a PCB holds, and the four schedulers
 
@@ -153,7 +153,7 @@ P and V must be **atomic**. The **dispatcher** hands the CPU to the process that
 
 **Monitor:** a module in which only one process can be active at a time. **Critical region:** a language form of the same idea.
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q75; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q85.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q75; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q85.
 
 ### Parts of a process; when a parent ends
 
@@ -170,7 +170,7 @@ P and V must be **atomic**. The **dispatcher** hands the CPU to the process that
 
 **n forks in a row** make 2ⁿ processes. Example: Three forks and then one print: 8 lines.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q84; [September 2022](../../previous-papers/sessions/september-2022.md) Q22; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q18; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q17.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q84; [September 2022](../../previous-papers/2022.md?id=september-2022) Q22; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q18; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q17.
 
 ## Exam notes
 
@@ -496,20 +496,20 @@ Both are true. The reason for A is that no user work is done during a switch, an
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 97 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 85 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 2, 58 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 5, 75 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 53 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 54, 58 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 17, 52, 70 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 18 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 22 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 74 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 84 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 24, 29 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 46 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 69, 74, 75, 76 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 97 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 85 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 2, 58 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 5, 75 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 53 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 54, 58 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 17, 52, 70 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 18 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 22 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 74 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 84 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 24, 29 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 46 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 69, 74, 75, 76 |
 
 ### Official papers, 2016 to 2018
 

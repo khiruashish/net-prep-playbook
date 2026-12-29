@@ -52,7 +52,7 @@ Here A ∪ A′ is not everything: 0.7 OR 0.3 is 0.7, not 1. The "in or out" law
 
 </details>
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q39.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q39.
 
 ### Membership functions, worked
 
@@ -76,7 +76,7 @@ A(x) = 0.6, B(x) = 0.3.
 
 An AND rule is a **t-norm** (min, product). An OR rule is a **t-conorm** (max, algebraic sum).
 
-**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q60.
+**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q60.
 
 ### Linguistic variables and hedges
 
@@ -105,7 +105,7 @@ R links people to skills, S links skills to jobs.
 
 A fuzzy relation can be reflexive (diagonal all 1), symmetric and max-min transitive. All three make a **fuzzy equivalence (similarity)** relation.
 
-**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q74.
+**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q74.
 
 ### Fuzzy control: a fan, worked
 
@@ -134,7 +134,7 @@ flowchart LR
 
 **Worked example.** Outputs 10, 20, 30 with memberships 0.2, 0.8, 0.5. Centroid = (2 + 16 + 15)/1.5 = **22**. Max-membership = 20.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q96.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q96.
 
 ### Composition with larger relations, worked
 
@@ -161,7 +161,7 @@ A t-norm (AND) and a t-conorm (OR, also called s-norm) form a **dual pair** if D
 
 **Parts of a fuzzy system:** fuzzifier, rule base, inference engine, defuzzifier.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q94, Q95; [June 2023](../../previous-papers/sessions/june-2023.md) Q28.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q94, Q95; [June 2023](../../previous-papers/2023.md?id=june-2023) Q28.
 
 ### Crossover point, λ-cuts and more pairs
 
@@ -179,7 +179,7 @@ A t-norm (AND) and a t-conorm (OR, also called s-norm) form a **dual pair** if D
 
 **Rule models:** Mamdani (the answer is a fuzzy set), Takagi-Sugeno-Kang (a formula), Kosko's standard additive model. The last two are called **additive** rule models, because they add up the results of the rules.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q61, Q62; [December 2023](../../previous-papers/sessions/december-2023.md) Q38; [June 2025](../../previous-papers/sessions/june-2025.md) Q60, Q74.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q61, Q62; [December 2023](../../previous-papers/2023.md?id=december-2023) Q38; [June 2025](../../previous-papers/2025.md?id=june-2025) Q60, Q74.
 
 ## Exam notes
 
@@ -422,12 +422,12 @@ With membership 0.5, x belongs to A and to A′ to the degree 0.5.
 
 | Session | Question numbers |
 |---|---|
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 60, 74 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 38 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 28 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 39 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 61, 62 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 94, 95, 96 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 60, 74 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 38 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 28 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 39 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 61, 62 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 94, 95, 96 |
 
 ### Official papers, 2016 to 2018
 

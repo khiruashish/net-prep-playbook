@@ -95,7 +95,7 @@ A **type expression** describes a type: array(10, int), pointer(char), int × in
 
 **Sound type system:** a program that passes never has a type error while running.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q60.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q60.
 
 ## Exam notes
 
@@ -251,4 +251,4 @@ The third step is a topological sort. A cycle makes it impossible.
 
 | Session | Question numbers |
 |---|---|
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 60 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 60 |

@@ -67,7 +67,7 @@ flowchart BT
 
 Read the arrow as "is a kind of". ElectricCar gets everything from Car and Vehicle and adds a battery. Inheritance saves repeated code, but too many levels make it hard to follow.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q46.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q46.
 
 ### Abstract classes and interfaces
 
@@ -85,7 +85,7 @@ An **interface** (Java) is only a list of promised actions. A class may follow m
 
 **Worked example.** A list holds a Circle and a Square, both seen as Shape. Calling area() on each runs the right version. The loop never needs to ask "what are you?".
 
-**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q57.
+**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q57.
 
 ### Association, aggregation and composition
 
@@ -120,7 +120,7 @@ a == b          // false: two objects
 a.equals(b)     // true: same letters
 ```
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q23.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q23.
 
 ## Exam notes
 
@@ -233,9 +233,9 @@ A method can refuse a wrong value, such as a negative age.
 
 | Session | Question numbers |
 |---|---|
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 57 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 46 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 23 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 57 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 46 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 23 |
 
 ### Official papers, 2016 to 2018
 

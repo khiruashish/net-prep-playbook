@@ -40,7 +40,7 @@ Drill-down.
 
 </details>
 
-**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q54; [June 2025](../../previous-papers/sessions/june-2025.md) Q42.
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q54; [June 2025](../../previous-papers/2025.md?id=june-2025) Q42.
 
 ### OLTP and OLAP compared
 
@@ -54,7 +54,7 @@ Drill-down.
 
 **ROLAP** keeps data in tables, **MOLAP** in multi-dimensional arrays, and **HOLAP** mixes them.
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q73.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q73.
 
 ### Data cube and concept hierarchy
 
@@ -107,7 +107,7 @@ Points 1, 2, 9, 10, with k = 2 and starting centres 1 and 2.
 
 **Hierarchical** clustering joins the nearest groups step by step into a tree (**dendrogram**). **DBSCAN** finds crowded areas and marks lonely points as noise.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q40; [November 2020](../../previous-papers/sessions/november-2020.md) Q83; [December 2023](../../previous-papers/sessions/december-2023.md) Q85.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q40; [November 2020](../../previous-papers/2020.md?id=november-2020) Q83; [December 2023](../../previous-papers/2023.md?id=december-2023) Q85.
 
 ### Regression, hidden Markov models and sequences
 
@@ -117,7 +117,7 @@ A **hidden Markov model (HMM)** has states you cannot see and signs you can. You
 
 **Sequence mining** finds order: "phone, then case, then earphones".
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q64.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q64.
 
 ### Summarisation, dependency, link and social network analysis
 
@@ -151,7 +151,7 @@ A **hidden Markov model (HMM)** has states you cannot see and signs you can. You
 
 **Overfitting:** good on old data, bad on new. **Apriori** uses: every subset of a frequent set is frequent.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q64; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q73.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q64; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q73.
 
 ### Data scrubbing, and rules from a decision tree
 
@@ -165,7 +165,7 @@ A **hidden Markov model (HMM)** has states you cannot see and signs you can. You
 
 **DBSCAN, in order:** find neighbours and mark core points → start a cluster at a core point → add everything reachable → leave the rest as noise.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q78, Q81; [December 2019](../../previous-papers/sessions/december-2019.md) Q81; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q16; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q64, Q75, Q79; [December 2024](../../previous-papers/sessions/december-2024.md) Q15.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q78, Q81; [December 2019](../../previous-papers/2019.md?id=december-2019) Q81; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q16; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q64, Q75, Q79; [December 2024](../../previous-papers/2024.md?id=december-2024) Q15.
 
 ### Underfitting and overfitting
 
@@ -181,7 +181,7 @@ A **hidden Markov model (HMM)** has states you cannot see and signs you can. You
 
 **Is a rule interesting?** Support (how often), confidence (how sure) and lift (better than chance) measure this.
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q13.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q13.
 
 ## Exam notes
 
@@ -492,17 +492,17 @@ The first two learn from examples with answers.
 
 | Session | Question numbers |
 |---|---|
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 73 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 42 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 54 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 85 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 64 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 13, 64, 75, 79 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 16 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 83 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 81 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 40 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 78, 81 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 73 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 42 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 54 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 85 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 64 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 13, 64, 75, 79 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 16 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 83 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 81 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 40 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 78, 81 |
 
 ### Official papers, 2016 to 2018
 

@@ -54,7 +54,7 @@ flowchart LR
 
 The optimiser uses facts from the catalogue: number of rows, number of blocks, number of different values, and which indexes exist.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q20.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q20.
 
 ### Heuristic optimisation, worked
 
@@ -91,7 +91,7 @@ A file larger than memory is sorted in parts. **Pass 0:** fill memory, sort, wri
 
 **Hash index:** instant for "equals", useless for "between". **B+ tree:** good for both.
 
-**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q50.
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q50.
 
 ### Clustered and unclustered index cost
 
@@ -101,7 +101,7 @@ In a **clustered** index the rows lie in the same order as the index, so a range
 
 **Index facts:** it is separate from the data file, can be made and dropped at any time, can enforce a unique key, speeds up reading and slows down writing.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q14; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q77.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q14; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q77.
 
 ### How many pointers fit in one index block?
 
@@ -113,7 +113,7 @@ In a **clustered** index the rows lie in the same order as the index, so a range
 
 **Binary search** in a sorted file of B blocks: log₂ B block reads.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q85; [December 2019](../../previous-papers/sessions/december-2019.md) Q38; [November 2021](../../previous-papers/sessions/november-2021.md) Q48, Q63, Q66.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q85; [December 2019](../../previous-papers/2019.md?id=december-2019) Q38; [November 2021](../../previous-papers/2021.md?id=november-2021) Q48, Q63, Q66.
 
 ### Hash files that can grow
 
@@ -328,9 +328,9 @@ The rows between two entries can be found only if they lie in order.
 
 | Session | Question numbers |
 |---|---|
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 77 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 50 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 14 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 48, 63, 66 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 20 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 85 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 77 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 50 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 14 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 48, 63, 66 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 20 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 85 |

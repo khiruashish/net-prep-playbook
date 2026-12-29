@@ -43,7 +43,7 @@ HLR.
 
 </details>
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q74; [June 2023](../../previous-papers/sessions/june-2023.md) Q39.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q74; [June 2023](../../previous-papers/2023.md?id=june-2023) Q39.
 
 ### Cellular ideas, worked
 
@@ -126,7 +126,7 @@ GSM voice holds a line for the whole call. **GPRS** (2.5G) adds packets: always 
 | 4G | LTE | Over IP | OFDMA |
 | 5G | NR | Over IP | Millimetre waves, very low delay |
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q48, Q49; [July 2018](../../previous-papers/july-2018-paper-2.md) Q44; [December 2018](../../previous-papers/sessions/december-2018.md) Q65.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q48, Q49; [July 2018](../../previous-papers/july-2018-paper-2.md) Q44; [December 2018](../../previous-papers/2018.md?id=december-2018) Q65.
 
 ### Wireless numbers, MANET and satellites
 
@@ -143,7 +143,7 @@ GSM voice holds a line for the whole call. **GPRS** (2.5G) adds packets: always 
 
 **Piconet:** one master, up to 7 active slaves.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q55; [November 2021](../../previous-papers/sessions/november-2021.md) Q92; [December 2024](../../previous-papers/sessions/december-2024.md) Q4; [June 2025](../../previous-papers/sessions/june-2025.md) Q3.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q55; [November 2021](../../previous-papers/2021.md?id=november-2021) Q92; [December 2024](../../previous-papers/2024.md?id=december-2024) Q4; [June 2025](../../previous-papers/2025.md?id=june-2025) Q3.
 
 ## Exam notes
 
@@ -405,13 +405,13 @@ Low satellites move quickly over the sky, so many are needed.
 
 | Session | Question numbers |
 |---|---|
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 3 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 4 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 39 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 74 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 92 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 55 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 65 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 3 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 4 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 39 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 74 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 92 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 55 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 65 |
 
 ### Official papers, 2016 to 2018
 

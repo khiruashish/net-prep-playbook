@@ -58,7 +58,7 @@ A sine wave has **amplitude** (height), **frequency** (waves per second, in Hz) 
 
 **Bit rate** is bits per second. **Baud rate** is signal changes per second. Bit rate = baud × log₂(levels). Example: 2400 baud with 16 levels: 9600 bps.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q88; [December 2024](../../previous-papers/sessions/december-2024.md) Q16; [June 2026](../../previous-papers/sessions/june-2026.md) Q131.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q88; [December 2024](../../previous-papers/2024.md?id=december-2024) Q16; [June 2026](../../previous-papers/2026.md?id=june-2026) Q131.
 
 ### Bandwidth, throughput and latency
 
@@ -70,7 +70,7 @@ A sine wave has **amplitude** (height), **frequency** (waves per second, in Hz) 
 
 **Bandwidth-delay product** = bits that fill the pipe: 10⁶ × 0.01 = 10,000 bits.
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q35; [June 2023](../../previous-papers/sessions/june-2023.md) Q81.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q35; [June 2023](../../previous-papers/2023.md?id=june-2023) Q81.
 
 ### Line coding: digital data to digital signal
 
@@ -85,7 +85,7 @@ A sine wave has **amplitude** (height), **frequency** (waves per second, in Hz) 
 
 **Problem:** a long run of the same bit loses the timing. Manchester solves it but needs twice the bandwidth. **4B/5B** and **scrambling** (B8ZS, HDB3) are other cures.
 
-**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q84.
+**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q84.
 
 ### Analog to digital: PCM and delta modulation
 
@@ -136,7 +136,7 @@ Rounding causes **quantisation error**; more bits make it smaller, about 6 dB fo
 
 **Fibre:** light stays in by **total internal reflection**. **Single-mode** (one path, long distance) and **multimode** (many paths, shorter).
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q77.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q77.
 
 ### Transmission errors
 
@@ -146,7 +146,7 @@ Rounding causes **quantisation error**; more bits make it smaller, about 6 dB fo
 
 **Single-bit error:** one bit. **Burst error:** several near each other. **Handling:** detect and resend (**ARQ**), or send enough extra to repair (**forward error correction**).
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q110.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q110.
 
 ### Frequency and period
 
@@ -160,7 +160,7 @@ f = 1/T. Example: A period of 20 ms: f = 1/0.02 = **50 Hz** = 0.05 kHz.
 
 **Noiseless channel (Nyquist):** = B = 4 kHz, 8 levels: 2 × 4000 × 3 = **24 kbps**.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q42; [November 2020](../../previous-papers/sessions/november-2020.md) Q34.
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q42; [November 2020](../../previous-papers/2020.md?id=november-2020) Q34.
 
 ### RZ coding and choosing a line code
 
@@ -175,7 +175,7 @@ f = 1/T. Example: A period of 20 ms: f = 1/0.02 = **50 Hz** = 0.05 kHz.
 
 **PCM in full:** low-pass filter → sample → quantise → encode.
 
-**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q63; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q110, Q112, Q118.
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q63; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q110, Q112, Q118.
 
 ### TDM speed, and baud in Manchester code
 
@@ -187,7 +187,7 @@ f = 1/T. Example: A period of 20 ms: f = 1/0.02 = **50 Hz** = 0.05 kHz.
 
 **Real throughput** = frames per second × bits per frame. Example: 6000 frames a minute of 5000 bits: 500,000 bps.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q56; [November 2021](../../previous-papers/sessions/november-2021.md) Q94, Q98; [December 2023](../../previous-papers/sessions/december-2023.md) Q33.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q56; [November 2021](../../previous-papers/2021.md?id=november-2021) Q94, Q98; [December 2023](../../previous-papers/2023.md?id=december-2023) Q33.
 
 ### How much bandwidth does a website need?
 
@@ -199,7 +199,7 @@ f = 1/T. Example: A period of 20 ms: f = 1/0.02 = **50 Hz** = 0.05 kHz.
 
 **Traps:** bytes against bits (× 8), and minutes against seconds (÷ 60).
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q49.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q49.
 
 ## Exam notes
 
@@ -455,16 +455,16 @@ A modem changes between digital and analogue.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 131 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 110, 112, 118 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 84 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 16 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 33, 63 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 49, 81 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 35 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 94, 98 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 34, 88 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 56, 77 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 131 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 110, 112, 118 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 84 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 16 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 33, 63 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 49, 81 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 35 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 94, 98 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 34, 88 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 56, 77 |
 
 ### Official papers, 2016 to 2018
 

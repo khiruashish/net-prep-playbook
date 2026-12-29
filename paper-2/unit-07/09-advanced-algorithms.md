@@ -56,7 +56,7 @@
 
 **Chinese remainder theorem:** x = 2 (mod 3) and x = 3 (mod 5) gives x = 8 (mod 15).
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q63, Q70; [December 2023](../../previous-papers/sessions/december-2023.md) Q76.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q63, Q70; [December 2023](../../previous-papers/2023.md?id=december-2023) Q76.
 
 ### Polynomials and the FFT
 
@@ -71,7 +71,7 @@ The FFT chooses special points, the **complex roots of unity**, so that halves c
 
 **Horner's rule** finds a value with n multiplications: 2x³ + 3x + 1 = ((2x + 0)x + 3)x + 1. At x = 2: 23.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q42; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q26; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q27; [June 2023](../../previous-papers/sessions/june-2023.md) Q10.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q42; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q26; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q27; [June 2023](../../previous-papers/2023.md?id=june-2023) Q10.
 
 ### String matching, worked
 
@@ -117,7 +117,7 @@ An answer within a known factor of the best.
 
 Without the triangle inequality, no constant factor is possible for TSP unless P = NP.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q86, Q87; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q89.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q86, Q87; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q89.
 
 ### Randomised algorithms
 
@@ -157,7 +157,7 @@ Output 1, 2, 3, 3: four codes in place of six letters. The receiver rebuilds the
 
 **Rabin-Karp** compares hash values first: worst case Θ((n − m + 1)m).
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q35, Q75; [September 2022](../../previous-papers/sessions/september-2022.md) Q86, Q87; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q89.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q35, Q75; [September 2022](../../previous-papers/2022.md?id=september-2022) Q86, Q87; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q89.
 
 ## Exam notes
 
@@ -487,13 +487,13 @@ A Monte Carlo method has a fixed time but may be wrong with a small chance.
 
 | Session | Question numbers |
 |---|---|
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 76 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 10 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 27, 89 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 26 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 86, 87 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 35, 42, 75 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 63, 70 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 76 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 10 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 27, 89 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 26 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 86, 87 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 35, 42, 75 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 63, 70 |
 
 ### Official papers, 2016 to 2018
 

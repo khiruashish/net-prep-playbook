@@ -56,7 +56,7 @@ A **don't care (X)** is an input that never happens; treat it as 1 only when tha
 
 </details>
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q87; [December 2024](../../previous-papers/sessions/december-2024.md) Q20.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q87; [December 2024](../../previous-papers/2024.md?id=december-2024) Q20.
 
 ### A four-variable map, worked
 
@@ -71,7 +71,7 @@ F(A, B, C, D) = Σ(0, 2, 5, 7, 8, 10, 13, 15).
 
 The middle four 1s share B = 1 and D = 1: the term **BD**. The four corners are neighbours too, because the edges wrap. They share B = 0 and D = 0: the term **B′D′**. So F = BD + B′D′, which is B XNOR D.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q42; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q6; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q7; [June 2026](../../previous-papers/sessions/june-2026.md) Q55.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q42; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q6; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q7; [June 2026](../../previous-papers/2026.md?id=june-2026) Q55.
 
 ### Don't-care conditions
 
@@ -107,7 +107,7 @@ Join 4 full adders in a row to add 4-bit numbers. This **ripple-carry adder** is
 
 A **subtractor** uses the same adder: A − B = A + B′ + 1.
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q38.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q38.
 
 ### Decoder and multiplexer, worked
 
@@ -146,7 +146,7 @@ A decoder with an **enable** input works as a demultiplexer: send the data to th
 
 **ROM as logic:** a ROM with n address lines and m outputs can store any m functions of n inputs. **PLA:** AND and OR parts both programmable. **PAL:** only the AND part.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q93; [September 2022](../../previous-papers/sessions/september-2022.md) Q7.
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q93; [September 2022](../../previous-papers/2022.md?id=september-2022) Q7.
 
 ### Selection lines from a number
 
@@ -158,7 +158,7 @@ To send input number k of a multiplexer to the output, write k in binary on the 
 
 **Two variables** give 4 minterms; n variables give 2ⁿ.
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q46; [June 2026](../../previous-papers/sessions/june-2026.md) Q68, Q69, Q72.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q46; [June 2026](../../previous-papers/2026.md?id=june-2026) Q68, Q69, Q72.
 
 ## Exam notes
 
@@ -309,14 +309,14 @@ Each doubling of the group removes one letter: 4 − 3 = 1.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 55, 68, 69, 72 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 20 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 38, 46 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 7 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 6 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 7 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 87 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 42 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 55, 68, 69, 72 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 20 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 38, 46 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 7 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 6 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 7 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 87 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 42 |
 
 ### Official papers, 2016 to 2018
 

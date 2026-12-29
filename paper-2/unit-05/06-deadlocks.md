@@ -86,7 +86,7 @@ Safe order: **P1, P3, P4, P0, P2**. There may be others. Needs = maximum − has
 
 **When a request comes:** pretend to give it, run this check, and really give it only if the state stays safe.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q28.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q28.
 
 ### Detection
 
@@ -106,7 +106,7 @@ With one copy of each resource, draw a **wait-for graph** (only processes) and l
 
 **How many processes are safe?** With R copies and each needing m: n(m − 1) + 1 ≤ R. Example: 9 drives, each process needs 3: 2n + 1 ≤ 9, so n ≤ 4.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q70; [June 2019](../../previous-papers/sessions/june-2019.md) Q48; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q96, Q97, Q98, Q99, Q100.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q70; [June 2019](../../previous-papers/2019.md?id=june-2019) Q48; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q96, Q97, Q98, Q99, Q100.
 
 ## Exam notes
 
@@ -274,7 +274,7 @@ The Banker's algorithm avoids and the other two prevent a deadlock.
 
 | Session | Question numbers |
 |---|---|
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 96, 97, 98, 99, 100 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 28 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 48 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 70 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 96, 97, 98, 99, 100 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 28 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 48 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 70 |

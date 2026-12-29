@@ -60,7 +60,7 @@ Textbooks (Mano) use a small teaching computer with 4096 words of 16 bits.
 
 Its instruction has 1 bit I (direct or indirect), 3 bits of opcode and a 12-bit address.
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q82.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q82.
 
 ### Three kinds of instructions
 
@@ -70,7 +70,7 @@ Its instruction has 1 bit I (direct or indirect), 3 bits of opcode and a 12-bit 
 
 In this machine the opcode 111 means "not a memory instruction". Then the bit I decides between register-reference (0) and input-output (1).
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q13; [November 2020](../../previous-papers/sessions/november-2020.md) Q6; [December 2024](../../previous-papers/sessions/december-2024.md) Q84.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q13; [November 2020](../../previous-papers/2020.md?id=november-2020) Q6; [December 2024](../../previous-papers/2024.md?id=december-2024) Q84.
 
 ### Instruction cycle with timing
 
@@ -86,7 +86,7 @@ The control unit counts T0, T1, T2, … Each step happens at one count.
 
 **Worked example.** ADD: T4: DR ← M[AR]. T5: AC ← AC + DR, and start the next cycle.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q77; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q77; [December 2023](../../previous-papers/sessions/december-2023.md) Q77; [December 2024](../../previous-papers/sessions/december-2024.md) Q38; [June 2025](../../previous-papers/sessions/june-2025.md) Q73.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q77; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q77; [December 2023](../../previous-papers/2023.md?id=december-2023) Q77; [December 2024](../../previous-papers/2024.md?id=december-2024) Q38; [June 2025](../../previous-papers/2025.md?id=june-2025) Q73.
 
 ### Interrupt cycle
 
@@ -99,7 +99,7 @@ At the end of each instruction the CPU checks: is a device calling, and are inte
 
 Without interrupts the CPU would ask a slow keyboard "anything yet?" millions of times for each key press.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q60.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q60.
 
 ### Hardwired and microprogrammed control
 
@@ -110,7 +110,7 @@ Without interrupts the CPU would ask a slow keyboard "anything yet?" millions of
 | To change it | Redesign the circuit | Change the stored bits |
 | Usual in | RISC | CISC |
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q81.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q81.
 
 ### Skip instructions, and what happens at an interrupt
 
@@ -127,7 +127,7 @@ Without interrupts the CPU would ask a slow keyboard "anything yet?" millions of
 
 **Inside the routine:** save registers → find which flag is set → serve that device → restore registers → turn interrupts on → return.
 
-**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q67; [December 2024](../../previous-papers/sessions/december-2024.md) Q60; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q132.
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q67; [December 2024](../../previous-papers/2024.md?id=december-2024) Q60; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q132.
 
 ## Exam notes
 
@@ -303,13 +303,13 @@ Its control signals are read from a control memory, and this costs time.
 
 | Session | Question numbers |
 |---|---|
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 132 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 73 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 38, 60, 84 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 82 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 67, 77 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 77 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 77 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 60 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 6, 81 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 13 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 132 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 73 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 38, 60, 84 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 82 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 67, 77 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 77 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 77 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 60 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 6, 81 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 13 |

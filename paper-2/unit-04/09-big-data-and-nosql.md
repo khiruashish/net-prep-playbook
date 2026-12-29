@@ -70,7 +70,7 @@ flowchart TD
 
 Files are written once and read many times. Each DataNode sends a **heartbeat**; if it stops, its blocks are copied elsewhere. The **secondary NameNode** joins logs; it is not a live backup.
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q76.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q76.
 
 ### MapReduce, worked
 
@@ -82,7 +82,7 @@ Find the highest temperature for each city from (Delhi, 30), (Pune, 28), (Delhi,
 
 A **combiner** is a small reduce on each machine, to send less. It is safe for max and sum but not for a plain average. **Spark** keeps data in memory, so repeated work is much quicker than with MapReduce.
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q74.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q74.
 
 ### NoSQL types with examples
 
@@ -131,7 +131,7 @@ Two machines hold copies of your balance, and the link between them breaks. A wi
 
 **Order in MapReduce:** split the input → map → shuffle and sort → reduce. **HDFS** has a master (NameNode, metadata) and workers (DataNodes, blocks).
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q80; [June 2019](../../previous-papers/sessions/june-2019.md) Q38; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q69; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q74, Q76.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q80; [June 2019](../../previous-papers/2019.md?id=june-2019) Q38; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q69; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q74, Q76.
 
 ### More names to match
 
@@ -147,7 +147,7 @@ Two machines hold copies of your balance, and the link between them breaks. A wi
 
 **Veracity** = can we trust the data? **Hadoop roles:** NameNode is the master, DataNodes are workers.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q13; [September 2022](../../previous-papers/sessions/september-2022.md) Q75; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q69; [December 2024](../../previous-papers/sessions/december-2024.md) Q61.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q13; [September 2022](../../previous-papers/2022.md?id=september-2022) Q75; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q69; [December 2024](../../previous-papers/2024.md?id=december-2024) Q61.
 
 ## Exam notes
 
@@ -367,10 +367,10 @@ The break (P) has happened, so only one of C and A can be kept fully.
 
 | Session | Question numbers |
 |---|---|
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 74, 76 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 61 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 69 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 75 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 13 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 38 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 80 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 74, 76 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 61 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 69 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 75 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 13 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 38 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 80 |

@@ -61,7 +61,7 @@ Splitting into Student, Course and Teacher cures all three.
 
 From these come **union** (X → Y and X → Z give X → YZ), **decomposition** (the reverse) and **pseudo-transitivity**.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q67; [September 2022](../../previous-papers/sessions/september-2022.md) Q61; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q16; [June 2023](../../previous-papers/sessions/june-2023.md) Q51; [June 2025](../../previous-papers/sessions/june-2025.md) Q33; [June 2026](../../previous-papers/sessions/june-2026.md) Q88.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q67; [September 2022](../../previous-papers/2022.md?id=september-2022) Q61; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q16; [June 2023](../../previous-papers/2023.md?id=june-2023) Q51; [June 2025](../../previous-papers/2025.md?id=june-2025) Q33; [June 2026](../../previous-papers/2026.md?id=june-2026) Q88.
 
 ### Finding candidate keys, worked
 
@@ -71,7 +71,7 @@ R(A, B, C, D, E) with A → B, BC → D, D → E.
 2. (AC)⁺: start AC. A → B gives ABC. BC → D gives ABCD. D → E gives ABCDE. All columns.
 3. So **AC** is the only candidate key.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q82; [December 2019](../../previous-papers/sessions/december-2019.md) Q97; [November 2020](../../previous-papers/sessions/november-2020.md) Q14; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q14; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q8.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q82; [December 2019](../../previous-papers/2019.md?id=december-2019) Q97; [November 2020](../../previous-papers/2020.md?id=november-2020) Q14; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q14; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q8.
 
 ### Minimal (canonical) cover, worked
 
@@ -93,13 +93,13 @@ R(A, B, C, D), key AB, with AB → C and B → D.
 
 **Worked example.** R(Student, Subject, Teacher): (Student, Subject) → Teacher and Teacher → Subject. Teacher is not a super key, but Subject is prime. So R is in 3NF and not in BCNF.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q98; [June 2023](../../previous-papers/sessions/june-2023.md) Q29; [June 2025](../../previous-papers/sessions/june-2025.md) Q52.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q98; [June 2023](../../previous-papers/2023.md?id=june-2023) Q29; [June 2025](../../previous-papers/2025.md?id=june-2025) Q52.
 
 ### Lossless join and dependency preservation
 
 Splitting R into R1 and R2 is **lossless** if their shared columns are a key of R1 or R2. In the example, the shared column B is the key of R2, so it is lossless. If not, joining creates false rows (**spurious tuples**).
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q100; [June 2023](../../previous-papers/sessions/june-2023.md) Q24; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q21.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q100; [June 2023](../../previous-papers/2023.md?id=june-2023) Q24; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q21.
 
 ### Fourth and fifth normal forms
 
@@ -109,7 +109,7 @@ A person has several hobbies and several languages, and they are not connected. 
 
 **5NF** splits tables that can be rebuilt only by joining three or more parts.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q34; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q35; [December 2024](../../previous-papers/sessions/december-2024.md) Q34, Q78.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q34; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q35; [December 2024](../../previous-papers/2024.md?id=december-2024) Q34, Q78.
 
 ### Lossless or not? Three quick cases
 
@@ -142,7 +142,7 @@ R(A, B, C, D, E) with A → B, BC → D, D → A.
 
 **5NF** is about **join dependency**; **4NF** about multivalued dependency; **DKNF** about domains and keys.
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q2, Q41; [June 2026](../../previous-papers/sessions/june-2026.md) Q88.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q2, Q41; [June 2026](../../previous-papers/2026.md?id=june-2026) Q88.
 
 ### Minimal cover, worked
 
@@ -156,7 +156,7 @@ Make the smallest set of rules that means the same.
 
 **Match quickly:** BCNF: every FD comes from a key. 4NF: every MVD. 5NF (project-join normal form): every join dependency. 1NF: single values only.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q96, Q99; [September 2022](../../previous-papers/sessions/september-2022.md) Q61; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q50; [December 2023](../../previous-papers/sessions/december-2023.md) Q69; [December 2024](../../previous-papers/sessions/december-2024.md) Q78.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q96, Q99; [September 2022](../../previous-papers/2022.md?id=september-2022) Q61; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q50; [December 2023](../../previous-papers/2023.md?id=december-2023) Q69; [December 2024](../../previous-papers/2024.md?id=december-2024) Q78.
 
 ## Exam notes
 
@@ -449,20 +449,20 @@ Options:
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 88 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 33, 52 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 34, 78 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 2, 8, 21, 35, 41 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 69 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 24, 29, 51 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 16 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 14, 50 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 61 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 67 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 14 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 96, 97, 98, 99, 100 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 34 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 82 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 88 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 33, 52 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 34, 78 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 2, 8, 21, 35, 41 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 69 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 24, 29, 51 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 16 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 14, 50 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 61 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 67 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 14 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 96, 97, 98, 99, 100 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 34 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 82 |
 
 ### Official papers, 2016 to 2018
 

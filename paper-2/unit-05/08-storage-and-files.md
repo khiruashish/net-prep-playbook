@@ -53,7 +53,7 @@ Contiguous.
 
 **Worked example.** 7200 turns per minute = 120 per second, so 8.33 ms per turn and 4.17 ms average wait. Reading 1 of 100 sectors takes 0.083 ms. With a 5 ms seek, the total ≈ **9.25 ms**, nearly all of it waiting.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q18; [November 2020](../../previous-papers/sessions/november-2020.md) Q91, Q92, Q93, Q94, Q95; [September 2022](../../previous-papers/sessions/september-2022.md) Q8.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q18; [November 2020](../../previous-papers/2020.md?id=november-2020) Q91, Q92, Q93, Q94, Q95; [September 2022](../../previous-papers/2022.md?id=september-2022) Q8.
 
 ### All disk scheduling methods on one example
 
@@ -70,7 +70,7 @@ Requests 98, 183, 37, 122, 14, 124, 65, 67. Head at 53. Tracks 0 to 199.
 
 C-SCAN and C-LOOK here count the return jump.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q41; [November 2020](../../previous-papers/sessions/november-2020.md) Q16; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q19; [June 2023](../../previous-papers/sessions/june-2023.md) Q78; [December 2023](../../previous-papers/sessions/december-2023.md) Q17; [December 2024](../../previous-papers/sessions/december-2024.md) Q27; [June 2025](../../previous-papers/sessions/june-2025.md) Q98, Q100; [June 2026](../../previous-papers/sessions/june-2026.md) Q93.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q41; [November 2020](../../previous-papers/2020.md?id=november-2020) Q16; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q19; [June 2023](../../previous-papers/2023.md?id=june-2023) Q78; [December 2023](../../previous-papers/2023.md?id=december-2023) Q17; [December 2024](../../previous-papers/2024.md?id=december-2024) Q27; [June 2025](../../previous-papers/2025.md?id=june-2025) Q98, Q100; [June 2026](../../previous-papers/2026.md?id=june-2026) Q93.
 
 ### RAID levels
 
@@ -105,7 +105,7 @@ C-SCAN and C-LOOK here count the return jump.
 | Growing a file | Hard | Easy | Easy |
 | Waste | External gaps | Pointers | Index block |
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q72; [December 2023](../../previous-papers/sessions/december-2023.md) Q52.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q72; [December 2023](../../previous-papers/2023.md?id=december-2023) Q52.
 
 ### Free space, efficiency and recovery
 
@@ -143,7 +143,7 @@ If they are used with different chances, sort by length ÷ chance, smallest firs
 
 **Seek time** depends on how far the arm must move and on its inertia: it has to start and stop.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q16; [June 2025](../../previous-papers/sessions/june-2025.md) Q99; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q83; [June 2026](../../previous-papers/sessions/june-2026.md) Q86, Q93.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q16; [June 2025](../../previous-papers/2025.md?id=june-2025) Q99; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q83; [June 2026](../../previous-papers/2026.md?id=june-2026) Q86, Q93.
 
 ### Layers of a file system; largest file; tape
 
@@ -153,7 +153,7 @@ If they are used with different chances, sort by length ÷ chance, smallest firs
 
 **Tape, worked:** 100 inches/s, 1000 bytes/inch, 50,000 bytes in blocks of 1000 with a gap of 0.5 inch. Data 50 inches, 50 gaps 25 inches: 75 inches: **0.75 s**. A larger blocking factor means fewer gaps.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q17; [September 2022](../../previous-papers/sessions/september-2022.md) Q64; [June 2025](../../previous-papers/sessions/june-2025.md) Q19.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q17; [September 2022](../../previous-papers/2022.md?id=september-2022) Q64; [June 2025](../../previous-papers/2025.md?id=june-2025) Q19.
 
 ### RAID levels to match; SCAN and LOOK
 
@@ -171,7 +171,7 @@ If they are used with different chances, sort by length ÷ chance, smallest firs
 
 Some books do not count the jump: read the question.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q15, Q80; [June 2023](../../previous-papers/sessions/june-2023.md) Q46; [December 2024](../../previous-papers/sessions/december-2024.md) Q41; [June 2025](../../previous-papers/sessions/june-2025.md) Q64, Q96, Q97.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q15, Q80; [June 2023](../../previous-papers/2023.md?id=june-2023) Q46; [December 2024](../../previous-papers/2024.md?id=december-2024) Q41; [June 2025](../../previous-papers/2025.md?id=june-2025) Q64, Q96, Q97.
 
 ## Exam notes
 
@@ -502,19 +502,19 @@ Both are true. The real reason for A is that a tape has to be wound past all the
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 86, 93 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 83 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 19, 64, 96, 97, 98, 99, 100 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 27, 41 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 17, 52 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 46, 78 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 19 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 15, 80 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 8, 64 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 72 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 16, 17, 91, 92, 93, 94, 95 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 16, 41 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 18 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 86, 93 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 83 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 19, 64, 96, 97, 98, 99, 100 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 27, 41 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 17, 52 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 46, 78 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 19 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 15, 80 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 8, 64 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 72 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 16, 17, 91, 92, 93, 94, 95 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 16, 41 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 18 |
 
 ### Official papers, 2016 to 2018
 

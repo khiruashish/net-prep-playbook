@@ -43,7 +43,7 @@ Bellman-Ford.
 
 </details>
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q72; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q74; [December 2024](../../previous-papers/sessions/december-2024.md) Q46.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q72; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q74; [December 2024](../../previous-papers/2024.md?id=december-2024) Q46.
 
 ### BFS and DFS, worked
 
@@ -63,7 +63,7 @@ Taking neighbours in alphabetical order from A:
 
 **DFS edge types** in a directed graph: **tree**, **back** (to an ancestor; means a loop), **forward**, **cross**. An undirected graph has only tree and back edges.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q26; [November 2021](../../previous-papers/sessions/november-2021.md) Q45; [September 2022](../../previous-papers/sessions/september-2022.md) Q73; [December 2024](../../previous-papers/sessions/december-2024.md) Q71.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q26; [November 2021](../../previous-papers/2021.md?id=november-2021) Q45; [September 2022](../../previous-papers/2022.md?id=september-2022) Q73; [December 2024](../../previous-papers/2024.md?id=december-2024) Q71.
 
 ### Topological sort
 
@@ -73,7 +73,7 @@ Order tasks so that each comes after those it needs. It is possible only without
 
 **Strongly connected components:** groups in which everyone can reach everyone. Found by **Kosaraju** (two DFS runs) or **Tarjan** (one).
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q27; [June 2019](../../previous-papers/sessions/june-2019.md) Q65; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q94.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q27; [June 2019](../../previous-papers/2019.md?id=june-2019) Q65; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q94.
 
 ### Dijkstra, worked with a table
 
@@ -90,7 +90,7 @@ Shortest: B 1, A 3 (through B), C 8 (S-B-A-C). With a binary heap: O((V + E) log
 
 **Why not negative edges?** Once a dot is fixed, Dijkstra never looks again. A later negative edge might have made it shorter.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q40, Q41.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q40, Q41.
 
 ### Bellman-Ford and Floyd-Warshall
 
@@ -107,7 +107,7 @@ Edges: A–B 1, B–C 4, A–C 3, C–D 2, B–D 5.
 
 **Cut property:** the cheapest edge across any division of the dots belongs to some minimum spanning tree.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q12; [December 2019](../../previous-papers/sessions/december-2019.md) Q6; [November 2020](../../previous-papers/sessions/november-2020.md) Q78; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q82.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q12; [December 2019](../../previous-papers/2019.md?id=december-2019) Q6; [November 2020](../../previous-papers/2020.md?id=november-2020) Q78; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q82.
 
 ### Maximum flow, worked
 
@@ -151,7 +151,7 @@ With all weights different:
 
 **Rules of a flow network:** **capacity** (flow ≤ limit), **conservation** (in = out, except at the source and sink), **skew symmetry** (f(u, v) = −f(v, u)).
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q61, Q69; [November 2020](../../previous-papers/sessions/november-2020.md) Q70; [November 2021](../../previous-papers/sessions/november-2021.md) Q50; [September 2022](../../previous-papers/sessions/september-2022.md) Q85; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q92, Q93, Q94, Q95, Q98.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q61, Q69; [November 2020](../../previous-papers/2020.md?id=november-2020) Q70; [November 2021](../../previous-papers/2021.md?id=november-2021) Q50; [September 2022](../../previous-papers/2022.md?id=september-2022) Q85; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q92, Q93, Q94, Q95, Q98.
 
 ### What DFS and BFS trees look like
 
@@ -162,7 +162,7 @@ In an **undirected** graph:
 
 **Best-first search** always opens the node that looks nearest to the goal. **Prim's order:** always add the cheapest line that leaves the tree so far.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q78, Q86; [November 2021](../../previous-papers/sessions/november-2021.md) Q45; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q82.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q78, Q86; [November 2021](../../previous-papers/2021.md?id=november-2021) Q45; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q82.
 
 ## Exam notes
 
@@ -472,16 +472,16 @@ A is a known fact. Kruskal takes the lightest edge anywhere and Prim the lightes
 
 | Session | Question numbers |
 |---|---|
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 92, 93, 94, 95, 98 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 46, 71 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 74 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 72, 82 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 73, 85 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 45, 50 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 26, 70, 78, 86 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 6, 40, 41 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 61, 65, 69 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 12, 27 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 92, 93, 94, 95, 98 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 46, 71 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 74 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 72, 82 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 73, 85 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 45, 50 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 26, 70, 78, 86 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 6, 40, 41 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 61, 65, 69 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 12, 27 |
 
 ### Official papers, 2016 to 2018
 

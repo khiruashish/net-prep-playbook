@@ -37,7 +37,7 @@ True. The promise was never tested, so it was never broken.
 
 </details>
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q1; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q24.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q1; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q24.
 
 ### Truth tables step by step
 
@@ -52,7 +52,7 @@ A truth table tries every possible case. With 2 statements there are 4 rows; wit
 
 Two statements are **equivalent** if their columns match in every row.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q3.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q3.
 
 ### Propositional equivalences
 
@@ -70,7 +70,7 @@ These are "same meaning" rules. They let you simplify without a table.
 
 **Worked example.** Negate "If it rains, I stay home". ¬(p → q) ≡ ¬(¬p ∨ q) ≡ p ∧ ¬q. In words: "It rains and I do not stay home."
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q2; [June 2019](../../previous-papers/sessions/june-2019.md) Q8; [November 2020](../../previous-papers/sessions/november-2020.md) Q3; [November 2021](../../previous-papers/sessions/november-2021.md) Q21; [September 2022](../../previous-papers/sessions/september-2022.md) Q11; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q1; [December 2024](../../previous-papers/sessions/december-2024.md) Q14; [June 2025](../../previous-papers/sessions/june-2025.md) Q28, Q34; [June 2026](../../previous-papers/sessions/june-2026.md) Q54.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q2; [June 2019](../../previous-papers/2019.md?id=june-2019) Q8; [November 2020](../../previous-papers/2020.md?id=november-2020) Q3; [November 2021](../../previous-papers/2021.md?id=november-2021) Q21; [September 2022](../../previous-papers/2022.md?id=september-2022) Q11; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q1; [December 2024](../../previous-papers/2024.md?id=december-2024) Q14; [June 2025](../../previous-papers/2025.md?id=june-2025) Q28, Q34; [June 2026](../../previous-papers/2026.md?id=june-2026) Q54.
 
 ### Normal forms: CNF, DNF, PCNF and PDNF
 
@@ -87,7 +87,7 @@ Exams often ask you to change a formula into a standard shape.
 
 **Remember:** number of PDNF groups + number of PCNF groups = 2ⁿ. Here 3 + 1 = 4.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q6; [November 2020](../../previous-papers/sessions/november-2020.md) Q38.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q6; [November 2020](../../previous-papers/2020.md?id=november-2020) Q38.
 
 ### Predicates and nested quantifiers
 
@@ -104,7 +104,7 @@ The second always implies the first, but not the other way round.
 
 **Worked example.** Negate ∀x ∃y (x &lt; y). Flip each quantifier, then the statement: ∃x ∀y (x ≥ y).
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q1; [December 2023](../../previous-papers/sessions/december-2023.md) Q41, Q56; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q61, Q87.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q1; [December 2023](../../previous-papers/2023.md?id=december-2023) Q41, Q56; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q61, Q87.
 
 ### Rules of inference
 
@@ -124,7 +124,7 @@ These are safe steps from known facts to a new one.
 
 **Worked example.** "If I study, I pass. If I pass, I celebrate. I did not celebrate." From the first two: study → celebrate. With "not celebrate", modus tollens gives: I did not study.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q95.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q95.
 
 ### Every law of logic, with names
 
@@ -149,7 +149,7 @@ These are safe steps from known facts to a new one.
 
 **Worked example.** Simplify (r ∨ q) ∧ (p ∨ ¬q). Distribute: (r ∧ p) ∨ (r ∧ ¬q) ∨ (q ∧ p) ∨ (q ∧ ¬q). The last is F and the first is extra (consensus). Result: **(p ∧ q) ∨ (r ∧ ¬q)**.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q60; [November 2017](../../previous-papers/november-2017-paper-2.md) Q8; [September 2022](../../previous-papers/sessions/september-2022.md) Q71; [December 2023](../../previous-papers/sessions/december-2023.md) Q72; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q47; [June 2026](../../previous-papers/sessions/june-2026.md) Q138.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q60; [November 2017](../../previous-papers/november-2017-paper-2.md) Q8; [September 2022](../../previous-papers/2022.md?id=september-2022) Q71; [December 2023](../../previous-papers/2023.md?id=december-2023) Q72; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q47; [June 2026](../../previous-papers/2026.md?id=june-2026) Q138.
 
 ### Axiom, conjecture, theorem and similar words
 
@@ -183,7 +183,7 @@ The new name matters: "someone is as tall as Everest" does not let you say it is
 
 **Negation:** ¬∃x P(x) ≡ ∀x ¬P(x), and ¬∀x P(x) ≡ ∃x ¬P(x).
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q6; [November 2017](../../previous-papers/november-2017-paper-2.md) Q9; [July 2018](../../previous-papers/july-2018-paper-2.md) Q79, Q85; [December 2019](../../previous-papers/sessions/december-2019.md) Q59; [November 2020](../../previous-papers/sessions/november-2020.md) Q40.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q6; [November 2017](../../previous-papers/november-2017-paper-2.md) Q9; [July 2018](../../previous-papers/july-2018-paper-2.md) Q79, Q85; [December 2019](../../previous-papers/2019.md?id=december-2019) Q59; [November 2020](../../previous-papers/2020.md?id=november-2020) Q40.
 
 ### Spotting tautologies quickly
 
@@ -202,7 +202,7 @@ To test an "if … then" formula, try to make the left side true and the right s
 
 **PCNF** (principal conjunctive normal form) uses one full OR group for each F row.
 
-**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q46; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q56; [June 2026](../../previous-papers/sessions/june-2026.md) Q54.
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q46; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q56; [June 2026](../../previous-papers/2026.md?id=june-2026) Q54.
 
 ### True or false over the integers
 
@@ -216,7 +216,7 @@ Read ∀x ∃y as a game: someone gives you x and you must find y.
 
 **Worked example.** ∃x ∃y (x + y = 5 ∧ x − y = 2). Adding gives 2x = 7, not a whole number: **false**.
 
-**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q42, Q57; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q55; [June 2026](../../previous-papers/sessions/june-2026.md) Q57.
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q42, Q57; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q55; [June 2026](../../previous-papers/2026.md?id=june-2026) Q57.
 
 ### Counting models, and the opposite of "some"
 
@@ -234,7 +234,7 @@ A **model** is one choice of true or false for every letter that makes the formu
 
 **Who tells the truth?** Try each person as the guilty one and count the true statements. Example: Ravi says "Sita did it". Sita says "I did not". Exactly one of them speaks the truth, whoever did it, so this alone cannot find the guilty one. You need one more statement.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q98; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q1, Q86.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q98; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q1, Q86.
 
 ## Exam notes
 
@@ -578,21 +578,21 @@ With p false and q true, both given statements hold, but p does not. This wrong 
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 54, 57, 138 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 55, 56 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 28, 34 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 14 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 24, 47, 61, 87 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 41, 42, 46, 56, 57, 72 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 3 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 1, 86 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 1 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 11, 71, 95 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 21 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 3, 38, 40 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 59 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 6, 8 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 1, 2, 98 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 54, 57, 138 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 55, 56 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 28, 34 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 14 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 24, 47, 61, 87 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 41, 42, 46, 56, 57, 72 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 3 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 1, 86 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 1 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 11, 71, 95 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 21 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 3, 38, 40 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 59 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 6, 8 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 1, 2, 98 |
 
 ### Official papers, 2016 to 2018
 

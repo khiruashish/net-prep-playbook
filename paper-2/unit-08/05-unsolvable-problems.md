@@ -42,7 +42,7 @@ Yes. That is decidable.
 
 </details>
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q38; [June 2019](../../previous-papers/sessions/june-2019.md) Q79.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q38; [June 2019](../../previous-papers/2019.md?id=june-2019) Q79.
 
 ### The halting problem as a story
 
@@ -67,7 +67,7 @@ Order 3, 2, 3, 1: top = bba ab bba a = bbaabbbaa. Bottom = bb aa bb baa = bbaabb
 
 One solution is easy to check, but no method can always tell whether a solution exists. With an alphabet of a single letter it is decidable.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q52; [September 2022](../../previous-papers/sessions/september-2022.md) Q65.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q52; [September 2022](../../previous-papers/2022.md?id=september-2022) Q65.
 
 ### What is decidable? A table
 
@@ -82,7 +82,7 @@ One solution is easy to check, but no method can always tell whether a solution 
 
 "No" means undecidable.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q37; [June 2019](../../previous-papers/sessions/june-2019.md) Q77; [December 2019](../../previous-papers/sessions/december-2019.md) Q51; [November 2020](../../previous-papers/sessions/november-2020.md) Q55, Q87; [September 2022](../../previous-papers/sessions/september-2022.md) Q66; [June 2023](../../previous-papers/sessions/june-2023.md) Q66.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q37; [June 2019](../../previous-papers/2019.md?id=june-2019) Q77; [December 2019](../../previous-papers/2019.md?id=december-2019) Q51; [November 2020](../../previous-papers/2020.md?id=november-2020) Q55, Q87; [September 2022](../../previous-papers/2022.md?id=september-2022) Q66; [June 2023](../../previous-papers/2023.md?id=june-2023) Q66.
 
 ### Measuring complexity: tractable and intractable
 
@@ -290,12 +290,12 @@ But if it never stops, no answer comes. So the problem is not decidable.
 
 | Session | Question numbers |
 |---|---|
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 66 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 65, 66 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 55, 87 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 51, 52 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 77, 79 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 37, 38 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 66 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 65, 66 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 55, 87 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 51, 52 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 77, 79 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 37, 38 |
 
 ### Official papers, 2016 to 2018
 

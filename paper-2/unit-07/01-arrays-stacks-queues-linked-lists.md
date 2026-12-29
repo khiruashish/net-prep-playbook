@@ -38,7 +38,7 @@ A **data structure** is a way of arranging data so that it is easy to use.
 
 </details>
 
-**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q113.
+**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q113.
 
 ### Arrays and address calculation, worked
 
@@ -55,7 +55,7 @@ A **data structure** is a way of arranging data so that it is easy to use.
 
 **Worked example.** 4 × 5 array, base 1000, size 4: a[2][3] row-major = 1000 + 13 × 4 = 1052. Column-major = 1000 + 14 × 4 = 1056.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q45.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q45.
 
 ### Sparse matrix
 
@@ -88,7 +88,7 @@ A matrix that is mostly zeros wastes space. Store only the non-zero items as **t
 
 **Worked example.** How many output orders can a stack give for 1, 2, 3 pushed in order? The Catalan number 5. The impossible one is 3, 1, 2.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q24; [November 2021](../../previous-papers/sessions/november-2021.md) Q41, Q85; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q57; [December 2023](../../previous-papers/sessions/december-2023.md) Q4; [June 2025](../../previous-papers/sessions/june-2025.md) Q22.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q24; [November 2021](../../previous-papers/2021.md?id=november-2021) Q41, Q85; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q57; [December 2023](../../previous-papers/2023.md?id=december-2023) Q4; [June 2025](../../previous-papers/2025.md?id=june-2025) Q22.
 
 ### Queues, circular queues and deques
 
@@ -98,7 +98,7 @@ In a simple array queue, freed places at the front are wasted. A **circular queu
 
 **Two stacks make a queue:** push into S1. To remove, if S2 is empty, move everything from S1 to S2 (this reverses the order), then pop S2. **Uses:** printers, CPU scheduling, BFS.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q42; [June 2023](../../previous-papers/sessions/june-2023.md) Q18; [December 2024](../../previous-papers/sessions/december-2024.md) Q33; [June 2025](../../previous-papers/sessions/june-2025.md) Q49.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q42; [June 2023](../../previous-papers/2023.md?id=june-2023) Q18; [December 2024](../../previous-papers/2024.md?id=december-2024) Q33; [June 2025](../../previous-papers/2025.md?id=june-2025) Q49.
 
 ### Linked lists: insert and delete
 
@@ -119,7 +119,7 @@ The order matters: if you change P.next first, the rest of the list is lost.
 
 **Reverse a list** with three pointers: previous, current, next. **Find a loop** with one slow and one fast pointer: they meet if there is a loop (**Floyd**).
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q29.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q29.
 
 ### Priority queues
 
@@ -131,7 +131,7 @@ The most important item leaves first, like an emergency ward.
 | Sorted array | O(n) | O(1) |
 | Heap | O(log n) | O(log n) |
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q37.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q37.
 
 ### Restricted deques and pushing through a stack and queue
 
@@ -151,7 +151,7 @@ It saves space, but you must know where you came from.
 
 **Prefix evaluation:** read from **right to left**; push numbers; at an operator take two, the **first** popped is the left one. Example: − × 5 4 / 12 3: 12/3 = 4, 5 × 4 = 20, 20 − 4 = **16**.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q89; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q58.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q89; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q58.
 
 ## Exam notes
 
@@ -399,16 +399,16 @@ The other two must walk along the list.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 113 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 58 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 22, 49 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 33 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 4 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 18, 45, 89 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 57 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 41, 42, 85 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 37 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 24, 29 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 113 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 58 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 22, 49 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 33 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 4 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 18, 45, 89 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 57 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 41, 42, 85 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 37 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 24, 29 |
 
 ### Official papers, 2016 to 2018
 
