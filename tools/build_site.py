@@ -109,7 +109,7 @@ entries = []
 pages = [u['p'] for q in papers for u in q['units']] + [t[1] for q in papers for u in q['units'] for t in u['topics']]
 pages += [x[1] for s in sections for g in s['g'] for x in g[1]]
 for page in pages:
-    if page.startswith(('/questions/paper-', '/previous-papers/practice/')): continue  # copies of questions that are in the topic pages
+    if page.startswith(('/questions/paper-', '/previous-papers/practice/', '/previous-papers/20')): continue  # copies of questions that are in the topic pages
     seen, fence, cur, part = {}, False, None, ''
     head = title(page[1:] + '.md')
     for line in read(page[1:] + '.md').split('\n') + ['# end']:
