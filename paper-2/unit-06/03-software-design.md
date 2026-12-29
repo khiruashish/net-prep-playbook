@@ -40,7 +40,7 @@ Common coupling.
 
 </details>
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q60; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q64.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q60; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q64.
 
 ### Design ideas: abstraction, refinement, modularity
 
@@ -51,7 +51,7 @@ Common coupling.
 - **Information hiding (Parnas):** hide decisions that may change inside a module.
 - **Functional independence:** high cohesion and low coupling together.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q90.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q90.
 
 ### Cohesion types with examples
 
@@ -65,7 +65,7 @@ Common coupling.
 | Logical | "All input functions", chosen by a flag |
 | Coincidental | Unrelated bits together |
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q77; [September 2022](../../previous-papers/sessions/september-2022.md) Q44; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q83; [June 2025](../../previous-papers/sessions/june-2025.md) Q21.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q77; [September 2022](../../previous-papers/2022.md?id=september-2022) Q44; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q83; [June 2025](../../previous-papers/2025.md?id=june-2025) Q21.
 
 ### Coupling types with examples
 
@@ -78,7 +78,7 @@ Common coupling.
 | Common | Both use a global variable |
 | Content | One changes the inside of the other |
 
-**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q69.
+**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q69.
 
 ### Architectural styles
 
@@ -101,7 +101,7 @@ A **pattern** is a proven answer to a common design problem ("Gang of Four", 23 
 - **Structural:** **Adapter** (joins two that do not fit, like a plug adapter), **Facade** (one simple front).
 - **Behavioural:** **Observer** (tells all followers of a change, like a channel's subscribers), **Strategy** (swap the method while running).
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q68.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q68.
 
 ### Data design, transform and transaction mapping
 
@@ -123,7 +123,7 @@ In **structured design** a DFD becomes a **structure chart**. **Transform mappin
 
 **SOLID** principles: single responsibility, open-closed (add without changing), Liskov substitution (a child can replace its parent), interface segregation (small interfaces), dependency inversion (depend on abstractions).
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q54; [December 2019](../../previous-papers/sessions/december-2019.md) Q33, Q89; [November 2020](../../previous-papers/sessions/november-2020.md) Q19, Q50.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q54; [December 2019](../../previous-papers/2019.md?id=december-2019) Q33, Q89; [November 2020](../../previous-papers/2020.md?id=november-2020) Q19, Q50.
 
 ### User interface and component design
 
@@ -133,7 +133,7 @@ Test it with real users: can they do the task without help?
 
 **Component design** fills in the inside with flowcharts, pseudocode or **decision tables**, which list every mix of conditions with its action.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q52; [November 2021](../../previous-papers/sessions/november-2021.md) Q12.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q52; [November 2021](../../previous-papers/2021.md?id=november-2021) Q12.
 
 ### More design patterns
 
@@ -166,7 +166,7 @@ A dashed arrow means "depends on". A **subsystem** groups parts with a clear int
 
 **Coupling by key phrase:** changes another's internal data = **content**; passes a flag = **control**; passes a whole structure = **stamp**; passes simple values = **data**.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q88; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q79, Q139.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q88; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q79, Q139.
 
 ### Web design layers and object-oriented steps
 
@@ -180,7 +180,7 @@ A dashed arrow means "depends on". A **subsystem** groups parts with a clear int
 
 **Level 0 data flow diagram** = context diagram: the whole system as one circle.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q77; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q23; [December 2023](../../previous-papers/sessions/december-2023.md) Q36, Q79; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q136.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q77; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q23; [December 2023](../../previous-papers/2023.md?id=december-2023) Q36, Q79; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q136.
 
 ### Rules of good coding
 
@@ -194,7 +194,7 @@ A dashed arrow means "depends on". A **subsystem** groups parts with a clear int
 
 **A module** should do one thing. Modules should talk to each other only through the calls meant for that, and not reach into each other's data.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q21; [December 2024](../../previous-papers/sessions/december-2024.md) Q90.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q21; [December 2024](../../previous-papers/2024.md?id=december-2024) Q90.
 
 ## Exam notes
 
@@ -493,20 +493,20 @@ Both are true. The reason for A is that the view and the model are separate part
 
 | Session | Question numbers |
 |---|---|
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 79, 136, 139 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 21, 69 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 90 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 64 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 36, 79 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 88 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 68, 83 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 21, 23 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 44, 77, 90 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 12 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 19, 50, 77 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 33, 89 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 52 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 54, 60 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 79, 136, 139 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 21, 69 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 90 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 64 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 36, 79 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 88 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 68, 83 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 21, 23 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 44, 77, 90 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 12 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 19, 50, 77 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 33, 89 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 52 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 54, 60 |
 
 ### Official papers, 2016 to 2018
 

@@ -77,7 +77,7 @@ Fewer addresses make each instruction shorter but the program longer.
 
 **Worked example.** A 32-bit instruction has two 12-bit addresses. 8 bits remain, giving 256 two-address instructions. If only 250 are used, the 6 free codes give 6 × 2¹² = 24,576 one-address instructions. This is **expanding opcode**.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q14; [December 2019](../../previous-papers/sessions/december-2019.md) Q10.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q14; [December 2019](../../previous-papers/2019.md?id=december-2019) Q10.
 
 ### All addressing modes, worked
 
@@ -95,7 +95,7 @@ The instruction holds the number 500. PC = 202 after fetching, R1 = 400, index r
 | Auto-increment | 400, then R1 = 401 | 700 |
 | Auto-decrement | R1 = 399 first, then 399 | M[399] |
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q13; [June 2019](../../previous-papers/sessions/june-2019.md) Q11; [December 2019](../../previous-papers/sessions/december-2019.md) Q86.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q13; [June 2019](../../previous-papers/2019.md?id=june-2019) Q11; [December 2019](../../previous-papers/2019.md?id=december-2019) Q86.
 
 ### Status flags and program control
 
@@ -103,7 +103,7 @@ After each calculation the ALU sets **flags**: **Z** (zero), **S** (negative), *
 
 **Worked example.** 0111 + 0001 = 1000 in 4 bits. As signed numbers 7 + 1 gives −8, so V = 1. There is no carry out, so C = 0.
 
-**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q83.
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q83.
 
 ### RISC and CISC
 
@@ -118,7 +118,7 @@ After each calculation the ALU sets **flags**: **Z** (zero), **S** (negative), *
 
 Some RISC chips use **register windows**: a call uses the next set of registers instead of saving to memory.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q89.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q89.
 
 ### Matching addressing modes to uses
 
@@ -149,7 +149,7 @@ Some RISC chips use **register windows**: a call uses the next set of registers 
 | RISC has many addressing modes | No |
 | In RISC, any instruction may use memory | No, only load and store |
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q68; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q133.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q68; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q133.
 
 ## Exam notes
 
@@ -316,12 +316,12 @@ Conditional jumps test these flags.
 
 | Session | Question numbers |
 |---|---|
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 133 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 83 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 89 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 10, 68, 86 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 11 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 13, 14 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 133 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 83 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 89 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 10, 68, 86 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 11 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 13, 14 |
 
 ### Official papers, 2016 to 2018
 

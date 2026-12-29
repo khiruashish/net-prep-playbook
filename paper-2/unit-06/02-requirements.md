@@ -51,7 +51,7 @@ For an online exam system:
 
 **Domain requirements** come from the field itself, such as "marks must follow university rules".
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q21.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q21.
 
 ### Collecting requirements
 
@@ -66,7 +66,7 @@ For an online exam system:
 
 **Quality function deployment (QFD)** sorts needs into **normal** (asked for), **expected** (so obvious that nobody says it) and **exciting** (a pleasant surprise).
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q29; [June 2025](../../previous-papers/sessions/june-2025.md) Q66.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q29; [June 2025](../../previous-papers/2025.md?id=june-2025) Q66.
 
 ### Writing a use case
 
@@ -104,13 +104,13 @@ Usual parts (IEEE 830 style): introduction, overall description, specific requir
 
 A **traceability matrix** links each need to its design, code and test, so nothing is forgotten.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q52; [December 2024](../../previous-papers/sessions/december-2024.md) Q48; [June 2026](../../previous-papers/sessions/june-2026.md) Q101.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q52; [December 2024](../../previous-papers/2024.md?id=december-2024) Q48; [June 2026](../../previous-papers/2026.md?id=june-2026) Q101.
 
 ### Ethnography
 
 In **ethnography** an analyst joins the workplace and watches people for some time. It shows what they **really** do, including habits nobody mentions. It is weak for finding completely new features. The **SRS** then records both functional and non-functional needs.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q37; [June 2026](../../previous-papers/sessions/june-2026.md) Q101.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q37; [June 2026](../../previous-papers/2026.md?id=june-2026) Q101.
 
 ### Jackson's three kinds of statements; good SRS words
 
@@ -126,7 +126,7 @@ Michael Jackson says a description of needs contains **designations** (what our 
 
 **Traceability tables:** features, source, dependency, subsystem, interface.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q52; [November 2021](../../previous-papers/sessions/november-2021.md) Q14; [September 2022](../../previous-papers/sessions/september-2022.md) Q26, Q94; [December 2024](../../previous-papers/sessions/december-2024.md) Q6, Q57.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q52; [November 2021](../../previous-papers/2021.md?id=november-2021) Q14; [September 2022](../../previous-papers/2022.md?id=september-2022) Q26, Q94; [December 2024](../../previous-papers/2024.md?id=december-2024) Q6, Q57.
 
 ### The five checks on requirements
 
@@ -142,7 +142,7 @@ Michael Jackson says a description of needs contains **designations** (what our 
 
 **Integrated product team (IPT):** people from all sides (users, designers, testers, maintainers) work as one team. In a software IPT they collect the needs, specify the software and plan the work together.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q88; [June 2023](../../previous-papers/sessions/june-2023.md) Q1.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q88; [June 2023](../../previous-papers/2023.md?id=june-2023) Q1.
 
 ## Exam notes
 
@@ -316,12 +316,12 @@ Options:
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 101 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 66 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 6, 48, 57 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 1, 37 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 21 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 88 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 26, 29, 94 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 14 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 52 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 101 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 66 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 6, 48, 57 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 1, 37 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 21 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 88 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 26, 29, 94 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 14 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 52 |

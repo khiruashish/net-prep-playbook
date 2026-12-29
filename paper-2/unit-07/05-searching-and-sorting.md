@@ -76,7 +76,7 @@ flowchart TD
 
 Merging lists of m and n items needs at most m + n − 1 comparisons.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q78; [June 2026](../../previous-papers/sessions/june-2026.md) Q107.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q78; [June 2026](../../previous-papers/2026.md?id=june-2026) Q107.
 
 ### Quick sort, worked
 
@@ -103,13 +103,13 @@ List 7, 2, 9, 4, 5 with the last item 5 as pivot (Lomuto). Smaller ones go left:
 
 **Bucket sort** spreads items into ranges and sorts each. **Shell sort** is insertion sort with large jumps first.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q2.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q2.
 
 ### Which sort should I choose?
 
 Nearly sorted or very small: insertion. Must be stable: merge. Little memory and a guaranteed time: heap. General use: quick. Small whole numbers: counting or radix.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q62; [December 2024](../../previous-papers/sessions/december-2024.md) Q86.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q62; [December 2024](../../previous-papers/2024.md?id=december-2024) Q86.
 
 ### Sorting strings, and passes of radix sort
 
@@ -131,7 +131,7 @@ Comparing two strings of length n takes up to n steps. So merge sort of n string
 
 **Stable:** bubble, insertion, merge. **Not stable:** quick, shell, heap, selection.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q30; [June 2019](../../previous-papers/sessions/june-2019.md) Q64; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q59; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q90; [June 2026](../../previous-papers/sessions/june-2026.md) Q107.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q30; [June 2019](../../previous-papers/2019.md?id=june-2019) Q64; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q59; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q90; [June 2026](../../previous-papers/2026.md?id=june-2026) Q107.
 
 ## Exam notes
 
@@ -304,14 +304,14 @@ Each step then splits off only one item.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 107 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 90 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 86 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 59 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 2 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 78 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 62, 64 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 30 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 107 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 90 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 86 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 59 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 2 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 78 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 62, 64 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 30 |
 
 ### Official papers, 2016 to 2018
 

@@ -43,7 +43,7 @@ P = NP.
 
 </details>
 
-**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q26.
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q26.
 
 ### Lower bounds and comparison trees
 
@@ -55,7 +55,7 @@ How quick can sorting ever be? Draw every comparison as a fork with two ways: a 
 
 **Lower bound by reduction:** if a quick method for problem B would give a quick method for sorting, then B cannot be quicker than sorting. Example: finding the **convex hull** needs at least n log n.
 
-**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q109.
+**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q109.
 
 ### P, NP, NP-hard and NP-complete, with a picture
 
@@ -77,7 +77,7 @@ This picture assumes P ≠ NP, which most people believe but nobody has proved.
 | Minimum spanning tree | Travelling salesman (yes/no form) |
 | Fractional knapsack | 0/1 knapsack (yes/no form) |
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q57; [June 2023](../../previous-papers/sessions/june-2023.md) Q16.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q57; [June 2023](../../previous-papers/2023.md?id=june-2023) Q16.
 
 ### Reducibility, worked
 
@@ -106,7 +106,7 @@ Deciding whether a Boolean function of n variables can be 1 needs up to 2ⁿ row
 
 **NP-complete and NP-hard:** every NP-complete problem is NP-hard, but not the other way round. If P = NP, all NP-complete problems are in P.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q32; [July 2018](../../previous-papers/july-2018-paper-2.md) Q30; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q56.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q32; [July 2018](../../previous-papers/july-2018-paper-2.md) Q30; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q56.
 
 ### What NP does and does not say
 
@@ -114,7 +114,7 @@ If a problem is in NP, it can be solved in **non-deterministic polynomial** time
 
 **co-NP** holds the opposites of NP problems. P lies inside both. If P = NP, then NP = co-NP.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q67; [June 2026](../../previous-papers/sessions/june-2026.md) Q115.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q67; [June 2026](../../previous-papers/2026.md?id=june-2026) Q115.
 
 ## Exam notes
 
@@ -358,12 +358,12 @@ The rest of an independent set is a vertex cover: 12 − 7.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 109, 115 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 26 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 16 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 56 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 57 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 67 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 109, 115 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 26 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 16 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 56 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 57 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 67 |
 
 ### Official papers, 2016 to 2018
 

@@ -42,7 +42,7 @@ Adaptive.
 
 </details>
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q70.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q70.
 
 ### Change control, step by step
 
@@ -67,13 +67,13 @@ git merge login          join it to the main line
 
 A **conflict** appears when two people change the same line; a person must choose. **Centralised** systems (SVN) keep one main copy. **Distributed** ones (Git) give everyone the full history.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q55.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q55.
 
 ### Software reuse
 
 Reuse code, designs, tests and even documents. **Benefits:** quicker, cheaper, already tested. **Difficulties:** finding the right part, understanding it, trusting it, and small mismatches. **Levels:** functions, classes, components, frameworks, whole products (**COTS**, commercial off-the-shelf).
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q54; [June 2023](../../previous-papers/sessions/june-2023.md) Q19.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q54; [June 2023](../../previous-papers/2023.md?id=june-2023) Q19.
 
 ### Maintenance and Lehman's laws
 
@@ -81,7 +81,7 @@ Of all maintenance work, perfective is usually said to be about half, and correc
 
 **Lehman's laws:** a program in use must keep changing or it becomes less useful. As it changes, it becomes more complex, unless someone works to tidy it.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q53; [June 2019](../../previous-papers/sessions/june-2019.md) Q58; [November 2020](../../previous-papers/sessions/november-2020.md) Q20; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q23.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q53; [June 2019](../../previous-papers/2019.md?id=june-2019) Q58; [November 2020](../../previous-papers/2020.md?id=november-2020) Q20; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q23.
 
 ### Re-engineering and reverse engineering
 
@@ -96,7 +96,7 @@ Of all maintenance work, perfective is usually said to be about half, and correc
 
 Choose it when the software still matters to the business but is hard to change.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q58; [June 2025](../../previous-papers/sessions/june-2025.md) Q18.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q58; [June 2025](../../previous-papers/2025.md?id=june-2025) Q18.
 
 ### Version, release and variant
 
@@ -120,7 +120,7 @@ SMI = (M − (added + changed + deleted))/M, where M is the number of modules in
 
 **What belongs in version control?** Source, documents, build files, tests. **Not** output files that can be made again.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q57; [November 2021](../../previous-papers/sessions/november-2021.md) Q16.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q57; [November 2021](../../previous-papers/2021.md?id=november-2021) Q16.
 
 ### What "open source" means
 
@@ -134,7 +134,7 @@ The Open Source Definition lists conditions for a licence. The main ones:
 
 So **open source does not mean that selling is forbidden.** **Freeware** costs nothing, but often gives no source code.
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q55.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q55.
 
 ## Exam notes
 
@@ -291,14 +291,14 @@ Another law says that it grows more complex unless work is done against it.
 
 | Session | Question numbers |
 |---|---|
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 18 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 70 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 19 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 23, 55 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 16 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 20 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 54, 55, 58 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 53, 57, 58 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 18 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 70 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 19 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 23, 55 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 16 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 20 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 54, 55, 58 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 53, 57, 58 |
 
 ### Official papers, 2016 to 2018
 

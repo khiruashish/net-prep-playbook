@@ -40,7 +40,7 @@ Durability.
 
 </details>
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q73; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q49; [June 2023](../../previous-papers/sessions/june-2023.md) Q53.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q73; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q49; [June 2023](../../previous-papers/2023.md?id=june-2023) Q53.
 
 ### Transaction states
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 
 **Commit** makes the changes permanent. **Rollback** undoes them.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q69.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q69.
 
 ### Schedules: view and conflict serialisable
 
@@ -66,7 +66,7 @@ A **serial** schedule runs one transaction fully, then the next. A **conflict-se
 
 **Worked example.** The number of ways to mix T1 with 2 steps and T2 with 3 steps is 5!/(2! 3!) = 10.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q48; [December 2023](../../previous-papers/sessions/december-2023.md) Q49; [June 2025](../../previous-papers/sessions/june-2025.md) Q77.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q48; [December 2023](../../previous-papers/2023.md?id=december-2023) Q49; [June 2025](../../previous-papers/2025.md?id=june-2025) Q77.
 
 ### Recoverable, cascadeless and strict
 
@@ -78,7 +78,7 @@ If T2 reads what T1 wrote and T1 then fails, T2 used a wrong value.
 
 Strict is inside cascadeless, which is inside recoverable.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q36.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q36.
 
 ### Locking in detail
 
@@ -95,7 +95,7 @@ Strict is inside cascadeless, which is inside recoverable.
 
 **Granularity:** you may lock a row, page, table or whole database. Small locks allow more users but need more bookkeeping.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q69; [June 2026](../../previous-papers/sessions/june-2026.md) Q91.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q69; [June 2026](../../previous-papers/2026.md?id=june-2026) Q91.
 
 ### Timestamp, optimistic and multiversion methods
 
@@ -114,7 +114,7 @@ The log holds: T1 start; T1 A: 100 → 50; T1 commit; T2 start; T2 B: 20 → 70;
 
 **Deferred update** writes data only after commit: only redo is needed. **Immediate update** may write earlier: both undo and redo are needed. **Shadow paging** keeps an old page table to return to. **ARIES** works in three phases: analysis, redo, undo.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q83.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q83.
 
 ### Isolation levels and security
 
@@ -133,7 +133,7 @@ T1 counts all employees with salary above 50,000. T2 adds a new one. T1 counts a
 
 **Cures:** **predicate lock** (lock the condition "salary > 50,000"), **index locking** (lock that part of the index), or lock the whole table.
 
-**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q25.
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q25.
 
 ### Drawing the precedence graph, worked
 
@@ -146,7 +146,7 @@ A loop: **not** conflict-serialisable.
 
 S′: R1(X), W1(X), R2(X), W2(X), R1(Y), W1(Y). The only conflicts are on X: T1 → T2. No loop: it equals T1, T2.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q7; [July 2018](../../previous-papers/july-2018-paper-2.md) Q65; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q79; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q36.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q7; [July 2018](../../previous-papers/july-2018-paper-2.md) Q65; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q79; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q36.
 
 ### Intention locks
 
@@ -168,7 +168,7 @@ Lock from the top down (table, page, row) and release from the bottom up.
 
 **Wait-for graph** finds deadlocks; **precedence graph** tests serialisability.
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q72, Q75; [June 2026](../../previous-papers/sessions/june-2026.md) Q91.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q72, Q75; [June 2026](../../previous-papers/2026.md?id=june-2026) Q91.
 
 ### The phantom, and Thomas's write rule
 
@@ -178,7 +178,7 @@ Lock from the top down (table, page, row) and release from the bottom up.
 
 **Conservative 2PL** takes all locks at the start: no deadlock. **Strict 2PL** keeps write locks to the end.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q88; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q69; [June 2023](../../previous-papers/sessions/june-2023.md) Q63; [December 2024](../../previous-papers/sessions/december-2024.md) Q25; [June 2026](../../previous-papers/sessions/june-2026.md) Q91.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q88; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q69; [June 2023](../../previous-papers/2023.md?id=june-2023) Q63; [December 2024](../../previous-papers/2024.md?id=december-2024) Q25; [June 2026](../../previous-papers/2026.md?id=june-2026) Q91.
 
 ## Exam notes
 
@@ -442,19 +442,19 @@ Higher isolation levels remove these problems one by one.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 91 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 72, 75 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 77 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 25 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 36 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 49 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 36, 53, 63 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 49, 69, 79 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 88 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 69 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 48 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 73 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 83 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 91 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 72, 75 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 77 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 25 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 36 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 49 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 36, 53, 63 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 49, 69, 79 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 88 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 69 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 48 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 73 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 83 |
 
 ### Official papers, 2016 to 2018
 

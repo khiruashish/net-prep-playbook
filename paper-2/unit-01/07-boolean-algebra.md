@@ -35,7 +35,7 @@ A **Boolean function** of n inputs has a truth table with 2ⁿ rows. Each row ca
 
 </details>
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q13.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q13.
 
 ### Building a function from a truth table
 
@@ -56,7 +56,7 @@ Rows are numbered by reading ABC as binary. F is 1 in rows 3, 5, 6, 7, so F = Σ
 
 Write each 1 row as a product: A′BC + AB′C + ABC′ + ABC. This is the **canonical SOP**. A K-map shortens it to **AB + BC + CA**.
 
-**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q9.
+**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q9.
 
 ### Simplifying by algebra, step by step
 
@@ -106,7 +106,7 @@ These are the axioms and theorems that define a Boolean algebra. Proofs and pict
 | ′ | ¬ | Complement |
 | 0 and 1 | False and true | ∅ and U |
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q28; [December 2024](../../previous-papers/sessions/december-2024.md) Q79.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q28; [December 2024](../../previous-papers/2024.md?id=december-2024) Q79.
 
 ### Which lattices are Boolean algebras?
 
@@ -119,7 +119,7 @@ These are the axioms and theorems that define a Boolean algebra. Proofs and pict
 
 Two Boolean algebras with the same number of atoms have the same shape.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q5, Q6; [September 2022](../../previous-papers/sessions/september-2022.md) Q93; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q42.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q5, Q6; [September 2022](../../previous-papers/2022.md?id=september-2022) Q93; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q42.
 
 ## Exam notes
 
@@ -337,10 +337,10 @@ Without some kind of NOT, the constant 0 on all inputs can never give 1.
 
 | Session | Question numbers |
 |---|---|
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 9 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 79 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 42 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 93 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 28 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 13 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 5, 6 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 9 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 79 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 42 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 93 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 28 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 13 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 5, 6 |

@@ -53,7 +53,7 @@ Level 3, Defined.
 
 **ISO 9126 (six):** functionality, reliability, usability, efficiency, maintainability, portability.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q83; [June 2025](../../previous-papers/sessions/june-2025.md) Q10, Q25.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q83; [June 2025](../../previous-papers/2025.md?id=june-2025) Q10, Q25.
 
 ### Quality control, assurance and cost of quality
 
@@ -65,7 +65,7 @@ Level 3, Defined.
 
 **Cost of quality:** **prevention** (training), **appraisal** (testing), **internal failure** (fixing before delivery), **external failure** (complaints, lost trust). A fault found after delivery costs many times more than one found in the needs stage.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q51.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q51.
 
 ### Reviews and defect removal
 
@@ -88,7 +88,7 @@ A **formal technical review** has 3 to 5 people, lasts under 2 hours, needs prep
 
 **Worked example.** 60 parts are to be reused, but 30% will have to be built new: 18 parts × 100 lines × ₹1,000 per line = ₹18,00,000. If the chance is 80%, exposure = **₹14,40,000**.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q56; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q22.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q56; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q22.
 
 ### RMMM with an example
 
@@ -100,7 +100,7 @@ Risk: key staff may leave (70%).
 
 **Reactive** strategy waits for trouble. **Proactive** strategy plans for it.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q59.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q59.
 
 ### Software reliability
 
@@ -110,7 +110,7 @@ Hardware wears out, giving a **bathtub curve**: many early failures, few in the 
 
 **Reliability** is no failure for a time. **Availability** is being up when needed. **Safety** is that a failure harms nobody.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q49.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q49.
 
 ### CMM levels and availability, worked
 
@@ -126,7 +126,7 @@ Hardware wears out, giving a **bathtub curve**: many early failures, few in the 
 
 **Risks by kind:** business risks include building something nobody wants (market), something that does not fit the plan (**strategic**), losing support (management) or money (budget). Lack of people is a **staffing** (project) risk.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q42; [July 2018](../../previous-papers/july-2018-paper-2.md) Q14, Q15; [November 2020](../../previous-papers/sessions/november-2020.md) Q68; [November 2021](../../previous-papers/sessions/november-2021.md) Q18; [December 2024](../../previous-papers/sessions/december-2024.md) Q87.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q42; [July 2018](../../previous-papers/july-2018-paper-2.md) Q14, Q15; [November 2020](../../previous-papers/2020.md?id=november-2020) Q68; [November 2021](../../previous-papers/2021.md?id=november-2021) Q18; [December 2024](../../previous-papers/2024.md?id=december-2024) Q87.
 
 ### Static and dynamic metrics; reliability from failures
 
@@ -136,7 +136,7 @@ Hardware wears out, giving a **bathtub curve**: many early failures, few in the 
 
 **Security risk = chance × loss.** Common web risks: injection, broken login, wrong settings, scripts put in by others (XSS).
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q30, Q43; [June 2023](../../previous-papers/sessions/june-2023.md) Q71, Q72.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q30, Q43; [June 2023](../../previous-papers/2023.md?id=june-2023) Q71, Q72.
 
 ### Naming risks; when must it be repaired?
 
@@ -152,7 +152,7 @@ Hardware wears out, giving a **bathtub curve**: many early failures, few in the 
 
 **Quality control:** checks the **product** (reviews, tests). **Quality assurance:** checks and reports on the **process**.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q85; [November 2021](../../previous-papers/sessions/november-2021.md) Q15; [December 2024](../../previous-papers/sessions/december-2024.md) Q8.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q85; [November 2021](../../previous-papers/2021.md?id=november-2021) Q15; [December 2024](../../previous-papers/2024.md?id=december-2024) Q8.
 
 ## Exam notes
 
@@ -341,15 +341,15 @@ A wrong requirement can spoil design, code and tests.
 
 | Session | Question numbers |
 |---|---|
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 10, 25 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 8, 87 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 71, 72 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 22 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 30, 43 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 15, 18 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 49, 68, 85 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 83 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 51, 56, 59 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 10, 25 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 8, 87 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 71, 72 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 22 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 30, 43 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 15, 18 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 49, 68, 85 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 83 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 51, 56, 59 |
 
 ### Official papers, 2016 to 2018
 

@@ -66,7 +66,7 @@ stateDiagram-v2
 
 q0 = nothing useful yet, q1 = just saw 0, q2 = just saw 01 (accept). For 1001: q0, q0, q1, q1, q2: accepted.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q32; [September 2022](../../previous-papers/sessions/september-2022.md) Q15; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q59; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q32; [December 2024](../../previous-papers/sessions/december-2024.md) Q91, Q94; [June 2025](../../previous-papers/sessions/june-2025.md) Q50, Q75.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q32; [September 2022](../../previous-papers/2022.md?id=september-2022) Q15; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q59; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q32; [December 2024](../../previous-papers/2024.md?id=december-2024) Q91, Q94; [June 2025](../../previous-papers/2025.md?id=june-2025) Q50, Q75.
 
 ### NFA to DFA, worked
 
@@ -80,7 +80,7 @@ NFA for "ends in 01": p goes to p on 0 and 1, and also to q on 0; q goes to r on
 
 Three states: the same DFA as above. With ε moves, first add every state reachable by ε (**ε-closure**).
 
-**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q93.
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q93.
 
 ### Minimising a DFA, worked
 
@@ -90,7 +90,7 @@ Three states: the same DFA as above. With ε moves, first add every state reacha
 
 **Myhill-Nerode:** the fewest states equals the number of classes of strings that behave differently later. If there are endlessly many classes, the language is not regular.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q75; [November 2021](../../previous-papers/sessions/november-2021.md) Q35; [June 2026](../../previous-papers/sessions/june-2026.md) Q119.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q75; [November 2021](../../previous-papers/2021.md?id=november-2021) Q35; [June 2026](../../previous-papers/2026.md?id=june-2026) Q119.
 
 ### Regular expressions
 
@@ -106,7 +106,7 @@ Three states: the same DFA as above. With ε moves, first add every state reacha
 
 **Arden's rule:** if R = Q + RP and P does not contain ε, then R = QP\*. It finds the expression of a DFA.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q31; [November 2020](../../previous-papers/sessions/november-2020.md) Q28, Q79; [November 2021](../../previous-papers/sessions/november-2021.md) Q36; [September 2022](../../previous-papers/sessions/september-2022.md) Q14; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q60; [December 2023](../../previous-papers/sessions/december-2023.md) Q21; [December 2024](../../previous-papers/sessions/december-2024.md) Q95; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q99, Q105.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q31; [November 2020](../../previous-papers/2020.md?id=november-2020) Q28, Q79; [November 2021](../../previous-papers/2021.md?id=november-2021) Q36; [September 2022](../../previous-papers/2022.md?id=september-2022) Q14; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q60; [December 2023](../../previous-papers/2023.md?id=december-2023) Q21; [December 2024](../../previous-papers/2024.md?id=december-2024) Q95; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q99, Q105.
 
 ### Regular grammars
 
@@ -114,7 +114,7 @@ Rules have at most one variable, at one end. **Right linear:** S → aS ∣ b. *
 
 **Worked example.** S → aS ∣ b gives a\*b.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q45; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q20; [December 2024](../../previous-papers/sessions/december-2024.md) Q92.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q45; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q20; [December 2024](../../previous-papers/2024.md?id=december-2024) Q92.
 
 ### Pumping lemma, worked
 
@@ -127,13 +127,13 @@ Rules have at most one variable, at one end. **Right linear:** S → aS ∣ b. *
 
 **Not regular:** aⁿbⁿ, equal numbers of a and b, palindromes, ww, aⁿ with n prime or n a square. **Regular:** aⁿbᵐ, any finite language, "length divisible by 3".
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q31; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q30; [December 2024](../../previous-papers/sessions/december-2024.md) Q19; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q103.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q31; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q30; [December 2024](../../previous-papers/2024.md?id=december-2024) Q19; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q103.
 
 ### Lexical analysis as an application
 
 The scanner is a DFA. Identifier: letter(letter + digit)\*. It takes the **longest match**: >= is one token, not two. If two rules match the same length, the first rule wins, so keywords are listed before identifiers.
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q104.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q104.
 
 ### Reading regular expressions from UNIX tools
 
@@ -182,7 +182,7 @@ Two finite machines are **equivalent** if they accept exactly the same strings (
 
 **Order of a pumping proof:** assume regular → choose a long string → consider every split xyz → pump and find a contradiction.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q34; [November 2020](../../previous-papers/sessions/november-2020.md) Q56; [June 2023](../../previous-papers/sessions/june-2023.md) Q25; [December 2023](../../previous-papers/sessions/december-2023.md) Q22; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q65; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q99, Q101, Q103, Q105.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q34; [November 2020](../../previous-papers/2020.md?id=november-2020) Q56; [June 2023](../../previous-papers/2023.md?id=june-2023) Q25; [December 2023](../../previous-papers/2023.md?id=december-2023) Q22; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q65; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q99, Q101, Q103, Q105.
 
 ### Homomorphisms, substrings and final states
 
@@ -198,7 +198,7 @@ Two finite machines are **equivalent** if they accept exactly the same strings (
 
 **Order in regular expressions, low to high:** union, joining, star.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q33, Q34; [December 2019](../../previous-papers/sessions/december-2019.md) Q46; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q32, Q83; [December 2023](../../previous-papers/sessions/december-2023.md) Q31, Q55.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q33, Q34; [December 2019](../../previous-papers/2019.md?id=december-2019) Q46; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q32, Q83; [December 2023](../../previous-papers/2023.md?id=december-2023) Q31, Q55.
 
 ## Exam notes
 
@@ -502,21 +502,21 @@ A finite union of single words is a regular expression, so A is true. But a\* is
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 119 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 99, 101, 103, 104, 105 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 50, 75 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 19, 91, 92, 93, 94, 95 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 20, 65 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 21, 22, 31, 55 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 25 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 30, 32, 60 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 32, 59, 83 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 14, 15 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 31, 35, 36 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 28, 56, 79 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 45, 46 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 75 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 31, 32, 33, 34 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 119 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 99, 101, 103, 104, 105 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 50, 75 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 19, 91, 92, 93, 94, 95 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 20, 65 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 21, 22, 31, 55 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 25 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 30, 32, 60 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 32, 59, 83 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 14, 15 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 31, 35, 36 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 28, 56, 79 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 45, 46 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 75 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 31, 32, 33, 34 |
 
 ### Official papers, 2016 to 2018
 

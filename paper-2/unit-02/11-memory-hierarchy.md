@@ -41,7 +41,7 @@ A **hit** means the data was found in the cache. A **miss** means we must go to 
 
 </details>
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q45; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q45; [December 2023](../../previous-papers/sessions/december-2023.md) Q45.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q45; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q45; [December 2023](../../previous-papers/2023.md?id=december-2023) Q45.
 
 ### Main memory and memory chips
 
@@ -49,7 +49,7 @@ A **hit** means the data was found in the cache. A **miss** means we must go to 
 
 **Interleaving** spreads addresses over several modules. In **low-order interleaving** neighbouring words lie in different modules, so they can be read almost together.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q3; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q44; [June 2026](../../previous-papers/sessions/june-2026.md) Q71.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q3; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q44; [June 2026](../../previous-papers/2026.md?id=june-2026) Q71.
 
 ### Auxiliary memory
 
@@ -59,7 +59,7 @@ Disks and SSDs keep data without power. **Magnetic disk:** direct access. **Magn
 
 Ordinary memory asks "what is in box 5?". **Associative (content-addressable) memory** asks "which box holds 'Ravi'?" and checks all boxes at the same moment. A **key register** picks which bits to compare and a **match register** marks the boxes that match. It is fast but costly, so it is used for small jobs such as the TLB.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q12.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q12.
 
 ### Cache mapping, all three worked
 
@@ -73,7 +73,7 @@ Memory address 32 bits, cache 16 KB, block 16 bytes. Lines = 16 KB ÷ 16 = 1024.
 
 Offset = log₂ 16 = 4. For 4-way, 1024/4 = 256 sets = 2⁸. The tag is what is left of 32.
 
-**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q11.
+**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q11.
 
 ### Misses, replacement and writing
 
@@ -85,7 +85,7 @@ Offset = log₂ 16 = 4. For 4-way, 1024/4 = 256 sets = 2⁸. The tag is what is 
 
 **Worked example.** Two cache levels: L1 hit 90% at 1 ns; L2 catches 80% of the rest at 10 ns; memory 100 ns. Average = 1 + 0.1 × (10 + 0.2 × 100) = 1 + 0.1 × 30 = **4 ns**.
 
-**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q79.
+**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q79.
 
 ### Virtual memory and memory management hardware
 
@@ -113,7 +113,7 @@ Protection bits in each entry say read, write or execute, so one program cannot 
 
 The **CMOS** chip on a motherboard is a small RAM kept alive by a battery; it holds the date and set-up values.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q52, Q91, Q98; [December 2018](../../previous-papers/sessions/december-2018.md) Q19; [December 2023](../../previous-papers/sessions/december-2023.md) Q29; [December 2024](../../previous-papers/sessions/december-2024.md) Q12; [June 2026](../../previous-papers/sessions/june-2026.md) Q66.
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q52, Q91, Q98; [December 2018](../../previous-papers/2018.md?id=december-2018) Q19; [December 2023](../../previous-papers/2023.md?id=december-2023) Q29; [December 2024](../../previous-papers/2024.md?id=december-2024) Q12; [June 2026](../../previous-papers/2026.md?id=june-2026) Q66.
 
 ### Ordering the storage hierarchy
 
@@ -127,7 +127,7 @@ Access time, size and cheapness all **grow** downwards.
 
 **Two ways to read a hit-ratio question:** if the memory time is given as the time for a **miss in total**, average = h × Tc + (1 − h) × Tmiss.
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q5; [June 2023](../../previous-papers/sessions/june-2023.md) Q87; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q33; [December 2024](../../previous-papers/sessions/december-2024.md) Q18; [June 2026](../../previous-papers/sessions/june-2026.md) Q66, Q74.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q5; [June 2023](../../previous-papers/2023.md?id=june-2023) Q87; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q33; [December 2024](../../previous-papers/2024.md?id=december-2024) Q18; [June 2026](../../previous-papers/2026.md?id=june-2026) Q66, Q74.
 
 ### Tag, line and word bits, worked
 
@@ -139,7 +139,7 @@ Access time, size and cheapness all **grow** downwards.
 
 **Dirty bit:** the page or block was changed after loading, so it must be written back. **Mapping:** the way main memory blocks are placed in the cache.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q71; [November 2020](../../previous-papers/sessions/november-2020.md) Q5; [September 2022](../../previous-papers/sessions/september-2022.md) Q9; [June 2025](../../previous-papers/sessions/june-2025.md) Q6.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q71; [November 2020](../../previous-papers/2020.md?id=november-2020) Q5; [September 2022](../../previous-papers/2022.md?id=september-2022) Q9; [June 2025](../../previous-papers/2025.md?id=june-2025) Q6.
 
 ## Exam notes
 
@@ -388,18 +388,18 @@ Both are true. The reason for A is locality: programs use the same and neighbour
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 66, 71, 74 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 6, 11, 79 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 12, 18 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 33 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 29, 45 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 87 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 5, 44, 45 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 45 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 3, 9 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 5 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 12 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 19, 71 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 66, 71, 74 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 6, 11, 79 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 12, 18 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 33 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 29, 45 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 87 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 5, 44, 45 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 45 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 3, 9 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 5 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 12 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 19, 71 |
 
 ### Official papers, 2016 to 2018
 

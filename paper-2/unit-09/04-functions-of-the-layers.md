@@ -52,7 +52,7 @@
 
 **Worked example.** Data 0111111011111 becomes 011111**0**1011111**0**: an extra 0 after each run of five 1s.
 
-**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q35.
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q35.
 
 ### Error detection: parity, checksum and CRC
 
@@ -66,7 +66,7 @@
 
 CRC with a good generator of degree r finds all bursts of length up to r.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q34; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q36.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q34; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q36.
 
 ### Flow and error control: three ARQ methods
 
@@ -83,7 +83,7 @@ Let a = propagation ÷ transmission. Efficiency = N/(1 + 2a), at most 1.
 
 **Piggybacking:** put the acknowledgement inside data going the other way.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q33.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q33.
 
 ### Sliding window, with a picture
 
@@ -100,7 +100,7 @@ sequenceDiagram
 
 This is Go-back-N: packet 2 is sent again too.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q83; [September 2022](../../previous-papers/sessions/september-2022.md) Q36, Q37, Q38, Q39, Q40, Q47; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q35; [December 2024](../../previous-papers/sessions/december-2024.md) Q32; [June 2026](../../previous-papers/sessions/june-2026.md) Q129.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q83; [September 2022](../../previous-papers/2022.md?id=september-2022) Q36, Q37, Q38, Q39, Q40, Q47; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q35; [December 2024](../../previous-papers/2024.md?id=december-2024) Q32; [June 2026](../../previous-papers/2026.md?id=june-2026) Q129.
 
 ### HDLC
 
@@ -128,7 +128,7 @@ This is Go-back-N: packet 2 is sent again too.
 
 **Binary exponential backoff:** after the n-th clash, wait a random 0 to 2ⁿ − 1 slots (n counted up to 10). After 3 clashes: 0 to 7.
 
-**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q59; [December 2024](../../previous-papers/sessions/december-2024.md) Q29; [June 2026](../../previous-papers/sessions/june-2026.md) Q132.
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q59; [December 2024](../../previous-papers/2024.md?id=december-2024) Q29; [June 2026](../../previous-papers/2026.md?id=june-2026) Q132.
 
 ### Controlled access and channelisation
 
@@ -155,7 +155,7 @@ This is Go-back-N: packet 2 is sent again too.
 
 **Others:** flooding, broadcast, multicast, hierarchical routing.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q54; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q61; [December 2023](../../previous-papers/sessions/december-2023.md) Q62.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q54; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q61; [December 2023](../../previous-papers/2023.md?id=december-2023) Q62.
 
 ### Congestion control
 
@@ -163,7 +163,7 @@ This is Go-back-N: packet 2 is sent again too.
 
 **Worked example.** Token bucket: capacity C = 1 Mb, token rate r = 2 Mbps, output M = 10 Mbps. Longest burst = C/(M − r) = 1/8 = **0.125 s**.
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q34.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q34.
 
 ### How many stations succeed? ALOHA, worked
 
@@ -225,7 +225,7 @@ Wi-Fi gives priority by **how long you wait** after the channel is free. A short
 
 **Frame size from cable:** = 2 km, 2 × 10⁸ m/s, 10 Mbps: round trip 20 µs → 200 bits.
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q17; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q111, Q114, Q117.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q17; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q111, Q114, Q117.
 
 ### Choke packets, code distance and CRC facts
 
@@ -243,7 +243,7 @@ CDMA uses **Walsh codes**.
 
 **Bandwidth-delay product** = bits that fit in the pipe. Example: 2 Mbps × 20 ms = 40,000 bits.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q31; [November 2021](../../previous-papers/sessions/november-2021.md) Q100; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q36; [December 2024](../../previous-papers/sessions/december-2024.md) Q3, Q17; [June 2025](../../previous-papers/sessions/june-2025.md) Q24, Q38, Q39; [June 2026](../../previous-papers/sessions/june-2026.md) Q123.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q31; [November 2021](../../previous-papers/2021.md?id=november-2021) Q100; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q36; [December 2024](../../previous-papers/2024.md?id=december-2024) Q3, Q17; [June 2025](../../previous-papers/2025.md?id=june-2025) Q24, Q38, Q39; [June 2026](../../previous-papers/2026.md?id=june-2026) Q123.
 
 ## Exam notes
 
@@ -582,19 +582,19 @@ Both are true. The reason for the added 0 is different: the flag 01111110 must n
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 123, 129, 132 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 111, 114, 117 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 24, 38, 39 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 3, 17, 29, 32 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 17 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 35, 59, 62 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 34, 36 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 34, 35, 36, 61 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 36, 37, 38, 39, 40, 47 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 100 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 31, 33 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 54 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 83 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 123, 129, 132 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 111, 114, 117 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 24, 38, 39 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 3, 17, 29, 32 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 17 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 35, 59, 62 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 34, 36 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 34, 35, 36, 61 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 36, 37, 38, 39, 40, 47 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 100 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 31, 33 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 54 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 83 |
 
 ### Official papers, 2016 to 2018
 

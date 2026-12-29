@@ -38,13 +38,13 @@ SJF.
 
 </details>
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q73; [November 2021](../../previous-papers/sessions/november-2021.md) Q75; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q51; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q51, Q88; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q55; [December 2024](../../previous-papers/sessions/december-2024.md) Q98.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q73; [November 2021](../../previous-papers/2021.md?id=november-2021) Q75; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q51; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q51, Q88; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q55; [December 2024](../../previous-papers/2024.md?id=december-2024) Q98.
 
 ### Scheduling criteria
 
 Good scheduling means **high** CPU use and throughput, and **low** turnaround, waiting and response times. Batch systems care about turnaround. Interactive systems care about response.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q74.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q74.
 
 ### Jobs with different arrival times, worked
 
@@ -66,7 +66,7 @@ Good scheduling means **high** CPU use and throughput, and **low** turnaround, w
 
 Average waiting = 12/4 = **3**. With non-preemptive SJF the order is P1, P3, P2, P4 and the average is 4.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q45; [December 2019](../../previous-papers/sessions/december-2019.md) Q30; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q52; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q20; [June 2023](../../previous-papers/sessions/june-2023.md) Q42; [December 2024](../../previous-papers/sessions/december-2024.md) Q99; [June 2025](../../previous-papers/sessions/june-2025.md) Q67.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q45; [December 2019](../../previous-papers/2019.md?id=december-2019) Q30; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q52; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q20; [June 2023](../../previous-papers/2023.md?id=june-2023) Q42; [December 2024](../../previous-papers/2024.md?id=december-2024) Q99; [June 2025](../../previous-papers/2025.md?id=june-2025) Q67.
 
 ### Guessing the next burst
 
@@ -80,7 +80,7 @@ Smaller number = more important. P1 (burst 10, priority 3), P2 (1, 1), P3 (2, 4)
 
 Order: P2, P5, P1, P3, P4. Waits: P2 0, P5 1, P1 6, P3 16, P4 18. Average = 41/5 = **8.2**.
 
-**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q77, Q96; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q81.
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q77, Q96; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q81.
 
 ### Thread and multiprocessor scheduling
 
@@ -99,7 +99,7 @@ Jobs repeat with a period and must finish in time.
 
 **Worked example.** Jobs (25, 50) and (35, 80): use = 0.5 + 0.4375 = 0.94. Above 0.83, so rate monotonic is not guaranteed (here it fails), but EDF works.
 
-**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q92.
+**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q92.
 
 ### Fair-share scheduling and starvation
 
@@ -127,7 +127,7 @@ Jobs repeat with a period and must finish in time.
 
 **Rate monotonic, worked:** period 50 ms, work 20 ms: use 20/50 = 0.4, rate 1/0.05 = 20 Hz.
 
-**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q97, Q100; [June 2025](../../previous-papers/sessions/june-2025.md) Q4; [June 2026](../../previous-papers/sessions/june-2026.md) Q92.
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q97, Q100; [June 2025](../../previous-papers/2025.md?id=june-2025) Q4; [June 2026](../../previous-papers/2026.md?id=june-2026) Q92.
 
 ## Exam notes
 
@@ -333,18 +333,18 @@ CPU use and throughput should be large.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 92 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 81 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 4, 67 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 77, 96, 97, 98, 99, 100 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 55 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 42 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 20, 51, 88 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 51, 52 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 75 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 30, 74 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 45 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 73 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 92 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 81 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 4, 67 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 77, 96, 97, 98, 99, 100 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 55 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 42 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 20, 51, 88 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 51, 52 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 75 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 30, 74 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 45 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 73 |
 
 ### Official papers, 2016 to 2018
 

@@ -51,7 +51,7 @@ DMA.
 | Instructions | Ordinary load and store | Special IN and OUT |
 | Loses | Some memory addresses | Nothing, but needs extra control lines |
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q87.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q87.
 
 ### Asynchronous transfer: strobe and handshake
 
@@ -78,7 +78,7 @@ sequenceDiagram
 
 **Worked example.** A disk sends 1 MB. With interrupts for each 4-byte word there would be 262,144 interrupts. With DMA there is one, at the end.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q65; [June 2025](../../previous-papers/sessions/june-2025.md) Q89.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q65; [June 2025](../../previous-papers/2025.md?id=june-2025) Q89.
 
 ### Priority interrupt
 
@@ -92,7 +92,7 @@ The CPU gives the DMA controller four facts: the start address, the word count, 
 
 **Worked example.** Cycle stealing: a device sends 1 byte every 10 µs and a memory cycle takes 1 µs. The CPU loses 1 cycle in 10, so it slows by 10%.
 
-**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q44; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q85.
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q44; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q85.
 
 ### Serial communication and the I/O processor
 
@@ -102,7 +102,7 @@ The CPU gives the DMA controller four facts: the start address, the word count, 
 
 An **I/O processor (channel)** is a small CPU only for input and output. It runs its own channel program, so the main CPU only starts it and hears when it is done.
 
-**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q75.
+**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q75.
 
 ### Kinds of interrupts
 
@@ -121,7 +121,7 @@ An **I/O processor (channel)** is a small CPU only for input and output. It runs
 
 **Order in the 8085:** TRAP, RST 7.5, RST 6.5, RST 5.5, INTR. TRAP cannot be masked; INTR is not vectored.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q1; [July 2018](../../previous-papers/july-2018-paper-2.md) Q97; [November 2021](../../previous-papers/sessions/november-2021.md) Q73; [December 2024](../../previous-papers/sessions/december-2024.md) Q76.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q1; [July 2018](../../previous-papers/july-2018-paper-2.md) Q97; [November 2021](../../previous-papers/2021.md?id=november-2021) Q73; [December 2024](../../previous-papers/2024.md?id=december-2024) Q76.
 
 ### Direction words: read and write
 
@@ -129,7 +129,7 @@ An **I/O processor (channel)** is a small CPU only for input and output. It runs
 
 **I/O components:** the **interface** changes signals and data forms, the **controller** runs one device, the **channel** or **I/O processor** runs whole programs of transfers.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q38; [June 2025](../../previous-papers/sessions/june-2025.md) Q46.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q38; [June 2025](../../previous-papers/2025.md?id=june-2025) Q46.
 
 ### Programmed I/O against DMA, worked
 
@@ -141,7 +141,7 @@ Read the question: "total DMA time" includes the transfer, while "CPU time used"
 
 **Which bus master next?** With 16 processors, parallel arbitration uses a 16-to-4 priority encoder and a 4-to-16 decoder.
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q146, Q147, Q148, Q149, Q150; [June 2026](../../previous-papers/sessions/june-2026.md) Q75.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q146, Q147, Q148, Q149, Q150; [June 2026](../../previous-papers/2026.md?id=june-2026) Q75.
 
 ### Synchronous bus, and growing I/O helpers
 
@@ -149,7 +149,7 @@ Read the question: "total DMA time" includes the transfer, while "CPU time used"
 
 **From simple to clever:** I/O module (CPU does the moving) → DMA (moves a block alone) → I/O channel (runs its own I/O program) → I/O processor (has its own memory, nearly a small computer).
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q65; [November 2021](../../previous-papers/sessions/november-2021.md) Q86; [December 2023](../../previous-papers/sessions/december-2023.md) Q15.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q65; [November 2021](../../previous-papers/2021.md?id=november-2021) Q86; [December 2023](../../previous-papers/2023.md?id=december-2023) Q15.
 
 ## Exam notes
 
@@ -334,15 +334,15 @@ In **polling**, software asks the devices one after another.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 75 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 146, 147, 148, 149, 150 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 46, 89 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 76 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 85 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 15, 44 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 73, 86 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 65 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 87 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 75 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 146, 147, 148, 149, 150 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 46, 89 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 76 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 85 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 15, 44 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 73, 86 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 65 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 87 |
 
 ### Official papers, 2016 to 2018
 

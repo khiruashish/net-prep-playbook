@@ -43,7 +43,7 @@ HAVING.
 
 </details>
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q84; [December 2019](../../previous-papers/sessions/december-2019.md) Q22; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q99; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q28; [December 2024](../../previous-papers/sessions/december-2024.md) Q55.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q84; [December 2019](../../previous-papers/2019.md?id=december-2019) Q22; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q99; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q28; [December 2024](../../previous-papers/2024.md?id=december-2024) Q55.
 
 ### Data types and constraints
 
@@ -99,7 +99,7 @@ SELECT e.name, m.name AS manager
 FROM Staff e LEFT JOIN Staff m ON e.mgr_id = m.id;
 ```
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q97; [November 2021](../../previous-papers/sessions/november-2021.md) Q65; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q98.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q97; [November 2021](../../previous-papers/2021.md?id=november-2021) Q65; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q98.
 
 ### Subqueries: IN, EXISTS, ANY, ALL
 
@@ -115,7 +115,7 @@ A **correlated** subquery uses a value from the outer row, so it is worked out a
 
 **Trap:** NOT IN with a list that contains NULL returns no rows.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q96.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q96.
 
 ### Views, procedures, functions and triggers
 
@@ -129,7 +129,7 @@ WHEN (NEW.salary < OLD.salary)
 
 A **view** stores the question, not the data. You can usually update a view made from one table without grouping. A **stored procedure** is a saved program run with CALL. A **function** returns a value and can be used inside SELECT. A **trigger** runs by itself. The exact trigger syntax differs between products.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q62.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q62.
 
 ### SQL injection and how to stop it
 
@@ -170,7 +170,7 @@ A **view** is a virtual table. To change values use **UPDATE**; to change the st
 - An ordinary subquery: the **innermost** runs first. A correlated one runs again for every outer row.
 - **Expressive power:** relational algebra, safe tuple calculus and safe domain calculus are **equal**. SQL is stronger, because it can count, add and repeat (recursive queries).
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q78; [June 2026](../../previous-papers/sessions/june-2026.md) Q85.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q78; [June 2026](../../previous-papers/2026.md?id=june-2026) Q85.
 
 ### Changing tables, comparing with ALL, and "every"
 
@@ -196,7 +196,7 @@ In relational algebra this is **division**.
 
 **char(10)** always uses 10 places, filled with spaces. **varchar(10)** uses only as many as needed. "cat" takes 10 places or 3.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q77, Q79; [November 2020](../../previous-papers/sessions/november-2020.md) Q98, Q99, Q100; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q96, Q97, Q100; [June 2025](../../previous-papers/sessions/june-2025.md) Q17.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q77, Q79; [November 2020](../../previous-papers/2020.md?id=november-2020) Q98, Q99, Q100; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q96, Q97, Q100; [June 2025](../../previous-papers/2025.md?id=june-2025) Q17.
 
 ## Exam notes
 
@@ -547,15 +547,15 @@ Use IS NULL. Because of the rule in R, "= NULL" never finds a row.
 
 | Session | Question numbers |
 |---|---|
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 78 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 55 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 28 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 96, 97, 98, 99, 100 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 62 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 65 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 96, 97, 98, 99, 100 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 22 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 77, 79, 84 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 78 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 55 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 28 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 96, 97, 98, 99, 100 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 62 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 65 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 96, 97, 98, 99, 100 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 22 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 77, 79, 84 |
 
 ### Official papers, 2016 to 2018
 

@@ -43,7 +43,7 @@ Both codes share the "left" bit, so the AND is not 0000 and the line is rejected
 
 </details>
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q80.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q80.
 
 ### Transformation matrices
 
@@ -58,7 +58,7 @@ Move             Scale            Rotate by θ
 
 Without the extra 1, moving would need addition while the others need multiplication. With it, everything is multiplication, so a list of steps becomes one matrix.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q79.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q79.
 
 ### Reflection and shear
 
@@ -72,7 +72,7 @@ Without the extra 1, moving would need addition while the others need multiplica
 
 **Shear** slides layers over each other, like pushing a pack of cards. x-shear with 2: (1, 3) becomes (1 + 2 × 3, 3) = (7, 3).
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q28.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q28.
 
 ### Composite transformations, worked
 
@@ -86,7 +86,7 @@ Read the matrices from right to left: T(1,1) · R(90°) · T(−1,−1).
 
 **Which can be swapped?** Two moves, two scalings, two rotations about the same point, and rotation with **uniform** scaling. A move and a rotation cannot be swapped.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q42.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q42.
 
 ### The viewing pipeline
 
@@ -114,7 +114,7 @@ Each end gets 4 bits: top, bottom, right, left.
 
 **Liang-Barsky** writes the line as x = x₁ + uΔx with u from 0 to 1 and finds the entering and leaving u directly.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q17; [December 2023](../../previous-papers/sessions/december-2023.md) Q68; [June 2025](../../previous-papers/sessions/june-2025.md) Q31.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q17; [December 2023](../../previous-papers/2023.md?id=december-2023) Q68; [June 2025](../../previous-papers/2025.md?id=june-2025) Q31.
 
 ### Polygon clipping, worked (Sutherland-Hodgman)
 
@@ -129,7 +129,7 @@ Take each side of the polygon and one edge of the window. Four cases decide what
 
 Do this for left, right, bottom and top in turn. For a concave polygon that splits in two, it may leave an extra joining line; **Weiler-Atherton** avoids this.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q65.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q65.
 
 ### Recognising a transformation from its matrix
 
@@ -146,7 +146,7 @@ If points are written as **rows**, the movement numbers stand in the last row an
 
 The **determinant** of the 2 × 2 part is the factor for area: a scale of 2 and 3 makes the area 6 times. A turn has 1 and a mirror −1.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q10; [November 2020](../../previous-papers/sessions/november-2020.md) Q66; [November 2021](../../previous-papers/sessions/november-2021.md) Q8; [September 2022](../../previous-papers/sessions/september-2022.md) Q24; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q46.
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q10; [November 2020](../../previous-papers/2020.md?id=november-2020) Q66; [November 2021](../../previous-papers/2021.md?id=november-2021) Q8; [September 2022](../../previous-papers/2022.md?id=september-2022) Q24; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q46.
 
 ### Pivot point, fixed point and mirror line
 
@@ -163,7 +163,7 @@ The **determinant** of the 2 × 2 part is the factor for area: a scale of 2 and 
 
 **3-D window to viewport, worked:** window from (0, 0, 0) to (4, 5, 2), viewport from (1, 1, 1) to (9, 11, 5). Scale: 8/4 = 2, 10/5 = 2, 4/2 = 2. Shift: 1 − 2 × 0 = 1 on each axis. So x′ = 2x + 1, y′ = 2y + 1, z′ = 2z + 1.
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q61; [June 2026](../../previous-papers/sessions/june-2026.md) Q76, Q82.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q61; [June 2026](../../previous-papers/2026.md?id=june-2026) Q76, Q82.
 
 ### Scaling around a point; how many corners after clipping?
 
@@ -177,7 +177,7 @@ The **determinant** of the 2 × 2 part is the factor for area: a scale of 2 and 
 
 **Same shape, new width:** = 1200 × 900 made 800 wide: 900 × 800/1200 = 600 high.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q17, Q19; [November 2021](../../previous-papers/sessions/november-2021.md) Q10; [December 2023](../../previous-papers/sessions/december-2023.md) Q9; [December 2024](../../previous-papers/sessions/december-2024.md) Q21.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q17, Q19; [November 2021](../../previous-papers/2021.md?id=november-2021) Q10; [December 2023](../../previous-papers/2023.md?id=december-2023) Q9; [December 2024](../../previous-papers/2024.md?id=december-2024) Q21.
 
 ### Which clipping method is for what?
 
@@ -191,7 +191,7 @@ The **determinant** of the 2 × 2 part is the factor for area: a scale of 2 and 
 
 **Clipping** removes the parts outside the window. It does not zoom, copy or add anything.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q18; [June 2023](../../previous-papers/sessions/june-2023.md) Q77.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q18; [June 2023](../../previous-papers/2023.md?id=june-2023) Q77.
 
 ## Exam notes
 
@@ -402,19 +402,19 @@ So a whole chain of changes becomes one single matrix.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 76, 82 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 61 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 31 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 21 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 9, 68 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 65, 77, 79, 80 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 46 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 24 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 8, 10 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 66 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 17, 18 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 28 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 42 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 76, 82 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 61 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 31 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 21 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 9, 68 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 65, 77, 79, 80 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 46 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 24 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 8, 10 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 66 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 17, 18 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 28 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 42 |
 
 ### Official papers, 2016 to 2018
 

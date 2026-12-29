@@ -48,7 +48,7 @@ One-to-one.
 | Talk | IPC | Shared variables |
 | If one crashes | Others go on | Whole process may end |
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q43; [December 2023](../../previous-papers/sessions/december-2023.md) Q88.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q43; [December 2023](../../previous-papers/2023.md?id=december-2023) Q88.
 
 ### Multicore programming
 
@@ -67,7 +67,7 @@ One-to-one.
 | One-to-one | 1 : 1 | Making many costs more |
 | Many-to-many | Many : some | Hard to build |
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q20.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q20.
 
 ### Thread libraries
 
@@ -107,7 +107,7 @@ pthread_create(&t, NULL, work, NULL);   // start work() in a new thread
 pthread_join(t, NULL);                  // wait for it
 ```
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q53; [June 2023](../../previous-papers/sessions/june-2023.md) Q20; [June 2025](../../previous-papers/sessions/june-2025.md) Q71.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q53; [June 2023](../../previous-papers/2023.md?id=june-2023) Q20; [June 2025](../../previous-papers/2025.md?id=june-2025) Q71.
 
 ## Exam notes
 
@@ -268,11 +268,11 @@ The library in the program does it alone. The price is that the kernel sees only
 
 | Session | Question numbers |
 |---|---|
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 71 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 88 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 20 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 20 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 43 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 71 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 88 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 20 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 20 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 43 |
 
 ### Official papers, 2016 to 2018
 

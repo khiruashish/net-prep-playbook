@@ -55,7 +55,7 @@ A judge types questions to a person and a machine in other rooms. If the judge c
 
 **Chinese room (Searle):** a person who follows a rule book can answer in Chinese without understanding it. So does passing the test prove understanding? The debate goes on.
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q122.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q122.
 
 ### The rational agent approach
 
@@ -73,7 +73,7 @@ Why prefer it to "acting like people"? It is more general than logic alone (some
 | Utility-based | Choose the way that saves battery |
 | Learning | Notice that the kitchen gets dirty fastest |
 
-**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q5.
+**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q5.
 
 ### Kinds of environment, with examples
 
@@ -105,7 +105,7 @@ It is **uncertain** if it is **not fully observable** or **not deterministic**. 
 
 **NLP** is the field about computers and human language.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q47, Q56; [June 2026](../../previous-papers/sessions/june-2026.md) Q139.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q47, Q56; [June 2026](../../previous-papers/2026.md?id=june-2026) Q139.
 
 ### Four ways to define AI; kinds of environment
 
@@ -120,7 +120,7 @@ It is **uncertain** if it is **not fully observable** or **not deterministic**. 
 
 **4 Ws problem canvas:** who, what, where, why. It belongs to **problem scoping**, the first step of an AI project.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q91, Q92; [November 2021](../../previous-papers/sessions/november-2021.md) Q51; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q40; [December 2024](../../previous-papers/sessions/december-2024.md) Q75.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q91, Q92; [November 2021](../../previous-papers/2021.md?id=november-2021) Q51; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q40; [December 2024](../../previous-papers/2024.md?id=december-2024) Q75.
 
 ### What AI problems look like, and the limits of rules
 
@@ -130,7 +130,7 @@ It is **uncertain** if it is **not fully observable** or **not deterministic**. 
 
 **A rule-based system:** its learning is **static**. The rules stay as they were written, it does not improve from feedback, and new data change nothing until a person changes the rules. **A learning system** adjusts itself from examples.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q36; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q65; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q38.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q36; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q65; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q38.
 
 ## Exam notes
 
@@ -257,16 +257,16 @@ Bad luck or hidden facts can still spoil the result.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 139 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 122 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 5 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 75 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 47, 56 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 38 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 40, 65 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 51 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 36 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 91, 92 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 139 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 122 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 5 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 75 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 47, 56 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 38 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 40, 65 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 51 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 36 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 91, 92 |
 
 ### Official papers, 2016 to 2018
 

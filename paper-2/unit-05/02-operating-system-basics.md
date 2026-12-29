@@ -41,7 +41,7 @@ Hard real-time.
 
 </details>
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q16.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q16.
 
 ### What the operating system does for you
 
@@ -49,7 +49,7 @@ Hard real-time.
 
 You reach it through a **command line**, a **graphical screen** or, for programs, **system calls**.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q42; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q57; [June 2026](../../previous-papers/sessions/june-2026.md) Q98.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q42; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q57; [June 2026](../../previous-papers/2026.md?id=june-2026) Q98.
 
 ### System calls, step by step
 
@@ -70,7 +70,7 @@ sequenceDiagram
 | Communication | pipe, socket |
 | Protection | chmod |
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q86.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q86.
 
 ### Structures compared
 
@@ -96,7 +96,7 @@ sequenceDiagram
 
 Dual-mode, a **timer** that stops endless loops, and memory limits protect the system from then on.
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q80.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q80.
 
 ### Memory-mapped I/O and protection
 
@@ -118,7 +118,7 @@ An **RTOS** must answer within a fixed time. It has several tasks with **priorit
 
 **Library call or system call?** strlen works in user mode only. read enters the kernel. printf is a library function that calls write inside.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q9; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q84, Q86.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q9; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q84, Q86.
 
 ### Passing values to a system call, and layers
 
@@ -128,7 +128,7 @@ An **RTOS** must answer within a fixed time. It has several tasks with **priorit
 
 **Microkernel:** keeps only messages, basic scheduling and memory in the kernel. It lets **client** programs talk to **services** that run as ordinary programs.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q31; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q18, Q80.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q31; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q18, Q80.
 
 ## Exam notes
 
@@ -306,13 +306,13 @@ A user program that switches off interrupts could keep the CPU for ever.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 98 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 84, 86 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 16, 57 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 9 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 18, 80 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 31 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 42 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 98 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 84, 86 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 16, 57 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 9 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 18, 80 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 31 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 42 |
 
 ### Official papers, 2016 to 2018
 

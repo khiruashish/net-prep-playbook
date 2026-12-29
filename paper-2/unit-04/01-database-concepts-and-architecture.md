@@ -44,7 +44,7 @@ Internal (physical).
 
 </details>
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q61; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q48.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q61; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q48.
 
 ### Data models
 
@@ -58,7 +58,7 @@ A **data model** is a way of describing data.
 | Object-oriented | Objects | ObjectDB |
 | ER (conceptual) | Entities and links | Used for planning |
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q44.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q44.
 
 ### Three-schema architecture, with an example
 
@@ -82,7 +82,7 @@ The student sees marks, the accounts office sees fees, and neither sees how the 
 
 **Procedural** DML says what and how. **Declarative** DML, such as SQL, says only what. Interfaces include menus, forms, natural language and commands typed by the DBA.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q37; [November 2021](../../previous-papers/sessions/november-2021.md) Q70; [December 2023](../../previous-papers/sessions/december-2023.md) Q13; [December 2024](../../previous-papers/sessions/december-2024.md) Q35.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q37; [November 2021](../../previous-papers/2021.md?id=november-2021) Q70; [December 2023](../../previous-papers/2023.md?id=december-2023) Q13; [December 2024](../../previous-papers/2024.md?id=december-2024) Q35.
 
 ### People who use a database
 
@@ -109,7 +109,7 @@ Conceptual design does not depend on any DBMS. Logical design depends on the **k
 
 **If a DBMS leaves permission checks to the operating system,** control is coarse: the OS knows files, not rows or columns.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q63, Q68; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q67; [December 2024](../../previous-papers/sessions/december-2024.md) Q10; [June 2026](../../previous-papers/sessions/june-2026.md) Q90.
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q63, Q68; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q67; [December 2024](../../previous-papers/2024.md?id=december-2024) Q10; [June 2026](../../previous-papers/2026.md?id=june-2026) Q90.
 
 ## Exam notes
 
@@ -254,13 +254,13 @@ Between the second and the third phase the DBMS is chosen.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 90 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 10, 35 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 44, 67 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 13 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 48 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 61, 70 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 37 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 90 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 10, 35 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 44, 67 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 13 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 48 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 61, 70 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 37 |
 
 ### Official papers, 2016 to 2018
 

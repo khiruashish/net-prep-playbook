@@ -53,7 +53,7 @@ Add 1 to a binary number: go to the right end, then change 1s to 0 while moving 
 | carry | 1 | 0 | L | carry |
 | carry | 0 or blank | 1 | stay | done |
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q96, Q97, Q98, Q99, Q100; [December 2024](../../previous-papers/sessions/december-2024.md) Q37.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q96, Q97, Q98, Q99, Q100; [December 2024](../../previous-papers/2024.md?id=december-2024) Q37.
 
 ### Variations of the Turing machine
 
@@ -77,7 +77,7 @@ Lambda calculus, recursive functions, Post systems, two-stack machines, counter 
 
 **Useful facts:** if L and its complement are both RE, both are recursive: run the two machines side by side. An **enumerator** is a machine that prints all strings of an RE language.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q76, Q80; [November 2020](../../previous-papers/sessions/november-2020.md) Q71.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q76, Q80; [November 2020](../../previous-papers/2020.md?id=november-2020) Q71.
 
 ### Grammars and the Chomsky hierarchy
 
@@ -90,7 +90,7 @@ Lambda calculus, recursive functions, Post systems, two-stack machines, counter 
 
 Every type is properly inside the one above it (leaving aside the empty string for type 1).
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q50; [September 2022](../../previous-papers/sessions/september-2022.md) Q78; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q30; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q77; [December 2024](../../previous-papers/sessions/december-2024.md) Q56; [June 2025](../../previous-papers/sessions/june-2025.md) Q14, Q76; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q108; [June 2026](../../previous-papers/sessions/june-2026.md) Q120.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q50; [September 2022](../../previous-papers/2022.md?id=september-2022) Q78; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q30; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q77; [December 2024](../../previous-papers/2024.md?id=december-2024) Q56; [June 2025](../../previous-papers/2025.md?id=june-2025) Q14, Q76; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q108; [June 2026](../../previous-papers/2026.md?id=june-2026) Q120.
 
 ### The universal Turing machine
 
@@ -109,7 +109,7 @@ Write a machine's table as a string of 0s and 1s and put it on the tape with the
 
 **Counting languages:** RE languages are countable. **Non-RE** languages are uncountable.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q62, Q63; [July 2018](../../previous-papers/july-2018-paper-2.md) Q33, Q37; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q89; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q102.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q62, Q63; [July 2018](../../previous-papers/july-2018-paper-2.md) Q33, Q37; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q89; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q102.
 
 ### Primitive recursion and Ackermann's function
 
@@ -126,7 +126,7 @@ In the same way pred gives subtraction, and mul gives powers. All of them stop f
 
 **One step of a Turing machine:** read → write → move → change state. **Families, small to large:** regular, context-free, Turing-decidable, Turing-acceptable (RE).
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q73; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q63; [June 2026](../../previous-papers/sessions/june-2026.md) Q116, Q118.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q73; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q63; [June 2026](../../previous-papers/2026.md?id=june-2026) Q116, Q118.
 
 ### Turing machines with several tapes
 
@@ -136,7 +136,7 @@ It is **not stronger** than one tape, only quicker: one tape needs about the squ
 
 **Turing machine for aⁿbⁿ:** mark an a as X → go right, mark a b as Y → go back → repeat → at the end only X and Y are left.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q89; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q29, Q96; [December 2024](../../previous-papers/sessions/december-2024.md) Q37.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q89; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q29, Q96; [December 2024](../../previous-papers/2024.md?id=december-2024) Q37.
 
 ## Exam notes
 
@@ -390,18 +390,18 @@ It can cross off one a, one b and one c in each round on the same cells, so it d
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 116, 118, 120 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 102, 108 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 14, 76 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 37, 56 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 63, 77 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 73 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 29, 96, 97, 98, 99, 100 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 30, 89 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 78 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 71 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 50 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 76, 80 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 116, 118, 120 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 102, 108 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 14, 76 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 37, 56 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 63, 77 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 73 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 29, 96, 97, 98, 99, 100 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 30, 89 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 78 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 71 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 50 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 76, 80 |
 
 ### Official papers, 2016 to 2018
 

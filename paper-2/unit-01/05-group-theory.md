@@ -53,7 +53,7 @@ Each step adds one rule.
 
 If order does not matter as well, we add the word **abelian** (or commutative).
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q72; [June 2023](../../previous-papers/sessions/june-2023.md) Q82; [June 2026](../../previous-papers/sessions/june-2026.md) Q63.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q72; [June 2023](../../previous-papers/2023.md?id=june-2023) Q82; [June 2026](../../previous-papers/2026.md?id=june-2026) Q63.
 
 ### Reading a Cayley table
 
@@ -93,7 +93,7 @@ A subgroup is **normal** if its left and right cosets match. Every subgroup of a
 
 A **direct product** G × H uses pairs and works on each part separately. Its size is |G| × |H|. ℤ₂ × ℤ₃ is cyclic because 2 and 3 share no factor. ℤ₂ × ℤ₂ is not cyclic.
 
-**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q51.
+**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q51.
 
 ### Rings, integral domains and fields
 
@@ -127,7 +127,7 @@ An automorphism of (ℤ, +) must send the generator 1 to a generator: 1 or −1.
 
 **The sign map** sends each non-zero real number to +1 or −1. It is a homomorphism, because sign(ab) = sign(a) × sign(b). Its kernel is the positive numbers.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q4, Q67; [June 2026](../../previous-papers/sessions/june-2026.md) Q63.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q4, Q67; [June 2026](../../previous-papers/2026.md?id=june-2026) Q63.
 
 ### Quick facts about groups
 
@@ -138,7 +138,7 @@ An automorphism of (ℤ, +) must send the generator 1 to a generator: 1 or −1.
 - A group with an even number of elements has an element a ≠ e with a ∗ a = e.
 - The only idempotent (a ∗ a = a) in a group is e. In a semigroup there can be many.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q66; [November 2021](../../previous-papers/sessions/november-2021.md) Q29; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q41; [December 2023](../../previous-papers/sessions/december-2023.md) Q86; [December 2024](../../previous-papers/sessions/december-2024.md) Q40; [June 2025](../../previous-papers/sessions/june-2025.md) Q53; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q53.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q66; [November 2021](../../previous-papers/2021.md?id=november-2021) Q29; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q41; [December 2023](../../previous-papers/2023.md?id=december-2023) Q86; [December 2024](../../previous-papers/2024.md?id=december-2024) Q40; [June 2025](../../previous-papers/2025.md?id=june-2025) Q53; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q53.
 
 ### Subrings, ideals, integral domains and fields
 
@@ -149,7 +149,7 @@ An automorphism of (ℤ, +) must send the generator 1 to a generator: 1 or −1.
 
 Every field is an integral domain. The integers are an integral domain but **not** a field. A **finite** integral domain is always a field. ℤₙ is a field exactly when n is prime.
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q51, Q52, Q53.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q51, Q52, Q53.
 
 ## Exam notes
 
@@ -452,13 +452,13 @@ Options:
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 51, 63 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 51, 52, 53 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 53 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 40 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 86 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 4, 67, 82 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 41 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 72 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 29 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 66 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 51, 63 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 51, 52, 53 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 53 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 40 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 86 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 4, 67, 82 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 41 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 72 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 29 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 66 |

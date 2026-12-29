@@ -51,7 +51,7 @@ A **latch** listens the whole time its control is on, like an open window. A **f
 | 1 | 0 | 1 | Set |
 | 1 | 1 | ? | Not allowed |
 
-**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q5.
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q5.
 
 ### Excitation tables and conversion
 
@@ -76,7 +76,7 @@ An ordinary table says "with this input, what happens?". An **excitation table**
 
 **Mealy machine:** the output depends on the state and the input. **Moore machine:** the output depends on the state only.
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q40.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q40.
 
 ### Shift registers, worked
 
@@ -103,7 +103,7 @@ A **mod-n counter** has n states. Joining counters multiplies: mod-6 then mod-10
 
 **Ring counter (4 bits):** 1000, 0100, 0010, 0001. **Johnson counter (4 bits):** 0000, 1000, 1100, 1110, 1111, 0111, 0011, 0001: 8 states.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q7; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q53.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q7; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q53.
 
 ### Memory unit: address and data lines
 
@@ -115,7 +115,7 @@ Memory is a long row of numbered boxes. With k **address lines** you can name 2á
 
 **RAM** can be read and written. **ROM** is read only. **PROM** is written once, **EPROM** is erased by ultraviolet light, and **EEPROM / flash** is erased electrically (pen drives).
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q19, Q49; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q6.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q19, Q49; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q6.
 
 ### Designing a down counter with JK flip-flops
 
@@ -155,7 +155,7 @@ Counters in a row multiply: mod-5 followed by mod-8 has **40** states. The outpu
 
 **Combinational:** present input only. **Sequential:** present input and stored state.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q15; [June 2026](../../previous-papers/sessions/june-2026.md) Q72.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q15; [June 2026](../../previous-papers/2026.md?id=june-2026) Q72.
 
 ## Exam notes
 
@@ -329,11 +329,11 @@ From 0, setting (1, 0) and toggling (1, 1) both give 1.
 
 | Session | Question numbers |
 |---|---|
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 40, 53 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 5 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 6 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 7 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 15, 19, 49 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 40, 53 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 5 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 6 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 7 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 15, 19, 49 |
 
 ### Official papers, 2016 to 2018
 

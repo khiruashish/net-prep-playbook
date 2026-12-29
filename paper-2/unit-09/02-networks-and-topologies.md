@@ -69,7 +69,7 @@ flowchart TD
 | Ring | n | May stop all (a dual ring helps) |
 | Mesh | n(n − 1)/2 | Nothing |
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q81.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q81.
 
 ### LAN, MAN, WAN and the Internet
 
@@ -123,7 +123,7 @@ A switch **learns**: it notes which address came from which port. If it does not
 
 **CSMA/CD order:** listen → send if free → notice a clash → wait a random time → try again.
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q4; [June 2026](../../previous-papers/sessions/june-2026.md) Q128, Q132, Q133.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q4; [June 2026](../../previous-papers/2026.md?id=june-2026) Q128, Q132, Q133.
 
 ### X.25, frame relay and ATM
 
@@ -135,7 +135,7 @@ A switch **learns**: it notes which address came from which port. If it does not
 
 **Datagram network:** each packet finds its own way; routers keep no facts about connections. **Virtual circuit:** the path is set first and each router keeps a line for it; packets stay in order.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q99; [December 2023](../../previous-papers/sessions/december-2023.md) Q90; [December 2024](../../previous-papers/sessions/december-2024.md) Q70; [June 2025](../../previous-papers/sessions/june-2025.md) Q61.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q99; [December 2023](../../previous-papers/2023.md?id=december-2023) Q90; [December 2024](../../previous-papers/2024.md?id=december-2024) Q70; [June 2025](../../previous-papers/2025.md?id=june-2025) Q61.
 
 ## Exam notes
 
@@ -284,8 +284,8 @@ IPv4 has 32 bits and IPv6 has 128 bits.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 128, 133 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 4 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 90 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 99 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 81 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 128, 133 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 4 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 90 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 99 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 81 |

@@ -41,7 +41,7 @@ If you insert sorted data, a BST becomes a straight line and slows to O(n). **Ba
 
 </details>
 
-**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q30, Q67.
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q30, Q67.
 
 ### Tree words and counts
 
@@ -67,7 +67,7 @@ flowchart TD
   B --> E
 ```
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q58; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q87.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q58; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q87.
 
 ### Forest and general trees
 
@@ -87,7 +87,7 @@ To insert, compare and go left or right until there is a free place. To delete:
 
 **Worked example.** Insert 50, 30, 70, 60, 80. Delete 50: the successor is 60, so 60 becomes the root.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q25; [December 2023](../../previous-papers/sessions/december-2023.md) Q3; [June 2026](../../previous-papers/sessions/june-2026.md) Q108, Q112.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q25; [December 2023](../../previous-papers/2023.md?id=december-2023) Q3; [June 2026](../../previous-papers/2026.md?id=june-2026) Q108, Q112.
 
 ### AVL rotations, worked
 
@@ -102,7 +102,7 @@ To insert, compare and go left or right until there is a free place. To delete:
 
 **Worked example.** Fewest nodes in an AVL tree of height h: N(h) = N(h − 1) + N(h − 2) + 1. With N(0) = 1 and N(1) = 2, we get 4, 7, 12, 20 for h = 2 to 5.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q59; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q25, Q56.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q59; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q25, Q56.
 
 ### B tree, B+ tree and B\* tree
 
@@ -121,7 +121,7 @@ Made for disks, where one node = one block. A **B tree of order m**: at most m c
 
 **Worked example.** Block 1024 bytes, key 10, block pointer 6. An inner B+ node with p children: 6p + 10(p − 1) ≤ 1024, so p ≤ 64.6 and **p = 64**.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q38; [September 2022](../../previous-papers/sessions/september-2022.md) Q55; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q89.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q38; [September 2022](../../previous-papers/2022.md?id=september-2022) Q55; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q89.
 
 ### Heaps, worked
 
@@ -135,7 +135,7 @@ Result: **10, 5, 3, 4, 1**.
 
 **Insert:** add at the end and move up. **Remove the top:** put the last item on top and move down. Building by moving down takes O(n); by inserting one at a time O(n log n).
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q22; [November 2020](../../previous-papers/sessions/november-2020.md) Q24.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q22; [November 2020](../../previous-papers/2020.md?id=november-2020) Q24.
 
 ### Counting nodes and leaves
 
@@ -147,7 +147,7 @@ Result: **10, 5, 3, 4, 1**.
 
 **A BST from its postorder alone:** sort it to get the inorder. The two together fix the tree. So the inorder of any BST is simply the sorted list.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q23; [November 2017](../../previous-papers/november-2017-paper-2.md) Q21, Q22, Q25; [July 2018](../../previous-papers/july-2018-paper-2.md) Q22, Q26, Q29; [December 2018](../../previous-papers/sessions/december-2018.md) Q26; [November 2020](../../previous-papers/sessions/november-2020.md) Q23.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q23; [November 2017](../../previous-papers/november-2017-paper-2.md) Q21, Q22, Q25; [July 2018](../../previous-papers/july-2018-paper-2.md) Q22, Q26, Q29; [December 2018](../../previous-papers/2018.md?id=december-2018) Q26; [November 2020](../../previous-papers/2020.md?id=november-2020) Q23.
 
 ### Red-black trees and other balanced trees
 
@@ -162,7 +162,7 @@ So the longest path is at most twice the shortest, and height ≤ 2 log₂(n + 1
 
 **Splay tree:** moves the last used item to the root; O(log n) on average over many steps. **2-3 tree:** a B tree of order 3. **Treap:** BST with random priorities.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q33; [November 2021](../../previous-papers/sessions/november-2021.md) Q44; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q60; [December 2024](../../previous-papers/sessions/december-2024.md) Q81; [June 2025](../../previous-papers/sessions/june-2025.md) Q23.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q33; [November 2021](../../previous-papers/2021.md?id=november-2021) Q44; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q60; [December 2024](../../previous-papers/2024.md?id=december-2024) Q81; [June 2025](../../previous-papers/2025.md?id=june-2025) Q23.
 
 ### B+ tree by insertion, worked
 
@@ -176,7 +176,7 @@ In a B+ tree a leaf split **copies** the key up. In a B tree the key **moves** u
 
 **Worked example.** Leaf order: block 512 bytes, key 9, data pointer 7, next-leaf pointer 6. 16p + 6 ≤ 512, so p = **31**.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q12; [December 2016](../../previous-papers/december-2016-paper-2.md) Q20; [June 2023](../../previous-papers/sessions/june-2023.md) Q17.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q12; [December 2016](../../previous-papers/december-2016-paper-2.md) Q20; [June 2023](../../previous-papers/2023.md?id=june-2023) Q17.
 
 ### AVL limits, word trees and heap insert
 
@@ -190,7 +190,7 @@ In a B+ tree a leaf split **copies** the key up. In a B tree the key **moves** u
 
 **Insert in a min-heap:** put it at the end; while it is smaller than its parent, swap. Example: 5 into [3, 8, 6, 12]: it lands under 8; 5 &lt; 8, swap; 5 > 3, stop: [3, 5, 6, 12, 8].
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q21; [June 2026](../../previous-papers/sessions/june-2026.md) Q106, Q108, Q110, Q111.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q21; [June 2026](../../previous-papers/2026.md?id=june-2026) Q106, Q108, Q110, Q111.
 
 ### 2-3-4 trees, labelled trees and weighted paths
 
@@ -202,7 +202,7 @@ A **2-3-4 tree** (B-tree of order 4) and a **red-black tree** are two pictures o
 
 **Join two balanced search trees** with m and n items: write both in order, merge, build again: O(m + n).
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q43; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q27, Q42; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q25; [December 2023](../../previous-papers/sessions/december-2023.md) Q28.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q43; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q27, Q42; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q25; [December 2023](../../previous-papers/2023.md?id=december-2023) Q28.
 
 ### How many nodes can have height h in a heap?
 
@@ -217,7 +217,7 @@ The height of a leaf is 0. In a heap with n items, at most **⌈n/2^(h + 1)⌉**
 
 Most nodes are low and have little work, which is why **building a heap** takes only O(n) time, not O(n log n).
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q54.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q54.
 
 ## Exam notes
 
@@ -570,20 +570,20 @@ The chain has height n − 1, and that is why the search can be slow.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 106, 108, 110, 111, 112 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 87, 89 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 23 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 30, 67, 81 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 60 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 3, 28 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 17, 21 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 25 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 25, 27, 42, 56 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 54, 55, 58, 59 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 43, 44 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 23, 24 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 38 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 22, 25, 26 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 106, 108, 110, 111, 112 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 87, 89 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 23 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 30, 67, 81 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 60 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 3, 28 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 17, 21 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 25 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 25, 27, 42, 56 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 54, 55, 58, 59 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 43, 44 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 23, 24 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 38 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 22, 25, 26 |
 
 ### Official papers, 2016 to 2018
 

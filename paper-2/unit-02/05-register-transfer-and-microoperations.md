@@ -59,7 +59,7 @@ If each of 8 registers had wires to every other, there would be far too many. A 
 
 **Worked example.** 16 registers of 32 bits: 32 multiplexers, each 16-to-1, with 4 select lines.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q83.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q83.
 
 ### Arithmetic micro-operations
 
@@ -98,7 +98,7 @@ Take R = 1001 0110.
 
 An arithmetic right shift divides by 2 and keeps the sign.
 
-**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q7.
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q7.
 
 ## Exam notes
 
@@ -239,5 +239,5 @@ B′ = 1001 and 1011 ∧ 1001 = 1001.
 
 | Session | Question numbers |
 |---|---|
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 7 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 83 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 7 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 83 |

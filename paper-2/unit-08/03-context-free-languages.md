@@ -42,7 +42,7 @@ A **context-free grammar (CFG)** makes strings using rules. S → aSb | ε means
 
 </details>
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q34.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q34.
 
 ### Writing grammars, worked
 
@@ -55,7 +55,7 @@ A **context-free grammar (CFG)** makes strings using rules. S → aSb | ε means
 | aⁿb²ⁿ | S → aSbb ∣ ε |
 | Equal a's and b's | S → aSbS ∣ bSaS ∣ ε |
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q78; [December 2019](../../previous-papers/sessions/december-2019.md) Q43, Q44; [November 2021](../../previous-papers/sessions/november-2021.md) Q32; [September 2022](../../previous-papers/sessions/september-2022.md) Q13; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q73.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q78; [December 2019](../../previous-papers/2019.md?id=december-2019) Q43, Q44; [November 2021](../../previous-papers/2021.md?id=november-2021) Q32; [September 2022](../../previous-papers/2022.md?id=september-2022) Q13; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q73.
 
 ### Ambiguity and how to remove it
 
@@ -69,7 +69,7 @@ F → (E) | a
 
 Now × is always done before +. Left recursion makes + work from left to right.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q57; [September 2022](../../previous-papers/sessions/september-2022.md) Q69.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q57; [September 2022](../../previous-papers/2022.md?id=september-2022) Q69.
 
 ### Cleaning a grammar
 
@@ -106,7 +106,7 @@ A PDA accepts by **final state** or by **empty stack**; for non-deterministic on
 
 **CFG to PDA:** push S; replace a variable on top by its rule; match letters on top with the input. So CFGs and PDAs describe the same languages.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q37; [September 2022](../../previous-papers/sessions/september-2022.md) Q16.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q37; [September 2022](../../previous-papers/2022.md?id=september-2022) Q16.
 
 ### Properties and the pumping lemma
 
@@ -123,7 +123,7 @@ A PDA accepts by **final state** or by **empty stack**; for non-deterministic on
 
 **Pumping lemma for CFLs:** a long string is uvwxy, with |vwx| ≤ p and v, x not both empty, and uvⁱwxⁱy stays in the language for every i. In aᵖbᵖcᵖ, v and x can touch at most two kinds of letters, so pumping breaks the balance.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q27; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q29.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q27; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q29.
 
 ### Linear and deterministic context-free languages
 
@@ -133,7 +133,7 @@ Regular ⊂ linear ⊂ context-free.
 
 **Deterministic CFLs** can be read by a DPDA, with no guessing. aⁿbⁿ is one. {aⁿbⁿ} ∪ {aⁿb²ⁿ} is **not**: the machine must guess whether to pop once or twice. "Equal numbers of a and b" is deterministic but **not linear**.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q23, Q61; [July 2018](../../previous-papers/july-2018-paper-2.md) Q34, Q38; [December 2019](../../previous-papers/sessions/december-2019.md) Q47; [November 2020](../../previous-papers/sessions/november-2020.md) Q29; [November 2021](../../previous-papers/sessions/november-2021.md) Q34; [September 2022](../../previous-papers/sessions/september-2022.md) Q92; [June 2023](../../previous-papers/sessions/june-2023.md) Q40; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q49; [June 2026](../../previous-papers/sessions/june-2026.md) Q117.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q23, Q61; [July 2018](../../previous-papers/july-2018-paper-2.md) Q34, Q38; [December 2019](../../previous-papers/2019.md?id=december-2019) Q47; [November 2020](../../previous-papers/2020.md?id=november-2020) Q29; [November 2021](../../previous-papers/2021.md?id=november-2021) Q34; [September 2022](../../previous-papers/2022.md?id=september-2022) Q92; [June 2023](../../previous-papers/2023.md?id=june-2023) Q40; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q49; [June 2026](../../previous-papers/2026.md?id=june-2026) Q117.
 
 ### Height and steps of a derivation
 
@@ -163,7 +163,7 @@ If each rule puts at most K symbols on the right, a tree of height h has at most
 
 **Deterministic CFLs** are closed under complement, not under union or intersection. **General CFLs** are not closed under complement.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q35, Q36; [December 2019](../../previous-papers/sessions/december-2019.md) Q48; [November 2021](../../previous-papers/sessions/november-2021.md) Q33; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q58; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q90; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q106, Q121; [June 2026](../../previous-papers/sessions/june-2026.md) Q121.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q35, Q36; [December 2019](../../previous-papers/2019.md?id=december-2019) Q48; [November 2021](../../previous-papers/2021.md?id=november-2021) Q33; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q58; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q90; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q106, Q121; [June 2026](../../previous-papers/2026.md?id=june-2026) Q121.
 
 ### Cleaning a grammar in the safe order
 
@@ -177,7 +177,7 @@ If each rule puts at most K symbols on the right, a tree of height h has at most
 
 **CNF** rules: A → BC or A → a. **GNF** rules: A → a followed by variables.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q49; [November 2021](../../previous-papers/sessions/november-2021.md) Q38; [September 2022](../../previous-papers/sessions/september-2022.md) Q12; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q81; [December 2024](../../previous-papers/sessions/december-2024.md) Q66.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q49; [November 2021](../../previous-papers/2021.md?id=november-2021) Q38; [September 2022](../../previous-papers/2022.md?id=september-2022) Q12; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q81; [December 2024](../../previous-papers/2024.md?id=december-2024) Q66.
 
 ## Exam notes
 
@@ -493,19 +493,19 @@ No deterministic PDA accepts {wwᴿ}, but a non-deterministic one does. For fini
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 117, 121 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 106, 121 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 66 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 49, 90 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 34, 40 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 58, 73, 81 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 29 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 12, 13, 16, 69, 92 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 32, 33, 34, 37, 38 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 27, 29, 57 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 43, 44, 47, 48, 49 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 78 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 35, 36 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 117, 121 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 106, 121 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 66 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 49, 90 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 34, 40 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 58, 73, 81 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 29 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 12, 13, 16, 69, 92 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 32, 33, 34, 37, 38 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 27, 29, 57 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 43, 44, 47, 48, 49 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 78 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 35, 36 |
 
 ### Official papers, 2016 to 2018
 

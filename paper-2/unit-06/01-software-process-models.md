@@ -47,7 +47,7 @@ Every model uses the same five **framework activities**: **communication** (talk
 
 A **task set** is the real list of small jobs for one project. A **process pattern** is a proven solution to a common process problem.
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q43.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q43.
 
 ### Prescriptive models compared
 
@@ -61,7 +61,7 @@ A **task set** is the real list of small jobs for one project. A **process patte
 | Spiral | Large and risky | Needs risk experts |
 | Concurrent | Many parts progress at once | Hard to track |
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q57; [November 2021](../../previous-papers/sessions/november-2021.md) Q17; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q81; [December 2023](../../previous-papers/sessions/december-2023.md) Q60.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q57; [November 2021](../../previous-papers/2021.md?id=november-2021) Q17; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q81; [December 2023](../../previous-papers/2023.md?id=december-2023) Q60.
 
 ### Component-based, aspect-oriented and formal methods
 
@@ -71,13 +71,13 @@ A **task set** is the real list of small jobs for one project. A **process patte
 
 **Formal methods:** describe the software with mathematics (Z notation, VDM) and prove it right. Costly; used where lives depend on it. **Cleanroom** engineering aims to prevent faults by proof and statistical testing.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q13.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q13.
 
 ### Agile values and principles
 
 The manifesto prefers individuals and interactions over processes and tools; working software over heavy documents; customer cooperation over contract bargaining; and responding to change over following a plan. The things on the right still have value, but less.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q59; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q53.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q59; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q53.
 
 ### Agile methods compared
 
@@ -100,7 +100,7 @@ flowchart LR
 
 **Worked example.** A team finishes 30, 34 and 32 story points in three sprints. Its **velocity** is 32. A backlog of 160 points needs about 5 sprints.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q84; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q15, Q22.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q84; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q15, Q22.
 
 ### Project management: the four Ps
 
@@ -108,7 +108,7 @@ flowchart LR
 
 **Worked example.** Paths of communication in a team of n: n(n − 1)/2. For 5 people 10; for 10 people 45. This is why large teams slow down.
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q54; [June 2026](../../previous-papers/sessions/june-2026.md) Q102.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q54; [June 2026](../../previous-papers/2026.md?id=june-2026) Q102.
 
 ### Web engineering
 
@@ -122,7 +122,7 @@ Web apps are **network-intensive**, serve unknown users, change all the time and
 
 **Software does not wear out; it deteriorates** because of repeated changes, each of which may add faults.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q41, Q44; [November 2017](../../previous-papers/november-2017-paper-2.md) Q41, Q43; [July 2018](../../previous-papers/july-2018-paper-2.md) Q19; [December 2018](../../previous-papers/sessions/december-2018.md) Q55; [November 2021](../../previous-papers/sessions/november-2021.md) Q19; [December 2024](../../previous-papers/sessions/december-2024.md) Q39; [June 2025](../../previous-papers/sessions/june-2025.md) Q20.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q41, Q44; [November 2017](../../previous-papers/november-2017-paper-2.md) Q41, Q43; [July 2018](../../previous-papers/july-2018-paper-2.md) Q19; [December 2018](../../previous-papers/2018.md?id=december-2018) Q55; [November 2021](../../previous-papers/2021.md?id=november-2021) Q19; [December 2024](../../previous-papers/2024.md?id=december-2024) Q39; [June 2025](../../previous-papers/2025.md?id=june-2025) Q20.
 
 ### ERP and e-commerce models
 
@@ -159,7 +159,7 @@ Older papers have a few questions on business systems.
 
 **Software product line:** a family of related products built from shared parts, such as phone models with one common base.
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q10; [June 2026](../../previous-papers/sessions/june-2026.md) Q100, Q103.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q10; [June 2026](../../previous-papers/2026.md?id=june-2026) Q100, Q103.
 
 ### More process models by key phrase
 
@@ -175,7 +175,7 @@ Older papers have a few questions on business systems.
 
 **Prototype, in order:** quick talk about needs → quick design → build → customer tries it → improve.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q17; [September 2022](../../previous-papers/sessions/september-2022.md) Q25, Q42, Q68; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q81; [December 2023](../../previous-papers/sessions/december-2023.md) Q82, Q89; [December 2024](../../previous-papers/sessions/december-2024.md) Q1; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q140.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q17; [September 2022](../../previous-papers/2022.md?id=september-2022) Q25, Q42, Q68; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q81; [December 2023](../../previous-papers/2023.md?id=december-2023) Q82, Q89; [December 2024](../../previous-papers/2024.md?id=december-2024) Q1; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q140.
 
 ## Exam notes
 
@@ -524,19 +524,19 @@ The order is communication, planning, modelling, construction, deployment.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 100, 102, 103 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 140 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 20 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 1, 39 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 10, 15, 22, 43 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 60, 82, 89 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 53, 54 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 81 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 25, 42, 68 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 13, 17, 19 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 84 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 57 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 55, 59 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 100, 102, 103 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 140 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 20 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 1, 39 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 10, 15, 22, 43 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 60, 82, 89 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 53, 54 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 81 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 25, 42, 68 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 13, 17, 19 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 84 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 57 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 55, 59 |
 
 ### Official papers, 2016 to 2018
 

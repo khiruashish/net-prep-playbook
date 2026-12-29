@@ -68,7 +68,7 @@ The arrow from B2 to itself is the loop.
 
 **Dominator:** d dominates n if every way to n passes d. A **natural loop** comes from a back edge n → d where d dominates n.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q39; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q59; [June 2025](../../previous-papers/sessions/june-2025.md) Q91, Q93, Q94, Q95.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q39; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q59; [June 2025](../../previous-papers/2025.md?id=june-2025) Q91, Q93, Q94, Q95.
 
 ### Local optimisation, worked
 
@@ -82,7 +82,7 @@ The arrow from B2 to itself is the loop.
 
 Common subexpressions are safe only if b, c and a were not changed in between.
 
-**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q92.
+**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q92.
 
 ### Loop optimisation
 
@@ -149,13 +149,13 @@ In the order often listed in books:
 
 **Machine-independent** optimisation works on intermediate code (common subexpressions, loops). **Machine-dependent** works on registers and special instructions.
 
-**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q31.
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q31.
 
 ### Trees and optimisation, short facts
 
 A **syntax tree** helps with type checking, optimisation and code generation. **Constant folding** works out fixed sums while compiling. The **order of phases** is lexical, syntax, semantic, intermediate code, optimisation, code generation.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q73; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q51.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q73; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q51.
 
 ## Exam notes
 
@@ -322,9 +322,9 @@ In graph colouring, values that are alive together get an edge and so different 
 
 | Session | Question numbers |
 |---|---|
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 91, 92, 93, 94, 95 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 31 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 51 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 59 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 39 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 73 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 91, 92, 93, 94, 95 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 31 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 51 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 59 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 39 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 73 |

@@ -53,7 +53,7 @@ Ask two questions: does order matter, and can items repeat?
 
 **Worked example.** How many 4-digit PINs are there? Repeats are allowed and order matters: 10⁴ = 10,000.
 
-**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q1.
+**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q1.
 
 ### Pigeonhole principle in detail
 
@@ -65,7 +65,7 @@ If n items go into k boxes, some box holds at least ⌈n/k⌉ items. (⌈ ⌉ me
 
 **Formula:** to force r items into one of k boxes you need k(r − 1) + 1.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q7; [November 2021](../../previous-papers/sessions/november-2021.md) Q24; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q4.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q7; [November 2021](../../previous-papers/2021.md?id=november-2021) Q24; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q4.
 
 ### Inclusion-exclusion for three sets
 
@@ -77,7 +77,7 @@ Add the singles, subtract the pairs, add back the triple:
 
 **Derangement:** nobody gets their own item. For 1, 2, 3, 4, 5 items the counts are 0, 1, 2, 9, 44.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q4; [June 2019](../../previous-papers/sessions/june-2019.md) Q3; [November 2020](../../previous-papers/sessions/november-2020.md) Q1; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q79; [June 2025](../../previous-papers/sessions/june-2025.md) Q35; [June 2026](../../previous-papers/sessions/june-2026.md) Q56.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q4; [June 2019](../../previous-papers/2019.md?id=june-2019) Q3; [November 2020](../../previous-papers/2020.md?id=november-2020) Q1; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q79; [June 2025](../../previous-papers/2025.md?id=june-2025) Q35; [June 2026](../../previous-papers/2026.md?id=june-2026) Q56.
 
 ### Mathematical induction, a full proof
 
@@ -115,7 +115,7 @@ Multiples of k from 1 to N: ⌊N/k⌋. Include 0 and negative numbers if the ran
 
 **Worked example.** Multiples of 6 from −6 to 34: −6, 0, 6, 12, 18, 24, 30: 7.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q4; [June 2023](../../previous-papers/sessions/june-2023.md) Q23.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q4; [June 2023](../../previous-papers/2023.md?id=june-2023) Q23.
 
 ### Arrangements with repeated letters, and poker hands
 
@@ -149,7 +149,7 @@ How many ways can x + y + z = 7 with whole numbers from 0? Draw 7 stars and 2 ba
 
 The same formula counts 7 equal balls in 3 different boxes.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q2; [June 2023](../../previous-papers/sessions/june-2023.md) Q50; [June 2026](../../previous-papers/sessions/june-2026.md) Q52.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q2; [June 2023](../../previous-papers/2023.md?id=june-2023) Q50; [June 2026](../../previous-papers/2026.md?id=june-2026) Q52.
 
 ### Prime factors and divisors
 
@@ -161,7 +161,7 @@ Every whole number above 1 is a product of primes in only one way.
 
 **Triangles from dots:** choose 3 dots, then subtract those on one line. Example: 10 dots with 4 on a line: C(10,3) − C(4,3) = 120 − 4 = 116.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q27; [June 2025](../../previous-papers/sessions/june-2025.md) Q87; [June 2026](../../previous-papers/sessions/june-2026.md) Q53.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q27; [June 2025](../../previous-papers/2025.md?id=june-2025) Q87; [June 2026](../../previous-papers/2026.md?id=june-2026) Q53.
 
 ### Onto functions, equal boxes and climbing stairs
 
@@ -177,7 +177,7 @@ Every whole number above 1 is a product of primes in only one way.
 
 **Always divisible:** n³ − n = (n − 1)n(n + 1), three neighbours, so 6 divides it.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q2, Q80; [November 2021](../../previous-papers/sessions/november-2021.md) Q23, Q25; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q2, Q3.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q2, Q80; [November 2021](../../previous-papers/2021.md?id=november-2021) Q23, Q25; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q2, Q3.
 
 ### Adding up all numbers made from given digits
 
@@ -192,7 +192,7 @@ Check: 135 + 153 + 315 + 351 + 513 + 531 = 1998.
 
 **General:** (n − 1)! × (sum of the digits) × 11…1 (n ones), for n different digits.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q70.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q70.
 
 ## Exam notes
 
@@ -448,15 +448,15 @@ Choosing 17 things to take is the same as choosing 3 to leave: C(n, r) = C(n, n 
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 52, 53, 56 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 1, 35, 87 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 79 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 23, 27, 50, 70 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 2, 3, 4 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 23, 24, 25 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 1, 2, 80 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 2, 3, 7 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 4 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 52, 53, 56 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 1, 35, 87 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 79 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 23, 27, 50, 70 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 2, 3, 4 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 23, 24, 25 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 1, 2, 80 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 2, 3, 7 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 4 |
 
 ### Official papers, 2016 to 2018
 

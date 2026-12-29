@@ -37,7 +37,7 @@ It stores each answer, so nothing is worked out twice.
 
 </details>
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q91, Q92, Q93, Q94.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q91, Q92, Q93, Q94.
 
 ### Divide and conquer, more examples
 
@@ -46,7 +46,7 @@ It stores each answer, so nothing is worked out twice.
 - **Karatsuba:** multiplies long numbers in about n^1.58.
 - **Closest pair of points:** O(n log n).
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q56; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q58; [December 2024](../../previous-papers/sessions/december-2024.md) Q63.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q56; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q58; [December 2024](../../previous-papers/2024.md?id=december-2024) Q63.
 
 ### Greedy: activity selection and job sequencing
 
@@ -74,7 +74,7 @@ Longest common subsequence of ABCB and BDCB. If the letters match: diagonal + 1.
 
 Length **3**: BCB.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q23; [December 2023](../../previous-papers/sessions/december-2023.md) Q2; [June 2025](../../previous-papers/sessions/june-2025.md) Q41.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q23; [December 2023](../../previous-papers/2023.md?id=december-2023) Q2; [June 2025](../../previous-papers/2025.md?id=june-2025) Q41.
 
 ### Dynamic programming: 0/1 knapsack, worked
 
@@ -89,7 +89,7 @@ Capacity 5. Items (weight, value): (2, 3), (3, 4), (4, 5).
 
 Best value **7**, with the first two items. Rule: the larger of "skip it" and "take it + best for the room left".
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q95; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q83.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q95; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q83.
 
 ### Dynamic programming: matrix chain, worked
 
@@ -139,7 +139,7 @@ It works like backtracking for "best" problems. For each branch, work out a **bo
 
 **Worked example.** Matrix chain with sizes 5, 10, 3, 12: (A₁A₂)A₃ = 5×10×3 + 5×3×12 = 150 + 180 = **330**. A₁(A₂A₃) = 360 + 600 = 960.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q34, Q35, Q36; [July 2018](../../previous-papers/july-2018-paper-2.md) Q25, Q27; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q72; [June 2025](../../previous-papers/sessions/june-2025.md) Q37; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q97.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q34, Q35, Q36; [July 2018](../../previous-papers/july-2018-paper-2.md) Q25, Q27; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q72; [June 2025](../../previous-papers/2025.md?id=june-2025) Q37; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q97.
 
 ### Steps and limits of the methods
 
@@ -149,7 +149,7 @@ It works like backtracking for "best" problems. For each branch, work out a **bo
 
 **Bitonic tour:** a round trip that goes only left to right and then only right to left; dynamic programming solves it in O(n²), although the general travelling salesman problem is hard.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q68; [June 2025](../../previous-papers/sessions/june-2025.md) Q83; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q96, Q97.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q68; [June 2025](../../previous-papers/2025.md?id=june-2025) Q83; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q96, Q97.
 
 ### Memoisation, and four ways to Fibonacci
 
@@ -165,7 +165,7 @@ It works like backtracking for "best" problems. For each branch, work out a **bo
 
 Merge sort gains nothing from a table, because its smaller problems are all different.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q76; [June 2023](../../previous-papers/sessions/june-2023.md) Q85.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q76; [June 2023](../../previous-papers/2023.md?id=june-2023) Q85.
 
 ## Exam notes
 
@@ -419,17 +419,17 @@ If the smaller problems are all different, plain divide and conquer is enough.
 
 | Session | Question numbers |
 |---|---|
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 96, 97 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 37, 41, 83 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 63 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 83 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 2 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 85 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 58, 72, 91, 92, 93, 94, 95 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 56 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 76 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 68 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 23 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 96, 97 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 37, 41, 83 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 63 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 83 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 2 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 85 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 58, 72, 91, 92, 93, 94, 95 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 56 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 76 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 68 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 23 |
 
 ### Official papers, 2016 to 2018
 

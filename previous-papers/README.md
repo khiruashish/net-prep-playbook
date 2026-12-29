@@ -4,6 +4,26 @@
 
 Use a real paper as a test: open the official PDF, write your answers, then check them here.
 
+## Year by year
+
+Each year page lists every question of every session with its topic, and links to a practice paper on the same topics.
+
+| Year | Sessions | Questions matched | Practice papers |
+|---|---|---|---|
+| [2026](2026.md) | June 2026 | 100 | [1](practice/june-2026.md) |
+| [2025](2025.md) | June 2025; December 2025 (held January 2026) | 200 | [1](practice/june-2025.md), [2](practice/december-2025-held-january-2026.md) |
+| [2024](2024.md) | June 2024 (re-exam, August); December 2024 | 200 | [1](practice/june-2024-re-exam-august.md), [2](practice/december-2024.md) |
+| [2023](2023.md) | June 2023; December 2023 | 200 | [1](practice/june-2023.md), [2](practice/december-2023.md) |
+| [2022](2022.md) | September 2022; December 2022, Shift I; December 2022, Shift II | 296 | [1](practice/september-2022.md), [2](practice/december-2022-shift-i.md), [3](practice/december-2022-shift-ii.md) |
+| [2021](2021.md) | November 2021 | 100 | [1](practice/november-2021.md) |
+| [2020](2020.md) | November 2020 | 100 | [1](practice/november-2020.md) |
+| [2019](2019.md) | June 2019; December 2019 | 200 | [1](practice/june-2019.md), [2](practice/december-2019.md) |
+| [2018](2018.md) | July 2018, Paper 2; December 2018 | 200 | [1](practice/july-2018-paper-2.md), [2](practice/december-2018.md) |
+| [2017](2017.md) | November 2017, Paper 2 | 50 | [1](practice/november-2017-paper-2.md) |
+| [2016](2016.md) | December 2016, Paper 2; December 2016, Paper 3 | 125 | [1](practice/december-2016-paper-2.md), [2](practice/december-2016-paper-3.md) |
+
+Paper 1 is covered for 2016, 2017 and July 2018 only, because I have no Paper 1 question paper for later sessions.
+
 ## Papers with official PDFs
 
 | Session | Paper 1 | Paper 2 Computer Science | Explained answers |
@@ -14,7 +34,7 @@ Use a real paper as a test: open the official PDF, write your answers, then chec
 
 Until 2017 the exam had three papers. Papers 2 and 3 were both on the subject. The present two-paper pattern began in July 2018, and the present syllabus in 2019.
 
-To study first, see [which topic teaches each question](questions-by-lesson.md) and the [most asked topics](most-asked-topics.md).
+To study first, see the [most asked topics](most-asked-topics.md).
 
 ## Sessions since December 2018
 
@@ -36,7 +56,7 @@ These are not official links. On 29 December 2026 the site [ntaexampapers.com](h
 
 ### How the topic pages use these papers
 
-Every session from December 2018 to June 2026 has been matched question by question. Under a sub-topic, "Asked in" names the sessions and question numbers. The page of each session, linked from [questions by topic](questions-by-lesson.md), shows the sub-topic for every question.
+Every session from December 2018 to June 2026 has been matched question by question. Under a sub-topic, "Asked in" names the sessions and question numbers. The page of each year shows the sub-topic for every question.
 
 - **Numbering:** the numbers follow the Physics Wallah previous-year PDFs (1 to 100). December 2025 and June 2026 follow the NTA file (Q51 to Q150). The online exam shows questions in a different order to different people, so another copy may have other numbers.
 - **A guide, not a key:** many questions touch more than one sub-topic. Only the closest one is named. A few lines marked "from an unofficial copy" use the numbers of other solved copies.

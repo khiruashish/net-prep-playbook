@@ -49,7 +49,7 @@ Also two-point and uniform.
 
 </details>
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q97; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q63.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q97; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q63.
 
 ### The GA cycle
 
@@ -71,7 +71,7 @@ flowchart TD
 
 **Worked example.** To cover 0 to 10 with steps of 0.01 you need 1001 values, so 10 bits (1024).
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q59; [December 2023](../../previous-papers/sessions/december-2023.md) Q83.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q59; [December 2023](../../previous-papers/2023.md?id=december-2023) Q83.
 
 ### One full generation, worked
 
@@ -97,7 +97,7 @@ Cross 0110∣1 with 1100∣0: 01100 (12) and 11001 (25). Cross 11∣000 with 10�
 
 **Selection:** roulette wheel, rank, tournament, **stochastic universal sampling**, steady state, elitism.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q41.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q41.
 
 ### Fitness functions and limits
 
@@ -138,7 +138,7 @@ Timetables, routes (travelling salesman), aircraft parts, choosing features, tra
 
 **Order of a schema:** the number of fixed places. Example: 1∗∗0∗1 has order 3 and length 5.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q64, Q65; [December 2023](../../previous-papers/sessions/december-2023.md) Q39; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q26; [June 2025](../../previous-papers/sessions/june-2025.md) Q16, Q40, Q47.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q64, Q65; [December 2023](../../previous-papers/2023.md?id=december-2023) Q39; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q26; [June 2025](../../previous-papers/2025.md?id=june-2025) Q16, Q40, Q47.
 
 ## Exam notes
 
@@ -296,10 +296,10 @@ Crossover alone only mixes what is already there. Too much mutation becomes a bl
 
 | Session | Question numbers |
 |---|---|
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 16, 40, 47 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 26 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 39, 83 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 41, 59 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 63 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 64, 65 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 97 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 16, 40, 47 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 26 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 39, 83 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 41, 59 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 63 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 64, 65 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 97 |

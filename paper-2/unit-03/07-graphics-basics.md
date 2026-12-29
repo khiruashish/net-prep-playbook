@@ -43,7 +43,7 @@ It uses only whole-number addition, so it is faster and has no rounding error bu
 
 </details>
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q41; [June 2019](../../previous-papers/sessions/june-2019.md) Q27.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q41; [June 2019](../../previous-papers/2019.md?id=june-2019) Q27.
 
 ### Display devices and monitors
 
@@ -55,13 +55,13 @@ It uses only whole-number addition, so it is faster and has no rounding error bu
 
 **Worked example.** A 640 × 480 screen refreshed 60 times a second: 640 × 480 × 60 = 18,432,000 pixels per second. Each pixel gets about 54 ns, ignoring the time for the beam to return.
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q87.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q87.
 
 ### Input devices
 
 Keyboard, mouse, trackball, joystick, touch panel, **light pen** (senses the glow on a CRT), **digitiser tablet** (traces drawings) and scanner. Graphics software groups them by what they give: **locator** (a position), **stroke** (many positions), **valuator** (a number), **choice**, **pick** (an object) and **string**.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q68.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q68.
 
 ### DDA and Bresenham, step by step
 
@@ -81,7 +81,7 @@ Line from (0, 0) to (5, 3). Δx = 5, Δy = 3.
 
 Both choose the same dots, but Bresenham used only whole numbers.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q43; [November 2021](../../previous-papers/sessions/november-2021.md) Q7.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q43; [November 2021](../../previous-papers/2021.md?id=november-2021) Q7.
 
 ### Midpoint circle, step by step
 
@@ -104,7 +104,7 @@ Mirror each dot 8 ways: (2, 5) also gives (5, 2), (−2, 5) and so on. The **mid
 
 **Boundary fill** starts inside and spreads until it meets the border colour. **Flood fill** replaces the old inside colour, so the border may have many colours. Both spread to **4** neighbours (up, down, left, right) or **8** (with diagonals). An 8-connected fill can leak through a thin diagonal border.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q70.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q70.
 
 ### Refresh rate, aspect ratio and memory
 
@@ -127,7 +127,7 @@ Mirror each dot 8 ways: (2, 5) also gives (5, 2), (−2, 5) and so on. The **mid
 
 **Anti-aliasing:** **supersampling** (work at a higher resolution, then average) and **area sampling** (brightness = part of the pixel covered).
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q17; [December 2024](../../previous-papers/sessions/december-2024.md) Q51.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q17; [December 2024](../../previous-papers/2024.md?id=december-2024) Q51.
 
 ### Segments and GKS
 
@@ -141,7 +141,7 @@ A **segment** is a named group of drawing commands. You can move, turn, resize, 
 
 **Aspect ratio** = pixel columns ÷ scan lines, such as 1920/1080 = 16:9. **Bitmap:** 1 bit for each pixel (black and white). **Pixmap:** several bits for each pixel. **Depth:** bits for each pixel.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q19; [June 2026](../../previous-papers/sessions/june-2026.md) Q83.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q19; [June 2026](../../previous-papers/2026.md?id=june-2026) Q83.
 
 ### Colour and screen words
 
@@ -151,7 +151,7 @@ A **segment** is a named group of drawing commands. You can move, turn, resize, 
 
 **Worked example.** A 12-megapixel picture with 24-bit colour needs 12 × 3 = 36 MB; black and white at 1 bit needs 1.5 MB.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q6; [December 2023](../../previous-papers/sessions/december-2023.md) Q12; [December 2024](../../previous-papers/sessions/december-2024.md) Q51, Q80.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q6; [December 2023](../../previous-papers/2023.md?id=december-2023) Q12; [December 2024](../../previous-papers/2024.md?id=december-2024) Q51, Q80.
 
 ## Exam notes
 
@@ -357,15 +357,15 @@ Flood fill instead replaces one **old colour** by a new one.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 83 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 51, 80 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 12 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 87 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 68 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 6, 7 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 19, 70 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 27 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 41, 43 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 83 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 51, 80 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 12 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 87 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 68 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 6, 7 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 19, 70 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 27 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 41, 43 |
 
 ### Official papers, 2016 to 2018
 

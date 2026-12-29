@@ -52,7 +52,7 @@ The **relational model** stores data in tables. A row is a **tuple**, a column i
 
 **Participation:** **total** (double line) means every entity must take part. **Partial** (single line) means it may.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q61.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q61.
 
 ### Weak entities and extended ER
 
@@ -64,7 +64,7 @@ A **weak entity** has no key of its own. "Room 5" means nothing without the host
 - **Generalisation:** bottom up, Car and Truck into Vehicle.
 - **Aggregation:** treats a relationship as one unit, so that another relationship can use it.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q67.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q67.
 
 ### From ER diagram to tables, worked
 
@@ -77,7 +77,7 @@ A **weak entity** has no key of its own. "Room 5" means nothing without the host
 
 **Worked example.** Student (M) enrols in Course (N), and Teacher (1) teaches Course (N). Tables: Student, Course (with teacher_id), Teacher and Enrols (roll, course_id). That is **4 tables**.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q23; [November 2021](../../previous-papers/sessions/november-2021.md) Q68.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q23; [November 2021](../../previous-papers/2021.md?id=november-2021) Q68.
 
 ### Constraints and what breaks them
 
@@ -89,7 +89,7 @@ A **weak entity** has no key of its own. "Room 5" means nothing without the host
 
 If you delete a department that still has students, the DBMS may **restrict** (refuse), **cascade** (delete the students too) or **set null**.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q35, Q39; [November 2021](../../previous-papers/sessions/november-2021.md) Q64; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q14, Q15; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q31; [June 2025](../../previous-papers/sessions/june-2025.md) Q70.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q35, Q39; [November 2021](../../previous-papers/2021.md?id=november-2021) Q64; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q14, Q15; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q31; [June 2025](../../previous-papers/2025.md?id=june-2025) Q70.
 
 ### Counting super keys
 
@@ -112,7 +112,7 @@ Student: (1, Asha, CS), (2, Ravi, IT), (3, Meena, CS). Marks: (1, 80), (3, 65).
 
 **Division** answers "for all": Takes ÷ Courses gives students who take **every** course.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q31, Q32, Q33, Q34, Q35; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q50; [June 2025](../../previous-papers/sessions/june-2025.md) Q17; [June 2026](../../previous-papers/sessions/june-2026.md) Q84.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q31, Q32, Q33, Q34, Q35; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q50; [June 2025](../../previous-papers/2025.md?id=june-2025) Q17; [June 2026](../../previous-papers/2026.md?id=june-2026) Q84.
 
 ### Relational calculus and Codd's rules
 
@@ -120,7 +120,7 @@ Student: (1, Asha, CS), (2, Ravi, IT), (3, Meena, CS). Marks: (1, 80), (3, 65).
 
 **Codd's rules** (numbered 0 to 12) say what a truly relational system must do. Key ones: all data is in tables (information rule), every value can be reached by table, column and key (guaranteed access), NULL is handled in one way, the catalogue is itself in tables, views that can be updated in theory must be updatable, and physical and logical data independence.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q31; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q87; [June 2026](../../previous-papers/sessions/june-2026.md) Q85.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q31; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q87; [June 2026](../../previous-papers/2026.md?id=june-2026) Q85.
 
 ### How the kinds of keys relate
 
@@ -132,7 +132,7 @@ Every **primary** key is a **candidate** key, and every candidate key is a **sup
 
 **When can a foreign key from R1 to R2 break?** On **insert into R1**, **delete from R2**, and updates of these columns. Delete from R1 and insert into R2 are always safe.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q8, Q9; [December 2016](../../previous-papers/december-2016-paper-2.md) Q17; [November 2017](../../previous-papers/november-2017-paper-2.md) Q18; [July 2018](../../previous-papers/july-2018-paper-2.md) Q67, Q69; [June 2019](../../previous-papers/sessions/june-2019.md) Q36; [June 2026](../../previous-papers/sessions/june-2026.md) Q87.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q8, Q9; [December 2016](../../previous-papers/december-2016-paper-2.md) Q17; [November 2017](../../previous-papers/november-2017-paper-2.md) Q18; [July 2018](../../previous-papers/july-2018-paper-2.md) Q67, Q69; [June 2019](../../previous-papers/2019.md?id=june-2019) Q36; [June 2026](../../previous-papers/2026.md?id=june-2026) Q87.
 
 ### Specialisation and generalisation, in exam words
 
@@ -144,7 +144,7 @@ A relationship set is a subset of the **Cartesian product** of the entity sets.
 
 **ON DELETE CASCADE, worked:** R(A, C), where C refers to A: (2,4), (3,4), (4,3), (5,2), (7,2). Delete (2,4). Then rows with C = 2 go: (5,2), (7,2). Then rows with C = 5 or 7: none. In all, **3** rows go.
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q71; [June 2026](../../previous-papers/sessions/june-2026.md) Q89.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q71; [June 2026](../../previous-papers/2026.md?id=june-2026) Q89.
 
 ### Kinds of attributes, and counting join rows
 
@@ -164,7 +164,7 @@ A relationship set is a subset of the **Cartesian product** of the entity sets.
 
 **Alternate key:** a candidate key that was not chosen as the primary key.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q32; [December 2019](../../previous-papers/sessions/december-2019.md) Q21; [November 2021](../../previous-papers/sessions/november-2021.md) Q62; [September 2022](../../previous-papers/sessions/september-2022.md) Q89; [December 2023](../../previous-papers/sessions/december-2023.md) Q96, Q97, Q98, Q99, Q100; [December 2024](../../previous-papers/sessions/december-2024.md) Q11, Q65.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q32; [December 2019](../../previous-papers/2019.md?id=december-2019) Q21; [November 2021](../../previous-papers/2021.md?id=november-2021) Q62; [September 2022](../../previous-papers/2022.md?id=september-2022) Q89; [December 2023](../../previous-papers/2023.md?id=december-2023) Q96, Q97, Q98, Q99, Q100; [December 2024](../../previous-papers/2024.md?id=december-2024) Q11, Q65.
 
 ### Kinds of join
 
@@ -181,7 +181,7 @@ Every join can be made from a Cartesian product followed by a selection.
 
 **Set operations** from mathematics (union, intersection, difference, product) are also part of relational algebra. The first three need tables with matching columns.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q33; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q13.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q33; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q13.
 
 ## Exam notes
 
@@ -486,20 +486,20 @@ A foreign key may be null unless NOT NULL is added. R states the rule correctly.
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 84, 85, 87, 89 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 71 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 17, 70 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 11, 65 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 31 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 96, 97, 98, 99, 100 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 61 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 14, 15, 50 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 13, 87 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 31, 32, 33, 34, 35, 89 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 62, 64, 68 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 67 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 21, 23 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 31, 32, 33, 35, 36, 39 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 84, 85, 87, 89 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 71 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 17, 70 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 11, 65 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 31 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 96, 97, 98, 99, 100 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 61 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 14, 15, 50 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 13, 87 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 31, 32, 33, 34, 35, 89 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 62, 64, 68 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 67 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 21, 23 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 31, 32, 33, 35, 36, 39 |
 
 ### Official papers, 2016 to 2018
 

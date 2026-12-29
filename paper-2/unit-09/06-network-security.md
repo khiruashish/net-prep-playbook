@@ -42,7 +42,7 @@ B's public key.
 
 </details>
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q25; [November 2021](../../previous-papers/sessions/november-2021.md) Q97; [June 2025](../../previous-papers/sessions/june-2025.md) Q12.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q25; [November 2021](../../previous-papers/2021.md?id=november-2021) Q97; [June 2025](../../previous-papers/2025.md?id=june-2025) Q12.
 
 ### Goals and kinds of attack
 
@@ -54,7 +54,7 @@ B's public key.
 
 **Passive** attacks are hard to notice but can be prevented with encryption. **Active** attacks are hard to prevent but can be noticed.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q79.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q79.
 
 ### Malware
 
@@ -87,7 +87,7 @@ An **AES round** has SubBytes, ShiftRows, MixColumns and AddRoundKey. The last r
 
 **Worked example.** n people, each pair with its own secret key: n(n − 1)/2 keys. For 100 people 4950. With public keys only 200.
 
-**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q78.
+**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q78.
 
 ### Public-key algorithms: RSA and Diffie-Hellman
 
@@ -97,7 +97,7 @@ An **AES round** has SubBytes, ShiftRows, MixColumns and AddRoundKey. The last r
 
 **Diffie-Hellman:** agree on p = 23, g = 5 in public. Asha picks 6 and sends 5⁶ mod 23 = 8. Ravi picks 15 and sends 5¹⁵ mod 23 = 19. Asha: 19⁶ mod 23 = 2. Ravi: 8¹⁵ mod 23 = 2. Both have the secret **2**. It has no proof of identity, so a **man in the middle** is possible without signatures.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q32; [September 2022](../../previous-papers/sessions/september-2022.md) Q18; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q84.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q32; [September 2022](../../previous-papers/2022.md?id=september-2022) Q18; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q84.
 
 ### Hash functions and digital signatures
 
@@ -111,7 +111,7 @@ flowchart LR
 
 We sign the hash, not the whole message, because it is short. A **MAC** uses a shared secret key: it proves the message is unchanged, but not to a third person.
 
-**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q54; [December 2023](../../previous-papers/sessions/december-2023.md) Q20.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q54; [December 2023](../../previous-papers/2023.md?id=december-2023) Q20.
 
 ### VPN, IPsec and TLS
 
@@ -137,7 +137,7 @@ A small list of rules:
 
 Rules are read from the top, and the first match wins. A **DMZ** is a middle zone for public servers. A firewall cannot stop an attack that starts inside.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q66; [November 2020](../../previous-papers/sessions/november-2020.md) Q60; [December 2024](../../previous-papers/sessions/december-2024.md) Q52.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q66; [November 2020](../../previous-papers/2020.md?id=november-2020) Q60; [December 2024](../../previous-papers/2024.md?id=december-2024) Q52.
 
 ### Block ciphers at a glance
 
@@ -166,7 +166,7 @@ key  3 1 2
 
 Read column 1 (E M O), 2 (E E W), 3 (M T N): **EMOEEWMTN**. The letters are the same, only their order changed.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q48, Q50; [November 2020](../../previous-papers/sessions/november-2020.md) Q89.
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q48, Q50; [November 2020](../../previous-papers/2020.md?id=november-2020) Q89.
 
 ### Challenge and response
 
@@ -184,7 +184,7 @@ To prove that you know a secret without sending it: the **verifier** sends a fre
 
 **Signing:** signature = Mᵈ mod n with **my** private key; anyone checks with e. Example: p = 3, q = 11, e = 3, d = 7. Sign 2: 2⁷ mod 33 = 29. Check: 29³ mod 33 = 2.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q90; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q113.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q90; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q113.
 
 ### Inside one DES round; key lengths; cipher kinds
 
@@ -203,7 +203,7 @@ To prove that you know a secret without sending it: the **verifier** sends a fre
 
 **Secret keys for everyone:** n people need n(n − 1)/2. Example: 8 people: 28.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q61, Q90; [December 2019](../../previous-papers/sessions/december-2019.md) Q90; [September 2022](../../previous-papers/sessions/september-2022.md) Q45, Q82; [December 2023](../../previous-papers/sessions/december-2023.md) Q74.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q61, Q90; [December 2019](../../previous-papers/2019.md?id=december-2019) Q90; [September 2022](../../previous-papers/2022.md?id=september-2022) Q45, Q82; [December 2023](../../previous-papers/2023.md?id=december-2023) Q74.
 
 ### The five modes of a block cipher
 
@@ -217,7 +217,7 @@ To prove that you know a secret without sending it: the **verifier** sends a fre
 
 **Attacks on the way:** **sniffing** (reading along), **spoofing** (false sender address), **man-in-the-middle** (sitting between two people and changing messages), **replay** (sending an old message again).
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q89; [September 2022](../../previous-papers/sessions/september-2022.md) Q45.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q89; [September 2022](../../previous-papers/2022.md?id=september-2022) Q45.
 
 ## Exam notes
 
@@ -512,17 +512,17 @@ After the start, a quick secret-key method such as AES codes the data.
 
 | Session | Question numbers |
 |---|---|
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 113 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 12, 78 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 52 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 20, 74 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 84 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 18, 45, 82 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 97 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 32, 54, 60, 89 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 25, 79, 90 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 89, 90 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 61, 66, 90 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 113 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 12, 78 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 52 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 20, 74 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 84 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 18, 45, 82 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 97 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 32, 54, 60, 89 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 25, 79, 90 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 89, 90 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 61, 66, 90 |
 
 ### Official papers, 2016 to 2018
 

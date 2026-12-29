@@ -61,7 +61,7 @@ A **protocol** is the agreement between the same layers of two computers. An **i
 | 2 Data link | Framing, errors, access | Frame | Ethernet, PPP, HDLC |
 | 1 Physical | Bits on the medium | Bit | Cables, hubs |
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q84.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q84.
 
 ### OSI and TCP/IP compared
 
@@ -83,7 +83,7 @@ A **protocol** is the agreement between the same layers of two computers. An **i
 
 On the way, the **MAC address changes at every hop**, but the source and destination IP addresses stay the same (without NAT).
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q86; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q14.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q86; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q14.
 
 ### Switching techniques, worked
 
@@ -96,7 +96,7 @@ On the way, the **MAC address changes at every hop**, but the source and destina
 
 **Worked example.** Send 8000 bits through 3 links of 1 Mbps, ignoring travel time. **Message switching:** 3 × 8 = 24 ms. **Packets of 1000 bits:** 8 packets: (3 + 8 − 1) × 1 = **10 ms**. Pieces overlap, as in a pipeline.
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q93; [December 2024](../../previous-papers/sessions/december-2024.md) Q70; [June 2025](../../previous-papers/sessions/june-2025.md) Q61.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q93; [December 2024](../../previous-papers/2024.md?id=december-2024) Q70; [June 2025](../../previous-papers/2025.md?id=june-2025) Q61.
 
 ### Connecting devices by layer
 
@@ -123,7 +123,7 @@ On the way, the **MAC address changes at every hop**, but the source and destina
 
 A packet for another network goes to the **default gateway** (a router). A **virtual circuit** keeps the order; a datagram network does not.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q28; [December 2016](../../previous-papers/december-2016-paper-2.md) Q26, Q28; [November 2017](../../previous-papers/november-2017-paper-2.md) Q26, Q29; [July 2018](../../previous-papers/july-2018-paper-2.md) Q46; [June 2019](../../previous-papers/sessions/june-2019.md) Q86.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q28; [December 2016](../../previous-papers/december-2016-paper-2.md) Q26, Q28; [November 2017](../../previous-papers/november-2017-paper-2.md) Q26, Q29; [July 2018](../../previous-papers/july-2018-paper-2.md) Q46; [June 2019](../../previous-papers/2019.md?id=june-2019) Q86.
 
 ### Layer order questions
 
@@ -143,7 +143,7 @@ A packet for another network goes to the **default gateway** (a router). A **vir
 
 **Units:** segment (transport), datagram or packet (internet), frame (data link).
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q63; [June 2019](../../previous-papers/sessions/june-2019.md) Q87; [December 2019](../../previous-papers/sessions/december-2019.md) Q82; [November 2020](../../previous-papers/sessions/november-2020.md) Q72; [November 2021](../../previous-papers/sessions/november-2021.md) Q91; [September 2022](../../previous-papers/sessions/september-2022.md) Q49; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q74; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q84; [June 2023](../../previous-papers/sessions/june-2023.md) Q22; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q109, Q116; [June 2026](../../previous-papers/sessions/june-2026.md) Q122, Q126, Q127, Q134.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q63; [June 2019](../../previous-papers/2019.md?id=june-2019) Q87; [December 2019](../../previous-papers/2019.md?id=december-2019) Q82; [November 2020](../../previous-papers/2020.md?id=november-2020) Q72; [November 2021](../../previous-papers/2021.md?id=november-2021) Q91; [September 2022](../../previous-papers/2022.md?id=september-2022) Q49; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q74; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q84; [June 2023](../../previous-papers/2023.md?id=june-2023) Q22; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q109, Q116; [June 2026](../../previous-papers/2026.md?id=june-2026) Q122, Q126, Q127, Q134.
 
 ## Exam notes
 
@@ -413,20 +413,20 @@ Each layer uses only the **service** of the layer below. That is the main gain o
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 122, 126, 127, 134 |
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 109, 116 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 61 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 70 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 14 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 22 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 84 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 74 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 49, 84 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 91, 93 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 72 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 82 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 86, 87 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 63, 86 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 122, 126, 127, 134 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 109, 116 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 61 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 70 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 14 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 22 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 84 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 74 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 49, 84 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 91, 93 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 72 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 82 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 86, 87 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 63, 86 |
 
 ### Official papers, 2016 to 2018
 

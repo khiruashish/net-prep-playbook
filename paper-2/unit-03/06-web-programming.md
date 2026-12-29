@@ -70,7 +70,7 @@ The browser turns the page into a tree, the **DOM** (document object model). Jav
 <script> document.getElementById("msg").innerHTML = "Welcome"; </script>
 ```
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q48.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q48.
 
 ### XML, DTD and schema
 
@@ -86,7 +86,7 @@ The browser turns the page into a tree, the **DOM** (document object model). Jav
 
 A **DTD** says which tags are allowed: &lt;!ELEMENT student (name, marks)>. An **XML Schema (XSD)** does more: it knows data types and is itself written in XML. **XSLT** turns XML into HTML or other forms.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q26; [November 2020](../../previous-papers/sessions/november-2020.md) Q45; [September 2022](../../previous-papers/sessions/september-2022.md) Q21; [June 2025](../../previous-papers/sessions/june-2025.md) Q59.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q26; [November 2020](../../previous-papers/2020.md?id=november-2020) Q45; [September 2022](../../previous-papers/2022.md?id=september-2022) Q21; [June 2025](../../previous-papers/2025.md?id=june-2025) Q59.
 
 ### Scripting: client side and server side
 
@@ -99,7 +99,7 @@ A **DTD** says which tags are allowed: &lt;!ELEMENT student (name, marks)>. An *
 
 A **cookie** is a small note saved in your browser. A **session** keeps your data on the server. **AJAX** fetches data without reloading the page.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q16; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q52.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q16; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q52.
 
 ### Java, applets and servlets
 
@@ -109,7 +109,7 @@ Java code is compiled to **bytecode**, which the **JVM** runs on any system: "wr
 
 **Servlet life:** init() once, service() for each request (it calls doGet or doPost), destroy() at the end. One servlet object serves many users with threads.
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q66.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q66.
 
 ### JavaScript scope and closures
 
@@ -128,7 +128,7 @@ Java code is compiled to **bytecode**, which the **JVM** runs on any system: "wr
 
 A function remembers the variables around the place where it was **written**. This is a **closure**. **this** depends on how the function is **called**.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q2; [June 2019](../../previous-papers/sessions/june-2019.md) Q25.
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q2; [June 2019](../../previous-papers/2019.md?id=june-2019) Q25.
 
 ### HTML alignment, and CSS and XML facts
 
@@ -137,7 +137,7 @@ A function remembers the variables around the place where it was **written**. Th
 - **CSS** is not a programming language; it describes looks. **XML** has no ready-made tags. **JavaScript** is not a short form of Java.
 - **Well-formed** = correct syntax. **Valid** = well-formed and follows its DTD or schema.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q41, Q42; [July 2018](../../previous-papers/july-2018-paper-2.md) Q1; [December 2018](../../previous-papers/sessions/december-2018.md) Q50.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q41, Q42; [July 2018](../../previous-papers/july-2018-paper-2.md) Q1; [December 2018](../../previous-papers/2018.md?id=december-2018) Q50.
 
 ### Java web names and useful HTML tags
 
@@ -160,7 +160,7 @@ A function remembers the variables around the place where it was **written**. Th
 | valign | Up-down position in a cell |
 | alt | Text for people who cannot see the image |
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q32, Q85; [November 2020](../../previous-papers/sessions/november-2020.md) Q10; [November 2021](../../previous-papers/sessions/november-2021.md) Q1, Q4; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q12, Q47.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q32, Q85; [November 2020](../../previous-papers/2020.md?id=november-2020) Q10; [November 2021](../../previous-papers/2021.md?id=november-2021) Q1, Q4; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q12, Q47.
 
 ## Exam notes
 
@@ -333,17 +333,17 @@ init and destroy happen only once. service runs for each request.
 
 | Session | Question numbers |
 |---|---|
-| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 66 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 59 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 52 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 12, 47 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 48 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 21 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 1, 4 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 10, 45 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 16, 32, 85 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 25, 26 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 50 |
+| [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) | 66 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 59 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 52 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 12, 47 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 48 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 21 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 1, 4 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 10, 45 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 16, 32, 85 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 25, 26 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 50 |
 
 ### Official papers, 2016 to 2018
 

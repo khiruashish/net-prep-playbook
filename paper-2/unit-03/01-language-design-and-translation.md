@@ -43,7 +43,7 @@ An interpreter.
 
 </details>
 
-**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q5.
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q5.
 
 ### Language models and programming environments
 
@@ -64,7 +64,7 @@ A **binding** joins a name to a property. Its time matters.
 | Load | Address of a global variable |
 | Run | Value of x; address of a local variable |
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q9.
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q9.
 
 ### Syntax: BNF and EBNF
 
@@ -302,5 +302,5 @@ It starts at once, but it translates again while running, so it is usually slowe
 
 | Session | Question numbers |
 |---|---|
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 9 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 5 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 9 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 5 |

@@ -78,7 +78,7 @@ printf("%d", a > b ? a : b); // 5
 
 **Short circuit:** in x && y, y is not checked if x is false.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q19; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q4; [December 2024](../../previous-papers/sessions/december-2024.md) Q2, Q50; [June 2025](../../previous-papers/sessions/june-2025.md) Q72; [June 2026](../../previous-papers/sessions/june-2026.md) Q78.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q19; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q4; [December 2024](../../previous-papers/2024.md?id=december-2024) Q2, Q50; [June 2025](../../previous-papers/2025.md?id=june-2025) Q72; [June 2026](../../previous-papers/2026.md?id=june-2026) Q78.
 
 ### Control statements
 
@@ -91,7 +91,7 @@ for (int i = 1; i <= 3; i++) {
 
 **break** leaves the loop or switch. **continue** goes to the next round. In a **switch**, forgetting break makes it run into the next case (**fall through**).
 
-**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q78.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q78.
 
 ### Functions and recursion
 
@@ -104,7 +104,7 @@ int fact(int n) {
 
 fact(4) = 4 × 3 × 2 × 1 = 24. Every recursion needs a stopping case, or the stack overflows. A **prototype** such as int fact(int); tells the compiler about a function before its code appears.
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q98.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q98.
 
 ### Pointers and arrays
 
@@ -125,13 +125,13 @@ p + 1 moves by one int (4 bytes), not one byte.
 
 **Dangers:** a **null pointer** points to nothing. A **dangling pointer** points to freed memory. A **memory leak** is memory you forgot to free.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q72; [September 2022](../../previous-papers/sessions/september-2022.md) Q20; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q10; [June 2023](../../previous-papers/sessions/june-2023.md) Q69, Q83; [December 2023](../../previous-papers/sessions/december-2023.md) Q78; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q3, Q12, Q76; [June 2025](../../previous-papers/sessions/june-2025.md) Q13.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q72; [September 2022](../../previous-papers/2022.md?id=september-2022) Q20; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q10; [June 2023](../../previous-papers/2023.md?id=june-2023) Q69, Q83; [December 2023](../../previous-papers/2023.md?id=december-2023) Q78; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q3, Q12, Q76; [June 2025](../../previous-papers/2025.md?id=june-2025) Q13.
 
 ### Strings
 
 A string ends with the hidden character '\\0'. strlen("CAT") is 3, but sizeof("CAT") is 4. Copy with strcpy, compare with strcmp (0 means equal), join with strcat. Do not compare strings with ==, because that compares addresses.
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q51.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q51.
 
 ### Structures and unions
 
@@ -142,7 +142,7 @@ union  U { char c; int i; };   // 4 bytes: the largest member
 
 The empty bytes are **padding**, which puts the int at an address divisible by 4. Use s.i for a structure and p->i for a pointer to one.
 
-**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q52.
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q52.
 
 ### Files and command-line arguments
 
@@ -168,7 +168,7 @@ printf("%d", SQ(2 + 3));   // 2 + 3 * 2 + 3 = 11, not 25
 
 The fix is brackets: #define SQ(x) ((x) \* (x)).
 
-**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q16.
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q16.
 
 ### Bit tricks
 
@@ -183,7 +183,7 @@ The fix is brackets: #define SQ(x) ((x) \* (x)).
 
 **Worked example.** x = 8 = 1000, x − 1 = 0111. AND = 0, so 8 is a power of 2. (Check x > 0 first: 0 also gives 0.)
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q15; [December 2018](../../previous-papers/sessions/december-2018.md) Q49; [June 2019](../../previous-papers/sessions/june-2019.md) Q24; [November 2021](../../previous-papers/sessions/november-2021.md) Q2.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q15; [December 2018](../../previous-papers/2018.md?id=december-2018) Q49; [June 2019](../../previous-papers/2019.md?id=june-2019) Q24; [November 2021](../../previous-papers/2021.md?id=november-2021) Q2.
 
 ### How \*p++ is read
 
@@ -224,7 +224,7 @@ do { if (a > b) a = a - b; else if (b > a) b = b - a; } while (a != b);
 
 A **do-while** checks at the end, so its body runs at least once.
 
-**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q14; [December 2023](../../previous-papers/sessions/december-2023.md) Q11; [June 2025](../../previous-papers/sessions/june-2025.md) Q8, Q54.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q14; [December 2023](../../previous-papers/2023.md?id=december-2023) Q11; [June 2025](../../previous-papers/2025.md?id=june-2025) Q8, Q54.
 
 ### Pointer puzzles, worked
 
@@ -249,7 +249,7 @@ for (i = 0; i++ < 6; ) printf("%d ", i++);   // 1 3 5
 
 i grows once in the test and once in printf.
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q27, Q62; [June 2026](../../previous-papers/sessions/june-2026.md) Q77.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q27, Q62; [June 2026](../../previous-papers/2026.md?id=june-2026) Q77.
 
 ### typedef and arrays of functions
 
@@ -265,7 +265,7 @@ printf("%d", f[1](3, 4));          // 12
 
 **malloc and free:** free each block once; do not use it afterwards.
 
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q9, Q54.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q9, Q54.
 
 ### Counting recursive calls
 
@@ -273,7 +273,7 @@ printf("%d", f[1](3, 4));          // 12
 
 A **loop invariant** is a fact that is true before and after each round. Example: Fast power: keep result × baseᵉ equal to the wanted power. For 3¹³, with 13 = 1101 in binary: 3⁸ × 3⁴ × 3¹ = 1,594,323. It needs about log₂ n rounds (**exponentiation by squaring**).
 
-**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q46, Q48; [June 2019](../../previous-papers/sessions/june-2019.md) Q21; [November 2020](../../previous-papers/sessions/november-2020.md) Q12; [November 2021](../../previous-papers/sessions/november-2021.md) Q3; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q6, Q50.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q46, Q48; [June 2019](../../previous-papers/2019.md?id=june-2019) Q21; [November 2020](../../previous-papers/2020.md?id=november-2020) Q12; [November 2021](../../previous-papers/2021.md?id=november-2021) Q3; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q6, Q50.
 
 ### Struct padding, the comma, and moving in files
 
@@ -296,7 +296,7 @@ A **loop invariant** is a fact that is true before and after each round. Example
 
 **Global variables** can be changed by any function by accident, which makes them risky.
 
-**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q22; [November 2020](../../previous-papers/sessions/november-2020.md) Q11; [December 2024](../../previous-papers/sessions/december-2024.md) Q2, Q5, Q53; [June 2025](../../previous-papers/sessions/june-2025.md) Q65, Q68, Q72.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q22; [November 2020](../../previous-papers/2020.md?id=november-2020) Q11; [December 2024](../../previous-papers/2024.md?id=december-2024) Q2, Q5, Q53; [June 2025](../../previous-papers/2025.md?id=june-2025) Q65, Q68, Q72.
 
 ### Number styles, freeing memory and logical errors
 
@@ -319,7 +319,7 @@ free(t);
 
 **Two kinds of mistakes:** a **syntax error** breaks the rules, and the compiler stops (a missing semicolon). A **logical error** compiles but gives wrong results: instead of == in an if, a loop that runs once too often, or a semicolon directly after for( … ).
 
-**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q96; [June 2023](../../previous-papers/sessions/june-2023.md) Q31, Q74.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q96; [June 2023](../../previous-papers/2023.md?id=june-2023) Q31, Q74.
 
 ## Exam notes
 
@@ -701,20 +701,20 @@ The function gets a copy, so the original is safe. To change it, pass its addres
 
 | Session | Question numbers |
 |---|---|
-| [June 2026](../../previous-papers/sessions/june-2026.md) | 77, 78 |
-| [June 2025](../../previous-papers/sessions/june-2025.md) | 8, 13, 54, 65, 68, 72 |
-| [December 2024](../../previous-papers/sessions/december-2024.md) | 2, 5, 50, 53 |
-| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 3, 6, 9, 12, 27, 50, 54, 62, 76 |
-| [December 2023](../../previous-papers/sessions/december-2023.md) | 11, 16, 78 |
-| [June 2023](../../previous-papers/sessions/june-2023.md) | 31, 52, 69, 74, 83 |
-| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 4, 78 |
-| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 10 |
-| [September 2022](../../previous-papers/sessions/september-2022.md) | 19, 20, 96, 98 |
-| [November 2021](../../previous-papers/sessions/november-2021.md) | 2, 3 |
-| [November 2020](../../previous-papers/sessions/november-2020.md) | 11, 12 |
-| [December 2019](../../previous-papers/sessions/december-2019.md) | 14, 72 |
-| [June 2019](../../previous-papers/sessions/june-2019.md) | 21, 22, 24 |
-| [December 2018](../../previous-papers/sessions/december-2018.md) | 46, 48, 49, 51 |
+| [June 2026](../../previous-papers/2026.md?id=june-2026) | 77, 78 |
+| [June 2025](../../previous-papers/2025.md?id=june-2025) | 8, 13, 54, 65, 68, 72 |
+| [December 2024](../../previous-papers/2024.md?id=december-2024) | 2, 5, 50, 53 |
+| [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) | 3, 6, 9, 12, 27, 50, 54, 62, 76 |
+| [December 2023](../../previous-papers/2023.md?id=december-2023) | 11, 16, 78 |
+| [June 2023](../../previous-papers/2023.md?id=june-2023) | 31, 52, 69, 74, 83 |
+| [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) | 4, 78 |
+| [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) | 10 |
+| [September 2022](../../previous-papers/2022.md?id=september-2022) | 19, 20, 96, 98 |
+| [November 2021](../../previous-papers/2021.md?id=november-2021) | 2, 3 |
+| [November 2020](../../previous-papers/2020.md?id=november-2020) | 11, 12 |
+| [December 2019](../../previous-papers/2019.md?id=december-2019) | 14, 72 |
+| [June 2019](../../previous-papers/2019.md?id=june-2019) | 21, 22, 24 |
+| [December 2018](../../previous-papers/2018.md?id=december-2018) | 46, 48, 49, 51 |
 
 ### Official papers, 2016 to 2018
 
