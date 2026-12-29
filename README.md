@@ -87,6 +87,7 @@ All 20 units and their topics on one page: [syllabus overview](syllabus/README.m
 | [Paper 2: newer topics](practice/paper-2-newer-topics.md) | 100 questions; do 10 after each unit |
 | [Mock test 1](mock-tests/mock-test-1.md) | After finishing all units once |
 | [Mock test 2](mock-tests/mock-test-2.md) | Two weeks before the exam |
+| [Mock test 3](mock-tests/mock-test-3.md) | Paper 2 only, with a timer and a score for each unit |
 | [Previous papers](previous-papers/README.md) | Official papers with explained answers |
 
 ## How to study a unit

@@ -231,6 +231,7 @@
 - **Mock tests**
   - [Mock test 1](/mock-tests/mock-test-1.md)
   - [Mock test 2](/mock-tests/mock-test-2.md)
+  - [Mock test 3: Paper 2 only](/mock-tests/mock-test-3.md)
 - **Previous papers**
   - [All sessions](/previous-papers/README.md)
   - [Questions by lesson](/previous-papers/questions-by-lesson.md)

@@ -36,4 +36,4 @@
 | 24 | 8 | [Turing machines](most-asked/08-turing-machines.md) | [Read first](../beginner/unit-08/04-turing-machines.md) |
 | 25 | 2 | [Data representation](most-asked/02-data-representation.md) | [Read first](../beginner/unit-02/04-data-representation.md) |
 
-More practice: [100 questions on newer topics](paper-2-newer-topics.md) · [Mock test 1](../mock-tests/mock-test-1.md) · [Mock test 2](../mock-tests/mock-test-2.md)
+More practice: [100 questions on newer topics](paper-2-newer-topics.md) · [Mock test 1](../mock-tests/mock-test-1.md) · [Mock test 2](../mock-tests/mock-test-2.md) · [Mock test 3: Paper 2 only](../mock-tests/mock-test-3.md)
