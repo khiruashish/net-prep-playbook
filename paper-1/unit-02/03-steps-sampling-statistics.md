@@ -1,0 +1,139 @@
+# Steps of research, sampling and testing
+
+[Back to Unit 2](../02-research-aptitude.md)
+
+**Syllabus covered:** steps of research, with the ideas of sampling, hypothesis and data analysis that they need.
+
+## The steps
+
+```mermaid
+flowchart TD
+  A[1 Choose the problem] --> B[2 Review the literature] --> C[3 State objectives and hypothesis] --> D[4 Design the study] --> E[5 Choose the sample] --> F[6 Collect data] --> G[7 Analyse] --> H[8 Interpret, conclude] --> I[9 Report]
+  B -.->|sharpen| A
+```
+
+**A good problem** is clear, new, useful, and possible with your time, money and skill (**FINER**: feasible, interesting, novel, ethical, relevant).
+
+**Review of literature** shows what is known, the *gap*, and methods to use.
+
+**Operational definition:** says how a thing is measured. "Achievement = marks in the final test."
+
+## Hypothesis
+
+A testable guess about a relation.
+
+| | |
+|---|---|
+| **Null H₀** | No difference or relation |
+| **Alternative H₁** | There is one |
+| Directional (one-tailed) | A is **higher** than B |
+| Non-directional (two-tailed) | A and B differ |
+
+A hypothesis must be testable, clear and specific. Not every study needs one: exploratory, historical and much qualitative research begins with **questions**.
+
+## Sampling
+
+**Start here.** To taste a pot of soup, one spoon is enough, *if you stir first*. A sample is the spoon; randomness is the stirring.
+
+| Probability (each has a known chance) | How |
+|---|---|
+| **Simple random** | Lottery |
+| **Systematic** | Every k-th, k = N/n, random start |
+| **Stratified** | Groups that are *alike inside*; take some from **each** |
+| **Cluster** | Groups that are *mixed inside*; take **some whole groups** |
+| Multistage | State → district → village |
+
+| Non-probability | How |
+|---|---|
+| Convenience | Whoever is near |
+| **Purposive** | Chosen by judgement |
+| Quota | Fixed numbers, but not random |
+| **Snowball** | Each person names others; hidden groups |
+
+*Systematic example.* 1,000 names, sample 50: k = **20**. Start at 7: 7, 27, 47, …
+
+*Proportional strata.* 600 boys and 400 girls, sample 50: **30 and 20**.
+
+**Sampling error** gets smaller with a larger sample. **Non-sampling error** (bad questions, false answers) does not. **Standard error** = σ/√n, so to halve it you need **four** times the sample.
+
+*Population → parameter (μ, σ). Sample → statistic (x̄, s).*
+
+## Levels of measurement (Stevens)
+
+| Level | Order | Equal steps | True zero | Example | Centre |
+|---|---|---|---|---|---|
+| **Nominal** | No | No | No | Blood group | Mode |
+| **Ordinal** | Yes | No | No | Rank | Median |
+| **Interval** | Yes | Yes | No | °C, IQ | Mean |
+| **Ratio** | Yes | Yes | **Yes** | Weight, income | All |
+
+40 °C is not "twice as hot" as 20 °C. 40 kg is twice 20 kg.
+
+## Describing data
+
+For 2, 4, 4, 6, 9: mean **5**, median **4**, mode **4**, range **7**.
+
+| Shape | Order |
+|---|---|
+| Symmetric | Mean = median = mode |
+| Positive skew (tail right) | Mean > median > mode |
+| Negative skew | Mean < median < mode |
+
+One very large value moves the **mean**, hardly the median. That is why income is given as a median.
+
+**Normal curve:** 68% of values within 1σ, 95% within 2σ (1.96 exactly), 99.7% within 3σ.
+
+![Normal curve with 68, 95 and 99.7 per cent zones](../../assets/diagrams/normal-curve.svg)
+
+**z = (x − mean)/σ.** 70 marks with mean 60 and σ 5: z = **2**, better than about 97.7%.
+
+**Correlation r** runs from −1 to +1. r = −0.9 is *stronger* than +0.5. r² is the shared variance: r = 0.8 gives **64%**.
+
+## Testing a hypothesis
+
+**Start here.** A court says "innocent until proved guilty". H₀ is "innocent". You reject it only with strong evidence.
+
+| | H₀ is true | H₀ is false |
+|---|---|---|
+| **Reject H₀** | **Type I error (α)**: punish an innocent | Correct: *power* = 1 − β |
+| **Keep H₀** | Correct | **Type II error (β)**: free the guilty |
+
+**If p ≤ α, reject H₀.** With α = 0.05 and p = 0.03, reject. If α is made smaller, Type I falls but Type II rises; a larger sample helps both.
+
+**Trap.** You never "prove" or "accept" H₀; you *fail to reject* it. And p is **not** the probability that H₀ is true.
+
+| Compare | Test |
+|---|---|
+| Two means, small sample | **t-test** |
+| Two means, large sample, σ known | z-test |
+| Three or more means | **ANOVA (F)** |
+| Counts in categories | **Chi-square** |
+| Two ranks | Spearman's ρ |
+| Relation of two interval variables | Pearson's r |
+
+| Parametric | Non-parametric twin |
+|---|---|
+| Independent t | Mann-Whitney U |
+| Paired t | Wilcoxon signed rank |
+| One-way ANOVA | Kruskal-Wallis |
+
+**Degrees of freedom:** one-sample t: n − 1; two groups: n₁ + n₂ − 2; chi-square table: (rows − 1)(columns − 1). A 3 × 4 table has **6**.
+
+**Expert note.** Three separate t-tests for three groups raise the chance of a false alarm to about 1 − 0.95³ = 14%. So use ANOVA. A small p does not mean a *large* effect: report the effect size too.
+
+## Check yourself
+
+1. Every 10th customer is asked. Which sampling is it?
+2. p = 0.08 and α = 0.05. What do you decide?
+3. Houses are numbered 1 to 50. Which level of measurement is this?
+4. You compare the mean marks of four sections. Which test do you use?
+
+<details>
+<summary>Show answers</summary>
+
+1. **Systematic**.
+2. **Do not reject H₀**.
+3. **Nominal**: the numbers are only names.
+4. **ANOVA**.
+
+</details>

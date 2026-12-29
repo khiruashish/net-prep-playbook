@@ -13,6 +13,11 @@ Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. I
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [How to read a passage](unit-03/01-reading-method.md)
+- [Solved passages, from easy to hard](unit-03/02-solved-passages.md)
+
 ### 2.1 What is being tested
 
 You are tested on **what the passage says or supports**, not on what you know or believe. A true statement that is not in the passage is a wrong answer.

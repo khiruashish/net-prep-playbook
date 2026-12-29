@@ -4,16 +4,16 @@
 
 Every unit already has short notes and 25 practice questions. The detailed notes explain each topic from beginner to expert level, with diagrams and worked examples. They are being written one unit at a time.
 
-**Ready: 11 of 20 units.** The planned topics follow the headings of the official syllabus.
+**Ready: 15 of 20 units.** The planned topics follow the headings of the official syllabus.
 
 ## Paper 1
 
 | Unit | Status | Pages |
 |---|---|---|
-| 1. Teaching Aptitude | Planned | Teaching and its levels; learner characteristics; factors and methods; support system; evaluation |
-| 2. Research Aptitude | Planned | Research and its types; methods; steps; thesis, article and referencing; ICT in research; ethics |
-| 3. Comprehension | Planned | Reading method; question types; solved passages |
-| 4. Communication | Planned | Meaning and types; effective and classroom communication; barriers; mass media and society |
+| 1. Teaching Aptitude | **Done** | [Teaching: concept, objectives and levels](../paper-1/unit-01/01-teaching-levels-and-objectives.md), [Learners and the factors that affect teaching](../paper-1/unit-01/02-learners-and-factors.md), [Teaching methods and support systems](../paper-1/unit-01/03-methods-and-support-systems.md), [Evaluation systems](../paper-1/unit-01/04-evaluation-systems.md) |
+| 2. Research Aptitude | **Done** | [Research: meaning, types and approaches](../paper-1/unit-02/01-research-meaning-and-types.md), [Methods of research](../paper-1/unit-02/02-research-methods.md), [Steps of research, sampling and testing](../paper-1/unit-02/03-steps-sampling-statistics.md), [Thesis writing, ICT in research and ethics](../paper-1/unit-02/04-writing-ict-ethics.md) |
+| 3. Comprehension | **Done** | [How to read a passage](../paper-1/unit-03/01-reading-method.md), [Solved passages, from easy to hard](../paper-1/unit-03/02-solved-passages.md) |
+| 4. Communication | **Done** | [Communication: meaning, types and models](../paper-1/unit-04/01-meaning-types-models.md), [Effective and classroom communication, and barriers](../paper-1/unit-04/02-effective-and-classroom-communication.md), [Mass media and society](../paper-1/unit-04/03-mass-media-and-society.md) |
 | 5. Mathematical Reasoning and Aptitude | **Done** | [Reasoning, series and codes](../paper-1/unit-05/01-reasoning-series-codes.md), [Ratio, percentage and money](../paper-1/unit-05/02-ratio-percentage-money.md), [Time, distance and work](../paper-1/unit-05/03-time-distance-work.md), [Math tricks: squares](../paper-1/unit-05/04-squares.md) |
 | 6. Logical Reasoning | Planned | Arguments and propositions; syllogism; fallacies and square of opposition; Venn diagrams; Indian logic and pramanas |
 | 7. Data Interpretation | Planned | Data and its sources; charts and mapping; solved sets; data and governance |

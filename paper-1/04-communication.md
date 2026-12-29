@@ -13,6 +13,12 @@ Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. I
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [Communication: meaning, types and models](unit-04/01-meaning-types-models.md)
+- [Effective and classroom communication, and barriers](unit-04/02-effective-and-classroom-communication.md)
+- [Mass media and society](unit-04/03-mass-media-and-society.md)
+
 ### 2.1 Meaning and process
 
 The word comes from the Latin *communicare* or *communis* ("to share", "common"). Communication is the process of creating **shared meaning**, not just sending words.
