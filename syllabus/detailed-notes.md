@@ -4,7 +4,7 @@
 
 Every unit already has short notes and 25 practice questions. The detailed notes explain each topic from beginner to expert level, with diagrams and worked examples. They are being written one unit at a time.
 
-**Ready: 3 of 20 units.** The planned topics follow the headings of the official syllabus.
+**Ready: 4 of 20 units.** The planned topics follow the headings of the official syllabus.
 
 ## Paper 1
 
@@ -26,7 +26,7 @@ Every unit already has short notes and 25 practice questions. The detailed notes
 | Unit | Status | Pages |
 |---|---|---|
 | 1. Discrete Structures and Optimization | **Done** | [Mathematical logic](../paper-2/unit-01/01-mathematical-logic.md), [Sets and relations](../paper-2/unit-01/02-sets-and-relations.md), [Counting and probability](../paper-2/unit-01/03-counting-induction-probability.md), [Group theory](../paper-2/unit-01/04-group-theory.md), [Graph theory](../paper-2/unit-01/05-graph-theory.md), [Boolean algebra](../paper-2/unit-01/06-boolean-algebra.md), [Optimization](../paper-2/unit-01/07-optimization.md) |
-| 2. Computer System Architecture | Planned | Digital logic; data representation and arithmetic; register transfer; basic computer; programming it; microprogramming; CPU; pipelining; input-output; memory; multiprocessors |
+| 2. Computer System Architecture | **Done** | [Digital logic circuits and components](../paper-2/unit-02/01-digital-logic.md), [Data representation and computer arithmetic](../paper-2/unit-02/02-data-representation-arithmetic.md), [Register transfer, basic computer and control](../paper-2/unit-02/03-basic-computer-and-control.md), [CPU, pipelining and vector processing](../paper-2/unit-02/04-cpu-pipeline-vector.md), [Input-output, memory and multiprocessors](../paper-2/unit-02/05-io-memory-multiprocessors.md) |
 | 3. Programming Languages and Computer Graphics | Planned | Language design; data types; C; OOP; C++; web programming; graphics basics; 2-D; 3-D |
 | 4. Database Management Systems | Planned | Architecture; data modelling; SQL; normalization; transactions and recovery; enhanced models; warehousing and mining; big data; NoSQL |
 | 5. System Software and Operating System | Planned | System software; OS basics; processes; threads; CPU scheduling; deadlocks; memory; storage; files and I/O; security; virtual machines; Linux; Windows; distributed systems |
