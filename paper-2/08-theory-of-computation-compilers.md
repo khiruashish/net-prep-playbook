@@ -18,6 +18,14 @@ Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [Formal languages and regular languages](unit-08/01-regular-languages.md)
+- [Context-free languages](unit-08/02-context-free-languages.md)
+- [Turing machines and undecidability](unit-08/03-turing-machines-and-undecidability.md)
+- [Syntax analysis](unit-08/04-syntax-analysis.md)
+- [Semantic analysis, run time and code](unit-08/05-semantics-runtime-code.md)
+
 ### 2.1 Languages and hierarchy
 
 An **alphabet** Σ is a finite set of symbols. A **language** is any set of strings over Σ. Σ* is countable; the set of *all* languages over Σ is **uncountable** (diagonal argument). Since Turing machines are countable, some languages have no machine.
