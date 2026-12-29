@@ -4,6 +4,8 @@
 
 This unit has 8 lessons and 95 detailed sub-topics.
 
+**Practise the whole unit:** [48 questions in the same order](../practice/units/paper-2-unit-09.md).
+
 ## [1. Data communication](unit-09/01-data-communication.md)
 
 Sending bits: signals, bandwidth, Nyquist and Shannon, modulation, multiplexing, media, errors

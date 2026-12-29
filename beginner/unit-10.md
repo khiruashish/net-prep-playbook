@@ -4,6 +4,8 @@
 
 This unit has 9 lessons and 83 detailed sub-topics.
 
+**Practise the whole unit:** [48 questions in the same order](../practice/units/paper-2-unit-10.md).
+
 ## [1. Approaches to AI](unit-10/01-approaches-to-ai.md)
 
 What it means for a machine to be intelligent: Turing test, agents

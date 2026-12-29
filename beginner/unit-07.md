@@ -4,6 +4,8 @@
 
 This unit has 9 lessons and 75 detailed sub-topics.
 
+**Practise the whole unit:** [44 questions in the same order](../practice/units/paper-2-unit-07.md).
+
 ## [1. Arrays, stacks, queues, linked lists](unit-07/01-arrays-stacks-queues-linked-lists.md)
 
 Ways of keeping data in line, like a stack of plates or a ticket queue

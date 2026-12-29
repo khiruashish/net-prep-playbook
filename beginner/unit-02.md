@@ -4,6 +4,8 @@
 
 This unit has 12 lessons and 106 detailed sub-topics.
 
+**Practise the whole unit:** [56 questions in the same order](../practice/units/paper-2-unit-02.md).
+
 ## [1. Logic gates and Boolean algebra](unit-02/01-logic-gates-and-boolean-algebra.md)
 
 AND, OR, NOT, NAND, NOR, XOR, XNOR and their laws

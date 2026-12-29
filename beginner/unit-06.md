@@ -4,6 +4,8 @@
 
 This unit has 7 lessons and 66 detailed sub-topics.
 
+**Practise the whole unit:** [40 questions in the same order](../practice/units/paper-2-unit-06.md).
+
 ## [1. Software process models](unit-06/01-software-process-models.md)
 
 The steps of building software: waterfall, prototype, spiral, evolutionary, agile, web engineering
