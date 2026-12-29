@@ -1,0 +1,115 @@
+# Central processing unit
+
+[Back to Unit 2 lessons](../unit-02.md) · [Detailed notes for this unit](../../paper-2/02-computer-system-architecture.md)
+
+*The part that does the work: registers, stack, instruction formats, addressing modes, RISC and CISC*
+
+**In this lesson:** the basics; General register organisation; Stack organisation; Instruction formats, one sum four ways; All addressing modes, worked; Status flags and program control; RISC and CISC.
+
+## The basics
+
+The **central processing unit (CPU)** has three parts: **registers** (hold data), the **ALU** (does arithmetic and logic) and the **control unit** (gives orders).
+
+A **stack** is a pile where the last item in is the first out, like plates. **PUSH** adds to the top and **POP** removes from it.
+
+**Instruction formats** by number of addresses:
+
+- Three: ADD R1, A, B. Two: ADD R1, B. One: ADD B, using the accumulator. Zero: ADD, using the top two items of the stack.
+
+**Addressing modes** say where the data is:
+
+- **Immediate:** the data is inside the instruction. "Take 5."
+- **Direct:** the instruction gives the data's address.
+- **Indirect:** it gives a place that holds the address.
+- **Register** and **register indirect:** the same two ideas using a register.
+- **Relative:** address = PC + offset. **Indexed:** address = base address + index register, useful for arrays.
+
+**Worked example.** PC is 201 after fetching, and the offset is 50. The relative address is 251.
+
+**Worked example.** Evaluate the postfix 3 4 × 5 +: push 3, push 4, × gives 12, push 5, + gives 17.
+
+**RISC** has few simple instructions of equal length, many registers, and only load and store touch memory. **CISC** has many complex instructions of different lengths.
+
+**Exam tip.** Immediate mode needs no memory visit for data, direct needs one, and indirect needs two.
+
+**Quick check.** Which mode suits walking through an array?
+
+<details>
+<summary>Show the answer</summary>
+
+Indexed. You only change the index.
+
+</details>
+
+## General register organisation
+
+The CPU has several registers joined to the ALU by two input buses and one output bus. A **control word** says which registers feed the ALU, where the answer goes and what to do.
+
+**Worked example.** With 8 registers and 32 ALU operations, the control word needs 3 + 3 + 3 + 5 = **14 bits**.
+
+## Stack organisation
+
+A **stack pointer (SP)** shows the top. In a memory stack that grows downwards:
+
+- **PUSH:** SP ← SP − 1, then M[SP] ← data
+- **POP:** data ← M[SP], then SP ← SP + 1
+
+Pushing on a full stack is **overflow**. Popping an empty one is **underflow**.
+
+**Worked example.** (3 + 4) × 5 in postfix is 3 4 + 5 ×. Stack: 3; 3 4; 7; 7 5; 35.
+
+## Instruction formats, one sum four ways
+
+X = (A + B) × C
+
+| Three-address | Two-address | One-address | Zero-address |
+|---|---|---|---|
+| ADD R1, A, B | MOV R1, A | LOAD A | PUSH A |
+| MUL X, R1, C | ADD R1, B | ADD B | PUSH B |
+| | MUL R1, C | MUL C | ADD |
+| | MOV X, R1 | STORE X | PUSH C |
+| | | | MUL |
+| | | | POP X |
+
+Fewer addresses make each instruction shorter but the program longer.
+
+**Worked example.** A 32-bit instruction has two 12-bit addresses. 8 bits remain, giving 256 two-address instructions. If only 250 are used, the 6 free codes give 6 × 2¹² = 24,576 one-address instructions. This is **expanding opcode**.
+
+## All addressing modes, worked
+
+The instruction holds the number 500. PC = 202 after fetching, R1 = 400, index register = 100. Memory: M[500] = 800, M[400] = 700.
+
+| Mode | Effective address | Value used |
+|---|---|---|
+| Immediate | None | 500 |
+| Direct | 500 | 800 |
+| Indirect | M[500] = 800 | M[800] |
+| Register | None | 400 |
+| Register indirect | 400 | 700 |
+| Relative | 202 + 500 = 702 | M[702] |
+| Indexed | 500 + 100 = 600 | M[600] |
+| Auto-increment | 400, then R1 = 401 | 700 |
+| Auto-decrement | R1 = 399 first, then 399 | M[399] |
+
+## Status flags and program control
+
+After each calculation the ALU sets **flags**: **Z** (zero), **S** (negative), **C** (carry), **V** (overflow). A conditional jump looks at them. "Jump if equal" is really "subtract and jump if Z = 1".
+
+**Worked example.** 0111 + 0001 = 1000 in 4 bits. As signed numbers 7 + 1 gives −8, so V = 1. There is no carry out, so C = 0.
+
+## RISC and CISC
+
+| | RISC | CISC |
+|---|---|---|
+| Instructions | Few, simple | Many, some complex |
+| Length | Fixed | Varies |
+| Memory use | Only load and store | Many instructions |
+| Registers | Many | Fewer |
+| Control | Usually hardwired | Usually microprogrammed |
+| Example | ARM, MIPS | Intel x86 |
+
+Some RISC chips use **register windows**: a call uses the next set of registers instead of saving to memory.
+
+---
+
+[Previous: Assembly and microprogrammed control](../unit-02/07-assembly-and-microprogrammed-control.md) · [Next: Pipelining and vector processing](../unit-02/09-pipelining-and-vector-processing.md)

@@ -1,0 +1,122 @@
+# 2-D geometry and viewing
+
+[Back to Unit 3 lessons](../unit-03.md) · [Detailed notes for this unit](../../paper-2/03-programming-languages-graphics.md)
+
+*Move, turn and resize shapes with matrices; window to viewport; clipping lines and polygons*
+
+**In this lesson:** the basics; Transformation matrices; Reflection and shear; Composite transformations, worked; The viewing pipeline; Line clipping, worked (Cohen-Sutherland); Polygon clipping, worked (Sutherland-Hodgman).
+
+## The basics
+
+**Transformation** means moving or changing a shape by changing its points.
+
+- **Translation (move):** x′ = x + tx, y′ = y + ty.
+- **Scaling (resize):** x′ = x·sx, y′ = y·sy.
+- **Rotation by θ, anticlockwise about the origin:** x′ = x cos θ − y sin θ, y′ = x sin θ + y cos θ.
+- **Reflection (mirror):** about the x-axis, (x, y) becomes (x, −y).
+- **Shear (slant):** x′ = x + shx·y.
+
+**Worked example.** Rotate (1, 0) by 90°: x′ = 0, y′ = 1. The point moves to (0, 1).
+
+**Homogeneous coordinates** write (x, y) as (x, y, 1). Then every change, even a move, becomes a 3 × 3 matrix, and several can be multiplied into one. Order matters: moving and then rotating is not the same as rotating and then moving.
+
+To rotate about any point: move it to the origin, rotate, and move back.
+
+**Window to viewport:** the **window** is the part of the world you choose to see. The **viewport** is where it appears on screen.
+
+**Clipping** cuts away what is outside the window.
+
+- **Cohen-Sutherland (lines):** gives each end a 4-bit code. Both codes 0000: keep. AND of the codes not 0000: throw away. Otherwise cut and check again.
+- **Liang-Barsky (lines):** uses line equations and does less work.
+- **Sutherland-Hodgman (polygons):** clips against one window edge at a time. It works well for convex shapes. **Weiler-Atherton** also handles concave ones.
+
+**Exam tip.** Two rotations add up: R(30°) then R(60°) is R(90°).
+
+**Quick check.** Both ends of a line are to the left of the window. What happens?
+
+<details>
+<summary>Show the answer</summary>
+
+Both codes share the "left" bit, so the AND is not 0000 and the line is rejected.
+
+</details>
+
+## Transformation matrices
+
+In homogeneous form a point is the column (x, y, 1).
+
+```text
+Move             Scale            Rotate by θ
+1  0  tx         sx 0  0          cos θ  -sin θ  0
+0  1  ty         0  sy 0          sin θ   cos θ  0
+0  0  1          0  0  1          0       0      1
+```
+
+Without the extra 1, moving would need addition while the others need multiplication. With it, everything is multiplication, so a list of steps becomes one matrix.
+
+## Reflection and shear
+
+| Mirror line | (x, y) becomes |
+|---|---|
+| x-axis | (x, −y) |
+| y-axis | (−x, y) |
+| Origin | (−x, −y) |
+| y = x | (y, x) |
+| y = −x | (−y, −x) |
+
+**Shear** slides layers over each other, like pushing a pack of cards. x-shear with 2: (1, 3) becomes (1 + 2 × 3, 3) = (7, 3).
+
+## Composite transformations, worked
+
+**Worked example.** Rotate the point (3, 2) by 90° about (1, 1).
+
+1. Move so that (1, 1) becomes the origin: (2, 1).
+2. Rotate 90°: (x, y) becomes (−y, x): (−1, 2).
+3. Move back: (0, 3).
+
+Read the matrices from right to left: T(1,1) · R(90°) · T(−1,−1).
+
+**Which can be swapped?** Two moves, two scalings, two rotations about the same point, and rotation with **uniform** scaling. A move and a rotation cannot be swapped.
+
+## The viewing pipeline
+
+```mermaid
+flowchart LR
+  M[Modelling coordinates] --> W[World coordinates] --> V[Viewing coordinates] --> N[Normalised, 0 to 1] --> D[Device pixels]
+```
+
+**Window to viewport formula:** xv = xvmin + (xw − xwmin) × sx, where sx = viewport width ÷ window width. The same goes for y.
+
+**Worked example.** Window 0 to 10, viewport 100 to 300: sx = 20. The point xw = 4 goes to 100 + 80 = 180.
+
+If sx and sy differ, circles look like ellipses.
+
+## Line clipping, worked (Cohen-Sutherland)
+
+Each end gets 4 bits: top, bottom, right, left.
+
+| 1001 | 1000 | 1010 |
+|---|---|---|
+| 0001 | **0000** window | 0010 |
+| 0101 | 0100 | 0110 |
+
+**Worked example.** Window 0 to 10. Line (−5, 5) to (5, 5). Codes 0001 and 0000. The AND is 0000, so it is neither accepted nor rejected. Cut at the left edge x = 0: it becomes (0, 5) to (5, 5), with both codes 0000. Keep it.
+
+**Liang-Barsky** writes the line as x = x₁ + uΔx with u from 0 to 1 and finds the entering and leaving u directly.
+
+## Polygon clipping, worked (Sutherland-Hodgman)
+
+Take each side of the polygon and one edge of the window. Four cases decide what to output:
+
+| From | To | Output |
+|---|---|---|
+| Outside | Inside | Crossing point and the end point |
+| Inside | Inside | End point |
+| Inside | Outside | Crossing point |
+| Outside | Outside | Nothing |
+
+Do this for left, right, bottom and top in turn. For a concave polygon that splits in two, it may leave an extra joining line; **Weiler-Atherton** avoids this.
+
+---
+
+[Previous: Graphics basics](../unit-03/07-graphics-basics.md) · [Next: 3-D graphics](../unit-03/09-3-d-graphics.md)

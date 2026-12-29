@@ -1,0 +1,105 @@
+# Software quality
+
+[Back to Unit 6 lessons](../unit-06.md) · [Detailed notes for this unit](../../paper-2/06-software-engineering.md)
+
+*Is it good? McCall’s factors, ISO 9126, reviews, CMM levels, reliability*
+
+**In this lesson:** the basics; McCall and ISO 9126 side by side; Quality control, assurance and cost of quality; Reviews and defect removal; Risk management; RMMM with an example; Software reliability.
+
+## The basics
+
+**Quality** means the software does what is needed, reliably, and is pleasant to use and change.
+
+**McCall's factors** come in three groups:
+
+- **Using it (operation):** correctness, reliability, efficiency, integrity, usability.
+- **Changing it (revision):** maintainability, flexibility, testability.
+- **Moving it (transition):** portability, reusability, interoperability.
+
+**ISO 9126** has six: functionality, reliability, usability, efficiency, maintainability, portability. **ISO 25010** is its newer replacement.
+
+**Quality assurance (QA)** improves the process, to prevent faults. **Quality control (QC)** checks the product, to find faults.
+
+**Reviews:** a **walkthrough** is informal, led by the author. An **inspection** is formal, with trained roles and a checklist. Reviews find faults early, when they are cheap.
+
+**CMM levels:** 1 **Initial** (chaotic), 2 **Repeatable**, 3 **Defined** (written standard process), 4 **Managed** (measured), 5 **Optimizing** (always improving).
+
+**Reliability:** **MTTF** = average time until it fails. **MTTR** = average time to repair. **MTBF** = MTTF + MTTR. **Availability** = MTTF / (MTTF + MTTR).
+
+**Worked example.** MTTF 98 hours, MTTR 2 hours: availability = 98 / 100 = 98%.
+
+**Six Sigma** aims at no more than 3.4 defects per million chances, using **DMAIC**: define, measure, analyse, improve, control.
+
+**Exam tip.** Error (a person's mistake) → fault or bug (in the code) → failure (seen by the user).
+
+**Quick check.** At which CMM level is the process first standardised for the whole organisation?
+
+<details>
+<summary>Show the answer</summary>
+
+Level 3, Defined.
+
+</details>
+
+## McCall and ISO 9126 side by side
+
+| McCall group | Factors | Question |
+|---|---|---|
+| Operation | Correctness, reliability, efficiency, integrity, usability | Does it work well now? |
+| Revision | Maintainability, flexibility, testability | Can I fix and change it? |
+| Transition | Portability, reusability, interoperability | Can I use it elsewhere? |
+
+**ISO 9126 (six):** functionality, reliability, usability, efficiency, maintainability, portability.
+
+## Quality control, assurance and cost of quality
+
+| | Assurance (QA) | Control (QC) |
+|---|---|---|
+| Looks at | The process | The product |
+| Aim | Prevent faults | Find faults |
+| Example | Coding standards, training | Testing, inspection |
+
+**Cost of quality:** **prevention** (training), **appraisal** (testing), **internal failure** (fixing before delivery), **external failure** (complaints, lost trust). A fault found after delivery costs many times more than one found in the needs stage.
+
+## Reviews and defect removal
+
+**DRE (defect removal efficiency)** = E ÷ (E + D), where E = faults found before delivery and D = after.
+
+**Worked example.** 90 found before and 10 after: DRE = 90%.
+
+A **formal technical review** has 3 to 5 people, lasts under 2 hours, needs preparation, and judges the product, not the person.
+
+## Risk management
+
+| Kind | Example |
+|---|---|
+| Project | Two people leave |
+| Technical | A new tool does not work |
+| Business | Nobody wants the product |
+| Known / predictable / unpredictable | Late plan / staff turnover / flood |
+
+**Risk table:** list each risk with its probability and impact, sort, and manage those above a cut-off line.
+
+**Worked example.** 60 parts are to be reused, but 30% will have to be built new: 18 parts × 100 lines × ₹1,000 per line = ₹18,00,000. If the chance is 80%, exposure = **₹14,40,000**.
+
+## RMMM with an example
+
+Risk: key staff may leave (70%).
+
+- **Mitigation** (before): find out why people leave, share knowledge, write documents.
+- **Monitoring** (during): watch morale, pay and other offers.
+- **Management** (if it happens): a trained backup takes over.
+
+**Reactive** strategy waits for trouble. **Proactive** strategy plans for it.
+
+## Software reliability
+
+Hardware wears out, giving a **bathtub curve**: many early failures, few in the middle, many at the end. Software does not wear out, but each change can add new faults.
+
+**Worked example.** Failure rate λ = 0.01 per hour. MTTF = 1/λ = 100 hours. The chance of running 10 hours without failure is e^(−0.1) ≈ **0.905**.
+
+**Reliability** is no failure for a time. **Availability** is being up when needed. **Safety** is that a failure harms nobody.
+
+---
+
+[Previous: Software design](../unit-06/03-software-design.md) · [Next: Estimation and scheduling](../unit-06/05-estimation-and-scheduling.md)

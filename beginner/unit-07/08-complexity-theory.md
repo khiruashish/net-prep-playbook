@@ -1,0 +1,90 @@
+# Complexity theory
+
+[Back to Unit 7 lessons](../unit-07.md) · [Detailed notes for this unit](../../paper-2/07-data-structures-algorithms.md)
+
+*Which problems are hard: P, NP, NP-complete, reductions, Cook’s theorem*
+
+**In this lesson:** the basics; Lower bounds and comparison trees; P, NP, NP-hard and NP-complete, with a picture; Reducibility, worked.
+
+## The basics
+
+Some problems can be solved quickly. For others nobody knows a quick way. **Complexity theory** sorts them.
+
+- **P:** solvable quickly (in polynomial time, such as n²). Sorting, shortest path.
+- **NP:** a given answer can be **checked** quickly. A filled Sudoku is easy to check, even if it is hard to solve.
+- **NP-hard:** at least as hard as everything in NP.
+- **NP-complete:** in NP **and** NP-hard. The hardest ones inside NP.
+
+Every P problem is in NP. Whether **P = NP** is a famous open question.
+
+**Reduction A ≤p B:** turn A into B quickly. Then B is at least as hard as A.
+
+- If B is in P, then A is in P.
+- If A is NP-hard, then B is NP-hard.
+
+**Cook's theorem:** SAT (can a logic formula be made true?) is NP-complete. It was the first one.
+
+**Other NP-complete problems:** 3-SAT, clique, vertex cover, Hamiltonian cycle, subset sum, graph 3-colouring, travelling salesman (yes/no form).
+
+**Worked example.** To prove problem X is NP-complete: 1. Show an answer to X can be checked quickly, so X is in NP. 2. Take a known NP-complete problem and reduce it **to** X. The direction matters.
+
+**Worked example.** n dots: a set S is independent (no edges inside) exactly when the other dots form a vertex cover. So with 10 dots and a largest independent set of 6, the smallest vertex cover is 4.
+
+**Exam tip.** 2-SAT and 2-colouring are in P. 3-SAT and 3-colouring are NP-complete. The halting problem is NP-hard but not in NP.
+
+**Quick check.** If one NP-complete problem is solved in polynomial time, what follows?
+
+<details>
+<summary>Show the answer</summary>
+
+P = NP.
+
+</details>
+
+## Lower bounds and comparison trees
+
+How quick can sorting ever be? Draw every comparison as a fork with two ways: a **decision tree**. It needs at least n! leaves, one for each possible order. A tree with that many leaves has height at least log₂(n!), which is about n log n.
+
+**Worked example.** 3 items: 3! = 6 leaves, so at least ⌈log₂ 6⌉ = 3 comparisons. For 5 items: ⌈log₂ 120⌉ = 7.
+
+**Worked example.** Searching a sorted list of n: at least ⌈log₂(n + 1)⌉ comparisons.
+
+**Lower bound by reduction:** if a quick method for problem B would give a quick method for sorting, then B cannot be quicker than sorting. Example: finding the **convex hull** needs at least n log n.
+
+## P, NP, NP-hard and NP-complete, with a picture
+
+```mermaid
+flowchart TD
+  H[NP-hard: at least as hard as all of NP] --- C[NP-complete: in both]
+  C --- N[NP: answers can be checked quickly]
+  N --- P[P: can be solved quickly]
+```
+
+This picture assumes P ≠ NP, which most people believe but nobody has proved.
+
+| Easy (P) | Similar but hard (NP-complete) |
+|---|---|
+| Shortest path | Longest simple path |
+| Euler circuit | Hamilton circuit |
+| 2-SAT | 3-SAT |
+| 2-colouring | 3-colouring |
+| Minimum spanning tree | Travelling salesman (yes/no form) |
+| Fractional knapsack | 0/1 knapsack (yes/no form) |
+
+## Reducibility, worked
+
+**Clique to vertex cover.** A **clique** is a group where all know each other. The **complement graph** joins those who were not joined.
+
+G has a clique of size k exactly when its complement has a vertex cover of size n − k.
+
+**Worked example.** n = 6 and a largest clique of 4: the complement has a smallest vertex cover of 2.
+
+So a quick method for vertex cover would give one for clique. **Direction:** known hard problem → new problem.
+
+**co-NP:** problems where a "no" answer can be checked quickly, such as "is this formula always true?".
+
+**Pseudo-polynomial:** knapsack takes O(nW). It looks quick, but W may be a huge number written in a few digits, so it is not truly polynomial.
+
+---
+
+[Previous: Graph algorithms](../unit-07/07-graph-algorithms.md) · [Next: Advanced algorithms](../unit-07/09-advanced-algorithms.md)

@@ -1,0 +1,106 @@
+# Web programming
+
+[Back to Unit 3 lessons](../unit-03.md) · [Detailed notes for this unit](../../paper-2/03-programming-languages-graphics.md)
+
+*Making web pages: HTML, DHTML, XML, scripting, Java, servlets, applets*
+
+**In this lesson:** the basics; A complete small web page; CSS and the DOM; XML, DTD and schema; Scripting: client side and server side; Java, applets and servlets.
+
+## The basics
+
+A **web page** is a text file that a browser turns into what you see.
+
+- **HTML** gives the structure using **tags**: &lt;h1> is a heading, &lt;p> a paragraph, &lt;a href="..."> a link, &lt;img> a picture, &lt;table> a table and &lt;form> a form.
+- **CSS** gives the look: colours, fonts, spacing.
+- **JavaScript** gives actions, such as checking a form. It runs in the browser.
+- **DHTML** is HTML + CSS + JavaScript used together so that a page can change after it loads.
+
+**XML** stores and carries data using tags that you invent, such as &lt;student>&lt;name>Ravi&lt;/name>&lt;/student>. HTML shows data and XML describes it. XML is **well-formed** if every tag is closed and nested properly. It is **valid** if it also matches a rule file (**DTD** or schema).
+
+**Client side** runs in your browser. **Server side** runs on the far computer.
+
+- **Applet:** a small Java program that ran inside the browser (now outdated, but in the syllabus). Its life: init, start, paint, stop, destroy.
+- **Servlet:** a Java program on the server that answers requests. Its life: init, service, destroy.
+- **JSP** and **ASP:** pages with code that the server runs first.
+
+**Worked example.** A login form: HTML draws the boxes, JavaScript checks they are not empty, and a servlet on the server checks the password in the database.
+
+**Exam tip.** GET puts data in the web address, so it can be seen and saved. POST puts it in the request body.
+
+**Quick check.** Is &lt;b>&lt;i>Hi&lt;/b>&lt;/i> well-formed XML?
+
+<details>
+<summary>Show the answer</summary>
+
+No. The tags cross. The inner tag must close first.
+
+</details>
+
+## A complete small web page
+
+```html
+<!DOCTYPE html>
+<html>
+  <head><title>My page</title></head>
+  <body>
+    <h1>Hello</h1>
+    <p>This is <b>bold</b> text.</p>
+    <ul><li>Tea</li><li>Coffee</li></ul>
+    <a href="about.html">About me</a>
+    <form action="/login" method="post">
+      <input type="text" name="user">
+      <input type="submit">
+    </form>
+  </body>
+</html>
+```
+
+&lt;head> holds facts about the page. &lt;body> holds what you see. &lt;ul> is a list with dots and &lt;ol> a list with numbers. In a table, &lt;tr> is a row, &lt;td> a cell and &lt;th> a heading cell.
+
+## CSS and the DOM
+
+CSS can be **inline** (in the tag), **internal** (in the head) or **external** (a separate file, the best for many pages). A dot selects a class and # selects an id: .red { color: red; }.
+
+The browser turns the page into a tree, the **DOM** (document object model). JavaScript changes the tree and the screen changes at once. This is what **DHTML** means.
+
+```html
+<p id="msg">Hi</p>
+<script> document.getElementById("msg").innerHTML = "Welcome"; </script>
+```
+
+## XML, DTD and schema
+
+```xml
+<?xml version="1.0"?>
+<student roll="7">
+  <name>Asha</name>
+  <marks>82</marks>
+</student>
+```
+
+**Well-formed rules:** one root element, every tag closed, tags nested properly, attribute values in quotes, and names are case-sensitive.
+
+A **DTD** says which tags are allowed: &lt;!ELEMENT student (name, marks)>. An **XML Schema (XSD)** does more: it knows data types and is itself written in XML. **XSLT** turns XML into HTML or other forms.
+
+## Scripting: client side and server side
+
+| | Client side | Server side |
+|---|---|---|
+| Runs in | Your browser | The web server |
+| Languages | JavaScript | PHP, JSP, ASP, Python |
+| Can see the database | No | Yes |
+| You can read the code | Yes | No |
+
+A **cookie** is a small note saved in your browser. A **session** keeps your data on the server. **AJAX** fetches data without reloading the page.
+
+## Java, applets and servlets
+
+Java code is compiled to **bytecode**, which the **JVM** runs on any system: "write once, run anywhere". Java has automatic **garbage collection** and no pointers for the programmer.
+
+**Applet life:** init() once, start() each time it is shown, paint() to draw, stop() when hidden, destroy() at the end. Modern browsers no longer support applets.
+
+**Servlet life:** init() once, service() for each request (it calls doGet or doPost), destroy() at the end. One servlet object serves many users with threads.
+
+---
+
+[Previous: Programming in C++](../unit-03/05-programming-in-c.md) · [Next: Graphics basics](../unit-03/07-graphics-basics.md)

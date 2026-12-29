@@ -1,0 +1,138 @@
+# Lexical and syntax analysis
+
+[Back to Unit 8 lessons](../unit-08.md) · [Detailed notes for this unit](../../paper-2/08-theory-of-computation-compilers.md)
+
+*A compiler reads words, then grammar: tokens, top-down LL, bottom-up LR parsing*
+
+**In this lesson:** the basics; Associativity and precedence; Grammar transformations, worked; FIRST and FOLLOW, worked; Building and using an LL(1) table; Bottom-up: shift and reduce, worked; LR items and conflicts; Operator precedence and error recovery.
+
+## The basics
+
+A **compiler** works in stages, like reading a sentence: letters into words, words into grammar, grammar into meaning.
+
+**Stages:** lexical → syntax → semantic → intermediate code → optimization → code generation. The **symbol table** and **error handler** help all of them.
+
+**Lexical analysis (scanner)** groups letters into **tokens** and removes spaces and comments. It uses regular expressions and DFAs. The tool is **Lex**.
+
+**Worked example.** count = a + 5; has 6 tokens: count, =, a, +, 5 and ;
+
+**Syntax analysis (parser)** checks the grammar and builds a parse tree. It uses context-free grammars. The tool is **YACC**.
+
+**Top-down** starts from S and goes down. **LL(1)** reads left to right with one symbol of look-ahead.
+
+- Remove **left recursion:** A → Aα | β becomes A → βA′, A′ → αA′ | ε.
+- Do **left factoring** when two rules begin alike.
+- **FIRST(A):** symbols that can begin A. **FOLLOW(A):** symbols that can come right after A.
+
+**Worked example.** S → aB, B → b | ε. FIRST(B) = {b, ε}. FOLLOW(B) = FOLLOW(S) = {$}. The table has no clash, so it is LL(1).
+
+**Bottom-up** starts from the string and goes up, by **shift** (read on) and **reduce** (replace by the left side).
+
+**Power:** LR(0) &lt; SLR(1) &lt; LALR(1) &lt; CLR(1). YACC uses **LALR**. LALR and SLR have the same number of states; CLR can have many more.
+
+**Exam tip.** Every LL(1) grammar is LR(1). No ambiguous grammar is LL or LR.
+
+**Quick check.** Which stage reports a missing semicolon?
+
+<details>
+<summary>Show the answer</summary>
+
+Syntax analysis.
+
+</details>
+
+## Associativity and precedence
+
+**Precedence:** × before +. **Associativity:** the order for equal operators. 9 − 5 − 2 = 2 from left to right, but 6 if done from the right. Most are **left** associative; power and = are **right** associative: 2^3^2 = 2^9 = 512.
+
+In a grammar, **left recursion gives left associativity** and right recursion gives right.
+
+## Grammar transformations, worked
+
+**Left recursion:** E → E + T ∣ T becomes
+
+```text
+E  → T E'
+E' → + T E' | ε
+```
+
+**Left factoring:** S → if C then S else S ∣ if C then S becomes
+
+```text
+S  → if C then S X
+X  → else S | ε
+```
+
+A top-down parser would loop for ever on left recursion, and could not choose between two rules that begin alike.
+
+## FIRST and FOLLOW, worked
+
+```text
+E → T E'    E' → + T E' | ε
+T → F T'    T' → * F T' | ε
+F → ( E ) | id
+```
+
+| | FIRST | FOLLOW |
+|---|---|---|
+| E | ( id | $ ) |
+| E′ | + ε | $ ) |
+| T | ( id | + $ ) |
+| T′ | \* ε | + $ ) |
+| F | ( id | \* + $ ) |
+
+**FOLLOW rules:** put $ after the start symbol. In A → αBβ, FOLLOW(B) gets FIRST(β) without ε. If β can vanish, it also gets FOLLOW(A).
+
+## Building and using an LL(1) table
+
+For A → α: put it under every symbol in FIRST(α). If α can vanish, put it under every symbol in FOLLOW(A). Two rules in one box means the grammar is not LL(1).
+
+**Recursive descent:** write one function for each variable. **Predictive** means it never has to go back.
+
+```text
+function F: if next is '(' : match '('; E(); match ')'
+            else match id
+```
+
+## Bottom-up: shift and reduce, worked
+
+Grammar: E → E + T ∣ T, T → id. Input id + id.
+
+| Stack | Input | Action |
+|---|---|---|
+| | id + id $ | Shift |
+| id | + id $ | Reduce T → id |
+| T | + id $ | Reduce E → T |
+| E | + id $ | Shift |
+| E + | id $ | Shift |
+| E + id | $ | Reduce T → id |
+| E + T | $ | Reduce E → E + T |
+| E | $ | Accept |
+
+A **handle** is the part ready to be reduced. This is a rightmost derivation in reverse.
+
+## LR items and conflicts
+
+An **item** has a dot that shows how far we have read: E → E · + T. A set of items is one parser state.
+
+- **Shift-reduce conflict:** both seem possible. The "dangling else" is one; tools choose shift.
+- **Reduce-reduce conflict:** two rules fit.
+
+| Parser | Reduces when | States |
+|---|---|---|
+| LR(0) | Always, in that state | Few |
+| SLR(1) | Next symbol is in FOLLOW | Same as LR(0) |
+| LALR(1) | Next symbol is in the merged look-ahead | Same as LR(0) |
+| CLR(1) | Next symbol is in the exact look-ahead | Many |
+
+Joining CLR states into LALR can create a new **reduce-reduce** conflict but never a new shift-reduce one.
+
+## Operator precedence and error recovery
+
+**Operator precedence parsing** compares neighbouring operators with &lt;·, ≐ and ·>. It suits expressions and needs a grammar with no ε rules and no two variables side by side.
+
+**After an error:** **panic mode** (skip to a safe symbol such as ;), **phrase level** (small repair), **error productions** (rules for common mistakes), **global correction** (fewest changes; mostly theory).
+
+---
+
+[Previous: Unsolvable problems](../unit-08/05-unsolvable-problems.md) · [Next: Semantic analysis](../unit-08/07-semantic-analysis.md)

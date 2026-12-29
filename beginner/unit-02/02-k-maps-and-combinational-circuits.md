@@ -1,0 +1,116 @@
+# K-maps and combinational circuits
+
+[Back to Unit 2 lessons](../unit-02.md) · [Detailed notes for this unit](../../paper-2/02-computer-system-architecture.md)
+
+*Simplifying, then building adders, decoders and multiplexers*
+
+**In this lesson:** the basics; A four-variable map, worked; Don't-care conditions; Product of sums from a map; Quine-McCluskey method; Half adder and full adder; Decoder and multiplexer, worked.
+
+## The basics
+
+A **Karnaugh map (K-map)** is a truth table folded into a grid, so that neighbouring squares differ in only one letter. It helps you save gates without long algebra.
+
+- Circle neighbouring 1s in groups of 1, 2, 4, 8 or 16.
+- The letter that changes inside a group drops out.
+- The edges wrap around. Bigger groups give shorter answers.
+- Columns run 00, 01, 11, 10 (**Gray code**), not 00, 01, 10, 11.
+- Every 1 must be in at least one group, and may be used twice.
+
+**Worked example.** F(A, B, C) = Σ(1, 3, 5, 6, 7).
+
+| A \\ BC | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| **0** | 0 | 1 | 1 | 0 |
+| **1** | 0 | 1 | 1 | 1 |
+
+1. The four 1s in columns 01 and 11 form one group. A changes and B changes, but C stays 1. The group gives **C**.
+2. The 1 at A = 1, BC = 10 joins its neighbour at BC = 11. A and B stay 1, and C changes. The group gives **AB**.
+3. F = **C + AB**.
+
+Written out in full, F needs 9 gates (3 NOT, 5 AND, 1 OR). Now it needs 2. Try your own map in the [logic lab](logic-lab.html ':ignore').
+
+A **don't care (X)** is an input that never happens; treat it as 1 only when that makes a group bigger. A **prime implicant** is a group that cannot grow. It is **essential** if it covers a 1 that no other group covers.
+
+**Combinational circuits** depend only on the inputs right now, like a calculator key.
+
+| Circuit | What it does | Remember |
+|---|---|---|
+| Half adder | Adds 2 bits: S = A ⊕ B, C = A·B | 1 XOR and 1 AND |
+| Full adder | Adds 3 bits, with a carry coming in | 2 half adders and 1 OR |
+| Multiplexer (MUX) | Picks one of many inputs, like a TV channel selector | 2ⁿ inputs need n select lines |
+| Demultiplexer | Sends one input to one of many outputs | The reverse of a MUX |
+| Decoder | Turns a code into one active line | n inputs, up to 2ⁿ outputs |
+| Encoder | Turns one active line into a code | 2ⁿ inputs, n outputs |
+| Comparator | Says whether A is greater, equal or smaller | Equality uses XNOR |
+
+**Exam tip.** On an n-variable map, a group of 2ᵏ ones gives a term with n − k letters.
+
+**Quick check.** How many select lines does an 8-to-1 multiplexer need?
+
+<details>
+<summary>Show the answer</summary>
+
+3, because 2³ = 8.
+
+</details>
+
+## A four-variable map, worked
+
+F(A, B, C, D) = Σ(0, 2, 5, 7, 8, 10, 13, 15).
+
+| AB \\ CD | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| **00** | 1 | 0 | 0 | 1 |
+| **01** | 0 | 1 | 1 | 0 |
+| **11** | 0 | 1 | 1 | 0 |
+| **10** | 1 | 0 | 0 | 1 |
+
+The middle four 1s share B = 1 and D = 1: the term **BD**. The four corners are neighbours too, because the edges wrap. They share B = 0 and D = 0: the term **B′D′**. So F = BD + B′D′, which is B XNOR D.
+
+## Don't-care conditions
+
+A digit 0 to 9 needs 4 bits, but 4 bits can also make 10 to 15. Those six never happen, so mark them X.
+
+**Worked example.** F is 1 for digits 8 and 9, with don't cares 10 to 15. Without them F = AB′C′. Using the X squares we get a group of 8 and F = **A**. One wire is enough.
+
+## Product of sums from a map
+
+Group the **0s** instead of the 1s. A letter that is 0 across the group is written plain, and a letter that is 1 is written with a bar. In the map above, the zeros form two groups of four. Where B = 0 and D = 1 we get (B + D′). Where B = 1 and D = 0 we get (B′ + D). So F = (B + D′)(B′ + D).
+
+## Quine-McCluskey method
+
+Maps are hard beyond 5 letters. This **tabular method** does the same with lists and suits a computer.
+
+1. Write the minterms in binary and group them by their number of 1s.
+2. Join pairs that differ in one place, and write a dash there: 0101 and 0111 give 01-1.
+3. Repeat until nothing joins. What remains are the **prime implicants**.
+4. Choose the fewest that cover every minterm.
+
+## Half adder and full adder
+
+| A | B | Sum | Carry |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+
+The last row is 1 + 1 = 10 in binary: write 0, carry 1. Sum is XOR and Carry is AND. A **full adder** adds the incoming carry too: S = A ⊕ B ⊕ C, carry out = AB + C(A ⊕ B).
+
+Join 4 full adders in a row to add 4-bit numbers. This **ripple-carry adder** is slow because each stage waits for the one before. A **carry look-ahead adder** works out the carries together.
+
+A **subtractor** uses the same adder: A − B = A + B′ + 1.
+
+## Decoder and multiplexer, worked
+
+A **2-to-4 decoder** has 2 inputs and 4 outputs. For input 10 only output number 2 lights. Each output is one minterm, so a decoder with an OR gate can build any function.
+
+**Worked example.** Build F(A, B) = Σ(1, 2) with a 2-to-4 decoder: OR outputs 1 and 2. This is XOR.
+
+**Worked example.** An 8-to-1 multiplexer from 2-to-1 ones needs 4 + 2 + 1 = **7**.
+
+**Other blocks:** a **priority encoder** reports the most important active input. A **code converter** changes binary to Gray or BCD to seven-segment (the digits on a calculator). A **parity generator** uses XOR gates.
+
+---
+
+[Previous: Logic gates and Boolean algebra](../unit-02/01-logic-gates-and-boolean-algebra.md) · [Next: Flip-flops and sequential circuits](../unit-02/03-flip-flops-and-sequential-circuits.md)

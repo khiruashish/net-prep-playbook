@@ -1,0 +1,91 @@
+# Configuration management
+
+[Back to Unit 6 lessons](../unit-06.md) · [Detailed notes for this unit](../../paper-2/06-software-engineering.md)
+
+*Tracking every change: versions, change control, audits, maintenance*
+
+**In this lesson:** the basics; Change control, step by step; Version control in practice; Software reuse; Maintenance and Lehman's laws; Re-engineering and reverse engineering.
+
+## The basics
+
+Software changes all the time. **Software configuration management (SCM)** keeps the changes under control, so that nobody loses work and any old version can be brought back.
+
+- **Configuration item:** anything we track: code, documents, tests.
+- **Baseline:** an approved version. After that, changes need permission.
+- **Version control:** stores every version. **Git** is the common tool. A **branch** is a separate line of work, and **merge** joins it back.
+- **Change control:** request → study the effect → a **change control board (CCB)** decides → make the change → check → release.
+- **Audit:** checks that the approved change was really made. **Status report:** what happened, who did it, when.
+
+**Check-out** takes a copy to work on. **Check-in** puts it back. Locking or merging stops two people overwriting each other.
+
+**Maintenance** is work after delivery, and often costs more than building:
+
+- **Corrective:** fix bugs.
+- **Adaptive:** fit a new system or law.
+- **Perfective:** add or improve features. Usually the largest share.
+- **Preventive:** tidy up to avoid future trouble.
+
+**Re-engineering** rebuilds old software. **Reverse engineering** recovers the design from the code. **Refactoring** improves the inside without changing what it does.
+
+**Worked example.** Tax rules change, so the billing program is updated. That is adaptive maintenance. Fixing a wrong total is corrective.
+
+**Exam tip.** A **version** differs in function; a **release** is a version given to customers.
+
+**Quick check.** Moving an app from Windows 10 to Windows 11 is which maintenance?
+
+<details>
+<summary>Show the answer</summary>
+
+Adaptive.
+
+</details>
+
+## Change control, step by step
+
+```mermaid
+flowchart LR
+  A[Change request] --> B[Study: cost, risk, effect] --> C{CCB decides}
+  C -->|No| D[Tell the person]
+  C -->|Yes| E[Check out] --> F[Change and test] --> G[Check in] --> H[Audit and release]
+```
+
+Before a baseline, changes are informal. After it, they follow this path.
+
+## Version control in practice
+
+```text
+git clone <url>          copy the project
+git checkout -b login    make a branch
+git commit -m "..."      save a version
+git push                 send it
+git merge login          join it to the main line
+```
+
+A **conflict** appears when two people change the same line; a person must choose. **Centralised** systems (SVN) keep one main copy. **Distributed** ones (Git) give everyone the full history.
+
+## Software reuse
+
+Reuse code, designs, tests and even documents. **Benefits:** quicker, cheaper, already tested. **Difficulties:** finding the right part, understanding it, trusting it, and small mismatches. **Levels:** functions, classes, components, frameworks, whole products (**COTS**, commercial off-the-shelf).
+
+## Maintenance and Lehman's laws
+
+Of all maintenance work, perfective is usually said to be about half, and corrective only about a fifth.
+
+**Lehman's laws:** a program in use must keep changing or it becomes less useful. As it changes, it becomes more complex, unless someone works to tidy it.
+
+## Re-engineering and reverse engineering
+
+| Term | From → to |
+|---|---|
+| Forward engineering | Needs → design → code |
+| Reverse engineering | Code → design → needs |
+| Restructuring | Better code, same level |
+| Re-engineering | Old system → understood → rebuilt |
+
+**Steps:** list the systems, rebuild the documents, reverse engineer, restructure the code, restructure the data, forward engineer.
+
+Choose it when the software still matters to the business but is hard to change.
+
+---
+
+[Previous: Testing](../unit-06/06-testing.md) · [Next: Arrays, stacks, queues, linked lists](../unit-07/01-arrays-stacks-queues-linked-lists.md)

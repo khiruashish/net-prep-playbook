@@ -1,0 +1,115 @@
+# 3-D graphics
+
+[Back to Unit 3 lessons](../unit-03.md) · [Detailed notes for this unit](../../paper-2/03-programming-languages-graphics.md)
+
+*Curves, surfaces, 3-D transforms, projection, and hiding surfaces you cannot see*
+
+**In this lesson:** the basics; Polygon and quadric surfaces; 3-D transformations; Bézier curves, worked; B-spline curves and continuity; Projections; Visible surface detection; Illumination and shading.
+
+## The basics
+
+3-D graphics adds depth, called z. Points become (x, y, z), and matrices become 4 × 4.
+
+**Projection** turns 3-D into a flat picture:
+
+- **Parallel projection:** lines stay parallel and sizes stay true. Used in engineering drawings. **Orthographic** looks straight on; **oblique** looks at a slant.
+- **Perspective projection:** far things look smaller, as with railway tracks that seem to meet at a **vanishing point**. It looks real.
+
+**Worked example.** Eye at the origin, screen at distance d = 2, point (4, 6, 8): x′ = x·d/z = 1, y′ = 6 × 2/8 = 1.5.
+
+**Curves** are drawn from a few **control points**.
+
+- **Bézier curve:** n + 1 points give degree n. It passes through the first and last points, and stays inside the convex hull of the points. Moving one point changes the whole curve.
+- **B-spline curve:** the degree does not depend on the number of points. Moving one point changes only a nearby part (**local control**).
+
+**Hidden surface removal** avoids drawing what is behind something else.
+
+- **Z-buffer:** for each pixel, keep the colour of the nearest surface. Simple; needs extra memory.
+- **Back-face removal:** skip faces that point away from you.
+- **Painter's algorithm:** draw far things first, then nearer ones over them.
+- **BSP tree** and **scan-line** methods sort the surfaces.
+
+**Shading:** **Gouraud** blends colours across a face; **Phong** blends directions, giving better shine.
+
+**Exam tip.** Z-buffer is an image-space method. Back-face removal is an object-space method.
+
+**Quick check.** A Bézier curve has 4 control points. What is its degree?
+
+<details>
+<summary>Show the answer</summary>
+
+3 (cubic).
+
+</details>
+
+## Polygon and quadric surfaces
+
+Most 3-D objects are stored as a **mesh** of small triangles. We keep a **vertex table**, an **edge table** and a **polygon table**, so that shared corners are stored once.
+
+**Plane equation:** Ax + By + Cz + D = 0. (A, B, C) is the **normal**, the direction the face looks.
+
+**Quadric surfaces** have a second-degree equation: a sphere is x² + y² + z² = r². Ellipsoids and doughnuts (**torus**) are others.
+
+## 3-D transformations
+
+| Turn about | What stays the same |
+|---|---|
+| z-axis | z: x′ = x cos θ − y sin θ, y′ = x sin θ + y cos θ |
+| x-axis | x: y′ = y cos θ − z sin θ, z′ = y sin θ + z cos θ |
+| y-axis | y: z′ = z cos θ − x sin θ, x′ = z sin θ + x cos θ |
+
+To turn about any line: move it to pass through the origin, turn it to lie on an axis, rotate, and undo the first steps.
+
+## Bézier curves, worked
+
+A curve with points P₀…Pₙ is the sum of each point × C(n, i) uⁱ (1 − u)ⁿ⁻ⁱ, for u from 0 to 1.
+
+**Worked example.** Points (0,0), (2,4), (4,0) at u = 0.5: weights 0.25, 0.5, 0.25. x = 0 + 1 + 1 = 2, y = 0 + 2 + 0 = 2. The curve passes (2, 2).
+
+The weights always add up to 1, which is why the curve stays inside the shape made by its points. A **Bézier surface** uses a grid of points.
+
+## B-spline curves and continuity
+
+A B-spline of **order k** has degree k − 1. With n + 1 points it uses n + k + 1 **knots**. Each point affects only k pieces, so changes stay local.
+
+**How smoothly do pieces join?** **C⁰:** they meet. **C¹:** the same direction and speed. **C²:** also the same bend. A cubic B-spline gives C².
+
+## Projections
+
+```mermaid
+flowchart TD
+  P[Projection] --> A[Parallel] --> O[Orthographic]
+  A --> B[Oblique]
+  P --> R[Perspective: 1, 2 or 3 vanishing points]
+  O --> I[Axonometric: isometric, dimetric, trimetric]
+  B --> C[Cavalier: true depth]
+  B --> D[Cabinet: half depth]
+```
+
+**Orthographic** rays meet the screen at 90°. **Oblique** rays meet it at a slant. **Isometric** shows three faces with all axes shortened equally.
+
+## Visible surface detection
+
+**Worked example.** Z-buffer: at one pixel a red face has depth 5 and a blue face depth 3 (smaller is nearer). Start with infinity. Red: 5 &lt; infinity, store red. Blue: 3 &lt; 5, store blue. The pixel is blue, whatever the order of drawing.
+
+**Worked example.** Z-buffer memory for 1024 × 1024 with 24 bits of depth: 3 MB.
+
+**Back-face test:** if the viewer's direction and the face normal point the same way (V · N ≥ 0), the face looks away and is skipped. It removes about half the faces.
+
+## Illumination and shading
+
+Light on a surface has three parts:
+
+- **Ambient:** light from everywhere: Ka × Ia.
+- **Diffuse:** a matt surface; brightest when it faces the lamp: Kd × Il × (N · L).
+- **Specular:** the shiny spot: Ks × Il × (R · V)ⁿ. A bigger n makes a smaller, sharper spot.
+
+| Shading | Works out light | Look |
+|---|---|---|
+| Flat | Once for each face | Faces visible |
+| Gouraud | At corners, then blends colours | Smooth, may miss bright spots |
+| Phong | Blends normals, light at every pixel | Best, slowest |
+
+---
+
+[Previous: 2-D geometry and viewing](../unit-03/08-2-d-geometry-and-viewing.md) · [Next: Database concepts and architecture](../unit-04/01-database-concepts-and-architecture.md)
