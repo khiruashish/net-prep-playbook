@@ -20,7 +20,12 @@ Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
 
-
+- [System software and OS basics](unit-05/01-system-software-and-os-basics.md)
+- [Processes, threads and synchronisation](unit-05/02-processes-threads-synchronisation.md)
+- [CPU scheduling and deadlocks](unit-05/03-cpu-scheduling-and-deadlocks.md)
+- [Memory management](unit-05/04-memory-management.md)
+- [Storage, files and input-output](unit-05/05-storage-files-io.md)
+- [Security, virtual machines, Linux, Windows and distributed systems](unit-05/06-security-vm-linux-windows-distributed.md)
 
 ### 2.1 System software
 
