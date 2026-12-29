@@ -4,7 +4,7 @@
 
 Every unit already has short notes and 25 practice questions. The detailed notes explain each topic from beginner to expert level, with diagrams and worked examples. They are being written one unit at a time.
 
-**Ready: 15 of 20 units.** The planned topics follow the headings of the official syllabus.
+**Ready: 17 of 20 units.** The planned topics follow the headings of the official syllabus.
 
 ## Paper 1
 
@@ -15,8 +15,8 @@ Every unit already has short notes and 25 practice questions. The detailed notes
 | 3. Comprehension | **Done** | [How to read a passage](../paper-1/unit-03/01-reading-method.md), [Solved passages, from easy to hard](../paper-1/unit-03/02-solved-passages.md) |
 | 4. Communication | **Done** | [Communication: meaning, types and models](../paper-1/unit-04/01-meaning-types-models.md), [Effective and classroom communication, and barriers](../paper-1/unit-04/02-effective-and-classroom-communication.md), [Mass media and society](../paper-1/unit-04/03-mass-media-and-society.md) |
 | 5. Mathematical Reasoning and Aptitude | **Done** | [Reasoning, series and codes](../paper-1/unit-05/01-reasoning-series-codes.md), [Ratio, percentage and money](../paper-1/unit-05/02-ratio-percentage-money.md), [Time, distance and work](../paper-1/unit-05/03-time-distance-work.md), [Math tricks: squares](../paper-1/unit-05/04-squares.md) |
-| 6. Logical Reasoning | Planned | Arguments and propositions; syllogism; fallacies and square of opposition; Venn diagrams; Indian logic and pramanas |
-| 7. Data Interpretation | Planned | Data and its sources; charts and mapping; solved sets; data and governance |
+| 6. Logical Reasoning | **Done** | [Arguments and propositions](../paper-1/unit-06/01-arguments-and-propositions.md), [Syllogism, mood, figure and Venn diagrams](../paper-1/unit-06/02-syllogism-and-venn.md), [Fallacies](../paper-1/unit-06/03-fallacies.md), [Indian logic](../paper-1/unit-06/04-indian-logic.md) |
+| 7. Data Interpretation | **Done** | [Data: sources, acquisition and classification](../paper-1/unit-07/01-data-and-classification.md), [Charts and mapping of data](../paper-1/unit-07/02-charts-and-mapping.md), [Data interpretation: solved sets](../paper-1/unit-07/03-solved-sets.md) |
 | 8. Information and Communication Technology | Planned | Terms and abbreviations; internet, e-mail and conferencing; digital initiatives; ICT and governance |
 | 9. People, Development and Environment | Planned | MDGs and SDGs; human impact; pollution, waste and climate; energy; disasters; laws and agreements |
 | 10. Higher Education System | Planned | Ancient India; after independence; learning programmes; professional and value education; policy and governance |

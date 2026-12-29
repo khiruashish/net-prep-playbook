@@ -1,0 +1,153 @@
+# Indian logic
+
+[Back to Unit 6](../06-logical-reasoning.md)
+
+**Syllabus covered:** means of knowledge; pramanas: pratyaksha, anumana, upamana, shabda, arthapatti, anupalabdhi; structure and kinds of anumana; vyapti; hetvabhasas.
+
+## The question: how do we know?
+
+**Start here.** You say, "There is a fire on the hill." I ask, "How do you know?" You may answer: I *see* it; I see *smoke*; a *trusted person* told me. Indian philosophers studied these sources with great care. A valid source of knowledge is a **pramana**.
+
+| Word | Means |
+|---|---|
+| Prama | True knowledge |
+| **Pramana** | The means to it |
+| Prameya | The thing known |
+| Pramata | The knower |
+| Aprama | Doubt, error, memory, hypothetical argument (*tarka*) in Nyaya |
+
+## Six pramanas
+
+| Pramana | English | Example |
+|---|---|---|
+| **Pratyaksha** | Perception | I see the pot |
+| **Anumana** | Inference | Smoke on the hill, so fire |
+| **Upamana** | Comparison | "A gavaya is like a cow"; in the forest I recognise it |
+| **Shabda** | Word of a reliable person or text | A doctor's advice |
+| **Arthapatti** | Presumption | Fat Devadatta does not eat by day; so he eats at night |
+| **Anupalabdhi** | Non-perception | I do not see a pot here, so it is absent |
+
+**Who accepts how many?**
+
+| School | Number | Which |
+|---|---|---|
+| **Charvaka** | **1** | Perception |
+| **Buddhist, Vaisheshika** | **2** | + inference |
+| **Samkhya, Yoga, Jaina** | **3** | + word |
+| **Nyaya** | **4** | + comparison |
+| **Prabhakara Mimamsa** | **5** | + presumption |
+| **Bhatta Mimamsa, Advaita Vedanta** | **6** | + non-perception |
+
+**Memory aid:** each line keeps the ones above it. Nyaya was founded by **Gautama** (Akshapada), Vaisheshika by Kanada. *Navya-Nyaya* (new logic) began with **Gangesha** and his *Tattvachintamani*.
+
+### Perception (pratyaksha)
+
+Contact of a sense with its object, giving knowledge that is without error and definite.
+
+| | Nirvikalpaka | Savikalpaka |
+|---|---|---|
+| Is | Undetermined: "something" | Determined: "this is a cow" |
+
+*Laukika* (ordinary): outer by five senses, and inner by the mind. *Alaukika* (extraordinary): *samanyalakshana* (the class in the one), *jnanalakshana* (cold ice is "seen"), *yogaja* (of yogis).
+
+## Inference (anumana)
+
+*Anu* = after, *mana* = knowledge: knowledge that comes **after** other knowledge.
+
+| Term | Is | In the example | Western logic |
+|---|---|---|---|
+| **Paksha** | The place of the question | Hill | Minor term |
+| **Sadhya** | What is to be proved | Fire | Major term |
+| **Hetu** (linga) | The reason, the sign | Smoke | Middle term |
+| Sapaksha | A sure case *with* the sadhya | Kitchen | – |
+| Vipaksha | A sure case *without* it | Lake | – |
+
+### Five members (panchavayava)
+
+| Member | Example |
+|---|---|
+| 1. **Pratijna** (claim) | The hill has fire |
+| 2. **Hetu** (reason) | Because it has smoke |
+| 3. **Udaharana** (rule with example) | Where there is smoke there is fire, as in a kitchen |
+| 4. **Upanaya** (application) | This hill has such smoke |
+| 5. **Nigamana** (conclusion) | So the hill has fire |
+
+| | Nyaya | Aristotle |
+|---|---|---|
+| Members | 5 | 3 |
+| Example | **Needed** | Not needed |
+| Type | Deduction **and** induction; form and truth | Form |
+
+### Kinds
+
+| By purpose | |
+|---|---|
+| **Svartha** | For oneself; no need of five members |
+| **Parartha** | For others; five members |
+
+| By time and cause (Gautama) | From → to | Example |
+|---|---|---|
+| **Purvavat** | Cause → effect | Dark clouds, so rain |
+| **Sheshavat** | Effect → cause | A muddy, swollen river, so rain upstream |
+| **Samanyatodrishta** | General likeness, not cause | Horns, so split hooves |
+
+| By vyapti | Example available |
+|---|---|
+| Kevalanvayi | Only positive |
+| Kevalavyatireki | Only negative |
+| **Anvayavyatireki** | Both: kitchen and lake |
+
+## Vyapti
+
+**Start here.** Why may I go from smoke to fire? Because smoke is **never** found without fire. This fixed connection, *without exception and without condition*, is **vyapti**. It is the heart of inference.
+
+```mermaid
+flowchart LR
+  S[Smoke] -->|always| F[Fire]
+  F -.->|not always: red-hot iron| S
+```
+
+So smoke is *pervaded* (vyapya) and fire is the *pervader* (vyapaka). **Fire does not prove smoke.** For "fire → smoke" a condition (**upadhi**) is needed: wet fuel.
+
+**How is vyapti known (Nyaya)?** *Anvaya* (both present), *vyatireka* (both absent), *vyabhicharagraha* (no exception seen), *upadhinirasa* (no hidden condition), *tarka* (testing the opposite), *samanyalakshana*.
+
+**Charvaka objects:** nobody has seen *all* cases, so vyapti can never be sure. This is close to **Hume's** problem of induction.
+
+**Paramarsha:** the joined thought "this hill has smoke, which is pervaded by fire". Inference comes right after it.
+
+## Hetvabhasa: false reasons
+
+**Start here.** A good reason (hetu) must: be in the paksha; be in the sapaksha; be absent from the vipaksha; not be contradicted; not be balanced by an equal counter-reason. If one fails, it is a *hetvabhasa*, "what only looks like a reason".
+
+| Hetvabhasa | Fault | Example |
+|---|---|---|
+| **Asiddha** | The reason itself is not established | "The sky-lotus is fragrant, because it is a lotus" |
+| **Savyabhichara** (anaikantika) | Irregular: found also without the sadhya | "Sound is eternal, because it is knowable" (pots are knowable too) |
+| **Viruddha** | Proves the **opposite** | "Sound is eternal, because it is **produced**" |
+| **Satpratipaksha** | An equal reason proves the contrary | "Eternal, because audible" and "not eternal, because produced" |
+| **Badhita** | A stronger source (perception) denies it | "Fire is cold, because it is a substance" |
+
+**Kinds of asiddha:** *ashrayasiddha* (the place does not exist: sky-lotus), *svarupasiddha* (the reason is not in the place: "sound is a quality, because it is visible"), *vyapyatvasiddha* (a condition spoils the vyapti).
+
+**Trap.** *Viruddha* is defeated by itself. *Satpratipaksha* is balanced by **another inference**. *Badhita* is defeated by **another pramana**.
+
+Indian fallacies are mostly about the *truth* of the reason, not only about form.
+
+**Expert note.** Debate in Nyaya: **vada** (for truth), **jalpa** (to win), **vitanda** (only to destroy). The Buddhist **Dignaga** gave the *hetuchakra*, a wheel of nine reasons; **Dharmakirti** based vyapti on identity and causation. The Jaina **syadvada** has seven forms of statement with "in some respect" (*syat*).
+
+## Check yourself
+
+1. How many pramanas does Nyaya accept?
+2. "The river is swollen, so it rained upstream." Which anumana is it?
+3. In "The hill has fire because it has smoke", what is the hill?
+4. "Fire is cold because it is a substance." Which hetvabhasa is it?
+
+<details>
+<summary>Show answers</summary>
+
+1. **Four**.
+2. **Sheshavat**.
+3. **Paksha**.
+4. **Badhita**.
+
+</details>

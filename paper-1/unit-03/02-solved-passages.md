@@ -8,7 +8,7 @@ Read each passage once, answer, and then open the explanation. Use a timer: 4, 6
 
 ## Passage 1: easy
 
-> The village of Hosur had a tank that was three hundred years old. For most of its life the farmers cleaned it every summer. They carried the silt to their fields, where it fed the soil. When electric pumps arrived in the 1980s, each farmer could reach water from his own well, and the summer cleaning stopped. Within twenty years the tank was half full of silt. The wells, which had always been fed by water that seeped from the tank, began to run dry. In 2010 the village started the cleaning again. The first good monsoon filled the tank, and by the next year most of the wells had water.
+> A small village in the dry south had a tank that was three hundred years old. For most of its life the farmers cleaned it every summer. They carried the silt to their fields, where it fed the soil. When electric pumps arrived in the 1980s, each farmer could reach water from his own well, and the summer cleaning stopped. Within twenty years the tank was half full of silt. The wells, which had always been fed by water that seeped from the tank, began to run dry. In 2010 the village started the cleaning again. The first good monsoon filled the tank, and by the next year most of the wells had water.
 
 1. Why did the farmers stop cleaning the tank?
    (a) The tank had no water (b) They had their own wells and pumps (c) The government forbade it (d) The silt was harmful
