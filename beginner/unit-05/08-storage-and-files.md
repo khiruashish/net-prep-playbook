@@ -181,6 +181,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q37: Head goes to the end and returns without serving.
 - Q38: Best order of files on a sequential device.
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/05-storage-and-files.md), in the style of the exam.
+
 ---
 
 [Previous: Memory management](../unit-05/07-memory-management.md) · [Next: Security and virtual machines](../unit-05/09-security-and-virtual-machines.md)

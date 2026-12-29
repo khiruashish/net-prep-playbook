@@ -256,6 +256,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 
 - Q41: Slotted ALOHA: 200-bit frames, 200 kbps, 250 frames per second in total.
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/09-functions-of-the-layers.md), in the style of the exam.
+
 ---
 
 [Previous: Network models](../unit-09/03-network-models.md) · [Next: Protocols and addressing](../unit-09/05-protocols-and-addressing.md)

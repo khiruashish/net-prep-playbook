@@ -157,6 +157,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q73: Several admissible heuristics, none dominating. Which to use?
 - Q74: Statements about A* and C*.
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/10-problem-solving-and-search.md), in the style of the exam.
+
 ---
 
 [Previous: Approaches to AI](../unit-10/01-approaches-to-ai.md) · [Next: Knowledge representation](../unit-10/03-knowledge-representation.md)

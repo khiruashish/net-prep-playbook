@@ -51,6 +51,8 @@ This page counts 1,750 questions from 19 Computer Science papers, December 2016 
 
 These 25 of the 91 lessons hold 51% of all counted questions.
 
+Practise them: [200 original questions, 8 for each of these lessons](../practice/README.md).
+
 ## Rarely asked so far
 
 - [Register transfer and microoperations](../beginner/unit-02/05-register-transfer-and-microoperations.md): 2

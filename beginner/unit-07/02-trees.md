@@ -219,6 +219,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q26: Strictly binary tree with 19 leaves. Nodes?
 - Q29: 5-ary tree with 8 internal nodes. Leaves?
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/07-trees.md), in the style of the exam.
+
 ---
 
 [Previous: Arrays, stacks, queues, linked lists](../unit-07/01-arrays-stacks-queues-linked-lists.md) · [Next: Graphs and hashing](../unit-07/03-graphs-and-hashing.md)

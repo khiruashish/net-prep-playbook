@@ -147,6 +147,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q33: How many auxiliary memories (stacks) make a PDA equal to a Turing machine?
 - Q37: Which machine recognises context-sensitive languages?
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/08-turing-machines.md), in the style of the exam.
+
 ---
 
 [Previous: Context-free languages](../unit-08/03-context-free-languages.md) · [Next: Unsolvable problems](../unit-08/05-unsolvable-problems.md)

@@ -214,6 +214,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q61: Which join returns the rows that satisfy the condition?
 - Q62: Query counting dearer books, condition "less than 7".
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/04-sql.md), in the style of the exam.
+
 ---
 
 [Previous: Data modelling](../unit-04/02-data-modelling.md) · [Next: Normalisation](../unit-04/04-normalisation.md)

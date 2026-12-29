@@ -162,6 +162,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 
 - Q46: Circuit, packet and message switching.
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/09-network-models.md), in the style of the exam.
+
 ---
 
 [Previous: Networks and topologies](../unit-09/02-networks-and-topologies.md) · [Next: Functions of the layers](../unit-09/04-functions-of-the-layers.md)

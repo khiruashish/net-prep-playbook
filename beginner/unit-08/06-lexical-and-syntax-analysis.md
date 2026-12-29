@@ -195,6 +195,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 
 - Q39: What does a bottom-up parser produce?
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/08-lexical-and-syntax-analysis.md), in the style of the exam.
+
 ---
 
 [Previous: Unsolvable problems](../unit-08/05-unsolvable-problems.md) · [Next: Semantic analysis](../unit-08/07-semantic-analysis.md)

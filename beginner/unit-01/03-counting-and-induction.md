@@ -196,6 +196,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 
 - Q80: Number of five-card hands.
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/01-counting-and-induction.md), in the style of the exam.
+
 ---
 
 [Previous: Sets and relations](../unit-01/02-sets-and-relations.md) · [Next: Probability](../unit-01/04-probability.md)

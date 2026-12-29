@@ -173,6 +173,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q24: Which algorithm solves single-source shortest paths?
 - Q81: Ford-Fulkerson with integer capacities.
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/07-graph-algorithms.md), in the style of the exam.
+
 ---
 
 [Previous: Design techniques](../unit-07/06-design-techniques.md) · [Next: Complexity theory](../unit-07/08-complexity-theory.md)

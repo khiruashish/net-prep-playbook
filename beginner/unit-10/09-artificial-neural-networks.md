@@ -195,6 +195,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q72: Net input of a neuron with three inputs.
 - Q73: Which network uses supervised learning?
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/10-artificial-neural-networks.md), in the style of the exam.
+
 ---
 
 [Previous: Genetic algorithms](../unit-10/08-genetic-algorithms.md)

@@ -211,6 +211,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q95: 110101101 in hexadecimal.
 - Q96: (−14) + (−15) in 8 bits.
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/02-data-representation.md), in the style of the exam.
+
 ---
 
 [Previous: Flip-flops and sequential circuits](../unit-02/03-flip-flops-and-sequential-circuits.md) · [Next: Register transfer and microoperations](../unit-02/05-register-transfer-and-microoperations.md)
