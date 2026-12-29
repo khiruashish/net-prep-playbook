@@ -1,0 +1,128 @@
+# Testing
+
+[Back to Unit 6 lessons](../unit-06.md) · [Detailed notes for this unit](../../paper-2/06-software-engineering.md)
+
+*Finding mistakes: unit, integration, system, acceptance, black box, white box, path testing*
+
+**In this lesson:** the basics; Error, fault, bug and failure; Levels of testing; Basis path testing, worked; Control structure testing; Black-box methods, worked; System tests and after a change; Debugging.
+
+## The basics
+
+**Testing** runs the software to find mistakes. It can show that bugs are present but never prove that there are none.
+
+**Verification:** are we building the product right? **Validation:** are we building the right product?
+
+**Levels:**
+
+- **Unit:** one small part. **Integration:** parts together. **System:** the whole thing. **Acceptance:** the user agrees.
+- **Alpha** testing is at the maker's place; **beta** is with real users outside.
+- **Regression:** test again after a change, to be sure old features still work.
+
+**Integration ways:** **top-down** needs **stubs** (pretend lower modules). **Bottom-up** needs **drivers** (pretend callers).
+
+**Black box** looks only at inputs and outputs. **Equivalence partitioning** tests one value from each group. **Boundary value analysis** tests the edges, where mistakes hide.
+
+**Worked example.** Age allowed is 18 to 60. Groups: below 18, 18–60, above 60. Boundary tests: 17, 18, 19, 59, 60, 61.
+
+**White box** looks inside the code. **Statement coverage** runs every line, **branch coverage** every decision both ways, **path coverage** every path.
+
+**Cyclomatic complexity** counts independent paths: V(G) = E − N + 2, or decisions + 1.
+
+**Worked example.** Code with one if and one while has 2 decisions, so V(G) = 3. You need at least 3 basic path tests.
+
+**Debugging** finds and fixes the cause: brute force, backtracking, cause elimination.
+
+**System tests:** recovery, security, stress (beyond limits), performance.
+
+**Exam tip.** 100% branch coverage always gives 100% statement coverage, but not the reverse.
+
+**Quick check.** Testing 17, 18 and 19 for the rule "at least 18" is which technique?
+
+<details>
+<summary>Show the answer</summary>
+
+Boundary value analysis.
+
+</details>
+
+## Error, fault, bug and failure
+
+A tired programmer types &lt; instead of &lt;= (**error**, a human mistake). The code now holds a wrong line (**fault**, also called **bug** or **defect**). A user aged exactly 60 is refused (**failure**, seen from outside). A fault may stay hidden for years until the right input arrives.
+
+## Levels of testing
+
+```mermaid
+flowchart LR
+  U[Unit: one function] --> I[Integration: parts together] --> S[System: everything] --> A[Acceptance: the customer]
+```
+
+**Integration:**
+
+- **Big bang:** join all at once. Hard to find the fault.
+- **Top-down:** main module first, **stubs** below.
+- **Bottom-up:** low modules first, **drivers** above.
+- **Sandwich:** both.
+
+**Smoke testing:** a quick daily check that the main functions work.
+
+## Basis path testing, worked
+
+```text
+1  read n
+2  while n > 0
+3     if n is even
+4        print "even"
+5     else print "odd"
+6     n = n - 1
+7  print "done"
+```
+
+Decisions: while and if = 2. V(G) = 2 + 1 = **3**. Three independent paths: the loop is skipped; the loop with even; the loop with odd.
+
+**Three ways to get V(G):** E − N + 2; decisions + 1; number of regions of the flow graph. Up to 10 is usually called acceptable.
+
+## Control structure testing
+
+- **Condition testing:** every simple condition both true and false.
+- **Data flow testing:** follow a variable from where it is set (**def**) to where it is used (**use**).
+- **Loop testing:** 0 times, once, twice, a typical number, n − 1, n, n + 1.
+
+**Strength:** path coverage includes branch coverage, which includes statement coverage.
+
+## Black-box methods, worked
+
+A form accepts marks from 0 to 100.
+
+| Method | Test values |
+|---|---|
+| Equivalence classes | −5 (wrong), 50 (right), 120 (wrong) |
+| Boundary values | −1, 0, 1, 99, 100, 101 |
+| Decision table | Marks and attendance: each mix of yes and no |
+| Cause-effect graph | Links between inputs and outputs |
+| State transition | ATM: card in → PIN → menu |
+
+**Worked example.** Boundary value analysis for n inputs gives 4n + 1 tests. For 2 inputs: 9. **Robust** testing also goes just outside: 6n + 1 = 13.
+
+## System tests and after a change
+
+| Test | Question |
+|---|---|
+| Performance | Is it quick enough? |
+| Load | Does it handle the expected crowd? |
+| Stress | What happens beyond the limit? |
+| Security | Can it be broken into? |
+| Recovery | Does it come back after a crash? |
+| Usability | Can people use it? |
+| Regression | Did my change break old things? |
+
+**Alpha:** users test at the developer's place. **Beta:** users test in their own place.
+
+**Mutation testing:** put small faults in on purpose. If the tests do not notice, the tests are weak.
+
+## Debugging
+
+Testing shows that something is wrong. Debugging finds why. **Brute force:** print everything. **Backtracking:** go backwards from the failure. **Cause elimination:** guess causes and rule them out one by one; **binary search** through versions finds the change that broke it.
+
+---
+
+[Previous: Estimation and scheduling](../unit-06/05-estimation-and-scheduling.md) · [Next: Configuration management](../unit-06/07-configuration-management.md)

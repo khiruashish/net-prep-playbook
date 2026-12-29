@@ -1,0 +1,137 @@
+# Optimization
+
+[Back to Unit 1 lessons](../unit-01.md) · [Detailed notes for this unit](../../paper-2/01-discrete-structures-optimization.md)
+
+*Finding the best plan within limits: linear programming, simplex, transportation, assignment, PERT-CPM*
+
+**In this lesson:** the basics; Writing the mathematical model; The simplex method in plain steps; Duality and the dual simplex method; Sensitivity analysis; Integer programming; Transportation problem, worked; Assignment problem: the Hungarian method; PERT and CPM, worked.
+
+## The basics
+
+**Optimization** means finding the best plan within limits: the most profit or the least cost.
+
+**Linear programming (LPP)** has three parts: decision variables (how many tables and chairs?), an objective (maximise profit), and constraints (limited wood and time). With two variables you can draw it. The allowed area is the **feasible region**, and if a best answer exists, it is found at a corner.
+
+**Worked example.** Maximise 3x + 2y with x + y ≤ 4, x ≤ 2, and x, y ≥ 0. Corners: (0,0) gives 0, (2,0) gives 6, (2,2) gives 10, (0,4) gives 8. Best: x = 2, y = 2, profit 10.
+
+- **Simplex method:** walks from corner to better corner, for problems with many variables. A **slack variable** stands for the unused amount of a limit.
+- **Duality:** every maximum problem has a matching minimum problem with the same best value.
+- **Transportation problem:** send goods from factories to shops at least cost. Starting plans: north-west corner, least cost, Vogel's method. A basic plan uses m + n − 1 cells.
+- **Assignment problem:** give n workers n jobs at least cost, using the **Hungarian method**.
+
+**PERT and CPM** plan projects. The **critical path** is the longest chain of tasks. It sets the shortest finish time, and any delay on it delays the project. PERT expected time = (optimistic + 4 × likely + pessimistic) / 6.
+
+**Worked example.** Optimistic 2, likely 5, pessimistic 8 days: (2 + 20 + 8) / 6 = 5 days.
+
+**Exam tip.** PERT is for uncertain times (three guesses). CPM is for known times. PERT variance is ((pessimistic − optimistic) / 6)².
+
+**Quick check.** Does a task on the critical path have spare time?
+
+<details>
+<summary>Show the answer</summary>
+
+No. Its slack is zero.
+
+</details>
+
+## Writing the mathematical model
+
+Turning words into maths is half the work.
+
+**Worked example.** A workshop makes tables and chairs. A table needs 4 hours of cutting and 2 of polishing and earns ₹700. A chair needs 3 and 1 and earns ₹500. There are 240 cutting hours and 100 polishing hours. Let x = tables and y = chairs. Maximise 700x + 500y with 4x + 3y ≤ 240, 2x + y ≤ 100 and x, y ≥ 0.
+
+**Solve by corners:** (0,0) gives 0. (50,0) gives 35,000. (0,80) gives 40,000. The two lines meet at x = 30, y = 40, which gives 21,000 + 20,000 = **41,000**, the best.
+
+**Special cases:** **infeasible** (no point fits all limits), **unbounded** (profit can grow for ever), **many best answers** (the profit line runs along an edge), **degenerate** (more than two lines meet at a corner).
+
+## The simplex method in plain steps
+
+1. Add a **slack variable** to each ≤ limit to make it an equation.
+2. Put the numbers in a table. Start at the corner where x = y = 0.
+3. **Entering variable:** the one that improves the profit most.
+4. **Leaving variable:** the row with the smallest non-negative ratio (right side ÷ entering column).
+5. Change the table (pivot) and repeat until nothing improves.
+
+For ≥ limits subtract a **surplus** variable and add an **artificial** one. The **Big-M** or **two-phase** method then removes the artificial ones.
+
+## Duality and the dual simplex method
+
+Every "maximise" problem (**primal**) has a "minimise" partner (**dual**). A limit in one becomes a variable in the other.
+
+| Primal | Dual |
+|---|---|
+| Maximise cx | Minimise by |
+| Ax ≤ b, x ≥ 0 | Aᵀy ≥ c, y ≥ 0 |
+
+If both have a best answer, the values are equal. The dual values are called **shadow prices**: how much more you would earn with one more unit of a resource.
+
+The **dual simplex method** is for a table that looks best but has a negative right side (not feasible). It picks the **leaving** row first and then the entering column. The ordinary method does it the other way round.
+
+## Sensitivity analysis
+
+After finding the best plan, ask "what if the numbers change a little?". What if chairs earn ₹520? What if 10 more cutting hours are available? **Sensitivity analysis** gives the range in which the present plan stays best, so you need not solve everything again.
+
+A resource that is not fully used has shadow price 0: buying more of it brings nothing.
+
+## Integer programming
+
+Sometimes answers must be whole numbers: you cannot buy 2.6 buses. Rounding may break a limit or miss the best answer.
+
+- **Branch and bound:** solve without the whole-number rule. If x = 2.6, make two problems, x ≤ 2 and x ≥ 3, and continue. Drop a branch that cannot beat the best answer so far.
+- **Gomory's cutting plane:** add a new limit that cuts off the fractional answer but no whole-number answer.
+
+**0-1 programming** allows only yes (1) or no (0).
+
+## Transportation problem, worked
+
+Two factories have supplies 20 and 30. Two shops need 25 and 25. Costs per unit:
+
+| | Shop 1 | Shop 2 | Supply |
+|---|---|---|---|
+| **F1** | 4 | 6 | 20 |
+| **F2** | 5 | 3 | 30 |
+
+**North-west corner:** fill from the top left. F1→S1 20, F2→S1 5, F2→S2 25. Cost = 80 + 25 + 75 = **180**.
+
+**Least cost:** begin with the cheapest cell, F2→S2 at 3: 25. Then F1→S1 20 and F2→S1 5. The cost is again 180.
+
+Check for the best answer with the **MODI (u-v)** or **stepping-stone** method. If supply and demand differ, add a **dummy** row or column with cost 0.
+
+## Assignment problem: the Hungarian method
+
+Three workers and three jobs with these costs:
+
+| | J1 | J2 | J3 |
+|---|---|---|---|
+| **W1** | 9 | 2 | 7 |
+| **W2** | 6 | 4 | 3 |
+| **W3** | 5 | 8 | 1 |
+
+1. Subtract the smallest number of each row from that row.
+2. Subtract the smallest number of each column from that column.
+3. Cover all zeros with the fewest lines. If you need n lines, choose one zero in each row and column. If fewer, take the smallest uncovered number, subtract it from the uncovered cells, add it where lines cross, and repeat.
+
+Best here: W1→J2 (2), W2→J1 (6), W3→J3 (1). Total **9**.
+
+## PERT and CPM, worked
+
+| Task | Needs | Days |
+|---|---|---|
+| A | None | 3 |
+| B | A | 4 |
+| C | A | 2 |
+| D | B, C | 5 |
+
+```mermaid
+flowchart LR
+  S((Start)) --> A[A 3] --> B[B 4] --> D[D 5] --> E((End))
+  A --> C[C 2] --> D
+```
+
+Paths: A-B-D = 12 and A-C-D = 10. The **critical path** is A-B-D, so the project takes **12 days**. C can be 2 days late without harm; this is its **slack (float)**.
+
+**Crashing** spends extra money to shorten tasks. Only critical tasks are worth crashing, starting with the lowest **cost slope** = (crash cost − normal cost) ÷ (normal time − crash time). **Resource levelling** moves tasks within their slack, so that workers are used evenly.
+
+---
+
+[Previous: Boolean algebra](../unit-01/07-boolean-algebra.md) · [Next: Logic gates and Boolean algebra](../unit-02/01-logic-gates-and-boolean-algebra.md)

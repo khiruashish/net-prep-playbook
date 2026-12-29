@@ -1,0 +1,126 @@
+# Data representation
+
+[Back to Unit 2 lessons](../unit-02.md) · [Detailed notes for this unit](../../paper-2/02-computer-system-architecture.md)
+
+*Writing numbers in bits: number systems, complements, fixed point, floating point, error detection codes*
+
+**In this lesson:** the basics; Changing between number systems; Codes: BCD, Excess-3, Gray and ASCII; Complements and subtraction; Floating point (IEEE 754), worked; Multiplication: shift-add and Booth; Division: restoring and non-restoring; Error-detecting and error-correcting codes.
+
+## The basics
+
+Computers store everything in bits, so we need ways to write numbers, negatives and fractions with 0 and 1.
+
+- **Decimal** uses base 10, **binary** base 2, **octal** base 8, **hexadecimal** base 16 (digits 0 to 9, then A to F for 10 to 15).
+
+**Worked example.** Decimal 25 to binary: divide by 2 and note the remainders. 25→12 r1, 12→6 r0, 6→3 r0, 3→1 r1, 1→0 r1. Read upwards: 11001.
+
+- **Binary to hex:** group in fours from the right. 1101 0110 = D6.
+
+**Negative numbers.** **1's complement:** flip every bit. **2's complement:** flip every bit and add 1. Computers use 2's complement because subtraction becomes addition.
+
+**Worked example.** −5 in 4 bits: 5 is 0101, flip to 1010, add 1 to get 1011.
+
+With n bits, 2's complement covers −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1. For 8 bits that is −128 to 127.
+
+**Fixed point** keeps the dot in one place. **Floating point** is like scientific notation: a sign, an exponent and a fraction. In IEEE 754 single precision these take 1, 8 and 23 bits, with an exponent bias of 127. Double precision uses 1, 11 and 52 bits, with bias 1023.
+
+**Error detection:** a **parity bit** makes the count of 1s even (or odd). It catches any single wrong bit. **Hamming distance** is how many positions differ between two codes. To detect d errors you need distance d + 1; to correct d errors, 2d + 1.
+
+**Exam tip.** Overflow in 2's complement happens when two numbers of the same sign give an answer of the opposite sign.
+
+**Quick check.** What is hex 2F in decimal?
+
+<details>
+<summary>Show the answer</summary>
+
+2 × 16 + 15 = 47.
+
+</details>
+
+## Changing between number systems
+
+- **Any base to decimal:** multiply each digit by its place value. 1A3 in hex = 1 × 256 + 10 × 16 + 3 = 419.
+- **Decimal to any base:** keep dividing and read the remainders upwards.
+- **A decimal fraction to binary:** keep multiplying by 2 and read the whole parts downwards. 0.625 × 2 = **1**.25, 0.25 × 2 = **0**.5, 0.5 × 2 = **1**.0. So 0.625 = 0.101.
+- **Binary to octal:** groups of three. 110 101 = 65 in octal.
+
+Some fractions never end in binary. 0.1 is one of them, so computers store it only approximately.
+
+## Codes: BCD, Excess-3, Gray and ASCII
+
+- **BCD:** each decimal digit in 4 bits. 59 = 0101 1001.
+- **Excess-3:** BCD plus 3. The digit 5 becomes 1000. It is **self-complementing**: flipping the bits gives the 9's complement.
+- **Gray code:** neighbours differ in one bit. **Binary to Gray:** keep the first bit, then XOR each pair of neighbours. 1011 becomes 1110.
+- **ASCII:** letters as 7-bit numbers. A = 65, a = 97, 0 = 48. **Unicode** covers all scripts, including Hindi and Kannada.
+
+## Complements and subtraction
+
+For base r there are two complements: **(r − 1)'s** and **r's**. In decimal they are 9's and 10's; in binary 1's and 2's.
+
+**Worked example.** 7 − 5 in 4 bits: 7 = 0111, −5 = 1011. Add: 1 0010. Drop the extra carry: 0010 = **2**.
+
+**Worked example.** 5 − 7: 0101 + 1001 = 1110. There is no carry and the first bit is 1, so it is negative. Flip and add 1: 0010, so the answer is **−2**.
+
+| Method, 4 bits | Range | Zeros |
+|---|---|---|
+| Sign and magnitude | −7 to 7 | Two |
+| 1's complement | −7 to 7 | Two |
+| 2's complement | −8 to 7 | One |
+
+## Floating point (IEEE 754), worked
+
+A number is stored as sign, exponent and fraction: value = (−1)ˢ × 1.fraction × 2^(exponent − bias).
+
+**Worked example.** Store −6.5 in single precision.
+
+1. 6.5 = 110.1 in binary = 1.101 × 2².
+2. Sign = 1, because it is negative.
+3. Exponent = 2 + 127 = 129 = 10000001.
+4. Fraction = 101 followed by twenty 0s. The leading 1 is not stored.
+
+**Special values:** exponent all 0s and fraction 0 means zero. Exponent all 1s and fraction 0 means infinity. Exponent all 1s with another fraction means **NaN** (not a number), such as 0 ÷ 0.
+
+**To add two floating-point numbers:** make the exponents equal, add the fractions, normalise and round.
+
+## Multiplication: shift-add and Booth
+
+Binary multiplication is like school multiplication: for each 1 in the multiplier, add a shifted copy.
+
+**Worked example.** 5 × 3 = 101 × 011: 101 + 1010 = 1111 = 15.
+
+**Booth's algorithm** also handles negative numbers. Look at the present bit and the bit to its right (start with an extra 0):
+
+| Pair | Do |
+|---|---|
+| 00 or 11 | Only shift |
+| 10 | Subtract the multiplicand, then shift |
+| 01 | Add the multiplicand, then shift |
+
+It is quick when there are long runs of 1s: 0111110 needs only one subtraction and one addition. Alternating bits such as 010101 are its worst case.
+
+## Division: restoring and non-restoring
+
+Computers divide like long division: shift, try to subtract, note 1 or 0.
+
+- **Restoring:** subtract. If the result is negative, write 0 and add the divisor back.
+- **Non-restoring:** if negative, do not add back; in the next step add instead of subtracting. It needs fewer steps.
+
+**Worked example.** 13 ÷ 4 = 1101 ÷ 100: quotient 11 (3), remainder 1.
+
+**Divide overflow** happens when the answer does not fit, or when dividing by 0.
+
+## Error-detecting and error-correcting codes
+
+**Parity:** add a bit so that the count of 1s is even. It misses two wrong bits.
+
+**Hamming code:** put check bits at places 1, 2, 4, 8. Each checks certain places, and together they point to the wrong bit. For m data bits you need r check bits with 2ʳ ≥ m + r + 1.
+
+**Worked example.** m = 4: r = 3, because 8 ≥ 8. So 4 data bits need 3 check bits, giving 7 bits: Hamming (7, 4).
+
+**Worked example.** Data 1011 at places 3, 5, 6, 7, with even parity. P1 checks 1, 3, 5, 7: 1, 0, 1 has two 1s, so P1 = 0. P2 checks 2, 3, 6, 7: 1, 1, 1 gives P2 = 1. P4 checks 4, 5, 6, 7: 0, 1, 1 gives P4 = 0. The code is **0110011**.
+
+If place 5 is flipped in travel, checks 1 and 4 fail and 1 + 4 = 5: that is the wrong place.
+
+---
+
+[Previous: Flip-flops and sequential circuits](../unit-02/03-flip-flops-and-sequential-circuits.md) · [Next: Register transfer and microoperations](../unit-02/05-register-transfer-and-microoperations.md)

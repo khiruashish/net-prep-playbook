@@ -1,0 +1,118 @@
+# Data warehousing and mining
+
+[Back to Unit 4 lessons](../unit-04.md) · [Detailed notes for this unit](../../paper-2/04-database-management-systems.md)
+
+*A big store for analysis, and finding patterns: OLAP, association rules, classification, clustering*
+
+**In this lesson:** the basics; OLTP and OLAP compared; Data cube and concept hierarchy; Steps of data mining (KDD); Association rules with Apriori, worked; Classification methods; Clustering, worked with k-means; Regression, hidden Markov models and sequences; Summarisation, dependency, link and social network analysis.
+
+## The basics
+
+Daily systems (**OLTP**) handle many small updates, such as ticket booking. A **data warehouse** is a separate, large store of history used for analysis (**OLAP**).
+
+A warehouse is **subject-oriented** (about sales or customers), **integrated** (one format), **time-variant** (keeps history) and **non-volatile** (loaded, rarely changed). **ETL** means extract, transform, load. A **data mart** is a small warehouse for one department.
+
+**Star schema:** a central **fact table** (sales amounts) with **dimension tables** around it (time, place, product). **Snowflake schema:** the dimensions are normalised further.
+
+**OLAP actions:** **roll-up** (day to month), **drill-down** (month to day), **slice** (fix one dimension), **dice** (choose ranges on several), **pivot** (turn the table).
+
+**Data mining** finds hidden patterns:
+
+- **Association rules:** "who buys bread also buys butter".
+- **Classification:** put items into known groups (spam or not). Learns from labelled examples.
+- **Clustering:** find groups with no labels. **k-means** is common.
+- **Regression:** predict a number.
+
+**Worked example.** 100 bills: 40 have bread, 30 have bread and butter. For bread → butter: **support** = 30/100 = 30%, **confidence** = 30/40 = 75%.
+
+**Apriori rule:** if an item set is not frequent, no larger set containing it can be frequent.
+
+**Exam tip.** Classification is supervised. Clustering is unsupervised.
+
+**Quick check.** Moving from yearly to monthly sales is which OLAP action?
+
+<details>
+<summary>Show the answer</summary>
+
+Drill-down.
+
+</details>
+
+## OLTP and OLAP compared
+
+| | OLTP | OLAP |
+|---|---|---|
+| Used for | Daily work | Analysis |
+| Example | Book a ticket | Which month sells most? |
+| Data | Present | History |
+| Work | Many small writes | Few large reads |
+| Design | Normalised | Star schema |
+
+**ROLAP** keeps data in tables, **MOLAP** in multi-dimensional arrays, and **HOLAP** mixes them.
+
+## Data cube and concept hierarchy
+
+A **cube** has dimensions such as product, city and time. A **concept hierarchy** orders the levels: day → month → quarter → year, or shop → city → state → country. Roll-up climbs it and drill-down goes down.
+
+**Worked example.** With n dimensions there are 2ⁿ possible group-bys (**cuboids**). With 3 dimensions: 8, from "all together" to "each product, city and day".
+
+**Measures:** **distributive** (sum, count: totals can be added), **algebraic** (average: from sum and count), **holistic** (median: needs all the data).
+
+## Steps of data mining (KDD)
+
+Clean → integrate → select → transform → **mine** → evaluate → present. Cleaning takes the most time: missing values, typing mistakes and duplicates.
+
+## Association rules with Apriori, worked
+
+Bills: {milk, bread}, {milk, butter}, {bread, butter}, {milk, bread, butter}. Minimum support 2.
+
+1. Singles: milk 3, bread 3, butter 3. All pass.
+2. Pairs: milk-bread 2, milk-butter 2, bread-butter 2. All pass.
+3. Triple: 1. It fails.
+
+Rule milk → bread: support 2/4 = 50%, confidence 2/3 = 67%. **Lift** = confidence ÷ support(bread) = 0.67/0.75 = 0.89. Below 1 means they appear together less than chance would suggest.
+
+**FP-growth** does the same with a tree and no candidate lists.
+
+## Classification methods
+
+- **Decision tree:** questions like a quiz. Choose the question that reduces mixing most (**information gain**, Gini).
+
+**Worked example.** A box has 4 yes and 4 no: entropy = 1 (fully mixed). A box with only yes: entropy = 0.
+
+- **Naive Bayes:** uses Bayes' theorem and treats features as independent.
+- **k-nearest neighbour (k-NN):** ask the k closest examples and take the majority. No training, but slow when answering. Use an odd k for two classes.
+- **Support vector machine (SVM):** draws the line with the widest gap (**margin**) between two groups. The closest points are the **support vectors**. A **kernel** handles groups that a straight line cannot separate.
+
+| | Said yes | Said no |
+|---|---|---|
+| **Really yes** | 40 (TP) | 10 (FN) |
+| **Really no** | 20 (FP) | 30 (TN) |
+
+Accuracy = 70/100. **Precision** = 40/60 = 67%. **Recall** = 40/50 = 80%.
+
+## Clustering, worked with k-means
+
+Points 1, 2, 9, 10, with k = 2 and starting centres 1 and 2.
+
+1. Nearest: {1} and {2, 9, 10}. New centres 1 and 7.
+2. Nearest: {1, 2} and {9, 10}. New centres 1.5 and 9.5.
+3. Nothing changes. Stop.
+
+**Hierarchical** clustering joins the nearest groups step by step into a tree (**dendrogram**). **DBSCAN** finds crowded areas and marks lonely points as noise.
+
+## Regression, hidden Markov models and sequences
+
+**Linear regression** fits y = a + bx, the line with the least squared error. For points (1, 2), (2, 4), (3, 6) it is y = 2x. **Logistic regression** gives a probability for yes or no.
+
+A **hidden Markov model (HMM)** has states you cannot see and signs you can. You see a friend carry an umbrella and guess the weather. **Forward algorithm:** how likely are these signs? **Viterbi:** what is the most likely hidden path? **Baum-Welch:** learn the numbers. Used in speech recognition.
+
+**Sequence mining** finds order: "phone, then case, then earphones".
+
+## Summarisation, dependency, link and social network analysis
+
+**Summarisation** gives short descriptions, such as averages for each group. **Dependency modelling** finds which facts depend on others. **Link analysis** studies connections: **PageRank** says that a page is important if important pages link to it. **Social network analysis** looks at people as dots: who has the most links (**degree centrality**), who lies on many paths (**betweenness**), and which groups are close (**communities**).
+
+---
+
+[Previous: Enhanced data models](../unit-04/07-enhanced-data-models.md) · [Next: Big data and NoSQL](../unit-04/09-big-data-and-nosql.md)

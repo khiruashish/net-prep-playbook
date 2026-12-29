@@ -30,6 +30,10 @@
     .github-corner { display: none; }
     .content { padding-top: 50px; }
   }
+  /* Show the beginner lessons of a unit only while that unit is open. */
+  .sidebar-nav > ul > li > ul > li:has(> a) > ul:not(.app-sub-sidebar) { display: none; }
+  .sidebar-nav > ul > li > ul > li.active > ul:not(.app-sub-sidebar),
+  .sidebar-nav > ul > li > ul > li:has(li.active) > ul:not(.app-sub-sidebar) { display: block; }
   .markdown-section img { max-width: 100%; }
   .markdown-section .mermaid { text-align: center; overflow-x: auto; }
 </style>

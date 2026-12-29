@@ -1,0 +1,131 @@
+# Knowledge representation
+
+[Back to Unit 10 lessons](../unit-10.md) · [Detailed notes for this unit](../../paper-2/10-artificial-intelligence.md)
+
+*Storing facts so a machine can reason: logic, semantic networks, frames, production rules*
+
+**In this lesson:** the basics; From English to logic; Resolution with clauses, worked; Semantic networks and frames; Scripts and conceptual dependency; Rules and conflict resolution; Ontologies and expert systems; Handling uncertainty.
+
+## The basics
+
+To reason, a machine must store facts in a useful form.
+
+- **Propositional logic:** whole statements, true or false.
+- **Predicate (first-order) logic:** objects, properties and "for all / there exists". ∀x Human(x) → Mortal(x).
+- **Semantic network:** dots and arrows: Canary —is-a→ Bird —can→ Fly. Properties are inherited.
+- **Frame:** a form with slots. Car: wheels = 4, colour = red. Slots may have default values.
+- **Script:** the usual order of events, such as eating at a restaurant.
+- **Conceptual dependency:** the meaning of sentences using a few basic acts (ATRANS = give, PTRANS = move).
+- **Production rules:** IF fever AND cough THEN maybe flu.
+
+**Reasoning:** **forward chaining** goes from facts to conclusions (data-driven). **Backward chaining** starts from the goal and looks for support (goal-driven; Prolog).
+
+**Resolution:** a single rule for proof by contradiction. Turn everything into OR clauses, add the opposite of what you want, and look for an empty clause.
+
+**Worked example.** Prove Q from P and P → Q. Clauses: P, ¬P ∨ Q, and the opposite ¬Q. P with ¬P ∨ Q gives Q. Q with ¬Q gives nothing left: proved.
+
+**Unification** makes two expressions equal: Loves(x, Ravi) and Loves(Sita, y) match with x = Sita, y = Ravi.
+
+**Uncertain knowledge:** **Bayesian networks** (chances between linked facts), certainty factors, **non-monotonic logic** (a new fact can cancel an old conclusion: birds fly, but penguins do not).
+
+**Expert system:** knowledge base + inference engine + explanation part.
+
+**Exam tip.** "Is-a" links classes; "instance-of" links one object to its class.
+
+**Quick check.** A doctor checks symptoms to confirm a suspected illness. Which chaining?
+
+<details>
+<summary>Show the answer</summary>
+
+Backward.
+
+</details>
+
+## From English to logic
+
+| English | Logic |
+|---|---|
+| All dogs are animals | ∀x Dog(x) → Animal(x) |
+| Some birds cannot fly | ∃x Bird(x) ∧ ¬Fly(x) |
+| Everyone has a mother | ∀x ∃y Mother(y, x) |
+| Nobody likes taxes | ¬∃x Likes(x, taxes) |
+
+## Resolution with clauses, worked
+
+Facts: every student reads. Asha is a student. Show that Asha reads.
+
+1. ¬Student(x) ∨ Reads(x)
+2. Student(Asha)
+3. Opposite of the goal: ¬Reads(Asha)
+4. From 1 and 3 with x = Asha: ¬Student(Asha)
+5. From 4 and 2: nothing left. Proved.
+
+**To make clauses:** remove →, push ¬ inside, rename variables, replace ∃ (**Skolemisation**), drop ∀, get CNF. ∃y inside ∀x becomes a function: Mother(f(x), x).
+
+## Semantic networks and frames
+
+```mermaid
+flowchart BT
+  T[Tweety] -->|instance of| C[Canary] -->|is a| B[Bird] -->|is a| A[Animal]
+  B -->|has| W[Wings]
+  C -->|colour| Y[Yellow]
+```
+
+Does Tweety have wings? Follow the links up: yes. This is **inheritance**.
+
+| Frame: Hotel room | |
+|---|---|
+| Is a | Room |
+| Bed | Default: 1 double |
+| Phone | If needed: ask the desk |
+
+**If-needed** and **if-added** actions attached to slots are called **demons**.
+
+## Scripts and conceptual dependency
+
+A **script** is a typical story: restaurant = enter, order, eat, pay, leave. If you hear "Ravi paid the bill", you can guess that he ate.
+
+**Conceptual dependency (Schank):** few basic acts, any language.
+
+| Act | Meaning |
+|---|---|
+| ATRANS | Give something (ownership) |
+| PTRANS | Move from place to place |
+| MTRANS | Pass information |
+| PROPEL | Push |
+| INGEST | Eat, drink |
+| MBUILD | Think up something new |
+
+"Asha gave Ravi a book" and "Ravi received a book from Asha" have the same form with ATRANS.
+
+## Rules and conflict resolution
+
+A **production system** has rules, a working memory and a control part: **match → choose → act**. If several rules fit, choose by order, most specific, or newest fact. The **Rete** algorithm makes matching quick.
+
+## Ontologies and expert systems
+
+An **ontology** is a shared list of things and relations in a field: "a course has a teacher". **OWL** and **RDF** are its languages.
+
+```mermaid
+flowchart LR
+  U[User] --> I[Interface] --> E[Inference engine]
+  E --- K[Knowledge base]
+  E --- X[Explanation]
+  P[Expert + knowledge engineer] --> K
+```
+
+**MYCIN** (blood infections) used about 450 rules and certainty factors. **DENDRAL** found chemical structures. An expert system **shell** is one with an empty knowledge base. Getting knowledge out of people is the slow part: the **knowledge acquisition bottleneck**.
+
+## Handling uncertainty
+
+**Certainty factor** from −1 (surely false) to +1 (surely true). Two rules agree with 0.6 and 0.5: joined = 0.6 + 0.5 × (1 − 0.6) = **0.8**.
+
+**Bayesian network:** arrows show influence. Each node stores its chances given its parents.
+
+**Worked example.** Rain (0.2) and Sprinkler (0.1), independent, both cause Wet. The joint chance: P(R, S, W) = P(R) P(S) P(W given R, S). For three yes/no variables the full table needs 7 numbers; this network needs 1 + 1 + 4 = 6. For large networks the saving is huge.
+
+**Dempster-Shafer** keeps "I do not know" apart from "no". **Fuzzy logic** handles vague words. **Non-monotonic logic** allows taking back a conclusion.
+
+---
+
+[Previous: Problem solving and search](../unit-10/02-problem-solving-and-search.md) · [Next: Planning](../unit-10/04-planning.md)

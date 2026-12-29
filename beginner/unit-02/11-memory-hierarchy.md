@@ -1,0 +1,88 @@
+# Memory hierarchy
+
+[Back to Unit 2 lessons](../unit-02.md) · [Detailed notes for this unit](../../paper-2/02-computer-system-architecture.md)
+
+*Small fast memory near, big slow memory far: cache mapping, virtual memory, associative memory*
+
+**In this lesson:** the basics; Main memory and memory chips; Auxiliary memory; Associative memory; Cache mapping, all three worked; Misses, replacement and writing; Virtual memory and memory management hardware.
+
+## The basics
+
+Fast memory is costly and small. Cheap memory is big and slow. So computers use layers: **registers → cache → main memory (RAM) → disk**. It is like keeping today's books on your desk, others on a shelf and the rest in a library.
+
+This works because of **locality**: programs reuse the same data soon (**temporal**) and nearby data next (**spatial**).
+
+A **hit** means the data was found in the cache. A **miss** means we must go to main memory.
+
+**Worked example.** Hit rate 90%, cache 10 ns, memory 100 ns. If a miss checks the cache and then memory: average = 10 + 0.1 × 100 = 20 ns.
+
+**Cache mapping:**
+
+- **Direct:** each block has one fixed line: block number mod number of lines. Simple, but clashes happen.
+- **Fully associative:** any block goes anywhere. Flexible, but costly to search.
+- **Set associative:** a fixed set, any place inside it. A middle path.
+
+**Worked example.** Cache of 1024 lines, 16-byte blocks, 32-bit address, direct mapping: offset 4 bits, line 10 bits, tag 32 − 14 = 18 bits.
+
+**Write-through** updates memory every time. **Write-back** updates it only when the block leaves the cache.
+
+**Virtual memory** lets a program use more memory than the RAM has, by keeping some pages on disk. The **TLB** is a small cache for page addresses. **Associative memory** is searched by content, not by address.
+
+**Exam tip.** RAM loses data without power. **SRAM** (used in cache) is faster; **DRAM** (used in main memory) needs refreshing.
+
+**Quick check.** In direct mapping with 8 lines, where does block 21 go?
+
+<details>
+<summary>Show the answer</summary>
+
+21 mod 8 = line 5.
+
+</details>
+
+## Main memory and memory chips
+
+**SRAM** keeps a bit in about 6 transistors: fast, costly, used in cache. **DRAM** keeps it as a charge that leaks, so it must be **refreshed**: slower, cheap, used as main memory.
+
+**Interleaving** spreads addresses over several modules. In **low-order interleaving** neighbouring words lie in different modules, so they can be read almost together.
+
+## Auxiliary memory
+
+Disks and SSDs keep data without power. **Magnetic disk:** direct access. **Magnetic tape:** sequential access, still used for backup. **Optical disc** and **flash (SSD)** are others. The time for a disk = seek + rotation + transfer.
+
+## Associative memory
+
+Ordinary memory asks "what is in box 5?". **Associative (content-addressable) memory** asks "which box holds 'Ravi'?" and checks all boxes at the same moment. A **key register** picks which bits to compare and a **match register** marks the boxes that match. It is fast but costly, so it is used for small jobs such as the TLB.
+
+## Cache mapping, all three worked
+
+Memory address 32 bits, cache 16 KB, block 16 bytes. Lines = 16 KB ÷ 16 = 1024.
+
+| Mapping | Tag | Line or set | Offset |
+|---|---|---|---|
+| Direct | 18 | 10 (line) | 4 |
+| 4-way set associative | 20 | 8 (256 sets) | 4 |
+| Fully associative | 28 | 0 | 4 |
+
+Offset = log₂ 16 = 4. For 4-way, 1024/4 = 256 sets = 2⁸. The tag is what is left of 32.
+
+## Misses, replacement and writing
+
+**Three kinds of miss:** **compulsory** (first time), **capacity** (cache too small), **conflict** (too many blocks want the same place).
+
+**Replacement:** LRU, FIFO or random. Direct mapping has no choice to make.
+
+**Writing:** **write-through** changes memory every time. **Write-back** marks the block with a **dirty bit** and writes it later. On a write miss, **write-allocate** brings the block in and **no-write-allocate** does not.
+
+**Worked example.** Two cache levels: L1 hit 90% at 1 ns; L2 catches 80% of the rest at 10 ns; memory 100 ns. Average = 1 + 0.1 × (10 + 0.2 × 100) = 1 + 0.1 × 30 = **4 ns**.
+
+## Virtual memory and memory management hardware
+
+The program uses **virtual addresses**. The **MMU** changes them to real ones with a **page table**, and the **TLB** remembers recent answers.
+
+**Worked example.** Virtual address 32 bits, page 4 KB = 2¹². Pages = 2²⁰. With 4-byte entries the page table is 4 MB for each process. This is why **multilevel** page tables are used.
+
+Protection bits in each entry say read, write or execute, so one program cannot spoil another.
+
+---
+
+[Previous: Input-output organization](../unit-02/10-input-output-organization.md) · [Next: Multiprocessors](../unit-02/12-multiprocessors.md)

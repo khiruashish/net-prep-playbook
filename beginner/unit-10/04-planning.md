@@ -1,0 +1,101 @@
+# Planning
+
+[Back to Unit 10 lessons](../unit-10.md) · [Detailed notes for this unit](../../paper-2/10-artificial-intelligence.md)
+
+*Choosing a series of actions to reach a goal*
+
+**In this lesson:** the basics; Parts of a planning system; STRIPS in the blocks world, worked; Goal stack planning; Linear and non-linear planning: the Sussman anomaly; Partial order planning; Hierarchical planning.
+
+## The basics
+
+**Planning** finds a list of actions that leads from the present to a goal. Search looks at whole states; planning looks at what each action needs and changes.
+
+**STRIPS** describes an action in three parts:
+
+- **Preconditions:** what must be true first.
+- **Add list:** what becomes true.
+- **Delete list:** what stops being true.
+
+**Worked example.** Blocks world, action Stack(A, B). Preconditions: holding A, B is clear. Add: A on B, hand empty, A clear. Delete: holding A, B clear.
+
+**Worked example.** Goal: A on B. Start: both on the table, hand empty. Plan: PickUp(A), Stack(A, B).
+
+**Ways to plan:**
+
+- **Forward (progression):** begin at the start and apply actions.
+- **Backward (regression):** begin at the goal and ask what is needed.
+- **Goal stack planning:** keep unfinished goals on a stack.
+- **Partial-order (non-linear) planning:** fix the order only where necessary. Socks before shoes, but left or right first does not matter. This is the **least commitment** idea.
+- **Hierarchical planning:** first the big steps, then the details.
+- **Reactive planning:** decide while acting, when the world keeps changing.
+
+**Sussman anomaly:** a blocks problem in which finishing one goal undoes the other. It shows why goals cannot always be handled one after another.
+
+**Threat:** an action that spoils something another action needs. Fix by moving it earlier (**demotion**) or later (**promotion**).
+
+**Frame problem:** how to state everything that does **not** change. STRIPS handles it by assuming only listed things change.
+
+**Conditional planning** prepares for "if it rains". **Replanning** makes a new plan when something goes wrong.
+
+**Exam tip.** STRIPS: Stanford Research Institute Problem Solver. PDDL is the common planning language.
+
+**Quick check.** Getting dressed with socks and shoes in any left/right order suits which planning?
+
+<details>
+<summary>Show the answer</summary>
+
+Partial-order.
+
+</details>
+
+## Parts of a planning system
+
+Choose a rule → apply it → notice a solution → notice a dead end → repair an almost right plan. The hard part is that goals affect each other.
+
+## STRIPS in the blocks world, worked
+
+**Predicates:** On(x, y), OnTable(x), Clear(x), Holding(x), HandEmpty.
+
+| Action | Needs | Adds | Removes |
+|---|---|---|---|
+| PickUp(x) | Clear(x), OnTable(x), HandEmpty | Holding(x) | OnTable(x), HandEmpty, Clear(x) |
+| PutDown(x) | Holding(x) | OnTable(x), HandEmpty, Clear(x) | Holding(x) |
+| Stack(x, y) | Holding(x), Clear(y) | On(x, y), HandEmpty, Clear(x) | Holding(x), Clear(y) |
+| Unstack(x, y) | On(x, y), Clear(x), HandEmpty | Holding(x), Clear(y) | On(x, y), HandEmpty, Clear(x) |
+
+**Worked example.** Start: B on A, A on the table. Goal: A on B. Plan: Unstack(B, A), PutDown(B), PickUp(A), Stack(A, B): 4 steps.
+
+## Goal stack planning
+
+Put the goal on a stack. If the top is a goal that is not true, replace it with an action that gives it, and push that action's needs. If the top is an action whose needs are met, do it. It is simple, but it finishes one goal before the next, so it is a **linear** planner.
+
+## Linear and non-linear planning: the Sussman anomaly
+
+Start: C is on A; A and B are on the table. Goal: A on B **and** B on C.
+
+- Do "A on B" first: move C away, put A on B. For "B on C" you must take A off again.
+- Do "B on C" first: B sits on C, which sits on A. For "A on B" you must undo it.
+
+**Best plan mixes them:** Unstack(C, A), PutDown(C), PickUp(B), Stack(B, C), PickUp(A), Stack(A, B).
+
+A **non-linear** planner works on several goals together.
+
+## Partial order planning
+
+Keep only the necessary order.
+
+```mermaid
+flowchart LR
+  S[Start] --> L1[Left sock] --> L2[Left shoe] --> F[Finish]
+  S --> R1[Right sock] --> R2[Right shoe] --> F
+```
+
+One partial plan stands for **6** full orders. A **causal link** says "this action gives what that one needs". An action that could break it is a **threat** and must move before or after.
+
+## Hierarchical planning
+
+Plan the big steps first: "go to Delhi" → buy a ticket, reach the station, travel. Then open each step. **HTN** (hierarchical task network) planners do this. **ABSTRIPS** ranked the needs by importance and handled the critical ones first.
+
+---
+
+[Previous: Knowledge representation](../unit-10/03-knowledge-representation.md) · [Next: Natural language processing](../unit-10/05-natural-language-processing.md)

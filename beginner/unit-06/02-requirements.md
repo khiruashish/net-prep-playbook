@@ -1,0 +1,103 @@
+# Requirements
+
+[Back to Unit 6 lessons](../unit-06.md) · [Detailed notes for this unit](../../paper-2/06-software-engineering.md)
+
+*Writing down what the user needs: functional, non-functional, use cases, data-flow diagrams, SRS*
+
+**In this lesson:** the basics; Functional and non-functional, with an example; Collecting requirements; Writing a use case; Analysis models; The SRS document and its review.
+
+## The basics
+
+A **requirement** is something the software must do or be. Mistakes here are the costliest, because everything else is built on them.
+
+- **Functional:** what it does. "The user can book a ticket."
+- **Non-functional:** how well it does it. "A page opens in 2 seconds." This covers speed, safety and ease of use.
+
+**Steps:** **elicitation** (collect, by interviews and watching), **analysis** (find conflicts and gaps), **specification** (write the SRS), **validation** (check with the user) and **management** (handle changes).
+
+The **SRS** (software requirements specification) is the agreed document. A good one is correct, complete, clear (only one meaning), consistent, testable and traceable.
+
+**Tools for drawing needs:**
+
+- **Use case diagram:** who (actor) does what. A stick figure "Customer" linked to "Withdraw cash".
+- **Data-flow diagram (DFD):** how data moves. Circle = process, arrow = data, open box = store, rectangle = outsider. **Level 0** (context diagram) shows the whole system as one circle.
+- **Data dictionary:** the meaning of every data item.
+- **State diagram:** how something changes, such as an order from "placed" to "delivered".
+
+**Worked example.** "The system should be fast" cannot be tested. Rewrite: "Search results appear within 2 seconds for 95% of searches." Now it can.
+
+**Exam tip.** A DFD shows the flow of data. It does not show order, loops or decisions; a flowchart does.
+
+**Quick check.** "Passwords must be stored encrypted." Functional or non-functional?
+
+<details>
+<summary>Show the answer</summary>
+
+Usually non-functional (security).
+
+</details>
+
+## Functional and non-functional, with an example
+
+For an online exam system:
+
+| Functional | Non-functional |
+|---|---|
+| A student can start a test | 10,000 students at the same time |
+| Answers are saved | Saved within 1 second |
+| The result is shown | Only the student can see it |
+
+**Domain requirements** come from the field itself, such as "marks must follow university rules".
+
+## Collecting requirements
+
+| Method | Good for |
+|---|---|
+| Interview | Details from one person |
+| Questionnaire | Many people |
+| Observation | What people really do, not what they say |
+| Brainstorming | New ideas |
+| JAD / FAST meeting | Users and developers agree together |
+| Prototype | Unclear needs |
+
+**Quality function deployment (QFD)** sorts needs into **normal** (asked for), **expected** (so obvious that nobody says it) and **exciting** (a pleasant surprise).
+
+## Writing a use case
+
+**Use case:** Withdraw cash. **Actor:** Customer. **Before:** the card is valid.
+
+1. The customer enters the PIN.
+2. The system checks it.
+3. The customer enters an amount.
+4. The system checks the balance and gives the cash.
+
+**Other paths:** 2a. Wrong PIN: ask again, three times at most. 4a. Too little money: show a message.
+
+**«include»** means always used (check PIN). **«extend»** means used sometimes (print a receipt).
+
+## Analysis models
+
+- **Scenario-based:** use cases, activity diagrams.
+- **Class-based:** classes, **CRC cards** (class, responsibility, collaborator). Quick trick: nouns become classes, verbs become methods.
+- **Flow-oriented:** data-flow diagrams.
+- **Behavioural:** state and sequence diagrams.
+
+**DFD rules:** data cannot go straight from one store to another, or from an outsider to a store; a process must lie between. When a circle is opened at the next level, its inputs and outputs must stay the same (**balancing**).
+
+```mermaid
+flowchart LR
+  S[Student] -->|application| P((Admission system)) -->|admission letter| S
+  P -->|fee details| A[Accounts office]
+```
+
+## The SRS document and its review
+
+Usual parts (IEEE 830 style): introduction, overall description, specific requirements (functional, performance, interfaces, limits), appendix.
+
+**Review questions:** Is anything missing? Can it be read in two ways? Do two needs clash? Can it be tested? Where did it come from?
+
+A **traceability matrix** links each need to its design, code and test, so nothing is forgotten.
+
+---
+
+[Previous: Software process models](../unit-06/01-software-process-models.md) · [Next: Software design](../unit-06/03-software-design.md)

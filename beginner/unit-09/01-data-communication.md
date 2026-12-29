@@ -1,0 +1,141 @@
+# Data communication
+
+[Back to Unit 9 lessons](../unit-09.md) · [Detailed notes for this unit](../../paper-2/09-data-communication-networks.md)
+
+*Sending bits: signals, bandwidth, Nyquist and Shannon, modulation, multiplexing, media, errors*
+
+**In this lesson:** the basics; Components of a communication system; Analog and digital signals; Bandwidth, throughput and latency; Line coding: digital data to digital signal; Analog to digital: PCM and delta modulation; Digital to analog: ASK, FSK, PSK, QAM; Multiplexing, worked; Transmission media; Transmission errors.
+
+## The basics
+
+**Data communication** sends bits from one device to another. It needs a sender, receiver, message, **medium** (wire, glass or air) and **protocol** (agreed rules).
+
+**Analog** signals change smoothly, like a voice. **Digital** signals have fixed levels. **Direction:** **simplex** (one way, TV), **half duplex** (one at a time, walkie-talkie), **full duplex** (both together, phone).
+
+**Bandwidth** is the range of frequencies a channel can carry. More bandwidth means more data.
+
+- **Nyquist (no noise):** rate = 2 × B × log₂ L, with L signal levels.
+- **Shannon (with noise):** capacity = B × log₂(1 + S/N).
+
+**Worked example.** B = 3000 Hz, 4 levels: 2 × 3000 × 2 = 12,000 bps.
+
+**Worked example.** B = 3000 Hz, S/N = 1023: 3000 × log₂ 1024 = 30,000 bps.
+
+**Delays:** **transmission** = size ÷ bandwidth (pushing the bits out). **Propagation** = distance ÷ speed (travelling).
+
+**Modulation** puts data on a wave: **ASK** (height), **FSK** (frequency), **PSK** (phase), **QAM** (height and phase). **PCM** turns voice into bits: sample, round, encode. Sample at least twice the highest frequency.
+
+**Multiplexing** shares one line: **FDM** (different frequencies, like radio stations), **TDM** (turns), **WDM** (colours of light).
+
+**Media:** twisted pair, coaxial, **optical fibre** (light, very fast, not disturbed by electricity), radio, microwave, satellite.
+
+**Switching:** **circuit** (a reserved path, old phone calls), **packet** (small pieces, the internet), **message**.
+
+**Exam tip.** Decibels: SNR in dB = 10 × log₁₀(S/N). 30 dB means S/N = 1000.
+
+**Quick check.** A modem uses 16 signal levels. Bits per signal?
+
+<details>
+<summary>Show the answer</summary>
+
+4.
+
+</details>
+
+## Components of a communication system
+
+**Message, sender, receiver, medium, protocol.** In a phone call: your words, your phone, your friend's phone, the network, and the agreed way to talk.
+
+**Good communication:** delivery (right place), accuracy, timeliness, and low **jitter** (uneven delay, which spoils calls).
+
+## Analog and digital signals
+
+A sine wave has **amplitude** (height), **frequency** (waves per second, in Hz) and **phase** (starting point). Period = 1/frequency. Example: 50 Hz has a period of 20 ms.
+
+**Bandwidth** = highest − lowest frequency. Example: A signal from 300 to 3400 Hz has a bandwidth of 3100 Hz.
+
+**Bit rate** is bits per second. **Baud rate** is signal changes per second. Bit rate = baud × log₂(levels). Example: 2400 baud with 16 levels: 9600 bps.
+
+## Bandwidth, throughput and latency
+
+**Bandwidth** is the width of the road, **throughput** is the traffic that really passes, and **latency** is the travel time.
+
+**Latency** = propagation + transmission + queuing + processing.
+
+**Worked example.** Send 1000 bytes over a 1 Mbps link of 2000 km (speed 2 × 10⁸ m/s). Transmission = 8000/10⁶ = 8 ms. Propagation = 2 × 10⁶/2 × 10⁸ = 10 ms. Total **18 ms**.
+
+**Bandwidth-delay product** = bits that fill the pipe: 10⁶ × 0.01 = 10,000 bits.
+
+## Line coding: digital data to digital signal
+
+| Code | Rule |
+|---|---|
+| Unipolar | 1 = high, 0 = zero |
+| NRZ-L | The level shows the bit |
+| NRZ-I | A change means 1; no change means 0 |
+| Manchester | A change in the middle of every bit; used in old Ethernet |
+| Differential Manchester | Middle change for timing; a change at the start means 0 |
+| AMI | 0 = zero; 1s alternate + and − |
+
+**Problem:** a long run of the same bit loses the timing. Manchester solves it but needs twice the bandwidth. **4B/5B** and **scrambling** (B8ZS, HDB3) are other cures.
+
+## Analog to digital: PCM and delta modulation
+
+```mermaid
+flowchart LR
+  V[Voice] --> S[Sample] --> Q[Quantise: round to a level] --> E[Encode in bits]
+```
+
+**Worked example.** Telephone voice up to 4000 Hz: 8000 samples per second × 8 bits = **64 kbps**.
+
+Rounding causes **quantisation error**; more bits make it smaller, about 6 dB for each bit.
+
+**Delta modulation** sends only one bit: up or down. Simple, but it can lag behind a fast signal.
+
+## Digital to analog: ASK, FSK, PSK, QAM
+
+| Method | Changes | Note |
+|---|---|---|
+| ASK | Height | Suffers from noise |
+| FSK | Frequency | Needs more bandwidth |
+| PSK | Phase | Better with noise |
+| QAM | Height and phase | Most bits per change |
+
+**Worked example.** 64-QAM: log₂ 64 = 6 bits per change. At 1 Mbaud: 6 Mbps.
+
+**Baseband** sends the digital signal directly (Ethernet). **Broadband** moves it onto a carrier wave, so many can share the medium (cable TV).
+
+## Multiplexing, worked
+
+**FDM:** = 5 channels of 100 kHz with 10 kHz guard bands: 5 × 100 + 4 × 10 = 540 kHz.
+
+**TDM:** = the T1 line: 24 voices × 8 bits + 1 framing bit = 193 bits, 8000 times a second = **1.544 Mbps**.
+
+**Synchronous TDM** gives fixed turns, even to silent ones. **Statistical TDM** gives turns only to those with data, so it needs an address in each slot. **WDM** is FDM with light.
+
+**Spread spectrum** uses more bandwidth for safety: **frequency hopping** (Bluetooth) and **direct sequence**.
+
+## Transmission media
+
+| Medium | Good | Weak |
+|---|---|---|
+| Twisted pair | Cheap, easy | Short distance, noise |
+| Coaxial | Better shield | Thicker |
+| Optical fibre | Huge bandwidth, no electrical noise | Cost, joining |
+| Radio | Goes through walls | Interference |
+| Microwave | Long links | Needs a clear line of sight |
+| Infrared | Safe inside a room | Blocked by walls |
+
+**Fibre:** light stays in by **total internal reflection**. **Single-mode** (one path, long distance) and **multimode** (many paths, shorter).
+
+## Transmission errors
+
+**Attenuation:** the signal weakens; an **amplifier** or **repeater** helps. **Distortion:** the shape changes. **Noise:** unwanted signals (thermal, crosstalk, impulse).
+
+**Worked example.** Power falls from 10 mW to 5 mW: 10 log₁₀(0.5) = −3 dB.
+
+**Single-bit error:** one bit. **Burst error:** several near each other. **Handling:** detect and resend (**ARQ**), or send enough extra to repair (**forward error correction**).
+
+---
+
+[Previous: Code generation and optimization](../unit-08/09-code-generation-and-optimization.md) · [Next: Networks and topologies](../unit-09/02-networks-and-topologies.md)

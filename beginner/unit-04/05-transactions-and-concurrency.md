@@ -1,0 +1,118 @@
+# Transactions and concurrency
+
+[Back to Unit 4 lessons](../unit-04.md) · [Detailed notes for this unit](../../paper-2/04-database-management-systems.md)
+
+*Many users at once without mistakes: ACID, serializability, locks, recovery*
+
+**In this lesson:** the basics; Transaction states; Schedules: view and conflict serialisable; Recoverable, cascadeless and strict; Locking in detail; Timestamp, optimistic and multiversion methods; Recovery with logs, worked; Isolation levels and security.
+
+## The basics
+
+A **transaction** is a group of steps that must all happen or none. Sending ₹500: take from A, add to B. If the power fails in between, both must be undone.
+
+**ACID:**
+
+- **Atomicity:** all or nothing.
+- **Consistency:** the rules stay true.
+- **Isolation:** transactions do not disturb each other.
+- **Durability:** once saved, it stays saved.
+
+**Problems when many run together:** **lost update** (one overwrites the other), **dirty read** (reading unsaved data), **unrepeatable read** (the value changes between two reads), **phantom** (new rows appear).
+
+A **schedule** is the order of steps. It is **serializable** if the result equals running them one by one. **Test:** draw an arrow from Ti to Tj when an earlier step of Ti conflicts with a later step of Tj. Steps conflict if they are in different transactions, use the same item, and at least one writes. **No loop means conflict-serializable.**
+
+**Worked example.** Schedule: R1(A), W2(A), W1(A). R1 before W2 gives T1→T2. W2 before W1 gives T2→T1. There is a loop, so it is not conflict-serializable.
+
+**Locks:** **shared** for reading, **exclusive** for writing. **Two-phase locking (2PL):** first only take locks, then only release them. It ensures serializability, but deadlock can still happen. **Timestamp ordering** uses arrival time and has no deadlock.
+
+**Recovery:** a **log** is written before the data. After a crash, **redo** finished work and **undo** unfinished work. A **checkpoint** shortens this.
+
+**Exam tip.** Strict 2PL holds write locks until the end, which prevents cascading rollbacks.
+
+**Quick check.** Which ACID property covers a crash after "payment successful"?
+
+<details>
+<summary>Show the answer</summary>
+
+Durability.
+
+</details>
+
+## Transaction states
+
+```mermaid
+stateDiagram-v2
+  [*] --> Active
+  Active --> PartiallyCommitted: last step done
+  PartiallyCommitted --> Committed: saved
+  Active --> Failed
+  PartiallyCommitted --> Failed
+  Failed --> Aborted: undone
+```
+
+**Commit** makes the changes permanent. **Rollback** undoes them.
+
+## Schedules: view and conflict serialisable
+
+A **serial** schedule runs one transaction fully, then the next. A **conflict-serialisable** schedule can be turned into a serial one by swapping steps that do not conflict. **View-serialisable** is wider: each read sees the same value and the last writes match.
+
+**Worked example.** The number of serial schedules of n transactions is n!. For 3 it is 6.
+
+**Worked example.** The number of ways to mix T1 with 2 steps and T2 with 3 steps is 5!/(2! 3!) = 10.
+
+## Recoverable, cascadeless and strict
+
+If T2 reads what T1 wrote and T1 then fails, T2 used a wrong value.
+
+- **Recoverable:** T2 commits only after T1 commits.
+- **Cascadeless:** T2 reads only committed data.
+- **Strict:** T2 neither reads nor overwrites uncommitted data.
+
+Strict is inside cascadeless, which is inside recoverable.
+
+## Locking in detail
+
+| Held → wanted | Shared | Exclusive |
+|---|---|---|
+| **Shared** | Yes | No |
+| **Exclusive** | No | No |
+
+- **Basic 2PL:** take all locks before releasing any.
+- **Strict 2PL:** hold exclusive locks until commit. **Rigorous 2PL:** hold all locks until commit.
+- **Conservative 2PL:** take all locks before starting, so there is no deadlock.
+
+**Deadlock rules by age:** **wait-die:** an older one waits, a younger one is restarted. **Wound-wait:** an older one forces the younger to restart, and a younger one waits.
+
+**Granularity:** you may lock a row, page, table or whole database. Small locks allow more users but need more bookkeeping.
+
+## Timestamp, optimistic and multiversion methods
+
+**Timestamp ordering:** each transaction gets a number at the start. A read is refused if a younger one has already written the item. A write is refused if a younger one has already read or written it. **Thomas's write rule** simply ignores an outdated write.
+
+**Optimistic (validation):** work freely on private copies, check for clashes at the end. Good when clashes are rare.
+
+**Multiversion (MVCC):** keep old versions, so readers never wait for writers.
+
+## Recovery with logs, worked
+
+The log holds: T1 start; T1 A: 100 → 50; T1 commit; T2 start; T2 B: 20 → 70; **crash**.
+
+- T1 committed, so **redo** it: A = 50.
+- T2 did not, so **undo** it: B = 20.
+
+**Deferred update** writes data only after commit: only redo is needed. **Immediate update** may write earlier: both undo and redo are needed. **Shadow paging** keeps an old page table to return to. **ARIES** works in three phases: analysis, redo, undo.
+
+## Isolation levels and security
+
+| SQL level | Dirty read | Unrepeatable read | Phantom |
+|---|---|---|---|
+| Read uncommitted | Possible | Possible | Possible |
+| Read committed | No | Possible | Possible |
+| Repeatable read | No | No | Possible |
+| Serializable | No | No | No |
+
+**Security:** **discretionary** control uses GRANT and REVOKE. **Mandatory** control gives labels such as secret and top secret: no read up, no write down (**Bell-LaPadula**). **Role-based** control gives rights to jobs, not people. **Statistical database security** stops people from working out one person's data from totals.
+
+---
+
+[Previous: Normalisation](../unit-04/04-normalisation.md) · [Next: Query processing and optimization](../unit-04/06-query-processing-and-optimization.md)

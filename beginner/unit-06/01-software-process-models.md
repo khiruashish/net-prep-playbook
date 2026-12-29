@@ -1,0 +1,105 @@
+# Software process models
+
+[Back to Unit 6 lessons](../unit-06.md) · [Detailed notes for this unit](../../paper-2/06-software-engineering.md)
+
+*The steps of building software: waterfall, prototype, spiral, evolutionary, agile, web engineering*
+
+**In this lesson:** the basics; The generic process and umbrella activities; Prescriptive models compared; Component-based, aspect-oriented and formal methods; Agile values and principles; Agile methods compared; Project management: the four Ps; Web engineering.
+
+## The basics
+
+**Software engineering** is building software in a planned way, as an engineer builds a bridge. A **process model** is the order of the steps: understand, design, code, test, deliver, maintain.
+
+- **Waterfall:** one step after another, no going back. Good when the needs are clear and fixed.
+- **V-model:** waterfall with a matching test for every stage.
+- **Prototype:** make a quick sample, show it, improve it. Good when the user is unsure.
+- **Incremental:** deliver in useful pieces.
+- **Spiral (Boehm):** repeat loops of plan, study the risks, build, review. Good for large, risky projects.
+- **RAD:** very fast building using ready parts.
+
+**Agile** works in short rounds, welcomes change and talks to the user often. The Agile Manifesto values people, working software, customer cooperation and responding to change.
+
+- **Scrum:** a **sprint** of 1 to 4 weeks. Roles: **product owner** (what to build), **scrum master** (removes obstacles), **developers**. The **product backlog** is the to-do list. A **daily scrum** is a 15-minute talk.
+- **Extreme programming (XP):** pair programming, tests first, small releases.
+
+**Web engineering** applies the same care to websites, which change often and serve many kinds of users.
+
+**Worked example.** A hospital wants new software but cannot explain what it needs. Choose prototyping: show screens early and let them react.
+
+**Exam tip.** Spiral = risk. Waterfall = fixed needs. Prototype = unclear needs. Match the keyword in the question.
+
+**Quick check.** Which model puts risk analysis in every loop?
+
+<details>
+<summary>Show the answer</summary>
+
+Spiral.
+
+</details>
+
+## The generic process and umbrella activities
+
+Every model uses the same five **framework activities**: **communication** (talk to the customer), **planning**, **modelling** (analysis and design), **construction** (code and test), **deployment** (deliver and get feedback). They differ only in the order and repetition.
+
+**Umbrella activities** run all the time: tracking, risk, quality, reviews, measurement, configuration management.
+
+A **task set** is the real list of small jobs for one project. A **process pattern** is a proven solution to a common process problem.
+
+## Prescriptive models compared
+
+| Model | Choose when | Weak point |
+|---|---|---|
+| Waterfall | Needs are clear and fixed | Late surprises |
+| V-model | Testing is critical | Not flexible |
+| Incremental | Core parts are needed early | Needs a good overall plan |
+| RAD | 60 to 90 days, enough people, clear modules | Not for high technical risk |
+| Prototype | Needs are unclear | User may think the sample is final |
+| Spiral | Large and risky | Needs risk experts |
+| Concurrent | Many parts progress at once | Hard to track |
+
+## Component-based, aspect-oriented and formal methods
+
+**Component-based development:** build by joining ready parts, as with LEGO. Steps: find the parts, check them, adapt them, join, test.
+
+**Aspect-oriented development:** some needs, such as logging and security, are spread through all modules. They are called **crosscutting concerns**. An **aspect** writes them once and joins them in at chosen places.
+
+**Formal methods:** describe the software with mathematics (Z notation, VDM) and prove it right. Costly; used where lives depend on it. **Cleanroom** engineering aims to prevent faults by proof and statistical testing.
+
+## Agile values and principles
+
+The manifesto prefers individuals and interactions over processes and tools; working software over heavy documents; customer cooperation over contract bargaining; and responding to change over following a plan. The things on the right still have value, but less.
+
+## Agile methods compared
+
+| Method | Special idea |
+|---|---|
+| XP | Pair programming, test first, refactoring, user stories |
+| Scrum | Sprints, backlog, daily meeting |
+| ASD (adaptive) | Speculate, collaborate, learn |
+| DSDM | Time is fixed; features may be dropped. The 80–20 idea |
+| FDD | Plan and build by small features, two weeks or less |
+| Crystal | A family; choose by team size and danger |
+| Kanban | A board with limits on work in progress |
+
+**Scrum flow:**
+
+```mermaid
+flowchart LR
+  P[Product backlog] --> S[Sprint planning] --> B[Sprint backlog] --> W[Sprint, daily scrum] --> I[Working increment] --> R[Review and retrospective] --> P
+```
+
+**Worked example.** A team finishes 30, 34 and 32 story points in three sprints. Its **velocity** is 32. A backlog of 160 points needs about 5 sprints.
+
+## Project management: the four Ps
+
+**People** (the most important), **product** (what to build), **process** (how), **project** (the work itself). Team styles: **democratic** (equal, good for hard new problems), **chief programmer** (one leader, good for clear, quick work), and mixed.
+
+**Worked example.** Paths of communication in a team of n: n(n − 1)/2. For 5 people 10; for 10 people 45. This is why large teams slow down.
+
+## Web engineering
+
+Web apps are **network-intensive**, serve unknown users, change all the time and must be safe and quick. Steps: formulate the goal, plan, analyse (content, interaction, function, configuration), design (interface, look, content, navigation, architecture), build, test. Test on many browsers, screens and load levels.
+
+---
+
+[Previous: Distributed systems](../unit-05/11-distributed-systems.md) · [Next: Requirements](../unit-06/02-requirements.md)

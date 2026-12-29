@@ -1,0 +1,108 @@
+# Estimation and scheduling
+
+[Back to Unit 6 lessons](../unit-06.md) · [Detailed notes for this unit](../../paper-2/06-software-engineering.md)
+
+*How big, how long, how much: LOC, function points, COCOMO, risk, project timeline*
+
+**In this lesson:** the basics; Function points, worked; LOC-based estimation, worked; COCOMO in detail; Other estimation models; Scheduling, staffing and timeline charts; Earned value.
+
+## The basics
+
+Before starting we must guess **size, effort, time and cost**.
+
+- **LOC:** lines of code. Easy to count, but depends on the language and is known only later.
+- **Function points (FP):** count what the user gets: inputs, outputs, inquiries, internal files and external interfaces. Does not depend on the language. FP = UFP × (0.65 + 0.01 × ΣFi), where UFP is the weighted count and ΣFi adds 14 scores from 0 to 5.
+
+**Worked example.** UFP = 200, ΣFi = 35: FP = 200 × (0.65 + 0.35) = 200.
+
+**COCOMO (Boehm)** finds effort from size in thousands of lines (KLOC): **Effort = a × (KLOC)^b** person-months, **Time = 2.5 × (Effort)^c** months.
+
+- **Organic** (small, familiar team): a = 2.4, b = 1.05, c = 0.38
+- **Semi-detached** (medium): a = 3.0, b = 1.12, c = 0.35
+- **Embedded** (tight limits): a = 3.6, b = 1.20, c = 0.32
+
+**Worked example.** Organic, 10 KLOC: 2.4 × 10^1.05 = 2.4 × 11.22 ≈ 26.9 person-months. Time = 2.5 × 26.9^0.38 ≈ 8.7 months. Average team ≈ 3 people.
+
+**Scheduling:** a **Gantt chart** shows tasks as bars on a calendar. **PERT/CPM** shows which tasks depend on others, and the critical path.
+
+**Risk:** something that may go wrong. Steps: identify, estimate, plan, watch. **Risk exposure = probability × loss.** The plan is called **RMMM**: mitigation, monitoring, management.
+
+**Worked example.** A 30% chance of losing ₹2,00,000: exposure = ₹60,000.
+
+**Brooks's law:** adding people to a late project makes it later.
+
+**Exam tip.** Basic COCOMO uses only size. Intermediate adds 15 cost drivers. Detailed applies them to each phase.
+
+**Quick check.** Which size measure does not depend on the programming language?
+
+<details>
+<summary>Show the answer</summary>
+
+Function points.
+
+</details>
+
+## Function points, worked
+
+| Item | Count | Average weight | Total |
+|---|---|---|---|
+| External inputs | 10 | 4 | 40 |
+| External outputs | 5 | 5 | 25 |
+| Inquiries | 4 | 4 | 16 |
+| Internal files | 3 | 10 | 30 |
+| External interfaces | 2 | 7 | 14 |
+
+UFP = 125. If the 14 scores add up to 40: FP = 125 × (0.65 + 0.40) = **131.25**.
+
+If one person finishes 10 FP a month, the effort is about 13 person-months.
+
+## LOC-based estimation, worked
+
+Guess three sizes for each part: optimistic a, likely m, pessimistic b. **Expected = (a + 4m + b)/6.**
+
+**Worked example.** a = 4600, m = 6900, b = 8600: (4600 + 27,600 + 8600)/6 = **6800 lines**.
+
+With 620 lines per person-month it needs about 11 person-months. At ₹80,000 a month, that is about ₹8.8 lakh.
+
+## COCOMO in detail
+
+**Three modes:** organic (2 to 50 KLOC, small and familiar), semi-detached (50 to 300, mixed), embedded (tight hardware and rules).
+
+**Worked example.** Semi-detached, 100 KLOC: effort = 3.0 × 100^1.12 = 3.0 × 173.8 ≈ 521 person-months. Time = 2.5 × 521^0.35 ≈ 22.3 months. Team ≈ 23 people.
+
+**Intermediate:** multiply by the **effort adjustment factor (EAF)** from 15 cost drivers, such as reliability needed and staff skill. **COCOMO II** is the newer version, with application composition, early design and post-architecture stages.
+
+## Other estimation models
+
+**Putnam (software equation)** links size, effort and time. Shortening the time raises the effort very steeply. **Halstead** counts operators and operands: with n₁, n₂ different ones and N₁, N₂ in total, **length** N = N₁ + N₂, **vocabulary** n = n₁ + n₂, **volume** V = N log₂ n.
+
+**Worked example.** N = 50, n = 16: V = 50 × 4 = 200.
+
+**Expert judgement (Delphi):** experts guess alone, compare and guess again. **Decomposition:** split and add up.
+
+## Scheduling, staffing and timeline charts
+
+| Task | W1 | W2 | W3 | W4 | W5 |
+|---|---|---|---|---|---|
+| Needs | ■ | ■ | | | |
+| Design | | ■ | ■ | | |
+| Code | | | ■ | ■ | |
+| Test | | | | ■ | ■ |
+
+This is a **timeline (Gantt) chart**: easy to read, but it does not clearly show which task waits for which. **PERT** shows that.
+
+**40-20-40 rule:** about 40% of the effort for analysis and design, 20% for code and 40% for testing. Staff numbers rise, peak near delivery and fall (**Rayleigh curve**).
+
+## Earned value
+
+- **PV** planned value: work that should be done by now.
+- **EV** earned value: work actually done.
+- **AC** actual cost.
+
+**SPI = EV/PV** and **CPI = EV/AC**. Below 1 is bad.
+
+**Worked example.** PV ₹100, EV ₹80, AC ₹90 (thousands): SPI = 0.8 (late), CPI = 0.89 (over the budget).
+
+---
+
+[Previous: Software quality](../unit-06/04-software-quality.md) · [Next: Testing](../unit-06/06-testing.md)
