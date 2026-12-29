@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/07-data-structures-algorithms.md)
 
-This unit has 9 lessons and 69 detailed sub-topics.
+This unit has 9 lessons and 73 detailed sub-topics.
 
 ## [1. Arrays, stacks, queues, linked lists](unit-07/01-arrays-stacks-queues-linked-lists.md)
 
@@ -33,6 +33,7 @@ Family-tree shaped data: binary, search, AVL, B, B+, heaps, tries, forests
 - Red-black trees and other balanced trees
 - B+ tree by insertion, worked
 - AVL limits, word trees and heap insert
+- 2-3-4 trees, labelled trees and weighted paths
 
 ## [3. Graphs and hashing](unit-07/03-graphs-and-hashing.md)
 
@@ -43,6 +44,7 @@ Networks of points, and finding data instantly from a computed address
 - Collision methods, worked
 - Sets and union-find, worked
 - Universal hashing
+- Two facts about hashing and one about graphs
 
 ## [4. Performance analysis](unit-07/04-performance-analysis.md)
 
@@ -95,6 +97,7 @@ BFS, DFS, Dijkstra, Bellman-Ford, spanning trees, maximum flow
 - Maximum flow, worked
 - True or false facts about spanning trees
 - Graph methods by speed and use
+- What DFS and BFS trees look like
 
 ## [8. Complexity theory](unit-07/08-complexity-theory.md)
 
@@ -117,3 +120,4 @@ Number theory, polynomials and FFT, string matching, parallel, approximation and
 - Approximation algorithms
 - Randomised algorithms
 - LZW and other compression, worked
+- Modular powers, worked; parallel transpose

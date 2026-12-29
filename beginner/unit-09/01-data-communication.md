@@ -4,7 +4,9 @@
 
 *Sending bits: signals, bandwidth, Nyquist and Shannon, modulation, multiplexing, media, errors*
 
-**In this lesson:** the basics; Components of a communication system; Analog and digital signals; Bandwidth, throughput and latency; Line coding: digital data to digital signal; Analog to digital: PCM and delta modulation; Digital to analog: ASK, FSK, PSK, QAM; Multiplexing, worked; Transmission media; Transmission errors; Frequency and period; RZ coding and choosing a line code.
+**In this lesson:** the basics; Components of a communication system; Analog and digital signals; Bandwidth, throughput and latency; Line coding: digital data to digital signal; Analog to digital: PCM and delta modulation; Digital to analog: ASK, FSK, PSK, QAM; Multiplexing, worked; Transmission media; Transmission errors; Frequency and period; RZ coding and choosing a line code; TDM speed, and baud in Manchester code.
+
+**Exam weight:** 16 questions in 9 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -164,6 +166,18 @@ f = 1/T. Example: A period of 20 ms: f = 1/0.02 = **50 Hz** = 0.05 kHz.
 **PCM in full:** low-pass filter → sample → quantise → encode.
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q110, Q112, Q118.
+
+## TDM speed, and baud in Manchester code
+
+**Worked example.** Four channels of 50 kbps, joined by time division: output 200 kbps. If each slot holds 2 bits from each channel, a frame has 8 bits, and 25,000 frames pass each second.
+
+**Manchester:** two signal pieces for each bit, so bit rate = **half** the baud rate.
+
+**Used with light:** wavelength division. **Digital:** time division. **Analogue:** frequency division.
+
+**Real throughput** = frames per second × bits per frame. Example: 6000 frames a minute of 5000 bits: 500,000 bps.
+
+**Asked in:** [December 2023](../../previous-papers/questions-by-lesson.md) Q33; [November 2021](../../previous-papers/questions-by-lesson.md) Q94, Q98; [December 2019](../../previous-papers/questions-by-lesson.md) Q56.
 
 ## Previous-year questions on this lesson
 

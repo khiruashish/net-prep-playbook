@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Class, object and instantiation; Inheritance, with a picture; Abstract classes and interfaces; Polymorphism: two kinds; Association, aggregation and composition; Java points that papers like; == and equals() in Java.
 
+**Exam weight:** 9 questions in 5 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 **Object-oriented programming** builds a program from **objects**. An object has data and actions. A **class** is the plan, and an object is the thing made from it. "Car" is a class; your own car is an object.

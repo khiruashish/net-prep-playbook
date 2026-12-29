@@ -4,7 +4,9 @@
 
 *Groups of things and links between them: equivalence relations, partial order, lattices*
 
-**In this lesson:** the basics; Set operations and their laws; How to show a relation: matrix and graph; Closures; Equivalence classes; Partial order, Hasse diagram and lattice; Laws of set algebra; Functions: one-one, onto, inverse and composition; Boolean product of matrices; Testing relations quickly; Relations given as lists: which properties?; Power sets inside power sets.
+**In this lesson:** the basics; Set operations and their laws; How to show a relation: matrix and graph; Closures; Equivalence classes; Partial order, Hasse diagram and lattice; Laws of set algebra; Functions: one-one, onto, inverse and composition; Boolean product of matrices; Testing relations quickly; Relations given as lists: which properties?; Power sets inside power sets; Joining two relations, and counting relations; Member or subset? And dictionary order.
+
+**Exam weight:** 29 questions in 16 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -206,6 +208,40 @@ The power set of n items has 2ⁿ members. Count the **top-level** items only.
 **Worked example.** P(∅) = {∅} has 1. P(P(∅)) has 2. P(P(P(∅))) has 4.
 
 **Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q62.
+
+## Joining two relations, and counting relations
+
+**Composition:** go from a to b with the first relation, then from b to c with the second.
+
+**Worked example.** First {(1, 2), (3, 4)}, then {(2, 5), (4, 1)}: the result is {(1, 5), (3, 1)}. Books differ about which one the sign R ∘ S does first, so check the wording.
+
+**How many relations on n items?** There are n² possible pairs.
+
+| Kind | Number | For n = 3 |
+|---|---|---|
+| All | 2^(n²) | 512 |
+| Reflexive | 2^(n² − n) | 64 |
+| Symmetric | 2^(n(n + 1)/2) | 64 |
+
+**"Nearly equal" is not transitive.** Let x R y mean "x and y differ by less than 1". 0 R 0.7 and 0.7 R 1.4, but 0 and 1.4 differ too much. It is reflexive and symmetric only.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q64; [December 2019](../../previous-papers/questions-by-lesson.md) Q8; [September 2022](../../previous-papers/questions-by-lesson.md) Q74.
+
+## Member or subset? And dictionary order
+
+**∈** means "is one of the items". **⊆** means "all its items are in".
+
+| Statement | True? |
+|---|---|
+| ∅ ∈ {∅} | Yes |
+| ∅ ⊆ {0} | Yes |
+| ∅ ∈ {0} | No |
+| {∅} ∈ {∅} | No |
+| {∅} ⊂ {∅, {∅}} | Yes |
+
+**Lexicographic (dictionary) order:** compare from the left; a shorter word that is the start of a longer one comes first. Example: 0 &lt; 00 &lt; 01 &lt; 010 &lt; 1.
+
+**Asked in:** [November 2020](../../previous-papers/questions-by-lesson.md) Q74; [December 2024](../../previous-papers/questions-by-lesson.md) Q89; [December 2023](../../previous-papers/questions-by-lesson.md) Q66.
 
 ## Previous-year questions on this lesson
 

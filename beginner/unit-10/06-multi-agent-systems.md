@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Agents, objects and expert systems; Generic structure of a multi-agent system; Agent communication; Contract net, worked; Semantic web and sharing knowledge; Agent development tools; Bargaining and game theory, worked; Agents in a multi-agent system, in exam words.
 
+**Exam weight:** 2 questions in 2 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 A **multi-agent system** has several agents that each decide for themselves and work, or compete, in one place. Examples: delivery robots in a warehouse, or buyers and sellers in an online auction.

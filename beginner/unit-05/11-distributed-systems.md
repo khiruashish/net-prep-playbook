@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Network OS and distributed OS compared; Network and communication structure; Robustness; Design issues; Clocks and ordering, worked; Distributed file systems; Three words about growth and failure.
 
+**Exam weight:** 2 questions in 2 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 A **distributed system** is many computers that work together and look like one. Web search and online banking are examples.

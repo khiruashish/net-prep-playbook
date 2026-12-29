@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Access matrix, worked; Taking rights back; Program, system and network threats; Passwords and user authentication; Cryptography and defences; Virtual machines in detail.
 
+**Exam weight:** 1 questions in 1 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 **Protection** controls what each user or program may do inside the system. **Security** defends it from attackers. The goals are **CIA: confidentiality** (no secrets leak), **integrity** (no wrong changes) and **availability** (it works when needed).

@@ -4,7 +4,9 @@
 
 *Working with human language: grammar, parsing, meaning*
 
-**In this lesson:** the basics; Steps of understanding a sentence; Grammar and parse tree, worked; Parsing techniques; Semantic analysis; Pragmatics and discourse; Language models, worked; Order of the language pipeline.
+**In this lesson:** the basics; Steps of understanding a sentence; Grammar and parse tree, worked; Parsing techniques; Semantic analysis; Pragmatics and discourse; Language models, worked; Order of the language pipeline; FASTUS: pulling facts out of text.
+
+**Exam weight:** 6 questions in 4 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -112,6 +114,18 @@ If a pair never appeared, its chance would be 0 and spoil everything. **Laplace 
 Morphology (word parts) → syntax (structure) → semantics (meaning) → pragmatics (intention). **CYK** parses with a table for every part of the sentence.
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q127; June 2023 Q54 (from an unofficial copy).
+
+## FASTUS: pulling facts out of text
+
+FASTUS reads news with a **chain of finite automata**:
+
+1. Tokenise (cut into words).
+2. Complex words, such as "set up" or "New Delhi".
+3. Basic groups: noun groups and verb groups.
+4. Complex phrases.
+5. Merge structures that speak about the same event.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q126.
 
 ---
 

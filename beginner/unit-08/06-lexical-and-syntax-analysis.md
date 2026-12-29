@@ -4,7 +4,9 @@
 
 *A compiler reads words, then grammar: tokens, top-down LL, bottom-up LR parsing*
 
-**In this lesson:** the basics; Associativity and precedence; Grammar transformations, worked; FIRST and FOLLOW, worked; Building and using an LL(1) table; Bottom-up: shift and reduce, worked; LR items and conflicts; Operator precedence and error recovery; What each compiler part produces; FIRST, FOLLOW and table counting, worked.
+**In this lesson:** the basics; Associativity and precedence; Grammar transformations, worked; FIRST and FOLLOW, worked; Building and using an LL(1) table; Bottom-up: shift and reduce, worked; LR items and conflicts; Operator precedence and error recovery; What each compiler part produces; FIRST, FOLLOW and table counting, worked; Finding handles.
+
+**Exam weight:** 30 questions in 15 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -167,6 +169,18 @@ Row B has 3 filled boxes and D has 2. No box has two rules, so it is **LL(1)**.
 **What goes into each phase?** Characters → lexical; tokens → syntax; syntax tree → semantic; intermediate code → code generator. **Shift-reduce parser parts:** stack, input buffer, parsing table.
 
 **Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q147, Q148; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q107; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q101; June 2019 Q27 (from an unofficial copy); June 2023 Q77 (from an unofficial copy).
+
+## Finding handles
+
+A **handle** is the piece to be reduced next in bottom-up parsing.
+
+**Worked example.** E → E + n ∣ n, word n + n: reduce **n** to E; then E + n is the handle; reduce it to E. The handles are n, then E + n.
+
+**An LR parser** reads from left to right and builds a rightmost derivation backwards. The item for an ε-rule A → ε is A → • : only one.
+
+**yacc** makes **LALR(1)** parsers. **Weak to strong:** LR(0), SLR(1), LALR(1), LR(1).
+
+**Asked in:** [December 2023](../../previous-papers/questions-by-lesson.md) Q24; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q31; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q31; [December 2024](../../previous-papers/questions-by-lesson.md) Q74; [June 2025](../../previous-papers/questions-by-lesson.md) Q88.
 
 ## Previous-year questions on this lesson
 

@@ -4,7 +4,9 @@
 
 *Writing down what the user needs: functional, non-functional, use cases, data-flow diagrams, SRS*
 
-**In this lesson:** the basics; Functional and non-functional, with an example; Collecting requirements; Writing a use case; Analysis models; The SRS document and its review; Ethnography.
+**In this lesson:** the basics; Functional and non-functional, with an example; Collecting requirements; Writing a use case; Analysis models; The SRS document and its review; Ethnography; Jackson's three kinds of statements; good SRS words.
+
+**Exam weight:** 14 questions in 9 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -103,6 +105,22 @@ A **traceability matrix** links each need to its design, code and test, so nothi
 In **ethnography** an analyst joins the workplace and watches people for some time. It shows what they **really** do, including habits nobody mentions. It is weak for finding completely new features. The **SRS** then records both functional and non-functional needs.
 
 **Asked in:** June 2023 Q63 (from an unofficial copy); [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q101.
+
+## Jackson's three kinds of statements; good SRS words
+
+Michael Jackson says a description of needs contains **designations** (what our words point to in the real world), **definitions** (new words made from them) and **refutable assertions** (claims that could turn out false).
+
+| SRS quality | Meaning |
+|---|---|
+| Correct | Says what the customer really needs |
+| Unambiguous | Only one meaning |
+| Consistent | No two parts disagree |
+| Verifiable | Can be checked at a sensible cost |
+| Traceable | Each need has a source and a number |
+
+**Traceability tables:** features, source, dependency, subsystem, interface.
+
+**Asked in:** [December 2024](../../previous-papers/questions-by-lesson.md) Q6, Q57; [November 2021](../../previous-papers/questions-by-lesson.md) Q14; [September 2022](../../previous-papers/questions-by-lesson.md) Q26; [December 2018](../../previous-papers/questions-by-lesson.md) Q52.
 
 ---
 

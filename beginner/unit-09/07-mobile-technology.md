@@ -4,7 +4,9 @@
 
 *GSM, CDMA, handoff, mobile IP, SMS, wireless ad hoc networks*
 
-**In this lesson:** the basics; Cellular ideas, worked; GSM architecture; CDMA and soft handoff; GPRS and SMS; Mobile computing, middleware and gateways; Mobile IP, step by step; Communication satellites; Ad hoc networks and geolocation; Mobile generations.
+**In this lesson:** the basics; Cellular ideas, worked; GSM architecture; CDMA and soft handoff; GPRS and SMS; Mobile computing, middleware and gateways; Mobile IP, step by step; Communication satellites; Ad hoc networks and geolocation; Mobile generations; Wireless numbers, MANET and satellites.
+
+**Exam weight:** 10 questions in 9 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -123,6 +125,23 @@ GSM voice holds a line for the whole call. **GPRS** (2.5G) adds packets: always 
 | 5G | NR | Over IP | Millimetre waves, very low delay |
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q44; [December 2016](../../previous-papers/december-2016-paper-2.md) Q48, Q49.
+
+## Wireless numbers, MANET and satellites
+
+| Standard | Network |
+|---|---|
+| IEEE 802.3 | Ethernet |
+| IEEE 802.11 | Wi-Fi |
+| IEEE 802.15 | Bluetooth, small personal nets |
+| IEEE 802.16 | WiMAX |
+
+**MANET (mobile ad hoc network):** devices move, organise themselves and pass on packets for each other. There is **no** fixed base and no centre. **AODV** finds a route only when needed.
+
+**Iridium:** 66 satellites in low orbit, phone service everywhere.
+
+**Piconet:** one master, up to 7 active slaves.
+
+**Asked in:** [December 2024](../../previous-papers/questions-by-lesson.md) Q4; [June 2025](../../previous-papers/questions-by-lesson.md) Q3; [November 2021](../../previous-papers/questions-by-lesson.md) Q92; [December 2019](../../previous-papers/questions-by-lesson.md) Q55.
 
 ## Previous-year questions on this lesson
 

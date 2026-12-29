@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; A complete assembly program with a loop; How a two-pass assembler works; Subroutines; Input-output programming; Control memory and address sequencing; Horizontal and vertical microinstructions, worked; The 8085 microprocessor in brief; Shift, rotate and carry, worked; Blocks of a microprogrammed control unit; Rewriting the slow part in assembly, worked.
 
+**Exam weight:** 24 questions in 14 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 **Machine language** is only 0s and 1s. **Assembly language** replaces those with short words, such as ADD, LDA (load) and STA (store). A program called an **assembler** changes it back to machine code.

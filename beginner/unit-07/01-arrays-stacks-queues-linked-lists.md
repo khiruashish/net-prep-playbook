@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Arrays and address calculation, worked; Sparse matrix; Stack uses, worked; Queues, circular queues and deques; Linked lists: insert and delete; Priority queues; Restricted deques and pushing through a stack and queue; XOR linked list.
 
+**Exam weight:** 17 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 A **data structure** is a way of arranging data so that it is easy to use.

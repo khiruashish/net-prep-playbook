@@ -4,7 +4,9 @@
 
 *Framing, error control, flow control, medium access, routing, congestion control*
 
-**In this lesson:** the basics; Framing; Error detection: parity, checksum and CRC; Flow and error control: three ARQ methods; Sliding window, with a picture; HDLC; Random access: ALOHA and CSMA; Controlled access and channelisation; Routing algorithms, worked; Congestion control; How many stations succeed? ALOHA, worked; What a CRC can catch; CDMA with Walsh codes; Wi-Fi waiting times and hidden nodes.
+**In this lesson:** the basics; Framing; Error detection: parity, checksum and CRC; Flow and error control: three ARQ methods; Sliding window, with a picture; HDLC; Random access: ALOHA and CSMA; Controlled access and channelisation; Routing algorithms, worked; Congestion control; How many stations succeed? ALOHA, worked; What a CRC can catch; CDMA with Walsh codes; Wi-Fi waiting times and hidden nodes; Choke packets, code distance and CRC facts.
+
+**Exam weight:** 41 questions in 17 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -210,6 +212,24 @@ Wi-Fi gives priority by **how long you wait** after the channel is free. A short
 **Frame size from cable:** = 2 km, 2 × 10⁸ m/s, 10 Mbps: round trip 20 µs → 200 bits.
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q111, Q114, Q117; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q67; June 2023 Q83 (from an unofficial copy).
+
+## Choke packets, code distance and CRC facts
+
+**Choke packet:** a crowded router sends a message **back to the source**: slow down. **Backpressure:** each router slows the one before it. **Explicit signal:** a bit set in ordinary packets.
+
+**Distance:** to **detect** s errors you need distance s + 1; to **correct** t errors, 2t + 1.
+
+**Worked example.** Allowed words 000000, 000111, 111000, 111111: distance 3. If 000110 arrives, the nearest is **000111**.
+
+**CRC:** if x + 1 divides the generator, every odd number of wrong bits is found.
+
+**Controlled access:** reservation, polling, token passing. **Channelisation:** FDMA, TDMA, CDMA. **Random:** ALOHA, CSMA.
+
+CDMA uses **Walsh codes**.
+
+**Bandwidth-delay product** = bits that fit in the pipe. Example: 2 Mbps × 20 ms = 40,000 bits.
+
+**Asked in:** [June 2025](../../previous-papers/questions-by-lesson.md) Q24, Q38, Q39; [November 2020](../../previous-papers/questions-by-lesson.md) Q31; [November 2021](../../previous-papers/questions-by-lesson.md) Q100; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q36; [December 2024](../../previous-papers/questions-by-lesson.md) Q3.
 
 ## Previous-year questions on this lesson
 

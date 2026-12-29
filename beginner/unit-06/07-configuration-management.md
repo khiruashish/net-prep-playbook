@@ -4,7 +4,9 @@
 
 *Tracking every change: versions, change control, audits, maintenance*
 
-**In this lesson:** the basics; Change control, step by step; Version control in practice; Software reuse; Maintenance and Lehman's laws; Re-engineering and reverse engineering; Version, release and variant.
+**In this lesson:** the basics; Change control, step by step; Version control in practice; Software reuse; Maintenance and Lehman's laws; Re-engineering and reverse engineering; Version, release and variant; Software maturity index.
+
+**Exam weight:** 18 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -99,6 +101,16 @@ Choose it when the software still matters to the business but is hard to change.
 **Refactoring** changes the structure, not the behaviour. It improves design and helps to find bugs. **Re-engineering** makes an old system easier to maintain.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q45; [July 2018](../../previous-papers/july-2018-paper-2.md) Q13, Q18, Q20; [November 2017](../../previous-papers/november-2017-paper-2.md) Q42.
+
+## Software maturity index
+
+SMI = (M − (added + changed + deleted))/M, where M is the number of modules in the **present** release.
+
+**Worked example.** Present release 500 modules: 20 added, 40 changed, 10 deleted: (500 − 70)/500 = **0.86**. When it comes near 1, the product is becoming stable.
+
+**What belongs in version control?** Source, documents, build files, tests. **Not** output files that can be made again.
+
+**Asked in:** [December 2018](../../previous-papers/questions-by-lesson.md) Q57; [November 2021](../../previous-papers/questions-by-lesson.md) Q16.
 
 ## Previous-year questions on this lesson
 

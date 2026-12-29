@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Data objects, variables and constants; Scalar types and how they are stored; Composite types; Type equivalence, conversion and coercion; Scope: static and dynamic, worked; Parameter passing, worked; Strong, weak, static and dynamic typing; Implicit conversion order.
 
+**Exam weight:** 4 questions in 4 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 A **data type** tells the computer what kind of value something is and what you can do with it.

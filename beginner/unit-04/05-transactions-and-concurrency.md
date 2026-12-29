@@ -4,7 +4,9 @@
 
 *Many users at once without mistakes: ACID, serializability, locks, recovery*
 
-**In this lesson:** the basics; Transaction states; Schedules: view and conflict serialisable; Recoverable, cascadeless and strict; Locking in detail; Timestamp, optimistic and multiversion methods; Recovery with logs, worked; Isolation levels and security; The phantom problem and predicate locks; Drawing the precedence graph, worked; Intention locks.
+**In this lesson:** the basics; Transaction states; Schedules: view and conflict serialisable; Recoverable, cascadeless and strict; Locking in detail; Timestamp, optimistic and multiversion methods; Recovery with logs, worked; Isolation levels and security; The phantom problem and predicate locks; Drawing the precedence graph, worked; Intention locks; The phantom, and Thomas's write rule.
+
+**Exam weight:** 22 questions in 15 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -155,6 +157,16 @@ Lock from the top down (table, page, row) and release from the bottom up.
 **Wait-for graph** finds deadlocks; **precedence graph** tests serialisability.
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q72, Q75; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q91; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q82.
+
+## The phantom, and Thomas's write rule
+
+**Phantom:** you count the rows with "city = Pune", another transaction **inserts** one, and your second count is different. Locking the rows you saw does not help, because the new row was not there. Lock the index range.
+
+**Timestamp ordering:** never a deadlock, because nobody waits. **Thomas's rule:** an old write that a newer write has already replaced is skipped. This allows some schedules that are not conflict serialisable.
+
+**Conservative 2PL** takes all locks at the start: no deadlock. **Strict 2PL** keeps write locks to the end.
+
+**Asked in:** [December 2024](../../previous-papers/questions-by-lesson.md) Q25; [September 2022](../../previous-papers/questions-by-lesson.md) Q88; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q69; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q91.
 
 ## Previous-year questions on this lesson
 

@@ -4,7 +4,9 @@
 
 *Keeping messages private: attacks, encryption, RSA, digital signatures, firewalls*
 
-**In this lesson:** the basics; Goals and kinds of attack; Malware; Old ciphers and steganography; Secret-key algorithms: DES and AES; Public-key algorithms: RSA and Diffie-Hellman; Hash functions and digital signatures; VPN, IPsec and TLS; Firewalls; Block ciphers at a glance; Caesar and columnar transposition, worked; Challenge and response; Speed of the two kinds of keys; IP spoofing.
+**In this lesson:** the basics; Goals and kinds of attack; Malware; Old ciphers and steganography; Secret-key algorithms: DES and AES; Public-key algorithms: RSA and Diffie-Hellman; Hash functions and digital signatures; VPN, IPsec and TLS; Firewalls; Block ciphers at a glance; Caesar and columnar transposition, worked; Challenge and response; Speed of the two kinds of keys; IP spoofing; Inside one DES round; key lengths; cipher kinds.
+
+**Exam weight:** 27 questions in 13 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -171,6 +173,25 @@ To prove that you know a secret without sending it: the **verifier** sends a fre
 **Signing:** signature = Mᵈ mod n with **my** private key; anyone checks with e. Example: p = 3, q = 11, e = 3, d = 7. Sign 2: 2⁷ mod 33 = 29. Check: 29³ mod 33 = 2.
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q113; June 2019 Q59, Q97, Q99 (from an unofficial copy).
+
+## Inside one DES round; key lengths; cipher kinds
+
+**The DES function:** widen 32 bits to 48 (expansion) → XOR with the round key → S-boxes (48 to 32) → straight permutation.
+
+| Method | Key in bits |
+|---|---|
+| DES | 56 |
+| Triple DES | 112 or 168 |
+| AES | 128, 192, 256 |
+| IDEA | 128 |
+| Blowfish | 32 to 448 |
+| RSA | 1024 and more (2048 today) |
+
+**Monoalphabetic:** a letter always becomes the same letter. **Polyalphabetic:** it changes with the position. **Stream cipher:** bit by bit. **CFB mode** turns a block cipher into a self-synchronising stream cipher.
+
+**Secret keys for everyone:** n people need n(n − 1)/2. Example: 8 people: 28.
+
+**Asked in:** [December 2019](../../previous-papers/questions-by-lesson.md) Q90; [December 2018](../../previous-papers/questions-by-lesson.md) Q61, Q90; [December 2023](../../previous-papers/questions-by-lesson.md) Q74; [September 2022](../../previous-papers/questions-by-lesson.md) Q45, Q82.
 
 ## Previous-year questions on this lesson
 

@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; The halting problem as a story; Proving a problem undecidable by reduction; Post correspondence problem, worked; What is decidable? A table; Measuring complexity: tractable and intractable.
 
+**Exam weight:** 12 questions in 7 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 Some questions can never be answered by any program for all inputs. They are **undecidable**.

@@ -4,7 +4,9 @@
 
 *Renting computers over the internet (SaaS, PaaS, IaaS), and everyday objects that send data*
 
-**In this lesson:** the basics; IaaS, PaaS and SaaS: who manages what; Public, private, community and hybrid cloud; Virtual servers and virtualisation types; Cloud storage and databases; Resource management and SLA; IoT: layers, devices and protocols; What makes virtual servers possible?.
+**In this lesson:** the basics; IaaS, PaaS and SaaS: who manages what; Public, private, community and hybrid cloud; Virtual servers and virtualisation types; Cloud storage and databases; Resource management and SLA; IoT: layers, devices and protocols; What makes virtual servers possible?; Service agreement and virtual machines, in order.
+
+**Exam weight:** 7 questions in 7 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -119,6 +121,14 @@ A **sensor** measures; an **actuator** acts. **RFID** tags identify things witho
 The **hypervisor**. A load balancer only shares requests; a firewall only filters; DNS only finds addresses.
 
 **Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q135.
+
+## Service agreement and virtual machines, in order
+
+**SLA (service level agreement):** the promise about uptime, speed and help. It is a matter of **trust** between customer and provider.
+
+**Order:** put a hypervisor on the server → create virtual machines → give them CPU and memory → run separate work on them.
+
+**Asked in:** [December 2024](../../previous-papers/questions-by-lesson.md) Q68; [June 2025](../../previous-papers/questions-by-lesson.md) Q26.
 
 ## Previous-year questions on this lesson
 

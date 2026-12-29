@@ -4,7 +4,9 @@
 
 *How the database finds the fastest way to answer*
 
-**In this lesson:** the basics; Steps of query processing; Heuristic optimisation, worked; Cost of selections and joins; External sorting; Indexes: dense, sparse and multilevel; Clustered and unclustered index cost.
+**In this lesson:** the basics; Steps of query processing; Heuristic optimisation, worked; Cost of selections and joins; External sorting; Indexes: dense, sparse and multilevel; Clustered and unclustered index cost; How many pointers fit in one index block?.
+
+**Exam weight:** 7 questions in 6 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -96,6 +98,18 @@ In a **clustered** index the rows lie in the same order as the index, so a range
 **Index facts:** it is separate from the data file, can be made and dropped at any time, can enforce a unique key, speeds up reading and slows down writing.
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q77; June 2023 Q16 (from an unofficial copy).
+
+## How many pointers fit in one index block?
+
+**Worked example.** Block 1024 bytes, key 12, block pointer 8. A node with P pointers has P − 1 keys: 8P + 12(P − 1) ≤ 1024, so 20P ≤ 1036 and P = **51**.
+
+**B+ tree leaf:** it holds pairs (key, record pointer) and one pointer to the next leaf. Example: Key 12, record pointer 8, next 8: 20 × n + 8 ≤ 1024: n = 50.
+
+**Kinds of index:** primary (ordering key field), clustering (ordering **non-key** field), secondary (field that does not order the file).
+
+**Binary search** in a sorted file of B blocks: log₂ B block reads.
+
+**Asked in:** [November 2021](../../previous-papers/questions-by-lesson.md) Q48, Q63, Q66; [December 2019](../../previous-papers/questions-by-lesson.md) Q38; [December 2018](../../previous-papers/questions-by-lesson.md) Q85.
 
 ---
 

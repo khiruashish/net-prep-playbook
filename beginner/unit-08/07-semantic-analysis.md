@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Annotated parse tree, worked; Inherited attributes, worked; Dependency graph and evaluation order; Type checking.
 
+**Exam weight:** 2 questions in 2 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 **Semantic analysis** checks **meaning**. "int x; x = "hello";" has correct grammar, but the types do not match.

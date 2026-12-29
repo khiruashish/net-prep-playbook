@@ -4,7 +4,9 @@
 
 *C with objects: constructors, overloading, templates, inheritance, virtual functions, exceptions*
 
-**In this lesson:** the basics; A small C++ class, line by line; Order of constructors and destructors; Virtual functions and abstract classes; Overloading rules; Templates and the STL; Exceptions; Streams, files and multifile programs; Facts about C++ often asked; Which swap works?; Constructor facts, and copy constructors.
+**In this lesson:** the basics; A small C++ class, line by line; Order of constructors and destructors; Virtual functions and abstract classes; Overloading rules; Templates and the STL; Exceptions; Streams, files and multifile programs; Facts about C++ often asked; Which swap works?; Constructor facts, and copy constructors; File modes, protected inheritance and explicit.
+
+**Exam weight:** 26 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -154,6 +156,33 @@ void s4(int *a, int *b) { int *t = a; a = b; b = t; }    // no: swaps copied poi
 **With a virtual destructor,** deleting a child through a parent pointer prints: parent constructor, child constructor, child destructor, parent destructor.
 
 **Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q80; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q62, Q64, Q67; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q72, Q73.
+
+## File modes, protected inheritance and explicit
+
+| Mode | Meaning |
+|---|---|
+| ios::in, ios::out | Read, write |
+| ios::app | Always write at the end |
+| ios::ate | Go to the end on opening |
+| ios::trunc | Empty the file first |
+| ios::binary | Raw bytes |
+| ios::nocreate (old) | Fail if the file is missing |
+
+**Inheritance and access:**
+
+| In the base | public | protected | private inheritance |
+|---|---|---|---|
+| public | public | protected | private |
+| protected | protected | protected | private |
+| private | Hidden | Hidden | Hidden |
+
+So with protected inheritance, an **object** of the child cannot use the base class's public parts from outside.
+
+**explicit** before a constructor stops silent conversion. Write it only inside the class, not again at the outside definition.
+
+A **friend** can use private data, but is not a member.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q70; [December 2019](../../previous-papers/questions-by-lesson.md) Q15; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q11; [December 2023](../../previous-papers/questions-by-lesson.md) Q87.
 
 ## Previous-year questions on this lesson
 

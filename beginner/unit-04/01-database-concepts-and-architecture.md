@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Data models; Three-schema architecture, with an example; Database languages and interfaces; People who use a database; Centralised and client-server architecture; Phases of database design.
 
+**Exam weight:** 7 questions in 6 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 A **database** is an organised store of related facts, like a well-kept register. A **DBMS** is the software that manages it, such as Oracle or MySQL.

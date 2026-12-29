@@ -4,7 +4,9 @@
 
 *The steps of building software: waterfall, prototype, spiral, evolutionary, agile, web engineering*
 
-**In this lesson:** the basics; The generic process and umbrella activities; Prescriptive models compared; Component-based, aspect-oriented and formal methods; Agile values and principles; Agile methods compared; Project management: the four Ps; Web engineering; Cleanroom, spiral anchor points and why software declines; ERP and e-commerce models; Test-driven development, CI and FDD steps.
+**In this lesson:** the basics; The generic process and umbrella activities; Prescriptive models compared; Component-based, aspect-oriented and formal methods; Agile values and principles; Agile methods compared; Project management: the four Ps; Web engineering; Cleanroom, spiral anchor points and why software declines; ERP and e-commerce models; Test-driven development, CI and FDD steps; More process models by key phrase.
+
+**Exam weight:** 33 questions in 16 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -146,6 +148,22 @@ Older papers have a few questions on business systems.
 **Software product line:** a family of related products built from shared parts, such as phone models with one common base.
 
 **Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q100, Q103; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q97, Q120; June 2023 Q30 (from an unofficial copy); June 2019 Q2 (from an unofficial copy).
+
+## More process models by key phrase
+
+| Model | Key phrase |
+|---|---|
+| RAD | Very short cycle, built from parts, several teams at once |
+| Incremental | First delivery is the **core product** |
+| V-model | Each design step has a matching test |
+| Concurrent | Activities change **state** when events trigger them |
+| Reuse-oriented | Find parts → change the needs → design with reuse → join |
+| Fourth generation (4GT) | Describe **what** you want; a tool makes the code |
+| Cleanroom | Prove it correct, test with statistics |
+
+**Prototype, in order:** quick talk about needs → quick design → build → customer tries it → improve.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q140; [November 2021](../../previous-papers/questions-by-lesson.md) Q17; [September 2022](../../previous-papers/questions-by-lesson.md) Q25, Q42, Q68; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q81; [December 2023](../../previous-papers/questions-by-lesson.md) Q82, Q89; [December 2024](../../previous-papers/questions-by-lesson.md) Q1.
 
 ## Previous-year questions on this lesson
 

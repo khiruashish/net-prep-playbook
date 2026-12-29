@@ -4,7 +4,9 @@
 
 *How an instruction is stored, fetched and carried out: instruction codes, timing, interrupts*
 
-**In this lesson:** the basics; Stored program idea; Registers of the basic computer; Three kinds of instructions; Instruction cycle with timing; Interrupt cycle; Hardwired and microprogrammed control.
+**In this lesson:** the basics; Stored program idea; Registers of the basic computer; Three kinds of instructions; Instruction cycle with timing; Interrupt cycle; Hardwired and microprogrammed control; Skip instructions, and what happens at an interrupt.
+
+**Exam weight:** 13 questions in 10 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -99,6 +101,23 @@ Without interrupts the CPU would ask a slow keyboard "anything yet?" millions of
 | Speed | Faster | Slower |
 | To change it | Redesign the circuit | Change the stored bits |
 | Usual in | RISC | CISC |
+
+## Skip instructions, and what happens at an interrupt
+
+| Instruction | Skips the next one if |
+|---|---|
+| SPA | AC is positive |
+| SNA | AC is negative |
+| SZA | AC is zero |
+| SZE | E is zero |
+| ISZ | The memory word becomes 0 after adding 1 |
+| SKI | The input flag is on |
+
+**Interrupt, in order:** finish the present instruction → save PC and status → get the address of the service routine → run it → restore → go on.
+
+**Inside the routine:** save registers → find which flag is set → serve that device → restore registers → turn interrupts on → return.
+
+**Asked in:** [December 2023](../../previous-papers/questions-by-lesson.md) Q67; [December 2024](../../previous-papers/questions-by-lesson.md) Q60; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q132.
 
 ---
 

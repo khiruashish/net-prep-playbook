@@ -4,7 +4,9 @@
 
 *Helper programs: assemblers, macro processors, compilers, interpreters, linkers, loaders, debuggers*
 
-**In this lesson:** the basics; Machine, assembly and high-level languages; From source to running program; Compiler and interpreter compared; Linking and relocation, worked; Macros in detail; Loaders and debuggers; Lex, YACC and what the linker does; Matching the system programs.
+**In this lesson:** the basics; Machine, assembly and high-level languages; From source to running program; Compiler and interpreter compared; Linking and relocation, worked; Macros in detail; Loaders and debuggers; Lex, YACC and what the linker does; Matching the system programs; Load-and-go assembler.
+
+**Exam weight:** 5 questions in 4 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -124,6 +126,12 @@ A **debugger** lets you stop at a breakpoint, run one step, look at variables an
 | Cross compiler | Runs on machine A, makes code for machine B |
 
 **Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q96; June 2023 Q79 (from an unofficial copy).
+
+## Load-and-go assembler
+
+It writes the machine code **straight into memory** and starts it. No object file is made, so it is quick for small student programs, but the program must be assembled again every time.
+
+**Asked in:** [September 2022](../../previous-papers/questions-by-lesson.md) Q97.
 
 ## Previous-year questions on this lesson
 

@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Lower bounds and comparison trees; P, NP, NP-hard and NP-complete, with a picture; Reducibility, worked; SAT versions, and the circle of reductions; What NP does and does not say.
 
+**Exam weight:** 8 questions in 8 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 Some problems can be solved quickly. For others nobody knows a quick way. **Complexity theory** sorts them.

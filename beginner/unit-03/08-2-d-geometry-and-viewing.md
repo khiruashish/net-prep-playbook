@@ -4,7 +4,9 @@
 
 *Move, turn and resize shapes with matrices; window to viewport; clipping lines and polygons*
 
-**In this lesson:** the basics; Transformation matrices; Reflection and shear; Composite transformations, worked; The viewing pipeline; Line clipping, worked (Cohen-Sutherland); Polygon clipping, worked (Sutherland-Hodgman); Recognising a transformation from its matrix; Pivot point, fixed point and mirror line.
+**In this lesson:** the basics; Transformation matrices; Reflection and shear; Composite transformations, worked; The viewing pipeline; Line clipping, worked (Cohen-Sutherland); Polygon clipping, worked (Sutherland-Hodgman); Recognising a transformation from its matrix; Pivot point, fixed point and mirror line; Scaling around a point; how many corners after clipping?.
+
+**Exam weight:** 20 questions in 13 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -150,6 +152,20 @@ The **determinant** of the 2 × 2 part is the factor for area: a scale of 2 and 
 **3-D window to viewport, worked:** window from (0, 0, 0) to (4, 5, 2), viewport from (1, 1, 1) to (9, 11, 5). Scale: 8/4 = 2, 10/5 = 2, 4/2 = 2. Shift: 1 − 2 × 0 = 1 on each axis. So x′ = 2x + 1, y′ = 2y + 1, z′ = 2z + 1.
 
 **Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q76, Q82; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q61; June 2019 Q4 (from an unofficial copy).
+
+## Scaling around a point; how many corners after clipping?
+
+**Keep one corner fixed:** new = fixed + s × (old − fixed).
+
+**Worked example.** Double the triangle (0, 0), (2, 0), (4, 6), keeping (4, 6) fixed: (0, 0) → (4 − 8, 6 − 12) = (−4, −6); (2, 0) → (0, −6).
+
+**Clipping a triangle by a rectangle:** each of the 4 edges can add one corner, so at most 3 + 4 = **7** corners.
+
+**2-D viewing, in order:** build the scene in world coordinates → convert to viewing coordinates → normalise the window → map to the device.
+
+**Same shape, new width:** = 1200 × 900 made 800 wide: 900 × 800/1200 = 600 high.
+
+**Asked in:** [December 2023](../../previous-papers/questions-by-lesson.md) Q9; [November 2021](../../previous-papers/questions-by-lesson.md) Q10; [December 2024](../../previous-papers/questions-by-lesson.md) Q21; [December 2019](../../previous-papers/questions-by-lesson.md) Q17, Q19.
 
 ## Previous-year questions on this lesson
 

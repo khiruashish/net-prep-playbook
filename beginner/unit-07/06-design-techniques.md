@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Divide and conquer, more examples; Greedy: activity selection and job sequencing; Dynamic programming: LCS, worked; Dynamic programming: 0/1 knapsack, worked; Dynamic programming: matrix chain, worked; Backtracking: N queens; Branch and bound; Which method is which paradigm?; Steps and limits of the methods.
 
+**Exam weight:** 24 questions in 12 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 These are general ways to attack a problem.

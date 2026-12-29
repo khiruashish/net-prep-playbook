@@ -4,7 +4,9 @@
 
 *Small fast memory near, big slow memory far: cache mapping, virtual memory, associative memory*
 
-**In this lesson:** the basics; Main memory and memory chips; Auxiliary memory; Associative memory; Cache mapping, all three worked; Misses, replacement and writing; Virtual memory and memory management hardware; Ways to state memory performance; Ordering the storage hierarchy.
+**In this lesson:** the basics; Main memory and memory chips; Auxiliary memory; Associative memory; Cache mapping, all three worked; Misses, replacement and writing; Virtual memory and memory management hardware; Ways to state memory performance; Ordering the storage hierarchy; Tag, line and word bits, worked.
+
+**Exam weight:** 29 questions in 14 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -116,6 +118,18 @@ Access time, size and cheapness all **grow** downwards.
 **Two ways to read a hit-ratio question:** if the memory time is given as the time for a **miss in total**, average = h × Tc + (1 − h) × Tmiss.
 
 **Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q66, Q74; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q95; June 2023 Q32 (from an unofficial copy).
+
+## Tag, line and word bits, worked
+
+**Worked example.** Byte-addressed memory of 2¹⁵ bytes, blocks of 16 bytes, direct-mapped cache with 64 lines.
+
+1. Word: 16 = 2⁴: **4** bits.
+2. Line: 64 = 2⁶: **6** bits.
+3. Tag: 15 − 6 − 4 = **5** bits.
+
+**Dirty bit:** the page or block was changed after loading, so it must be written back. **Mapping:** the way main memory blocks are placed in the cache.
+
+**Asked in:** [November 2020](../../previous-papers/questions-by-lesson.md) Q5; [December 2018](../../previous-papers/questions-by-lesson.md) Q71; [June 2025](../../previous-papers/questions-by-lesson.md) Q6; [September 2022](../../previous-papers/questions-by-lesson.md) Q9.
 
 ## Previous-year questions on this lesson
 

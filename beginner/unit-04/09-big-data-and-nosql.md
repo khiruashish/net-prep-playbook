@@ -4,7 +4,9 @@
 
 *Data too large for ordinary databases: Hadoop, MapReduce, CAP, key-value, document and graph stores*
 
-**In this lesson:** the basics; Characteristics and types of big data; HDFS in detail; MapReduce, worked; NoSQL types with examples; Querying, indexing and scaling NoSQL; CAP theorem with an example; Tools around Hadoop.
+**In this lesson:** the basics; Characteristics and types of big data; HDFS in detail; MapReduce, worked; NoSQL types with examples; Querying, indexing and scaling NoSQL; CAP theorem with an example; Tools around Hadoop; More names to match.
+
+**Exam weight:** 8 questions in 7 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -126,6 +128,22 @@ Two machines hold copies of your balance, and the link between them breaks. A wi
 **Order in MapReduce:** split the input → map → shuffle and sort → reduce. **HDFS** has a master (NameNode, metadata) and workers (DataNodes, blocks).
 
 **Asked in:** June 2019 Q48 (from an unofficial copy); [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q74, Q76.
+
+## More names to match
+
+| Name | What it is |
+|---|---|
+| Kafka | Message stream system, began at LinkedIn |
+| Hive | Began at Facebook |
+| Pig (language: Pig Latin) | Began at Yahoo |
+| Memcached, Redis | Key-value stores |
+| MongoDB, CouchDB | Document stores |
+| Cassandra, HBase | Column stores |
+| Neo4j, InfiniteGraph | Graph stores |
+
+**Veracity** = can we trust the data? **Hadoop roles:** NameNode is the master, DataNodes are workers.
+
+**Asked in:** [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q69; [September 2022](../../previous-papers/questions-by-lesson.md) Q75; [December 2024](../../previous-papers/questions-by-lesson.md) Q61; [November 2020](../../previous-papers/questions-by-lesson.md) Q13.
 
 ---
 

@@ -4,7 +4,9 @@
 
 *Drawing on a screen dot by dot: raster and random scan, line, circle and ellipse drawing, filling*
 
-**In this lesson:** the basics; Display devices and monitors; Input devices; DDA and Bresenham, step by step; Midpoint circle, step by step; Filling shapes; Refresh rate, aspect ratio and memory; Side effects of scan conversion; Segments and GKS; Aspect ratio, bitmap and pixmap.
+**In this lesson:** the basics; Display devices and monitors; Input devices; DDA and Bresenham, step by step; Midpoint circle, step by step; Filling shapes; Refresh rate, aspect ratio and memory; Side effects of scan conversion; Segments and GKS; Aspect ratio, bitmap and pixmap; Colour and screen words.
+
+**Exam weight:** 20 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -130,6 +132,16 @@ A **segment** is a named group of drawing commands. You can move, turn, resize, 
 **Aspect ratio** = pixel columns ÷ scan lines, such as 1920/1080 = 16:9. **Bitmap:** 1 bit for each pixel (black and white). **Pixmap:** several bits for each pixel. **Depth:** bits for each pixel.
 
 **Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q83; June 2019 Q81 (from an unofficial copy).
+
+## Colour and screen words
+
+- **Hue:** the colour itself (its main **wavelength**). **Saturation:** how pure. **Brightness:** how strong.
+- **Fluorescence:** light while the beam hits the phosphor. **Phosphorescence:** light afterwards. **Persistence:** how long it glows.
+- **Side effects of drawing with dots:** staircase lines (jaggies), slanted lines that look fainter, uneven gaps (picket fence). **Anti-aliasing** softens them.
+
+**Worked example.** A 12-megapixel picture with 24-bit colour needs 12 × 3 = 36 MB; black and white at 1 bit needs 1.5 MB.
+
+**Asked in:** [December 2023](../../previous-papers/questions-by-lesson.md) Q12; [December 2024](../../previous-papers/questions-by-lesson.md) Q51, Q80; [November 2021](../../previous-papers/questions-by-lesson.md) Q6.
 
 ## Previous-year questions on this lesson
 

@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Register transfer language; Common bus with multiplexers and three-state buffers; Arithmetic micro-operations; Logic micro-operations and their uses; Shift micro-operations, worked.
 
+**Exam weight:** 2 questions in 2 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 A **register** is a tiny, very fast box inside the processor that holds one number. A **microoperation** is one small step done on registers in one clock tick.

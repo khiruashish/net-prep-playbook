@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Object and object-relational databases; Temporal data, worked; Multimedia and spatial data; Deductive databases and Datalog; XML and internet databases; Mobile and genome databases; Distributed databases in detail.
 
+**Exam weight:** 0 questions in 0 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 Some data does not fit simple tables. These models extend the database.

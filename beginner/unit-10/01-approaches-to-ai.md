@@ -4,7 +4,9 @@
 
 *What it means for a machine to be intelligent: Turing test, agents*
 
-**In this lesson:** the basics; A short history; The Turing test in detail; The rational agent approach; Agent types with one example: a robot cleaner; Kinds of environment, with examples; What makes an environment uncertain?; Names from the history of AI.
+**In this lesson:** the basics; A short history; The Turing test in detail; The rational agent approach; Agent types with one example: a robot cleaner; Kinds of environment, with examples; What makes an environment uncertain?; Names from the history of AI; Four ways to define AI; kinds of environment.
+
+**Exam weight:** 14 questions in 10 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -100,6 +102,21 @@ It is **uncertain** if it is **not fully observable** or **not deterministic**. 
 **NLP** is the field about computers and human language.
 
 **Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q139; June 2023 Q39 (from an unofficial copy); [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q133.
+
+## Four ways to define AI; kinds of environment
+
+| | Like a human | Rational |
+|---|---|---|
+| **Thinking** | Thinking humanly | Thinking rationally |
+| **Acting** | Acting humanly (Turing test) | Acting rationally |
+
+**Semi-dynamic:** the world stands still while the agent thinks, but its **score** falls. Example: Chess with a clock.
+
+**A learning agent** improves with experience. **A utility-based agent** measures how happy it is with a state.
+
+**4 Ws problem canvas:** who, what, where, why. It belongs to **problem scoping**, the first step of an AI project.
+
+**Asked in:** [December 2024](../../previous-papers/questions-by-lesson.md) Q75; [December 2018](../../previous-papers/questions-by-lesson.md) Q91, Q92; [November 2021](../../previous-papers/questions-by-lesson.md) Q51; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q40.
 
 ## Previous-year questions on this lesson
 

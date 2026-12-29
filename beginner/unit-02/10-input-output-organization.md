@@ -4,7 +4,9 @@
 
 *Talking to keyboard and disk: interfaces, interrupts, priority, DMA, serial communication*
 
-**In this lesson:** the basics; Peripheral devices and the I/O interface; Asynchronous transfer: strobe and handshake; Three modes of transfer compared; Priority interrupt; DMA in detail; Serial communication and the I/O processor; Kinds of interrupts; Direction words: read and write; Programmed I/O against DMA, worked.
+**In this lesson:** the basics; Peripheral devices and the I/O interface; Asynchronous transfer: strobe and handshake; Three modes of transfer compared; Priority interrupt; DMA in detail; Serial communication and the I/O processor; Kinds of interrupts; Direction words: read and write; Programmed I/O against DMA, worked; Synchronous bus, and growing I/O helpers.
+
+**Exam weight:** 20 questions in 12 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -132,6 +134,14 @@ Read the question: "total DMA time" includes the transfer, while "CPU time used"
 **Which bus master next?** With 16 processors, parallel arbitration uses a 16-to-4 priority encoder and a 4-to-16 decoder.
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q146, Q147, Q148; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q75; June 2019 Q76 (from an unofficial copy).
+
+## Synchronous bus, and growing I/O helpers
+
+**Synchronous bus:** both sides follow one clock, so each item moves in a time slot known in advance. **Asynchronous bus:** the sides use **handshake** signals instead.
+
+**From simple to clever:** I/O module (CPU does the moving) → DMA (moves a block alone) → I/O channel (runs its own I/O program) → I/O processor (has its own memory, nearly a small computer).
+
+**Asked in:** [November 2021](../../previous-papers/questions-by-lesson.md) Q86; [December 2023](../../previous-papers/questions-by-lesson.md) Q15; [November 2020](../../previous-papers/questions-by-lesson.md) Q65.
 
 ## Previous-year questions on this lesson
 

@@ -4,7 +4,9 @@
 
 *Who uses the processor next: FCFS, SJF, priority, round robin, multilevel queues*
 
-**In this lesson:** the basics; Scheduling criteria; Jobs with different arrival times, worked; Guessing the next burst; Priority scheduling, worked; Thread and multiprocessor scheduling; Real-time scheduling; Fair-share scheduling and starvation.
+**In this lesson:** the basics; Scheduling criteria; Jobs with different arrival times, worked; Guessing the next burst; Priority scheduling, worked; Thread and multiprocessor scheduling; Real-time scheduling; Fair-share scheduling and starvation; HRRN, weighted turnaround and Little's rule.
+
+**Exam weight:** 25 questions in 15 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -100,6 +102,22 @@ Jobs repeat with a period and must finish in time.
 **Worked example.** SRTF: A (arrives 0, burst 5), B (1, 2), C (3, 1). A 0–1, B 1–3, C 3–4, A 4–8. Waits: A 3, B 0, C 0. Average 1.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q52; [December 2016](../../previous-papers/december-2016-paper-2.md) Q39; [July 2018](../../previous-papers/july-2018-paper-2.md) Q59; June 2025 Q18 (from an unofficial copy).
+
+## HRRN, weighted turnaround and Little's rule
+
+**Highest response ratio next:** choose the largest (waiting + burst)/burst. Long waiting raises the ratio, so nobody starves.
+
+**Worked example.** A waited 9 ms, burst 3: 12/3 = 4. B waited 4 ms, burst 1: 5/1 = 5. **B** runs first.
+
+**Weighted turnaround** = turnaround ÷ burst. Example: Turnaround 12, burst 4: 3.
+
+**Little's rule:** jobs in the queue = arrivals per second × waiting time. Example: 12 waiting, 4 arrive each second: 3 seconds.
+
+**Aging** also cures starvation: the priority of a waiting process slowly rises.
+
+**Rate monotonic, worked:** period 50 ms, work 20 ms: use 20/50 = 0.4, rate 1/0.05 = 20 Hz.
+
+**Asked in:** [December 2024](../../previous-papers/questions-by-lesson.md) Q97, Q100; [June 2025](../../previous-papers/questions-by-lesson.md) Q4; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q92.
 
 ## Previous-year questions on this lesson
 

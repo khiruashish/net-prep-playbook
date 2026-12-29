@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Basic blocks and flow graph, worked; Local optimisation, worked; Loop optimisation; Peephole optimisation; Global data-flow analysis; Register allocation, worked; Instruction scheduling; Kinds of peephole optimisation; Trees and optimisation, short facts.
 
+**Exam weight:** 9 questions in 5 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 **Code generation** turns intermediate code into machine instructions. It must choose the instructions, choose the **registers** (few and precious) and choose the order.

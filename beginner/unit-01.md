@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/01-discrete-structures-optimization.md)
 
-This unit has 8 lessons and 75 detailed sub-topics.
+This unit has 8 lessons and 84 detailed sub-topics.
 
 ## [1. Mathematical logic](unit-01/01-mathematical-logic.md)
 
@@ -18,6 +18,7 @@ Rules for deciding if a statement is true: propositions, quantifiers (“for all
 - Constructive dilemma and quantifier rules
 - Spotting tautologies quickly
 - True or false over the integers
+- Counting models, and the opposite of "some"
 
 ## [2. Sets and relations](unit-01/02-sets-and-relations.md)
 
@@ -34,6 +35,8 @@ Groups of things and links between them: equivalence relations, partial order, l
 - Testing relations quickly
 - Relations given as lists: which properties?
 - Power sets inside power sets
+- Joining two relations, and counting relations
+- Member or subset? And dictionary order
 
 ## [3. Counting and induction](unit-01/03-counting-and-induction.md)
 
@@ -50,6 +53,7 @@ Counting without listing: permutations, combinations, pigeonhole, inclusion-excl
 - Working out a recurrence forwards and backwards
 - Stars and bars, worked
 - Prime factors and divisors
+- Onto functions, equal boxes and climbing stairs
 
 ## [4. Probability](unit-01/04-probability.md)
 
@@ -76,6 +80,8 @@ Sets with one operation that follow fixed rules: groups, subgroups, cosets, homo
 - Rings, integral domains and fields
 - Inverses, identity and orders
 - Automorphisms of the integers, and quasigroups
+- Quick facts about groups
+- Subrings, ideals, integral domains and fields
 
 ## [6. Graph theory](unit-01/06-graph-theory.md)
 
@@ -91,6 +97,7 @@ Dots joined by lines, like cities and roads: trees, Euler and Hamilton paths, sh
 - Edge counts for forests and connected graphs
 - Sufficient conditions for a Hamilton circuit
 - Edges from degrees, and crossing numbers
+- Leaves from degrees, and ordering famous graphs
 
 ## [7. Boolean algebra](unit-01/07-boolean-algebra.md)
 
@@ -101,6 +108,7 @@ Algebra with 0 and 1, and simplifying functions
 - Complement, dual and self-dual
 - Functionally complete sets
 - The laws in one place, with names
+- Which lattices are Boolean algebras?
 
 ## [8. Optimization](unit-01/08-optimization.md)
 
@@ -118,3 +126,4 @@ Finding the best plan within limits: linear programming, simplex, transportation
 - Transportation: loops and degeneracy
 - Convex sets and functions
 - Which method for which problem?
+- Merge and burst events, and basic solutions

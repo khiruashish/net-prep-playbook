@@ -4,7 +4,9 @@
 
 *Variables, operators, loops, functions, arrays, pointers, structures, files, command-line arguments*
 
-**In this lesson:** the basics; Tokens, identifiers and keywords; Data types and storage classes; Operators and precedence; Control statements; Functions and recursion; Pointers and arrays; Strings; Structures and unions; Files and command-line arguments; The preprocessor; Bit tricks; How \*p++ is read; Union bytes and byte order; Tracing loops; Pointer puzzles, worked; typedef and arrays of functions; Counting recursive calls.
+**In this lesson:** the basics; Tokens, identifiers and keywords; Data types and storage classes; Operators and precedence; Control statements; Functions and recursion; Pointers and arrays; Strings; Structures and unions; Files and command-line arguments; The preprocessor; Bit tricks; How \*p++ is read; Union bytes and byte order; Tracing loops; Pointer puzzles, worked; typedef and arrays of functions; Counting recursive calls; Struct padding, the comma, and moving in files.
+
+**Exam weight:** 53 questions in 17 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -258,6 +260,29 @@ printf("%d", f[1](3, 4));          // 12
 A **loop invariant** is a fact that is true before and after each round. Example: Fast power: keep result × baseᵉ equal to the wanted power. For 3¹³, with 13 = 1101 in binary: 3⁸ × 3⁴ × 3¹ = 1,594,323. It needs about log₂ n rounds (**exponentiation by squaring**).
 
 **Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q56, Q58; June 2019 Q92 (from an unofficial copy).
+
+## Struct padding, the comma, and moving in files
+
+**Padding:** each item starts at an address that is a multiple of its size.
+
+**Worked example.** struct { char a; int b; short c; }: a at 0, gap 1–3, b at 4–7, c at 8–9, gap to 12. Size **12**, not 7. Order b, c, a gives 8.
+
+**Comma operator:** does the parts from left to right and keeps the **last** value. Example: c = (a = 3, b = a + 2, a \* b); gives c = 15.
+
+| Function | Use |
+|---|---|
+| fseek | Go to a chosen place in the file |
+| ftell | Tells the present place |
+| rewind | Back to the beginning |
+| feof | Has the end been passed? |
+
+**Order of doing, high to low:** brackets, !, \* /, + −, &lt;&lt; >>, &lt; >, ==, &&, ∣∣, ?:, =, comma.
+
+**Allowed with pointers:** pointer + number, pointer − number, pointer − pointer (a number). **Not allowed:** pointer + pointer.
+
+**Global variables** can be changed by any function by accident, which makes them risky.
+
+**Asked in:** [November 2020](../../previous-papers/questions-by-lesson.md) Q11; [December 2024](../../previous-papers/questions-by-lesson.md) Q2, Q5, Q53; [June 2025](../../previous-papers/questions-by-lesson.md) Q65, Q68, Q72.
 
 ## Previous-year questions on this lesson
 

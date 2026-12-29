@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Sample space and events; Mutually exclusive and independent are different; Conditional probability with a picture; Bayes' theorem with a tree; Random variables and common distributions; Waiting lines: Poisson arrivals and Little's law; A probability from a formula; Bayes with rare causes, worked.
 
+**Exam weight:** 11 questions in 9 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 **Probability** measures how likely something is, from 0 (impossible) to 1 (certain). When all outcomes are equally likely, it is favourable outcomes ÷ total outcomes.

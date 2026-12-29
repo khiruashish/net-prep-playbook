@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/06-software-engineering.md)
 
-This unit has 7 lessons and 56 detailed sub-topics.
+This unit has 7 lessons and 62 detailed sub-topics.
 
 ## [1. Software process models](unit-06/01-software-process-models.md)
 
@@ -18,6 +18,7 @@ The steps of building software: waterfall, prototype, spiral, evolutionary, agil
 - Cleanroom, spiral anchor points and why software declines
 - ERP and e-commerce models
 - Test-driven development, CI and FDD steps
+- More process models by key phrase
 
 ## [2. Requirements](unit-06/02-requirements.md)
 
@@ -29,6 +30,7 @@ Writing down what the user needs: functional, non-functional, use cases, data-fl
 - Analysis models
 - The SRS document and its review
 - Ethnography
+- Jackson's three kinds of statements; good SRS words
 
 ## [3. Software design](unit-06/03-software-design.md)
 
@@ -44,6 +46,7 @@ Planning before coding: architecture, coupling, cohesion, object-oriented design
 - User interface and component design
 - More design patterns
 - UML packages and components
+- Web design layers and object-oriented steps
 
 ## [4. Software quality](unit-06/04-software-quality.md)
 
@@ -57,6 +60,7 @@ Is it good? McCall’s factors, ISO 9126, reviews, CMM levels, reliability
 - Software reliability
 - CMM levels and availability, worked
 - Static and dynamic metrics; reliability from failures
+- Naming risks; when must it be repaired?
 
 ## [5. Estimation and scheduling](unit-06/05-estimation-and-scheduling.md)
 
@@ -83,6 +87,7 @@ Finding mistakes: unit, integration, system, acceptance, black box, white box, p
 - System tests and after a change
 - Debugging
 - More words about tests
+- Volume test and testability
 
 ## [7. Configuration management](unit-06/07-configuration-management.md)
 
@@ -94,3 +99,4 @@ Tracking every change: versions, change control, audits, maintenance
 - Maintenance and Lehman's laws
 - Re-engineering and reverse engineering
 - Version, release and variant
+- Software maturity index

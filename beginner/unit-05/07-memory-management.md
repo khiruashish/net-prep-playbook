@@ -4,7 +4,9 @@
 
 *Sharing memory: allocation, paging, segmentation, demand paging, page replacement, thrashing*
 
-**In this lesson:** the basics; Swapping and contiguous allocation; Paging: address arithmetic; Segmentation, worked; Demand paging and its cost; Page replacement, worked three ways; Frame allocation, thrashing and memory-mapped files; Swap time and page table entries; Rows or columns first? Page faults, worked.
+**In this lesson:** the basics; Swapping and contiguous allocation; Paging: address arithmetic; Segmentation, worked; Demand paging and its cost; Page replacement, worked three ways; Frame allocation, thrashing and memory-mapped files; Swap time and page table entries; Rows or columns first? Page faults, worked; Page tables for very large memories; Which page is best to throw out?.
+
+**Exam weight:** 39 questions in 17 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -135,6 +137,38 @@ The same work, 64 times more faults. Go through arrays in the order in which the
 **Thrashing** comes when **too many** programs run with too few frames each.
 
 **Asked in:** June 2023 Q92, Q93, Q94, Q95, Q96 (from an unofficial copy); June 2019 Q69 (from an unofficial copy); [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q82.
+
+## Page tables for very large memories
+
+| Kind | Idea |
+|---|---|
+| Hierarchical | A page table of page tables. Too many levels for 64 bits |
+| Hashed | The page number is hashed to find its entry |
+| Clustered | Each hashed entry covers several pages; good for **sparse** addresses |
+| Inverted | One entry for each real **frame**, for all processes together |
+
+**Worked example.** 32-bit addresses, 4 KB pages, 4-byte entries: 2²⁰ pages, so the table takes **4 MB**.
+
+**Swap time:** = 20 MB at 40 MB/s with 10 ms delay: 510 ms one way, 1020 ms out and in.
+
+**With page faults:** average = (1 − p) × memory time + p × fault time. Example: 100 ns, 10 ms, p = 1 in 10,000: about 1100 ns.
+
+**Asked in:** [June 2025](../../previous-papers/questions-by-lesson.md) Q56, Q62; [November 2021](../../previous-papers/questions-by-lesson.md) Q71, Q77, Q79; [December 2024](../../previous-papers/questions-by-lesson.md) Q47.
+
+## Which page is best to throw out?
+
+| Used lately | Changed | Class |
+|---|---|---|
+| 0 | 0 | Best to remove |
+| 0 | 1 | Must be written to disk first |
+| 1 | 0 | Probably needed soon |
+| 1 | 1 | Worst: needed soon and must be written |
+
+**Demand cleaning:** write a changed page only when it is chosen for removal. **Precleaning:** write changed pages in groups beforehand.
+
+**Internal gap:** = a 37 KB process with 4 KB pages needs 10 pages, so 3 KB is wasted.
+
+**Asked in:** [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q70; [December 2023](../../previous-papers/questions-by-lesson.md) Q70; [November 2021](../../previous-papers/questions-by-lesson.md) Q80.
 
 ## Previous-year questions on this lesson
 

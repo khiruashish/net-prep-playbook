@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/04-database-management-systems.md)
 
-This unit has 9 lessons and 72 detailed sub-topics.
+This unit has 9 lessons and 79 detailed sub-topics.
 
 ## [1. Database concepts and architecture](unit-04/01-database-concepts-and-architecture.md)
 
@@ -28,6 +28,7 @@ Planning tables: ER diagrams, relational model, keys, constraints, relational al
 - Relational calculus and Codd's rules
 - How the kinds of keys relate
 - Specialisation and generalisation, in exam words
+- Kinds of attributes, and counting join rows
 
 ## [3. SQL](unit-04/03-sql.md)
 
@@ -41,6 +42,7 @@ The language for asking a database questions: create, insert, select, join, view
 - SQL injection and how to stop it
 - Storage, aggregates and nested queries
 - Query language facts
+- Changing tables, comparing with ALL, and "every"
 
 ## [4. Normalisation](unit-04/04-normalisation.md)
 
@@ -55,6 +57,7 @@ Splitting tables to avoid repeated facts: functional dependency, 1NF to 5NF, BCN
 - Fourth and fifth normal forms
 - Lossless or not? Three quick cases
 - Several candidate keys, worked
+- Minimal cover, worked
 
 ## [5. Transactions and concurrency](unit-04/05-transactions-and-concurrency.md)
 
@@ -70,6 +73,7 @@ Many users at once without mistakes: ACID, serializability, locks, recovery
 - The phantom problem and predicate locks
 - Drawing the precedence graph, worked
 - Intention locks
+- The phantom, and Thomas's write rule
 
 ## [6. Query processing and optimization](unit-04/06-query-processing-and-optimization.md)
 
@@ -81,6 +85,7 @@ How the database finds the fastest way to answer
 - External sorting
 - Indexes: dense, sparse and multilevel
 - Clustered and unclustered index cost
+- How many pointers fit in one index block?
 
 ## [7. Enhanced data models](unit-04/07-enhanced-data-models.md)
 
@@ -108,6 +113,7 @@ A big store for analysis, and finding patterns: OLAP, association rules, classif
 - Summarisation, dependency, link and social network analysis
 - Choosing the right mining task
 - Fuzzy c-means, PCA and overfitting
+- Data scrubbing, and rules from a decision tree
 
 ## [9. Big data and NoSQL](unit-04/09-big-data-and-nosql.md)
 
@@ -120,3 +126,4 @@ Data too large for ordinary databases: Hadoop, MapReduce, CAP, key-value, docume
 - Querying, indexing and scaling NoSQL
 - CAP theorem with an example
 - Tools around Hadoop
+- More names to match

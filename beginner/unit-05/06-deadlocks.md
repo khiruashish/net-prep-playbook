@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Resource allocation graph; Breaking each condition; Banker's algorithm, worked in full; Detection; Recovery; Questions about the Banker's algorithm.
 
+**Exam weight:** 8 questions in 4 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 **Deadlock** is when everyone waits for someone else and nobody moves. Picture four cars at a crossing, each blocking the next.

@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; A four-variable map, worked; Don't-care conditions; Product of sums from a map; Quine-McCluskey method; Half adder and full adder; Decoder and multiplexer, worked; Reading a map with don't cares, worked; Demultiplexer, decoder and multiplexer in one line each; Selection lines from a number.
 
+**Exam weight:** 16 questions in 10 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 A **Karnaugh map (K-map)** is a truth table folded into a grid, so that neighbouring squares differ in only one letter. It helps you save gates without long algebra.

@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/02-computer-system-architecture.md)
 
-This unit has 12 lessons and 100 detailed sub-topics.
+This unit has 12 lessons and 105 detailed sub-topics.
 
 ## [1. Logic gates and Boolean algebra](unit-02/01-logic-gates-and-boolean-algebra.md)
 
@@ -60,6 +60,7 @@ Writing numbers in bits: number systems, complements, fixed point, floating poin
 - Adding and subtracting in other bases
 - Fractions and quick base changes
 - Hamming distance and the Hamming bound
+- Finding the base from an equation; codes that complement themselves
 
 ## [5. Register transfer and microoperations](unit-02/05-register-transfer-and-microoperations.md)
 
@@ -81,6 +82,7 @@ How an instruction is stored, fetched and carried out: instruction codes, timing
 - Instruction cycle with timing
 - Interrupt cycle
 - Hardwired and microprogrammed control
+- Skip instructions, and what happens at an interrupt
 
 ## [7. Assembly and microprogrammed control](unit-02/07-assembly-and-microprogrammed-control.md)
 
@@ -123,6 +125,7 @@ Starting the next instruction before the last ends, like a factory line; hazards
 - Reservation table and collisions
 - Pipelined multiplication: carry-save adders
 - Latency, delay and throughput
+- A pipeline for multiplication
 
 ## [10. Input-output organization](unit-02/10-input-output-organization.md)
 
@@ -137,6 +140,7 @@ Talking to keyboard and disk: interfaces, interrupts, priority, DMA, serial comm
 - Kinds of interrupts
 - Direction words: read and write
 - Programmed I/O against DMA, worked
+- Synchronous bus, and growing I/O helpers
 
 ## [11. Memory hierarchy](unit-02/11-memory-hierarchy.md)
 
@@ -150,6 +154,7 @@ Small fast memory near, big slow memory far: cache mapping, virtual memory, asso
 - Virtual memory and memory management hardware
 - Ways to state memory performance
 - Ordering the storage hierarchy
+- Tag, line and word bits, worked
 
 ## [12. Multiprocessors](unit-02/12-multiprocessors.md)
 

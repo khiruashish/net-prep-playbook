@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Characteristics of multiprocessors; Interconnection structures compared; Interprocessor arbitration; Communication and synchronisation; Cache coherence and the MESI protocol; Multicore processors and false sharing; Gustafson's law and measuring supercomputers; Finishing time with n processors.
 
+**Exam weight:** 12 questions in 9 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 A **multiprocessor** is one computer with several processors sharing the work, like several cooks in one kitchen.

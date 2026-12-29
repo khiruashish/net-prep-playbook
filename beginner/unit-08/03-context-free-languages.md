@@ -4,7 +4,9 @@
 
 *Grammars and machines with a stack: ambiguity, normal forms, pushdown automata*
 
-**In this lesson:** the basics; Writing grammars, worked; Ambiguity and how to remove it; Cleaning a grammar; Chomsky and Greibach forms, worked; Pushdown automaton, worked; Properties and the pumping lemma; Linear and deterministic context-free languages; Height and steps of a derivation; Which counts can one stack check?.
+**In this lesson:** the basics; Writing grammars, worked; Ambiguity and how to remove it; Cleaning a grammar; Chomsky and Greibach forms, worked; Pushdown automaton, worked; Properties and the pumping lemma; Linear and deterministic context-free languages; Height and steps of a derivation; Which counts can one stack check?; Cleaning a grammar in the safe order.
+
+**Exam weight:** 41 questions in 17 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -152,6 +154,20 @@ If each rule puts at most K symbols on the right, a tree of height h has at most
 **Deterministic CFLs** are closed under complement, not under union or intersection. **General CFLs** are not closed under complement.
 
 **Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q106; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q121; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q121; June 2019 Q39 (from an unofficial copy).
+
+## Cleaning a grammar in the safe order
+
+**Order:** remove ε-rules → remove unit rules (A → B) → remove useless symbols.
+
+**Useless symbols:** first drop those that never end in a word, then those that cannot be reached from S.
+
+**Worked example.** S → AB ∣ a, A → a, B → bB. B never ends, so drop B and S → AB. Then A cannot be reached. Left: S → a.
+
+**In Chomsky normal form,** a word of length n needs exactly 2n − 1 steps. A tree of height h has at most 2^(h − 1) leaves. Example: Height 4: 8 leaves.
+
+**CNF** rules: A → BC or A → a. **GNF** rules: A → a followed by variables.
+
+**Asked in:** [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q81; [September 2022](../../previous-papers/questions-by-lesson.md) Q12; [December 2024](../../previous-papers/questions-by-lesson.md) Q66; [November 2021](../../previous-papers/questions-by-lesson.md) Q38.
 
 ## Previous-year questions on this lesson
 

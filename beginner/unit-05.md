@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/05-system-software-operating-system.md)
 
-This unit has 11 lessons and 82 detailed sub-topics.
+This unit has 11 lessons and 91 detailed sub-topics.
 
 ## [1. System software](unit-05/01-system-software.md)
 
@@ -16,6 +16,7 @@ Helper programs: assemblers, macro processors, compilers, interpreters, linkers,
 - Loaders and debuggers
 - Lex, YACC and what the linker does
 - Matching the system programs
+- Load-and-go assembler
 
 ## [2. Operating system basics](unit-05/02-operating-system-basics.md)
 
@@ -28,6 +29,7 @@ The manager between you and the hardware: structure, services, system calls, boo
 - System boot
 - Memory-mapped I/O and protection
 - Real-time operating systems
+- Passing values to a system call, and layers
 
 ## [3. Process management](unit-05/03-process-management.md)
 
@@ -41,6 +43,7 @@ A running program and its life: scheduling, communication, synchronisation, crit
 - Semaphores and the classic problems
 - Counting with semaphores, more cases
 - What a PCB holds, and the four schedulers
+- Parts of a process; when a parent ends
 
 ## [4. Threads](unit-05/04-threads.md)
 
@@ -65,6 +68,7 @@ Who uses the processor next: FCFS, SJF, priority, round robin, multilevel queues
 - Thread and multiprocessor scheduling
 - Real-time scheduling
 - Fair-share scheduling and starvation
+- HRRN, weighted turnaround and Little's rule
 
 ## [6. Deadlocks](unit-05/06-deadlocks.md)
 
@@ -89,6 +93,8 @@ Sharing memory: allocation, paging, segmentation, demand paging, page replacemen
 - Frame allocation, thrashing and memory-mapped files
 - Swap time and page table entries
 - Rows or columns first? Page faults, worked
+- Page tables for very large memories
+- Which page is best to throw out?
 
 ## [8. Storage and files](unit-05/08-storage-and-files.md)
 
@@ -103,6 +109,8 @@ Disk scheduling, disk structure, file access, directories, allocation methods, f
 - I/O hardware and the kernel I/O subsystem
 - Files on tape: the best order
 - Linked allocation and seek facts
+- Layers of a file system; largest file; tape
+- RAID levels to match; SCAN and LOOK
 
 ## [9. Security and virtual machines](unit-05/09-security-and-virtual-machines.md)
 
@@ -128,6 +136,7 @@ How two real systems do all of the above
 - The UNIX file system on disk
 - UNIX commands and vi
 - The four objects of Linux VFS
+- Interrupt levels and small facts about Linux
 
 ## [11. Distributed systems](unit-05/11-distributed-systems.md)
 

@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Process and thread compared; Multicore programming; Multithreading models; Thread libraries; Implicit threading; Threading issues; User threads, kernel threads and Pthreads.
 
+**Exam weight:** 6 questions in 6 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 A **thread** is a path of work inside a process. One process can have many. In a word processor, one thread takes your typing, one checks spelling, and one saves.

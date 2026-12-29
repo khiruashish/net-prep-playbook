@@ -4,7 +4,9 @@
 
 *Rules for deciding if a statement is true: propositions, quantifiers (“for all”, “there exists”), normal forms, inference*
 
-**In this lesson:** the basics; Truth tables step by step; Propositional equivalences; Normal forms: CNF, DNF, PCNF and PDNF; Predicates and nested quantifiers; Rules of inference; Every law of logic, with names; Axiom, conjecture, theorem and similar words; Constructive dilemma and quantifier rules; Spotting tautologies quickly; True or false over the integers.
+**In this lesson:** the basics; Truth tables step by step; Propositional equivalences; Normal forms: CNF, DNF, PCNF and PDNF; Predicates and nested quantifiers; Rules of inference; Every law of logic, with names; Axiom, conjecture, theorem and similar words; Constructive dilemma and quantifier rules; Spotting tautologies quickly; True or false over the integers; Counting models, and the opposite of "some".
+
+**Exam weight:** 42 questions in 19 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -203,6 +205,24 @@ Read ∀x ∃y as a game: someone gives you x and you must find y.
 **Worked example.** ∃x ∃y (x + y = 5 ∧ x − y = 2). Adding gives 2x = 7, not a whole number: **false**.
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q55; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q87.
+
+## Counting models, and the opposite of "some"
+
+A **model** is one choice of true or false for every letter that makes the formula true. With n letters there are 2ⁿ choices.
+
+**Worked example.** ¬A ∨ ¬B ∨ ¬C is false only when all three are true. So it has 8 − 1 = **7** models.
+
+**Opposites of everyday sentences:**
+
+| Sentence | Its opposite |
+|---|---|
+| All birds fly | Some bird does not fly |
+| Some birds fly | No bird flies |
+| No bird flies | Some bird flies |
+
+**Who tells the truth?** Try each person as the guilty one and count the true statements. Example: Ravi says "Sita did it". Sita says "I did not". Exactly one of them speaks the truth, whoever did it, so this alone cannot find the guilty one. You need one more statement.
+
+**Asked in:** [December 2018](../../previous-papers/questions-by-lesson.md) Q98; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q1, Q86.
 
 ## Previous-year questions on this lesson
 

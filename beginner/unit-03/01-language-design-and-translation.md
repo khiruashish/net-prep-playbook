@@ -6,6 +6,8 @@
 
 **In this lesson:** the basics; Language models and programming environments; Binding times; Syntax: BNF and EBNF; Stages in translation; Formal translation models.
 
+**Exam weight:** 2 questions in 2 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+
 ## The basics
 
 A **program** is a set of instructions. People write it in a **high-level language** such as C or Java. The machine understands only 0s and 1s, so it must be translated.

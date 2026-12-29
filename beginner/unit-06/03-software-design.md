@@ -4,7 +4,9 @@
 
 *Planning before coding: architecture, coupling, cohesion, object-oriented design, interface design*
 
-**In this lesson:** the basics; Design ideas: abstraction, refinement, modularity; Cohesion types with examples; Coupling types with examples; Architectural styles; Design patterns; Data design, transform and transaction mapping; Object-oriented design and UML; User interface and component design; More design patterns; UML packages and components.
+**In this lesson:** the basics; Design ideas: abstraction, refinement, modularity; Cohesion types with examples; Coupling types with examples; Architectural styles; Design patterns; Data design, transform and transaction mapping; Object-oriented design and UML; User interface and component design; More design patterns; UML packages and components; Web design layers and object-oriented steps.
+
+**Exam weight:** 31 questions in 16 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -151,6 +153,20 @@ A dashed arrow means "depends on". A **subsystem** groups parts with a clear int
 **Coupling by key phrase:** changes another's internal data = **content**; passes a flag = **control**; passes a whole structure = **stamp**; passes simple values = **data**.
 
 **Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q79, Q139; June 2023 Q37 (from an unofficial copy); [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q136.
+
+## Web design layers and object-oriented steps
+
+**Web app design, top to bottom:** interface → aesthetic (looks) → content → navigation → architecture → component.
+
+**Object-oriented, a common order:** use case and activity diagrams → class diagram → interaction diagrams → state and object diagrams → component and deployment diagrams.
+
+**Localisation:** keep things that belong together in one place. **Encapsulation:** pack data with its functions. **Information hiding:** show only what is needed. **Abstraction:** leave out details.
+
+**Wrapping a ready-made component:** **white-box** (change its code), **grey-box** (use its extension points), **black-box** (work only at its interface).
+
+**Level 0 data flow diagram** = context diagram: the whole system as one circle.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q136; [December 2023](../../previous-papers/questions-by-lesson.md) Q36, Q79; [September 2022](../../previous-papers/questions-by-lesson.md) Q77; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q23.
 
 ## Previous-year questions on this lesson
 
