@@ -1,10 +1,12 @@
 # Methods of research
 
-[Back to Unit 2](../02-research-aptitude.md)
+[Unit 2: Research Aptitude](../02-research-aptitude.md)
 
 **Syllabus covered:** experimental, descriptive, historical, qualitative and quantitative methods.
 
-## Which method?
+## Learn
+
+### Which method?
 
 ```mermaid
 flowchart TD
@@ -14,7 +16,7 @@ flowchart TD
   Q -->|What does it mean to people?| L[Qualitative]
 ```
 
-## Experimental
+### Experimental
 
 **Start here.** To see if a new fertiliser works, give it to one field and not to another *equal* field. Then only the fertiliser can explain the difference.
 
@@ -49,7 +51,7 @@ flowchart TD
 
 Strict control raises internal but often lowers external validity. **Blind** = the subject does not know the group; **double blind** = nor does the researcher.
 
-## Descriptive
+### Descriptive
 
 It tells *what is*. The researcher changes nothing.
 
@@ -63,7 +65,7 @@ It tells *what is*. The researcher changes nothing.
 
 **Trap.** *Correlation is not causation.* Ice cream sales and drowning rise together; the cause of both is summer.
 
-## Historical
+### Historical
 
 It studies the past from records.
 
@@ -79,7 +81,7 @@ It studies the past from records.
 
 External comes first. There is no experiment here, since the past cannot be repeated.
 
-## Quantitative and qualitative
+### Quantitative and qualitative
 
 **Start here.** "70% leave within a year" is a number. "I left because nobody listened" is a reason. You often need both.
 
@@ -111,7 +113,7 @@ External comes first. There is no experiment here, since the past cannot be repe
 | Explanatory sequential | QUAN → qual, to **explain** the numbers |
 | Exploratory sequential | QUAL → quan, to **test** the first ideas |
 
-## Tools for data
+### Tools for data
 
 | Tool | Good | Weak |
 |---|---|---|
@@ -128,7 +130,11 @@ External comes first. There is no experiment here, since the past cannot be repe
 | Guttman | Cumulative: yes to a hard item means yes to the easier |
 | Semantic differential (Osgood) | Good _ _ _ _ _ bad |
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. "The effect of sleep on test scores." Which is the dependent variable?
 2. Two existing classes are compared without random assignment. Which design is it?
@@ -142,5 +148,83 @@ External comes first. There is no experiment here, since the past cannot be repe
 2. **Quasi-experimental**.
 3. **External**.
 4. **Grounded theory**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Methods.* Match each method with its key phrase.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Experimental | **I** | The researcher changes one variable |
+| **B** | Descriptive | **II** | One unit studied in depth |
+| **C** | Historical | **III** | Shows how things are now |
+| **D** | Case study | **IV** | Judges sources from the past |
+
+Options:
+
+- (A) A-III, B-IV, C-I, D-II
+- (B) A-I, B-IV, C-III, D-II
+- (C) A-IV, B-III, C-I, D-II
+- (D) A-I, B-III, C-IV, D-II
+
+<details><summary>Show answer</summary>
+
+**(D)** A-I, B-III, C-IV, D-II
+
+Only an experiment with control can show cause and effect with confidence.
+
+</details>
+
+**Q2.** *Internal validity.* A class improves in maths, but in the same months a new TV programme on maths began. Which threat to internal validity is this?
+
+- (A) Mortality
+- (B) Instrumentation
+- (C) History
+- (D) Maturation
+
+<details><summary>Show answer</summary>
+
+**(C)** History
+
+An outside event at the same time may be the real cause. Maturation would be natural growing up.
+
+</details>
+
+**Q3.** *Control group.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** An experiment often uses a control group.
+- **Reason R:** The control group shows what happens without the treatment.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(A)** Both A and R are true, and R explains A
+
+The difference between the two groups can then be put down to the treatment.
+
+</details>
+
+**Q4.** *Qualitative.* Which tool fits **qualitative** research best?
+
+- (A) Fixed rating from 1 to 5
+- (B) Open interview
+- (C) Weighing scale
+- (D) Multiple-choice test
+
+<details><summary>Show answer</summary>
+
+**(B)** Open interview
+
+Open questions give words and meanings, not numbers.
 
 </details>

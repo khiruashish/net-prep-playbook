@@ -1,8 +1,26 @@
-# Paper 2, Unit 6: Software Engineering
+# Unit 6: Software Engineering
 
-[Back to index](../README.md)
+[Paper 2](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions | Asked in past papers |
+|---|---|---|
+| [1. Software process models](unit-06/01-software-process-models.md) | 12 | 35 |
+| [2. Requirements](unit-06/02-requirements.md) | 5 | 14 |
+| [3. Software design](unit-06/03-software-design.md) | 8 | 31 |
+| [4. Software quality](unit-06/04-software-quality.md) | 6 | 21 |
+| [5. Estimation and scheduling](unit-06/05-estimation-and-scheduling.md) | 6 | 19 |
+| [6. Testing](unit-06/06-testing.md) | 9 | 32 |
+| [7. Configuration management](unit-06/07-configuration-management.md) | 4 | 18 |
+
+The last column counts questions in 19 papers, December 2016 to June 2026.
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] Process models: waterfall, prototype, incremental, spiral, RAD, agile; umbrella activities
 - [ ] Requirements: functional and non-functional, elicitation, SRS, DFD, ER, data dictionary, requirement management
@@ -15,16 +33,9 @@
 
 Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [Software process models](unit-06/01-process-models.md)
-- [Requirements and design](unit-06/02-requirements-and-design.md)
-- [Quality, risk, estimation and scheduling](unit-06/03-quality-risk-estimation.md)
-- [Testing and configuration management](unit-06/04-testing-and-configuration.md)
-
-### 2.1 Software and process
+#### Software and process
 
 Software is developed, not manufactured. It does not wear out but *deteriorates* through change. **Software engineering** applies a systematic, disciplined, quantifiable approach to development, operation and maintenance.
 
@@ -44,7 +55,7 @@ Software is developed, not manufactured. It does not wear out but *deteriorates*
 
 **Prototype types:** throwaway, evolutionary.
 
-### 2.2 Agile
+#### Agile
 
 **Manifesto (2001) values:** individuals and interactions over processes and tools; working software over comprehensive documentation; customer collaboration over contract negotiation; responding to change over following a plan.
 
@@ -53,7 +64,7 @@ Software is developed, not manufactured. It does not wear out but *deteriorates*
 - **Kanban:** visual board, limit on work in progress.
 - **Velocity:** story points completed in a sprint. **Burndown chart:** work remaining.
 
-### 2.3 Requirements
+#### Requirements
 
 | Functional | Non-functional |
 |---|---|
@@ -70,7 +81,7 @@ Software is developed, not manufactured. It does not wear out but *deteriorates*
 
 **QFD** requirements: normal, expected, exciting.
 
-### 2.4 Design
+#### Design
 
 **Principles:** abstraction, modularity, information hiding, functional independence (high cohesion, low coupling), refinement, separation of concerns.
 
@@ -109,7 +120,7 @@ Software is developed, not manufactured. It does not wear out but *deteriorates*
 
 **UI golden rules (Mandel):** place the user in control, reduce memory load, make the interface consistent.
 
-### 2.5 Quality
+#### Quality
 
 **McCall's factors:** *operation* (correctness, reliability, efficiency, integrity, usability), *revision* (maintainability, flexibility, testability), *transition* (portability, reusability, interoperability).
 
@@ -129,7 +140,7 @@ Software is developed, not manufactured. It does not wear out but *deteriorates*
 
 **Reviews:** walkthrough (informal, led by the author) and inspection (formal, with roles, checklist and moderator).
 
-### 2.6 Metrics
+#### Metrics
 
 **Cyclomatic complexity V(G)** = E − N + 2P = number of predicate (binary) nodes + 1 = number of regions. It gives an upper bound on the number of tests needed for branch coverage and the number of independent paths.
 
@@ -149,7 +160,7 @@ FP is independent of programming language; LOC is not.
 
 **CK metrics for OO:** WMC, DIT, NOC, CBO, RFC, LCOM.
 
-### 2.7 Estimation, risk, reliability
+#### Estimation, risk, reliability
 
 **Basic COCOMO:** E = a(KLOC)ᵇ person-months; D = c(E)ᵈ months.
 
@@ -169,7 +180,7 @@ FP is independent of programming language; LOC is not.
 
 **Reliability:** MTBF = MTTF + MTTR. Availability = MTTF/(MTTF + MTTR).
 
-### 2.8 Testing
+#### Testing
 
 - **Verification:** "Are we building the product right?" **Validation:** "Are we building the right product?"
 - **Error** (human mistake) causes a **fault/defect** in code, which may cause a **failure** when run.
@@ -194,7 +205,7 @@ FP is independent of programming language; LOC is not.
 
 Testing can show the presence of errors, not their absence (Dijkstra).
 
-### 2.9 Configuration management and maintenance
+#### Configuration management and maintenance
 
 **SCM tasks:** identification, version control, change control, configuration audit, status reporting. A **baseline** is a formally approved item, changed only by formal procedure. *Version* vs *variant* vs *release* (given to customers).
 
@@ -207,7 +218,7 @@ Testing can show the presence of errors, not their absence (Dijkstra).
 
 **Reengineering:** inventory analysis, document restructuring, **reverse engineering** (code to design), code restructuring, data restructuring, **forward engineering**. **Refactoring** changes structure without changing behaviour.
 
-### 2.10 Further topics named in the official syllabus
+#### Further topics named in the official syllabus
 
 **Generic process terms:** a *framework activity* contains actions; each action has a **task set** (work tasks, products, quality points, milestones). A **process pattern** describes a proven solution to a process problem (stage, task or phase pattern).
 
@@ -255,21 +266,21 @@ Testing can show the presence of errors, not their absence (Dijkstra).
 
 **Reuse:** library, framework, component, design pattern, product line. Benefits: speed and tested quality. Costs: finding, understanding, adapting. **Version control:** centralised (Subversion) or distributed (Git); check-out, check-in, branch, merge. **Change control:** request, evaluation, decision by the change control board, change, audit, release.
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | Verification | Validation |
 |---|---|
 | Checks against the specification | Checks against the user's need |
 | Reviews, inspections, static | Usually by running the software |
 
-## 4. Formulas
+### Formulas
 
 - V(G) = E − N + 2; density = defects/KLOC
 - **DRE** = E/(E + D), E errors found before delivery, D defects after
 - Productivity = KLOC or FP / person-month
 - Average staff = E/D
 
-## 5. Solved examples
+### Solved examples
 
 **1. Cyclomatic complexity.** 11 edges, 9 nodes, connected: 11 − 9 + 2 = **4**, so there are 3 binary decisions.
 
@@ -291,7 +302,7 @@ Testing can show the presence of errors, not their absence (Dijkstra).
 
 **10. Equivalence classes.** Valid age 18 to 60. One valid class, two invalid (< 18, > 60): **3**. Boundary tests: 17, 18, 19, 59, 60, 61.
 
-## 6. Common traps
+### Common traps
 
 - Stubs are for lower modules (top-down), drivers for higher (bottom-up).
 - Prototyping handles unclear *requirements*; spiral handles *risk*.
@@ -300,13 +311,13 @@ Testing can show the presence of errors, not their absence (Dijkstra).
 - 100% statement coverage does not guarantee branch coverage.
 - V(G) counts each condition separately when a compound condition is split.
 
-## 7. Memory aids
+### Memory aids
 
 - Cohesion: **F**unny **S**tudents **C**an **P**erform **T**ricks **L**ike **C**lowns.
 - Coupling: **D**o **S**ome **C**oding **E**very **C**ool **C**lass.
 - Top-down: s**T**ubs.
 
-## 8. Quick revision
+### Quick revision
 
 - High cohesion, low coupling.
 - Spiral = risk. Waterfall = stable requirements.
@@ -317,11 +328,9 @@ Testing can show the presence of errors, not their absence (Dijkstra).
 - Perfective maintenance is usually the largest.
 - 23 GoF patterns: 5, 7, 11.
 
-## 9. Practice MCQs
+## Unit test
 
-More practice: [Q51 to Q60 on newer topics](../practice/paper-2-newer-topics.md).
-
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** Which process model is mainly risk-driven?
 
@@ -506,7 +515,7 @@ III. The Scrum Master is the sole person who writes code.
 - (C) 98%
 - (D) 95%
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

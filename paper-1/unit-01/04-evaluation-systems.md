@@ -1,10 +1,12 @@
 # Evaluation systems
 
-[Back to Unit 1](../01-teaching-aptitude.md)
+[Unit 1: Teaching Aptitude](../01-teaching-aptitude.md)
 
 **Syllabus covered:** elements and types of evaluation; evaluation in the Choice Based Credit System; computer-based testing; innovations in evaluation.
 
-## Three words
+## Learn
+
+### Three words
 
 **Start here.** A doctor's thermometer shows 39 °C: *measurement*. With cough and history she gathers the picture: *assessment*. "This is serious; begin treatment": *evaluation*, a judgement.
 
@@ -23,7 +25,7 @@ flowchart LR
 
 Each corner of this triangle affects the others: test what you aimed at and taught.
 
-## Types
+### Types
 
 **By time**
 
@@ -48,7 +50,7 @@ UGC NET is **norm-referenced**: only a set share of candidates qualify.
 
 **Assessment *for* learning** (formative), ***of*** learning (summative), ***as*** learning (self-assessment). **CCE** is continuous and comprehensive: all the time, and also the non-academic side.
 
-## Test items
+### Test items
 
 | Item | Good for | Weak at |
 |---|---|---|
@@ -65,7 +67,7 @@ An MCQ has a **stem**, a **key** and **distractors**.
 
 **Blueprint:** a table of content × objectives × marks, made before the test.
 
-## A good test
+### A good test
 
 | Quality | Question |
 |---|---|
@@ -99,7 +101,7 @@ A test can be reliable but not valid. It cannot be valid without being reliable 
 
 **A longer test** is usually more reliable.
 
-## Choice Based Credit System
+### Choice Based Credit System
 
 **Start here.** It is like a thali in which you choose some of the dishes yourself.
 
@@ -127,7 +129,7 @@ SGPA = 80/10 = **8.0**.
 
 **Benefits:** choice, mobility between institutions, less pressure of marks. **Problems:** need for more teachers, comparing grades across universities.
 
-## Computer-based testing
+### Computer-based testing
 
 | Good | Difficult |
 |---|---|
@@ -140,7 +142,7 @@ SGPA = 80/10 = **8.0**.
 
 If a test has several shifts, raw marks are changed to **percentiles** (*normalisation*), because papers may differ in difficulty.
 
-## Innovations
+### Innovations
 
 | Idea | Meaning |
 |---|---|
@@ -155,7 +157,11 @@ If a test has several shifts, raw marks are changed to **percentiles** (*normali
 
 **Expert note.** *Halo effect:* one good quality colours all marks. *Hawthorne effect:* people act differently because they are observed. *Teaching to the test* narrows learning.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. 45 of 60 students answer an item correctly. Find the difficulty index.
 2. Which evaluation finds *why* a student fails in recursion?
@@ -169,5 +175,100 @@ If a test has several shifts, raw marks are changed to **percentiles** (*normali
 2. **Diagnostic**.
 3. **Reliable, not valid**.
 4. **4**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Kinds of evaluation.* Match each kind with its time or purpose.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Placement | **I** | During the course, to improve learning |
+| **B** | Formative | **II** | To find the cause of repeated difficulties |
+| **C** | Diagnostic | **III** | At the end, to give a grade |
+| **D** | Summative | **IV** | Before the course, to find the starting level |
+
+Options:
+
+- (A) A-II, B-I, C-III, D-IV
+- (B) A-II, B-I, C-IV, D-III
+- (C) A-IV, B-I, C-II, D-III
+- (D) A-IV, B-I, C-III, D-II
+
+<details><summary>Show answer</summary>
+
+**(C)** A-IV, B-I, C-II, D-III
+
+Formative evaluation is **for** learning. Summative evaluation is **of** learning.
+
+</details>
+
+**Q2.** *Reference.* Ravi was 5th of 200 students. This statement is
+
+- (A) self-referenced
+- (B) norm-referenced
+- (C) diagnostic
+- (D) criterion-referenced
+
+<details><summary>Show answer</summary>
+
+**(B)** norm-referenced
+
+It compares him with other students. "He solved 80% of the tasks" would compare him with a fixed standard.
+
+</details>
+
+**Q3.** *CGPA.* A student has an SGPA of 8.0 with 20 credits and 7.0 with 30 credits. What is the CGPA?
+
+- (A) 7.4
+- (B) 7.0
+- (C) 7.5
+- (D) 7.6
+
+<details><summary>Show answer</summary>
+
+**(A)** 7.4
+
+(8 × 20 + 7 × 30)/50 = 370/50 = 7.4. Semesters with more credits count more.
+
+</details>
+
+**Q4.** *CBCS.* In the choice based credit system
+
+- **A.** students can choose some of the courses
+- **B.** credits show the work load of a course
+- **C.** every student must study the same papers
+- **D.** grades are used instead of only marks
+
+Options:
+
+- (A) A, B and C only
+- (B) D only
+- (C) B, C and D only
+- (D) A, B and D only
+
+<details><summary>Show answer</summary>
+
+**(D)** A, B and D only
+
+The system makes it easier to move credits between institutions.
+
+</details>
+
+**Q5.** *Good test.* A test gives nearly the same marks when it is repeated after two weeks. The test is
+
+- (A) objective only
+- (B) reliable
+- (C) comprehensive
+- (D) valid
+
+<details><summary>Show answer</summary>
+
+**(B)** reliable
+
+Reliability means steady results. Validity asks whether it measures what it should.
 
 </details>

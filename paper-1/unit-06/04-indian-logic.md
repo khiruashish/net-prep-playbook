@@ -1,10 +1,12 @@
 # Indian logic
 
-[Back to Unit 6](../06-logical-reasoning.md)
+[Unit 6: Logical Reasoning](../06-logical-reasoning.md)
 
 **Syllabus covered:** means of knowledge; pramanas: pratyaksha, anumana, upamana, shabda, arthapatti, anupalabdhi; structure and kinds of anumana; vyapti; hetvabhasas.
 
-## The question: how do we know?
+## Learn
+
+### The question: how do we know?
 
 **Start here.** You say, "There is a fire on the hill." I ask, "How do you know?" You may answer: I *see* it; I see *smoke*; a *trusted person* told me. Indian philosophers studied these sources with great care. A valid source of knowledge is a **pramana**.
 
@@ -16,7 +18,7 @@
 | Pramata | The knower |
 | Aprama | Doubt, error, memory, hypothetical argument (*tarka*) in Nyaya |
 
-## Six pramanas
+### Six pramanas
 
 | Pramana | English | Example |
 |---|---|---|
@@ -40,7 +42,7 @@
 
 **Memory aid:** each line keeps the ones above it. Nyaya was founded by **Gautama** (Akshapada), Vaisheshika by Kanada. *Navya-Nyaya* (new logic) began with **Gangesha** and his *Tattvachintamani*.
 
-### Perception (pratyaksha)
+#### Perception (pratyaksha)
 
 Contact of a sense with its object, giving knowledge that is without error and definite.
 
@@ -50,7 +52,7 @@ Contact of a sense with its object, giving knowledge that is without error and d
 
 *Laukika* (ordinary): outer by five senses, and inner by the mind. *Alaukika* (extraordinary): *samanyalakshana* (the class in the one), *jnanalakshana* (cold ice is "seen"), *yogaja* (of yogis).
 
-## Inference (anumana)
+### Inference (anumana)
 
 *Anu* = after, *mana* = knowledge: knowledge that comes **after** other knowledge.
 
@@ -62,7 +64,7 @@ Contact of a sense with its object, giving knowledge that is without error and d
 | Sapaksha | A sure case *with* the sadhya | Kitchen | – |
 | Vipaksha | A sure case *without* it | Lake | – |
 
-### Five members (panchavayava)
+#### Five members (panchavayava)
 
 | Member | Example |
 |---|---|
@@ -78,7 +80,7 @@ Contact of a sense with its object, giving knowledge that is without error and d
 | Example | **Needed** | Not needed |
 | Type | Deduction **and** induction; form and truth | Form |
 
-### Kinds
+#### Kinds
 
 | By purpose | |
 |---|---|
@@ -97,7 +99,7 @@ Contact of a sense with its object, giving knowledge that is without error and d
 | Kevalavyatireki | Only negative |
 | **Anvayavyatireki** | Both: kitchen and lake |
 
-## Vyapti
+### Vyapti
 
 **Start here.** Why may I go from smoke to fire? Because smoke is **never** found without fire. This fixed connection, *without exception and without condition*, is **vyapti**. It is the heart of inference.
 
@@ -115,7 +117,7 @@ So smoke is *pervaded* (vyapya) and fire is the *pervader* (vyapaka). **Fire doe
 
 **Paramarsha:** the joined thought "this hill has smoke, which is pervaded by fire". Inference comes right after it.
 
-## Hetvabhasa: false reasons
+### Hetvabhasa: false reasons
 
 **Start here.** A good reason (hetu) must: be in the paksha; be in the sapaksha; be absent from the vipaksha; not be contradicted; not be balanced by an equal counter-reason. If one fails, it is a *hetvabhasa*, "what only looks like a reason".
 
@@ -135,7 +137,11 @@ Indian fallacies are mostly about the *truth* of the reason, not only about form
 
 **Expert note.** Debate in Nyaya: **vada** (for truth), **jalpa** (to win), **vitanda** (only to destroy). The Buddhist **Dignaga** gave the *hetuchakra*, a wheel of nine reasons; **Dharmakirti** based vyapti on identity and causation. The Jaina **syadvada** has seven forms of statement with "in some respect" (*syat*).
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. How many pramanas does Nyaya accept?
 2. "The river is swollen, so it rained upstream." Which anumana is it?
@@ -149,5 +155,85 @@ Indian fallacies are mostly about the *truth* of the reason, not only about form
 2. **Sheshavat**.
 3. **Paksha**.
 4. **Badhita**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Pramanas.* Match each means of knowledge with its meaning.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Pratyaksha | **I** | Reliable word |
+| **B** | Anumana | **II** | Inference |
+| **C** | Upamana | **III** | Comparison |
+| **D** | Shabda | **IV** | Perception by the senses |
+
+Options:
+
+- (A) A-IV, B-II, C-I, D-III
+- (B) A-I, B-IV, C-III, D-II
+- (C) A-IV, B-II, C-III, D-I
+- (D) A-II, B-IV, C-III, D-I
+
+<details><summary>Show answer</summary>
+
+**(C)** A-IV, B-II, C-III, D-I
+
+The Nyaya school accepts these four. Mimamsa and Vedanta (Bhatta and Advaita) add Arthapatti and Anupalabdhi.
+
+</details>
+
+**Q2.** *Arthapatti.* "Devadatta is fat but does not eat by day. So he must eat at night." This is
+
+- (A) Arthapatti (postulation)
+- (B) Anupalabdhi (non-perception)
+- (C) Pratyaksha (perception)
+- (D) Upamana (comparison)
+
+<details><summary>Show answer</summary>
+
+**(A)** Arthapatti (postulation)
+
+Something not seen is assumed, because the facts cannot be explained without it.
+
+</details>
+
+**Q3.** *Anupalabdhi.* "There is no jar on the table, because I do not see one." This knowledge of absence is
+
+- (A) Upamana
+- (B) Smriti
+- (C) Shabda
+- (D) Anupalabdhi
+
+<details><summary>Show answer</summary>
+
+**(D)** Anupalabdhi
+
+What could be seen if it were there, and is not seen, is known to be absent.
+
+</details>
+
+**Q4.** *Inference.* Which terms belong to the structure of anumana?
+
+- **A.** Paksha (the place in question)
+- **B.** Sadhya (what is to be proved)
+- **C.** Hetu (the reason)
+- **D.** Shabda (testimony)
+
+Options:
+
+- (A) A and C only
+- (B) A, B and C only
+- (C) A only
+- (D) A, C and D only
+
+<details><summary>Show answer</summary>
+
+**(B)** A, B and C only
+
+Vyapti is the constant link between hetu and sadhya. Shabda is a separate means of knowledge.
 
 </details>

@@ -1,8 +1,28 @@
-# Paper 2, Unit 4: Database Management Systems
+# Unit 4: Database Management Systems
 
-[Back to index](../README.md)
+[Paper 2](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions | Asked in past papers |
+|---|---|---|
+| [1. Database concepts and architecture](unit-04/01-database-concepts-and-architecture.md) | 4 | 11 |
+| [2. Data modelling](unit-04/02-data-modelling.md) | 8 | 46 |
+| [3. SQL](unit-04/03-sql.md) | 9 | 26 |
+| [4. Normalisation](unit-04/04-normalisation.md) | 8 | 32 |
+| [5. Transactions and concurrency](unit-04/05-transactions-and-concurrency.md) | 4 | 21 |
+| [6. Query processing and optimization](unit-04/06-query-processing-and-optimization.md) | 4 | 8 |
+| [7. Enhanced data models](unit-04/07-enhanced-data-models.md) | 4 | 0 |
+| [8. Data warehousing and mining](unit-04/08-data-warehousing-and-mining.md) | 8 | 17 |
+| [9. Big data and NoSQL](unit-04/09-big-data-and-nosql.md) | 9 | 8 |
+
+The last column counts questions in 19 papers, December 2016 to June 2026.
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] Database concepts and architecture: data models, schemas, instances, three-schema architecture, data independence
 - [ ] Data modelling: ER diagram, relational model constraints, relational algebra, relational calculus, Codd rules
@@ -18,19 +38,9 @@
 
 Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [Database concepts and data modelling](unit-04/01-concepts-and-data-modelling.md)
-- [SQL](unit-04/02-sql.md)
-- [Normalisation](unit-04/03-normalisation.md)
-- [Files, indexes and query processing](unit-04/04-query-processing-indexing.md)
-- [Transactions, concurrency, recovery and security](unit-04/05-transactions-recovery-security.md)
-- [Object, distributed and other enhanced databases](unit-04/06-enhanced-data-models.md)
-- [Data warehousing, mining, big data and NoSQL](unit-04/07-warehousing-mining-bigdata-nosql.md)
-
-### 2.1 Basics
+#### Basics
 
 A **DBMS** reduces redundancy, controls sharing, enforces integrity and gives recovery and security.
 
@@ -49,7 +59,7 @@ flowchart TD
 
 Two-tier: client and server. Three-tier: client, application server, database server.
 
-### 2.2 ER model
+#### ER model
 
 | Concept | Symbol (Chen) |
 |---|---|
@@ -73,7 +83,7 @@ Two-tier: client and server. Three-tier: client, application server, database se
 
 **EER:** specialisation (top-down), generalisation (bottom-up), aggregation (a relationship treated as an entity). Constraints: disjoint/overlapping, total/partial.
 
-### 2.3 Relational model
+#### Relational model
 
 **Relation** = set of tuples. *Degree* = number of attributes; *cardinality* = number of tuples.
 
@@ -100,7 +110,7 @@ R(A,B) ÷ S(B) = π_A(R) − π_A((π_A(R) × S) − R).
 
 **Calculus:** *tuple* (variables are tuples) and *domain* (variables are values). Safe calculus has the same power as basic relational algebra. Neither can compute transitive closure.
 
-### 2.4 SQL
+#### SQL
 
 | Group | Commands |
 |---|---|
@@ -130,7 +140,7 @@ GROUP BY dept
 HAVING COUNT(*) >= 3;
 ```
 
-### 2.5 Functional dependencies
+#### Functional dependencies
 
 X → Y: equal X values force equal Y values.
 
@@ -140,7 +150,7 @@ X → Y: equal X values force equal Y values.
 
 **Minimal cover:** single attribute on the right, no extra attributes on the left, no redundant dependency.
 
-### 2.6 Normal forms
+#### Normal forms
 
 | NF | Condition | Removes |
 |---|---|---|
@@ -158,7 +168,7 @@ X → Y: equal X values force equal Y values.
 
 **Decomposition** must be **lossless** and should preserve dependencies. R into R1, R2 is lossless if R1 ∩ R2 → R1 or R1 ∩ R2 → R2. 3NF can always be reached with both properties. BCNF always lossless, but dependency preservation may fail.
 
-### 2.7 Transactions
+#### Transactions
 
 **ACID:** Atomicity (all or nothing; recovery), Consistency, Isolation (concurrency control), Durability (recovery).
 
@@ -185,7 +195,7 @@ X → Y: equal X values force equal Y values.
 
 Strict ⊂ cascadeless ⊂ recoverable.
 
-### 2.8 Concurrency control
+#### Concurrency control
 
 - **2PL:** growing phase, then shrinking phase. Guarantees conflict serializability; **deadlock is possible**.
 - **Strict 2PL:** holds exclusive locks until the end (avoids cascading rollback). **Rigorous:** holds all locks until the end. **Conservative:** takes all locks at the start (no deadlock).
@@ -201,7 +211,7 @@ Strict ⊂ cascadeless ⊂ recoverable.
 - **Optimistic (validation):** read, validate, write. Good when conflicts are rare.
 - **MVCC:** keeps versions, so readers do not block writers.
 
-### 2.9 Recovery
+#### Recovery
 
 **Write-ahead logging:** the log goes to disk before the data page.
 
@@ -214,7 +224,7 @@ Strict ⊂ cascadeless ⊂ recoverable.
 
 **Checkpoint** limits how much of the log is scanned. After a crash: transactions committed after the checkpoint are **redone**; those uncommitted are **undone**. **ARIES:** analysis, redo, undo.
 
-### 2.10 Files and indexes
+#### Files and indexes
 
 | Index | Ordered file? | Built on |
 |---|---|---|
@@ -235,7 +245,7 @@ A file can have only **one** primary or clustering index, but many secondary one
 
 **Hashing:** static (overflow chains); *extendible* (directory doubles, global and local depth); *linear* (no directory).
 
-### 2.11 Query processing
+#### Query processing
 
 Parse, translate to algebra, optimise, execute. **Heuristics:** do selections early, projections early, the most restrictive joins first, and avoid Cartesian products.
 
@@ -245,7 +255,7 @@ Parse, translate to algebra, optimise, execute. **Heuristics:** do selections ea
 - Block nested loop: b_r × b_s + b_r
 - Hash join: about 3(b_r + b_s)
 
-### 2.12 Enhanced models
+#### Enhanced models
 
 | Model | Point |
 |---|---|
@@ -263,7 +273,7 @@ Parse, translate to algebra, optimise, execute. **Heuristics:** do selections ea
 
 **Security:** *discretionary* (GRANT/REVOKE), *mandatory* (labels; Bell-LaPadula: no read up, no write down), *role-based*. **SQL injection** is prevented mainly with parameterised queries.
 
-### 2.13 Warehousing and mining
+#### Warehousing and mining
 
 **Data warehouse (Inmon):** subject-oriented, integrated, time-variant, non-volatile. **ETL:** extract, transform, load. **Data mart:** for one department.
 
@@ -290,7 +300,7 @@ n dimensions without hierarchies: **2ⁿ** cuboids.
 
 **Apriori property:** every subset of a frequent itemset is frequent.
 
-### 2.14 Big data and NoSQL
+#### Big data and NoSQL
 
 **Hadoop:** **HDFS** (NameNode holds metadata, DataNodes hold blocks; default block 128 MB, replication 3), **YARN** (resource management), **MapReduce** (map, shuffle and sort, reduce).
 
@@ -303,7 +313,7 @@ n dimensions without hierarchies: **2ⁿ** cuboids.
 
 **CAP theorem:** when a network **partition** occurs, a distributed system must choose between consistency and availability. **BASE:** basically available, soft state, eventual consistency.
 
-### 2.15 Further topics named in the official syllabus
+#### Further topics named in the official syllabus
 
 **Update operations and violations:** *insert* can violate domain, key, entity and referential integrity. *Delete* can violate only referential integrity. *Update* of a primary key acts like a delete plus an insert.
 
@@ -339,21 +349,21 @@ n dimensions without hierarchies: **2ⁿ** cuboids.
 
 **Quorum:** with N replicas, reads see the latest write if **R + W > N**. Example: N = 3, W = 2, R = 2 works, since 4 > 3.
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | 3NF | BCNF |
 |---|---|
 | Allows X → A if A is prime | Never allows it unless X is a super key |
 | Always dependency preserving possible | Not always |
 
-## 4. Formulas
+### Formulas
 
 - Support(A ⇒ B) = P(A ∪ B together); confidence = support(A and B)/support(A); lift = confidence/support(B).
 - Entropy = −Σ pᵢ log₂ pᵢ; Gini = 1 − Σ pᵢ².
 - Blocking factor = ⌊block size/record size⌋. Blocks = ⌈records/bfr⌉.
 - Serial schedules of n transactions: n!. Schedules of transactions with n₁, n₂ operations: (n₁ + n₂)!/(n₁! n₂!).
 
-## 5. Solved examples
+### Solved examples
 
 **1. Candidate key.** R(A,B,C,D,E); A→B, BC→D, D→E. A and C never appear on the right. (AC)⁺ = A,C,B,D,E. The only key is **AC**. A→B is a partial dependency, so R is only in **1NF**.
 
@@ -375,7 +385,7 @@ n dimensions without hierarchies: **2ⁿ** cuboids.
 
 **10. NULL.** Column values 10, NULL, 20. COUNT(*) = 3, COUNT(col) = 2, AVG(col) = **15**, not 10.
 
-## 6. Common traps
+### Common traps
 
 - 2NF concerns *non-prime* attributes and *any* candidate key.
 - 2PL ensures serializability, not freedom from deadlock.
@@ -384,12 +394,12 @@ n dimensions without hierarchies: **2ⁿ** cuboids.
 - π removes duplicates; SELECT does not unless DISTINCT is used.
 - CAP does not mean "choose any two at all times"; the choice arises during a partition.
 
-## 7. Memory aids
+### Memory aids
 
 - 3NF: "the key, the whole key, and nothing but the key."
 - Wait-**die**: young **dies**. **Wound**-wait: old **wounds**.
 
-## 8. Quick revision
+### Quick revision
 
 - Logical independence is harder than physical.
 - Weak entity: owner's key + partial key.
@@ -400,11 +410,9 @@ n dimensions without hierarchies: **2ⁿ** cuboids.
 - Star: denormalised dimensions. Snowflake: normalised.
 - HDFS: NameNode metadata, DataNode data.
 
-## 9. Practice MCQs
+## Unit test
 
-More practice: [Q31 to Q40 on newer topics](../practice/paper-2-newer-topics.md).
-
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** Changing the conceptual schema without changing external schemas is
 
@@ -589,7 +597,7 @@ III. Deferred update needs undo after a crash.
 - (C) Classification
 - (D) Association
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

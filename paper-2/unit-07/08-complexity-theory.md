@@ -1,0 +1,378 @@
+# Complexity theory
+
+[Unit 7: Data Structures and Algorithms](../07-data-structures-algorithms.md)
+
+*Which problems are hard: P, NP, NP-complete, reductions, Cook’s theorem*
+
+**Exam weight:** 9 questions in 8 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+Some problems can be solved quickly. For others nobody knows a quick way. **Complexity theory** sorts them.
+
+- **P:** solvable quickly (in polynomial time, such as n²). Sorting, shortest path.
+- **NP:** a given answer can be **checked** quickly. A filled Sudoku is easy to check, even if it is hard to solve.
+- **NP-hard:** at least as hard as everything in NP.
+- **NP-complete:** in NP **and** NP-hard. The hardest ones inside NP.
+
+Every P problem is in NP. Whether **P = NP** is a famous open question.
+
+**Reduction A ≤p B:** turn A into B quickly. Then B is at least as hard as A.
+
+- If B is in P, then A is in P.
+- If A is NP-hard, then B is NP-hard.
+
+**Cook's theorem:** SAT (can a logic formula be made true?) is NP-complete. It was the first one.
+
+**Other NP-complete problems:** 3-SAT, clique, vertex cover, Hamiltonian cycle, subset sum, graph 3-colouring, travelling salesman (yes/no form).
+
+**Worked example.** To prove problem X is NP-complete: 1. Show an answer to X can be checked quickly, so X is in NP. 2. Take a known NP-complete problem and reduce it **to** X. The direction matters.
+
+**Worked example.** n dots: a set S is independent (no edges inside) exactly when the other dots form a vertex cover. So with 10 dots and a largest independent set of 6, the smallest vertex cover is 4.
+
+**Exam tip.** 2-SAT and 2-colouring are in P. 3-SAT and 3-colouring are NP-complete. The halting problem is NP-hard but not in NP.
+
+**Quick check.** If one NP-complete problem is solved in polynomial time, what follows?
+
+<details>
+<summary>Show the answer</summary>
+
+P = NP.
+
+</details>
+
+**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q26.
+
+### Lower bounds and comparison trees
+
+How quick can sorting ever be? Draw every comparison as a fork with two ways: a **decision tree**. It needs at least n! leaves, one for each possible order. A tree with that many leaves has height at least log₂(n!), which is about n log n.
+
+**Worked example.** 3 items: 3! = 6 leaves, so at least ⌈log₂ 6⌉ = 3 comparisons. For 5 items: ⌈log₂ 120⌉ = 7.
+
+**Worked example.** Searching a sorted list of n: at least ⌈log₂(n + 1)⌉ comparisons.
+
+**Lower bound by reduction:** if a quick method for problem B would give a quick method for sorting, then B cannot be quicker than sorting. Example: finding the **convex hull** needs at least n log n.
+
+**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q109.
+
+### P, NP, NP-hard and NP-complete, with a picture
+
+```mermaid
+flowchart TD
+  H[NP-hard: at least as hard as all of NP] --- C[NP-complete: in both]
+  C --- N[NP: answers can be checked quickly]
+  N --- P[P: can be solved quickly]
+```
+
+This picture assumes P ≠ NP, which most people believe but nobody has proved.
+
+| Easy (P) | Similar but hard (NP-complete) |
+|---|---|
+| Shortest path | Longest simple path |
+| Euler circuit | Hamilton circuit |
+| 2-SAT | 3-SAT |
+| 2-colouring | 3-colouring |
+| Minimum spanning tree | Travelling salesman (yes/no form) |
+| Fractional knapsack | 0/1 knapsack (yes/no form) |
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q57; [June 2023](../../previous-papers/sessions/june-2023.md) Q16.
+
+### Reducibility, worked
+
+**Clique to vertex cover.** A **clique** is a group where all know each other. The **complement graph** joins those who were not joined.
+
+G has a clique of size k exactly when its complement has a vertex cover of size n − k.
+
+**Worked example.** n = 6 and a largest clique of 4: the complement has a smallest vertex cover of 2.
+
+So a quick method for vertex cover would give one for clique. **Direction:** known hard problem → new problem.
+
+**co-NP:** problems where a "no" answer can be checked quickly, such as "is this formula always true?".
+
+**Pseudo-polynomial:** knapsack takes O(nW). It looks quick, but W may be a huge number written in a few digits, so it is not truly polynomial.
+
+### SAT versions, and the circle of reductions
+
+| Problem | Class |
+|---|---|
+| 2-SAT, Horn-SAT | P |
+| SAT, 3-SAT, circuit SAT | NP-complete |
+| "Is a DNF formula satisfiable?" | P: check each group |
+| "Is a formula always true?" | co-NP-complete |
+
+Deciding whether a Boolean function of n variables can be 1 needs up to 2ⁿ rows by trying all; no quick general method is known.
+
+**NP-complete and NP-hard:** every NP-complete problem is NP-hard, but not the other way round. If P = NP, all NP-complete problems are in P.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q32; [July 2018](../../previous-papers/july-2018-paper-2.md) Q30; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q56.
+
+### What NP does and does not say
+
+If a problem is in NP, it can be solved in **non-deterministic polynomial** time, in **exponential** time and with **polynomial memory**. Whether it can be solved in deterministic polynomial time is **not known** in general.
+
+**co-NP** holds the opposites of NP problems. P lies inside both. If P = NP, then NP = co-NP.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q67; [June 2026](../../previous-papers/sessions/june-2026.md) Q115.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Lower bound theory
+
+**Start here.** An algorithm shows that a problem is *not harder* than something. A lower bound shows that **no** algorithm can do better. When the two meet, the algorithm is optimal.
+
+#### Comparison trees
+
+Each comparison has two results, so an algorithm is a binary tree. Each possible answer needs a leaf.
+
+```mermaid
+flowchart TD
+  A{"a < b?"} -->|Yes| B{"b < c?"}
+  A -->|No| C{"a < c?"}
+  B -->|Yes| D["a b c"]
+  B -->|No| E{"a < c?"}
+  E -->|Yes| F["a c b"]
+  E -->|No| G["c a b"]
+  C -->|Yes| H["b a c"]
+  C -->|No| I{"b < c?"}
+  I -->|Yes| J["b c a"]
+  I -->|No| K["c b a"]
+```
+
+Sorting 3 items has 3! = 6 answers, so the height is at least ⌈log₂ 6⌉ = **3**.
+
+| Problem | Answers | Bound |
+|---|---|---|
+| Sort n items | n! | ⌈log₂ n!⌉ = Ω(n log n) |
+| Search a sorted list | n + 1 | ⌈log₂(n + 1)⌉ |
+| Merge two lists of n | C(2n, n) | about 2n; exactly 2n − 1 |
+| Find the maximum | – | n − 1, since every other item must lose once |
+
+**Trap.** Counting and radix sort do not break the bound. They do not work by *comparing* items.
+
+#### Lower bounds by reduction
+
+If a hard problem A can be solved with the help of B plus little extra work, then B is at least as hard.
+
+**Example.** To sort x₁, …, xₙ, make points (xᵢ, xᵢ²) on a parabola and find their convex hull. Reading round the hull gives the sorted order. So the convex hull needs **Ω(n log n)**. Element uniqueness and closest pair have the same bound.
+
+### P and NP
+
+**Start here.** A sudoku can be hard to solve but is quick to check. **P** = quick to *solve*. **NP** = a "yes" is quick to *check* if someone gives you the solution.
+
+| Class | Meaning |
+|---|---|
+| P | Solved in polynomial time |
+| NP | A yes-answer has a proof that is checked in polynomial time |
+| co-NP | A no-answer has such a proof |
+| NP-hard | At least as hard as everything in NP |
+| NP-complete | In NP **and** NP-hard |
+
+The picture if P ≠ NP, as most people believe:
+
+```mermaid
+flowchart LR
+  subgraph NP
+    P["P: shortest path, MST, 2-SAT"]
+    C["NP-complete: SAT, clique, TSP decision"]
+  end
+  C --- H["NP-hard outside NP: halting problem"]
+```
+
+- P ⊆ NP and P ⊆ co-NP are **proved**. P = NP is an **open** question.
+- If *one* NP-complete problem is in P, then P = NP.
+- NP means *nondeterministic polynomial*, not "non-polynomial".
+
+### Reductions
+
+A ≤ₚ B: turn any case of A into a case of B in polynomial time, with the same yes/no answer. So **B is at least as hard as A**.
+
+| Known | Conclusion |
+|---|---|
+| A ≤ₚ B and B in P | A in P |
+| A ≤ₚ B and A NP-hard | B NP-hard |
+| A ≤ₚ B and B NP-hard | **Nothing** about A |
+
+**To prove X NP-complete:** (1) show X is in NP; (2) reduce a *known* NP-complete problem **to X**. The wrong direction is the most common mistake.
+
+```mermaid
+flowchart LR
+  S["SAT (Cook-Levin)"] --> T[3-SAT]
+  T --> C[Clique]
+  C --> V[Vertex cover]
+  V --> H[Hamiltonian cycle]
+  H --> TSP
+  T --> SS[Subset sum]
+  T --> G[3-colouring]
+```
+
+**Worked reduction: independent set and vertex cover.** In a graph, S is *independent* if no edge joins two of its members. Then every edge has an end outside S, so V − S is a *vertex cover*. The reverse also holds. So a graph with 10 vertices has an independent set of size 4 if and only if it has a vertex cover of size **6**.
+
+**Clique.** A clique in G is an independent set in the complement of G.
+
+### Near neighbours
+
+Small changes jump the border:
+
+| In P | NP-complete |
+|---|---|
+| 2-SAT | 3-SAT |
+| 2-colouring | 3-colouring |
+| Euler circuit | Hamiltonian cycle |
+| Shortest path | Longest simple path |
+| Fractional knapsack | 0/1 knapsack |
+| Minimum spanning tree | Travelling salesman |
+| Linear programming | Integer programming |
+| 2-D matching | 3-D matching |
+
+### What to do with a hard problem
+
+Use small inputs, special cases, approximation, heuristics, randomisation or branch and bound.
+
+**Expert note**
+
+- **Weakly** NP-complete problems (knapsack, subset sum) have pseudo-polynomial algorithms. **Strongly** NP-complete ones (TSP, 3-partition, bin packing) do not, unless P = NP.
+- If P ≠ NP, there are problems in NP that are neither in P nor NP-complete (Ladner). Factoring and graph isomorphism are candidates.
+- P ⊆ NP ⊆ PSPACE = NPSPACE ⊆ EXPTIME.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. What is the least worst-case number of comparisons that the tree argument gives for sorting 5 items?
+2. A is NP-complete, and A ≤ₚ B. B is in NP. What is B?
+3. A graph has 12 vertices and its smallest vertex cover has 7. How large is its largest independent set?
+4. Is every problem in P also in co-NP?
+
+<details>
+<summary>Show answers</summary>
+
+1. **7**. log₂ 120 = 6.9.
+2. **NP-complete**.
+3. **5**.
+4. **Yes**. P is closed under complement.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Classes.* Match each class with its meaning.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | P | **I** | A given answer is checked in polynomial time |
+| **B** | NP | **II** | Solved in polynomial time |
+| **C** | NP-hard | **III** | In NP and NP-hard |
+| **D** | NP-complete | **IV** | At least as hard as every problem in NP |
+
+Options:
+
+- (A) A-II, B-I, C-IV, D-III
+- (B) A-III, B-I, C-IV, D-II
+- (C) A-III, B-II, C-IV, D-I
+- (D) A-I, B-III, C-IV, D-II
+
+<details><summary>Show answer</summary>
+
+**(A)** A-II, B-I, C-IV, D-III
+
+The halting problem is NP-hard but not in NP.
+
+</details>
+
+**Q2.** *Which is easy?.* Which problem has a known polynomial method?
+
+- (A) Longest simple path
+- (B) Travelling salesman (decision)
+- (C) 3-colouring of a graph
+- (D) Shortest path between two towns
+
+<details><summary>Show answer</summary>
+
+**(D)** Shortest path between two towns
+
+The other three are NP-complete.
+
+</details>
+
+**Q3.** *Reductions.* A can be reduced to B in polynomial time. Which follow?
+
+- **A.** If B is in P, then A is in P
+- **B.** If A is in P, then B is in P
+- **C.** If A is NP-hard, then B is NP-hard
+- **D.** B can always be reduced to A
+
+Options:
+
+- (A) C only
+- (B) A and B only
+- (C) A and C only
+- (D) A, B and C only
+
+<details><summary>Show answer</summary>
+
+**(C)** A and C only
+
+The reduction shows that B is **at least as hard** as A.
+
+</details>
+
+**Q4.** *Vertex cover.* A graph has 12 vertices and its largest independent set has 7. How large is its smallest vertex cover?
+
+- (A) 6
+- (B) 5
+- (C) 7
+- (D) 12
+
+<details><summary>Show answer</summary>
+
+**(B)** 5
+
+The rest of an independent set is a vertex cover: 12 − 7.
+
+</details>
+
+**Q5.** *Lower bound by reduction.* Comparison-based convex hull (points listed in order) needs Ω(n log n) time because
+
+- (A) Every point must be compared with every other
+- (B) It can be reduced to sorting in linear time
+- (C) It is NP-hard
+- (D) Sorting can be reduced to it in linear time
+
+<details><summary>Show answer</summary>
+
+**(D)** Placing each number x at (x, x²) gives a hull whose order sorts the numbers. A reduction in the other direction would give only an upper bound.
+
+</details>
+
+## Past papers
+
+7 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2026](../../previous-papers/sessions/june-2026.md) | 109, 115 |
+| [December 2024](../../previous-papers/sessions/december-2024.md) | 26 |
+| [June 2023](../../previous-papers/sessions/june-2023.md) | 16 |
+| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 56 |
+| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 57 |
+| [June 2019](../../previous-papers/sessions/june-2019.md) | 67 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q32: Height of a decision tree for sorting.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q30: Cost of deciding whether an n-variable Boolean function can be 1.

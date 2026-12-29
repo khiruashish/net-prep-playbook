@@ -1,10 +1,12 @@
 # Effective and classroom communication, and barriers
 
-[Back to Unit 4](../04-communication.md)
+[Unit 4: Communication](../04-communication.md)
 
 **Syllabus covered:** effective communication: verbal and non-verbal, inter-cultural and group communication, classroom communication; barriers to effective communication.
 
-## What makes it effective?
+## Learn
+
+### What makes it effective?
 
 **Start here.** The test is not "Did I say it well?" but "Did the other person understand it as I meant it?"
 
@@ -16,7 +18,7 @@
 
 **Active listening:** attend, do not interrupt, ask, repeat in your own words, notice feelings, then answer. *Hearing* is physical; *listening* is a choice. Kinds: appreciative, empathic, comprehensive, critical.
 
-## Non-verbal communication
+### Non-verbal communication
 
 | Name | Is about | Example |
 |---|---|---|
@@ -42,7 +44,7 @@
 
 **Trap.** "93% of communication is non-verbal" is a wrong use of Mehrabian's studies. His 7–38–55 rule was about *feelings and attitudes* when words and tone disagree, not about all communication.
 
-## Inter-cultural communication
+### Inter-cultural communication
 
 **Start here.** A thumbs-up is friendly in one country and rude in another. Culture gives the code book.
 
@@ -55,7 +57,7 @@
 
 *Ethnocentrism:* judging others by one's own culture. *Stereotype:* one fixed picture of a whole group. The cure is curiosity, simple language and checking.
 
-## Group communication
+### Group communication
 
 | Tuckman's stage | What happens |
 |---|---|
@@ -67,7 +69,7 @@
 
 **Groupthink** (Janis): the wish to agree stops criticism. Name someone to argue against the plan. **Social loafing:** people do less in a group. *Cohesive* does not always mean *right*.
 
-## Classroom communication
+### Classroom communication
 
 **Start here.** A class is communication with a purpose. The teacher sends, but also reads thirty faces.
 
@@ -99,7 +101,7 @@ So classes 1 to 7 are the teacher, 8 and 9 the student.
 
 **Feedback** should be quick, specific, about the *work* and not the person.
 
-## Barriers
+### Barriers
 
 ```mermaid
 flowchart TD
@@ -137,7 +139,11 @@ flowchart TD
 
 Good communication makes the *open* pane larger: *tell* (makes hidden smaller) and *ask for feedback* (makes blind smaller).
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. The study of personal distance has which name?
 2. A teacher uses many technical words in the first lesson. Which barrier is it?
@@ -151,5 +157,85 @@ Good communication makes the *open* pane larger: *tell* (makes hidden smaller) a
 2. **Semantic**.
 3. **9, student initiation**.
 4. **Filtering**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Barriers.* Match each barrier with an example.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Physical | **I** | Fear of the examiner |
+| **B** | Semantic | **II** | A gesture that is polite here and rude there |
+| **C** | Psychological | **III** | A word with two meanings |
+| **D** | Cultural | **IV** | A noisy fan in the room |
+
+Options:
+
+- (A) A-IV, B-III, C-I, D-II
+- (B) A-II, B-III, C-I, D-IV
+- (C) A-I, B-III, C-II, D-IV
+- (D) A-III, B-I, C-IV, D-II
+
+<details><summary>Show answer</summary>
+
+**(A)** A-IV, B-III, C-I, D-II
+
+Semantic means "about meaning".
+
+</details>
+
+**Q2.** *The seven Cs.* Which belong to the seven Cs of communication?
+
+- **A.** Clear
+- **B.** Concise
+- **C.** Complicated
+- **D.** Courteous
+
+Options:
+
+- (A) A, B and D only
+- (B) B, C and D only
+- (C) A and D only
+- (D) A, C and D only
+
+<details><summary>Show answer</summary>
+
+**(A)** A, B and D only
+
+The others are complete, concrete, correct and considerate. (Lists differ a little from book to book.)
+
+</details>
+
+**Q3.** *Classroom.* A student gives a wrong answer. Which reaction helps communication most?
+
+- (A) Laughing kindly
+- (B) Asking how the student reached it
+- (C) Moving on without a word
+- (D) Naming the student as an example for the class
+
+<details><summary>Show answer</summary>
+
+**(B)** Asking how the student reached it
+
+It shows respect and uncovers the misunderstanding.
+
+</details>
+
+**Q4.** *Empathy.* Empathy in communication means
+
+- (A) agreeing with everything
+- (B) giving quick advice
+- (C) feeling sorry for the other person
+- (D) seeing the matter from the other person's side
+
+<details><summary>Show answer</summary>
+
+**(D)** seeing the matter from the other person's side
+
+Feeling sorry is sympathy. One can understand a view without sharing it.
 
 </details>

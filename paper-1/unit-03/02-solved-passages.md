@@ -1,12 +1,14 @@
 # Solved passages, from easy to hard
 
-[Back to Unit 3](../03-comprehension.md)
+[Unit 3: Comprehension](../03-comprehension.md)
 
 **Syllabus covered:** practice with passages. All passages here were written for this playbook.
 
+## Learn
+
 Read each passage once, answer, and then open the explanation. Use a timer: 4, 6 and 8 minutes.
 
-## Passage 1: easy
+### Passage 1: easy
 
 > A small village in the dry south had a tank that was three hundred years old. For most of its life the farmers cleaned it every summer. They carried the silt to their fields, where it fed the soil. When electric pumps arrived in the 1980s, each farmer could reach water from his own well, and the summer cleaning stopped. Within twenty years the tank was half full of silt. The wells, which had always been fed by water that seeped from the tank, began to run dry. In 2010 the village started the cleaning again. The first good monsoon filled the tank, and by the next year most of the wells had water.
 
@@ -26,7 +28,7 @@ Read each passage once, answer, and then open the explanation. Use a timer: 4, 6
 
 </details>
 
-## Passage 2: medium
+### Passage 2: medium
 
 > It is often said that machines will take over the work of teachers. The claim rests on a narrow picture of what a teacher does. If teaching were only the delivery of facts, the printed book would have ended the profession five centuries ago. It did not. Books made facts cheap, and so made something else more valuable: the person who can notice that a student is lost, guess why, and choose the next question. A program can now do a part of this. It can find a pattern of errors faster than any person. What it cannot yet do is care whether the student gives up, and students seem to know the difference. The sensible question, then, is not whether machines will replace teachers, but which parts of the work teachers should be glad to hand over.
 
@@ -52,7 +54,7 @@ Read each passage once, answer, and then open the explanation. Use a timer: 4, 6
 
 </details>
 
-## Passage 3: hard
+### Passage 3: hard
 
 > Averages comfort us because they seem to describe everybody. In fact an average may describe nobody. A town in which half the families earn ten thousand rupees a month and the other half earn ninety thousand has an average income of fifty thousand, a sum that not one household receives. The error is harmless in a classroom exercise. It is less so when a bus fare is fixed at what "the average family can afford". Some will reply that the median would cure the problem. It would not in this case, for the difficulty lies not in the choice of one number but in the wish for one number. A policy that must serve two groups needs at least two figures, and perhaps the courage to admit that they call for two different answers.
 
@@ -81,7 +83,7 @@ Read each passage once, answer, and then open the explanation. Use a timer: 4, 6
 
 </details>
 
-## What to learn from your mistakes
+### What to learn from your mistakes
 
 | If you missed | Practise |
 |---|---|
@@ -92,3 +94,90 @@ Read each passage once, answer, and then open the explanation. Use a timer: 4, 6
 | Time | Read the questions first |
 
 Now try the practice questions on the [Unit 3 page](../03-comprehension.md).
+
+## Practice
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Passage: Learning to estimate**
+
+Read the passage and answer the questions that follow.
+
+> "Ask a child how many beans are in a jar and you will get a number at once. Ask an engineer and you will get a question: how big is the jar? The second answer is slower but better, because it breaks the unknown into parts that can be judged. Schools reward the exact answer and seldom the sensible guess. This is a pity. Most decisions in life, from buying paint to planning a journey, need a figure that is good enough and soon enough. An estimate is not a careless calculation. It is a careful one that knows its own limits."
+
+**Q1.** *Purpose.* The writer mainly wants to
+
+- (A) argue that estimating deserves more attention
+- (B) explain how paint is bought
+- (C) prove that exact answers are useless
+- (D) show that children are poor at arithmetic
+
+<details><summary>Show answer</summary>
+
+**(A)** argue that estimating deserves more attention
+
+"This is a pity" shows the writer's wish. Exact answers are not called useless.
+
+</details>
+
+**Q2.** *Assumption.* Which assumption lies behind the argument?
+
+- (A) Every jar has the same size
+- (B) Children always refuse to guess
+- (C) Engineers never make exact calculations
+- (D) Estimating can be improved by training
+
+<details><summary>Show answer</summary>
+
+**(D)** Estimating can be improved by training
+
+If it could not be learned, there would be no reason to blame the schools.
+
+</details>
+
+**Q3.** *Contrast.* The child and the engineer are compared in order to show
+
+- (A) that children should become engineers
+- (B) that jars are hard to measure
+- (C) the difference between a quick guess and a reasoned estimate
+- (D) that questions are impolite
+
+<details><summary>Show answer</summary>
+
+**(C)** the difference between a quick guess and a reasoned estimate
+
+The engineer first asks for facts that make the judgement better.
+
+</details>
+
+**Q4.** *Last sentence.* "It knows its own limits" means that an estimate
+
+- (A) is limited by law
+- (B) can be used only by experts
+- (C) should never be written down
+- (D) includes an idea of how wrong it may be
+
+<details><summary>Show answer</summary>
+
+**(D)** includes an idea of how wrong it may be
+
+A good estimate says, for example, "about 400, perhaps 50 more or less".
+
+</details>
+
+**Q5.** *Title.* Which title fits best?
+
+- (A) The Life of an Engineer
+- (B) In Praise of the Good Guess
+- (C) How to Count Beans
+- (D) Why Schools Teach Exact Sums
+
+<details><summary>Show answer</summary>
+
+**(B)** In Praise of the Good Guess
+
+It covers the whole argument. The others pick only one detail.
+
+</details>

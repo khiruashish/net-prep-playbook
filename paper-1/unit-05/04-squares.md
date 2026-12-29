@@ -1,10 +1,12 @@
 # Math tricks: squares
 
-[Back to Unit 5](../05-mathematical-reasoning-aptitude.md)
+[Unit 5: Mathematical Reasoning and Aptitude](../05-mathematical-reasoning-aptitude.md)
+
+## Learn
 
 Fast ways to square a number without long multiplication. They help in number series, data interpretation and compound interest questions.
 
-## The one rule
+### The one rule
 
 Pick a round base close to n. Let d be the gap between them.
 
@@ -12,7 +14,7 @@ Pick a round base close to n. Let d be the gap between them.
 
 It works because (B ± d)² = B(B ± 2d) + d², and B ± 2d is n moved by d once more.
 
-## Which method to use
+### Which method to use
 
 | Number | Method | Example |
 |---|---|---|
@@ -22,7 +24,7 @@ It works because (B ± d)² = B(B ± 2d) + d², and B ± 2d is n moved by d once
 | Ends in 5 | Tens digit × next number, then 25 | 75² = 7 × 8, 25 = **5625** |
 | Any other | Nearest ten as the base | 73² = 76 × 70 + 9 = **5329** |
 
-## Base 50: numbers from 30 to 70
+### Base 50: numbers from 30 to 70
 
 Above 50, add the gap to 25. Below 50, subtract it from 25. This is because (50 ± d)² = (25 ± d) × 100 + d².
 
@@ -38,28 +40,28 @@ Above 50, add the gap to 25. Below 50, subtract it from 25. This is because (50 
 | 58 | 33 | 64 | **3364** | 42 | 17 | 64 | **1764** |
 | 59 | 34 | 81 | **3481** | 41 | 16 | 81 | **1681** |
 
-### Carry when d is 10 or more
+#### Carry when d is 10 or more
 
 Only two digits of d² stay on the right; the rest is added to the left.
 
 - 62²: d = 12, left 25 + 12 = 37, d² = 144. Carry 1: 38, 44 = **3844**.
 - 38²: d = 12, left 25 − 12 = 13, d² = 144. Carry 1: 14, 44 = **1444**.
 
-## Base 100: numbers from 80 to 120
+### Base 100: numbers from 80 to 120
 
 Move the number itself, not 25.
 
 - 88²: d = 12, left 88 − 12 = 76, d² = 144. Carry 1: 77, 44 = **7744**.
 - 104²: d = 4, left 104 + 4 = 108, d² = 16: **10816**.
 
-## Numbers ending in 5
+### Numbers ending in 5
 
 Multiply the tens digit by the next number, then write 25.
 
 - 35²: 3 × 4 = 12, then 25 = **1225**.
 - 85²: 8 × 9 = 72, then 25 = **7225**.
 
-## Nearest ten: all other numbers
+### Nearest ten: all other numbers
 
 Move one copy to the ten and the other the opposite way.
 
@@ -67,11 +69,11 @@ Move one copy to the ten and the other the opposite way.
 - 27² = 30 × 24 + 3² = 720 + 9 = **729**.
 - 84² = 80 × 88 + 4² = 7040 + 16 = **7056**.
 
-## Next to a known square
+### Next to a known square
 
 Add n and n + 1: 71² = 70² + 70 + 71 = 4900 + 141 = **5041**.
 
-## Three-digit numbers
+### Three-digit numbers
 
 The same rule works.
 
@@ -79,11 +81,11 @@ The same rule works.
 - 298² = 296 × 300 + 4 = **88804**.
 - 115² = 11 × 12, then 25 = **13225**.
 
-## Quick check on options
+### Quick check on options
 
 A perfect square never ends in 2, 3, 7 or 8.
 
-## Table of squares, 10 to 99
+### Table of squares, 10 to 99
 
 The row is the tens digit and the column is the units digit.
 
@@ -99,7 +101,7 @@ The row is the tens digit and the column is the units digit.
 | **8_** | 6400 | 6561 | 6724 | 6889 | 7056 | 7225 | 7396 | 7569 | 7744 | 7921 |
 | **9_** | 8100 | 8281 | 8464 | 8649 | 8836 | 9025 | 9216 | 9409 | 9604 | 9801 |
 
-## Practice
+### Practice
 
 Find each square in your head. Aim for all 20 in 5 minutes, then open the answers.
 
@@ -147,5 +149,71 @@ Find each square in your head. Aim for all 20 in 5 minutes, then open the answer
 18. **6561** (6400 + 80 + 81)
 19. **38025** (19 × 20 = 380, then 25)
 20. **92416** (300 × 308 + 16)
+
+</details>
+
+## Practice
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Ending in 5.* What is 85²? (Shortcut: 8 × 9, then write 25.)
+
+- (A) 7225
+- (B) 6425
+- (C) 7325
+- (D) 7025
+
+<details><summary>Show answer</summary>
+
+**(A)** 7225
+
+8 × 9 = 72, then 25: 7225. This works for every number that ends in 5.
+
+</details>
+
+**Q2.** *Near 100.* What is 97²? (Shortcut: 100 − 3.)
+
+- (A) 9709
+- (B) 9409
+- (C) 9309
+- (D) 9491
+
+<details><summary>Show answer</summary>
+
+**(B)** 9409
+
+97 − 3 = 94, and 3² = 09: 9409.
+
+</details>
+
+**Q3.** *Difference of squares.* What is 53² − 47²?
+
+- (A) 1200
+- (B) 300
+- (C) 600
+- (D) 36
+
+<details><summary>Show answer</summary>
+
+**(C)** 600
+
+(53 + 47) × (53 − 47) = 100 × 6.
+
+</details>
+
+**Q4.** *Last digit.* Which number can **not** be the square of a whole number?
+
+- (A) 3844
+- (B) 4096
+- (C) 3872
+- (D) 3969
+
+<details><summary>Show answer</summary>
+
+**(C)** 3872
+
+Squares never end in 2, 3, 7 or 8. The others are 62², 63² and 64².
 
 </details>

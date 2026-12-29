@@ -1,0 +1,470 @@
+# Transactions and concurrency
+
+[Unit 4: Database Management Systems](../04-database-management-systems.md)
+
+*Many users at once without mistakes: ACID, serializability, locks, recovery*
+
+**Exam weight:** 21 questions in 15 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+A **transaction** is a group of steps that must all happen or none. Sending ₹500: take from A, add to B. If the power fails in between, both must be undone.
+
+**ACID:**
+
+- **Atomicity:** all or nothing.
+- **Consistency:** the rules stay true.
+- **Isolation:** transactions do not disturb each other.
+- **Durability:** once saved, it stays saved.
+
+**Problems when many run together:** **lost update** (one overwrites the other), **dirty read** (reading unsaved data), **unrepeatable read** (the value changes between two reads), **phantom** (new rows appear).
+
+A **schedule** is the order of steps. It is **serializable** if the result equals running them one by one. **Test:** draw an arrow from Ti to Tj when an earlier step of Ti conflicts with a later step of Tj. Steps conflict if they are in different transactions, use the same item, and at least one writes. **No loop means conflict-serializable.**
+
+**Worked example.** Schedule: R1(A), W2(A), W1(A). R1 before W2 gives T1→T2. W2 before W1 gives T2→T1. There is a loop, so it is not conflict-serializable.
+
+**Locks:** **shared** for reading, **exclusive** for writing. **Two-phase locking (2PL):** first only take locks, then only release them. It ensures serializability, but deadlock can still happen. **Timestamp ordering** uses arrival time and has no deadlock.
+
+**Recovery:** a **log** is written before the data. After a crash, **redo** finished work and **undo** unfinished work. A **checkpoint** shortens this.
+
+**Exam tip.** Strict 2PL holds write locks until the end, which prevents cascading rollbacks.
+
+**Quick check.** Which ACID property covers a crash after "payment successful"?
+
+<details>
+<summary>Show the answer</summary>
+
+Durability.
+
+</details>
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q73; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q49; [June 2023](../../previous-papers/sessions/june-2023.md) Q53.
+
+### Transaction states
+
+```mermaid
+stateDiagram-v2
+  [*] --> Active
+  Active --> PartiallyCommitted: last step done
+  PartiallyCommitted --> Committed: saved
+  Active --> Failed
+  PartiallyCommitted --> Failed
+  Failed --> Aborted: undone
+```
+
+**Commit** makes the changes permanent. **Rollback** undoes them.
+
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q69.
+
+### Schedules: view and conflict serialisable
+
+A **serial** schedule runs one transaction fully, then the next. A **conflict-serialisable** schedule can be turned into a serial one by swapping steps that do not conflict. **View-serialisable** is wider: each read sees the same value and the last writes match.
+
+**Worked example.** The number of serial schedules of n transactions is n!. For 3 it is 6.
+
+**Worked example.** The number of ways to mix T1 with 2 steps and T2 with 3 steps is 5!/(2! 3!) = 10.
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q48; [December 2023](../../previous-papers/sessions/december-2023.md) Q49; [June 2025](../../previous-papers/sessions/june-2025.md) Q77.
+
+### Recoverable, cascadeless and strict
+
+If T2 reads what T1 wrote and T1 then fails, T2 used a wrong value.
+
+- **Recoverable:** T2 commits only after T1 commits.
+- **Cascadeless:** T2 reads only committed data.
+- **Strict:** T2 neither reads nor overwrites uncommitted data.
+
+Strict is inside cascadeless, which is inside recoverable.
+
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q36.
+
+### Locking in detail
+
+| Held → wanted | Shared | Exclusive |
+|---|---|---|
+| **Shared** | Yes | No |
+| **Exclusive** | No | No |
+
+- **Basic 2PL:** take all locks before releasing any.
+- **Strict 2PL:** hold exclusive locks until commit. **Rigorous 2PL:** hold all locks until commit.
+- **Conservative 2PL:** take all locks before starting, so there is no deadlock.
+
+**Deadlock rules by age:** **wait-die:** an older one waits, a younger one is restarted. **Wound-wait:** an older one forces the younger to restart, and a younger one waits.
+
+**Granularity:** you may lock a row, page, table or whole database. Small locks allow more users but need more bookkeeping.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q69; [June 2026](../../previous-papers/sessions/june-2026.md) Q91.
+
+### Timestamp, optimistic and multiversion methods
+
+**Timestamp ordering:** each transaction gets a number at the start. A read is refused if a younger one has already written the item. A write is refused if a younger one has already read or written it. **Thomas's write rule** simply ignores an outdated write.
+
+**Optimistic (validation):** work freely on private copies, check for clashes at the end. Good when clashes are rare.
+
+**Multiversion (MVCC):** keep old versions, so readers never wait for writers.
+
+### Recovery with logs, worked
+
+The log holds: T1 start; T1 A: 100 → 50; T1 commit; T2 start; T2 B: 20 → 70; **crash**.
+
+- T1 committed, so **redo** it: A = 50.
+- T2 did not, so **undo** it: B = 20.
+
+**Deferred update** writes data only after commit: only redo is needed. **Immediate update** may write earlier: both undo and redo are needed. **Shadow paging** keeps an old page table to return to. **ARIES** works in three phases: analysis, redo, undo.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q83.
+
+### Isolation levels and security
+
+| SQL level | Dirty read | Unrepeatable read | Phantom |
+|---|---|---|---|
+| Read uncommitted | Possible | Possible | Possible |
+| Read committed | No | Possible | Possible |
+| Repeatable read | No | No | Possible |
+| Serializable | No | No | No |
+
+**Security:** **discretionary** control uses GRANT and REVOKE. **Mandatory** control gives labels such as secret and top secret: no read up, no write down (**Bell-LaPadula**). **Role-based** control gives rights to jobs, not people. **Statistical database security** stops people from working out one person's data from totals.
+
+### The phantom problem and predicate locks
+
+T1 counts all employees with salary above 50,000. T2 adds a new one. T1 counts again and finds one more: a **phantom**. Locking the rows that exist does not help, because the new row was not there to lock.
+
+**Cures:** **predicate lock** (lock the condition "salary > 50,000"), **index locking** (lock that part of the index), or lock the whole table.
+
+**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q25.
+
+### Drawing the precedence graph, worked
+
+S: R1(X), R2(Y), W1(Y), W2(X).
+
+- R2(Y) before W1(Y): T2 → T1.
+- R1(X) before W2(X): T1 → T2.
+
+A loop: **not** conflict-serialisable.
+
+S′: R1(X), W1(X), R2(X), W2(X), R1(Y), W1(Y). The only conflicts are on X: T1 → T2. No loop: it equals T1, T2.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q7; [July 2018](../../previous-papers/july-2018-paper-2.md) Q65; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q79; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q36.
+
+### Intention locks
+
+Locking one row should warn those who want the whole table. **Intention locks** are put on the bigger item first.
+
+- **IS:** I will read some rows. **IX:** I will write some rows. **SIX:** I read all and write some.
+
+| Held → wanted | IS | IX | S | SIX | X |
+|---|---|---|---|---|---|
+| **IS** | Yes | Yes | Yes | Yes | No |
+| **IX** | Yes | Yes | No | No | No |
+| **S** | Yes | No | Yes | No | No |
+| **SIX** | Yes | No | No | No | No |
+| **X** | No | No | No | No | No |
+
+Lock from the top down (table, page, row) and release from the bottom up.
+
+**Steps of write_item(X):** find the disk block → copy it to a buffer if it is not there → change X in the buffer → write the buffer to disk, now or later.
+
+**Wait-for graph** finds deadlocks; **precedence graph** tests serialisability.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q72, Q75; [June 2026](../../previous-papers/sessions/june-2026.md) Q91.
+
+### The phantom, and Thomas's write rule
+
+**Phantom:** you count the rows with "city = Pune", another transaction **inserts** one, and your second count is different. Locking the rows you saw does not help, because the new row was not there. Lock the index range.
+
+**Timestamp ordering:** never a deadlock, because nobody waits. **Thomas's rule:** an old write that a newer write has already replaced is skipped. This allows some schedules that are not conflict serialisable.
+
+**Conservative 2PL** takes all locks at the start: no deadlock. **Strict 2PL** keeps write locks to the end.
+
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q88; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q69; [June 2023](../../previous-papers/sessions/june-2023.md) Q63; [December 2024](../../previous-papers/sessions/december-2024.md) Q25; [June 2026](../../previous-papers/sessions/june-2026.md) Q91.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Transactions
+
+**Start here.** Moving ₹500 from A to B has two steps. If the power fails between them, ₹500 disappears. A *transaction* makes the two steps one: all or nothing.
+
+| Letter | Property | Kept by |
+|---|---|---|
+| A | Atomicity: all or nothing | Recovery (undo) |
+| C | Consistency: rules stay true | Constraints and the programmer |
+| I | Isolation: as if alone | Concurrency control |
+| D | Durability: a commit survives a crash | Recovery (redo) |
+
+```mermaid
+stateDiagram-v2
+  [*] --> Active
+  Active --> PartlyCommitted: last step done
+  PartlyCommitted --> Committed: log is on disk
+  Active --> Failed
+  PartlyCommitted --> Failed
+  Failed --> Aborted: undone
+```
+
+### What goes wrong without isolation
+
+| Problem | Story |
+|---|---|
+| Lost update | Both read 100. One writes 110, the other 120. The 110 is lost |
+| Dirty read | T2 reads what T1 wrote; then T1 aborts |
+| Unrepeatable read | T1 reads a row twice and gets two values |
+| Phantom | T1 counts rows twice; a *new* row has appeared |
+
+| SQL level | Dirty | Unrepeatable | Phantom |
+|---|---|---|---|
+| Read uncommitted | Possible | Possible | Possible |
+| Read committed | No | Possible | Possible |
+| Repeatable read | No | No | Possible |
+| Serializable | No | No | No |
+
+### Serializability
+
+A schedule is *serializable* if its effect equals some one-after-another order.
+
+**Conflict:** two operations of *different* transactions on the *same* item, at least one a **write**.
+
+**Test.** Draw an arrow Ti → Tj for each conflict in which Ti comes first. **No cycle = conflict serializable.** A topological order gives the serial order.
+
+**Worked example.** S: r1(A), w2(A), r2(B), w1(B)
+
+- r1(A) before w2(A): T1 → T2.
+- r2(B) before w1(B): T2 → T1.
+
+```mermaid
+flowchart LR
+  T1((T1)) -->|A| T2((T2))
+  T2 -->|B| T1
+```
+
+There is a cycle, so S is **not** conflict serializable.
+
+**View serializable** is a wider class, but testing it is NP-complete. A schedule that is view but not conflict serializable always has a *blind write* (a write without reading).
+
+### Recoverability
+
+If T2 reads a value written by T1:
+
+| Class | Rule |
+|---|---|
+| Recoverable | T1 commits before T2 commits |
+| Cascadeless | T2 reads only after T1 has committed |
+| Strict | T2 neither reads nor overwrites until T1 ends |
+
+Strict ⊂ cascadeless ⊂ recoverable. Serializability is a *separate* question: a schedule can have one without the other.
+
+### Locks
+
+Shared (S) for reading, exclusive (X) for writing. Only S with S is compatible.
+
+**Two-phase locking (2PL):** first only take locks (growing), then only release (shrinking).
+
+| Kind | Rule | Serializable | No cascade | No deadlock |
+|---|---|---|---|---|
+| Basic | Two phases | Yes | No | No |
+| Strict | X locks kept to the end | Yes | Yes | No |
+| Rigorous | All locks kept to the end | Yes | Yes | No |
+| Conservative | All locks taken at the start | Yes | No | **Yes** |
+
+**Multiple granularity:** intention locks (IS, IX, SIX) on a table show that rows inside are locked.
+
+### Deadlock
+
+T1 has A and wants B. T2 has B and wants A. Detect it by a cycle in the *wait-for graph*. To prevent it, use age (timestamp):
+
+| T asks for a lock that U holds | Wait-die | Wound-wait |
+|---|---|---|
+| T older | T waits | U is aborted (*wounded*) |
+| T younger | T dies | T waits |
+
+In both, the **younger** is the one aborted, and it restarts with its *old* timestamp so that it does not starve.
+
+### Without locks
+
+**Timestamp ordering.** Each item keeps its largest read time R and write time W.
+
+- T reads X: refuse if TS(T) < W.
+- T writes X: refuse if TS(T) < R or TS(T) < W. **Thomas write rule:** if only TS(T) < W, just skip the write.
+
+There is no deadlock, but there may be starvation.
+
+**Optimistic:** read, validate, write. Good when conflicts are rare. JPA's `@Version` is this idea. **MVCC:** keep old versions, so readers never block writers.
+
+### Recovery
+
+**Start here.** Memory is lost in a crash; the disk is not. So write what you are *going to do* in a log first: **write-ahead logging**.
+
+**Worked example.** At the crash, the log has:
+
+| Transaction | Log | Action |
+|---|---|---|
+| T1 | Committed **before** the checkpoint | Nothing |
+| T2 | Active at the checkpoint, committed after | **Redo** |
+| T3 | Active at the checkpoint, no commit | **Undo** |
+| T4 | Started and committed after it | **Redo** |
+| T5 | Started after it, no commit | **Undo** |
+
+Undo goes *backwards*; redo goes *forwards*.
+
+| Method | Undo | Redo |
+|---|---|---|
+| Deferred update | No | Yes |
+| Immediate update | Yes | Yes |
+| Shadow paging | No | No |
+
+**ARIES:** analysis → redo (repeats *all* history) → undo.
+
+**Steal** (uncommitted pages may go to disk) needs undo. **No-force** (committed pages may wait) needs redo.
+
+### Security and authorisation
+
+| Model | Who decides | Example |
+|---|---|---|
+| Discretionary (DAC) | The owner | GRANT SELECT ON emp TO ravi WITH GRANT OPTION |
+| Mandatory (MAC) | Labels | Secret, confidential, public |
+| Role-based (RBAC) | Job role | GRANT teller TO asha |
+
+**Bell-LaPadula** protects *secrecy*: no read up, no write down. **Biba** protects *integrity*: no read down, no write up.
+
+Also: views to hide columns, encryption, audit trails. **Statistical databases** must stop *inference*: an average over one person reveals that person.
+
+**Expert note.** Snapshot isolation (used in MVCC products) stops all four problems in the first table, yet is not fully serializable: it allows *write skew*. Two doctors both check that another doctor is on call, and both go off duty.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. Is r1(X), w1(X), r2(X), w2(X), r1(Y), w1(Y), r2(Y), w2(Y) conflict serializable?
+2. How many conflicting pairs are in r1(A), w2(A), w1(A)?
+3. In wound-wait, an older transaction asks for a lock held by a younger one. What happens?
+4. Which 2PL is free from deadlock?
+
+<details>
+<summary>Show answers</summary>
+
+1. **Yes**, equal to T1, T2.
+2. **2**: r1–w2 and w2–w1. The pair r1–w1 is one transaction.
+3. The **younger is aborted**.
+4. **Conservative**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *ACID.* Match each property with its meaning.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Atomicity | **I** | All or nothing |
+| **B** | Consistency | **II** | Transactions do not disturb each other |
+| **C** | Isolation | **III** | Results survive a crash |
+| **D** | Durability | **IV** | From one correct state to another |
+
+Options:
+
+- (A) A-III, B-I, C-II, D-IV
+- (B) A-II, B-I, C-IV, D-III
+- (C) A-I, B-IV, C-II, D-III
+- (D) A-II, B-IV, C-I, D-III
+
+<details><summary>Show answer</summary>
+
+**(C)** A-I, B-IV, C-II, D-III
+
+The recovery part looks after the first and the last.
+
+</details>
+
+**Q2.** *Conflict.* Which pair of operations is **in conflict**?
+
+- (A) T1 writes X, T2 writes Y
+- (B) T1 reads X, T1 writes X
+- (C) T1 reads X, T2 reads X
+- (D) T1 reads X, T2 writes X
+
+<details><summary>Show answer</summary>
+
+**(D)** T1 reads X, T2 writes X
+
+There must be different transactions, the same item and at least one write.
+
+</details>
+
+**Q3.** *Serialisable?.* The schedule is r1(X), w2(X), w1(X). What is it?
+
+- (A) Conflict serialisable as T2, T1
+- (B) Not conflict serialisable
+- (C) Serial
+- (D) Conflict serialisable as T1, T2
+
+<details><summary>Show answer</summary>
+
+**(B)** Not conflict serialisable
+
+r1 before w2 gives T1 → T2, and w2 before w1 gives T2 → T1: a loop.
+
+</details>
+
+**Q4.** *Problems.* Match each problem with its picture.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Dirty read | **I** | The same row changes between two reads |
+| **B** | Lost update | **II** | Two writers, and one result vanishes |
+| **C** | Unrepeatable read | **III** | Reading a value that is later taken back |
+| **D** | Phantom | **IV** | New rows appear between two reads |
+
+Options:
+
+- (A) A-III, B-II, C-I, D-IV
+- (B) A-III, B-I, C-IV, D-II
+- (C) A-II, B-I, C-III, D-IV
+- (D) A-IV, B-III, C-I, D-II
+
+<details><summary>Show answer</summary>
+
+**(A)** A-III, B-II, C-I, D-IV
+
+Higher isolation levels remove these problems one by one.
+
+</details>
+
+## Past papers
+
+18 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2026](../../previous-papers/sessions/june-2026.md) | 91 |
+| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 72, 75 |
+| [June 2025](../../previous-papers/sessions/june-2025.md) | 77 |
+| [December 2024](../../previous-papers/sessions/december-2024.md) | 25 |
+| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 36 |
+| [December 2023](../../previous-papers/sessions/december-2023.md) | 49 |
+| [June 2023](../../previous-papers/sessions/june-2023.md) | 36, 53, 63 |
+| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 49, 69, 79 |
+| [September 2022](../../previous-papers/sessions/september-2022.md) | 88 |
+| [November 2021](../../previous-papers/sessions/november-2021.md) | 69 |
+| [November 2020](../../previous-papers/sessions/november-2020.md) | 48 |
+| [December 2019](../../previous-papers/sessions/december-2019.md) | 73 |
+| [December 2018](../../previous-papers/sessions/december-2018.md) | 83 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q7: Conflict serializability of two schedules.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q65: Are two schedules conflict serializable?
+- Q68: Which is *false* when a DBMS uses the operating system's authorisation?

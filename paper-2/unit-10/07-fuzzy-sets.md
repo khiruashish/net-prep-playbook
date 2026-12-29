@@ -1,0 +1,438 @@
+# Fuzzy sets
+
+[Unit 10: Artificial Intelligence](../10-artificial-intelligence.md)
+
+*Truth in between, like “fairly tall”: membership, operations, fuzzy rules, defuzzification*
+
+**Exam weight:** 11 questions in 7 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+In ordinary sets, you are in or out. Life is softer: is 5′9″ tall? **Fuzzy sets** give a **membership** between 0 and 1. A person may be "tall" to the degree 0.7.
+
+**It is not probability.** A 0.7 membership says how well the word fits, not how likely it is.
+
+**Operations** (Zadeh):
+
+- **Union (OR):** take the larger.
+- **Intersection (AND):** take the smaller.
+- **Complement (NOT):** 1 − value.
+
+**Worked example.** A = {0.2/x, 0.7/y}, B = {0.5/x, 0.4/y}. A ∪ B = {0.5/x, 0.7/y}. A ∩ B = {0.2/x, 0.4/y}. A′ = {0.8/x, 0.3/y}.
+
+Here A ∪ A′ is not everything: 0.7 OR 0.3 is 0.7, not 1. The "in or out" law fails.
+
+**Words to know:**
+
+- **Support:** items with membership above 0. **Core:** membership exactly 1. **Height:** the largest membership; if it is 1, the set is **normal**.
+- **α-cut:** items with membership at least α. A **strong** α-cut needs more than α.
+
+**Worked example.** C = {0.1/a, 0.5/b, 0.8/c, 1/d}. The 0.5-cut is {b, c, d}. The strong 0.5-cut is {c, d}.
+
+**Hedges:** "very" squares the value (0.8 becomes 0.64). "Somewhat" takes the square root.
+
+**Membership shapes:** triangle, trapezium, bell.
+
+**Fuzzy system, as in a washing machine or AC:** **fuzzify** (28° is 0.6 warm) → **apply rules** (IF warm THEN fan medium) → combine → **defuzzify** to one number. Common method: **centroid** (centre of the area); also mean of maxima.
+
+**Mamdani** has fuzzy outputs; **Sugeno** has formula outputs.
+
+**Fuzzy relation composition (max-min):** for each path take the smaller, then choose the largest.
+
+**Exam tip.** De Morgan's laws still hold for fuzzy sets. A ∩ A′ = ∅ does not.
+
+**Quick check.** Membership of "tall" is 0.6. What is "very tall"?
+
+<details>
+<summary>Show the answer</summary>
+
+0.36.
+
+</details>
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q39.
+
+### Membership functions, worked
+
+**Triangle (a, b, c):** 0 at a, rises to 1 at b, falls to 0 at c.
+
+**Worked example.** "Warm" = triangle (20, 25, 30). At 22: (22 − 20)/(25 − 20) = 0.4. At 28: (30 − 28)/(30 − 25) = 0.4.
+
+**Trapezium (a, b, c, d):** flat top from b to c. **Gaussian** and **bell:** smooth curves.
+
+### More operations
+
+A(x) = 0.6, B(x) = 0.3.
+
+| Operation | Rule | Result |
+|---|---|---|
+| Algebraic product | ab | 0.18 |
+| Algebraic sum | a + b − ab | 0.72 |
+| Bounded sum | min(1, a + b) | 0.9 |
+| Bounded difference (one form) | max(0, a − b) | 0.3 |
+| Cardinality of {0.2, 0.7, 1} | Sum | 1.9 |
+
+An AND rule is a **t-norm** (min, product). An OR rule is a **t-conorm** (max, algebraic sum).
+
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q60.
+
+### Linguistic variables and hedges
+
+A **linguistic variable** takes words as values: temperature = {cold, warm, hot}. Each word is a fuzzy set.
+
+| Hedge | Does | On 0.49 |
+|---|---|---|
+| Very (concentration) | Square | 0.24 |
+| Somewhat (dilation) | Square root | 0.7 |
+| Not | 1 − x | 0.51 |
+
+**Fuzzy function / extension principle:** if y = x² and "about 2" is {0.5/1, 1/2, 0.5/3}, then y is {0.5/1, 1/4, 0.5/9}. The memberships travel along; if two x give the same y, take the larger.
+
+### Fuzzy relations and composition, worked
+
+R links people to skills, S links skills to jobs.
+
+| R | s1 | s2 | | S | j1 |
+|---|---|---|---|---|---|
+| **p1** | 0.7 | 0.5 | | **s1** | 0.9 |
+| **p2** | 0.8 | 0.4 | | **s2** | 0.6 |
+
+**Max-min:** p1 to j1 = max(min(0.7, 0.9), min(0.5, 0.6)) = max(0.7, 0.5) = **0.7**. p2 to j1 = max(0.8, 0.4) = **0.8**.
+
+**Max-product:** p1 = max(0.63, 0.30) = 0.63.
+
+A fuzzy relation can be reflexive (diagonal all 1), symmetric and max-min transitive. All three make a **fuzzy equivalence (similarity)** relation.
+
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q74.
+
+### Fuzzy control: a fan, worked
+
+Temperature 28. "Warm" = 0.4 and "hot" = triangle (25, 35, 45) gives 0.3.
+
+- Rule 1: IF warm THEN fan medium (speed 50): strength 0.4.
+- Rule 2: IF hot THEN fan fast (speed 90): strength 0.3.
+
+**Weighted average (Sugeno style):** (0.4 × 50 + 0.3 × 90)/(0.4 + 0.3) = 47/0.7 ≈ **67**.
+
+```mermaid
+flowchart LR
+  I[28 degrees] --> F[Fuzzify] --> R[Rules] --> C[Combine] --> D[Defuzzify] --> O[Speed 67]
+```
+
+### Defuzzification methods
+
+| Method | Idea |
+|---|---|
+| Centroid | Centre of the area; the most common |
+| Bisector | Line that halves the area |
+| Mean of maxima | Middle of the highest part |
+| Smallest or largest of maxima | One end of the highest part |
+| Weighted average | For symmetrical outputs |
+| Max-membership | The single peak |
+
+**Worked example.** Outputs 10, 20, 30 with memberships 0.2, 0.8, 0.5. Centroid = (2 + 16 + 15)/1.5 = **22**. Max-membership = 20.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q96.
+
+### Composition with larger relations, worked
+
+R (2 × 2) has rows (0.6, 0.3) and (0.2, 0.9). S (2 × 3) has rows (1, 0.5, 0.3) and (0.8, 0.4, 0.7).
+
+- Row 1: max(min(0.6, 1), min(0.3, 0.8)) = 0.6; max(0.5, 0.3) = 0.5; max(0.3, 0.3) = 0.3
+- Row 2: max(0.2, 0.8) = 0.8; max(0.2, 0.4) = 0.4; max(0.2, 0.7) = 0.7
+
+Result: (0.6, 0.5, 0.3) and (0.8, 0.4, 0.7).
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q71.
+
+### Pairs of fuzzy operations
+
+A t-norm (AND) and a t-conorm (OR, also called s-norm) form a **dual pair** if De Morgan links them: S(a, b) = 1 − T(1 − a, 1 − b).
+
+| AND | OR |
+|---|---|
+| min(a, b) | max(a, b) |
+| ab | a + b − ab |
+| max(0, a + b − 1) | min(1, a + b) |
+
+**α-cuts shrink:** if α₁ &lt; α₂, the α₂-cut lies inside the α₁-cut.
+
+**Parts of a fuzzy system:** fuzzifier, rule base, inference engine, defuzzifier.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q94, Q95; [June 2023](../../previous-papers/sessions/june-2023.md) Q28.
+
+### Crossover point, λ-cuts and more pairs
+
+- **Core:** membership 1. **Support:** more than 0. **Crossover point:** exactly **0.5**.
+- **λ-cut of a relation:** put 1 where the value is at least λ, otherwise 0. The cut of a union is the union of the cuts; the same for intersection. For the **complement** it fails, except at λ = 0.5.
+
+| Operation | Formula |
+|---|---|
+| Bounded sum | min(1, a + b) |
+| Bounded difference | max(0, a − b) |
+| Algebraic sum | a + b − ab |
+| Algebraic product | ab |
+
+**A less common dual pair:** AND = ab/(a + b − ab), OR = (a + b − 2ab)/(1 − ab).
+
+**Rule models:** Mamdani (the answer is a fuzzy set), Takagi-Sugeno-Kang (a formula), Kosko's standard additive model. The last two are called **additive** rule models, because they add up the results of the rules.
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q61, Q62; [December 2023](../../previous-papers/sessions/december-2023.md) Q38; [June 2025](../../previous-papers/sessions/june-2025.md) Q60, Q74.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### The idea of fuzziness
+
+**Start here.** Is a person of 179 cm tall, if the limit is 180? In ordinary sets, no. In a fuzzy set, he is tall to the degree 0.9 or so. *Membership* runs from 0 to 1.
+
+**Fuzzy is not probability.** "0.9 full" describes a glass that you see. "90% chance to be full" describes a glass that you have not seen.
+
+![Triangular and trapezoidal membership functions for cold, warm and hot](../../assets/diagrams/fuzzy-membership.svg)
+
+At 22 °C: cold 0.3, warm 0.4 and hot 0.
+
+| Term for a fuzzy set A | Meaning |
+|---|---|
+| Support | Members with degree > 0 |
+| Core | Degree = 1 |
+| **α-cut** | Degree ≥ α |
+| Height | Greatest degree; *normal* if it is 1 |
+| Crossover point | Degree = 0.5 |
+
+*Example.* A = {0.2/a, 0.7/b, 1/c, 0.5/d}. Its 0.5-cut is **{b, c, d}**. Its scalar cardinality is **2.4**.
+
+### Operations
+
+| Operation | Rule | A = 0.7, B = 0.4 |
+|---|---|---|
+| Union | max | 0.7 |
+| Intersection | min | 0.4 |
+| Complement | 1 − μ | 0.3 for A |
+| Algebraic product | ab | 0.28 |
+| Algebraic sum | a + b − ab | 0.82 |
+| Bounded sum | min(1, a + b) | 1 |
+| Bounded difference | max(0, a − b) | 0.3 |
+
+**What breaks:** A ∪ A′ = X and A ∩ A′ = ∅ are **not true** for fuzzy sets. De Morgan's, distributive and associative laws stay true.
+
+Intersections in general are *t-norms*; unions are *s-norms*.
+
+### Linguistic variables
+
+A variable whose values are words: Temperature ∈ {cold, warm, hot}. **Hedges** change them:
+
+| Hedge | Rule | 0.8 becomes |
+|---|---|---|
+| Very (*concentration*) | μ² | 0.64 |
+| More or less (*dilation*) | √μ | 0.89 |
+| Not | 1 − μ | 0.2 |
+
+"Very tall" is *smaller or equal* to "tall".
+
+**Extension principle:** a normal function works on fuzzy sets. If several inputs give the same output, take the **max**. For f(x) = x² and A = {0.3/−1, 0.8/1, 0.5/2}: **{0.8/1, 0.5/4}**.
+
+### Fuzzy relations
+
+**Product** A × B: μ(x, y) = min(μ_A(x), μ_B(y)).
+
+**Max-min composition** joins two relations like a matrix product, with min in place of × and max in place of +.
+
+| R | y₁ | y₂ | | S | z₁ | z₂ | z₃ |
+|---|---|---|---|---|---|---|---|
+| x₁ | 0.7 | 0.5 | | y₁ | 0.9 | 0.6 | 0.2 |
+| x₂ | 0.8 | 0.4 | | y₂ | 0.1 | 0.7 | 0.5 |
+
+T(x₁, z₁) = max(min(0.7, 0.9), min(0.5, 0.1)) = max(0.7, 0.1) = **0.7**.
+
+| R ∘ S | z₁ | z₂ | z₃ |
+|---|---|---|---|
+| x₁ | 0.7 | 0.6 | 0.5 |
+| x₂ | 0.8 | 0.6 | 0.4 |
+
+### Fuzzy control
+
+```mermaid
+flowchart LR
+  X[Exact input: 22 °C] --> F[Fuzzifier] --> I[Inference engine] --> D[Defuzzifier] --> Y[Exact output: fan speed]
+  R[(Rules)] --> I
+```
+
+**Rules:** IF cold THEN slow. IF warm THEN medium.
+
+1. **Fuzzify:** cold 0.3, warm 0.4.
+2. **Fire the rules:** AND = min. "Slow" is cut at 0.3 and "medium" at 0.4.
+3. **Join** the outputs by max.
+4. **Defuzzify** to one number.
+
+| Defuzzification | Idea |
+|---|---|
+| **Centroid** | Centre of gravity; most used |
+| Bisector | Divides the area in two |
+| Mean of maxima | Middle of the highest part |
+| Weighted average | Σ(weight × centre)/Σ weight |
+
+*Weighted average:* slow is centred at 20 and medium at 50: (0.3 × 20 + 0.4 × 50)/0.7 = **37.1**.
+
+| | Mamdani | Sugeno |
+|---|---|---|
+| Result of a rule | Fuzzy set | A formula or constant |
+| Strength | Easy to understand | Fast, good for tuning |
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. μ(tall) = 0.5. What is μ(very tall)?
+2. A = 0.6, B = 0.9. Find μ of (A and not B).
+
+<details>
+<summary>Show answers</summary>
+
+1. **0.25**.
+2. **0.1**. min(0.6, 0.1).
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Union and complement.* x has the membership 0.4 in A and 0.7 in B. What is its membership in (A ∪ B)′ with the standard operations?
+
+- (A) 0.4
+- (B) 0.6
+- (C) 0.3
+- (D) 0.7
+
+<details><summary>Show answer</summary>
+
+**(C)** 0.3
+
+max(0.4, 0.7) = 0.7, and 1 − 0.7 = 0.3.
+
+</details>
+
+**Q2.** *Triangle.* A triangular membership function has the corners 10, 20 and 40. What is the membership of 25?
+
+- (A) 0.75
+- (B) 0.80
+- (C) 0.25
+- (D) 0.50
+
+<details><summary>Show answer</summary>
+
+**(A)** 0.75
+
+On the falling side: (40 − 25)/(40 − 20) = 15/20.
+
+</details>
+
+**Q3.** *Fuzzy controller.* Put the steps in order.
+
+- **A.** Turn the result into one number
+- **B.** Use the IF–THEN rules
+- **C.** Turn numbers into fuzzy values
+- **D.** Join the results of the rules
+
+Options:
+
+- (A) B, A, D, C
+- (B) C, D, A, B
+- (C) C, A, B, D
+- (D) C, B, D, A
+
+<details><summary>Show answer</summary>
+
+**(D)** C, B, D, A
+
+The first step is fuzzification and the last one defuzzification.
+
+</details>
+
+**Q4.** *Fuzzy sets.* Which are true?
+
+- **A.** The membership can be any number from 0 to 1
+- **B.** A ∩ A′ is always empty
+- **C.** Classic sets are a special case
+- **D.** "Very" can be modelled by squaring the membership
+
+Options:
+
+- (A) A, B and D only
+- (B) D only
+- (C) A, C and D only
+- (D) A and C only
+
+<details><summary>Show answer</summary>
+
+**(C)** A, C and D only
+
+With membership 0.5, x belongs to A and to A′ to the degree 0.5.
+
+</details>
+
+**Q5.** *Membership function.* A triangular fuzzy set is given by (20, 30, 50). The membership of 44 is
+
+- (A) 0.8
+- (B) 0.7
+- (C) 0.6
+- (D) 0.3
+
+<details><summary>Show answer</summary>
+
+**(D)** 44 is on the falling side: (50 − 44)/(50 − 30) = 6/20 = 0.3.
+
+</details>
+
+**Q6.** *Fuzzy implication.* With the Lukasiewicz implication, a = 0.8 and b = 0.5 give a → b equal to
+
+- (A) 0.7
+- (B) 0.4
+- (C) 0.5
+- (D) 1.0
+
+<details><summary>Show answer</summary>
+
+**(A)** min(1, 1 − a + b) = min(1, 0.7) = 0.7. Mamdani's min would give 0.5.
+
+</details>
+
+**Q7.** *Defuzzification.* Two rules give crisp outputs 20 with strength 0.25 and 40 with strength 0.75. The weighted-average output is
+
+- (A) 30
+- (B) 40
+- (C) 25
+- (D) 35
+
+<details><summary>Show answer</summary>
+
+**(D)** (20 × 0.25 + 40 × 0.75)/(0.25 + 0.75) = 5 + 30 = 35.
+
+</details>
+
+## Past papers
+
+10 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2025](../../previous-papers/sessions/june-2025.md) | 60, 74 |
+| [December 2023](../../previous-papers/sessions/december-2023.md) | 38 |
+| [June 2023](../../previous-papers/sessions/june-2023.md) | 28 |
+| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 39 |
+| [December 2019](../../previous-papers/sessions/december-2019.md) | 61, 62 |
+| [June 2019](../../previous-papers/sessions/june-2019.md) | 94, 95, 96 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q71: Max-min composition of two fuzzy relations.

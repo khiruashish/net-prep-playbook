@@ -1,0 +1,285 @@
+# Natural language processing
+
+[Unit 10: Artificial Intelligence](../10-artificial-intelligence.md)
+
+*Working with human language: grammar, parsing, meaning*
+
+**Exam weight:** 4 questions in 3 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+**Natural language processing (NLP)** helps computers work with human language: translation, chatbots, voice assistants. **NLU** is understanding, **NLG** is producing.
+
+**It is hard because of ambiguity.** "I saw the man with the telescope": who has the telescope?
+
+**Levels:**
+
+- **Phonology:** sounds.
+- **Morphology:** parts of words: un + happy + ness.
+- **Lexical:** word meaning and type (noun, verb).
+- **Syntactic:** grammar and sentence structure.
+- **Semantic:** meaning of the sentence.
+- **Discourse:** links between sentences. In "Ravi came. He sat", who is he?
+- **Pragmatic:** real intention. "Can you pass the salt?" is a request.
+
+**Grammar for language:** S → NP VP, NP → Det N, VP → V NP. A **parser** builds the tree.
+
+**Worked example.** "The boy ate the apple": NP (the boy) + VP (ate + NP (the apple)).
+
+**Common steps:** **tokenization** (split into words), **stop-word removal** (the, is), **stemming** (studies → studi) or **lemmatization** (studies → study), **part-of-speech tagging**, **named entity recognition**.
+
+**Kinds of grammar and parsing:** context-free, **transition networks (ATN)**, **case grammar** (who did what to whom), top-down and bottom-up, **chart parsing** (stores partial results).
+
+**Language model:** guesses the next word. A **bigram** looks at one word before: P(tea | drink) = count(drink tea) ÷ count(drink).
+
+**Worked example.** "drink" appears 20 times and "drink tea" 8 times: P = 0.4.
+
+**TF-IDF** marks words that are frequent in one document but rare in others.
+
+**Exam tip.** Bank (river or money) is lexical ambiguity. The telescope sentence is syntactic ambiguity.
+
+**Quick check.** Deciding that "Can you open the window?" is a request belongs to which level?
+
+<details>
+<summary>Show the answer</summary>
+
+Pragmatic.
+
+</details>
+
+### Steps of understanding a sentence
+
+```mermaid
+flowchart LR
+  A[Words: morphology] --> B[Structure: syntax] --> C[Meaning: semantics] --> D[Links between sentences: discourse] --> E[Intention: pragmatics]
+```
+
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q43.
+
+### Grammar and parse tree, worked
+
+```text
+S  → NP VP
+NP → Det N | Det Adj N | Name
+VP → V | V NP | V NP PP
+PP → P NP
+```
+
+"The girl saw a bird":
+
+```mermaid
+flowchart TD
+  S --> NP1[NP]
+  S --> VP
+  NP1 --> D1[The]
+  NP1 --> N1[girl]
+  VP --> V[saw]
+  VP --> NP2[NP]
+  NP2 --> D2[a]
+  NP2 --> N2[bird]
+```
+
+### Parsing techniques
+
+- **Top-down:** begin with S and guess. It may loop on left recursion.
+- **Bottom-up:** begin with words and join. It may build useless parts.
+- **Chart parsing (Earley, CYK):** store parts, never repeat work: O(n³).
+- **Transition networks:** **RTN** is a flowchart that can call itself. **ATN** adds registers and tests, for example that "he" goes with "runs".
+- **Probabilistic grammar:** gives each rule a chance and picks the likeliest tree.
+
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q64.
+
+### Semantic analysis
+
+Find the meaning of words in their place. **Word sense disambiguation:** "bank" near "river" or "money". **Case grammar (Fillmore)** finds roles: in "Asha cut the cake with a knife", Asha is the **agent**, cake the **object**, knife the **instrument**. "The cake was cut by Asha" gives the same roles.
+
+**Reference:** in "The dog chased the cat because it was hungry", what is "it"?
+
+**Word vectors** put similar words near each other: king − man + woman ≈ queen.
+
+### Pragmatics and discourse
+
+**Speech acts (Austin, Searle):** saying can be doing: "I promise". **Indirect:** "It is cold here" may mean "close the window". **Grice's maxims:** say enough, say the truth, be relevant, be clear. We guess hidden meaning when one is broken.
+
+### Language models, worked
+
+Text: "I like tea. I like milk. I drink tea."
+
+P(like given I) = 2/3. P(tea given like) = 1/2. So P("I like tea" after I) = 2/3 × 1/2 = 1/3.
+
+If a pair never appeared, its chance would be 0 and spoil everything. **Laplace smoothing** adds 1 to each count.
+
+**Perplexity:** lower is better; how surprised the model is. Modern systems use **transformers** with **attention**, which look at all words together.
+
+### Order of the language pipeline
+
+Morphology (word parts) → syntax (structure) → semantics (meaning) → pragmatics (intention). **CYK** parses with a table for every part of the sentence.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q127.
+
+### FASTUS: pulling facts out of text
+
+FASTUS reads news with a **chain of finite automata**:
+
+1. Tokenise (cut into words).
+2. Complex words, such as "set up" or "New Delhi".
+3. Basic groups: noun groups and verb groups.
+4. Complex phrases.
+5. Merge structures that speak about the same event.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q126.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Natural language processing
+
+```mermaid
+flowchart LR
+  P[Phonology: sounds] --> M[Morphology: word parts] --> S[Syntax: sentence] --> Se[Semantics: meaning] --> D[Discourse: several sentences] --> Pr[Pragmatics: purpose]
+```
+
+| Level | Ambiguity |
+|---|---|
+| Word | "Bank" of a river or of money |
+| Structure | "Old men and women" |
+| Reference | "Ravi told Sen that *he* won" |
+| Pragmatic | "Can you pass the salt?" is a request, not a question |
+
+**Grammar:** S → NP VP; NP → Det N; VP → V NP.
+
+```mermaid
+flowchart TD
+  S --> NP1[NP]
+  S --> VP
+  NP1 --> D1[The]
+  NP1 --> N1[student]
+  VP --> V[reads]
+  VP --> NP2[NP]
+  NP2 --> D2[a]
+  NP2 --> N2[book]
+```
+
+| Parsing | Point |
+|---|---|
+| Top-down, bottom-up | As in compilers |
+| Chart (Earley, CYK) | Keeps partial results; O(n³) |
+| ATN (augmented transition network) | A network with registers and tests |
+| Probabilistic | Picks the likeliest tree |
+| Dependency | Links words directly |
+
+**Semantic analysis:** *semantic grammar* (rules use meaning, such as SHIP), *case grammar* (agent, object, instrument; Fillmore), conceptual dependency.
+
+**Preparation of text:** tokenise; remove stop words; **stemming** cuts endings (studies → studi); **lemmatisation** gives the dictionary word (studies → study); tag parts of speech; find names.
+
+**n-gram model:** P(word given the word before) = count(pair)/count(first word). **TF-IDF** = frequency in this document × log(documents ÷ documents that have the word). A word in every document gets **0**.
+
+**Modern systems:** word vectors (word2vec), then *transformers* with *attention*, the base of today's large language models.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. "Can you open the window?" At which level is it understood as a request?
+
+<details>
+<summary>Show answers</summary>
+
+1. **Pragmatics**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Levels of language.* Match each level with its question.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Morphology | **I** | How is the word built? |
+| **B** | Syntax | **II** | What does it mean? |
+| **C** | Semantics | **III** | Is the sentence built correctly? |
+| **D** | Pragmatics | **IV** | What does the speaker want? |
+
+Options:
+
+- (A) A-I, B-III, C-II, D-IV
+- (B) A-III, B-II, C-I, D-IV
+- (C) A-II, B-I, C-III, D-IV
+- (D) A-I, B-II, C-IV, D-III
+
+<details><summary>Show answer</summary>
+
+**(A)** A-I, B-III, C-II, D-IV
+
+"Can you open the window?" is a request, not a question about ability.
+
+</details>
+
+**Q2.** *Kinds of ambiguity.* "I saw the man with the telescope." The sentence is an example of
+
+- (A) a spelling mistake
+- (B) lexical ambiguity only
+- (C) a false statement
+- (D) structural ambiguity
+
+<details><summary>Show answer</summary>
+
+**(D)** structural ambiguity
+
+It is unclear who has the telescope. Two parse trees are possible.
+
+</details>
+
+**Q3.** *Bigram.* "tea" occurs 40 times and "tea shop" 10 times in a text. What is P(shop given tea)?
+
+- (A) 0.40
+- (B) 0.10
+- (C) 0.25
+- (D) 4
+
+<details><summary>Show answer</summary>
+
+**(C)** 0.25
+
+10/40.
+
+</details>
+
+**Q4.** *Tasks.* Which are tasks of language processing?
+
+- **A.** Translation
+- **B.** Finding names in a text
+- **C.** Compressing pictures
+- **D.** Judging whether a review is positive
+
+Options:
+
+- (A) A, B and C only
+- (B) B only
+- (C) A, C and D only
+- (D) A, B and D only
+
+<details><summary>Show answer</summary>
+
+**(D)** A, B and D only
+
+The last one is called sentiment analysis.
+
+</details>
+
+## Past papers
+
+4 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 126, 127 |
+| [December 2023](../../previous-papers/sessions/december-2023.md) | 64 |
+| [June 2023](../../previous-papers/sessions/june-2023.md) | 43 |

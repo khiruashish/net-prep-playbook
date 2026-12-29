@@ -1,0 +1,329 @@
+# Enhanced data models
+
+[Unit 4: Database Management Systems](../04-database-management-systems.md)
+
+*Time-based, multimedia, deductive, XML, mobile, geographic and distributed databases*
+
+**Exam weight:** 0 questions in 0 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+Some data does not fit simple tables. These models extend the database.
+
+- **Temporal:** keeps history. **Valid time** is when the fact was true in life. **Transaction time** is when it was entered.
+- **Multimedia:** pictures, sound and video. Search by content, such as "find similar photos".
+- **Spatial / geographic (GIS):** maps, points and areas. "Find hospitals within 5 km." Uses the **R-tree** index.
+- **Deductive:** stores facts and rules, then works out new facts. Its language is **Datalog**.
+- **Active:** reacts by itself using **event-condition-action** rules, as in triggers.
+- **XML databases:** store tagged documents, and use **XPath** and **XQuery** to ask questions.
+- **Mobile databases:** work while the connection comes and goes.
+- **Object-oriented and object-relational:** store objects with inheritance.
+
+**Distributed database:** one database kept in several cities.
+
+- **Horizontal fragmentation:** split by rows (Mumbai customers in Mumbai). Rebuild with union.
+- **Vertical fragmentation:** split by columns, keeping the key in each. Rebuild with join.
+- **Replication:** keep copies, for speed and safety.
+- **Transparency:** the user does not notice any of this.
+
+**Two-phase commit (2PC):** the coordinator first asks "ready?". Only if all say yes does it say "commit".
+
+**Worked example.** Deductive example: parent(Ram, Sita), parent(Sita, Gita). Rule: grandparent(X, Z) if parent(X, Y) and parent(Y, Z). The database works out grandparent(Ram, Gita).
+
+**Exam tip.** In 2PC, if the coordinator fails after everyone votes yes, the others must wait. This is called **blocking**.
+
+**Quick check.** Which fragmentation keeps the primary key in every part?
+
+<details>
+<summary>Show the answer</summary>
+
+Vertical.
+
+</details>
+
+### Object and object-relational databases
+
+A **relational** table holds simple values. An **object database** stores whole objects with methods, inheritance and an **object identity (OID)** that never changes. An **object-relational** database (PostgreSQL, Oracle) keeps tables but adds user-defined types, arrays, nested tables and inheritance.
+
+### Temporal data, worked
+
+| name | salary | valid from | valid to |
+|---|---|---|---|
+| Asha | 40000 | 2024-01-01 | 2025-03-31 |
+| Asha | 50000 | 2025-04-01 | now |
+
+"What was Asha's salary in June 2024?" is easy: 40000. If the April rise was typed in on 10 April, the **valid time** is 1 April and the **transaction time** is 10 April. A **bitemporal** table keeps both.
+
+### Multimedia and spatial data
+
+Pictures are searched by colour, texture and shape (**content-based retrieval**) or by tags. They need much space, so they are compressed.
+
+**GIS** stores maps as **vector** (points, lines, areas) or **raster** (a grid of cells, such as satellite pictures). Spatial questions: range ("inside this area"), nearest neighbour, and overlay (put two maps on top of each other). Indexes: **R-tree** and **quadtree**.
+
+### Deductive databases and Datalog
+
+Facts are stored and rules add new facts, even through repetition.
+
+```text
+parent(ram, sita).  parent(sita, gita).
+ancestor(X, Y) :- parent(X, Y).
+ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).
+```
+
+Ask ancestor(ram, gita): yes. Plain relational algebra cannot do this for any depth, because it has no recursion.
+
+### XML and internet databases
+
+**Structured** data has a fixed plan (tables). **Semi-structured** data has tags but may vary (XML, JSON). **Unstructured** data has none (text, video).
+
+**XPath** picks parts: /class/student[marks > 80]/name. **XQuery** asks full questions with FLWOR: for, let, where, order by, return.
+
+### Mobile and genome databases
+
+**Mobile databases** face weak signals, low battery and moving users. They keep a local copy, work offline and synchronise later. **Broadcast disks** send popular data to everyone repeatedly.
+
+**Genome databases** hold very long sequences of the letters A, C, G and T. The data is huge, changes format often and needs approximate matching ("find something similar"). GenBank is a well-known one.
+
+### Distributed databases in detail
+
+**Horizontal fragment:** chosen rows. **Vertical fragment:** chosen columns plus the key. **Mixed:** both. A good split is **complete** (nothing lost), **can be rebuilt** and is **disjoint** (no repeats, except keys).
+
+**Semijoin** saves sending: send only the joining column first, and return only the rows that match.
+
+**Worked example.** S has 10,000 rows of 100 bytes, but only 500 match. Sending all costs 1,000,000 bytes. With a semijoin you send 1000 keys of 4 bytes and get back 500 rows: 4000 + 50,000 = 54,000 bytes.
+
+**Homogeneous:** all sites run the same DBMS. **Heterogeneous (federated):** different ones.
+
+```mermaid
+sequenceDiagram
+  Coordinator->>Sites: Prepare?
+  Sites->>Coordinator: Yes / No
+  Coordinator->>Sites: Commit (only if all said yes)
+  Sites->>Coordinator: Done
+```
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Why go beyond plain tables?
+
+**Start here.** Rows and columns suit bank accounts. They suit maps, videos, family trees and changing history less well. Each model below adds what one kind of data needs.
+
+### Object and object-relational
+
+| | Object-oriented (OODB) | Object-relational (ORDB) |
+|---|---|---|
+| Base | Objects | Tables with extra types |
+| Identity | OID, separate from values | Primary key; references possible |
+| Language | OQL, or the programming language | SQL (from SQL:1999) |
+| Adds | Persistence for objects | User-defined types, arrays, inheritance |
+
+*Impedance mismatch:* objects and tables do not fit each other well. Hibernate is a bridge, not an object database.
+
+### Temporal
+
+**Start here.** "Where did Asha live on 1 March?" and "What did our database *say* on 1 March?" are two questions.
+
+| Time | Meaning |
+|---|---|
+| Valid time | When the fact was true in the real world |
+| Transaction time | When the database stored it |
+| Bitemporal | Both |
+
+| Name | City | Valid from | Valid to |
+|---|---|---|---|
+| Asha | Mysuru | 2020 | 2023 |
+| Asha | Bengaluru | 2023 | now |
+
+### Multimedia
+
+Images, audio and video are large, and are searched by **content**: colour, shape, melody. Metadata and feature vectors are indexed. Playing video also needs a steady data rate.
+
+### Deductive
+
+Facts and **rules** in Datalog. The system *derives* new facts, also recursively, which plain relational algebra cannot do.
+
+```text
+ancestor(X, Y) :- parent(X, Y).
+ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).
+```
+
+From parent(a, b) and parent(b, c) it derives **ancestor(a, c)**.
+
+### XML and internet databases
+
+XML is **semi-structured**: the data carries its own labels, and records may differ.
+
+| | Purpose |
+|---|---|
+| DTD, XML Schema | Describe the allowed structure |
+| XPath | Points to parts: `/library/book[price>300]/title` |
+| XQuery | Full queries (FLWOR: for, let, where, order by, return) |
+
+*Well-formed* = correct syntax. *Valid* = also follows its DTD or schema.
+
+### Mobile
+
+Problems: weak links, small battery, moving users. Answers: a local copy with later synchronisation, *broadcast* of popular data, and queries that depend on location.
+
+### Geographic information systems
+
+**Vector** data holds points, lines and polygons. **Raster** data holds a grid of cells, such as a satellite image. Spatial queries ask what is near, inside or crossing. The usual index is the **R-tree**, which groups nearby objects in rectangles.
+
+### Genome data
+
+The data is complex, very large and often revised; most users only read it; and the meaning of a field can change with new research. So flexible schemas and versions matter.
+
+### Distributed databases
+
+**Start here.** One logical database, stored on several sites. The user should not notice.
+
+```mermaid
+flowchart TD
+  G[Global schema] --> F[Fragmentation schema]
+  F --> A[Allocation schema]
+  A --> L1[(Bengaluru)]
+  A --> L2[(Delhi)]
+  A --> L3[(Mumbai)]
+```
+
+| Fragmentation | Cuts | Rebuild with |
+|---|---|---|
+| Horizontal | Rows (σ) | Union |
+| Vertical | Columns, each with the key (π) | Join |
+| Mixed | Both | Both |
+
+**Correct fragments** are *complete*, can be *reconstructed*, and are *disjoint* (apart from the key in vertical ones).
+
+**Transparency:** location, fragmentation, replication. **Replication** makes reading fast and safe, but every write must reach all copies.
+
+**Semijoin.** Send only the join column, filter the other table, then send back only the rows that match. It saves network traffic.
+
+#### Two-phase commit
+
+```mermaid
+sequenceDiagram
+  participant C as Coordinator
+  participant A as Site A
+  participant B as Site B
+  C->>A: Prepare
+  C->>B: Prepare
+  A->>C: Yes
+  B->>C: Yes
+  C->>A: Commit
+  C->>B: Commit
+```
+
+If any site says No, all abort. **Weakness:** if the coordinator fails after the votes, the sites must wait (*blocking*). Three-phase commit reduces this but fails if the network splits. Microservices often use the *Saga* pattern instead.
+
+| | Homogeneous | Heterogeneous (federated) |
+|---|---|---|
+| DBMS at the sites | Same | Different |
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. A salary change for last month is entered today. Which two times differ?
+2. How is a vertically fragmented table rebuilt?
+3. An XML file has correct tags but breaks its DTD. What is it called?
+4. Which index suits "find all hospitals within this rectangle"?
+
+<details>
+<summary>Show answers</summary>
+
+1. **Valid time and transaction time**.
+2. By a **join** on the key.
+3. **Well-formed but not valid**.
+4. **R-tree**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Special databases.* Match each kind with its idea.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Temporal | **I** | Pictures, sound and films |
+| **B** | Spatial | **II** | Points, lines and areas on a map |
+| **C** | Deductive | **III** | Keeps the time when a fact was valid |
+| **D** | Multimedia | **IV** | Finds new facts by rules |
+
+Options:
+
+- (A) A-II, B-III, C-IV, D-I
+- (B) A-II, B-I, C-IV, D-III
+- (C) A-III, B-II, C-IV, D-I
+- (D) A-III, B-IV, C-I, D-II
+
+<details><summary>Show answer</summary>
+
+**(C)** A-III, B-II, C-IV, D-I
+
+A geographic information system uses spatial data.
+
+</details>
+
+**Q2.** *Distributed databases.* Which are true?
+
+- **A.** Horizontal fragments hold some of the rows
+- **B.** Vertical fragments hold some of the columns and the key
+- **C.** Replication makes writing cheaper
+- **D.** Two-phase commit makes all sites decide the same
+
+Options:
+
+- (A) A and D only
+- (B) B only
+- (C) B and D only
+- (D) A, B and D only
+
+<details><summary>Show answer</summary>
+
+**(D)** A, B and D only
+
+Replication speeds up reading, but every copy must be written.
+
+</details>
+
+**Q3.** *Datalog.* grand(X, Z) :- parent(X, Y), parent(Y, Z). With parent(a, b), parent(b, c) and parent(c, d), how many grand facts follow?
+
+- (A) 2
+- (B) 3
+- (C) 0
+- (D) 1
+
+<details><summary>Show answer</summary>
+
+**(A)** 2
+
+grand(a, c) and grand(b, d).
+
+</details>
+
+**Q4.** *Object-relational.* Which feature is typical of an **object-relational** database?
+
+- (A) Tables without rows
+- (B) No use of SQL
+- (C) Only plain numbers and texts
+- (D) Own data types and inheritance of tables
+
+<details><summary>Show answer</summary>
+
+**(D)** Own data types and inheritance of tables
+
+It extends the relational model and keeps SQL.
+
+</details>
+
+## Past papers
+
+No question in the 19 papers was matched to this topic. It is in the syllabus, so it can still be asked.

@@ -1,0 +1,480 @@
+# 3-D graphics
+
+[Unit 3: Programming Languages and Computer Graphics](../03-programming-languages-graphics.md)
+
+*Curves, surfaces, 3-D transforms, projection, and hiding surfaces you cannot see*
+
+**Exam weight:** 18 questions in 11 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+3-D graphics adds depth, called z. Points become (x, y, z), and matrices become 4 × 4.
+
+**Projection** turns 3-D into a flat picture:
+
+- **Parallel projection:** lines stay parallel and sizes stay true. Used in engineering drawings. **Orthographic** looks straight on; **oblique** looks at a slant.
+- **Perspective projection:** far things look smaller, as with railway tracks that seem to meet at a **vanishing point**. It looks real.
+
+**Worked example.** Eye at the origin, screen at distance d = 2, point (4, 6, 8): x′ = x·d/z = 1, y′ = 6 × 2/8 = 1.5.
+
+**Curves** are drawn from a few **control points**.
+
+- **Bézier curve:** n + 1 points give degree n. It passes through the first and last points, and stays inside the convex hull of the points. Moving one point changes the whole curve.
+- **B-spline curve:** the degree does not depend on the number of points. Moving one point changes only a nearby part (**local control**).
+
+**Hidden surface removal** avoids drawing what is behind something else.
+
+- **Z-buffer:** for each pixel, keep the colour of the nearest surface. Simple; needs extra memory.
+- **Back-face removal:** skip faces that point away from you.
+- **Painter's algorithm:** draw far things first, then nearer ones over them.
+- **BSP tree** and **scan-line** methods sort the surfaces.
+
+**Shading:** **Gouraud** blends colours across a face; **Phong** blends directions, giving better shine.
+
+**Exam tip.** Z-buffer is an image-space method. Back-face removal is an object-space method.
+
+**Quick check.** A Bézier curve has 4 control points. What is its degree?
+
+<details>
+<summary>Show the answer</summary>
+
+3 (cubic).
+
+</details>
+
+### Polygon and quadric surfaces
+
+Most 3-D objects are stored as a **mesh** of small triangles. We keep a **vertex table**, an **edge table** and a **polygon table**, so that shared corners are stored once.
+
+**Plane equation:** Ax + By + Cz + D = 0. (A, B, C) is the **normal**, the direction the face looks.
+
+**Quadric surfaces** have a second-degree equation: a sphere is x² + y² + z² = r². Ellipsoids and doughnuts (**torus**) are others.
+
+### 3-D transformations
+
+| Turn about | What stays the same |
+|---|---|
+| z-axis | z: x′ = x cos θ − y sin θ, y′ = x sin θ + y cos θ |
+| x-axis | x: y′ = y cos θ − z sin θ, z′ = y sin θ + z cos θ |
+| y-axis | y: z′ = z cos θ − x sin θ, x′ = z sin θ + x cos θ |
+
+To turn about any line: move it to pass through the origin, turn it to lie on an axis, rotate, and undo the first steps.
+
+### Bézier curves, worked
+
+A curve with points P₀…Pₙ is the sum of each point × C(n, i) uⁱ (1 − u)ⁿ⁻ⁱ, for u from 0 to 1.
+
+**Worked example.** Points (0,0), (2,4), (4,0) at u = 0.5: weights 0.25, 0.5, 0.25. x = 0 + 1 + 1 = 2, y = 0 + 2 + 0 = 2. The curve passes (2, 2).
+
+The weights always add up to 1, which is why the curve stays inside the shape made by its points. A **Bézier surface** uses a grid of points.
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q82; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q12; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q63.
+
+### B-spline curves and continuity
+
+A B-spline of **order k** has degree k − 1. With n + 1 points it uses n + k + 1 **knots**. Each point affects only k pieces, so changes stay local.
+
+**How smoothly do pieces join?** **C⁰:** they meet. **C¹:** the same direction and speed. **C²:** also the same bend. A cubic B-spline gives C².
+
+### Projections
+
+```mermaid
+flowchart TD
+  P[Projection] --> A[Parallel] --> O[Orthographic]
+  A --> B[Oblique]
+  P --> R[Perspective: 1, 2 or 3 vanishing points]
+  O --> I[Axonometric: isometric, dimetric, trimetric]
+  B --> C[Cavalier: true depth]
+  B --> D[Cabinet: half depth]
+```
+
+**Orthographic** rays meet the screen at 90°. **Oblique** rays meet it at a slant. **Isometric** shows three faces with all axes shortened equally.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q44; [June 2025](../../previous-papers/sessions/june-2025.md) Q63.
+
+### Visible surface detection
+
+**Worked example.** Z-buffer: at one pixel a red face has depth 5 and a blue face depth 3 (smaller is nearer). Start with infinity. Red: 5 &lt; infinity, store red. Blue: 3 &lt; 5, store blue. The pixel is blue, whatever the order of drawing.
+
+**Worked example.** Z-buffer memory for 1024 × 1024 with 24 bits of depth: 3 MB.
+
+**Back-face test:** if the viewer's direction and the face normal point the same way (V · N ≥ 0), the face looks away and is skipped. It removes about half the faces.
+
+### Illumination and shading
+
+Light on a surface has three parts:
+
+- **Ambient:** light from everywhere: Ka × Ia.
+- **Diffuse:** a matt surface; brightest when it faces the lamp: Kd × Il × (N · L).
+- **Specular:** the shiny spot: Ks × Il × (R · V)ⁿ. A bigger n makes a smaller, sharper spot.
+
+| Shading | Works out light | Look |
+|---|---|---|
+| Flat | Once for each face | Faces visible |
+| Gouraud | At corners, then blends colours | Smooth, may miss bright spots |
+| Phong | Blends normals, light at every pixel | Best, slowest |
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q30; [November 2020](../../previous-papers/sessions/november-2020.md) Q47.
+
+### Painter's algorithm and back faces
+
+**Painter's algorithm:** sort faces by depth and paint from far to near, as an artist paints the sky first. It fails when faces overlap in a ring (A over B, B over C, C over A) or pass through each other; then a face must be cut.
+
+**Back-face culling** alone is enough only for a single convex solid. For other scenes it just reduces the work.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q9; [September 2022](../../previous-papers/sessions/september-2022.md) Q17; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q68.
+
+### Quadric surface equations
+
+| Surface | Equation | Looks like |
+|---|---|---|
+| Ellipsoid | x²/a² + y²/b² + z²/c² = 1 | Egg |
+| One-sheet hyperboloid | x²/a² + y²/b² − z²/c² = 1 | Cooling tower |
+| Two-sheet hyperboloid | z²/c² − x²/a² − y²/b² = 1 | Two bowls facing away |
+| Elliptic cone | x²/a² + y²/b² − z²/c² = 0 | Two cones, tip to tip |
+| Elliptic paraboloid | x²/a² + y²/b² = cz | Satellite dish |
+| Hyperbolic paraboloid | x²/a² − y²/b² = cz | Saddle, potato crisp |
+
+**Quick way:** one minus sign with = 1 is one sheet; two minus signs are two sheets.
+
+**Other ways to make shapes:** **sweep** (move or turn a flat shape), **CSG** (join, cut and intersect solids), **octree** (small cubes), **fractals** (self-similar shapes for mountains and clouds).
+
+**Shading:** Gouraud **interpolates** colours. **Painter's** is also called **depth sort**. A Z-buffer keeps the **nearest** depth.
+
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q11; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q63, Q68, Q69.
+
+### The middle of a Bézier curve; what projections keep
+
+For four control points, at t = ½: P = (P₀ + 3P₁ + 3P₂ + P₃)/8.
+
+**Worked example.** (0, 0), (0, 4), (4, 4), (4, 0): x = (0 + 0 + 12 + 4)/8 = 2, y = (0 + 12 + 12 + 0)/8 = 3. The point is **(2, 3)**.
+
+The curve touches only the **first and last** control points, and stays inside the shape around all four.
+
+| Property | Perspective | Orthographic |
+|---|---|---|
+| Straight lines stay straight | Yes | Yes |
+| Parallel lines stay parallel | No, unless parallel to the screen | Yes |
+| Far things look smaller | Yes | No |
+
+**Back-face culling** works on the object (object precision). **Z-buffer** works on pixels (image precision).
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q44, Q45; [June 2019](../../previous-papers/sessions/june-2019.md) Q29; [November 2020](../../previous-papers/sessions/november-2020.md) Q46, Q76; [November 2021](../../previous-papers/sessions/november-2021.md) Q9; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q12.
+
+### Which point hides another?
+
+You stand at C and look at points P and Q. P hides Q when both lie on the **same ray** from C and P is nearer.
+
+**Worked example.** C = (0, 0, −10), P = (1, 1, 0), Q = (2, 2, 10), R = (2, 1, 10).
+
+1. Subtract C: P gives (1, 1, 10), Q gives (2, 2, 20), R gives (2, 1, 20).
+2. Q's direction is exactly 2 × P's direction: the same ray. P is nearer, so **P hides Q**.
+3. R's direction is not a multiple of P's, so P does not hide R.
+
+**Foreshortening:** in an oblique projection, lines that go away from you can be drawn shorter. **Cavalier** keeps their full length. **Cabinet** draws them at **half** length, which looks more natural.
+
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q47.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Describing a solid
+
+**Start here.** A computer knows only points and numbers. The commonest trick is to cover a surface with many small flat polygons, mostly triangles.
+
+- **Polygon mesh:** tables of vertices, edges and faces. The plane is Ax + By + Cz + D = 0, and (A, B, C) is its *normal*.
+- **Quadric surfaces:** sphere, ellipsoid, torus (strictly, a torus is of degree 4).
+- **Others:** sweep, constructive solid geometry (union, intersection, difference), octree, fractals.
+
+A point with Ax + By + Cz + D < 0 is behind the face; > 0 is in front.
+
+### Curves
+
+**Start here.** A designer places a few *control points* and the computer draws a smooth curve near them.
+
+*Interpolation* passes **through** the points. *Approximation* passes **near** them.
+
+| Joining of two pieces | Same at the joint |
+|---|---|
+| C⁰ | Position |
+| C¹ | Also the first derivative |
+| C² | Also the second derivative |
+
+#### Bezier
+
+> P(u) = Σ C(n, i) uⁱ (1 − u)ⁿ⁻ⁱ Pᵢ, for u from 0 to 1
+
+![Cubic Bezier curve with its four control points](../../assets/diagrams/bezier-curve.svg)
+
+- n + 1 points give degree **n**. A cubic has 4 points.
+- It passes through the **first and last** points only.
+- It touches P₀P₁ at the start and the last leg at the end.
+- It stays inside the **convex hull** of its points.
+- **Global control:** moving one point changes the whole curve.
+
+**Worked example.** (0, 0), (2, 4), (6, 4), (8, 0) at u = ½. The weights are 1/8, 3/8, 3/8, 1/8. x = (0 + 6 + 18 + 8)/8 = **4**; y = (0 + 12 + 12 + 0)/8 = **3**.
+
+#### B-spline
+
+| | Bezier | B-spline |
+|---|---|---|
+| Degree | Fixed by the number of points | **Chosen freely** |
+| Control | Global | **Local** |
+| Through the end points | Yes | Only with repeated knots |
+
+With n + 1 points and order k (degree k − 1): **n + k + 1** knots, n − k + 2 pieces, and C^(k − 2) smoothness. For 6 points and order 4: 10 knots, 3 pieces.
+
+**NURBS** adds weights, so it can also draw exact circles.
+
+**Surfaces** use a grid of control points: P(u, v) = ΣΣ Pᵢⱼ Bᵢ(u) Bⱼ(v). A bicubic Bezier patch has **16** points.
+
+### 3-D transformations
+
+Matrices are **4 × 4**. Translation and scaling simply add z. Rotation about the z-axis leaves z, about x leaves x, about y leaves y.
+
+**Rotation about any axis:** move the axis through the origin → turn it to the z-axis → rotate → undo both. That is R = T⁻¹ Rx⁻¹ Ry⁻¹ Rz Ry Rx T.
+
+### Projection
+
+**Start here.** The world is 3-D, the screen is flat. *Parallel* projection keeps sizes, as in a building plan. *Perspective* makes far things smaller, as the eye does.
+
+```mermaid
+flowchart TD
+  P[Projection] --> A[Parallel]
+  P --> B[Perspective]
+  A --> A1["Orthographic: rays at 90° to the plane"]
+  A --> A2[Oblique]
+  A1 --> A3[Front, top, side]
+  A1 --> A4["Axonometric: isometric, dimetric, trimetric"]
+  A2 --> A5["Cavalier: depth at full length"]
+  A2 --> A6["Cabinet: depth at half length"]
+  B --> B1["1, 2 or 3 vanishing points"]
+```
+
+**Perspective formula** with the eye at the origin and the plane at distance d: x′ = xd/z, y′ = yd/z. For (6, 3, 12) and d = 4: **(2, 1)**.
+
+Lines that are parallel, but not parallel to the plane, meet at a *vanishing point*.
+
+**Viewing pipeline:** model → world → view → projection → clip → viewport. The **view volume** is a box (parallel) or a cut pyramid, the *frustum* (perspective). 3-D Cohen-Sutherland needs **6** bits.
+
+### Hidden surfaces
+
+| Method | Works on | Idea |
+|---|---|---|
+| Back-face removal | Object | Drop faces that look away |
+| **Z-buffer** | Image | Keep the nearest depth for each pixel |
+| Painter's | Both | Draw far to near |
+| Scan line | Image | One line at a time |
+| BSP tree | Object | Splits space once, for any viewpoint |
+| Warnock | Image | Divide the screen until simple |
+
+Z-buffer needs memory for one depth per pixel. It needs no sorting, but handles transparent things badly.
+
+### Light
+
+> I = kₐIₐ + k_d I_l (N·L) + k_s I_l (R·V)ⁿ
+
+| Part | Depends on | Looks like |
+|---|---|---|
+| Ambient | Nothing | Even background light |
+| Diffuse (Lambert) | Angle of light and normal | Matt, like chalk |
+| Specular (**Phong**) | Also the viewer | A shiny spot; larger n = smaller, sharper spot |
+
+*Example.* Light at 60° from the normal: cos 60° = 0.5, so half the diffuse light.
+
+#### Shading polygons
+
+| Method | Calculates light | Interpolates | Result |
+|---|---|---|---|
+| Flat | Once for each face | Nothing | Faces are visible |
+| **Gouraud** | At each vertex | **Colours** | Smooth; may miss highlights; Mach bands |
+| **Phong** | At each pixel | **Normals** | Best highlights, slower |
+
+**Trap.** The Phong *illumination* model and Phong *shading* are different things.
+
+**Ray tracing** follows light backwards from the eye: good mirrors, glass and shadows. **Radiosity** computes light exchanged between matt surfaces: soft, and independent of the viewer.
+
+**Texture mapping** puts a picture on a surface. **Anti-aliasing** softens jagged edges by supersampling or area sampling.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. How many control points does a Bezier curve of degree 4 have?
+2. Which shading interpolates normals?
+3. How many bits has the region code in 3-D?
+4. What happens to a B-spline curve far away when one control point moves?
+
+<details>
+<summary>Show answers</summary>
+
+1. **5**.
+2. **Phong shading**.
+3. **6**.
+4. **Nothing**; the control is local.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Projections.* Match each kind with its rule.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Orthographic | **I** | Parallel rays that meet the plane at a slant |
+| **B** | Oblique | **II** | Rays meet the plane at a right angle |
+| **C** | Perspective | **III** | All rays meet in one point |
+| **D** | Isometric | **IV** | All three axes are shortened equally |
+
+Options:
+
+- (A) A-I, B-IV, C-III, D-II
+- (B) A-II, B-III, C-I, D-IV
+- (C) A-III, B-I, C-IV, D-II
+- (D) A-II, B-I, C-III, D-IV
+
+<details><summary>Show answer</summary>
+
+**(D)** A-II, B-I, C-III, D-IV
+
+The first two and the isometric view are parallel projections.
+
+</details>
+
+**Q2.** *Bézier curves.* Which are true?
+
+- **A.** The curve starts at the first control point
+- **B.** It stays inside the convex hull of its points
+- **C.** It always goes through all control points
+- **D.** Moving one point changes the whole curve
+
+Options:
+
+- (A) A, B and C only
+- (B) A, B and D only
+- (C) A, C and D only
+- (D) All of them
+
+<details><summary>Show answer</summary>
+
+**(B)** A, B and D only
+
+With B-splines, moving one point changes only a part of the curve.
+
+</details>
+
+**Q3.** *Light.* Match each part of the light with its meaning.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Ambient | **I** | Same everywhere, from all sides |
+| **B** | Diffuse | **II** | Bright spot that depends on the viewer |
+| **C** | Specular | **III** | Light gets weaker with distance |
+| **D** | Attenuation | **IV** | Depends on the angle of the light only |
+
+Options:
+
+- (A) A-IV, B-II, C-I, D-III
+- (B) A-I, B-III, C-IV, D-II
+- (C) A-I, B-IV, C-II, D-III
+- (D) A-IV, B-III, C-II, D-I
+
+<details><summary>Show answer</summary>
+
+**(C)** A-I, B-IV, C-II, D-III
+
+The Phong model adds the first three.
+
+</details>
+
+**Q4.** *Shading quality.* Order these from the simplest to the best looking.
+
+- **A.** Gouraud shading
+- **B.** Phong shading
+- **C.** Flat shading
+
+Options:
+
+- (A) C, A, B
+- (B) B, A, C
+- (C) B, C, A
+- (D) C, B, A
+
+<details><summary>Show answer</summary>
+
+**(A)** C, A, B
+
+Flat uses one colour for each face, Gouraud blends colours, and Phong blends the normals.
+
+</details>
+
+**Q5.** *Bezier surface.* A Bezier surface patch uses a 4 × 5 grid of control points. Its degrees in the two directions are
+
+- (A) 4 and 5
+- (B) 2 and 3
+- (C) 3 and 4
+- (D) 5 and 6
+
+<details><summary>Show answer</summary>
+
+**(C)** A direction with n + 1 control points gives degree n.
+
+</details>
+
+**Q6.** *3D clipping.* How many bits does a region code need when the Cohen-Sutherland method is extended to three dimensions?
+
+- (A) 8
+- (B) 6
+- (C) 4
+- (D) 9
+
+<details><summary>Show answer</summary>
+
+**(B)** Four bits cover left, right, bottom and top. Two more are needed for near and far.
+
+</details>
+
+**Q7.** *Spline continuity.* Two curve sections meet at a point. Their tangent vectors there have the same direction but different lengths. The strongest continuity that must hold is
+
+- (A) C¹
+- (B) C²
+- (C) C⁰ only
+- (D) G¹
+
+<details><summary>Show answer</summary>
+
+**(D)** G¹ needs only the same tangent direction. C¹ needs equal first derivatives, including length.
+
+</details>
+
+## Past papers
+
+17 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 63, 68, 69 |
+| [June 2025](../../previous-papers/sessions/june-2025.md) | 63 |
+| [December 2023](../../previous-papers/sessions/december-2023.md) | 47 |
+| [June 2023](../../previous-papers/sessions/june-2023.md) | 11 |
+| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 12 |
+| [September 2022](../../previous-papers/sessions/september-2022.md) | 17 |
+| [November 2021](../../previous-papers/sessions/november-2021.md) | 9 |
+| [November 2020](../../previous-papers/sessions/november-2020.md) | 46, 47, 76, 82 |
+| [June 2019](../../previous-papers/sessions/june-2019.md) | 29, 30 |
+| [December 2018](../../previous-papers/sessions/december-2018.md) | 44, 45 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q9: Painter's algorithm and back-face culling.

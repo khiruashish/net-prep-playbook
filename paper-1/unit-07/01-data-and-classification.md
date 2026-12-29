@@ -1,10 +1,12 @@
 # Data: sources, acquisition and classification
 
-[Back to Unit 7](../07-data-interpretation.md)
+[Unit 7: Data Interpretation](../07-data-interpretation.md)
 
 **Syllabus covered:** sources, acquisition and classification of data; quantitative and qualitative data; data and governance.
 
-## What is data?
+## Learn
+
+### What is data?
 
 **Start here.** 38, 41, 39, 45 are only numbers: *data*. "Maximum temperature in four days" makes them *information*. "It is getting hotter, so start watering earlier" is *knowledge*.
 
@@ -13,7 +15,7 @@ flowchart LR
   D[Data] --> I[Information] --> K[Knowledge] --> W[Wisdom]
 ```
 
-## Sources
+### Sources
 
 | | Primary | Secondary |
 |---|---|---|
@@ -34,7 +36,7 @@ flowchart LR
 | Double | "Is the food cheap and good?" |
 | Vague | "Do you often read?" |
 
-## Kinds of data
+### Kinds of data
 
 ```mermaid
 flowchart TD
@@ -60,7 +62,7 @@ A phone number is made of digits but is **qualitative**: adding two of them has 
 | Time series | One unit at many times |
 | Panel | Many units at many times |
 
-## Classification
+### Classification
 
 Putting data in groups that are alike. Bases:
 
@@ -73,7 +75,7 @@ Putting data in groups that are alike. Bases:
 
 **Good classes** cover all cases, do not overlap, suit the purpose and stay the same.
 
-### Frequency table
+#### Frequency table
 
 | Marks | Students | Cumulative |
 |---|---|---|
@@ -94,7 +96,7 @@ Putting data in groups that are alike. Bases:
 
 *Empirical rule* for a slightly skewed curve: mode ≈ 3 median − 2 mean = 67.5 − 42.8 = 24.7: close.
 
-## Data and governance
+### Data and governance
 
 **Start here.** A district officer has money for ten health centres. Without data she must guess. With a map of disease, distance and population, she can put them where they save most lives.
 
@@ -124,7 +126,11 @@ Putting data in groups that are alike. Bases:
 
 **Expert note.** *Goodhart's law:* when a measure becomes a target, it stops being a good measure. If schools are judged only by pass rates, weak pupils may be pushed out.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. Is a car's number plate qualitative or quantitative?
 2. In exclusive classes 10–20 and 20–30, where does 20 belong?
@@ -138,5 +144,122 @@ Putting data in groups that are alike. Bases:
 2. In **20–30**.
 3. **Secondary**.
 4. **Histogram**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Data.* Match each kind of data with an example.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Primary | **I** | Answers from your own survey |
+| **B** | Secondary | **II** | Colours of cars |
+| **C** | Qualitative | **III** | Height of students |
+| **D** | Continuous | **IV** | Numbers from a Census report |
+
+Options:
+
+- (A) A-I, B-IV, C-II, D-III
+- (B) A-I, B-IV, C-III, D-II
+- (C) A-II, B-IV, C-I, D-III
+- (D) A-I, B-II, C-IV, D-III
+
+<details><summary>Show answer</summary>
+
+**(A)** A-I, B-IV, C-II, D-III
+
+Discrete data can only be counted, such as the number of books.
+
+</details>
+
+**Q2.** *Collecting data.* Which are true?
+
+- **A.** A pilot study tests the questions on a few people
+- **B.** An interview can explain an unclear question
+- **C.** Secondary data are always cheaper **and** always more exact
+- **D.** Leading questions make the answers unreliable
+
+Options:
+
+- (A) A, C and D only
+- (B) A and B only
+- (C) A, B and D only
+- (D) A only
+
+<details><summary>Show answer</summary>
+
+**(C)** A, B and D only
+
+Secondary data are cheap, but they were collected for another purpose.
+
+</details>
+
+**Q3.** *Class interval.* In the exclusive classes 10–20, 20–30, 30–40, where does the value 20 belong?
+
+- (A) Both
+- (B) 20–30
+- (C) 10–20
+- (D) Neither
+
+<details><summary>Show answer</summary>
+
+**(B)** 20–30
+
+In the exclusive method the upper limit does not belong to the class.
+
+</details>
+
+**Q4.** *Census.* The Census of India is normally taken every
+
+- (A) 4 years
+- (B) 5 years
+- (C) 10 years
+- (D) 20 years
+
+<details><summary>Show answer</summary>
+
+**(C)** 10 years
+
+The first complete one was in 1881. The round planned for 2021 was postponed.
+
+</details>
+
+**Q5.** *Purpose.* Which use of data is **governance** in the best sense?
+
+- (A) Collecting data without any purpose
+- (B) Hiding numbers that look bad
+- (C) Selling private addresses
+- (D) Finding villages without a school and planning new ones
+
+<details><summary>Show answer</summary>
+
+**(D)** Finding villages without a school and planning new ones
+
+Data should guide decisions and make them open to checking.
+
+</details>
+
+**Q6.** *Good use.* Which support open and fair use of public data?
+
+- **A.** Publishing in a machine-readable form
+- **B.** Removing names of private persons
+- **C.** Changing old figures without a note
+- **D.** Stating how the data were collected
+
+Options:
+
+- (A) A, B and D only
+- (B) B only
+- (C) All of them
+- (D) B, C and D only
+
+<details><summary>Show answer</summary>
+
+**(A)** A, B and D only
+
+Users must be able to trust the figures and to see their limits.
 
 </details>

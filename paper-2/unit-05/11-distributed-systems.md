@@ -1,0 +1,272 @@
+# Distributed systems
+
+[Unit 5: System Software and Operating System](../05-system-software-operating-system.md)
+
+*Many computers acting as one: network operating systems, clocks, remote calls, distributed files*
+
+**Exam weight:** 2 questions in 2 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+A **distributed system** is many computers that work together and look like one. Web search and online banking are examples.
+
+**Why?** Share resources, work faster, and keep running if one machine fails. **Difficulties:** no shared clock, messages may be late, parts fail on their own.
+
+**Network OS:** you know there are many machines and log in to each. **Distributed OS:** it feels like a single machine.
+
+**Remote procedure call (RPC):** call a function on another computer as if it were local. A **stub** packs (**marshals**) the inputs and unpacks the result.
+
+**Time.** Clocks differ, so we care about order. **Lamport's clock:** add 1 for each event; send the number with a message; the receiver sets its clock to max(own, received) + 1.
+
+**Worked example.** A's clock is 5 and it sends a message at 6. B's clock is 3. On receiving, B becomes max(3, 6) + 1 = 7.
+
+**Vector clocks** can also tell when two events are unrelated.
+
+**Mutual exclusion:** **centralised** (ask one leader, 3 messages), **Ricart-Agrawala** (ask everyone, 2(n − 1) messages), **token ring** (only the token holder may enter).
+
+**Choosing a leader:** the **bully algorithm** (highest ID wins) or the **ring algorithm**.
+
+**Distributed files:** **NFS** and **AFS** let you use far files as if they were near. **Caching** gives speed; keeping copies equal is the hard part.
+
+**Transparency** hides location, copies, movement and failure from users.
+
+**Exam tip.** If a → b then L(a) &lt; L(b). The reverse is not always true for Lamport clocks.
+
+**Quick check.** In the bully algorithm, who becomes leader?
+
+<details>
+<summary>Show the answer</summary>
+
+The running process with the highest ID.
+
+</details>
+
+### Network OS and distributed OS compared
+
+| | Network OS | Distributed OS |
+|---|---|---|
+| You see | Many machines | One system |
+| To use another machine | Log in to it | Happens by itself |
+| Work can move | You copy files | **Data, computation or process migration** |
+
+### Network and communication structure
+
+**LAN:** small area, fast. **WAN:** large area, slower. **Naming:** a name becomes an address through DNS. **Routing:** fixed, virtual (chosen for each session) or dynamic (for each message). **Connection:** circuit, message or packet switching. **Clashes** on a shared line are handled by CSMA/CD or tokens. The protocols are layered; see [network models](../unit-09/03-network-models.md).
+
+### Robustness
+
+A strong system must notice failure, continue and recover.
+
+- **Finding failure:** machines send "I am alive" (heartbeat). No answer may mean a dead machine, a broken link or a lost message; it is hard to know which.
+- **Reconfiguration:** tell the others and choose a new leader if needed.
+- **Recovery:** tell everyone when it returns, and update its data.
+
+### Design issues
+
+- **Transparency:** of access, location, movement, copies, failure.
+- **Fault tolerance:** keep working, perhaps slower.
+- **Scalability:** growing should not break it; avoid a single central machine.
+
+### Clocks and ordering, worked
+
+```mermaid
+sequenceDiagram
+  participant A
+  participant B
+  Note over A: 1
+  A->>B: message with 2
+  Note over B: max(0, 2) + 1 = 3
+  B->>A: message with 4
+  Note over A: max(2, 4) + 1 = 5
+```
+
+**Vector clock:** each process keeps one count for every process. (2, 0) and (0, 1) cannot be ordered, so those events are **concurrent**.
+
+**Physical clocks:** **Cristian's method** asks a time server and adds half the travel time. The **Berkeley method** takes the average of all.
+
+### Distributed file systems
+
+| | NFS | AFS |
+|---|---|---|
+| Unit of caching | Blocks | Whole files (large chunks in later versions) |
+| Server remembers clients | No in versions 2 and 3 | Yes |
+| Fresh copy | Client checks from time to time | Server **calls back** when a file changes |
+
+**Naming:** **location transparent** means the name does not show where the file is. **Location independent** means the name stays the same even if the file moves. **Stateless** servers recover easily after a crash; **stateful** ones are quicker.
+
+**Consensus:** to agree in spite of f lying (**Byzantine**) machines, you need at least 3f + 1 machines.
+
+### Three words about growth and failure
+
+**Scalability:** can take more load by adding machines. **Fault tolerance:** goes on after a failure. **Transparency:** hides that there are many machines.
+
+A **distributed operating system** makes many computers look like **one**, with no shared memory between them.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q40; [November 2017](../../previous-papers/november-2017-paper-2.md) Q36.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Distributed systems
+
+**Start here.** Many independent computers work together and look like one. Reasons: sharing, speed, reliability, communication.
+
+| | Network OS | Distributed OS |
+|---|---|---|
+| User sees | Several machines; logs in to each | One system |
+| Example | Remote login, file transfer | Data, computation or process migration done by the system |
+
+**Design issues:** transparency, scalability, fault tolerance, no global clock.
+
+**Robustness:** *detect* a failure by heartbeat, *reconfigure* routes and roles, *recover* and rejoin. A missing heartbeat cannot tell a dead site from a broken link.
+
+#### Order without a clock
+
+**Lamport:** add 1 at each event; on receiving a message, take max(own, received) + 1.
+
+```mermaid
+sequenceDiagram
+  participant P as P
+  participant Q as Q
+  Note over P: 1
+  P->>Q: message sent at 2
+  Note over Q: had 1, now max(1, 2) + 1 = 3
+  Q->>P: message sent at 4
+  Note over P: max(2, 4) + 1 = 5
+```
+
+If a happened before b, then L(a) < L(b). The reverse is not certain; *vector clocks* give it.
+
+**Mutual exclusion, messages per entry:** centralised 3; Ricart-Agrawala 2(n − 1); token ring 1 or more. **Election:** *bully* (the highest number wins) and *ring*.
+
+#### Distributed file systems
+
+| | NFS | AFS |
+|---|---|---|
+| Server | Stateless (up to version 3) | Remembers callbacks |
+| Client cache | Blocks | Whole files |
+
+*Location transparency:* the name does not show the place. *Location independence:* the name stays even if the file moves. A **stateless** server recovers easily; a **stateful** one is faster.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. Lamport clock of Q is 7. It receives a message stamped 4. What is the new value?
+
+<details>
+<summary>Show answers</summary>
+
+1. **8**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Distributed words.* Match each word with its meaning.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Location transparency | **I** | The user does not see where a file lies |
+| **B** | Scalability | **II** | Several copies of the data |
+| **C** | Fault tolerance | **III** | It goes on after a failure |
+| **D** | Replication | **IV** | The system can grow |
+
+Options:
+
+- (A) A-I, B-II, C-III, D-IV
+- (B) A-I, B-IV, C-III, D-II
+- (C) A-I, B-IV, C-II, D-III
+- (D) A-I, B-II, C-IV, D-III
+
+<details><summary>Show answer</summary>
+
+**(B)** A-I, B-IV, C-III, D-II
+
+Copies help against failures, but they must be kept equal.
+
+</details>
+
+**Q2.** *Lamport clock.* A process has the clock value 7 and receives a message with the time stamp 12. What is its new value?
+
+- (A) 8
+- (B) 12
+- (C) 13
+- (D) 20
+
+<details><summary>Show answer</summary>
+
+**(C)** 13
+
+max(7, 12) + 1 = 13.
+
+</details>
+
+**Q3.** *Mutual exclusion.* How many messages does Ricart-Agrawala need for one entry with 8 processes?
+
+- (A) 21
+- (B) 16
+- (C) 7
+- (D) 14
+
+<details><summary>Show answer</summary>
+
+**(D)** 14
+
+2 × (8 − 1) = 14: 7 requests and 7 replies.
+
+</details>
+
+**Q4.** *Stateless servers.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** A stateless file server recovers easily after a crash.
+- **Reason R:** It keeps no facts about its clients between two requests.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(A)** Both A and R are true, and R explains A
+
+Each request brings everything that is needed. NFS worked in this way for a long time.
+
+</details>
+
+**Q5.** *Distributed file systems.* A file keeps the same name when it is moved to another server. This property is
+
+- (A) Statelessness
+- (B) Location independence
+- (C) Location transparency only
+- (D) Session semantics
+
+<details><summary>Show answer</summary>
+
+**(B)** Transparency means that the name does not *show* where the file is. Independence is stronger: the name does not *change* when the file moves.
+
+</details>
+
+## Past papers
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q40: What is a distributed operating system?
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q36: Ability to adapt to increased load.

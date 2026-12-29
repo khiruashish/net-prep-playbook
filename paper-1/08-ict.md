@@ -1,8 +1,20 @@
-# Paper 1, Unit 8: Information and Communication Technology (ICT)
+# Unit 8: Information and Communication Technology (ICT)
 
-[Back to index](../README.md)
+[Paper 1](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions |
+|---|---|
+| [1. Computer basics and terminology](unit-08/01-computer-basics.md) | 5 |
+| [2. Internet, e-mail and conferencing](unit-08/02-internet-email-conferencing.md) | 5 |
+| [3. Digital initiatives and ICT in governance](unit-08/03-digital-initiatives-governance.md) | 4 |
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] ICT: general abbreviations and terminology
 - [ ] Basics of the internet, intranet, e-mail, audio and video conferencing
@@ -11,15 +23,9 @@
 
 Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. It says that five questions are set from each unit.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [Computer basics and terminology](unit-08/01-computer-basics.md)
-- [Internet, e-mail and conferencing](unit-08/02-internet-email-conferencing.md)
-- [Digital initiatives and ICT in governance](unit-08/03-digital-initiatives-governance.md)
-
-### 2.1 Computer basics
+#### Computer basics
 
 **CPU** = ALU + control unit + registers. Speed order: registers, cache, RAM, SSD, hard disk, tape. Going down this list, storage becomes slower, cheaper per bit and larger.
 
@@ -38,11 +44,11 @@ This section is the short version for revision. For step-by-step explanations wi
 
 **Devices:** input (keyboard, scanner, OMR, OCR, MICR); output (monitor, printer, plotter); both (touch screen). MICR is used for bank cheques, OMR for answer sheets.
 
-### 2.2 Number systems
+#### Number systems
 
 Binary (2), octal (8), decimal (10), hexadecimal (16; A = 10 to F = 15). One octal digit = 3 bits and one hexadecimal digit = 4 bits.
 
-### 2.3 Internet
+#### Internet
 
 The internet is a global network of networks using **TCP/IP**. The **World Wide Web** (Tim Berners-Lee) is a *service* on it.
 
@@ -68,7 +74,7 @@ The internet is a global network of networks using **TCP/IP**. The **World Wide 
 
 **Domains:** .edu, .org, .gov, .ac.in (academic, India), .gov.in.
 
-### 2.4 E-mail and conferencing
+#### E-mail and conferencing
 
 An address is *user@domain*. **SMTP** sends mail. **POP3** downloads it to one device. **IMAP** keeps mail on the server and synchronises devices. **MIME** allows attachments and non-text content.
 
@@ -76,7 +82,7 @@ An address is *user@domain*. **SMTP** sends mail. **POP3** downloads it to one d
 
 **Audio conferencing** carries voice only. **Video conferencing** carries voice and picture in real time, needs camera, microphone and bandwidth, and is synchronous. **VoIP** carries voice over the internet. A **webinar** is a seminar on the web.
 
-### 2.5 Security
+#### Security
 
 | Threat | Meaning |
 |---|---|
@@ -90,7 +96,7 @@ An address is *user@domain*. **SMTP** sends mail. **POP3** downloads it to one d
 
 **Firewall:** filters traffic. **Encryption:** makes data unreadable without a key. **Two-factor authentication:** two different kinds of proof. **Digital signature:** shows origin and integrity.
 
-### 2.6 Digital initiatives in higher education
+#### Digital initiatives in higher education
 
 | Initiative | Purpose |
 |---|---|
@@ -114,7 +120,7 @@ An address is *user@domain*. **SMTP** sends mail. **POP3** downloads it to one d
 | ERNET | Education and research network |
 | National Knowledge Network | High-speed network for institutions |
 
-### 2.7 ICT and governance
+#### ICT and governance
 
 **E-governance** is the use of ICT to deliver government services. Goals are **SMART**: simple, moral, accountable, responsive, transparent.
 
@@ -129,7 +135,7 @@ An address is *user@domain*. **SMTP** sends mail. **POP3** downloads it to one d
 
 **IT Act, 2000** gives legal recognition to electronic records and digital signatures. **Digital divide:** unequal access to or ability to use technology.
 
-### 2.8 Full forms
+#### Full forms
 
 | Short | Full form |
 |---|---|
@@ -164,7 +170,7 @@ An address is *user@domain*. **SMTP** sends mail. **POP3** downloads it to one d
 | INFLIBNET | Information and Library Network |
 | CAPTCHA | Completely Automated Public Turing test to tell Computers and Humans Apart |
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | Virus | Worm |
 |---|---|
@@ -174,13 +180,13 @@ An address is *user@domain*. **SMTP** sends mail. **POP3** downloads it to one d
 |---|---|
 | Downloads, often to one device | Synchronises several devices |
 
-## 4. Formulas
+### Formulas
 
 - n bits represent **2ⁿ** values.
 - Image size in bits = width × height × bits per pixel.
 - Transfer time = size in **bits** / speed in bits per second.
 
-## 5. Solved examples
+### Solved examples
 
 1. **101101₂ to decimal:** 32 + 8 + 4 + 1 = **45**.
 2. **45 to octal:** 101 101 = **55₈**. To hexadecimal: 0010 1101 = **2D₁₆**.
@@ -189,7 +195,7 @@ An address is *user@domain*. **SMTP** sends mail. **POP3** downloads it to one d
 5. **Image size:** 1024 × 768 pixels at 24 bits = 1024 × 768 × 3 bytes = **2.25 MB**.
 6. **Order:** KB < MB < GB < TB < PB < EB.
 
-## 6. Common traps
+### Common traps
 
 - Internet is not the same as the Web.
 - MB (bytes) is eight times Mb (bits).
@@ -198,12 +204,12 @@ An address is *user@domain*. **SMTP** sends mail. **POP3** downloads it to one d
 - LCD is a display; it is not a storage or input device.
 - Shodhganga is for theses, Shodhgangotri for synopses.
 
-## 7. Memory aids
+### Memory aids
 
 - **S**MTP = **S**end **M**ail **T**o **P**eople.
 - Size: **K**ing **M**ahesh **G**ives **T**en **P**ens **E**very **Z**one **Y**ear.
 
-## 8. Quick revision
+### Quick revision
 
 - Cache is faster than RAM.
 - IPv4: 32 bits; IPv6: 128 bits.
@@ -213,9 +219,9 @@ An address is *user@domain*. **SMTP** sends mail. **POP3** downloads it to one d
 - Digital India: 2015; IT Act: 2000.
 - NDLI: IIT Kharagpur; e-Yantra: IIT Bombay; INFLIBNET: Gandhinagar.
 
-## 9. Practice MCQs
+## Unit test
 
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** Which protocol is used to send e-mail from a client to a server?
 
@@ -400,7 +406,7 @@ III. A browser and a search engine are the same thing.
 - (C) 512
 - (D) 1000
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

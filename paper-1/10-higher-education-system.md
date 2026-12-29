@@ -1,10 +1,23 @@
-# Paper 1, Unit 10: Higher Education System
+# Unit 10: Higher Education System
 
-[Back to index](../README.md)
+[Paper 1](README.md)
+
+## Topics
+
+| Topic | Practice questions |
+|---|---|
+| [1. Higher learning from ancient India to 1947](unit-10/01-ancient-to-british.md) | 4 |
+| [2. After independence and NEP 2020](unit-10/02-after-independence-nep.md) | 4 |
+| [3. Learning programmes, skills and value education](unit-10/03-programmes-values.md) | 4 |
+| [4. Governance and administration of higher education](unit-10/04-governance-administration.md) | 4 |
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
 
 > Facts marked † change with time. They were checked on 26 December 2026 through web search summaries of the sources listed at the end. Verify them again before the exam.
 
-## 1. Syllabus checklist
+### Syllabus checklist
 
 - [ ] Institutions of higher learning and education in ancient India
 - [ ] Evolution of higher learning and research in post-independence India
@@ -15,16 +28,9 @@
 
 Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. It says that five questions are set from each unit.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [Higher learning from ancient India to 1947](unit-10/01-ancient-to-british.md)
-- [After independence and NEP 2020](unit-10/02-after-independence-nep.md)
-- [Learning programmes, skills and value education](unit-10/03-programmes-values.md)
-- [Governance and administration of higher education](unit-10/04-governance-administration.md)
-
-### 2.1 Ancient India
+#### Ancient India
 
 **Vedic education:** teacher's home (gurukul), oral teaching, character and self-control. *Upanayana* began study; *samavartana* marked its end. Method: **shravana** (listening), **manana** (reflection), **nididhyasana** (deep contemplation).
 
@@ -45,7 +51,7 @@ This section is the short version for revision. For step-by-step explanations wi
 | Nadia (Navadvipa) | West Bengal | Navya-Nyaya |
 | Sharada Peeth | Kashmir region | Sanskrit learning |
 
-### 2.2 British period
+#### British period
 
 | Year | Event |
 |---|---|
@@ -64,7 +70,7 @@ This section is the short version for revision. For step-by-step explanations wi
 | 1937 | Wardha Scheme (Basic Education, Gandhi) |
 | 1944 | Sargent Plan |
 
-### 2.3 After independence
+#### After independence
 
 | Year | Body or event | Main point |
 |---|---|---|
@@ -83,7 +89,7 @@ This section is the short version for revision. For step-by-step explanations wi
 | 2015 | NIRF, CBCS | Ranking; credit system |
 | 2020 | **NEP 2020** | Based on the Kasturirangan Committee's draft |
 
-### 2.4 NEP 2020: higher education
+#### NEP 2020: higher education
 
 - Raise the gross enrolment ratio (GER) in higher education, including vocational, to **50% by 2035** (it was 26.3% in 2018).
 - School structure **5+3+3+4** replaces 10+2.
@@ -97,7 +103,7 @@ This section is the short version for revision. For step-by-step explanations wi
 
 **VBSA Bill, 2025** †: the Viksit Bharat Shiksha Adhishthan Bill proposes one commission in place of UGC, AICTE and NCTE. It was introduced in the Lok Sabha on 15 December 2025 and referred to a Joint Parliamentary Committee. No report of its passage was found on the check date, so **UGC, AICTE and NCTE continue**.
 
-### 2.5 Kinds of institutions
+#### Kinds of institutions
 
 | Type | Created by | Example |
 |---|---|---|
@@ -113,7 +119,7 @@ This section is the short version for revision. For step-by-step explanations wi
 - Education is in the **Concurrent List** (42nd Amendment, 1976). Coordination and determination of standards in higher education is Union List Entry 66.
 - University bodies: Senate/Court, Executive Council/Syndicate (executive), Academic Council (academic), Board of Studies (syllabus), Finance Committee.
 
-### 2.6 Councils and bodies
+#### Councils and bodies
 
 | Body | Role |
 |---|---|
@@ -133,7 +139,7 @@ This section is the short version for revision. For step-by-step explanations wi
 
 **NIRF parameters:** Teaching, Learning and Resources; Research and Professional Practice; Graduation Outcomes; Outreach and Inclusivity; Perception.
 
-### 2.7 Learning programmes
+#### Learning programmes
 
 | Type | Meaning | Example |
 |---|---|---|
@@ -143,13 +149,13 @@ This section is the short version for revision. For step-by-step explanations wi
 
 IGNOU is the national open university; Dr B. R. Ambedkar Open University (1982) was the first open university in India.
 
-### 2.8 Professional, technical, skill-based
+#### Professional, technical, skill-based
 
 - *Professional:* law, medicine, teaching. *Technical:* engineering, technology.
 - **Skill:** Skill India (2015), NSDC, NSQF (competency levels), B.Voc., Sector Skill Councils, apprenticeship.
 - **National Credit Framework (NCrF)** joins academic, vocational and experiential learning in one credit system.
 
-### 2.9 Value and environmental education
+#### Value and environmental education
 
 **Value education** develops honesty, respect, responsibility and social concern. Five universal values often quoted: truth, right conduct, peace, love, non-violence. Values are best learned through example, discussion of dilemmas and service, not only by lecture.
 
@@ -159,23 +165,23 @@ The **Delors Report** (UNESCO, 1996), *Learning: The Treasure Within*, gives fou
 
 **Constitution:** Article 21A (education for ages 6 to 14), Articles 29 and 30 (minorities), Article 45 (early childhood care), Article 46 (weaker sections), Article 51A (duties; clause g on environment, clause k on parents educating children).
 
-### 2.10 Current regulation notes †
+#### Current regulation notes †
 
 - The **2025 draft** regulations on appointment of teachers were released on 6 January 2025. No final notification was found on the check date. Check ugc.gov.in for the rules in force.
 - The Supreme Court stayed the **UGC Equity Regulations, 2026** on 29 January 2026 and directed that the 2012 regulations continue for the time being.
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | NAAC | NBA | NIRF |
 |---|---|---|
 | Institution | Programme | Ranking |
 | Accreditation | Accreditation | Comparison by score |
 
-## 4. Useful formula
+### Useful formula
 
 **GER** = (students enrolled at a level, of any age / population in the official age group) × 100. For higher education the age group is **18 to 23**. It can exceed 100% at some levels because any age is counted in the numerator.
 
-## 5. Solved examples
+### Solved examples
 
 1. Enrolled 42 lakh; population aged 18-23 is 150 lakh. GER = 42/150 × 100 = **28%**.
 2. For a GER of 50% in this population, enrolment must be 75 lakh, an increase of **33 lakh**.
@@ -183,7 +189,7 @@ The **Delors Report** (UNESCO, 1996), *Learning: The Treasure Within*, gives fou
 4. Order: Radhakrishnan (1948), Mudaliar (1952), Kothari (1964), NEP 1986, NEP 2020.
 5. A programme in B.Tech Civil wants quality recognition: **NBA**. The whole college: **NAAC**.
 
-## 6. Common traps
+### Common traps
 
 - UGC: inaugurated in 1953, statutory in **1956**.
 - Kothari recommended 6% spending; NEP 2020 repeated it.
@@ -191,12 +197,12 @@ The **Delors Report** (UNESCO, 1996), *Learning: The Treasure Within*, gives fou
 - Deemed university: Section 3 of the UGC Act. Section 12(B) concerns eligibility for central grants; 2(f) concerns recognition.
 - The Bill of 2025 is not law merely because it was introduced.
 
-## 7. Memory aids
+### Memory aids
 
 - Commissions: **R-M-K** (Radhakrishnan, Mudaliar, Kothari) = university, secondary, all levels.
 - Delors: **K-D-L-B** (know, do, live, be).
 
-## 8. Quick revision
+### Quick revision
 
 - Nalanda: Mahayana; Vikramashila: Vajrayana; Valabhi: Hinayana.
 - Wood's Despatch 1854; first three universities 1857.
@@ -207,9 +213,9 @@ The **Delors Report** (UNESCO, 1996), *Learning: The Treasure Within*, gives fou
 
 **Sources for changing facts (†):** [VBSA Bill, Wikipedia](https://en.wikipedia.org/wiki/The_Viksit_Bharat_Shiksha_Adhishthan_Bill,_2025); [university count, AglaSem quoting the UGC list](https://admission.aglasem.com/universities-in-india/); [PIB on the draft 2025 regulations](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2090673&reg=48&lang=2); [Supreme Court Observer on the equity regulations](https://www.scobserver.in/journal/supreme-court-stays-2026-ugc-equity-regulations/).
 
-## 9. Practice MCQs
+## Unit test
 
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** The ancient university of Vikramashila was founded by
 
@@ -395,7 +401,7 @@ IV. Learning to be
 - (C) Academic Council
 - (D) Finance Committee
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

@@ -1,7 +1,0 @@
-- [Home](/)
-- [Content](/beginner/README.md)
-- [Syllabus](/syllabus/README.md)
-- [Practice](/practice/README.md)
-- [Mock tests](/mock-tests/mock-test-1.md)
-- [Previous papers](/previous-papers/README.md)
-- [Study plan](/study-plan.md)

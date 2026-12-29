@@ -1,10 +1,12 @@
 # Fractions, ratio, percentage, profit, interest and averages
 
-[Back to Unit 5](../05-mathematical-reasoning-aptitude.md)
+[Unit 5: Mathematical Reasoning and Aptitude](../05-mathematical-reasoning-aptitude.md)
 
 **Syllabus covered:** fraction; ratio; proportion and percentage; profit and loss; interest and discounting; averages.
 
-## One idea behind the whole page
+## Learn
+
+### One idea behind the whole page
 
 A fraction, a ratio and a percentage are three ways to compare a part with a whole.
 
@@ -24,7 +26,7 @@ Learn these pairs. They remove most of the calculation in the exam.
 | 1/4 | 25 | 1/8 | 12½ | 1/12 | 8⅓ |
 | 1/5 | 20 | 1/9 | 11¹⁄₉ | 1/20 | 5 |
 
-## Fractions
+### Fractions
 
 **Start here.** The denominator says how many equal parts there are. The numerator says how many you took.
 
@@ -36,7 +38,7 @@ Learn these pairs. They remove most of the calculation in the exam.
 
 **Trap.** "1/4 of the rest" and "1/4 of the pay" are different.
 
-## Ratio and proportion
+### Ratio and proportion
 
 **Start here.** 2 : 3 means 2 parts and 3 parts, 5 parts in all. Find the value of one part first.
 
@@ -64,7 +66,7 @@ flowchart LR
 
 The ratio cheaper : dearer is 45 : 15 = **3 : 1**.
 
-## Percentage
+### Percentage
 
 **Start here.** Per cent means "out of 100". Always ask: *per cent of what?* That base decides everything.
 
@@ -80,7 +82,7 @@ The ratio cheaper : dearer is 45 : 15 = **3 : 1**.
 
 **Percentage and percentage points.** A rate that goes from 4% to 5% rises by 1 percentage *point*, but by 25 *per cent*.
 
-## Profit and loss
+### Profit and loss
 
 **Start here.** CP is the cost price, SP the selling price and MP the marked price. Profit and loss are on **CP**. Discount is on **MP**.
 
@@ -96,7 +98,7 @@ flowchart LR
 - **False weight:** profit % = (true − false)/false × 100. A 900 g weight sold as 1 kg gives 100/900 = **11¹⁄₉%**.
 - **Two discounts** of 20% and 10%: 0.8 × 0.9 = 0.72, a single discount of **28%**.
 
-## Interest
+### Interest
 
 **Start here.** Simple interest is paid on the first amount only. Compound interest is paid on the amount *plus* the interest already earned.
 
@@ -114,7 +116,7 @@ flowchart LR
 
 **Worked example.** A sum becomes ₹1,440 in 2 years and ₹1,728 in 3 years at compound interest. The interest of one year is 288 on 1,440, so the rate is **20%**. The sum is 1440/1.44 = **₹1,000**.
 
-## Discounting
+### Discounting
 
 **Start here.** Money due later is worth less today. *Discounting* finds its value now.
 
@@ -125,7 +127,7 @@ flowchart LR
 | Banker's discount (BD) | Interest on the face value | 110 |
 | Banker's gain | BD − TD, also the interest on TD | 10 |
 
-## Averages
+### Averages
 
 **Start here.** Average = total ÷ number. Turn each average back into a **total** and the question becomes easy.
 
@@ -134,7 +136,7 @@ flowchart LR
 - **Consecutive numbers:** the average is the middle number.
 - **Change all values:** adding 5 to each adds 5 to the average. Doubling each doubles it.
 
-## Exam shortcuts and their limits
+### Exam shortcuts and their limits
 
 | Shortcut | Works only when |
 |---|---|
@@ -142,7 +144,11 @@ flowchart LR
 | x²/100 % loss | The two **selling** prices are equal |
 | 72/R years to double | R is small, roughly 4 to 12 |
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. The price of sugar rises 60%. By what percentage must use fall to keep the cost the same?
 2. ₹900 is shared among A, B and C with A : B = 2 : 3 and B : C = 3 : 4. Find C's share.
@@ -158,5 +164,84 @@ flowchart LR
 3. **₹500**. SP is 600 and 600/1.2 = 500.
 4. **₹2,200**. 5000 × 1.44 = 7,200.
 5. **26**. 90 − 64.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Fractions.* Which fraction is the smallest?
+
+- (A) 3/5
+- (B) 7/12
+- (C) 4/7
+- (D) 5/9
+
+<details><summary>Show answer</summary>
+
+**(D)** 5/9
+
+As decimals: 0.556, 0.571, 0.600 and 0.583.
+
+</details>
+
+**Q2.** *Percentage.* In a town of 40,000 people, 55% can read. 60% of these are men. How many women can read?
+
+- (A) 16,000
+- (B) 9,600
+- (C) 8,800
+- (D) 13,200
+
+<details><summary>Show answer</summary>
+
+**(C)** 8,800
+
+Readers: 22,000. Women are 40% of them: 8,800.
+
+</details>
+
+**Q3.** *Partnership.* Asha puts in ₹6,000 for 12 months and Bina ₹8,000 for 6 months. The profit of ₹5,000 is shared fairly. What does Asha get?
+
+- (A) ₹2,000
+- (B) ₹3,200
+- (C) ₹2,500
+- (D) ₹3,000
+
+<details><summary>Show answer</summary>
+
+**(D)** ₹3,000
+
+6 × 12 = 72 and 8 × 6 = 48, which is 3 : 2. Asha gets 3/5 of ₹5,000.
+
+</details>
+
+**Q4.** *Profit.* A trader buys 12 pens for ₹100 and sells 10 pens for ₹100. What is the profit?
+
+- (A) 20%
+- (B) 16⅔%
+- (C) 12%
+- (D) 10%
+
+<details><summary>Show answer</summary>
+
+**(A)** 20%
+
+For 12 pens the income is ₹120. The profit is ₹20 on ₹100.
+
+</details>
+
+**Q5.** *Compound interest.* ₹10,000 is lent for 2 years at 10% compound interest, added yearly. How much interest is due?
+
+- (A) ₹1,100
+- (B) ₹2,100
+- (C) ₹2,200
+- (D) ₹2,000
+
+<details><summary>Show answer</summary>
+
+**(B)** ₹2,100
+
+10,000 × 1.1 × 1.1 = 12,100.
 
 </details>

@@ -1,0 +1,427 @@
+# Mobile technology
+
+[Unit 9: Data Communication and Computer Networks](../09-data-communication-networks.md)
+
+*GSM, CDMA, handoff, mobile IP, SMS, wireless ad hoc networks*
+
+**Exam weight:** 10 questions in 9 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+Mobile networks divide an area into **cells**, each with a tower. Far cells can use the same frequencies again. This is **frequency reuse**.
+
+**Handoff** passes your call from one tower to the next as you travel. **Hard:** leave, then join. **Soft:** join the new one before leaving the old (CDMA).
+
+**Worked example.** Cluster size N = i² + ij + j². For i = 2, j = 1: 4 + 2 + 1 = 7 cells. With 490 channels in total, each cell gets 70.
+
+**GSM parts:** **mobile station** (phone + **SIM**), **BTS** (tower), **BSC** (controls towers), **MSC** (the switch), **HLR** (your home record), **VLR** (visitors in this area), **AuC** (checks identity), **EIR** (phone list).
+
+**Sharing the air:** **FDMA** (different frequencies), **TDMA** (turns), **CDMA** (everyone together, with different codes), **OFDMA** (many thin frequencies; 4G and 5G).
+
+**Worked example.** CDMA idea: people in one room speak different languages at the same time, and you follow only yours.
+
+**Generations:** 1G analog voice, 2G digital voice and SMS, 3G mobile data, 4G (LTE) all-IP and fast, 5G very fast with short delay.
+
+**SMS** is stored and passed on by an **SMSC**, so it works when the phone is off for a while. It carries 160 characters of 7 bits.
+
+**Mobile IP** keeps your address while you move. The **home agent** receives your data and sends it through a **tunnel** to the **foreign agent** at your **care-of address**.
+
+**Ad hoc network (MANET):** phones or laptops connect directly with no tower. Routing: **DSDV** (keeps tables ready), **AODV** and **DSR** (find a route when needed). **Sensor networks** use many small, low-power devices.
+
+**Hidden terminal:** two senders cannot hear each other but clash at the receiver. **RTS/CTS** messages help.
+
+**Exam tip.** GSM mixes FDMA and TDMA: 200 kHz channels with 8 time slots each.
+
+**Quick check.** Which GSM database stores a subscriber's permanent record?
+
+<details>
+<summary>Show the answer</summary>
+
+HLR.
+
+</details>
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q74; [June 2023](../../previous-papers/sessions/june-2023.md) Q39.
+
+### Cellular ideas, worked
+
+**Worked example.** 1001 channels, cluster of 7: each cell gets 143.
+
+**Co-channel distance:** D/R = √(3N). For N = 7 it is 4.58. A larger cluster means less interference but fewer channels in each cell. **Cell splitting** and **sectoring** (120° antennas) raise the capacity.
+
+### GSM architecture
+
+```mermaid
+flowchart LR
+  M[Phone + SIM] --> B[BTS: tower] --> C[BSC] --> S[MSC: switch] --> P[Other networks]
+  S --- H[HLR]
+  S --- V[VLR]
+  S --- A[AuC]
+  S --- E[EIR]
+```
+
+**Three subsystems:** radio (BTS, BSC), network and switching (MSC, HLR, VLR), operation support (AuC, EIR and management in some books).
+
+**Services:** **bearer** (carry data), **tele** (voice, SMS), **supplementary** (call waiting, forwarding).
+
+**IMSI** identifies the SIM. **IMEI** identifies the phone (dial \*#06# to see it).
+
+**An incoming call:** the caller's network asks the HLR → the HLR asks the VLR → the MSC **pages** the phone in its area → it rings.
+
+### CDMA and soft handoff
+
+All users share one frequency at the same time with different codes. **Near-far problem:** a near phone drowns a far one, so **power control** adjusts each phone many times a second. **Soft handoff:** talk to two towers for a while. **Rake receiver:** adds up echoes of the signal.
+
+### GPRS and SMS
+
+GSM voice holds a line for the whole call. **GPRS** (2.5G) adds packets: always on, pay by data, up to about 171 kbps in theory. Two new nodes: **SGSN** (serves the phone) and **GGSN** (the door to the internet). **EDGE** made it faster.
+
+**SMS** goes phone → SMSC → phone, over the signalling channel, so it can arrive during a call.
+
+### Mobile computing, middleware and gateways
+
+**Problems:** weak and changing links, battery, small screen, security, moving between networks.
+
+**Middleware** is software between apps and networks. It hides differences and helps with going offline, messages and transactions. A **gateway** changes one protocol to another. **WAP** was an early example: it turned web pages into a small form for old phones.
+
+### Mobile IP, step by step
+
+1. The phone finds an agent in the new network (**agent discovery**).
+2. It tells its home agent the new **care-of address** (**registration**).
+3. Mail for its home address reaches the **home agent**, which sends it through a **tunnel**.
+4. The phone answers the sender directly. The path makes a triangle, so this is **triangular routing**.
+
+### Communication satellites
+
+| Orbit | Height | Delay | Use |
+|---|---|---|---|
+| LEO | About 500 to 2000 km | Small | Phones, internet, many satellites needed |
+| MEO | About 5000 to 20,000 km | Medium | GPS |
+| GEO | 35,786 km | About 250 ms up and down | TV; looks fixed in the sky; 3 cover most of the Earth |
+
+**Uplink** and **downlink** use different frequencies, so that they do not disturb each other. **Footprint:** the area it covers.
+
+### Ad hoc networks and geolocation
+
+| Protocol | Type | Idea |
+|---|---|---|
+| DSDV | Table-driven | Keep all routes ready |
+| AODV | On demand | Ask when needed; each node keeps the next hop |
+| DSR | On demand | The whole route travels in the packet |
+
+**Exposed terminal:** a node stays silent although its sending would harm nobody. **Hidden terminal:** two senders clash at a receiver without hearing each other.
+
+**Finding a place:** **GPS** needs 4 satellites (three for the position, one for the clock error). Others: cell ID, **time of arrival**, **time difference**, **angle of arrival**, signal strength.
+
+### Mobile generations
+
+| | System | Voice | Notes |
+|---|---|---|---|
+| 1G | AMPS | Analog, FDMA | Calls only |
+| 2G | GSM (TDMA), IS-95 (CDMA) | Digital | SMS |
+| 2.5G | GPRS, EDGE | Digital | Packet data |
+| 3G | W-CDMA (UMTS), CDMA2000 | Digital | 5 MHz carriers in W-CDMA |
+| 4G | LTE | Over IP | OFDMA |
+| 5G | NR | Over IP | Millimetre waves, very low delay |
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q48, Q49; [July 2018](../../previous-papers/july-2018-paper-2.md) Q44; [December 2018](../../previous-papers/sessions/december-2018.md) Q65.
+
+### Wireless numbers, MANET and satellites
+
+| Standard | Network |
+|---|---|
+| IEEE 802.3 | Ethernet |
+| IEEE 802.11 | Wi-Fi |
+| IEEE 802.15 | Bluetooth, small personal nets |
+| IEEE 802.16 | WiMAX |
+
+**MANET (mobile ad hoc network):** devices move, organise themselves and pass on packets for each other. There is **no** fixed base and no centre. **AODV** finds a route only when needed.
+
+**Iridium:** 66 satellites in low orbit, phone service everywhere.
+
+**Piconet:** one master, up to 7 active slaves.
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q55; [November 2021](../../previous-papers/sessions/november-2021.md) Q92; [December 2024](../../previous-papers/sessions/december-2024.md) Q4; [June 2025](../../previous-papers/sessions/june-2025.md) Q3.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Cellular idea
+
+**Start here.** One tall tower for a city could serve only a few hundred calls. Instead, divide the city into small *cells*. Cells that are far apart use the **same frequencies** again.
+
+- Cells are drawn as **hexagons**: they cover the plane with no gaps.
+- **Cluster size** N = i² + ij + j²: 1, 3, 4, 7, 9, 12.
+- **Reuse distance** D = R√(3N). For N = 7 and R = 2 km: 2 × 4.58 = **9.17 km**.
+
+*Example.* 490 channels and N = 7 give **70** channels per cell. Smaller N means more channels per cell but more interference.
+
+**More capacity:** cell splitting, sectors (three of 120°), microcells.
+
+| Handoff | |
+|---|---|
+| Hard | Break, then make (GSM) |
+| Soft | Make, then break (CDMA) |
+
+| Generation | Technology | Gives |
+|---|---|---|
+| 1G | Analog, FDMA | Voice |
+| 2G | GSM, CDMA (IS-95) | Digital voice, SMS |
+| 2.5G | GPRS; EDGE after it | Packet data |
+| 3G | WCDMA, CDMA2000 | Mobile internet |
+| 4G | LTE, OFDMA | All-IP broadband |
+| 5G | New Radio | Very high speed, about 1 ms latency aim, many devices |
+
+### GSM
+
+GSM uses FDMA **and** TDMA: carriers of 200 kHz, each with **8** time slots.
+
+```mermaid
+flowchart LR
+  subgraph MS[Mobile station]
+    ME[Phone] --- SIM[SIM]
+  end
+  subgraph BSS[Base station subsystem]
+    BTS[BTS: tower] --- BSC[BSC: controls towers]
+  end
+  subgraph NSS[Network subsystem]
+    MSC[MSC: switch] --- HLR[(HLR)]
+    MSC --- VLR[(VLR)]
+    MSC --- AUC[(AuC)]
+    MSC --- EIR[(EIR)]
+  end
+  MS -->|Um| BSS -->|A| NSS
+  MSC --- P[Phone network]
+```
+
+| Database | Holds |
+|---|---|
+| **HLR** | Permanent data of the home subscribers |
+| **VLR** | Temporary data of visitors in this area |
+| AuC | Secret keys |
+| EIR | List of handsets by **IMEI** (blocks stolen ones) |
+
+| Number | Identifies |
+|---|---|
+| IMSI | The subscriber (in the SIM) |
+| IMEI | The handset |
+| TMSI | A temporary name, to hide the IMSI |
+
+**Services:** *bearer* (data), *teleservices* (speech, SMS, emergency), *supplementary* (call forwarding, caller identity).
+
+**SMS:** up to 160 characters of 7 bits, through a store-and-forward centre (SMSC), on *signalling* channels. That is why it can arrive during a call.
+
+**GPRS** adds packets to GSM. **SGSN** serves the mobile (location, delivery). **GGSN** is the door to the Internet. You pay for data, not for time, and are always connected.
+
+**CDMA** needs exact *power control*, because of the **near-far** problem.
+
+### Mobile computing
+
+Problems: moving users, weak links, small batteries, small screens. **Middleware** hides these: it stores, queues and adapts data between the mobile and the server. A **gateway** translates protocols; the old WAP gateway turned WAP into HTTP.
+
+#### Mobile IP
+
+**Start here.** Your IP address belongs to your home network. If you move, letters still go to the old house. So the old house forwards them.
+
+```mermaid
+sequenceDiagram
+  participant C as Sender
+  participant H as Home agent
+  participant F as Foreign agent
+  participant M as Mobile
+  M->>F: I am here
+  F->>H: Register care-of address
+  C->>H: Packet to the home address
+  H->>F: Tunnel (packet inside a packet)
+  F->>M: Packet
+  M->>C: Direct reply
+```
+
+Three steps: **agent discovery, registration, tunnelling**. The detour through home is *triangle routing*. Mobile IPv6 needs no foreign agent.
+
+#### TCP over wireless
+
+TCP thinks that each loss is congestion, and slows down. But wireless losses are often just noise. Answers: indirect TCP (split the connection), snooping TCP, mobile TCP.
+
+### Ad hoc networks
+
+A MANET has no base station; each device also acts as a router. The topology changes all the time.
+
+| Routing | Finds paths | Example |
+|---|---|---|
+| Proactive | Always ready | DSDV, OLSR |
+| Reactive | When needed | AODV, DSR |
+| Hybrid | Both | ZRP |
+
+**Hidden terminal:** two senders cannot hear each other and collide at the receiver. **Exposed terminal:** a station stays silent without need. RTS/CTS helps with the first.
+
+### Satellites and location
+
+| Orbit | Height (about) | Use |
+|---|---|---|
+| **GEO** | 35,786 km | TV; seems fixed; 3 cover most of the Earth; delay about 250 ms one way |
+| MEO | 2,000 to 35,786 km | GPS (about 20,200 km) |
+| LEO | Under 2,000 km | Iridium, Starlink; small delay |
+
+**GPS** needs **4** satellites: three for the place, one more for the clock error. Other methods: cell identity, angle of arrival, time of arrival, signal strength. India's own system is **NavIC**.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. A system has 336 channels and cluster size 4. How many channels per cell?
+2. Which GSM database stores visitors?
+3. Is 10 a possible cluster size?
+
+<details>
+<summary>Show answers</summary>
+
+1. **84**.
+2. **VLR**.
+3. **No**. No whole numbers i, j give i² + ij + j² = 10.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Frequency reuse.* A system has 490 channels and groups of 7 cells. How many channels has one cell?
+
+- (A) 7
+- (B) 70
+- (C) 35
+- (D) 490
+
+<details><summary>Show answer</summary>
+
+**(B)** 70
+
+490/7 = 70. The next group uses the same channels again.
+
+</details>
+
+**Q2.** *Mobile IP.* Put the phases of mobile IP in order.
+
+- **A.** The home agent sends packets through a tunnel
+- **B.** The mobile finds an agent
+- **C.** It registers its new address
+
+Options:
+
+- (A) B, C, A
+- (B) A, B, C
+- (C) A, C, B
+- (D) C, B, A
+
+<details><summary>Show answer</summary>
+
+**(A)** B, C, A
+
+The care-of address tells where the mobile is now.
+
+</details>
+
+**Q3.** *Handoff.* Match each word with its meaning.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Hard handoff | **I** | Using the network of another company |
+| **B** | Soft handoff | **II** | New link first, then break |
+| **C** | Roaming | **III** | Break first, then make the new link |
+| **D** | Cell | **IV** | Area of one base station |
+
+Options:
+
+- (A) A-I, B-III, C-II, D-IV
+- (B) A-III, B-IV, C-I, D-II
+- (C) A-III, B-II, C-I, D-IV
+- (D) A-IV, B-III, C-I, D-II
+
+<details><summary>Show answer</summary>
+
+**(C)** A-III, B-II, C-I, D-IV
+
+Soft handoff is typical of CDMA.
+
+</details>
+
+**Q4.** *Satellites.* Which are true?
+
+- **A.** A geostationary satellite seems to stand still
+- **B.** A low orbit gives a shorter delay
+- **C.** One low satellite covers a country all day long
+- **D.** GPS uses satellites in a medium orbit
+
+Options:
+
+- (A) A and D only
+- (B) B and D only
+- (C) A and B only
+- (D) A, B and D only
+
+<details><summary>Show answer</summary>
+
+**(D)** A, B and D only
+
+Low satellites move quickly over the sky, so many are needed.
+
+</details>
+
+**Q5.** *Cellular topology.* A cellular system has 480 channels and uses a cluster with i = 2 and j = 2. The number of channels per cell is
+
+- (A) 40
+- (B) 120
+- (C) 80
+- (D) 60
+
+<details><summary>Show answer</summary>
+
+**(A)** N = i² + ij + j² = 4 + 4 + 4 = 12, and 480/12 = 40.
+
+</details>
+
+**Q6.** *GPRS.* Which nodes does GPRS add to a GSM network for packet data?
+
+- (A) HLR and VLR
+- (B) SGSN and GGSN
+- (C) BTS and BSC
+- (D) MSC and SMSC
+
+<details><summary>Show answer</summary>
+
+**(B)** SGSN serves the mobile stations of an area and GGSN connects to outside packet networks. The others are already part of a GSM network.
+
+</details>
+
+## Past papers
+
+7 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2025](../../previous-papers/sessions/june-2025.md) | 3 |
+| [December 2024](../../previous-papers/sessions/december-2024.md) | 4 |
+| [June 2023](../../previous-papers/sessions/june-2023.md) | 39 |
+| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 74 |
+| [November 2021](../../previous-papers/sessions/november-2021.md) | 92 |
+| [December 2019](../../previous-papers/sessions/december-2019.md) | 55 |
+| [December 2018](../../previous-papers/sessions/december-2018.md) | 65 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q48: Uses of mobile computing.
+- Q49: Minimum spectrum for W-CDMA.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q44: Which statements about AMPS, IS-95 and 3G are true?

@@ -1,12 +1,14 @@
 # Environmental laws and agreements
 
-[Back to Unit 9](../09-people-development-environment.md)
+[Unit 9: People, Development and Environment](../09-people-development-environment.md)
 
 **Syllabus covered:** Environment (Protection) Act, 1986; National Action Plan on Climate Change; international agreements and efforts: Montreal Protocol, Rio Summit, Convention on Biodiversity, Kyoto Protocol, Paris Agreement, International Solar Alliance.
 
+## Learn
+
 > Facts with † change. They were checked on 26 December 2026; the sources are on the [Unit 9 page](../09-people-development-environment.md).
 
-## The Constitution
+### The Constitution
 
 | Article | Says |
 |---|---|
@@ -16,7 +18,7 @@
 
 48A and 51A(g) came with the **42nd Amendment, 1976**.
 
-## Indian laws
+### Indian laws
 
 ```mermaid
 timeline
@@ -30,7 +32,7 @@ timeline
   2010 : National Green Tribunal Act
 ```
 
-### Environment (Protection) Act, 1986
+#### Environment (Protection) Act, 1986
 
 **Why?** After the **Bhopal gas disaster** of December 1984 (methyl isocyanate), and to carry out the decisions of Stockholm, 1972 (Article 253).
 
@@ -49,7 +51,7 @@ The penalties of several environmental laws were changed by the **Jan Vishwas Ac
 | National Biodiversity Authority | Chennai |
 | Wildlife Institute of India | Dehradun |
 
-## NAPCC, 2008
+### NAPCC, 2008
 
 Eight missions at the start. **Memory aid:** three on *energy and cities*, three on *nature*, two on *food and knowledge*.
 
@@ -61,7 +63,7 @@ Eight missions at the start. **Memory aid:** three on *energy and cities*, three
 
 **Trap.** Wind energy, health and coasts are **not** among the first eight.
 
-## International agreements
+### International agreements
 
 **Start here.** Air and oceans have no borders. One country alone cannot save them, so countries sign promises. A *convention* gives the frame; a *protocol* adds exact duties.
 
@@ -72,11 +74,11 @@ flowchart LR
   C["CBD 1992"] --> CA["Cartagena 2000"] --> N["Nagoya 2010"] --> KM["Kunming-Montreal 2022"]
 ```
 
-### Montreal Protocol (1987)
+#### Montreal Protocol (1987)
 
 It ends the use of ozone-destroying substances: CFCs, halons, HCFCs. It is called the most successful environmental treaty, and *every* UN member has joined. **Ozone Day: 16 September.** The **Kigali Amendment** (2016) reduces HFCs: these do not harm ozone but warm the climate strongly.
 
-### Rio Earth Summit (1992)
+#### Rio Earth Summit (1992)
 
 | Result | About |
 |---|---|
@@ -88,7 +90,7 @@ It ends the use of ozone-destroying substances: CFCs, halons, HCFCs. It is calle
 
 The desertification treaty (UNCCD, 1994) also grew from Rio. These three are the **Rio conventions**.
 
-### Convention on Biological Diversity
+#### Convention on Biological Diversity
 
 **Three aims:** conserve; use sustainably; **share the benefits fairly**.
 
@@ -98,7 +100,7 @@ The desertification treaty (UNCCD, 1994) also grew from Rio. These three are the
 
 Other treaties: **Ramsar** (1971, wetlands), **CITES** (1973, trade in endangered species), Bonn (1979, migrating animals), Basel (1989, hazardous waste trade), Rotterdam (1998, consent before chemical trade), **Stockholm** (2001, lasting organic pollutants), Minamata (2013, mercury).
 
-### Kyoto and Paris
+#### Kyoto and Paris
 
 | | Kyoto Protocol | Paris Agreement |
 |---|---|---|
@@ -111,7 +113,7 @@ Other treaties: **Ramsar** (1971, wetlands), **CITES** (1973, trade in endangere
 
 **Paris:** a *global stocktake* every five years. The temperature aim compares with **pre-industrial** times. The *process* is binding; the size of each promise is not.
 
-### India's promises
+#### India's promises
 
 | Year | Promise |
 |---|---|
@@ -121,7 +123,7 @@ Other treaties: **Ramsar** (1971, wetlands), **CITES** (1973, trade in endangere
 
 **Emissions intensity** = emissions ÷ GDP. It can fall while total emissions still rise. *Example.* Emissions grow by 20% and GDP by 60%: 1.2/1.6 = 0.75, so intensity falls by **25%**.
 
-### International Solar Alliance
+#### International Solar Alliance
 
 Started by **India and France** at Paris in **2015**. Headquarters: **Gurugram**, India. First for sunny countries between the tropics; since the change of its framework, all UN members may join. Aim "Towards 1000": 1,000 billion dollars of solar investment, 1,000 GW, energy for 1,000 million people by 2030.
 
@@ -131,7 +133,11 @@ Started by **India and France** at Paris in **2015**. Headquarters: **Gurugram**
 
 **Expert note.** *COP* = Conference of the Parties, the yearly meeting of a treaty's members. Climate, biodiversity and desertification each have their **own** COP with its own numbers.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. Which event led to the Environment (Protection) Act?
 2. Which protocol is about genetic resources and benefit sharing?
@@ -145,5 +151,85 @@ Started by **India and France** at Paris in **2015**. Headquarters: **Gurugram**
 2. **Nagoya**.
 3. **Kyoto**.
 4. **Gurugram**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Laws.* Put these Indian laws in the order of their years.
+
+- **A.** Air (Prevention and Control of Pollution) Act
+- **B.** Environment (Protection) Act
+- **C.** Water (Prevention and Control of Pollution) Act
+- **D.** Wildlife (Protection) Act
+
+Options:
+
+- (A) D, C, A, B
+- (B) C, A, D, B
+- (C) B, C, A, D
+- (D) D, B, A, C
+
+<details><summary>Show answer</summary>
+
+**(A)** D, C, A, B
+
+The years are 1972, 1974, 1981 and 1986.
+
+</details>
+
+**Q2.** *Agreements.* Match each agreement with its subject.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Montreal Protocol | **I** | Wetlands |
+| **B** | Paris Agreement | **II** | Trade in dangerous waste |
+| **C** | Ramsar Convention | **III** | Climate change |
+| **D** | Basel Convention | **IV** | Ozone layer |
+
+Options:
+
+- (A) A-II, B-IV, C-I, D-III
+- (B) A-IV, B-III, C-I, D-II
+- (C) A-IV, B-I, C-II, D-III
+- (D) A-II, B-III, C-I, D-IV
+
+<details><summary>Show answer</summary>
+
+**(B)** A-IV, B-III, C-I, D-II
+
+CITES deals with trade in endangered species.
+
+</details>
+
+**Q3.** *Paris Agreement.* The Paris Agreement aims to keep global warming
+
+- (A) at the level of the year 2015
+- (B) below 0.5 °C
+- (C) well below 2 °C, with efforts for 1.5 °C
+- (D) exactly at 3 °C
+
+<details><summary>Show answer</summary>
+
+**(C)** well below 2 °C, with efforts for 1.5 °C
+
+Each country sets its own contribution (NDC) and reports on it.
+
+</details>
+
+**Q4.** *Tribunal.* The National Green Tribunal of India was set up under an Act of
+
+- (A) 1992
+- (B) 2020
+- (C) 1986
+- (D) 2010
+
+<details><summary>Show answer</summary>
+
+**(D)** 2010
+
+It decides environmental cases quickly.
 
 </details>

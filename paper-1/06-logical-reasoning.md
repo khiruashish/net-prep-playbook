@@ -1,8 +1,21 @@
-# Paper 1, Unit 6: Logical Reasoning
+# Unit 6: Logical Reasoning
 
-[Back to index](../README.md)
+[Paper 1](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions |
+|---|---|
+| [1. Arguments and propositions](unit-06/01-arguments-and-propositions.md) | 4 |
+| [2. Syllogism, mood, figure and Venn diagrams](unit-06/02-syllogism-and-venn.md) | 4 |
+| [3. Fallacies](unit-06/03-fallacies.md) | 4 |
+| [4. Indian logic](unit-06/04-indian-logic.md) | 4 |
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] Structure of arguments: argument forms, structure of categorical propositions, mood and figure
 - [ ] Formal and informal fallacies, uses of language, connotation and denotation, classical square of opposition
@@ -15,16 +28,9 @@
 
 Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. It says that five questions are set from each unit.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [Arguments and propositions](unit-06/01-arguments-and-propositions.md)
-- [Syllogism, mood, figure and Venn diagrams](unit-06/02-syllogism-and-venn.md)
-- [Fallacies](unit-06/03-fallacies.md)
-- [Indian logic](unit-06/04-indian-logic.md)
-
-### 2.1 Arguments
+#### Arguments
 
 An **argument** has premises (reasons) and a conclusion. Conclusion words: therefore, so, hence. Premise words: because, since, for.
 
@@ -44,7 +50,7 @@ A valid argument *may* have false premises and a false conclusion: "All birds ar
 | Conclusion is contained in the premises | Conclusion goes beyond the premises |
 | Judged valid/invalid | Judged strong/weak |
 
-### 2.2 Common argument forms
+#### Common argument forms
 
 | Name | Form | Valid? |
 |---|---|---|
@@ -55,7 +61,7 @@ A valid argument *may* have false premises and a false conclusion: "All birds ar
 | Affirming the consequent | If P then Q. Q. So P. | **No** |
 | Denying the antecedent | If P then Q. Not P. So not Q. | **No** |
 
-### 2.3 Categorical propositions
+#### Categorical propositions
 
 | Type | Form | Quantity, quality | Subject distributed? | Predicate distributed? |
 |---|---|---|---|---|
@@ -66,7 +72,7 @@ A valid argument *may* have false premises and a false conclusion: "All birds ar
 
 A term is *distributed* if the statement speaks about every member of its class. "Some" means at least one.
 
-### 2.4 Square of opposition (traditional)
+#### Square of opposition (traditional)
 
 ```text
       A ------ contrary ------ E
@@ -102,7 +108,7 @@ In modern (Boolean) logic, only the contradictories remain, because "All S are P
 - **Obversion** (change quality and negate the predicate): valid for all. "All S are P" becomes "No S are non-P".
 - **Contraposition:** valid for A and O. "All S are P" becomes "All non-P are non-S".
 
-### 2.5 Syllogism, mood and figure
+#### Syllogism, mood and figure
 
 Three terms: **major** (predicate of the conclusion, P), **minor** (subject of the conclusion, S), **middle** (M, in both premises only). The major premise contains P and is written first.
 
@@ -128,13 +134,13 @@ Three terms: **major** (predicate of the conclusion, P), **minor** (subject of t
 
 Also: two particular premises give no valid conclusion.
 
-### 2.6 Venn diagrams
+#### Venn diagrams
 
 - Shade an area = it is **empty** (universal statements).
 - Put **x** = at least one member (particular statements).
 - Draw universal premises first. The argument is valid if the conclusion can already be read from the diagram. If x would sit on a line, its place is not decided.
 
-### 2.7 Informal fallacies
+#### Informal fallacies
 
 | Fallacy | Mistake | Example |
 |---|---|---|
@@ -159,19 +165,19 @@ Also: two particular premises give no valid conclusion.
 
 **Formal fallacies** are errors of form: undistributed middle, illicit major/minor, four terms, affirming the consequent.
 
-### 2.8 Language, connotation and denotation
+#### Language, connotation and denotation
 
 **Uses of language:** informative (states facts), expressive (shows feeling), directive (commands or asks).
 
 **Denotation (extension):** all objects to which a term applies. **Connotation (intension):** the shared attributes in its meaning. As intension increases, extension generally decreases: "engineer" to "Indian civil engineer".
 
-### 2.9 Analogies
+#### Analogies
 
 An argument from analogy infers that similar things share a further property. It is **inductive**. It is stronger with more relevant similarities, varied cases and a modest conclusion, and weaker with relevant differences.
 
 Word analogy: state the relation in a sentence. "Doctor : hospital :: teacher : school" (worker and workplace).
 
-### 2.10 Indian logic
+#### Indian logic
 
 **Prama** is valid knowledge; **pramana** is a means of valid knowledge; **prameya** is the object known; **pramata** is the knower.
 
@@ -229,21 +235,21 @@ Word analogy: state the relation in a sentence. "Doctor : hospital :: teacher : 
 | Satpratipaksha | An equally strong counter-reason exists | "Sound is eternal, as audible" vs "non-eternal, as produced" |
 | Badhita | A stronger pramana contradicts it | "Fire is cold because it is a substance." |
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | Aristotelian syllogism | Nyaya inference |
 |---|---|
 | Three statements | Five members (for others) |
 | Formal and deductive | Form with an example; deduction supported by observation |
 
-## 4. Formulas and rules
+### Formulas and rules
 
 - Syllogistic forms: 4³ × 4 = 256.
 - A **contradiction** needs opposite truth values in every case: A-O and E-I.
 - "P only if Q" means P → Q. "P if Q" means Q → P.
 - P → Q is equivalent to ¬Q → ¬P.
 
-## 5. Solved examples
+### Solved examples
 
 **1.** "Some students are not poets" is false. What follows? O false means A **true**, E false, I true.
 
@@ -259,7 +265,7 @@ Word analogy: state the relation in a sentence. "Doctor : hospital :: teacher : 
 
 **7.** "Sound is a quality because it is visible." Sound is not visible, so the reason is absent from the subject: **asiddha**.
 
-## 6. Common traps
+### Common traps
 
 - Valid does not mean true.
 - Contrary is not contradictory.
@@ -267,13 +273,13 @@ Word analogy: state the relation in a sentence. "Doctor : hospital :: teacher : 
 - Inference from smoke to fire is fine; from fire to smoke is irregular (a red-hot iron ball).
 - Post hoc is about time order; slippery slope about a chain of future events.
 
-## 7. Memory aids
+### Memory aids
 
 - Distribution: **A**S **E**B **I**N **O**P: **A** Subject, **E** Both, **I** Neither, **O** Predicate.
 - A and I from *AffIrmo*; E and O from *nEgO*.
 - Figure 1: the middle terms form a line sloping down from left to right.
 
-## 8. Quick revision
+### Quick revision
 
 - Sound = valid + true premises.
 - A-O and E-I are contradictories.
@@ -284,9 +290,9 @@ Word analogy: state the relation in a sentence. "Doctor : hospital :: teacher : 
 - Vyapti is the foundation of inference.
 - Purvavat: cause to effect. Sheshavat: effect to cause.
 
-## 9. Practice MCQs
+## Unit test
 
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** If "All artists are dreamers" is true, which must be false?
 
@@ -474,7 +480,7 @@ III. A term distributed in the conclusion may be undistributed in its premise.
 - (C) Paramarsha
 - (D) Upamana
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

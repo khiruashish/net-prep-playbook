@@ -1,8 +1,27 @@
-# Paper 2, Unit 1: Discrete Structures and Optimization
+# Unit 1: Discrete Structures and Optimization
 
-[Back to index](../README.md)
+[Paper 2](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions | Asked in past papers |
+|---|---|---|
+| [1. Mathematical logic](unit-01/01-mathematical-logic.md) | 8 | 43 |
+| [2. Sets and relations](unit-01/02-sets-and-relations.md) | 8 | 30 |
+| [3. Counting and induction](unit-01/03-counting-and-induction.md) | 8 | 30 |
+| [4. Probability](unit-01/04-probability.md) | 4 | 11 |
+| [5. Group theory](unit-01/05-group-theory.md) | 8 | 15 |
+| [6. Graph theory](unit-01/06-graph-theory.md) | 6 | 27 |
+| [7. Boolean algebra](unit-01/07-boolean-algebra.md) | 4 | 8 |
+| [8. Optimization](unit-01/08-optimization.md) | 8 | 26 |
+
+The last column counts questions in 19 papers, December 2016 to June 2026.
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] Mathematical logic: propositional and predicate logic, equivalences, normal forms, quantifiers, inference
 - [ ] Sets and relations: set operations, equivalence relations, partial orders
@@ -11,23 +30,13 @@
 - [ ] Graph theory: types, Euler and Hamilton paths, planar graphs, trees, cut sets, flows
 - [ ] Boolean algebra
 - [ ] Optimization: linear programming, integer programming, transportation, assignment, PERT-CPM
-- [ ] Further topics named in the official syllabus (section 2.12)
+- [ ] Further topics named in the official syllabus
 
 Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [Mathematical logic](unit-01/01-mathematical-logic.md)
-- [Sets and relations](unit-01/02-sets-and-relations.md)
-- [Counting and probability](unit-01/03-counting-induction-probability.md)
-- [Group theory](unit-01/04-group-theory.md)
-- [Graph theory](unit-01/05-graph-theory.md)
-- [Boolean algebra](unit-01/06-boolean-algebra.md)
-- [Optimization](unit-01/07-optimization.md)
-
-### 2.1 Propositional logic
+#### Propositional logic
 
 A **proposition** is a statement that is either true or false.
 
@@ -55,7 +64,7 @@ The *converse* q → p and the *inverse* ¬p → ¬q are equivalent to each othe
 
 {NAND} alone and {NOR} alone are functionally complete. So is {∧, ¬}. {∧, ∨} is not complete, because it can never produce negation.
 
-### 2.2 Predicate logic
+#### Predicate logic
 
 - ∀x P(x): for every x. ∃x P(x): for at least one x.
 - ¬∀x P ≡ ∃x ¬P. ¬∃x P ≡ ∀x ¬P.
@@ -67,7 +76,7 @@ The *converse* q → p and the *inverse* ¬p → ¬q are equivalent to each othe
 
 **Inference:** modus ponens, modus tollens, hypothetical syllogism, disjunctive syllogism, resolution: from (p ∨ q) and (¬p ∨ r) get (q ∨ r).
 
-### 2.3 Sets and relations
+#### Sets and relations
 
 A set of n elements has 2ⁿ subsets. A relation on A is a subset of A × A.
 
@@ -89,7 +98,7 @@ A set of n elements has 2ⁿ subsets. A relation on A is a subset of A × A.
 
 **Functions** from m elements to n elements: total nᵐ. *One-to-one:* n!/(n − m)! for m ≤ n. *Onto:* by inclusion-exclusion. *Bijection:* n! when m = n.
 
-### 2.4 Counting
+#### Counting
 
 - Product rule and sum rule.
 - P(n, r) = n!/(n − r)!; C(n, r) = n!/(r!(n − r)!).
@@ -102,7 +111,7 @@ A set of n elements has 2ⁿ subsets. A relation on A is a subset of A × A.
 
 **Induction:** prove a base case, assume P(k), prove P(k + 1). *Strong* induction assumes all cases up to k.
 
-### 2.5 Probability
+#### Probability
 
 - P(A ∪ B) = P(A) + P(B) − P(A ∩ B). P(A|B) = P(A ∩ B)/P(B).
 - **Independent:** P(A ∩ B) = P(A)P(B). **Mutually exclusive:** P(A ∩ B) = 0. Events with positive probability cannot be both.
@@ -115,7 +124,7 @@ A set of n elements has 2ⁿ subsets. A relation on A is a subset of A × A.
 | Poisson (λ) | λ | λ |
 | Geometric (trials to first success) | 1/p | (1 − p)/p² |
 
-### 2.6 Group theory
+#### Group theory
 
 | Structure | Closure | Associative | Identity | Inverse | Commutative |
 |---|---|---|---|---|---|
@@ -132,7 +141,7 @@ A set of n elements has 2ⁿ subsets. A relation on A is a subset of A × A.
 - **Homomorphism:** f(ab) = f(a)f(b). **Isomorphism:** a bijective homomorphism. The *kernel* is normal.
 - **Ring:** abelian group under +, semigroup under ×, with distributive laws. **Field:** commutative ring with unity in which every non-zero element has an inverse. Zₙ is a field exactly when n is **prime**. Finite fields have pᵏ elements.
 
-### 2.7 Graph theory
+#### Graph theory
 
 - **Handshaking:** sum of degrees = 2|E|. So the number of odd-degree vertices is even.
 - Kₙ has n(n − 1)/2 edges. K_{m,n} has mn. A simple graph on n labelled vertices: 2^(n(n−1)/2) possibilities.
@@ -151,7 +160,7 @@ A set of n elements has 2ⁿ subsets. A relation on A is a subset of A × A.
 - Vertex connectivity ≤ edge connectivity ≤ minimum degree.
 - **Max-flow min-cut:** the maximum flow equals the minimum cut capacity.
 
-### 2.8 Boolean algebra
+#### Boolean algebra
 
 - x + x = x, x·x = x, x + x' = 1, x + xy = x, x + x'y = x + y.
 - Consensus: xy + x'z + yz = xy + x'z.
@@ -159,7 +168,7 @@ A set of n elements has 2ⁿ subsets. A relation on A is a subset of A × A.
 - n variables: 2ⁿ minterms and **2^(2ⁿ)** functions. Self-dual functions: 2^(2^(n−1)).
 - **K-map:** group 1, 2, 4, 8 … cells, wrap edges, use don't cares only when they help. *Prime implicant:* cannot be enlarged. *Essential:* covers a 1 that no other prime implicant covers.
 
-### 2.9 Linear programming
+#### Linear programming
 
 Maximise Z = cx subject to Ax ≤ b, x ≥ 0. The feasible region is **convex**, and if an optimum exists, one lies at a **corner**.
 
@@ -178,14 +187,14 @@ Maximise Z = cx subject to Ax ≤ b, x ≥ 0. The feasible region is **convex**,
 
 **Integer programming:** branch and bound; Gomory cutting planes. The LP relaxation gives an upper bound for a maximisation problem.
 
-### 2.10 Transportation and assignment
+#### Transportation and assignment
 
 - Balanced if total supply = total demand; otherwise add a dummy.
 - m sources and n destinations: a non-degenerate basic solution has **m + n − 1** allocations.
 - Starting solution: north-west corner, least cost, **Vogel's approximation** (usually the best start). Optimality: **MODI** (u-v) or stepping stone.
 - **Assignment** (n × n): special transportation problem. **Hungarian method:** subtract row minima, subtract column minima, cover zeros with the fewest lines; if there are n lines, assign.
 
-### 2.11 PERT and CPM
+#### PERT and CPM
 
 | CPM | PERT |
 |---|---|
@@ -198,7 +207,7 @@ Maximise Z = cx subject to Ax ≤ b, x ≥ 0. The feasible region is **convex**,
 - **Free float** = delay that does not affect the next activity's earliest start.
 - **Resource levelling:** smooth resource use, possibly extending the project; *smoothing* uses floats only.
 
-### 2.12 Further topics named in the official syllabus
+#### Further topics named in the official syllabus
 
 **Algebraic structures**
 
@@ -224,14 +233,14 @@ Maximise Z = cx subject to Ax ≤ b, x ≥ 0. The feasible region is **convex**,
 
 **Project cost:** direct cost rises when activities are shortened; indirect cost falls. The minimum of their sum is the **optimum duration**. Crash the *critical* activity with the lowest cost slope first, then check whether a new path has become critical.
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | Equivalence relation | Partial order |
 |---|---|
 | Symmetric | Antisymmetric |
 | Gives classes | Gives a hierarchy |
 
-## 4. Formulas
+### Formulas
 
 | Quantity | Formula |
 |---|---|
@@ -248,7 +257,7 @@ Maximise Z = cx subject to Ax ≤ b, x ≥ 0. The feasible region is **convex**,
 
 Linear recurrence aₙ = c₁aₙ₋₁ + c₂aₙ₋₂: solve r² = c₁r + c₂. Distinct roots: Ar₁ⁿ + Br₂ⁿ. Repeated root: (A + Bn)rⁿ.
 
-## 5. Solved examples
+### Solved examples
 
 **1. Stars and bars.** x + y + z = 10, all ≥ 0: C(12, 2) = **66**. All ≥ 1: C(9, 2) = **36**.
 
@@ -271,7 +280,7 @@ A-B-D-F = 14; A-C-E-F = 13. Critical path **A-B-D-F, 14**. Total float of C and 
 
 **10. Assignment.** Costs, rows as workers: [9 2 7], [6 4 3], [5 8 1]. Try 2 + 6 + 1 = **9**, which is minimum (alternatives: 9+4+1 = 14, 2+3+5 = 10, 7+4+5 = 16, 9+3+8 = 20, 7+6+8 = 21).
 
-## 6. Common traps
+### Common traps
 
 - Antisymmetric is not "not symmetric". A relation may be both (for example equality) or neither.
 - ∀ goes with →, ∃ goes with ∧.
@@ -280,12 +289,12 @@ A-B-D-F = 14; A-C-E-F = 13. Critical path **A-B-D-F, 14**. Total float of C and 
 - The critical path is the longest path, not the shortest.
 - Exclusive events are not independent (if both have positive probability).
 
-## 7. Memory aids
+### Memory aids
 
 - Equivalence = **RST**. Partial order = **RAT**.
 - Forward pass **max**, backward pass **min**.
 
-## 8. Quick revision
+### Quick revision
 
 - p → q is false only for T → F.
 - Bell: 1, 2, 5, 15, 52. Catalan: 1, 1, 2, 5, 14, 42. Derangements: 0, 1, 2, 9, 44.
@@ -295,11 +304,9 @@ A-B-D-F = 14; A-C-E-F = 13. Critical path **A-B-D-F, 14**. Total float of C and 
 - LP optimum at a corner; m + n − 1 allocations.
 - PERT: (a + 4m + b)/6.
 
-## 9. Practice MCQs
+## Unit test
 
-More practice: [Q1 to Q10 on newer topics](../practice/paper-2-newer-topics.md).
-
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** The proposition p → q is logically equivalent to
 
@@ -483,7 +490,7 @@ III. Every field is an integral domain.
 - (C) I and II only
 - (D) I and III only
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

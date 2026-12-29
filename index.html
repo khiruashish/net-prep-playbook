@@ -4,119 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UGC NET Playbook</title>
-<meta name="description" content="Self-study notes for UGC NET Paper 1 and Paper 2 (Computer Science), with practice questions and mock tests.">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/theme.css">
-<style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #2c3e50; }
-  .markdown-section { max-width: 860px; }
-  .markdown-section table { display: block; overflow-x: auto; }
-  .markdown-section pre { overflow-x: auto; }
-  /* Show the detailed pages of a unit only while that unit is open. */
-  .sidebar-nav > ul > li > ul > li > ul > li > ul:not(.app-sub-sidebar) { display: none; }
-  .sidebar-nav > ul > li > ul > li > ul > li.active > ul:not(.app-sub-sidebar),
-  .sidebar-nav > ul > li > ul > li > ul > li:has(li.active) > ul:not(.app-sub-sidebar) { display: block; }
-  /* Tabs at the top of every page. They scroll sideways on a phone. */
-  .app-nav { position: fixed; top: 0; left: 300px; right: 0; margin: 0 !important; background: #fff; border-bottom: 1px solid #ddd; text-align: left; overflow-x: auto; z-index: 15; transition: left .25s ease; }
-  .app-nav > ul { display: flex; padding: 0 80px 0 15px; }
-  .app-nav li { flex: none; margin: 0 22px 0 0; padding: 0; }
-  .app-nav a { display: block; padding: 12px 0; font-weight: 600; border-bottom: 3px solid transparent; }
-  .app-nav a.active { border-bottom: 3px solid #42b983; color: #1f7a54; }
-  body.close .app-nav { left: 0; }
-  .github-corner { top: 48px; }
-  @media (max-width: 768px) {
-    .app-nav, body.close .app-nav { left: 0; }
-    .app-nav > ul { padding-right: 15px; }
-    .github-corner { display: none; }
-    .content { padding-top: 50px; }
-  }
-  /* Show the beginner lessons of a unit only while that unit is open. */
-  .sidebar-nav > ul > li > ul > li:has(> a) > ul:not(.app-sub-sidebar) { display: none; }
-  .sidebar-nav > ul > li > ul > li.active > ul:not(.app-sub-sidebar),
-  .sidebar-nav > ul > li > ul > li:has(li.active) > ul:not(.app-sub-sidebar) { display: block; }
-  .markdown-section img { max-width: 100%; }
-  .markdown-section .mermaid { text-align: center; overflow-x: auto; }
-</style>
+<meta name="description" content="A workbook for UGC NET Paper 1 and Paper 2 (Computer Science): one page for each topic, with the lesson, practice questions and past papers.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%231c2552' stroke='%23c2407c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/playbook-sans.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<div id="app">Loading the notes…</div>
+<a class="skip" href="#app" id="skip">Skip to the page</a>
+<header class="bar">
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="rail">Menu</button>
+  <a class="brand" href="#/">UGC NET Playbook</a>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <button class="find" id="find">Search</button>
+</header>
+<div class="frame">
+  <aside class="rail" id="rail" aria-label="Pages in this section"></aside>
+  <div class="page"><div id="app">Loading…</div></div>
+  <aside class="toc" id="toc" aria-label="On this page"></aside>
+</div>
+<div class="shade" id="shade"></div>
+<dialog class="search" id="search" aria-label="Search">
+  <form method="dialog"><input id="q" type="search" placeholder="Search topics, laws, formulas" aria-label="Search the workbook" autocomplete="off"><button>Close</button></form>
+  <div class="hits" id="hits" aria-live="polite"></div>
+</dialog>
 <noscript>This site needs JavaScript. You can also read the notes at https://github.com/khiruashish/net-prep-playbook.</noscript>
-<script>
-  // The squares page moved into Paper 1, Unit 5. Keep the old link working.
-  if (location.hash.indexOf('#/math-tricks/01-squares') === 0) {
-    location.replace('#/paper-1/unit-05/04-squares');
-  }
-  // The diagram library is large, so load it only when a page has a diagram.
-  var mermaidReady;
-  function loadMermaid() {
-    mermaidReady = mermaidReady || new Promise(function (resolve, reject) {
-      var s = document.createElement('script');
-      s.src = 'assets/mermaid.min.js';
-      s.onload = function () { mermaid.initialize({ startOnLoad: false }); resolve(); };
-      s.onerror = reject;
-      document.head.appendChild(s);
-    });
-    return mermaidReady;
-  }
-  window.$docsify = {
-    name: 'UGC NET Playbook',
-    repo: 'https://github.com/khiruashish/net-prep-playbook',
-    loadSidebar: true,
-    loadNavbar: true,
-    alias: { '/.*/_sidebar.md': '/_sidebar.md', '/.*/_navbar.md': '/_navbar.md' },
-    relativePath: true,
-    subMaxLevel: 2,
-    auto2top: true,
-    topMargin: 60,
-    noEmoji: true,
-    search: { placeholder: 'Search the notes', noData: 'No results', depth: 3 },
-    markdown: {
-      renderer: {
-        code: function (code, lang) {
-          if (lang === 'mermaid') {
-            var d = document.createElement('div');
-            d.textContent = code;
-            return '<div class="mermaid">' + d.innerHTML + '</div>';
-          }
-          return this.origin.code.apply(this, arguments);
-        }
-      }
-    },
-    plugins: [function (hook, vm) {
-      hook.doneEach(function () {
-        // Light the tab of the section that the open page belongs to.
-        var path = vm.route.path;
-        var tab = /^\/beginner\//.test(path) ? '/beginner/'
-          : /^\/(syllabus|paper-[12])\//.test(path) ? '/syllabus/'
-          : /^\/(practice|mock-tests|previous-papers|study-plan)/.test(path) ? path.match(/^\/[^\/]+/)[0]
-          : null;
-        setTimeout(function () {
-          document.querySelectorAll('.app-nav a').forEach(function (a) {
-            var href = a.getAttribute('href').replace('#', '');
-            var on = tab ? href.indexOf(tab) === 0 : (path === '/' || path === '/README') && href === '/';
-            a.classList.toggle('active', on);
-            if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-          });
-        }, 0);
-        if (!document.querySelector('.markdown-section .mermaid')) return;
-        var moved = false;
-        ['wheel', 'touchmove', 'keydown'].forEach(function (e) {
-          window.addEventListener(e, function () { moved = true; }, { once: true, passive: true });
-        });
-        loadMermaid().then(function () {
-          return mermaid.run({ querySelector: '.markdown-section .mermaid' });
-        }).then(function () {
-          // Diagrams change the height of the page, so go to the linked heading again,
-          // unless the reader has already moved on or scrolled.
-          var id = vm.route.query && vm.route.query.id;
-          var target = id && document.getElementById(id);
-          if (target && !moved) window.scrollTo(0, target.getBoundingClientRect().top + window.pageYOffset - 60);
-        });
-      });
-    }]
-  };
-</script>
+<script src="assets/nav.js"></script>
+<script src="assets/site.js"></script>
 <script src="assets/docsify.min.js"></script>
-<script src="assets/search.min.js"></script>
 </body>
 </html>

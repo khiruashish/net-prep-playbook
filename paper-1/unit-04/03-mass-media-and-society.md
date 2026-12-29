@@ -1,10 +1,12 @@
 # Mass media and society
 
-[Back to Unit 4](../04-communication.md)
+[Unit 4: Communication](../04-communication.md)
 
 **Syllabus covered:** mass media and society.
 
-## What is mass communication?
+## Learn
+
+### What is mass communication?
 
 **Start here.** A teacher sees the faces in her class. A newsreader sees only a camera; a million people watch, and she knows none of them. That is mass communication.
 
@@ -28,7 +30,7 @@
 
 The first three are from Lasswell; Charles Wright added entertainment. **Dysfunction:** too much information can make people passive (*narcotising dysfunction*).
 
-## How strong is the effect?
+### How strong is the effect?
 
 ```mermaid
 flowchart LR
@@ -55,7 +57,7 @@ flowchart LR
 
 **Press theories** (Siebert, Peterson, Schramm): authoritarian, libertarian, social responsibility, Soviet communist. McQuail added development and democratic-participant.
 
-## Media in India
+### Media in India
 
 | Year | Event |
 |---|---|
@@ -80,7 +82,7 @@ flowchart LR
 
 **Freedom of the press** follows from **Article 19(1)(a)**, freedom of speech and expression. It is not named separately. Reasonable limits are in Article 19(2). The media are often called the **fourth pillar** of democracy.
 
-## Media and society today
+### Media and society today
 
 | Helps | Harms |
 |---|---|
@@ -102,7 +104,11 @@ flowchart LR
 
 **Media literacy:** *access, analyse, evaluate, create*. Before you share, ask: who says it, how do they know, who else reports it, what is the date?
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. "The media tell us what to think about." Which theory is this?
 2. Who gave the phrase "global village"?
@@ -116,5 +122,90 @@ flowchart LR
 2. **Marshall McLuhan**.
 3. **Spiral of silence**.
 4. **Misinformation**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Theories.* Match each theory with its idea.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Agenda setting | **I** | Media act directly on everyone |
+| **B** | Magic bullet | **II** | People choose media for their own needs |
+| **C** | Uses and gratifications | **III** | Media decide what we think **about** |
+| **D** | Cultivation | **IV** | Heavy viewers see the world as TV shows it |
+
+Options:
+
+- (A) A-IV, B-III, C-II, D-I
+- (B) A-III, B-IV, C-I, D-II
+- (C) A-III, B-I, C-II, D-IV
+- (D) A-III, B-II, C-I, D-IV
+
+<details><summary>Show answer</summary>
+
+**(C)** A-III, B-I, C-II, D-IV
+
+The magic bullet idea is the oldest and is now seen as too simple.
+
+</details>
+
+**Q2.** *Gatekeeping.* An editor picks 10 of 100 reports for the morning news. This is
+
+- (A) noise
+- (B) encoding
+- (C) cultivation
+- (D) gatekeeping
+
+<details><summary>Show answer</summary>
+
+**(D)** gatekeeping
+
+The term was used by Kurt Lewin and brought to news by David Manning White.
+
+</details>
+
+**Q3.** *New media.* Compared with a printed newspaper, a social network
+
+- **A.** lets users publish themselves
+- **B.** gives quick feedback
+- **C.** always checks facts before publishing
+- **D.** can spread false news quickly
+
+Options:
+
+- (A) B, C and D only
+- (B) A and B only
+- (C) A, B and D only
+- (D) All of them
+
+<details><summary>Show answer</summary>
+
+**(C)** A, B and D only
+
+Missing checks are one reason why media literacy matters.
+
+</details>
+
+**Q4.** *Mass communication.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** The audience of mass communication is large and mixed.
+- **Reason R:** Mass communication always gives immediate feedback.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(C)** A is true, but R is false
+
+Feedback is usually late and indirect, for example by ratings or letters.
 
 </details>

@@ -1,8 +1,28 @@
-# Paper 2, Unit 7: Data Structures and Algorithms
+# Unit 7: Data Structures and Algorithms
 
-[Back to index](../README.md)
+[Paper 2](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions | Asked in past papers |
+|---|---|---|
+| [1. Arrays, stacks, queues, linked lists](unit-07/01-arrays-stacks-queues-linked-lists.md) | 4 | 17 |
+| [2. Trees](unit-07/02-trees.md) | 10 | 43 |
+| [3. Graphs and hashing](unit-07/03-graphs-and-hashing.md) | 4 | 13 |
+| [4. Performance analysis](unit-07/04-performance-analysis.md) | 4 | 22 |
+| [5. Searching and sorting](unit-07/05-searching-and-sorting.md) | 4 | 12 |
+| [6. Design techniques](unit-07/06-design-techniques.md) | 4 | 25 |
+| [7. Graph algorithms](unit-07/07-graph-algorithms.md) | 8 | 31 |
+| [8. Complexity theory](unit-07/08-complexity-theory.md) | 5 | 9 |
+| [9. Advanced algorithms](unit-07/09-advanced-algorithms.md) | 11 | 13 |
+
+The last column counts questions in 19 papers, December 2016 to June 2026.
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] Data structures: arrays, stacks, queues, linked lists, trees, threaded and balanced trees, forests, B-trees, heaps, hashing, tries, graphs, sparse matrices
 - [ ] Performance analysis: time and space complexity, asymptotic notation, recurrences
@@ -12,24 +32,13 @@
 - [ ] Complexity theory: P, NP, NP-hard, NP-complete, reductions
 - [ ] Selected topics: number theoretic algorithms, polynomial arithmetic, FFT, string matching
 - [ ] Advanced: parallel sorting, approximation, randomised algorithms
-- [ ] Further topics named in the official syllabus (section 2.12)
+- [ ] Further topics named in the official syllabus
 
 Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [Arrays, stacks, queues and linked lists](unit-07/01-linear-structures.md)
-- [Trees and heaps](unit-07/02-trees-and-heaps.md)
-- [Hashing, sets, searching and sorting](unit-07/03-hashing-searching-sorting.md)
-- [Performance analysis and recurrences](unit-07/04-analysis-and-recurrences.md)
-- [Algorithm design techniques](unit-07/05-design-techniques.md)
-- [Graph algorithms](unit-07/06-graph-algorithms.md)
-- [Lower bounds and complexity theory](unit-07/07-lower-bounds-and-complexity.md)
-- [Selected topics and advanced algorithms](unit-07/08-selected-and-advanced-topics.md)
-
-### 2.1 Asymptotic notation
+#### Asymptotic notation
 
 | Notation | Meaning | Like |
 |---|---|---|
@@ -45,7 +54,7 @@ log(n!) = Θ(n log n). O is about an upper bound; it is not the same as "worst c
 
 **Amortised analysis** averages over a *sequence* of operations (aggregate, accounting, potential method). Appending to a doubling dynamic array: O(n) once in a while, amortised O(1).
 
-### 2.2 Recurrences
+#### Recurrences
 
 **Master theorem:** T(n) = aT(n/b) + f(n), a ≥ 1, b > 1. Compare f(n) with n^(log_b a):
 
@@ -63,7 +72,7 @@ log(n!) = Θ(n log n). O is about an upper bound; it is not the same as "worst c
 | 7T(n/2) + n² | n^2.81 | Strassen |
 | T(√n) + 1 | log log n | |
 
-### 2.3 Linear structures
+#### Linear structures
 
 - **Array:** O(1) access, O(n) insertion in the middle. **Linked list:** O(1) insertion at a known place, O(n) access.
 - **Stack (LIFO):** recursion, expression conversion, DFS, balanced brackets. **Queue (FIFO):** BFS, scheduling. **Circular queue** full: (rear + 1) mod n = front (one slot is empty). **Deque:** both ends.
@@ -72,7 +81,7 @@ log(n!) = Θ(n log n). O is about an upper bound; it is not the same as "worst c
 
 **Infix to postfix:** operands go to output; pop operators of higher or equal precedence (for left-associative) before pushing the new one.
 
-### 2.4 Trees
+#### Trees
 
 - Binary tree of height h (edges): at most 2^(h+1) − 1 nodes, at most 2ʰ leaves. For any binary tree: **leaves = nodes with two children + 1**.
 - **Traversals:** preorder (root, left, right), inorder (left, root, right), postorder (left, right, root), level order.
@@ -96,7 +105,7 @@ log(n!) = Θ(n log n). O is about an upper bound; it is not the same as "worst c
 
 **Trie:** search time depends on key length, not on the number of keys.
 
-### 2.5 Hashing
+#### Hashing
 
 **Load factor** α = n/m.
 
@@ -109,7 +118,7 @@ log(n!) = Θ(n log n). O is about an upper bound; it is not the same as "worst c
 
 Expected probes under uniform hashing: unsuccessful open addressing 1/(1 − α); unsuccessful chaining about α (plus the hash step).
 
-### 2.6 Sorting and searching
+#### Sorting and searching
 
 | Sort | Best | Average | Worst | Space | Stable |
 |---|---|---|---|---|---|
@@ -128,7 +137,7 @@ Expected probes under uniform hashing: unsuccessful open addressing 1/(1 − α)
 - Min and max together: ⌈3n/2⌉ − 2 comparisons. Second largest: n + ⌈log₂ n⌉ − 2.
 - Selection of the k-th item: quickselect O(n) expected; median of medians O(n) worst.
 
-### 2.7 Design techniques
+#### Design techniques
 
 | Technique | Idea | Examples |
 |---|---|---|
@@ -148,7 +157,7 @@ Expected probes under uniform hashing: unsuccessful open addressing 1/(1 − α)
 
 Greedy fails for 0/1 knapsack and for some coin systems.
 
-### 2.8 Graph algorithms
+#### Graph algorithms
 
 | | Adjacency matrix | Adjacency list |
 |---|---|---|
@@ -176,7 +185,7 @@ Greedy fails for 0/1 knapsack and for some coin systems.
 
 **Union-find** with union by rank and path compression: nearly constant, O(α(n)) amortised.
 
-### 2.9 Complexity classes
+#### Complexity classes
 
 - **P:** solvable in polynomial time. **NP:** a "yes" answer can be *verified* in polynomial time. P ⊆ NP; whether P = NP is unknown. **co-NP:** complement is in NP.
 - **NP-hard:** every NP problem reduces to it in polynomial time. It need not be in NP. **NP-complete:** NP-hard and in NP.
@@ -188,7 +197,7 @@ Greedy fails for 0/1 knapsack and for some coin systems.
 
 S is an independent set if and only if V − S is a vertex cover.
 
-### 2.10 Selected topics
+#### Selected topics
 
 - **Euclid's GCD:** gcd(a, b) = gcd(b, a mod b), O(log min(a, b)) steps. **Modular exponentiation:** O(log n) multiplications.
 - **FFT:** multiplies polynomials of degree n in O(n log n): evaluate, multiply point by point, interpolate.
@@ -202,13 +211,13 @@ S is an independent set if and only if V − S is a vertex cover.
 | **KMP** | O(m) | O(n) |
 | Boyer-Moore | O(m + alphabet) | Often sublinear in practice |
 
-### 2.11 Advanced algorithms
+#### Advanced algorithms
 
 - **Approximation ratio:** vertex cover **2**; metric TSP 2 (MST) and 1.5 (Christofides); set cover ln n; bin packing first-fit decreasing 11/9 asymptotically. General TSP has no constant ratio unless P = NP.
 - **Randomised:** *Las Vegas*, always right, time varies (randomised quicksort); *Monte Carlo*, time fixed, may err (Miller-Rabin).
 - **Parallel:** speedup S = T₁/T_p; efficiency S/p. Bitonic sort: O(log² n) time with n processors; odd-even transposition sort: O(n) with n processors. **PRAM:** EREW, CREW, CRCW.
 
-### 2.12 Further topics named in the official syllabus
+#### Further topics named in the official syllabus
 
 **Priority queue:** a heap gives insert and extract in O(log n) and find in O(1). A Fibonacci heap gives amortised O(1) insert and decrease-key, so Dijkstra becomes O(E + V log V).
 
@@ -245,7 +254,7 @@ S is an independent set if and only if V − S is a vertex cover.
 
 **0-1 principle:** a comparison network that sorts all 0-1 inputs sorts everything.
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | Greedy | Dynamic programming |
 |---|---|
@@ -253,7 +262,7 @@ S is an independent set if and only if V − S is a vertex cover.
 | Fast | More time and memory |
 | Needs proof of greedy choice | Needs overlapping subproblems |
 
-## 4. Formulas
+### Formulas
 
 - Sum 1..n = n(n + 1)/2; Σ2ⁱ (0..n) = 2ⁿ⁺¹ − 1; harmonic Hₙ = Θ(log n)
 - Hanoi: 2ⁿ − 1 moves
@@ -261,7 +270,7 @@ S is an independent set if and only if V − S is a vertex cover.
 - Different parenthesisations of n matrices: Catalan C(n − 1)
 - 0/1 knapsack: V[i,w] = max(V[i−1,w], vᵢ + V[i−1,w−wᵢ])
 
-## 5. Solved examples
+### Solved examples
 
 **1. Master.** T(n) = 4T(n/2) + n. n^(log₂4) = n², larger than n: **Θ(n²)**. T(n) = 3T(n/4) + n log n: **Θ(n log n)**.
 
@@ -285,7 +294,7 @@ S is an independent set if and only if V − S is a vertex cover.
 
 **11. MST.** Edges AB 1, BC 2, AC 3, CD 4, BD 5: choose AB, BC, CD: **7**.
 
-## 6. Common traps
+### Common traps
 
 - "O(n²)" may also describe a linear algorithm, since O is an upper bound.
 - Dijkstra may fail with a negative edge even if there is no negative cycle.
@@ -294,12 +303,12 @@ S is an independent set if and only if V − S is a vertex cover.
 - The knapsack O(nW) is not polynomial in input size.
 - Height may be counted in edges or nodes. Read the question.
 
-## 7. Memory aids
+### Memory aids
 
 - **Unstable** sorts: **Q**uick, **S**election, **H**eap ("**Q**ui**S**h").
 - DFS: stack. BFS: queue.
 
-## 8. Quick revision
+### Quick revision
 
 - Leaves = two-child nodes + 1.
 - Build heap O(n).
@@ -310,11 +319,9 @@ S is an independent set if and only if V − S is a vertex cover.
 - KMP O(n + m); FFT O(n log n).
 - Vertex cover approximation: 2.
 
-## 9. Practice MCQs
+## Unit test
 
-More practice: [Q61 to Q70 on newer topics](../practice/paper-2-newer-topics.md).
-
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** The solution of T(n) = 2T(n/2) + n log n is
 
@@ -499,7 +506,7 @@ A. n log n, B. √n, C. n², D. log n, E. n
 - (C) D, B, A, E, C
 - (D) B, D, E, A, C
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

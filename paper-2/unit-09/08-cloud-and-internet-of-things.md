@@ -1,0 +1,350 @@
+# Cloud and Internet of Things
+
+[Unit 9: Data Communication and Computer Networks](../09-data-communication-networks.md)
+
+*Renting computers over the internet (SaaS, PaaS, IaaS), and everyday objects that send data*
+
+**Exam weight:** 7 questions in 7 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+**Cloud computing** means renting computers, storage and software over the internet, and paying for what you use, as with electricity.
+
+**Service models:**
+
+- **IaaS** (infrastructure): rent machines and storage. You manage the OS. Example: Amazon EC2.
+- **PaaS** (platform): bring only your code. Example: Google App Engine.
+- **SaaS** (software): just use it. Example: Gmail.
+
+**Worked example.** Think of pizza. IaaS is renting a kitchen. PaaS is a ready base on which you add toppings. SaaS is eating at the restaurant.
+
+**Deployment:** **public** (shared by all), **private** (one organisation), **hybrid** (both), **community** (a group with the same needs).
+
+**Five features (NIST):** on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.
+
+**Virtualization** makes it possible: one real server acts as many. **Service oriented architecture (SOA)** builds systems from separate services that talk over a network. An **SLA** is the written promise, such as 99.9% uptime.
+
+**Worked example.** 99.9% uptime in a 30-day month: 0.1% of 43,200 minutes = about 43 minutes down.
+
+**Internet of Things (IoT):** everyday objects with sensors that send data: a smart bulb, a watch, a farm moisture meter.
+
+- **Layers:** perception (sensors) → network → application.
+- **Protocols:** **MQTT** (light, publish and subscribe through a broker), **CoAP** (light, over UDP), Zigbee, Bluetooth LE, LoRa (long range, low power).
+- **Fog / edge computing:** do the work near the device, for quick answers.
+
+**Concerns:** privacy, weak passwords, battery and different standards.
+
+**Exam tip.** Scaling **up** (vertical) means a bigger machine. Scaling **out** (horizontal) means more machines.
+
+**Quick check.** You upload only your code and the provider handles the servers. Which model?
+
+<details>
+<summary>Show the answer</summary>
+
+PaaS.
+
+</details>
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q58.
+
+### IaaS, PaaS and SaaS: who manages what
+
+| | Own server | IaaS | PaaS | SaaS |
+|---|---|---|---|---|
+| App | You | You | You | Provider |
+| Data | You | You | You | You use it |
+| Runtime, OS | You | You | Provider | Provider |
+| Machines, network | You | Provider | Provider | Provider |
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q64.
+
+### Public, private, community and hybrid cloud
+
+| | Cost | Control | Suits |
+|---|---|---|---|
+| Public | Pay for use | Low | Start-ups, websites |
+| Private | High | High | Banks, government |
+| Community | Shared | Medium | Several hospitals |
+| Hybrid | Mixed | Mixed | Private data + public crowds |
+
+**Cloud bursting:** a private cloud uses a public one on busy days.
+
+### Virtual servers and virtualisation types
+
+A **virtual server** looks like a whole machine but is a slice of one. **Types:** server, storage, network, desktop and application virtualisation. **Containers** (Docker) are lighter: they share the kernel. **Kubernetes** manages many containers.
+
+**Worked example.** A server with 64 GB runs VMs of 8 GB each, with 8 GB kept for the hypervisor: 7 VMs.
+
+### Cloud storage and databases
+
+| Storage | Like | Example use |
+|---|---|---|
+| Object | A coat check: give a key, get the item | Photos, backups (Amazon S3) |
+| Block | A raw disk | Databases |
+| File | A shared folder | Office documents |
+
+**Database as a service:** the provider does backup, updates and scaling.
+
+### Resource management and SLA
+
+**Elasticity:** grow and shrink by itself. **Load balancer:** shares requests among servers. **Provisioning:** giving resources, fixed or on demand.
+
+**An SLA** states uptime, speed, support time, and what you get if they fail.
+
+| Uptime | Down per year |
+|---|---|
+| 99% | About 3.65 days |
+| 99.9% | About 8.8 hours |
+| 99.99% | About 53 minutes |
+
+**Worked example.** Two parts in a row with 99% each: 0.99 × 0.99 = 98%. Two copies side by side: 1 − 0.01² = 99.99%.
+
+### IoT: layers, devices and protocols
+
+```mermaid
+flowchart LR
+  S[Sensor: soil is dry] --> G[Gateway] --> C[Cloud: decide] --> A[Actuator: start the pump]
+```
+
+A **sensor** measures; an **actuator** acts. **RFID** tags identify things without contact.
+
+| Protocol | Range | Power |
+|---|---|---|
+| Bluetooth LE | About 10 to 100 m | Very low |
+| Zigbee | About 10 to 100 m, mesh | Very low |
+| Wi-Fi | About 50 m | High |
+| LoRaWAN | Kilometres | Very low |
+| NB-IoT | Kilometres | Low |
+
+**MQTT:** devices **publish** to a topic such as farm/moisture, and others **subscribe**, through a **broker**. **CoAP** is like a small HTTP over UDP.
+
+### What makes virtual servers possible?
+
+The **hypervisor**. A load balancer only shares requests; a firewall only filters; DNS only finds addresses.
+
+**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q135.
+
+### Service agreement and virtual machines, in order
+
+**SLA (service level agreement):** the promise about uptime, speed and help. It is a matter of **trust** between customer and provider.
+
+**Order:** put a hypervisor on the server → create virtual machines → give them CPU and memory → run separate work on them.
+
+**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q68; [June 2025](../../previous-papers/sessions/june-2025.md) Q26.
+
+### Cloud product names, and serverless
+
+| Name | Kind |
+|---|---|
+| Amazon EC2 | Virtual machines (IaaS) |
+| Amazon S3 | Storage |
+| Amazon CloudFront | Delivers content from places near the user |
+| Google App Engine | Platform to run your code (PaaS) |
+| Microsoft Azure | Whole cloud platform: IaaS and PaaS |
+| Gmail, Office on the web | SaaS |
+
+**Serverless (function as a service, FaaS):** you upload one small function. It runs only when something calls it, and you pay only for those moments. Servers still exist, but the provider looks after them.
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q78.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Cloud computing
+
+**Start here.** You do not build a power station at home. You plug in and pay for what you use. Cloud does this with computers.
+
+**NIST's five features:** on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.
+
+| You manage ↓ | On premises | IaaS | PaaS | SaaS |
+|---|---|---|---|---|
+| Application, data | You | You | You | Provider (your data stays yours) |
+| Runtime, OS | You | You | Provider | Provider |
+| Servers, storage, network | You | Provider | Provider | Provider |
+| Example | Own server room | EC2 | Heroku, App Engine | Gmail |
+
+| Deployment | For |
+|---|---|
+| Public | Everyone |
+| Private | One organisation |
+| Community | Organisations with a shared need |
+| Hybrid | A mix, connected |
+
+- **Virtualisation** makes many *virtual servers* from one machine: see [Unit 5](../unit-05/09-security-and-virtual-machines.md).
+- **Storage:** *block* (a disk), *file* (shared folders), *object* (S3; with keys, over HTTP). **Database storage:** managed SQL or NoSQL services.
+- **Resource management:** scheduling, load balancing, autoscaling, migration. *Vertical* scaling = a bigger machine; *horizontal* = more machines.
+- **SLA:** the promise about availability, speed and support, and the penalty. 99.9% allows about **8.8 hours** of failure in a year; 99.99% about 53 minutes.
+
+### Internet of Things
+
+Objects that sense, connect and act.
+
+```mermaid
+flowchart LR
+  S["Sensors, actuators"] --> G[Gateway] --> N[Network] --> C["Cloud: store, analyse"] --> A[Application]
+  A -.->|command| S
+```
+
+| Protocol | Point |
+|---|---|
+| **MQTT** | Publish and subscribe through a *broker*, over TCP, very light |
+| CoAP | Like a small HTTP, over UDP |
+| Zigbee, BLE | Short distance, low power |
+| LoRaWAN, NB-IoT | Long distance, low power |
+| RFID, NFC | Very short distance |
+
+**Edge** or **fog** computing works near the device: less delay, less traffic. **Problems:** security, power, standards, privacy.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. You rent virtual machines and install your own database. Which model is it?
+
+<details>
+<summary>Show answers</summary>
+
+1. **IaaS**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Kinds of clouds.* Match each kind with its users.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Public | **I** | One organisation |
+| **B** | Private | **II** | Several organisations with the same needs |
+| **C** | Community | **III** | Everyone who pays |
+| **D** | Hybrid | **IV** | Mix of private and public |
+
+Options:
+
+- (A) A-IV, B-I, C-III, D-II
+- (B) A-III, B-I, C-IV, D-II
+- (C) A-III, B-IV, C-I, D-II
+- (D) A-III, B-I, C-II, D-IV
+
+<details><summary>Show answer</summary>
+
+**(D)** A-III, B-I, C-II, D-IV
+
+A bank may keep customer data in a private part.
+
+</details>
+
+**Q2.** *Who does what?.* Match each service with what the **customer** looks after.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | IaaS | **I** | Own programs and data |
+| **B** | PaaS | **II** | Operating system, programs and data |
+| **C** | SaaS | **III** | Everything, including the hardware |
+| **D** | Own data centre | **IV** | Only settings and own data |
+
+Options:
+
+- (A) A-IV, B-I, C-III, D-II
+- (B) A-I, B-IV, C-II, D-III
+- (C) A-II, B-I, C-IV, D-III
+- (D) A-II, B-I, C-III, D-IV
+
+<details><summary>Show answer</summary>
+
+**(C)** A-II, B-I, C-IV, D-III
+
+The customer has less work, but also less control, further up.
+
+</details>
+
+**Q3.** *Internet of Things.* Which fit the Internet of Things?
+
+- **A.** Sensors that send small messages
+- **B.** MQTT with a broker
+- **C.** Devices that always have strong processors
+- **D.** Edge computing near the device
+
+Options:
+
+- (A) A, B and D only
+- (B) A and D only
+- (C) A only
+- (D) B only
+
+<details><summary>Show answer</summary>
+
+**(A)** A, B and D only
+
+Many devices are weak and run on a battery.
+
+</details>
+
+**Q4.** *Elasticity.* A shop needs 10 servers on most days and 80 on a festival day. Which cloud property helps most?
+
+- (A) A fixed contract for 80 servers
+- (B) Quick elasticity
+- (C) Measured service only
+- (D) Vendor lock-in
+
+<details><summary>Show answer</summary>
+
+**(B)** Quick elasticity
+
+Resources grow and shrink with the need, and only the used time is paid.
+
+</details>
+
+**Q5.** *Service level agreement.* An SLA promises 99.95% uptime. The downtime allowed in a 30-day month is
+
+- (A) 21.6 minutes
+- (B) 4.32 minutes
+- (C) 216 minutes
+- (D) 43.2 minutes
+
+<details><summary>Show answer</summary>
+
+**(A)** 30 days = 43,200 minutes, and 0.05% of this is 21.6 minutes.
+
+</details>
+
+**Q6.** *Cloud scaling.* A web service adds more virtual servers of the same size when load rises. This is
+
+- (A) Server consolidation
+- (B) Vertical scaling
+- (C) Horizontal scaling
+- (D) Live migration
+
+<details><summary>Show answer</summary>
+
+**(C)** Vertical scaling would give one server more CPU or memory.
+
+</details>
+
+## Past papers
+
+6 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2026](../../previous-papers/sessions/june-2026.md) | 135 |
+| [June 2025](../../previous-papers/sessions/june-2025.md) | 26 |
+| [December 2024](../../previous-papers/sessions/december-2024.md) | 68 |
+| [November 2020](../../previous-papers/sessions/november-2020.md) | 58 |
+| [December 2019](../../previous-papers/sessions/december-2019.md) | 78 |
+| [December 2018](../../previous-papers/sessions/december-2018.md) | 64 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q49: Lowest-power IoT radio among the options.

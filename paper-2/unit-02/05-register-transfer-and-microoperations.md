@@ -1,0 +1,243 @@
+# Register transfer and microoperations
+
+[Unit 2: Computer System Architecture](../02-computer-system-architecture.md)
+
+*Tiny steps that move and change data inside the processor: bus transfers, arithmetic, logic and shift steps*
+
+**Exam weight:** 2 questions in 2 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+A **register** is a tiny, very fast box inside the processor that holds one number. A **microoperation** is one small step done on registers in one clock tick.
+
+We write R2 ← R1, which means "copy R1 into R2". R1 keeps its value. A condition is written before a colon: P: R2 ← R1 means "do this only when P is 1".
+
+- **Bus:** a shared set of wires, like a common road. Only one register may send at a time. A bus can be built from multiplexers or from **three-state buffers**.
+- **Memory read:** DR ← M[AR]. AR holds the address (which box) and DR receives the data (what is inside).
+- **Memory write:** M[AR] ← R1.
+- **Arithmetic steps:** add, subtract (R1 + R2′ + 1), increment, decrement.
+- **Logic steps:** work bit by bit. AND with 0 clears a bit (mask), OR with 1 sets it, XOR with 1 flips it.
+- **Shift steps:** a **logical shift** fills with 0. A **circular shift** brings the lost bit back to the other end. An **arithmetic shift** keeps the sign.
+
+**Worked example.** Shift 0110 (6) left by one: 1100 = 12. A left shift doubles. Shift 0110 right by one: 0011 = 3. A right shift halves.
+
+**Worked example.** Bus for 8 registers of 16 bits each: you need 16 multiplexers (one per bit), each 8-to-1 (one input per register).
+
+**Exam tip.** An arithmetic left shift overflows if the sign bit changes.
+
+**Quick check.** R1 = 1010. What is R1 after XOR with 1111?
+
+<details>
+<summary>Show the answer</summary>
+
+0101. Every bit flips.
+
+</details>
+
+### Register transfer language
+
+This is a short way to write what the hardware does in one clock tick.
+
+| Written | Means |
+|---|---|
+| R2 ← R1 | Copy R1 into R2 |
+| P: R2 ← R1 | Copy only if P = 1 |
+| R1 ← R2, R3 ← R4 | Both in the same tick |
+| DR ← M[AR] | Read memory at the address in AR |
+| R1(0-7) | The lower 8 bits of R1 |
+
+**Worked example.** Swap R1 and R2: write R1 ← R2, R2 ← R1 in one tick. Both read the old values at the start of the tick, so no third register is needed.
+
+### Common bus with multiplexers and three-state buffers
+
+If each of 8 registers had wires to every other, there would be far too many. A **common bus** shares one set.
+
+- **With multiplexers:** for k registers of n bits, use n multiplexers of size k-to-1.
+- **With three-state buffers:** an output can be 0, 1 or **high impedance**, which means "disconnected". A decoder allows only one register to speak.
+
+**Worked example.** 16 registers of 32 bits: 32 multiplexers, each 16-to-1, with 4 select lines.
+
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q83.
+
+### Arithmetic micro-operations
+
+One **adder-subtractor** circuit does several jobs, depending on what is sent to its second input.
+
+| Second input | Carry in | Result |
+|---|---|---|
+| B | 0 | A + B |
+| B′ | 1 | A − B |
+| 0 | 1 | A + 1 (increment) |
+| all 1s | 0 | A − 1 (decrement) |
+| 0 | 0 | A (copy) |
+
+### Logic micro-operations and their uses
+
+With two bits there are 16 possible logic operations. The useful ones, with A = 1010:
+
+| Use | Operation | B | Result |
+|---|---|---|---|
+| Set some bits | A ∨ B | 1100 | 1110 |
+| Flip some bits | A ⊕ B | 1100 | 0110 |
+| Clear where B is 1 | A ∧ B′ | 1100 | 0010 |
+| Mask: keep where B is 1 | A ∧ B | 1100 | 1000 |
+| Clear all | A ⊕ A | | 0000 |
+
+### Shift micro-operations, worked
+
+Take R = 1001 0110.
+
+| Shift | Result | What comes in |
+|---|---|---|
+| Logical left | 0010 1100 | 0 |
+| Logical right | 0100 1011 | 0 |
+| Circular left | 0010 1101 | The bit that fell off |
+| Arithmetic right | 1100 1011 | A copy of the sign bit |
+
+An arithmetic right shift divides by 2 and keeps the sign.
+
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q7.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+This part of the syllabus follows the "basic computer" of Morris Mano's textbook.
+
+### Register transfer language
+
+**Start here.** RTL describes what the hardware does in one clock pulse, in one short line.
+
+| Statement | Meaning |
+|---|---|
+| R2 ← R1 | Copy R1 into R2; R1 does not change |
+| P: R2 ← R1 | Do it only if control signal P = 1 |
+| DR ← M[AR] | Read memory at the address in AR |
+| M[AR] ← DR | Write memory |
+| A ← B, C ← D | Both in the same clock pulse |
+
+**Common bus.** Wires from every register to every other would be too many. One shared bus with multiplexers is enough: for **k registers of n bits, use n multiplexers of size k × 1**. *Example:* 8 registers of 16 bits need 16 multiplexers of 8 × 1, with 3 select lines. Three-state buffers and one decoder are the other way.
+
+### Micro-operations
+
+| Group | Examples |
+|---|---|
+| Arithmetic | Add, subtract (R1 + R2′ + 1), increment |
+| Logic | AND (*mask*, clears bits), OR (*selective set*), XOR (*selective complement*) |
+| Shift | Logical (fills 0), circular (wraps), arithmetic (keeps the sign) |
+
+For 10010110: logical right 01001011, circular right 01001011, arithmetic right 11001011. An arithmetic *left* shift overflows if the sign bit changes.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. A bus joins 16 registers of 32 bits. How many multiplexers, of what size, does it need?
+2. Which micro-operation clears the left 4 bits of a byte?
+
+<details>
+<summary>Show answers</summary>
+
+1. **32 multiplexers of 16 × 1**.
+2. **AND with 00001111** (mask).
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Micro-operations.* Match each kind with an example.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Register transfer | **I** | R1 ← R1 ∧ R2 |
+| **B** | Arithmetic | **II** | R2 ← R1 |
+| **C** | Logic | **III** | R3 ← R1 + R2 |
+| **D** | Shift | **IV** | R1 ← shl R1 |
+
+Options:
+
+- (A) A-II, B-IV, C-III, D-I
+- (B) A-I, B-II, C-III, D-IV
+- (C) A-II, B-III, C-IV, D-I
+- (D) A-II, B-III, C-I, D-IV
+
+<details><summary>Show answer</summary>
+
+**(D)** A-II, B-III, C-I, D-IV
+
+One such step is done in one clock pulse.
+
+</details>
+
+**Q2.** *Arithmetic shift.* The 8-bit register holds 11010100 in two's complement. What does it hold after an arithmetic shift right?
+
+- (A) 10101000
+- (B) 11101010
+- (C) 11101011
+- (D) 01101010
+
+<details><summary>Show answer</summary>
+
+**(B)** 11101010
+
+The sign bit stays and is copied: −44 becomes −22.
+
+</details>
+
+**Q3.** *Common bus.* 16 registers of 32 bits share a bus made of multiplexers. How many multiplexers are needed and of which size?
+
+- (A) 32 of size 32 × 1
+- (B) 16 of size 32 × 1
+- (C) 32 of size 16 × 1
+- (D) 16 of size 16 × 1
+
+<details><summary>Show answer</summary>
+
+**(C)** 32 of size 16 × 1
+
+One for each bit, with one input for each register.
+
+</details>
+
+**Q4.** *Selective clear.* A = 1011 and B = 0110. Which bits stay in A if the 1s of B clear them (A ∧ B′)?
+
+- (A) 0010
+- (B) 1101
+- (C) 1111
+- (D) 1001
+
+<details><summary>Show answer</summary>
+
+**(D)** 1001
+
+B′ = 1001 and 1011 ∧ 1001 = 1001.
+
+</details>
+
+**Q5.** *Logic micro-operation.* Register A holds 1010 and B holds 1100. After the selective-complement operation on A with B, A holds
+
+- (A) 0110
+- (B) 1000
+- (C) 1110
+- (D) 0010
+
+<details><summary>Show answer</summary>
+
+**(A)** Selective complement inverts the bits of A where B has 1. That is A XOR B = 0110. OR (selective set) would give 1110.
+
+</details>
+
+## Past papers
+
+2 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [December 2023](../../previous-papers/sessions/december-2023.md) | 7 |
+| [November 2021](../../previous-papers/sessions/november-2021.md) | 83 |

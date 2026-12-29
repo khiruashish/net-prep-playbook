@@ -1,10 +1,12 @@
 # Thesis writing, ICT in research and ethics
 
-[Back to Unit 2](../02-research-aptitude.md)
+[Unit 2: Research Aptitude](../02-research-aptitude.md)
 
 **Syllabus covered:** thesis and article writing: format and styles of referencing; application of ICT in research; research ethics.
 
-## The parts of a thesis
+## Learn
+
+### The parts of a thesis
 
 **Start here.** A reader wants to know four things: why, how, what was found, and what it means. For articles this is **IMRaD**: Introduction, Methods, Results and Discussion.
 
@@ -28,7 +30,7 @@
 
 **Peer review:** *single blind* (the author does not know the reviewers), *double blind* (neither knows), *open*.
 
-## Referencing
+### Referencing
 
 **Why?** To give credit, to let readers check, and to avoid plagiarism.
 
@@ -75,7 +77,7 @@ In the text: APA (Rao, 2020); MLA (Rao 45); IEEE [1].
 
 *Example.* Citations 25, 12, 8, 5, 3, 1: four papers have at least 4, but not five with at least 5 (the fifth has 3). So h = **4**, and i10 = **2**.
 
-## ICT in research
+### ICT in research
 
 | Step | Tools |
 |---|---|
@@ -92,7 +94,7 @@ In the text: APA (Rao, 2020); MLA (Rao 45); IEEE [1].
 
 **Trap.** Similarity software finds matching *text*. It does not decide whether it is plagiarism; a person must judge.
 
-## Ethics
+### Ethics
 
 **Start here.** Two questions guide everything. *Would I accept this being done to me? Would I be willing to show everything to others?*
 
@@ -109,7 +111,7 @@ Children need the consent of a parent **and** their own agreement (*assent*).
 
 **History:** Nuremberg Code (1947), Declaration of Helsinki (1964), Belmont Report (1979: respect for persons, beneficence, justice). In India: the ICMR guidelines and institutional ethics committees.
 
-### Misconduct (FFP)
+#### Misconduct (FFP)
 
 | | Means |
 |---|---|
@@ -126,7 +128,7 @@ Children need the consent of a parent **and** their own agreement (*assent*).
 | *Ghost* authorship | Work without a name |
 | Predatory journal | Takes a fee, gives no real review |
 
-### UGC plagiarism rules, 2018
+#### UGC plagiarism rules, 2018
 
 | Level | Similarity | For a thesis |
 |---|---|---|
@@ -139,7 +141,11 @@ The rules leave out quoted work with full reference, bibliography, common terms 
 
 **Expert note: AI tools.** Most publishers say that an AI tool cannot be an author, because it cannot take responsibility, and that its use must be stated. AI can invent references, so check that each one exists.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. Which list includes works that you read but did not cite?
 2. A researcher leaves out three results that do not fit. What is it called?
@@ -153,5 +159,93 @@ The rules leave out quoted work with full reference, bibliography, common terms 
 2. **Falsification**.
 3. **4**.
 4. **ISSN**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Parts of a thesis.* Put the chapters in the usual order.
+
+- **A.** Results
+- **B.** Method
+- **C.** Review of literature
+- **D.** Conclusion
+- **E.** Introduction
+
+Options:
+
+- (A) E, A, D, C, B
+- (B) E, C, B, A, D
+- (C) E, B, C, D, A
+- (D) B, D, C, A, E
+
+<details><summary>Show answer</summary>
+
+**(B)** E, C, B, A, D
+
+References and appendices follow at the end.
+
+</details>
+
+**Q2.** *Software and tools.* Match each tool with its use.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | SPSS | **I** | Searching for papers |
+| **B** | Zotero | **II** | Managing references |
+| **C** | Shodhganga | **III** | Statistics |
+| **D** | Google Scholar | **IV** | Indian theses |
+
+Options:
+
+- (A) A-III, B-II, C-IV, D-I
+- (B) A-III, B-IV, C-II, D-I
+- (C) A-III, B-I, C-II, D-IV
+- (D) A-III, B-II, C-I, D-IV
+
+<details><summary>Show answer</summary>
+
+**(A)** A-III, B-II, C-IV, D-I
+
+Mendeley and EndNote also manage references.
+
+</details>
+
+**Q3.** *Reference style.* Which style uses the author and year in the text, such as (Rao, 2020), and is common in psychology and education?
+
+- (A) Vancouver
+- (B) IEEE
+- (C) APA
+- (D) A footnote-only style
+
+<details><summary>Show answer</summary>
+
+**(C)** APA
+
+IEEE and Vancouver use numbers.
+
+</details>
+
+**Q4.** *Ethics.* Which are against research ethics?
+
+- **A.** Making up data
+- **B.** Leaving out a co-author who did much of the work
+- **C.** Telling participants that they may stop at any time
+- **D.** Sending the same paper to two journals at once
+
+Options:
+
+- (A) A and B only
+- (B) A, B and D only
+- (C) B, C and D only
+- (D) A only
+
+<details><summary>Show answer</summary>
+
+**(B)** A, B and D only
+
+The right to stop belongs to **informed consent**.
 
 </details>

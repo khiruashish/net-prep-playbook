@@ -1,10 +1,211 @@
 # Data communication
 
-[Back to Unit 9](../09-data-communication-networks.md)
+[Unit 9: Data Communication and Computer Networks](../09-data-communication-networks.md)
 
-**Syllabus covered:** components; simplex, half and full duplex; analog and digital signals; noiseless and noisy channels; bandwidth, throughput and latency; digital and analog transmission; encoding and modulation; broadband and baseband; multiplexing; media; transmission errors and their handling.
+*Sending bits: signals, bandwidth, Nyquist and Shannon, modulation, multiplexing, media, errors*
 
-## Components and direction
+**Exam weight:** 18 questions in 11 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+**Data communication** sends bits from one device to another. It needs a sender, receiver, message, **medium** (wire, glass or air) and **protocol** (agreed rules).
+
+**Analog** signals change smoothly, like a voice. **Digital** signals have fixed levels. **Direction:** **simplex** (one way, TV), **half duplex** (one at a time, walkie-talkie), **full duplex** (both together, phone).
+
+**Bandwidth** is the range of frequencies a channel can carry. More bandwidth means more data.
+
+- **Nyquist (no noise):** rate = 2 × B × log₂ L, with L signal levels.
+- **Shannon (with noise):** capacity = B × log₂(1 + S/N).
+
+**Worked example.** B = 3000 Hz, 4 levels: 2 × 3000 × 2 = 12,000 bps.
+
+**Worked example.** B = 3000 Hz, S/N = 1023: 3000 × log₂ 1024 = 30,000 bps.
+
+**Delays:** **transmission** = size ÷ bandwidth (pushing the bits out). **Propagation** = distance ÷ speed (travelling).
+
+**Modulation** puts data on a wave: **ASK** (height), **FSK** (frequency), **PSK** (phase), **QAM** (height and phase). **PCM** turns voice into bits: sample, round, encode. Sample at least twice the highest frequency.
+
+**Multiplexing** shares one line: **FDM** (different frequencies, like radio stations), **TDM** (turns), **WDM** (colours of light).
+
+**Media:** twisted pair, coaxial, **optical fibre** (light, very fast, not disturbed by electricity), radio, microwave, satellite.
+
+**Switching:** **circuit** (a reserved path, old phone calls), **packet** (small pieces, the internet), **message**.
+
+**Exam tip.** Decibels: SNR in dB = 10 × log₁₀(S/N). 30 dB means S/N = 1000.
+
+**Quick check.** A modem uses 16 signal levels. Bits per signal?
+
+<details>
+<summary>Show the answer</summary>
+
+4.
+
+</details>
+
+### Components of a communication system
+
+**Message, sender, receiver, medium, protocol.** In a phone call: your words, your phone, your friend's phone, the network, and the agreed way to talk.
+
+**Good communication:** delivery (right place), accuracy, timeliness, and low **jitter** (uneven delay, which spoils calls).
+
+### Analog and digital signals
+
+A sine wave has **amplitude** (height), **frequency** (waves per second, in Hz) and **phase** (starting point). Period = 1/frequency. Example: 50 Hz has a period of 20 ms.
+
+**Bandwidth** = highest − lowest frequency. Example: A signal from 300 to 3400 Hz has a bandwidth of 3100 Hz.
+
+**Bit rate** is bits per second. **Baud rate** is signal changes per second. Bit rate = baud × log₂(levels). Example: 2400 baud with 16 levels: 9600 bps.
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q88; [December 2024](../../previous-papers/sessions/december-2024.md) Q16; [June 2026](../../previous-papers/sessions/june-2026.md) Q131.
+
+### Bandwidth, throughput and latency
+
+**Bandwidth** is the width of the road, **throughput** is the traffic that really passes, and **latency** is the travel time.
+
+**Latency** = propagation + transmission + queuing + processing.
+
+**Worked example.** Send 1000 bytes over a 1 Mbps link of 2000 km (speed 2 × 10⁸ m/s). Transmission = 8000/10⁶ = 8 ms. Propagation = 2 × 10⁶/2 × 10⁸ = 10 ms. Total **18 ms**.
+
+**Bandwidth-delay product** = bits that fill the pipe: 10⁶ × 0.01 = 10,000 bits.
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q35; [June 2023](../../previous-papers/sessions/june-2023.md) Q81.
+
+### Line coding: digital data to digital signal
+
+| Code | Rule |
+|---|---|
+| Unipolar | 1 = high, 0 = zero |
+| NRZ-L | The level shows the bit |
+| NRZ-I | A change means 1; no change means 0 |
+| Manchester | A change in the middle of every bit; used in old Ethernet |
+| Differential Manchester | Middle change for timing; a change at the start means 0 |
+| AMI | 0 = zero; 1s alternate + and − |
+
+**Problem:** a long run of the same bit loses the timing. Manchester solves it but needs twice the bandwidth. **4B/5B** and **scrambling** (B8ZS, HDB3) are other cures.
+
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q84.
+
+### Analog to digital: PCM and delta modulation
+
+```mermaid
+flowchart LR
+  V[Voice] --> S[Sample] --> Q[Quantise: round to a level] --> E[Encode in bits]
+```
+
+**Worked example.** Telephone voice up to 4000 Hz: 8000 samples per second × 8 bits = **64 kbps**.
+
+Rounding causes **quantisation error**; more bits make it smaller, about 6 dB for each bit.
+
+**Delta modulation** sends only one bit: up or down. Simple, but it can lag behind a fast signal.
+
+### Digital to analog: ASK, FSK, PSK, QAM
+
+| Method | Changes | Note |
+|---|---|---|
+| ASK | Height | Suffers from noise |
+| FSK | Frequency | Needs more bandwidth |
+| PSK | Phase | Better with noise |
+| QAM | Height and phase | Most bits per change |
+
+**Worked example.** 64-QAM: log₂ 64 = 6 bits per change. At 1 Mbaud: 6 Mbps.
+
+**Baseband** sends the digital signal directly (Ethernet). **Broadband** moves it onto a carrier wave, so many can share the medium (cable TV).
+
+### Multiplexing, worked
+
+**FDM:** = 5 channels of 100 kHz with 10 kHz guard bands: 5 × 100 + 4 × 10 = 540 kHz.
+
+**TDM:** = the T1 line: 24 voices × 8 bits + 1 framing bit = 193 bits, 8000 times a second = **1.544 Mbps**.
+
+**Synchronous TDM** gives fixed turns, even to silent ones. **Statistical TDM** gives turns only to those with data, so it needs an address in each slot. **WDM** is FDM with light.
+
+**Spread spectrum** uses more bandwidth for safety: **frequency hopping** (Bluetooth) and **direct sequence**.
+
+### Transmission media
+
+| Medium | Good | Weak |
+|---|---|---|
+| Twisted pair | Cheap, easy | Short distance, noise |
+| Coaxial | Better shield | Thicker |
+| Optical fibre | Huge bandwidth, no electrical noise | Cost, joining |
+| Radio | Goes through walls | Interference |
+| Microwave | Long links | Needs a clear line of sight |
+| Infrared | Safe inside a room | Blocked by walls |
+
+**Fibre:** light stays in by **total internal reflection**. **Single-mode** (one path, long distance) and **multimode** (many paths, shorter).
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q77.
+
+### Transmission errors
+
+**Attenuation:** the signal weakens; an **amplifier** or **repeater** helps. **Distortion:** the shape changes. **Noise:** unwanted signals (thermal, crosstalk, impulse).
+
+**Worked example.** Power falls from 10 mW to 5 mW: 10 log₁₀(0.5) = −3 dB.
+
+**Single-bit error:** one bit. **Burst error:** several near each other. **Handling:** detect and resend (**ARQ**), or send enough extra to repair (**forward error correction**).
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q110.
+
+### Frequency and period
+
+f = 1/T. Example: A period of 20 ms: f = 1/0.02 = **50 Hz** = 0.05 kHz.
+
+| Unit | Seconds | Partner |
+|---|---|---|
+| ms | 10⁻³ | kHz |
+| µs | 10⁻⁶ | MHz |
+| ns | 10⁻⁹ | GHz |
+
+**Noiseless channel (Nyquist):** = B = 4 kHz, 8 levels: 2 × 4000 × 3 = **24 kbps**.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q42; [November 2020](../../previous-papers/sessions/november-2020.md) Q34.
+
+### RZ coding and choosing a line code
+
+**RZ (return to zero):** the signal returns to 0 in the middle of each bit. It gives the timing, but needs three levels and more bandwidth.
+
+| Problem | Meaning | Codes that avoid it |
+|---|---|---|
+| DC component | The average level is not 0 | Manchester, AMI |
+| Lost timing | Long runs without a change | Manchester, RZ |
+
+**Unipolar** uses one voltage level besides 0, has a DC part and loses timing. In **NRZ-I** a 1 **does** turn the signal over.
+
+**PCM in full:** low-pass filter → sample → quantise → encode.
+
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q63; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q110, Q112, Q118.
+
+### TDM speed, and baud in Manchester code
+
+**Worked example.** Four channels of 50 kbps, joined by time division: output 200 kbps. If each slot holds 2 bits from each channel, a frame has 8 bits, and 25,000 frames pass each second.
+
+**Manchester:** two signal pieces for each bit, so bit rate = **half** the baud rate.
+
+**Used with light:** wavelength division. **Digital:** time division. **Analogue:** frequency division.
+
+**Real throughput** = frames per second × bits per frame. Example: 6000 frames a minute of 5000 bits: 500,000 bps.
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q56; [November 2021](../../previous-papers/sessions/november-2021.md) Q94, Q98; [December 2023](../../previous-papers/sessions/december-2023.md) Q33.
+
+### How much bandwidth does a website need?
+
+**Worked example.** 6000 users each ask for a page of 5000 bytes once a minute.
+
+1. Requests a second: 6000/60 = 100.
+2. Bits for each page: 5000 × 8 = 40,000.
+3. Together: 100 × 40,000 = **4 Mbps**.
+
+**Traps:** bytes against bits (× 8), and minutes against seconds (÷ 60).
+
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q49.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Components and direction
 
 **Start here.** Posting a letter needs a sender, a receiver, a message, a road and a shared language. Data communication has the same five parts: **sender, receiver, message, medium, protocol**.
 
@@ -14,7 +215,7 @@
 | Half duplex | Both, one at a time | Walkie-talkie |
 | Full duplex | Both at once | Telephone |
 
-## Signals
+### Signals
 
 Analog is smooth; digital has steps. **Frequency** = 1/period. **Bandwidth** = highest − lowest frequency.
 
@@ -24,7 +225,7 @@ A digital signal has L levels. Bits per level = log₂ L. **Bit rate** = bits pe
 
 *Example.* 16-QAM has 4 bits per symbol. At 2,400 baud: **9,600 bps**.
 
-## How fast can a channel be?
+### How fast can a channel be?
 
 | Channel | Formula | Name |
 |---|---|---|
@@ -40,7 +241,7 @@ A digital signal has L levels. Bits per level = log₂ L. **Bit rate** = bits pe
 
 **Decibels:** 3 dB lost means half the power. 10 dB means a tenth.
 
-## Delay
+### Delay
 
 **Start here.** A highway: *bandwidth* is the number of lanes, *throughput* the cars that really pass, *latency* the travel time.
 
@@ -53,7 +254,7 @@ A digital signal has L levels. Bits per level = log₂ L. **Bit rate** = bits pe
 
 **Bandwidth × delay** = bits that fill the pipe: 10⁶ × 0.01 = 10,000 bits.
 
-## Four conversions
+### Four conversions
 
 ```mermaid
 flowchart TD
@@ -63,7 +264,7 @@ flowchart TD
   AA["Analog data → analog signal: AM, FM, PM"]
 ```
 
-### Line coding
+#### Line coding
 
 | Code | 0 | 1 | Clock inside? |
 |---|---|---|---|
@@ -76,13 +277,13 @@ flowchart TD
 
 Manchester needs **twice** the baud of NRZ. Classic 10 Mbps Ethernet used it. **4B/5B** sends 5 bits for 4, so that there are never too many 0s; **scrambling** (B8ZS, HDB3) replaces long runs of zeros.
 
-### PCM
+#### PCM
 
 Sample → quantise → encode. **Nyquist sampling:** at least **2 × the highest frequency**. Voice to 4,000 Hz: 8,000 samples × 8 bits = **64 kbps**. Each extra bit improves the signal-to-noise ratio by about 6 dB: 6.02n + 1.76.
 
 **Delta modulation** sends only "up" or "down": 1 bit per sample.
 
-### Digital to analog
+#### Digital to analog
 
 | Method | Changes | Note |
 |---|---|---|
@@ -93,7 +294,7 @@ Sample → quantise → encode. **Nyquist sampling:** at least **2 × the highes
 
 **Baseband** sends the digital signal itself and uses the whole cable. **Broadband** modulates onto carriers, so many channels share the medium.
 
-## Multiplexing
+### Multiplexing
 
 | | Share by | Example |
 |---|---|---|
@@ -107,7 +308,7 @@ Sample → quantise → encode. **Nyquist sampling:** at least **2 × the highes
 
 **Spread spectrum:** FHSS hops between frequencies; DSSS sends each bit as many *chips*.
 
-## Media
+### Media
 
 | Guided | Point |
 |---|---|
@@ -123,7 +324,7 @@ Fibre: *multimode* (LED, short) and *single-mode* (laser, long distance).
 | Microwave | Line of sight |
 | Infrared | Short, does not pass walls |
 
-## Errors
+### Errors
 
 **Impairments:** attenuation (weaker), distortion (parts arrive at different times), noise (thermal, induced, crosstalk, impulse).
 
@@ -136,7 +337,7 @@ Fibre: *multimode* (LED, short) and *single-mode* (laser, long distance).
 | Checksum | Most; used in IP, TCP, UDP |
 | **CRC** | All bursts up to the length of the check |
 
-### CRC worked example
+#### CRC worked example
 
 Data 1101, generator 1011 (degree 3, so add 000). Divide 1101000 by 1011 using XOR:
 
@@ -152,9 +353,13 @@ The remainder is **001**, so send **1101001**. The receiver divides again, and r
 
 **Internet checksum:** add the 16-bit words, add the carry back in, complement.
 
-**After detection:** ask again (**ARQ**), or correct at the receiver (**FEC**, such as a Hamming code: see [Data representation](../unit-02/02-data-representation-arithmetic.md)).
+**After detection:** ask again (**ARQ**), or correct at the receiver (**FEC**, such as a Hamming code: see [Data representation](../unit-02/04-data-representation.md)).
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. How many levels are needed for 24 kbps over a noiseless 4 kHz channel?
 2. S/N is 63 and B is 1 MHz. Find the capacity.
@@ -170,3 +375,101 @@ The remainder is **001**, so send **1101001**. The receiver divides again, and r
 4. **6 Mbaud**.
 
 </details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Nyquist.* A noiseless channel has 5 kHz bandwidth and uses 16 levels. What is its largest bit rate?
+
+- (A) 20 kbps
+- (B) 160 kbps
+- (C) 40 kbps
+- (D) 80 kbps
+
+<details><summary>Show answer</summary>
+
+**(C)** 40 kbps
+
+2 × 5000 × log₂ 16 = 10,000 × 4.
+
+</details>
+
+**Q2.** *Changing the signal.* Match each word with its change.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Line coding | **I** | Analogue data to analogue signal |
+| **B** | PCM | **II** | Digital data to digital signal |
+| **C** | FSK | **III** | Analogue data to digital signal |
+| **D** | AM | **IV** | Digital data to analogue signal |
+
+Options:
+
+- (A) A-II, B-III, C-IV, D-I
+- (B) A-I, B-III, C-II, D-IV
+- (C) A-I, B-III, C-IV, D-II
+- (D) A-III, B-IV, C-II, D-I
+
+<details><summary>Show answer</summary>
+
+**(A)** A-II, B-III, C-IV, D-I
+
+A modem changes between digital and analogue.
+
+</details>
+
+**Q3.** *Decibel.* A signal goes from 10 mW to 0.1 mW. What is the loss?
+
+- (A) 2 dB
+- (B) 20 dB
+- (C) 10 dB
+- (D) 100 dB
+
+<details><summary>Show answer</summary>
+
+**(B)** 20 dB
+
+10 × log₁₀(100) = 20.
+
+</details>
+
+**Q4.** *Transfer.* How long does it take to **send out** a file of 2 MB (16 million bits) at 8 Mbps?
+
+- (A) 16 s
+- (B) 0.25 s
+- (C) 4 s
+- (D) 2 s
+
+<details><summary>Show answer</summary>
+
+**(D)** 2 s
+
+16/8 = 2. The travel time of the signal would be added.
+
+</details>
+
+## Past papers
+
+17 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2026](../../previous-papers/sessions/june-2026.md) | 131 |
+| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 110, 112, 118 |
+| [June 2025](../../previous-papers/sessions/june-2025.md) | 84 |
+| [December 2024](../../previous-papers/sessions/december-2024.md) | 16 |
+| [December 2023](../../previous-papers/sessions/december-2023.md) | 33, 63 |
+| [June 2023](../../previous-papers/sessions/june-2023.md) | 49, 81 |
+| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 35 |
+| [November 2021](../../previous-papers/sessions/november-2021.md) | 94, 98 |
+| [November 2020](../../previous-papers/sessions/november-2020.md) | 34, 88 |
+| [December 2019](../../previous-papers/sessions/december-2019.md) | 56, 77 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q42: Frequency for a period of 100 ms.

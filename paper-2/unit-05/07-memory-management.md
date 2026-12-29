@@ -1,0 +1,527 @@
+# Memory management
+
+[Unit 5: System Software and Operating System](../05-system-software-operating-system.md)
+
+*Sharing memory: allocation, paging, segmentation, demand paging, page replacement, thrashing*
+
+**Exam weight:** 39 questions in 17 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+Many programs share one memory. The OS gives each its place and keeps them apart. The program uses **logical addresses**; the **MMU** hardware turns them into **physical addresses**.
+
+**Contiguous allocation:** one continuous block each. **First fit** (first hole that works), **best fit** (smallest that works), **worst fit** (largest).
+
+**Fragmentation** is wasted space. **External:** many small holes between blocks. **Internal:** unused space inside a block.
+
+**Paging:** cut the program into equal **pages** and memory into equal **frames**. Any page goes to any frame, as listed in the **page table**. No external fragmentation. **Segmentation** cuts by meaning (code, data, stack) with different sizes.
+
+**Worked example.** Page size 1 KB, logical address 2100: page = 2100 / 1024 = 2, offset = 2100 − 2048 = 52. If page 2 is in frame 5, the physical address is 5 × 1024 + 52 = 5172.
+
+**TLB** remembers recent page entries. **Worked example.** TLB 10 ns, memory 100 ns, hit rate 80%: 0.8 × 110 + 0.2 × 210 = 130 ns.
+
+**Virtual memory / demand paging:** load a page only when needed. If it is missing, a **page fault** brings it from the disk.
+
+**Page replacement:** **FIFO** (oldest out), **LRU** (least recently used out), **Optimal** (not needed for the longest time; ideal only).
+
+**Worked example.** Pages 1, 2, 3, 1, 4, 2 with 3 frames, FIFO: 1, 2, 3 fault; 1 hits; 4 faults and removes 1; 2 hits. Total 4 faults.
+
+**Thrashing:** so many page faults that the system mostly swaps. Fix with fewer programs or the **working set** model.
+
+**Exam tip.** **Belady's anomaly:** in FIFO, more frames can cause more faults. LRU and Optimal never do this.
+
+**Quick check.** Which has internal fragmentation, paging or segmentation?
+
+<details>
+<summary>Show the answer</summary>
+
+Paging, in the last page.
+
+</details>
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q27; [November 2020](../../previous-papers/sessions/november-2020.md) Q18; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q86; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q43; [June 2023](../../previous-papers/sessions/june-2023.md) Q26; [December 2023](../../previous-papers/sessions/december-2023.md) Q14.
+
+### Swapping and contiguous allocation
+
+**Swapping** moves a whole process to disk and back.
+
+**Worked example.** Holes of 100, 500, 200, 300 and 600 KB. A 212 KB process arrives. **First fit:** 500. **Best fit:** 300 (leaves 88). **Worst fit:** 600.
+
+**Compaction** pushes programs together to join the holes, but it costs time. A **base register** and **limit register** keep each program inside its area.
+
+### Paging: address arithmetic
+
+**Worked example.** Logical address 16 bits, page 1 KB. Offset 10 bits, page number 6 bits, so at most 64 pages.
+
+**Worked example.** Physical memory 32 KB with 1 KB frames: 32 frames, so 5 frame bits. Physical address = 15 bits.
+
+**Page table entry:** frame number, valid bit, dirty bit, reference bit, protection bits.
+
+| Table type | Idea |
+|---|---|
+| Multilevel | A table of tables; missing parts need no space |
+| Hashed | A hash of the page number leads to a list |
+| Inverted | One entry for each **frame**, for the whole system |
+
+**Worked example.** Two-level paging without a TLB needs 3 memory visits for each data access: 2 tables + the data.
+
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q76, Q77, Q78; [December 2024](../../previous-papers/sessions/december-2024.md) Q47.
+
+### Segmentation, worked
+
+| Segment | Base | Limit |
+|---|---|---|
+| 0 | 1400 | 1000 |
+| 1 | 6300 | 400 |
+| 2 | 4300 | 400 |
+
+**Worked example.** (2, 53) → 4300 + 53 = 4353. (1, 399) → 6699. (1, 400) → **trap**, because the offset must be less than the limit.
+
+**Paged segmentation** cuts each segment into pages and gets the good points of both.
+
+### Demand paging and its cost
+
+Steps of a page fault: trap → find a free frame → read the page from disk → fix the table → restart the instruction.
+
+**Worked example.** Memory 200 ns, page fault 8 ms, fault rate p. Effective time = (1 − p) × 200 + p × 8,000,000 ns. If 1 in 1000 faults, it is about 8200 ns: **about 40 times slower**. So faults must be very rare.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q53.
+
+### Page replacement, worked three ways
+
+Pages 7, 0, 1, 2, 0, 3, 0, 4, 2, 3 with 3 frames.
+
+| | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | Faults |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| FIFO | F | F | F | F | | F | F | F | F | F | 9 |
+| LRU | F | F | F | F | | F | | F | F | F | 8 |
+| Optimal | F | F | F | F | | F | | F | | | 6 |
+
+LRU is a good, practical guess at Optimal. True LRU is costly, so systems use the **clock (second chance)** method: a page used recently gets one more chance.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q72; [June 2019](../../previous-papers/sessions/june-2019.md) Q44; [November 2020](../../previous-papers/sessions/november-2020.md) Q15; [September 2022](../../previous-papers/sessions/september-2022.md) Q63; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q19; [June 2023](../../previous-papers/sessions/june-2023.md) Q13, Q38; [June 2026](../../previous-papers/sessions/june-2026.md) Q94.
+
+### Frame allocation, thrashing and memory-mapped files
+
+**Equal** allocation gives everyone the same. **Proportional** gives by size: 62 free frames for processes of 10 and 127 pages gives about 4 and 57. **Global** replacement may take a frame from others; **local** may not.
+
+**Working set:** the pages used in the last Δ steps. If the working sets of all processes together exceed the memory, pause one.
+
+**Memory-mapped file:** a file appears as part of memory, so reading a variable reads the file. Two processes can share it.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q82.
+
+### Swap time and page table entries
+
+**Worked example.** Swap out and in a 100 MB process. Transfer 50 MB a second, plus 8 ms delay each way. One way: 2 s + 0.008 s. Both: **4.016 s**. So systems swap pages, not whole processes.
+
+**Which part must a page table entry contain?** The **frame number**. The page number is not stored: it is the position in the table.
+
+**Worked example.** 64 pages of 512 bytes and 32 frames. Logical address: 6 + 9 = 15 bits. Physical: 5 + 9 = 14 bits.
+
+**Worked example.** LRU with 3 frames: 1, 2, 3, 2, 4, 2, 5, 2, 3, 4. Faults: 1, 2, 3, 4 (removes 1), 5 (removes 3), 3 (removes 4), 4 (removes 5): **7**.
+
+**Internal** fragmentation: fixed blocks and paging. **External:** variable blocks and segmentation.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q49; [December 2016](../../previous-papers/december-2016-paper-2.md) Q37; [July 2018](../../previous-papers/july-2018-paper-2.md) Q56, Q57, Q58; [November 2021](../../previous-papers/sessions/november-2021.md) Q71, Q79; [December 2023](../../previous-papers/sessions/december-2023.md) Q18; [June 2025](../../previous-papers/sessions/june-2025.md) Q62.
+
+### Rows or columns first? Page faults, worked
+
+```c
+int a[8][64];                  // stored row by row
+for (i...) for (j...) a[i][j]  // row order
+for (j...) for (i...) a[i][j]  // column order
+```
+
+Let one page hold 64 integers, so each row fills a page. There are only 2 free frames.
+
+- **Row order:** one fault for each row: **8** faults.
+- **Column order:** each step goes to another page: 8 × 64 = **512** faults.
+
+The same work, 64 times more faults. Go through arrays in the order in which they are stored.
+
+**Fewest frames for a process** is set by the **instruction set**: all pages that one instruction may touch must fit.
+
+**Thrashing** comes when **too many** programs run with too few frames each.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q47; [June 2023](../../previous-papers/sessions/june-2023.md) Q91, Q92, Q93, Q94, Q95; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q82.
+
+### Page tables for very large memories
+
+| Kind | Idea |
+|---|---|
+| Hierarchical | A page table of page tables. Too many levels for 64 bits |
+| Hashed | The page number is hashed to find its entry |
+| Clustered | Each hashed entry covers several pages; good for **sparse** addresses |
+| Inverted | One entry for each real **frame**, for all processes together |
+
+**Worked example.** 32-bit addresses, 4 KB pages, 4-byte entries: 2²⁰ pages, so the table takes **4 MB**.
+
+**Swap time:** = 20 MB at 40 MB/s with 10 ms delay: 510 ms one way, 1020 ms out and in.
+
+**With page faults:** average = (1 − p) × memory time + p × fault time. Example: 100 ns, 10 ms, p = 1 in 10,000: about 1100 ns.
+
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q71, Q77, Q79; [December 2024](../../previous-papers/sessions/december-2024.md) Q47; [June 2025](../../previous-papers/sessions/june-2025.md) Q56, Q62.
+
+### Which page is best to throw out?
+
+| Used lately | Changed | Class |
+|---|---|---|
+| 0 | 0 | Best to remove |
+| 0 | 1 | Must be written to disk first |
+| 1 | 0 | Probably needed soon |
+| 1 | 1 | Worst: needed soon and must be written |
+
+**Demand cleaning:** write a changed page only when it is chosen for removal. **Precleaning:** write changed pages in groups beforehand.
+
+**Internal gap:** = a 37 KB process with 4 KB pages needs 10 pages, so 3 KB is wasted.
+
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q80; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q70; [December 2023](../../previous-papers/sessions/december-2023.md) Q70.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Logical and physical addresses
+
+**Start here.** Each program believes that it owns memory from 0. The *memory management unit* changes each logical address into a physical one while the program runs.
+
+The simplest way uses two registers: if address < **limit**, physical = address + **base**. If not, trap.
+
+### Contiguous allocation
+
+| Fragmentation | Where the waste is | In |
+|---|---|---|
+| Internal | Inside a given block | Fixed partitions, paging |
+| External | Between blocks; enough in total, but in pieces | Variable partitions, segmentation |
+
+| Fit | Choose | Note |
+|---|---|---|
+| First | The first hole that is large enough | Fast |
+| Best | The smallest that is large enough | Leaves tiny holes |
+| Worst | The largest | Usually the poorest |
+
+**Worked example.** Holes 100, 500, 200, 300, 600; requests 212, 417, 112, 426.
+
+- First fit: 212 → 500, 417 → 600, 112 → the 288 left of the 500, 426 → **waits**.
+- Best fit: 212 → 300, 417 → 500, 112 → 200, 426 → 600. **All fit.**
+
+**Compaction** moves processes together. It needs run-time binding. **Swapping** moves whole processes to disk and back.
+
+### Paging
+
+**Start here.** Cut the program into equal *pages* and memory into equal *frames*. Any page can go in any free frame, so there is no external fragmentation. A **page table** remembers where each went.
+
+```mermaid
+flowchart LR
+  A["Logical address: page p, offset d"] --> T{"p in TLB?"}
+  T -->|Yes| F["frame f"]
+  T -->|No| PT[Page table in memory] --> F
+  F --> P["Physical address: f, d"]
+```
+
+**Worked example.** Page size 1 KB, logical address 2,300. Page = 2300 div 1024 = **2**; offset = 2300 − 2048 = **252**. If page 2 is in frame 5: 5 × 1024 + 252 = **5,372**. The offset never changes.
+
+**Sizes.** 32-bit address, 4 KB pages, 4-byte entries: 12 offset bits, 2²⁰ pages, so the table takes **4 MB** for each process.
+
+| Answer to large tables | Idea |
+|---|---|
+| Multilevel | Page the page table: 10 + 10 + 12 bits |
+| Hashed | Hash of the page number |
+| Inverted | One entry per **frame** for the whole system |
+
+**Effective access time** with TLB time t, memory m, hit rate h: h(t + m) + (1 − h)(t + 2m). For t = 20, m = 100, h = 0.8: 96 + 44 = **140 ns**. With k levels a miss costs t + (k + 1)m.
+
+**Best page size** = √(2 × process size × entry size). It balances the table size against internal waste, which is about half a page per process.
+
+### Segmentation
+
+Divide by *meaning*: code, stack, data. A segment has its own length.
+
+| | Paging | Segmentation |
+|---|---|---|
+| Size | Equal | Different |
+| Seen by the programmer | No | Yes |
+| Fragmentation | Internal | External |
+| Table entry | Frame | Base and limit |
+
+*Example.* Segment 2 has base 4300 and limit 400. Address (2, 53) is **4353**. Address (2, 450) is a **trap**. Segments can themselves be paged.
+
+### Demand paging
+
+**Start here.** Load a page only when it is touched. A 1 GB program can then run in 100 MB.
+
+```mermaid
+flowchart TD
+  A[Access a page] --> V{In memory?}
+  V -->|Yes| U[Use it]
+  V -->|No: page fault| O[Trap to the OS]
+  O --> F{Free frame?}
+  F -->|No| R["Choose a victim; write it if dirty"]
+  F -->|Yes| L[Read the page from disk]
+  R --> L
+  L --> T[Update the table, restart the instruction]
+  T --> A
+```
+
+**Time** = (1 − p) × memory + p × fault time. For 200 ns, 8 ms and p = 1/1000: about **8.2 µs**, 40 times slower. So faults must be very rare.
+
+**Copy-on-write:** after fork, both share pages until one writes.
+
+### Page replacement
+
+Reference string 1 2 3 4 1 2 5 1 2 3 4 5:
+
+| Method | Faults, 3 frames | Faults, 4 frames |
+|---|---|---|
+| FIFO | 9 | 10 |
+| LRU | 10 | 8 |
+| Optimal | 7 | 6 |
+
+**Belady's anomaly:** with FIFO, *more* frames gave *more* faults here. LRU and optimal are **stack algorithms** and never do this.
+
+| Method | Removes | Note |
+|---|---|---|
+| FIFO | The oldest | Simple |
+| Optimal | The one not needed for longest | Impossible in practice; a yardstick |
+| LRU | The one not used for longest | Needs hardware help |
+| Second chance (clock) | FIFO, but skips pages with reference bit 1 and clears it | Good approximation of LRU |
+
+**Least possible faults** = number of *different* pages in the string.
+
+### Frames and thrashing
+
+- **Allocation:** equal, or proportional to size. *Example:* 62 frames for processes of 10 and 127 pages: 10/137 × 62 = **4** and 127/137 × 62 = **57**.
+- **Global** replacement may take frames from others; **local** only from itself.
+- **Thrashing:** too many processes, too few frames. All wait for pages, CPU use falls, the OS admits more processes, and it gets worse.
+- **Cures:** the **working set** (pages used in the last Δ references; suspend a process if the sum is above memory), or control the page-fault *frequency*.
+
+*Working set.* For … 2 6 1 5 7 7 7 7 5 1 with Δ = 10 it is {1, 2, 5, 6, 7}, size **5**.
+
+### Memory-mapped files
+
+A file is mapped to a range of addresses. Reading memory then reads the file through page faults. It avoids copying, and two processes can share it. In Java: `FileChannel.map`.
+
+**Kernel memory:** the *buddy system* (sizes are powers of 2) and *slab allocation* (caches of equal objects).
+
+**Expert note.** Loop order matters. For an `int a[128][128]` with rows of one page each and few frames, going row by row gives 128 faults. Going column by column can give 128 × 128 = **16,384**.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. Logical address space of 16 pages of 2 KB. How many bits has an address?
+2. t = 10 ns, m = 80 ns, h = 0.9. Find the effective access time.
+3. Can segmentation without paging have internal fragmentation?
+4. Which algorithm shows Belady's anomaly?
+
+<details>
+<summary>Show answers</summary>
+
+1. **15**. 4 + 11.
+2. **98 ns**. 0.9 × 90 + 0.1 × 170.
+3. **No**; it has external fragmentation.
+4. **FIFO**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Page number bits.* Logical addresses have 20 bits and a page has 2 KB. How many pages can a process have?
+
+- (A) 256
+- (B) 512
+- (C) 2048
+- (D) 1024
+
+<details><summary>Show answer</summary>
+
+**(B)** 512
+
+2 KB = 2¹¹, so 11 bits are the offset. 20 − 11 = 9 bits: 2⁹ = 512 pages.
+
+</details>
+
+**Q2.** *Address translation.* Pages have 1000 bytes. Page 3 is in frame 7. Where is logical address 3250?
+
+- (A) 10250
+- (B) 3725
+- (C) 7250
+- (D) 7325
+
+<details><summary>Show answer</summary>
+
+**(C)** 7250
+
+3250 is page 3, offset 250. Frame 7 starts at 7000.
+
+</details>
+
+**Q3.** *FIFO faults.* References 2, 5, 1, 2, 4, 5, 2 with 3 empty frames and FIFO. How many page faults?
+
+- (A) 4
+- (B) 5
+- (C) 7
+- (D) 6
+
+<details><summary>Show answer</summary>
+
+**(B)** 5
+
+2, 5, 1 fault. 2 hits. 4 replaces 2. 5 hits. 2 faults again: 5 faults.
+
+</details>
+
+**Q4.** *TLB time.* TLB search takes 10 ns, memory 100 ns, hit rate 90%, one-level page table. What is the average access time?
+
+- (A) 111 ns
+- (B) 110 ns
+- (C) 210 ns
+- (D) 120 ns
+
+<details><summary>Show answer</summary>
+
+**(D)** 120 ns
+
+Hit: 10 + 100 = 110. Miss: 10 + 200 = 210. 0.9 × 110 + 0.1 × 210 = 120.
+
+</details>
+
+**Q5.** *Best fit.* Free holes in order: 300, 120, 500, 200 KB. Which hole does best fit give to a 180 KB process?
+
+- (A) 200 KB
+- (B) 120 KB
+- (C) 300 KB
+- (D) 500 KB
+
+<details><summary>Show answer</summary>
+
+**(A)** 200 KB
+
+Best fit takes the smallest hole that is large enough. First fit would take 300 and worst fit 500.
+
+</details>
+
+**Q6.** *Paging and segmentation.* Which statements are true?
+
+- **A.** Paging has no external gaps
+- **B.** Paging has no internal gaps
+- **C.** Segments can have different sizes
+- **D.** Segmentation can have external gaps
+
+Options:
+
+- (A) A, C and D only
+- (B) B, C and D only
+- (C) A only
+- (D) A, B and C only
+
+<details><summary>Show answer</summary>
+
+**(A)** A, C and D only
+
+The last page of a process is usually not full, so paging wastes a little space inside.
+
+</details>
+
+**Q7.** *Page replacement.* Match each method with its rule for the page to remove.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | FIFO | **I** | The one that came in first |
+| **B** | LRU | **II** | The oldest one whose reference bit is 0 |
+| **C** | Optimal | **III** | The one that will not be needed for the longest time |
+| **D** | Second chance | **IV** | The one not used for the longest time |
+
+Options:
+
+- (A) A-II, B-IV, C-III, D-I
+- (B) A-I, B-IV, C-III, D-II
+- (C) A-III, B-IV, C-I, D-II
+- (D) A-I, B-II, C-IV, D-III
+
+<details><summary>Show answer</summary>
+
+**(B)** A-I, B-IV, C-III, D-II
+
+Optimal needs to know the future, so it is used only for comparison.
+
+</details>
+
+**Q8.** *Thrashing.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** When a system is thrashing, starting more processes raises CPU use.
+- **Reason R:** With more processes, each one has fewer frames and waits longer for pages.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(D)** A is false, but R is true
+
+CPU use falls further. The cure is to run fewer processes or add memory.
+
+</details>
+
+**Q9.** *Allocation of frames.* 60 frames are shared in proportion to size by two processes of 30 and 90 pages. They receive
+
+- (A) 30 and 30 frames
+- (B) 20 and 40 frames
+- (C) 15 and 45 frames
+- (D) 30 and 90 frames
+
+<details><summary>Show answer</summary>
+
+**(C)** The total size is 120 pages. 30/120 × 60 = 15 and 90/120 × 60 = 45.
+
+</details>
+
+## Past papers
+
+34 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2026](../../previous-papers/sessions/june-2026.md) | 94 |
+| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 82 |
+| [June 2025](../../previous-papers/sessions/june-2025.md) | 56, 62 |
+| [December 2024](../../previous-papers/sessions/december-2024.md) | 47 |
+| [December 2023](../../previous-papers/sessions/december-2023.md) | 14, 18, 70 |
+| [June 2023](../../previous-papers/sessions/june-2023.md) | 13, 26, 38, 91, 92, 93, 94, 95 |
+| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 43 |
+| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 19, 53, 70, 86 |
+| [September 2022](../../previous-papers/sessions/september-2022.md) | 63 |
+| [November 2021](../../previous-papers/sessions/november-2021.md) | 71, 76, 77, 78, 79, 80 |
+| [November 2020](../../previous-papers/sessions/november-2020.md) | 15, 18 |
+| [December 2019](../../previous-papers/sessions/december-2019.md) | 27 |
+| [June 2019](../../previous-papers/sessions/june-2019.md) | 44, 47 |
+| [December 2018](../../previous-papers/sessions/december-2018.md) | 72 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q37: TLB 30 ns, memory 90 ns, hit ratio 70%.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q49: 64 pages and 32 frames of 512 bytes.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q56: Statements about fragmentation.
+- Q57: What must a page table entry contain?
+- Q58: LRU, 3 frames: 1, 2, 3, 2, 4, 2, 5, 2, 3, 4.

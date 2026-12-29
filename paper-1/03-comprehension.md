@@ -1,8 +1,19 @@
-# Paper 1, Unit 3: Comprehension
+# Unit 3: Comprehension
 
-[Back to index](../README.md)
+[Paper 1](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions |
+|---|---|
+| [1. How to read a passage](unit-03/01-reading-method.md) | 5 |
+| [2. Solved passages, from easy to hard](unit-03/02-solved-passages.md) | 5 |
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] Read a passage and answer questions from it
 - [ ] Find the main idea, stated facts, inferences, tone and word meanings
@@ -11,18 +22,13 @@ The official unit is short: a passage is given and questions are asked from it. 
 
 Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. It says that five questions are set from each unit.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [How to read a passage](unit-03/01-reading-method.md)
-- [Solved passages, from easy to hard](unit-03/02-solved-passages.md)
-
-### 2.1 What is being tested
+#### What is being tested
 
 You are tested on **what the passage says or supports**, not on what you know or believe. A true statement that is not in the passage is a wrong answer.
 
-### 2.2 Question types
+#### Question types
 
 | Type | Wording | What to do |
 |---|---|---|
@@ -35,7 +41,7 @@ You are tested on **what the passage says or supports**, not on what you know or
 | Negative | "Which is NOT stated" | Tick the three that are stated |
 | Title | "The best title is" | Neither too narrow nor too broad |
 
-### 2.3 A six-minute method
+#### A six-minute method
 
 1. **Look at the questions first** (30 seconds). Do not read the options yet.
 2. **Read the passage once at a steady pace** (2 minutes). After each paragraph, say its point in five words.
@@ -43,7 +49,7 @@ You are tested on **what the passage says or supports**, not on what you know or
 4. **Return to the lines** for each question.
 5. **Eliminate**, then choose.
 
-### 2.4 Signal words
+#### Signal words
 
 | Function | Words |
 |---|---|
@@ -54,13 +60,13 @@ You are tested on **what the passage says or supports**, not on what you know or
 | Example | for instance, such as |
 | Emphasis | indeed, above all |
 
-### 2.5 Fact, inference, assumption
+#### Fact, inference, assumption
 
 - **Fact:** directly stated. "Sales fell by 10%."
 - **Inference:** follows from the text. "Fewer or cheaper items were sold."
 - **Assumption:** unstated belief that the author needs. "Sales are a fair sign of popularity."
 
-### 2.6 Tone words
+#### Tone words
 
 | Word | Meaning |
 |---|---|
@@ -73,7 +79,7 @@ You are tested on **what the passage says or supports**, not on what you know or
 | Satirical | Uses humour to criticise |
 | Ambivalent | Has mixed feelings |
 
-### 2.7 How wrong options are made
+#### How wrong options are made
 
 1. **Too extreme:** the text says "may", the option says "always".
 2. **Too narrow:** true for one paragraph only.
@@ -82,18 +88,18 @@ You are tested on **what the passage says or supports**, not on what you know or
 5. **Outside knowledge:** true in the world, absent from the passage.
 6. **Borrowed words:** repeats words of the passage but changes the meaning.
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | Main idea | Supporting detail |
 |---|---|
 | Covers the entire passage | Explains one part |
 | Can be the title | Usually an example, number or reason |
 
-## 4. Useful rule
+### Useful rule
 
 There is no formula in this unit. Use this test for an inference: *if the passage is true, must this option be true (or be very strongly supported)?* If not, reject it.
 
-## 5. Worked passage
+### Worked passage
 
 > Public libraries were once judged by the number of books on their shelves. That measure is now incomplete. Many visitors come to use computers, attend language classes or simply work in a quiet space. Some critics conclude that libraries have abandoned reading. The evidence is less dramatic: in several towns, book loans rose after such services were introduced, perhaps because new visitors discovered the collection. A library that opens its doors for one purpose may end up serving another.
 
@@ -109,7 +115,7 @@ There is no formula in this unit. Use this test for an inference: *if the passag
 
 **Example 6, trap.** "New services caused loans to rise in all towns." Wrong twice: "several" became "all", and "perhaps" became certainty.
 
-## 6. Common traps
+### Common traps
 
 - Answering from personal opinion.
 - Choosing an option only because it repeats the passage's words.
@@ -117,11 +123,11 @@ There is no formula in this unit. Use this test for an inference: *if the passag
 - Treating the critic's view as the author's view.
 - Reading the passage four times. Read once well, then return only to the needed lines.
 
-## 7. Memory aid
+### Memory aid
 
 Before marking, ask: **"Which line proves it?"** If you cannot point to a line, reconsider.
 
-## 8. Quick revision
+### Quick revision
 
 - Stay within the passage.
 - Contrast words often introduce the main point.
@@ -131,9 +137,9 @@ Before marking, ask: **"Which line proves it?"** If you cannot point to a line, 
 - **Daily practice:** one 300-word editorial, a one-sentence summary and three self-made questions.
 - These are easy marks. Practise until you need about 6 to 8 minutes for a passage with 5 questions.
 
-## 9. Practice MCQs
+## Unit test
 
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** **Passage A (Q1 to Q6).** "Cities often respond to traffic by widening roads. For a few months, the journey becomes quicker. Then drivers who had avoided the road return, others move farther from work, and the road fills again. Engineers call this induced demand. It does not mean that no road should ever be built; a village without a road gains greatly from its first one. It means that in a crowded city, extra lanes rarely provide lasting relief by themselves. Cities that combined better buses with parking charges have usually had more durable results, though such measures are seldom popular at the start."<br>
 The passage is mainly about
@@ -314,7 +320,7 @@ The project's first judgement was incomplete because it ignored
 - (C) A result
 - (D) An example
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

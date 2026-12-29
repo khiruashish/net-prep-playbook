@@ -1,0 +1,299 @@
+# Multi-agent systems
+
+[Unit 10: Artificial Intelligence](../10-artificial-intelligence.md)
+
+*Several agents that talk, bargain and cooperate*
+
+**Exam weight:** 2 questions in 2 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+A **multi-agent system** has several agents that each decide for themselves and work, or compete, in one place. Examples: delivery robots in a warehouse, or buyers and sellers in an online auction.
+
+**An intelligent agent is:** **autonomous** (acts by itself), **reactive** (answers changes), **proactive** (follows goals) and **social** (talks to others).
+
+**Why several?** The work is spread out, faster, and continues if one fails.
+
+**Talking:** agents use a common language. **KQML** and **FIPA-ACL** have message types such as inform, request, propose, accept, refuse. An **ontology** gives shared meaning to the words, so both mean the same by "price".
+
+**Working together:**
+
+- **Contract net:** a manager announces a task, agents make offers, the best gets the work. Like calling for quotations.
+- **Blackboard:** everyone writes and reads on one shared board.
+- **Voting** and **coalitions.**
+
+**Bargaining and competing:**
+
+- **Auctions:** **English** (price rises), **Dutch** (price falls), **first-price sealed**, **Vickrey** (highest wins but pays the second price, so telling the truth is best).
+- **Nash equilibrium:** nobody gains by changing alone.
+
+**Worked example.** Vickrey auction with bids 100, 90, 70: the first bidder wins and pays 90.
+
+**Worked example.** Prisoner's dilemma: both staying silent is better together, but each gains by confessing whatever the other does. So both confess, and that is the Nash equilibrium.
+
+**Agent designs:** **deliberative** (thinks with a model), **reactive** (simple rules, no model), **hybrid**. **BDI** means beliefs (what I know), desires (what I want), intentions (what I decided to do).
+
+**Semantic web:** web data with meaning for machines, using RDF and OWL.
+
+**Exam tip.** Agents differ from objects: an object does what it is told; an agent may refuse.
+
+**Quick check.** In BDI, "I have decided to take the 5 pm bus" is which part?
+
+<details>
+<summary>Show the answer</summary>
+
+Intention.
+
+</details>
+
+### Agents, objects and expert systems
+
+| | Object | Expert system | Agent |
+|---|---|---|---|
+| Acts by itself | No | No, it waits for questions | Yes |
+| May refuse | No | | Yes |
+| Senses surroundings | No | Usually through a person | Yes |
+| Works with others | By calls | Rarely | By messages |
+
+A saying: "Objects do it for free; agents do it because they want to."
+
+### Generic structure of a multi-agent system
+
+Agents, a shared environment, links between them, and rules of the society.
+
+| Structure | Idea |
+|---|---|
+| Hierarchy | A boss gives work |
+| Flat | All equal |
+| Team | One shared goal |
+| Market | Buyers and sellers |
+| Federation | Groups with a spokesman (facilitator) |
+
+**FIPA platform:** a **directory facilitator** (yellow pages: who offers what), an **agent management system** (white pages: who exists) and a **message transport**.
+
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q37.
+
+### Agent communication
+
+```text
+(inform
+   :sender    weather-agent
+   :receiver  travel-agent
+   :language  Prolog
+   :ontology  weather
+   :content   "rain(bengaluru, tomorrow)")
+```
+
+The first word is the **performative**: what kind of act it is. **KQML** came first; **FIPA-ACL** has a clearer meaning. **KIF** is a language for the content.
+
+### Contract net, worked
+
+```mermaid
+sequenceDiagram
+  Manager->>Agents: Deliver this parcel. Who can?
+  Agent A->>Manager: 20 minutes
+  Agent B->>Manager: 12 minutes
+  Manager->>Agent B: You do it
+  Agent B->>Manager: Done
+```
+
+### Semantic web and sharing knowledge
+
+The web is written for people. The **semantic web** adds meaning for machines, in layers: URI → XML → **RDF** (subject, predicate, object) → RDFS → **OWL** → logic → trust. **SPARQL** asks questions.
+
+**Worked example.** RDF triple: (Asha, teaches, Mathematics). With the rule "whoever teaches is a teacher", a machine finds that Asha is a teacher.
+
+An **ontology** lets two agents agree: does "price" include tax?
+
+### Agent development tools
+
+**JADE** (Java, follows FIPA; the best known), **Jason** (BDI agents in AgentSpeak), **JACK**, **NetLogo** (simulations for learning), **Mesa** (Python). A tool gives message passing, a life cycle for agents and debugging.
+
+### Bargaining and game theory, worked
+
+| | B silent | B confesses |
+|---|---|---|
+| **A silent** | −1, −1 | −10, 0 |
+| **A confesses** | 0, −10 | −5, −5 |
+
+Whatever B does, A gains by confessing (0 > −1 and −5 > −10). The same is true for B. So (confess, confess) is the **Nash equilibrium**, although both silent would be better for both. An outcome is **Pareto optimal** if nobody can gain without someone losing.
+
+### Agents in a multi-agent system, in exam words
+
+They **are** autonomous, act on their own, and interact with each other and the environment. They **need not** be identical or share one goal, and are **not** controlled by one central boss.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q125.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Multi-agent systems
+
+**Agent properties** (Wooldridge and Jennings): **autonomy, reactivity, pro-activeness, social ability**.
+
+| | Object | Agent | Expert system |
+|---|---|---|---|
+| Control | Must run when called | Decides itself: may refuse | Answers when asked |
+| Environment | – | Senses and acts | Usually only the user |
+| Social | Method calls | Messages, negotiation | No |
+
+*"Objects do it for free; agents do it because they want to."*
+
+**Architectures:** deliberative (plans with symbols), reactive (Brooks's subsumption), hybrid, **BDI**: *beliefs* (what I know), *desires* (what I would like), *intentions* (what I have decided).
+
+**Why many agents?** The knowledge or control is spread out, the work is parallel, failures can be tolerated.
+
+**Cooperation: contract net.** Announce a task → bids → award → result. It is like a tender. Others: auction (*Vickrey*: the highest bidder pays the second price), voting, negotiation, blackboard.
+
+#### Communication
+
+Messages are **speech acts**: inform, request, promise.
+
+| Language | Verbs |
+|---|---|
+| **KQML** | ask-one, tell, achieve |
+| **FIPA-ACL** | inform, request, cfp, propose: 22 acts |
+
+KIF is a language for the *content*. Both sides must share an **ontology**, or "price" may include tax for one and not for the other.
+
+**Semantic web:** pages with meaning for machines.
+
+| Layer, bottom to top | Job |
+|---|---|
+| URI, Unicode | Names |
+| XML | Syntax |
+| **RDF** | Triples: subject, predicate, object |
+| RDF Schema, **OWL** | Classes and relations |
+| SPARQL | Queries |
+| Logic, proof, trust | Reasoning |
+
+**Tools:** JADE (Java, follows FIPA), JACK, Jason, NetLogo, Repast.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. Which acts does the contract net begin and end with?
+2. What does BDI stand for?
+
+<details>
+<summary>Show answers</summary>
+
+1. Task **announcement**; **result** (after the award).
+2. **Belief, desire, intention**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Agents.* Which are typical of an agent?
+
+- **A.** It acts by itself
+- **B.** It reacts to its surroundings
+- **C.** It must have a body
+- **D.** It can talk to other agents
+
+Options:
+
+- (A) All of them
+- (B) A, B and D only
+- (C) B only
+- (D) B and D only
+
+<details><summary>Show answer</summary>
+
+**(B)** A, B and D only
+
+Many agents are only programs.
+
+</details>
+
+**Q2.** *Object or agent?.* What is the main difference between an object and an agent?
+
+- (A) An agent decides itself whether to do what it is asked
+- (B) An agent never sends messages
+- (C) An object can hold data and an agent cannot
+- (D) There is no difference
+
+<details><summary>Show answer</summary>
+
+**(A)** An agent decides itself whether to do what it is asked
+
+"Objects do it for free; agents do it because they want to" is a well-known saying.
+
+</details>
+
+**Q3.** *Contract net.* Put the steps of the contract net in order.
+
+- **A.** The manager chooses one offer
+- **B.** The chosen agent works and reports
+- **C.** Agents make offers
+- **D.** The manager announces a task
+
+Options:
+
+- (A) A, D, C, B
+- (B) D, A, B, C
+- (C) D, C, A, B
+- (D) B, D, A, C
+
+<details><summary>Show answer</summary>
+
+**(C)** D, C, A, B
+
+It works like a call for tenders.
+
+</details>
+
+**Q4.** *Knowledge sharing.* Match each word with its meaning.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Ontology | **I** | Shared meaning of terms |
+| **B** | KQML | **II** | Brings agents together |
+| **C** | RDF | **III** | Language for messages between agents |
+| **D** | Broker | **IV** | Facts as subject, predicate and object |
+
+Options:
+
+- (A) A-III, B-I, C-IV, D-II
+- (B) A-I, B-III, C-IV, D-II
+- (C) A-II, B-III, C-I, D-IV
+- (D) A-I, B-II, C-III, D-IV
+
+<details><summary>Show answer</summary>
+
+**(B)** A-I, B-III, C-IV, D-II
+
+FIPA ACL is another language for messages.
+
+</details>
+
+**Q5.** *Agent communication.* In an agent communication language, the performative of a message states
+
+- (A) The meaning of the terms used
+- (B) The network address of the receiver
+- (C) The size of the message
+- (D) The purpose of the message, such as ask or tell
+
+<details><summary>Show answer</summary>
+
+**(D)** The meaning of the terms comes from the shared ontology.
+
+</details>
+
+## Past papers
+
+2 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 125 |
+| [December 2023](../../previous-papers/sessions/december-2023.md) | 37 |

@@ -1,10 +1,12 @@
 # Teaching methods and support systems
 
-[Back to Unit 1](../01-teaching-aptitude.md)
+[Unit 1: Teaching Aptitude](../01-teaching-aptitude.md)
 
 **Syllabus covered:** methods of teaching in higher learning; teacher-centred and learner-centred; offline and online (SWAYAM, SWAYAM Prabha, MOOCs); teaching support system: traditional, modern and ICT-based.
 
-## Choosing a method
+## Learn
+
+### Choosing a method
 
 **Start here.** A method is a road. The *objective* is the town. First decide where you want to go.
 
@@ -29,7 +31,7 @@ flowchart TD
 | Small | Group discussion, tutorial, seminar, simulation, brainstorming |
 | Individual | Assignment, case study, programmed instruction, computer-aided, tutorial for one |
 
-## The methods
+### The methods
 
 | Method | Key point | Name |
 |---|---|---|
@@ -66,7 +68,7 @@ Principles: small steps, active answer, immediate feedback, own speed, testing. 
 
 *Inductive* teaching goes from examples to the rule; *deductive* from the rule to examples.
 
-## Online teaching
+### Online teaching
 
 | | Synchronous | Asynchronous |
 |---|---|---|
@@ -76,7 +78,7 @@ Principles: small steps, active answer, immediate feedback, own speed, testing. 
 
 **Blended learning** plans both, face to face and online.
 
-### MOOCs and SWAYAM
+#### MOOCs and SWAYAM
 
 A **MOOC** is Massive, Open, Online, a Course.
 
@@ -99,7 +101,7 @@ Learning is free; there is a fee for the certificate examination. Credits can be
 
 **SWAYAM Prabha** is a group of educational **television** channels by satellite (DTH). It works **without internet**. **NPTEL** offers engineering and science. More in [Unit 8](../08-ict.md).
 
-## Support systems
+### Support systems
 
 | Kind | Examples |
 |---|---|
@@ -123,7 +125,11 @@ flowchart BT
 
 **A good aid** serves the objective, can be seen by all, is simple, and appears only when needed. The best aid is the *real thing*, if it is safe and possible.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. A teacher wants to change attitudes to elderly people. Which method fits best?
 2. Who is linked with branching programmes?
@@ -137,5 +143,105 @@ flowchart BT
 2. **Crowder**.
 3. **SWAYAM Prabha**.
 4. **Small group**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Methods.* Match each method with its strength.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Lecture | **I** | Personal help in a small group |
+| **B** | Project | **II** | Solving a real task over several weeks |
+| **C** | Role play | **III** | Much content for many students in a short time |
+| **D** | Tutorial | **IV** | Practising feelings and social situations |
+
+Options:
+
+- (A) A-I, B-III, C-IV, D-II
+- (B) A-II, B-IV, C-III, D-I
+- (C) A-III, B-II, C-IV, D-I
+- (D) A-IV, B-III, C-II, D-I
+
+<details><summary>Show answer</summary>
+
+**(C)** A-III, B-II, C-IV, D-I
+
+The best method depends on the aim, the learners and the time.
+
+</details>
+
+**Q2.** *Learner-centred.* Which one is mainly **teacher**-centred?
+
+- (A) Demonstration
+- (B) Project work
+- (C) Brainstorming
+- (D) Problem solving in groups
+
+<details><summary>Show answer</summary>
+
+**(A)** Demonstration
+
+In a demonstration the teacher acts and the students watch.
+
+</details>
+
+**Q3.** *Online learning.* Which are true?
+
+- **A.** SWAYAM offers MOOCs
+- **B.** SWAYAM PRABHA uses TV channels by satellite
+- **C.** A MOOC can be joined only by students of one college
+- **D.** In blended learning, classroom and online work are combined
+
+Options:
+
+- (A) A only
+- (B) All of them
+- (C) A and D only
+- (D) A, B and D only
+
+<details><summary>Show answer</summary>
+
+**(D)** A, B and D only
+
+The first O in MOOC stands for **open**.
+
+</details>
+
+**Q4.** *Teaching aids.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** A good teaching aid saves time and makes an idea clear.
+- **Reason R:** The more teaching aids are used in one lesson, the more students always learn.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(C)** A is true, but R is false
+
+Too many aids distract. An aid must fit the aim of the lesson.
+
+</details>
+
+**Q5.** *Support systems.* Which of these is a **non-ICT**, traditional support system?
+
+- (A) Podcast
+- (B) Chalkboard
+- (C) Smart board
+- (D) Learning management system
+
+<details><summary>Show answer</summary>
+
+**(B)** Chalkboard
+
+Models, charts and textbooks are further examples.
 
 </details>

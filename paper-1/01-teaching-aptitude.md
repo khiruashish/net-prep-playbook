@@ -1,8 +1,21 @@
-# Paper 1, Unit 1: Teaching Aptitude
+# Unit 1: Teaching Aptitude
 
-[Back to index](../README.md)
+[Paper 1](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions |
+|---|---|
+| [1. Teaching: concept, objectives and levels](unit-01/01-teaching-levels-and-objectives.md) | 5 |
+| [2. Learners and the factors that affect teaching](unit-01/02-learners-and-factors.md) | 4 |
+| [3. Teaching methods and support systems](unit-01/03-methods-and-support-systems.md) | 5 |
+| [4. Evaluation systems](unit-01/04-evaluation-systems.md) | 5 |
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] Teaching: concept, objectives, levels (memory, understanding, reflective), characteristics, basic requirements
 - [ ] Learner's characteristics: adolescent and adult learners (academic, social, emotional, cognitive), individual differences
@@ -13,16 +26,9 @@
 
 Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. It says that five questions are set from each unit.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [Teaching: concept, objectives and levels](unit-01/01-teaching-levels-and-objectives.md)
-- [Learners and the factors that affect teaching](unit-01/02-learners-and-factors.md)
-- [Teaching methods and support systems](unit-01/03-methods-and-support-systems.md)
-- [Evaluation systems](unit-01/04-evaluation-systems.md)
-
-### 2.1 What teaching is
+#### What teaching is
 
 Teaching is a planned interaction in which a teacher arranges experiences so that a learner changes in knowledge, skill or attitude. The aim is **learning**, not merely "covering the syllabus". If nobody learned, information was delivered but teaching did not succeed.
 
@@ -46,7 +52,7 @@ On a scale from least to most freedom for the learner: indoctrination, condition
 
 **Basic requirements:** a teacher, a learner, a subject and aims, plus a suitable environment. John Adams called education a **bipolar** process (teacher and learner). John Dewey called it **tripolar** (teacher, learner and society/curriculum).
 
-### 2.2 Phases of teaching (Philip Jackson)
+#### Phases of teaching (Philip Jackson)
 
 | Phase | When | What the teacher does |
 |---|---|---|
@@ -54,7 +60,7 @@ On a scale from least to most freedom for the learner: indoctrination, condition
 | Interactive | During class | Present, question, diagnose, reinforce, manage |
 | Post-active | After class | Evaluate, reflect, change the plan |
 
-### 2.3 Objectives and Bloom's taxonomy
+#### Objectives and Bloom's taxonomy
 
 An **aim** is broad and long term. An **objective** is specific and observable: "The student will be able to normalise a table to 3NF."
 
@@ -74,7 +80,7 @@ The revised version changed nouns to verbs and moved the top two: **Create** is 
 **Affective domain (Krathwohl):** Receiving, Responding, Valuing, Organisation, Characterisation.
 **Psychomotor domain (Dave):** Imitation, Manipulation, Precision, Articulation, Naturalisation.
 
-### 2.4 Levels of teaching
+#### Levels of teaching
 
 | Point | Memory level | Understanding level | Reflective level |
 |---|---|---|---|
@@ -88,7 +94,7 @@ The revised version changed nouns to verbs and moved the top two: **Create** is 
 
 Example, using sorting algorithms: recite the steps (memory), explain why quicksort averages O(n log n) (understanding), choose and defend a sort for an unfamiliar problem (reflective).
 
-### 2.5 Learner characteristics
+#### Learner characteristics
 
 | Aspect | Adolescent learner | Adult learner |
 |---|---|---|
@@ -112,7 +118,7 @@ Example, using sorting algorithms: recite the steps (memory), explain why quicks
 
 **Individual differences** exist in ability, prior knowledge, interest, pace, language, culture and disability. Respond with differentiated tasks, varied media, remedial teaching for those behind and enrichment for those ahead.
 
-### 2.6 Factors affecting teaching
+#### Factors affecting teaching
 
 | Factor | Examples |
 |---|---|
@@ -125,7 +131,7 @@ Example, using sorting algorithms: recite the steps (memory), explain why quicks
 
 Among the learner factors, **prior knowledge** is particularly important: new ideas are built on it.
 
-### 2.7 Methods
+#### Methods
 
 | Teacher-centred | Learner-centred |
 |---|---|
@@ -147,7 +153,7 @@ Methods worth knowing:
 
 **Maxims of teaching:** known to unknown, simple to complex, concrete to abstract, particular to general, whole to part, empirical to rational, psychological to logical.
 
-### 2.8 Online learning in India
+#### Online learning in India
 
 | Initiative | What it is |
 |---|---|
@@ -162,7 +168,7 @@ Methods worth knowing:
 
 **cMOOC** emphasises connections among learners; **xMOOC** follows a structured course with videos and quizzes.
 
-### 2.9 Teaching support system
+#### Teaching support system
 
 - **Traditional:** chalkboard, textbook, charts, models, specimens.
 - **Modern:** projector, film, television, recorder.
@@ -172,7 +178,7 @@ Methods worth knowing:
 
 Projected aids: slides, film. Non-projected: chart, model, chalkboard. Audio: radio. Visual: poster. Audio-visual: television.
 
-### 2.10 Evaluation
+#### Evaluation
 
 - **Measurement** assigns a number ("62 marks").
 - **Assessment** gathers information about learning.
@@ -217,7 +223,7 @@ flowchart LR
   E --> O
 ```
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | Teacher-centred | Learner-centred |
 |---|---|
@@ -225,14 +231,14 @@ flowchart LR
 | Product (marks) | Process (thinking) |
 | Behaviourist roots | Constructivist roots |
 
-## 4. Formulas
+### Formulas
 
 - **SGPA** = Σ(credit × grade point) / Σ(credits), for one semester.
 - **CGPA** = Σ(semester credits × SGPA) / Σ(semester credits), across semesters.
 - **Difficulty index** = correct responses / total responses. A *higher* value means an *easier* item.
 - **Discrimination index** = (correct in upper group − correct in lower group) / size of one group. Positive is good.
 
-## 5. Solved examples
+### Solved examples
 
 **Example 1 (SGPA).** Courses: 4 credits with A (8), 3 credits with O (10), 3 credits with B (6).
 Sum = 4×8 + 3×10 + 3×6 = 32 + 30 + 18 = 80. Credits = 10. **SGPA = 8.0**.
@@ -246,7 +252,7 @@ Sum = 4×8 + 3×10 + 3×6 = 32 + 30 + 18 = 80. Credits = 10. **SGPA = 8.0**.
 
 **Example 5 (Classify).** "Design an app that reduces food waste" is **Create**. "Compare two apps" is **Analyse**. "Argue which app is better using criteria" is **Evaluate**.
 
-## 6. Common traps
+### Common traps
 
 - Formative vs summative depends on **purpose**, not on the format. A quiz can be either.
 - The highest original Bloom level is Evaluation; the highest revised level is Create.
@@ -255,12 +261,12 @@ Sum = 4×8 + 3×10 + 3×6 = 32 + 30 + 18 = 80. Credits = 10. **SGPA = 8.0**.
 - "Best teacher" questions: choose the option that promotes thinking, participation or student understanding, not control or popularity.
 - Extreme options ("always", "only", "never") are often wrong, but read them; do not reject them blindly.
 
-## 7. Memory aids
+### Memory aids
 
 - Levels: **M-U-R** with **H-M-H** (Memory Herbart, Understanding Morrison, Reflective Hunt).
 - Revised Bloom: **R**eally **U**seful **A**pproach **A**lways **E**ncourages **C**reation.
 
-## 8. Quick revision
+### Quick revision
 
 - Teacher is the independent variable, student the dependent variable.
 - Phases: pre-active, interactive, post-active.
@@ -272,9 +278,9 @@ Sum = 4×8 + 3×10 + 3×6 = 32 + 30 + 18 = 80. Credits = 10. **SGPA = 8.0**.
 - Validity is accuracy of purpose; reliability is consistency.
 - SGPA and CGPA are credit-weighted averages.
 
-## 9. Practice MCQs
+## Unit test
 
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** In a study of teaching, which one is usually treated as the dependent variable?
 
@@ -464,7 +470,7 @@ III. Programmed instruction allows self-pacing.
 - (C) A is true, but R is false
 - (D) A is false, but R is true
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

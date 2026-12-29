@@ -1,8 +1,21 @@
-# Paper 1, Unit 5: Mathematical Reasoning and Aptitude
+# Unit 5: Mathematical Reasoning and Aptitude
 
-[Back to index](../README.md)
+[Paper 1](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions |
+|---|---|
+| [1. Reasoning, series, codes and relationships](unit-05/01-reasoning-series-codes.md) | 5 |
+| [2. Fractions, ratio, percentage, profit, interest and averages](unit-05/02-ratio-percentage-money.md) | 5 |
+| [3. Time, distance and work](unit-05/03-time-distance-work.md) | 5 |
+| [4. Math tricks: squares](unit-05/04-squares.md) | 4 |
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] Types of reasoning
 - [ ] Number series, letter series, codes and relationships
@@ -11,23 +24,16 @@
 
 Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. It says that five questions are set from each unit.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [Reasoning, series and codes](unit-05/01-reasoning-series-codes.md)
-- [Ratio, percentage and money](unit-05/02-ratio-percentage-money.md)
-- [Time, distance and work](unit-05/03-time-distance-work.md)
-- [Math tricks: squares](unit-05/04-squares.md)
-
-### 2.1 Types of reasoning
+#### Types of reasoning
 
 - **Deductive:** from a general rule to a certain conclusion.
 - **Inductive:** from cases to a probable general rule.
 - **Abductive:** from an observation to the best explanation ("The road is wet; probably it rained").
 - **Analogical:** from similarity.
 
-### 2.2 Number series
+#### Number series
 
 Check in this order:
 
@@ -39,7 +45,7 @@ Check in this order:
 6. **Two mixed series** in alternate places.
 7. **Sum of previous terms** (Fibonacci).
 
-### 2.3 Letter series
+#### Letter series
 
 | A | B | C | D | E | F | G | H | I | J | K | L | M |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -51,29 +57,29 @@ Check in this order:
 
 Remember **EJOTY** = 5, 10, 15, 20, 25. The reverse of a letter has position **27 − position** (A and Z, B and Y).
 
-### 2.4 Codes
+#### Codes
 
 Common rules: shift every letter by k, shift by increasing amounts, reverse the word, use opposite letters, or use position sums. Always test a guessed rule on **all** letters.
 
-### 2.5 Blood relations and directions
+#### Blood relations and directions
 
 - Draw a small family tree. Put generations on different rows. "Only son of my grandfather" (paternal) is the father.
 - **Never assume gender from a name.** Use only what is stated.
 - For directions, draw a sketch. Right of north is east. Use Pythagoras for the shortest distance.
 - Morning sun is in the east, so shadows fall west; in the evening shadows fall east.
 
-### 2.6 Percentages and ratios
+#### Percentages and ratios
 
 - x% means x/100. 12.5% = 1/8, 16⅔% = 1/6, 33⅓% = 1/3.
 - **x% of y = y% of x.** So 18% of 50 = 50% of 18 = 9.
 - Successive changes *multiply*. +20% then −20% is 1.2 × 0.8 = 0.96, a 4% loss.
 - To combine A : B = 2 : 3 and B : C = 4 : 5, make B equal: 8 : 12 : 15.
 
-### 2.7 Averages and mixtures
+#### Averages and mixtures
 
 Total = average × number. When a person joins or leaves, work with **totals**.
 
-### 2.8 Time, speed, distance and work
+#### Time, speed, distance and work
 
 - km/h to m/s: multiply by **5/18**. m/s to km/h: multiply by **18/5**.
 - Same distance at two speeds: average is the **harmonic mean**, 2ab/(a + b).
@@ -81,7 +87,7 @@ Total = average × number. When a person joins or leaves, work with **totals**.
 - Opposite directions: add speeds. Same direction: subtract.
 - If A finishes a work in a days, A does 1/a per day. Add rates, not days.
 
-### 2.9 Squares of two-digit numbers
+#### Squares of two-digit numbers
 
 Pick a round base close to the number, and let d be the gap.
 
@@ -95,7 +101,7 @@ Pick a round base close to the number, and let d be the gap.
 
 Full method, tables and practice: [Math tricks: squares](unit-05/04-squares.md).
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | Simple interest | Compound interest | True discount | Banker's discount |
 |---|---|---|---|
@@ -103,7 +109,7 @@ Full method, tables and practice: [Math tricks: squares](unit-05/04-squares.md).
 
 Banker's discount is always greater than true discount (for a positive rate and time).
 
-## 4. Formulas
+### Formulas
 
 | Topic | Formula | Symbols |
 |---|---|---|
@@ -123,7 +129,7 @@ Banker's discount is always greater than true discount (for a positive rate and 
 | Sum of first n odd numbers | n² | |
 | AP nth term | a + (n − 1)d | |
 
-## 5. Solved examples
+### Solved examples
 
 **1. Series:** 3, 8, 15, 24, 35, ? Differences 5, 7, 9, 11, next 13. **48**. (Also n² − 1.)
 
@@ -151,7 +157,7 @@ Banker's discount is always greater than true discount (for a positive rate and 
 
 **13. Relation:** "She is the daughter of my grandfather's only child." The only child is my parent, so she is my **sister**.
 
-## 6. Common traps
+### Common traps
 
 - Averaging two speeds directly.
 - Taking discount on cost price rather than marked price.
@@ -160,12 +166,12 @@ Banker's discount is always greater than true discount (for a positive rate and 
 - Mixing metres with km/h.
 - Writing d² as one digit in the base 50 or 100 method. 52² is 27, **04** = 2704, not 274.
 
-## 7. Memory aids
+### Memory aids
 
 - EJOTY for letter positions.
 - 5/18 when going to the **smaller** unit m/s (the number gets smaller).
 
-## 8. Quick revision
+### Quick revision
 
 - Series: check differences, then ratios, then squares, then two mixed series.
 - Successive changes multiply.
@@ -176,9 +182,9 @@ Banker's discount is always greater than true discount (for a positive rate and 
 - Squares to 25 and cubes to 12 save time.
 - Squares near 50: 25 ± d, then d². Near 100: n ± d, then d². See 2.9.
 
-## 9. Practice MCQs
+## Unit test
 
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** Find the next number: 4, 9, 19, 39, 79, ?
 
@@ -355,7 +361,7 @@ Original NET-style questions. Try all 25 in 30 minutes before opening the key.
 - (C) 18 hours
 - (D) 3 hours
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

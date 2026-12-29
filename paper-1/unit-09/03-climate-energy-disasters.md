@@ -1,10 +1,12 @@
 # Climate, energy, resources and disasters
 
-[Back to Unit 9](../09-people-development-environment.md)
+[Unit 9: People, Development and Environment](../09-people-development-environment.md)
 
 **Syllabus covered:** climate change and its socio-economic and political dimensions; natural and energy resources: solar, wind, soil, hydro, geothermal, biomass, nuclear and forests; natural hazards and disasters: mitigation strategies.
 
-## The greenhouse effect
+## Learn
+
+### The greenhouse effect
 
 **Start here.** Sit in a closed car in the sun. Light comes in; heat cannot leave so easily. Some gases in the air act in a similar way.
 
@@ -41,7 +43,7 @@ One chlorine atom can destroy many thousands of ozone molecules. Ozone is measur
 | Acts on the **cause** | Acts on the **effects** |
 | Solar power, forests, saving energy | Sea walls, new crop types, warnings |
 
-### Three dimensions
+#### Three dimensions
 
 | Dimension | Points |
 |---|---|
@@ -53,7 +55,7 @@ One chlorine atom can destroy many thousands of ozone molecules. Ozone is measur
 
 **IPCC** (1988; WMO and UNEP) *reviews* the science; it does not do its own research. The **UNFCCC** is the *treaty* where countries negotiate.
 
-## Resources
+### Resources
 
 | Renewable | Non-renewable |
 |---|---|
@@ -94,7 +96,7 @@ Forest, soil and groundwater are renewable *only if used slowly*.
 
 **Biodiversity hotspot:** many species found only there **and** at least 70% of the habitat lost. India shares four: Himalaya, Indo-Burma, Western Ghats and Sri Lanka, Sundaland (Nicobar).
 
-## Hazards and disasters
+### Hazards and disasters
 
 **Start here.** An earthquake in an empty desert is a *hazard*. The same earthquake in a town with weak houses is a *disaster*.
 
@@ -131,7 +133,11 @@ flowchart LR
 
 **Expert note.** *Albedo:* ice reflects light. Warming melts ice, the dark sea takes up more heat, and warming grows. This is a *positive feedback*. "Positive" here does not mean good.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. Planting mangroves against storms: mitigation or adaptation (in climate words)?
 2. Wind speed falls to half. What part of the power is left?
@@ -145,5 +151,107 @@ flowchart LR
 2. **One eighth**.
 3. The **stratosphere**.
 4. The **Prime Minister**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Greenhouse gases.* Which are greenhouse gases?
+
+- **A.** Methane
+- **B.** Water vapour
+- **C.** Nitrogen (N₂)
+- **D.** Nitrous oxide
+
+Options:
+
+- (A) B, C and D only
+- (B) B only
+- (C) A only
+- (D) A, B and D only
+
+<details><summary>Show answer</summary>
+
+**(D)** A, B and D only
+
+Nitrogen and oxygen, the main gases of the air, do not hold back heat radiation.
+
+</details>
+
+**Q2.** *Energy.* Match each source with a weak point.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Solar | **I** | Waste stays dangerous for very long |
+| **B** | Large dams | **II** | Much carbon dioxide |
+| **C** | Coal | **III** | No power at night |
+| **D** | Nuclear | **IV** | People and forests lose their land |
+
+Options:
+
+- (A) A-I, B-IV, C-II, D-III
+- (B) A-III, B-II, C-I, D-IV
+- (C) A-II, B-III, C-IV, D-I
+- (D) A-III, B-IV, C-II, D-I
+
+<details><summary>Show answer</summary>
+
+**(D)** A-III, B-IV, C-II, D-I
+
+Every source has a price. The mix matters.
+
+</details>
+
+**Q3.** *Disaster cycle.* Put the phases in order, starting before the event.
+
+- **A.** Recovery
+- **B.** Prevention and mitigation
+- **C.** Preparedness
+- **D.** Response
+
+Options:
+
+- (A) B, C, D, A
+- (B) D, C, B, A
+- (C) B, D, A, C
+- (D) A, C, B, D
+
+<details><summary>Show answer</summary>
+
+**(A)** B, C, D, A
+
+The lessons of the recovery lead back to better prevention.
+
+</details>
+
+**Q4.** *Mitigation or adaptation.* Which one is **mitigation** of climate change?
+
+- (A) Warning people of heat waves
+- (B) Building higher houses in flood areas
+- (C) Replacing coal power by wind power
+- (D) Growing crops that need less water
+
+<details><summary>Show answer</summary>
+
+**(C)** Replacing coal power by wind power
+
+Mitigation attacks the cause. The others adapt to the effects.
+
+</details>
+
+**Q5.** *Earthquake.* The Richter scale shows
+
+- (A) the number of victims
+- (B) the size of an earthquake
+- (C) the damage in one town
+- (D) the depth of the sea
+
+<details><summary>Show answer</summary>
+
+**(B)** the size of an earthquake
+
+The damage at a place is described by the Mercalli scale.
 
 </details>

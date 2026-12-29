@@ -1,0 +1,451 @@
+# Network models
+
+[Unit 9: Data Communication and Computer Networks](../09-data-communication-networks.md)
+
+*Layers that share the job: OSI’s 7 layers and TCP/IP*
+
+**Exam weight:** 28 questions in 18 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+Sending a letter needs many people: writer, postman, sorting office, driver. Networks also split the job into **layers**. Each layer serves the one above.
+
+**OSI model, 7 layers** from top to bottom:
+
+- **7 Application:** what the user's program uses (HTTP, email).
+- **6 Presentation:** format, encryption, compression.
+- **5 Session:** starts, keeps and ends a conversation.
+- **4 Transport:** delivery from program to program (TCP, UDP). Unit: **segment**.
+- **3 Network:** finds the route using IP addresses. Unit: **packet**.
+- **2 Data link:** safe delivery to the next device using MAC addresses. Unit: **frame**.
+- **1 Physical:** the actual signals. Unit: **bit**.
+
+Memory line from top to bottom: "All People Seem To Need Data Processing".
+
+**TCP/IP model** is what the internet uses: **application** (OSI 5, 6, 7), **transport**, **internet**, and **network access** (OSI 1, 2).
+
+**Encapsulation:** each layer adds its own **header**, like putting a letter in an envelope, then in a bag, then in a truck. The receiver opens them in reverse.
+
+**Worked example.** A 1000-byte message with a 20-byte TCP header, 20-byte IP header and 18 bytes for Ethernet: 1058 bytes are sent. Efficiency = 1000/1058 ≈ 94.5%.
+
+**Three addresses:** **port** (which program, layer 4), **IP** (which computer, layer 3), **MAC** (which network card, layer 2, 48 bits).
+
+**Exam tip.** Data link delivers hop to hop, network delivers host to host, transport delivers process to process.
+
+**Quick check.** Which layer does encryption and compression in OSI?
+
+<details>
+<summary>Show the answer</summary>
+
+Presentation.
+
+</details>
+
+### Protocols, interfaces and services
+
+A **protocol** is the agreement between the same layers of two computers. An **interface** is the agreement between neighbouring layers of one computer. Three parts of a protocol: **syntax** (format), **semantics** (meaning), **timing**.
+
+**Connection-oriented** service is like a phone call: set up, use, close. **Connectionless** is like posting letters: each goes alone.
+
+### What each OSI layer does
+
+| Layer | Main jobs | Unit | Examples |
+|---|---|---|---|
+| 7 Application | Services for the user | Data | HTTP, SMTP, FTP |
+| 6 Presentation | Format, encrypt, compress | Data | JPEG, TLS (often placed here) |
+| 5 Session | Dialogue, checkpoints | Data | RPC, NetBIOS |
+| 4 Transport | Process to process, reliability | Segment | TCP, UDP |
+| 3 Network | Route, logical address | Packet | IP, ICMP |
+| 2 Data link | Framing, errors, access | Frame | Ethernet, PPP, HDLC |
+| 1 Physical | Bits on the medium | Bit | Cables, hubs |
+
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q84.
+
+### OSI and TCP/IP compared
+
+| | OSI | TCP/IP |
+|---|---|---|
+| Layers | 7 | 4 (some books draw 5) |
+| Came | Model first, then protocols | Protocols first |
+| Network layer | Both kinds of service | Connectionless only |
+| Transport layer | Connection-oriented | Both |
+
+### Four kinds of addresses
+
+| Address | Layer | Size | Example |
+|---|---|---|---|
+| Physical (MAC) | Data link | 48 bits | 00:1A:2B:3C:4D:5E |
+| Logical (IP) | Network | 32 or 128 bits | 192.168.1.5 |
+| Port | Transport | 16 bits | 80 |
+| Specific | Application | Varies | asha@example.com |
+
+On the way, the **MAC address changes at every hop**, but the source and destination IP addresses stay the same (without NAT).
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q86; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q14.
+
+### Switching techniques, worked
+
+| | Circuit | Datagram packet | Virtual circuit |
+|---|---|---|---|
+| Set-up | Yes | No | Yes |
+| Path | Fixed, reserved | May differ | Fixed, shared |
+| Order kept | Yes | Not surely | Yes |
+| Example | Old phone | Internet | ATM, Frame Relay |
+
+**Worked example.** Send 8000 bits through 3 links of 1 Mbps, ignoring travel time. **Message switching:** 3 × 8 = 24 ms. **Packets of 1000 bits:** 8 packets: (3 + 8 − 1) × 1 = **10 ms**. Pieces overlap, as in a pipeline.
+
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q93; [December 2024](../../previous-papers/sessions/december-2024.md) Q70; [June 2025](../../previous-papers/sessions/june-2025.md) Q61.
+
+### Connecting devices by layer
+
+| Device | Layer | Decides by |
+|---|---|---|
+| Hub, repeater | 1 | Nothing; repeats to all |
+| Bridge, switch | 2 | MAC address |
+| Router, layer-3 switch | 3 | IP address |
+| Gateway | Up to 7 | Changes between protocols |
+
+### Header overhead and which layer does what
+
+**Worked example.** Send a 60-byte message through 3 layers, each adding a 20-byte header: 120 bytes in all. Overhead 50%.
+
+**Worked example.** A 100-byte message cut into 20 packets with 4-byte headers: 100 + 80 = 180 bytes.
+
+| Job | Layer |
+|---|---|
+| Process to process (end to end) | Transport |
+| Host to host, routing | Network |
+| Hop to hop, frames | Data link |
+| Dialogue control | Session |
+| Encryption, compression | Presentation |
+
+A packet for another network goes to the **default gateway** (a router). A **virtual circuit** keeps the order; a datagram network does not.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q28; [December 2016](../../previous-papers/december-2016-paper-2.md) Q26, Q28; [November 2017](../../previous-papers/november-2017-paper-2.md) Q26, Q29; [July 2018](../../previous-papers/july-2018-paper-2.md) Q46; [June 2019](../../previous-papers/sessions/june-2019.md) Q86.
+
+### Layer order questions
+
+**From the bottom:** physical, data link, network, transport, session, presentation, application.
+
+| Phrase | Layer |
+|---|---|
+| Bits on the channel | Physical |
+| Packets into frames | Data link |
+| Controls the subnet, routing | Network |
+| Connection-oriented or not, end to end | Transport |
+| Dialogue control | Session |
+| Encryption, format | Presentation |
+| User's program | Application |
+
+**Protocols:** PPP: data link. BGP: used for routing, so listed under network (it runs on top of TCP). TCP: transport. SMTP: application.
+
+**Units:** segment (transport), datagram or packet (internet), frame (data link).
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q63; [June 2019](../../previous-papers/sessions/june-2019.md) Q87; [December 2019](../../previous-papers/sessions/december-2019.md) Q82; [November 2020](../../previous-papers/sessions/november-2020.md) Q72; [November 2021](../../previous-papers/sessions/november-2021.md) Q91; [September 2022](../../previous-papers/sessions/september-2022.md) Q49; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q74; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q84; [June 2023](../../previous-papers/sessions/june-2023.md) Q22; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q109, Q116; [June 2026](../../previous-papers/sessions/june-2026.md) Q122, Q126, Q127, Q134.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Layers
+
+**Start here.** Two managers in different countries write letters. Each gives the letter to a translator, who gives it to a secretary, who posts it. Each level talks to its equal on the other side, but really passes the work down.
+
+```mermaid
+flowchart LR
+  subgraph S[Sender]
+    A1[Application: data] --> T1[Transport: + port] --> N1[Network: + IP] --> D1[Data link: + MAC, trailer] --> P1[Physical: bits]
+  end
+  P1 --> P2
+  subgraph R[Receiver]
+    P2[Physical] --> D2[Data link] --> N2[Network] --> T2[Transport] --> A2[Application]
+  end
+```
+
+Adding a header at each level is **encapsulation**.
+
+| OSI layer | Work | Unit | Examples |
+|---|---|---|---|
+| 7 Application | Services for the user | Data | HTTP, SMTP, DNS |
+| 6 Presentation | Translation, encryption, compression | Data | TLS (partly), JPEG |
+| 5 Session | Dialogue, checkpoints | Data | RPC |
+| 4 Transport | **Process to process** | Segment | TCP, UDP |
+| 3 Network | **Source to destination**, routing | Packet | IP, ICMP |
+| 2 Data link | **Hop to hop**, framing | Frame | Ethernet, PPP |
+| 1 Physical | Bits on the medium | Bit | Cable, voltage |
+
+**Memory aid (7 to 1):** All People Seem To Need Data Processing.
+
+**TCP/IP** has four layers: application (OSI 5 to 7), transport, internet, network access. Many books draw five. OSI came as a *model*; TCP/IP came from working *protocols*.
+
+### Four addresses
+
+| Address | Layer | Size | Changes on the way? |
+|---|---|---|---|
+| Physical (MAC) | 2 | 48 bits | **At every hop** |
+| Logical (IP) | 3 | 32 or 128 bits | No (except with NAT) |
+| Port | 4 | 16 bits | No (except with NAT) |
+| Specific | 7 | Text | No: an e-mail address or URL |
+
+Ports: 0 to 1023 well known, 1024 to 49151 registered, the rest dynamic.
+
+### Switching
+
+| | Circuit | Datagram packet | Virtual circuit |
+|---|---|---|---|
+| Set-up | Yes | No | Yes |
+| Path | Fixed, reserved | Each packet alone | Fixed, not always reserved |
+| Order kept | Yes | No | Yes |
+| Address in each packet | No | Full | Short number |
+| Example | Old telephone | **Internet** | ATM, MPLS |
+
+**Message switching** stores the whole message at each node.
+
+**Store and forward.** A message of M bits over k links of rate R needs k × M/R. Cut into packets of P bits, it needs (M/P + k − 1) × P/R. For 10,000 bits, 3 links, 10 kbps: as one message **3 s**; as 1,000-bit packets 12 × 0.1 = **1.2 s** (without headers and propagation).
+
+### Devices
+
+| Device | Layer | Uses | Collision domains | Broadcast domains |
+|---|---|---|---|---|
+| Repeater, hub | 1 | Bits | One for all | One |
+| Bridge, **switch** | 2 | MAC | **One per port** | One |
+| **Router** | 3 | IP | One per port | **One per port** |
+| Gateway | Up to 7 | Translates protocols | – | – |
+
+**A switch learns.** It notes the *source* address and port of each frame. If the destination is unknown, it floods. **Spanning tree protocol** switches off extra links so that frames do not circle for ever.
+
+**Backbone:** *bus* backbone, *star* (collapsed) backbone, or remote bridges joined by point-to-point links.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. Which layer does a frame belong to?
+2. A router with 3 ports joins three switches of 8 PCs. How many broadcast domains are there?
+3. Which address changes at each router?
+
+<details>
+<summary>Show answers</summary>
+
+1. **Data link**.
+2. **3**.
+3. **MAC**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Layer and unit.* Match each layer with the name of its unit.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Transport | **I** | Frame |
+| **B** | Network | **II** | Bit |
+| **C** | Data link | **III** | Segment |
+| **D** | Physical | **IV** | Packet |
+
+Options:
+
+- (A) A-III, B-IV, C-I, D-II
+- (B) A-III, B-II, C-IV, D-I
+- (C) A-II, B-IV, C-III, D-I
+- (D) A-II, B-III, C-I, D-IV
+
+<details><summary>Show answer</summary>
+
+**(A)** A-III, B-IV, C-I, D-II
+
+On the way down each layer packs the unit of the layer above.
+
+</details>
+
+**Q2.** *Layer and device.* Match each device with the highest layer it normally uses.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Repeater | **I** | Physical |
+| **B** | Switch | **II** | Data link |
+| **C** | Router | **III** | Application |
+| **D** | Application gateway | **IV** | Network |
+
+Options:
+
+- (A) A-III, B-II, C-IV, D-I
+- (B) A-III, B-I, C-IV, D-II
+- (C) A-I, B-II, C-IV, D-III
+- (D) A-II, B-I, C-IV, D-III
+
+<details><summary>Show answer</summary>
+
+**(C)** A-I, B-II, C-IV, D-III
+
+A switch reads MAC addresses, a router reads IP addresses.
+
+</details>
+
+**Q3.** *Layer and job.* Match.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Session | **I** | Process-to-process delivery |
+| **B** | Presentation | **II** | Dialogue control and sync points |
+| **C** | Transport | **III** | Encryption and data format |
+| **D** | Network | **IV** | Finding a route |
+
+Options:
+
+- (A) A-II, B-IV, C-III, D-I
+- (B) A-IV, B-II, C-I, D-III
+- (C) A-II, B-I, C-III, D-IV
+- (D) A-II, B-III, C-I, D-IV
+
+<details><summary>Show answer</summary>
+
+**(D)** A-II, B-III, C-I, D-IV
+
+Session and presentation do not exist as separate layers in TCP/IP.
+
+</details>
+
+**Q4.** *From the user to the cable.* Order the OSI layers from top to bottom.
+
+- **A.** Session
+- **B.** Physical
+- **C.** Application
+- **D.** Network
+
+Options:
+
+- (A) A, D, C, B
+- (B) C, A, D, B
+- (C) A, C, D, B
+- (D) B, A, C, D
+
+<details><summary>Show answer</summary>
+
+**(B)** C, A, D, B
+
+The full list is application, presentation, session, transport, network, data link, physical.
+
+</details>
+
+**Q5.** *Overhead.* Each of 4 layers adds a 25-byte header to a 900-byte message. What share of the sent bytes is header?
+
+- (A) 11%
+- (B) 10%
+- (C) 9%
+- (D) 25%
+
+<details><summary>Show answer</summary>
+
+**(B)** 10%
+
+100 bytes of header, 1000 bytes in all: 10%.
+
+</details>
+
+**Q6.** *Which address.* Which address decides which **program** on a computer gets the data?
+
+- (A) Port number
+- (B) IP address
+- (C) MAC address
+- (D) Subnet mask
+
+<details><summary>Show answer</summary>
+
+**(A)** Port number
+
+The IP address finds the computer, the port finds the program.
+
+</details>
+
+**Q7.** *Switching.* Which statements are true?
+
+- **A.** Circuit switching reserves the path before data is sent
+- **B.** Packets of a datagram network may arrive in a different order
+- **C.** A virtual circuit network chooses a new route for every packet
+- **D.** Packet switching shares the line better when traffic comes in bursts
+
+Options:
+
+- (A) A, B and C only
+- (B) All of them
+- (C) A, B and D only
+- (D) D only
+
+<details><summary>Show answer</summary>
+
+**(C)** A, B and D only
+
+In a virtual circuit all packets follow the path that was set up at the start.
+
+</details>
+
+**Q8.** *Layers.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** A new kind of cable can be used without changing web browsers.
+- **Reason R:** Every layer must know the inner details of all the layers below it.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(C)** A is true, but R is false
+
+Each layer uses only the **service** of the layer below. That is the main gain of building networks in layers.
+
+</details>
+
+## Past papers
+
+22 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2026](../../previous-papers/sessions/june-2026.md) | 122, 126, 127, 134 |
+| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 109, 116 |
+| [June 2025](../../previous-papers/sessions/june-2025.md) | 61 |
+| [December 2024](../../previous-papers/sessions/december-2024.md) | 70 |
+| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 14 |
+| [June 2023](../../previous-papers/sessions/june-2023.md) | 22 |
+| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 84 |
+| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 74 |
+| [September 2022](../../previous-papers/sessions/september-2022.md) | 49, 84 |
+| [November 2021](../../previous-papers/sessions/november-2021.md) | 91, 93 |
+| [November 2020](../../previous-papers/sessions/november-2020.md) | 72 |
+| [December 2019](../../previous-papers/sessions/december-2019.md) | 82 |
+| [June 2019](../../previous-papers/sessions/june-2019.md) | 86, 87 |
+| [December 2018](../../previous-papers/sessions/december-2018.md) | 63, 86 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q26: Match layers and protocols.
+- Q28: Where does a packet for another network go?
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q28: 48-byte message in 24 packets with 3-byte headers.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q26: Which device forwards by MAC address?
+- Q29: Which is the end-to-end layer?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q46: Circuit, packet and message switching.

@@ -1,16 +1,18 @@
 # Communication: meaning, types and models
 
-[Back to Unit 4](../04-communication.md)
+[Unit 4: Communication](../04-communication.md)
 
 **Syllabus covered:** meaning, types and characteristics of communication.
 
-## What is communication?
+## Learn
+
+### What is communication?
 
 **Start here.** You say "The build is broken." Your colleague hears an accusation; you meant a request for help. Words were sent, but the meaning was not shared. Communication is **making a meaning common**. The word comes from the Latin *communis*, common.
 
 **Characteristics:** two-way, a process without a clear end, needs shared symbols, depends on context, happens also without intention, and **cannot be taken back**.
 
-## The elements
+### The elements
 
 ```mermaid
 flowchart LR
@@ -30,7 +32,7 @@ flowchart LR
 
 **Feedback** makes one-way talk into communication.
 
-## Models
+### Models
 
 | Model | Idea | Kind |
 |---|---|---|
@@ -49,7 +51,7 @@ flowchart LR
 
 **Trap.** *Noise* first appears in Shannon and Weaver, *feedback* does not belong to their original model (it was added from Wiener's work).
 
-## Types
+### Types
 
 **By number of people**
 
@@ -96,7 +98,11 @@ With n people an all-channel network has n(n − 1)/2 links: for 6 people **15**
 
 **Expert note.** *Meta-communication* is communication about communication: "I am only joking." Watzlawick's first rule is, **"One cannot not communicate"**: silence is also a message.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. Which model has the letters SMCR?
 2. A student plans her day in her thoughts. Which type is it?
@@ -110,5 +116,115 @@ With n people an all-channel network has n(n − 1)/2 links: for 6 people **15**
 2. **Intrapersonal**.
 3. **Shannon and Weaver's**.
 4. **Informal, the grapevine**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Process.* Put the parts of the process in order.
+
+- **A.** The message travels through a channel
+- **B.** The sender has an idea
+- **C.** The idea is put into words
+- **D.** The receiver reacts
+- **E.** The receiver finds the meaning
+
+Options:
+
+- (A) B, C, A, E, D
+- (B) C, A, D, E, B
+- (C) C, A, B, E, D
+- (D) E, C, A, B, D
+
+<details><summary>Show answer</summary>
+
+**(A)** B, C, A, E, D
+
+The steps are idea, encoding, channel, decoding and feedback.
+
+</details>
+
+**Q2.** *Types by number of people.* Match each type with an example.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Intrapersonal | **I** | Two friends talk |
+| **B** | Interpersonal | **II** | A meeting of a committee |
+| **C** | Group | **III** | Thinking before you speak |
+| **D** | Mass | **IV** | A radio programme |
+
+Options:
+
+- (A) A-I, B-III, C-II, D-IV
+- (B) A-II, B-I, C-III, D-IV
+- (C) A-III, B-I, C-II, D-IV
+- (D) A-IV, B-III, C-II, D-I
+
+<details><summary>Show answer</summary>
+
+**(C)** A-III, B-I, C-II, D-IV
+
+Extrapersonal communication is with something that is not human, such as a pet.
+
+</details>
+
+**Q3.** *Fields of non-verbal communication.* Match each term with what it studies.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Kinesics | **I** | Touch |
+| **B** | Proxemics | **II** | Distance between people |
+| **C** | Haptics | **III** | Tone, speed and pauses |
+| **D** | Paralanguage | **IV** | Movements of the body |
+
+Options:
+
+- (A) A-II, B-III, C-I, D-IV
+- (B) A-II, B-I, C-IV, D-III
+- (C) A-II, B-IV, C-I, D-III
+- (D) A-IV, B-II, C-I, D-III
+
+<details><summary>Show answer</summary>
+
+**(D)** A-IV, B-II, C-I, D-III
+
+Chronemics studies the use of time.
+
+</details>
+
+**Q4.** *Directions.* A circular from the principal to all teachers is
+
+- (A) horizontal communication
+- (B) downward communication
+- (C) the grapevine
+- (D) upward communication
+
+<details><summary>Show answer</summary>
+
+**(B)** downward communication
+
+It goes from a higher to a lower level. The **grapevine** is the informal way.
+
+</details>
+
+**Q5.** *Feedback.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** Face-to-face talk usually gives the quickest feedback.
+- **Reason R:** The speaker can see and hear the listener's reaction at once.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(A)** Both A and R are true, and R explains A
+
+In letters or on television the reaction comes late.
 
 </details>

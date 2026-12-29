@@ -1,0 +1,316 @@
+# Data types and control
+
+[Unit 3: Programming Languages and Computer Graphics](../03-programming-languages-graphics.md)
+
+*Kinds of data, and how a program chooses and repeats: abstraction, inheritance, subprograms*
+
+**Exam weight:** 5 questions in 4 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+A **data type** tells the computer what kind of value something is and what you can do with it.
+
+- **Elementary types:** integer, real, character, Boolean (true or false).
+- **Structured types:** arrays (many of one kind), records (mixed fields), lists, sets.
+
+**Type checking** stops mistakes such as adding a name to a number. **Static** checking happens before running, **dynamic** during running. A **strongly typed** language catches all such errors.
+
+**Control** decides the order of steps: **sequence** (one after another), **selection** (if this, do that) and **iteration** (repeat).
+
+**Subprograms** are small named programs you can reuse, like a recipe called from another recipe. Ways to pass information:
+
+- **Call by value:** a copy is sent. The original is safe.
+- **Call by reference:** the address is sent. Changes affect the original.
+- **Call by value-result:** copy in, then copy back at the end.
+- **Call by name:** the expression itself is used again each time.
+
+**Abstraction** shows what something does and hides how. **Inheritance** lets a new type reuse an old one.
+
+**Scope** is where a name can be used. **Static scope** looks at where the code is written. **Dynamic scope** looks at who called it.
+
+**Worked example.** x = 5, and f(a) does a = a + 1. After f(x): call by value leaves x = 5, call by reference makes x = 6.
+
+**Exam tip.** Recursion needs a stack, because each unfinished call must be remembered.
+
+**Quick check.** In call by value, can the function change the caller's variable?
+
+<details>
+<summary>Show the answer</summary>
+
+No. It only has a copy.
+
+</details>
+
+### Data objects, variables and constants
+
+A **data object** is a place that holds a value while the program runs. A **variable** can change. A **constant** cannot. Each has a name, type, address, value, scope and **lifetime** (when it exists).
+
+### Scalar types and how they are stored
+
+| Type | Stored as |
+|---|---|
+| Integer | 2's complement |
+| Real | Floating point |
+| Character | ASCII or Unicode number |
+| Boolean | One byte or one bit |
+| Enumeration | Small whole numbers: {Mon, Tue} as 0, 1 |
+| Subrange | A part of another type: 1..100 |
+| Pointer | An address |
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q10.
+
+### Composite types
+
+A **composite** type is built from others.
+
+- **Array:** same type, reached by number.
+- **Record (struct):** different types, reached by name.
+- **Union:** one place, several possible types, one at a time.
+- **String, list, set, file.**
+
+**Worked example.** Column-major storage (used in Fortran) stores an array column by column. For a[3][4] counting from 0 with base 100 and size 1, the address of a[1][2] is 100 + 2 × 3 + 1 = 107. Row-major (used in C) gives 100 + 1 × 4 + 2 = 106.
+
+### Type equivalence, conversion and coercion
+
+**Name equivalence:** same type name. **Structural equivalence:** same shape inside. **Conversion (casting)** is asked for by you: (int) 3.9 gives 3. **Coercion** is done silently: 2 + 3.5 makes 2 into 2.0.
+
+**Widening** (int to float) is usually safe. **Narrowing** (float to int) may lose data.
+
+### Scope: static and dynamic, worked
+
+```text
+x = 1
+procedure P: print x
+procedure Q: x = 2 (local); call P
+main: call Q
+```
+
+**Static scope:** P sees the x around its own text, so it prints **1**. **Dynamic scope:** P looks at its caller Q, so it prints **2**. C, Java and Python use static scope.
+
+### Parameter passing, worked
+
+```text
+procedure swap(a, b): t = a; a = b; b = t
+i = 1; A[1] = 2; A[2] = 9
+swap(i, A[i])
+```
+
+- **By value:** nothing changes outside.
+- **By reference:** i = 2 and A[1] = 1.
+- **By name:** t = i = 1; i = A[1] = 2; then A[i] is now A[2], so A[2] = 1. The final values are i = 2, A[1] = 2, A[2] = 1. The swap fails, because A[i] is worked out again each time.
+
+### Strong, weak, static and dynamic typing
+
+Two separate questions: **when** are types checked, and **how strict** are they?
+
+| | Static (before running) | Dynamic (while running) |
+|---|---|---|
+| **Strong** (few silent changes) | Java, Haskell | Python |
+| **Weak** (many silent changes) | C | JavaScript |
+
+**Worked example.** In JavaScript "5" \* 2 gives 10. In Python "5" + 2 is an error.
+
+**Duck typing:** if it has the needed action, use it; do not ask for its class.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q7.
+
+### Implicit conversion order
+
+When types are mixed, C raises the smaller one:
+
+```text
+char, short → int → unsigned int → long → unsigned long → float → double → long double
+```
+
+**Worked example.** int + double: the int becomes a double. char + char gives an int.
+
+| Type | printf |
+|---|---|
+| long int | %ld |
+| unsigned int | %u |
+| double | %f (scanf %lf) |
+| long double | %Lf |
+| char, unsigned char | %c |
+| address | %p |
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q65; [June 2026](../../previous-papers/sessions/june-2026.md) Q79, Q81.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Data objects and types
+
+A **data object** is a container at run time. It has a name, address, type, value, lifetime and scope.
+
+| Type system | Meaning | Example |
+|---|---|---|
+| Static | Checked at compile time | Java, C |
+| Dynamic | Checked at run time | Python |
+| Strong | Type errors are always found | Java, Python |
+| Weak | Some mixes pass | C |
+
+These are two separate questions. Python is *dynamic and strong*.
+
+**Conversion:** *coercion* is automatic (`int` to `double`); *cast* is written. *Widening* is safe; *narrowing* may lose data.
+
+**Equivalence:** *name* (same type name) or *structure* (same parts). C uses name equivalence for structs.
+
+| Scalar | Composite |
+|---|---|
+| Integer, real, character, Boolean, enumeration, pointer | Array, record, union, string, set, list, file |
+
+**Array descriptor:** type, bounds and size of an element. Address formulas are in [Linear structures](../unit-07/01-arrays-stacks-queues-linked-lists.md).
+
+### Scope and lifetime
+
+| Static scope | Dynamic scope |
+|---|---|
+| Look at the program **text** | Look at the **callers** |
+| C, Java | Old Lisp, Bash |
+
+```c
+int x = 1;
+void show() { print(x); }
+void test() { int x = 2; show(); }   // main calls test()
+```
+
+Static scope prints **1**. Dynamic scope prints **2**.
+
+*Lifetime* is about time, *scope* about place. A `static` local variable in C lives for the whole run but is visible only in its function.
+
+### Passing parameters
+
+| Method | What is passed | Can the caller's variable change? |
+|---|---|---|
+| Value | A copy | No |
+| Reference | The address | Yes, at once |
+| Value-result | Copy in, copy out | Yes, at the end |
+| Name | The expression itself (ALGOL 60) | Evaluated at each use |
+
+**Worked example.** a = 10; `f(x, y) { x = x + 5; y = y * 2; }` and the call is f(a, a).
+
+- Value: a = **10**.
+- Reference: both are a, so 15, then **30**.
+- Value-result: x = 15, y = 20; the last copy out wins, so left to right gives **20**.
+
+**Trap.** Java always passes **by value**. For an object, the value is the *reference*. So a method can change the object, but not make the caller's variable point elsewhere.
+
+**Dangling pointer:** points to freed memory. **Garbage:** memory with no pointer to it. *Reference counting* cannot free cycles; *mark and sweep* can.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. a = 3; `f(x, y) { x = 7; y = y + x; }`, call f(a, a) by reference. What is a?
+2. Which memory problem does reference counting not solve?
+
+<details>
+<summary>Show answers</summary>
+
+1. **14**.
+2. **Cycles** of garbage.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Scope.* x is 1 globally. p() prints x. q() declares its own x = 2 and calls p(). What is printed with static and with dynamic scope?
+
+- (A) 1 and 1
+- (B) 2 and 2
+- (C) 2 and 1
+- (D) 1 and 2
+
+<details><summary>Show answer</summary>
+
+**(D)** 1 and 2
+
+Static scope looks at the place where p is written. Dynamic scope looks at who called p.
+
+</details>
+
+**Q2.** *Parameter passing.* void f(x, y) { x = x + 1; y = y + x; } is called as f(a, a) with a = 2. What is a afterwards if both are passed **by reference**?
+
+- (A) 6
+- (B) 2
+- (C) 3
+- (D) 5
+
+<details><summary>Show answer</summary>
+
+**(A)** 6
+
+x and y are both a: a becomes 3, then 3 + 3 = 6.
+
+</details>
+
+**Q3.** *Typing.* Match each word with its meaning.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Static typing | **I** | The programmer asks for the change |
+| **B** | Dynamic typing | **II** | Types are checked while running |
+| **C** | Coercion | **III** | The language changes a type by itself |
+| **D** | Cast | **IV** | Types are checked before running |
+
+Options:
+
+- (A) A-I, B-IV, C-III, D-II
+- (B) A-IV, B-II, C-III, D-I
+- (C) A-IV, B-I, C-II, D-III
+- (D) A-III, B-II, C-IV, D-I
+
+<details><summary>Show answer</summary>
+
+**(B)** A-IV, B-II, C-III, D-I
+
+Java is static, Python is dynamic.
+
+</details>
+
+**Q4.** *Types.* Which are composite (structured) types?
+
+- **A.** Array
+- **B.** Record (struct)
+- **C.** Character
+- **D.** List
+
+Options:
+
+- (A) B and D only
+- (B) A, B and C only
+- (C) A, B and D only
+- (D) A only
+
+<details><summary>Show answer</summary>
+
+**(C)** A, B and D only
+
+A scalar type holds a single value.
+
+</details>
+
+## Past papers
+
+4 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2026](../../previous-papers/sessions/june-2026.md) | 79, 81 |
+| [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) | 65 |
+| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 10 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q7: C as weak and static; Java as strong and static.

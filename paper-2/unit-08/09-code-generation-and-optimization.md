@@ -1,0 +1,330 @@
+# Code generation and optimization
+
+[Unit 8: Theory of Computation and Compilers](../08-theory-of-computation-compilers.md)
+
+*Writing machine code, then making it faster: basic blocks, loops, data flow*
+
+**Exam weight:** 10 questions in 6 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+**Code generation** turns intermediate code into machine instructions. It must choose the instructions, choose the **registers** (few and precious) and choose the order.
+
+**Basic block:** lines that always run together, entered only at the top and left only at the bottom.
+
+**Leaders** begin blocks: the first line, any target of a jump, and any line right after a jump.
+
+**Flow graph:** blocks joined by arrows showing where control can go.
+
+**Register allocation** can be seen as **graph colouring**: values needed at the same time are neighbours and need different registers. If there are too few, some values go to memory (**spilling**).
+
+**Optimization** makes code faster or smaller without changing its result:
+
+- **Constant folding:** 3 × 4 becomes 12.
+- **Constant and copy propagation:** use the known value.
+- **Common subexpression elimination:** work out b × c once.
+- **Dead code elimination:** remove what is never used.
+- **Strength reduction:** x × 2 becomes x + x.
+- **Loop work:** **code motion** (move fixed work out of the loop), **induction variable** removal, **unrolling**.
+- **Peephole:** look at a few lines at a time.
+
+**Worked example.** for i = 1 to 100: x = y × z + i. y × z never changes, so do t = y × z before the loop. 100 multiplications become 1.
+
+**Local** works in one block, **global** in one function. **Data-flow analysis** finds facts: **live variables** (backward), **reaching definitions** (forward), **available expressions** (forward).
+
+**Exam tip.** A variable is **live** if its present value may be used later. This decides whether it needs a register.
+
+**Quick check.** x = 5 is written but x is never used again. Which optimization removes it?
+
+<details>
+<summary>Show the answer</summary>
+
+Dead code elimination.
+
+</details>
+
+### Basic blocks and flow graph, worked
+
+```text
+1  i = 1
+2  t = i * 4
+3  s = s + a[t]
+4  i = i + 1
+5  if i <= 10 goto 2
+6  print s
+```
+
+**Leaders:** 1 (first line), 2 (target of a jump), 6 (after a jump). **Blocks:** {1}, {2–5}, {6}.
+
+```mermaid
+flowchart TD
+  B1["B1: line 1"] --> B2["B2: lines 2 to 5"] --> B3["B3: line 6"]
+  B2 --> B2
+```
+
+The arrow from B2 to itself is the loop.
+
+**Dominator:** d dominates n if every way to n passes d. A **natural loop** comes from a back edge n → d where d dominates n.
+
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q39; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q59; [June 2025](../../previous-papers/sessions/june-2025.md) Q91, Q93, Q94, Q95.
+
+### Local optimisation, worked
+
+| Before | After | Name |
+|---|---|---|
+| x = 2 \* 3 | x = 6 | Constant folding |
+| y = x; z = y + 1 | z = x + 1 | Copy propagation |
+| a = b + c; d = b + c | d = a | Common subexpression |
+| x = x + 0; y = y \* 1 | removed | Algebraic identity |
+| t = 5, never used | removed | Dead code |
+
+Common subexpressions are safe only if b, c and a were not changed in between.
+
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q92.
+
+### Loop optimisation
+
+- **Code motion:** move work that never changes out of the loop.
+- **Strength reduction:** t = i \* 4 becomes t = t + 4.
+- **Induction variable elimination:** if t always equals 4i, keep only one of them.
+- **Unrolling:** do two rounds in one, with fewer jumps.
+- **Fusion:** join two loops over the same range.
+
+Most running time is spent in inner loops, so these gain the most.
+
+### Peephole optimisation
+
+Look through a small window at a few machine instructions.
+
+- MOV R0, a followed by MOV a, R0: the second is not needed.
+- A jump to a jump: go straight to the end.
+- Code after an unconditional jump with no label: remove it.
+- ADD R, #1 becomes INC R.
+
+### Global data-flow analysis
+
+| Analysis | Asks | Direction | Joins by |
+|---|---|---|---|
+| Reaching definitions | Which settings of x may arrive here? | Forward | Union |
+| Available expressions | Is a + b surely already worked out? | Forward | Intersection |
+| Live variables | Will x be used later? | Backward | Union |
+| Very busy expressions | Will a + b surely be needed? | Backward | Intersection |
+
+**Pattern (forward):** OUT = GEN ∪ (IN − KILL).
+
+**Worked example.** Live variables in t = a + b; c = t; return c. Before the first line: {a, b}. After it: {t}. After the second: {c}.
+
+### Register allocation, worked
+
+Values a and b are live together, and b and c are live together, but not a and c. Graph: a–b–c. Two colours are enough: a and c share R1, and b has R2.
+
+With k registers: remove a value with fewer than k neighbours, continue, then colour in reverse. If every value has k or more, one may have to be **spilled** to memory.
+
+**Sethi-Ullman number:** registers needed for an expression without storing. Leaves: 1 for a left leaf, 0 for a right leaf (in the usual version). If both sides need equal n, then n + 1; otherwise the larger. (a + b) \* (c + d) needs 2.
+
+### Instruction scheduling
+
+Change the order so that the CPU does not wait, without changing the result.
+
+```text
+Before                After
+LOAD R1, a            LOAD R1, a
+ADD  R2, R1, 1        LOAD R3, b
+LOAD R3, b            ADD  R2, R1, 1
+ADD  R4, R3, 1        ADD  R4, R3, 1
+```
+
+After the change, each ADD has had time to get its loaded value. **List scheduling** draws the dependencies and picks ready instructions by priority. It must respect RAW, WAR and WAW.
+
+### Kinds of peephole optimisation
+
+In the order often listed in books:
+
+1. **Redundant instructions:** a load right after a store of the same value.
+2. **Flow of control:** jumps to jumps.
+3. **Algebraic simplification:** x + 0, x × 1.
+4. **Machine idioms:** use special instructions, such as auto-increment for i = i + 1.
+
+**Machine-independent** optimisation works on intermediate code (common subexpressions, loops). **Machine-dependent** works on registers and special instructions.
+
+**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q31.
+
+### Trees and optimisation, short facts
+
+A **syntax tree** helps with type checking, optimisation and code generation. **Constant folding** works out fixed sums while compiling. The **order of phases** is lexical, syntax, semantic, intermediate code, optimisation, code generation.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q73; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q51.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Optimisation
+
+**Basic block:** code with one entrance at the top and one exit at the end. **Leaders** (first lines): the first statement, each jump target, and each statement after a jump. The blocks and the jumps form the **control-flow graph**. The code above has leaders at L1, `goto L4`, L2, `goto L1`, L3 and L4.
+
+| Method | Before | After |
+|---|---|---|
+| Constant folding | x = 3 × 4 | x = 12 |
+| Constant propagation | x = 12; y = x + 1 | y = 13 |
+| Copy propagation | x = y; z = x | z = y |
+| Common subexpression | a = b + c; d = b + c | d = a |
+| Dead code | x = 5, never used | Removed |
+| **Strength reduction** | i × 4 in a loop | add 4 each round |
+| **Code motion** | `while (i < n − 2)` | t = n − 2 before the loop |
+| Induction variables | i and 4i both count | Keep one |
+| Loop unrolling | 100 rounds of 1 | 25 rounds of 4 |
+| Loop fusion | Two loops with equal range | One loop |
+
+| Level | Works on |
+|---|---|
+| Local | One block (DAG) |
+| Global | A whole function (data flow) |
+| Loop | Inner loops, where most time goes |
+| **Peephole** | A small window of the final code: removes needless loads, jumps to jumps |
+
+#### Data-flow analysis
+
+| Analysis | Asks | Direction | Joins by |
+|---|---|---|---|
+| Reaching definitions | Which assignments may reach here? | Forward | Union |
+| Available expressions | Which are surely computed already? | Forward | Intersection |
+| **Live variables** | Will this value be used later? | **Backward** | Union |
+
+> Live: IN = USE ∪ (OUT − DEF)
+
+*Example.* Block: a = b + c; d = a. Out live = {d}. USE = {b, c}, DEF = {a, d}. IN = **{b, c}**.
+
+### Code generation
+
+**Issues:** choice of instructions, registers, order.
+
+- **Register allocation:** variables that are live together need different registers. This is *graph colouring*. If there are too few, some values *spill* to memory.
+- **Sethi-Ullman number** (least registers without stores): a left leaf 1, a right leaf 0 in the version for two-address machines; for a node with children l and r: max(l, r) if different, l + 1 if equal. If *every* leaf needs a register (load-store machine), all leaves are 1.
+- **Example.** (a + b) × (c + d) with all leaves 1: each sum needs 2, equal, so **3** registers.
+- **Instruction scheduling:** put useful work between a load and its use to avoid pipeline stalls, without breaking dependencies.
+
+**Expert note.** Best register allocation is NP-complete in general, but on SSA form the interference graph is *chordal*, and can be coloured in polynomial time. Java's JIT compiles a method first simply, and again with strong optimisation once it is "hot".
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. Which data-flow analysis runs backwards?
+
+<details>
+<summary>Show answers</summary>
+
+1. **Live variables**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Optimisations.* Match each name with an example.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Constant folding | **I** | × 2 becomes a shift |
+| **B** | Dead code removal | **II** | 3 × 4 becomes 12 |
+| **C** | Loop-invariant motion | **III** | A fixed sum moves out of the loop |
+| **D** | Strength reduction | **IV** | A line whose result is never used goes away |
+
+Options:
+
+- (A) A-I, B-IV, C-II, D-III
+- (B) A-III, B-IV, C-II, D-I
+- (C) A-IV, B-I, C-III, D-II
+- (D) A-II, B-IV, C-III, D-I
+
+<details><summary>Show answer</summary>
+
+**(D)** A-II, B-IV, C-III, D-I
+
+Common subexpressions are also worked out only once.
+
+</details>
+
+**Q2.** *Leaders.* 1: i = 1; 2: t = i × 4; 3: i = i + 1; 4: if i &lt; 10 goto 2; 5: x = t. How many basic blocks are there?
+
+- (A) 3
+- (B) 4
+- (C) 5
+- (D) 2
+
+<details><summary>Show answer</summary>
+
+**(A)** 3
+
+Leaders are line 1 (start), 2 (target of the jump) and 5 (after the jump).
+
+</details>
+
+**Q3.** *Peephole.* Which can a peephole optimiser do?
+
+- **A.** Remove a load directly after a store of the same value
+- **B.** Remove a jump to the next line
+- **C.** Move code between far-away functions
+- **D.** Drop x = x + 0
+
+Options:
+
+- (A) A, C and D only
+- (B) B and D only
+- (C) A, B and D only
+- (D) A, B and C only
+
+<details><summary>Show answer</summary>
+
+**(C)** A, B and D only
+
+It looks only at a small window of neighbouring instructions.
+
+</details>
+
+**Q4.** *Registers.* Two values can share a register if
+
+- (A) they have the same type
+- (B) they are never needed at the same time
+- (C) they have similar names
+- (D) they are used in the same loop
+
+<details><summary>Show answer</summary>
+
+**(B)** they are never needed at the same time
+
+In graph colouring, values that are alive together get an edge and so different colours.
+
+</details>
+
+**Q5.** *Natural loop.* In a flow graph, the edge n → d is a back edge that defines a natural loop when
+
+- (A) n is the entry node
+- (B) n dominates d
+- (C) d has only one successor
+- (D) d dominates n
+
+<details><summary>Show answer</summary>
+
+**(D)** Then every path to n passes through the header d, so the loop has a single entry.
+
+</details>
+
+## Past papers
+
+10 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2025](../../previous-papers/sessions/june-2025.md) | 91, 92, 93, 94, 95 |
+| [December 2024](../../previous-papers/sessions/december-2024.md) | 31 |
+| [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) | 51 |
+| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 59 |
+| [November 2021](../../previous-papers/sessions/november-2021.md) | 39 |
+| [June 2019](../../previous-papers/sessions/june-2019.md) | 73 |

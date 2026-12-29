@@ -1,16 +1,18 @@
 # How to read a passage
 
-[Back to Unit 3](../03-comprehension.md)
+[Unit 3: Comprehension](../03-comprehension.md)
 
 **Syllabus covered:** answering questions from a given passage: method, question types and traps.
 
-## What the exam really tests
+## Learn
+
+### What the exam really tests
 
 **Start here.** It does not ask what *you* know or think. It asks what *this passage* says. The answer is on the page, or follows directly from it.
 
 There are five questions on one passage: 10 marks for about 8 to 10 minutes. No outside knowledge is needed, so these are some of the safest marks in Paper 1.
 
-## A method in four steps
+### A method in four steps
 
 ```mermaid
 flowchart LR
@@ -22,7 +24,7 @@ flowchart LR
 3. **Find the line** for each question. Do not answer from memory.
 4. **Remove** three options with a reason. The last one stays.
 
-## Signpost words
+### Signpost words
 
 | Word | Signals |
 |---|---|
@@ -34,7 +36,7 @@ flowchart LR
 | Perhaps, may, some | The author is careful |
 | Must, only, never | The author is strong |
 
-## Types of questions
+### Types of questions
 
 | Type | Asks | How |
 |---|---|---|
@@ -47,7 +49,7 @@ flowchart LR
 | Not stated | Which one is absent? | Tick off the three that are there |
 | Title | Best heading | Not too wide, not too narrow |
 
-### Fact, inference, assumption
+#### Fact, inference, assumption
 
 "All forty seats in the reading room were taken by nine, and students stood in the corridor."
 
@@ -60,7 +62,7 @@ flowchart LR
 
 An **inference** *must* be true if the passage is true. An **assumption** is needed for the argument but is not said.
 
-## Tone words
+### Tone words
 
 | Tone | Means |
 |---|---|
@@ -76,7 +78,7 @@ An **inference** *must* be true if the passage is true. An **assumption** is nee
 
 Extreme tones (*furious, hateful*) are rarely right for an exam passage.
 
-## How wrong options are made
+### How wrong options are made
 
 | Trap | Example |
 |---|---|
@@ -89,7 +91,7 @@ Extreme tones (*furious, hateful*) are rarely right for an exam passage.
 
 **Rule.** The right option often uses *different* words from the passage. The trap uses the *same* words.
 
-## Meaning from context
+### Meaning from context
 
 | Clue | Example |
 |---|---|
@@ -98,7 +100,7 @@ Extreme tones (*furious, hateful*) are rarely right for an exam passage.
 | Example | "*Perennials* such as mango and coconut …" |
 | Cause | "He was *parched* and drank three glasses." So very thirsty |
 
-## Read faster, without loss
+### Read faster, without loss
 
 - **Skim** for the general idea. **Scan** for one detail, such as a date.
 - Read groups of words, not single words. Do not move your lips.
@@ -106,7 +108,11 @@ Extreme tones (*furious, hateful*) are rarely right for an exam passage.
 
 **Expert note.** Find the *claim*, the *evidence* and the *assumption* of a passage. This is the same skill as in [Logical Reasoning](../06-logical-reasoning.md).
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. The passage says "Most of the villages have a school." An option says "Every village has a school." What is wrong with it?
 2. In "He was *frugal*: he mended his shoes and never took a taxi", what does frugal mean?
@@ -120,5 +126,90 @@ Extreme tones (*furious, hateful*) are rarely right for an exam passage.
 2. **Careful with money**.
 3. A **turn**, often the main point.
 4. **No**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Passage: The quiet library**
+
+Read the passage and answer the questions that follow.
+
+> "For a long time, a good library was a silent one. Notices asked for quiet, and a cough could turn heads. In many towns this has changed. Libraries now lend tools, run evening classes and offer rooms where groups may talk. Some readers complain that the calm has gone. Yet the number of visitors has risen, and among them are people who had never held a library card. Perhaps the question is not whether a library should be silent, but whether it can be silent **somewhere**. A building with a quiet floor and a lively floor serves both the student before an exam and the pensioner who comes mainly for company. What it cannot do is serve everyone with one rule."
+
+**Q1.** *Main idea.* What is the main idea of the passage?
+
+- (A) Libraries can serve different needs by having different spaces
+- (B) Pensioners should not use libraries for company
+- (C) Libraries should go back to complete silence
+- (D) Tools are more useful than books
+
+<details><summary>Show answer</summary>
+
+**(A)** Libraries can serve different needs by having different spaces
+
+The writer accepts both quiet and lively use, if each has its own place.
+
+</details>
+
+**Q2.** *Fact in the text.* According to the passage, who is among the new visitors?
+
+- (A) People who complain about noise
+- (B) Only students before exams
+- (C) Teachers of evening classes
+- (D) People who had never had a library card
+
+<details><summary>Show answer</summary>
+
+**(D)** People who had never had a library card
+
+It is stated directly after "the number of visitors has risen".
+
+</details>
+
+**Q3.** *Inference.* Which can be inferred?
+
+- (A) All old readers have left the libraries
+- (B) Libraries no longer lend books
+- (C) One rule for the whole building would disappoint some users
+- (D) Every town has built a new library
+
+<details><summary>Show answer</summary>
+
+**(C)** One rule for the whole building would disappoint some users
+
+The last sentence says that one rule cannot serve everyone.
+
+</details>
+
+**Q4.** *Tone.* The attitude of the writer is best described as
+
+- (A) hopeless
+- (B) balanced
+- (C) mocking
+- (D) angry
+
+<details><summary>Show answer</summary>
+
+**(B)** balanced
+
+Both sides are given a fair hearing, and a middle way is offered.
+
+</details>
+
+**Q5.** *Word in context.* In "a cough could turn heads", the phrase shows that
+
+- (A) many readers were ill
+- (B) coughing was forbidden by law
+- (C) even a small noise was noticed
+- (D) readers were friendly to each other
+
+<details><summary>Show answer</summary>
+
+**(C)** even a small noise was noticed
+
+It pictures how strict the silence was.
 
 </details>

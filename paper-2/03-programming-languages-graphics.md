@@ -1,8 +1,28 @@
-# Paper 2, Unit 3: Programming Languages and Computer Graphics
+# Unit 3: Programming Languages and Computer Graphics
 
-[Back to index](../README.md)
+[Paper 2](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions | Asked in past papers |
+|---|---|---|
+| [1. Language design and translation](unit-03/01-language-design-and-translation.md) | 6 | 2 |
+| [2. Data types and control](unit-03/02-data-types-and-control.md) | 4 | 5 |
+| [3. Programming in C](unit-03/03-programming-in-c.md) | 8 | 53 |
+| [4. Object-oriented programming](unit-03/04-object-oriented-programming.md) | 4 | 9 |
+| [5. Programming in C++](unit-03/05-programming-in-cpp.md) | 5 | 27 |
+| [6. Web programming](unit-03/06-web-programming.md) | 5 | 21 |
+| [7. Graphics basics](unit-03/07-graphics-basics.md) | 6 | 20 |
+| [8. 2-D geometry and viewing](unit-03/08-2-d-geometry-and-viewing.md) | 5 | 21 |
+| [9. 3-D graphics](unit-03/09-3-d-graphics.md) | 7 | 18 |
+
+The last column counts questions in 19 papers, December 2016 to June 2026.
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] Language design and translation: paradigms, translation, binding, virtual computers
 - [ ] Elementary data types: type checking, conversion
@@ -17,17 +37,9 @@
 
 Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [Language design and data types](unit-03/01-language-design-and-types.md)
-- [Programming in C](unit-03/02-programming-in-c.md)
-- [Object orientation, C++ and web programming](unit-03/03-oop-cpp-web.md)
-- [Computer graphics: display, drawing and 2-D](unit-03/04-graphics-basics-and-2d.md)
-- [Computer graphics: 3-D](unit-03/05-graphics-3d.md)
-
-### 2.1 Language design
+#### Language design
 
 | Paradigm | Idea | Examples |
 |---|---|---|
@@ -57,7 +69,7 @@ This section is the short version for revision. For step-by-step explanations wi
 
 **Activation record:** return address, parameters, local variables, control (dynamic) link, access (static) link.
 
-### 2.2 C essentials
+#### C essentials
 
 **Storage classes**
 
@@ -94,7 +106,7 @@ This section is the short version for revision. For step-by-step explanations wi
 
 `main(int argc, char *argv[])`: argv[0] is normally the program name.
 
-### 2.3 OOP and C++
+#### OOP and C++
 
 - **Encapsulation:** data and functions together with controlled access. **Abstraction:** show essentials. **Inheritance:** reuse and specialise. **Polymorphism:** one interface, many forms.
 
@@ -123,7 +135,7 @@ This section is the short version for revision. For step-by-step explanations wi
 - **Templates:** generic code resolved at compile time. **Exceptions:** try, throw, catch; `catch(...)` catches everything and must be last.
 - **STL:** containers (vector, list, map), iterators, algorithms. `map` is ordered, usually a red-black tree; `unordered_map` uses hashing.
 
-### 2.4 Web programming
+#### Web programming
 
 | Technology | Role |
 |---|---|
@@ -143,7 +155,7 @@ This section is the short version for revision. For step-by-step explanations wi
 
 **GET** puts data in the URL, may be cached. **POST** puts it in the body. A **session** is stored at the server; a **cookie** in the browser.
 
-### 2.5 Graphics basics
+#### Graphics basics
 
 | Raster display | Random (vector) display |
 |---|---|
@@ -155,7 +167,7 @@ This section is the short version for revision. For step-by-step explanations wi
 
 **Colour:** RGB is additive (light); CMY is subtractive (ink); C = 1 − R. HSV is user-friendly.
 
-### 2.6 Line, circle, fill
+#### Line, circle, fill
 
 **DDA line:** steps = max(|Δx|, |Δy|); add Δx/steps and Δy/steps. Uses floating point and rounding.
 
@@ -174,7 +186,7 @@ Compute one **octant** and use **8-way symmetry**. An ellipse has 4-way symmetry
 
 **Filling:** *boundary fill* stops at a boundary colour; *flood fill* replaces an interior colour; *scan-line* fills between edge intersections. 4-connected or 8-connected.
 
-### 2.7 2D transformations
+#### 2D transformations
 
 With column vectors P' = M·P in **homogeneous coordinates** (x, y, 1):
 
@@ -193,13 +205,13 @@ Translation        Scaling            Rotation (anticlockwise)
 
 **Window** is what to show (world); **viewport** is where to show it (device).
 
-### 2.8 Clipping
+#### Clipping
 
 **Cohen-Sutherland:** 4-bit code (top, bottom, right, left; the bit order depends on the book). Both codes 0000: accept. Bitwise AND ≠ 0: reject. Otherwise clip and test again.
 
 **Liang-Barsky:** parametric, fewer intersection calculations. **Sutherland-Hodgman:** clips a polygon against one edge at a time; may join parts wrongly for concave polygons. **Weiler-Atherton** handles concave polygons.
 
-### 2.9 3D graphics
+#### 3D graphics
 
 **Projection**
 
@@ -228,7 +240,7 @@ Translation        Scaling            Rotation (anticlockwise)
 
 **Shading:** *flat* (one intensity for each polygon), *Gouraud* (interpolates intensities), *Phong* (interpolates **normals**, better highlights, slower). **Phong illumination:** ambient + diffuse (Lambert, N·L) + specular ((R·V)ⁿ).
 
-### 2.10 Further topics named in the official syllabus
+#### Further topics named in the official syllabus
 
 **Syntax:** usually written in **BNF** (`<exp> ::= <exp> + <term> | <term>`) or EBNF with `{ }` for repetition and `[ ]` for options. **Semantics** may be *operational*, *denotational* or *axiomatic* (Hoare triples {P} S {Q}).
 
@@ -264,20 +276,20 @@ Translation        Scaling            Rotation (anticlockwise)
 
 **3D clipping:** against a view volume, a box for parallel and a frustum for perspective projection; the Cohen-Sutherland code grows to **6 bits**.
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | Bezier | B-spline |
 |---|---|
 | Global control | Local control |
 | Degree = points − 1 | Degree chosen separately |
 
-## 4. Formulas
+### Formulas
 
 - Cubic Bezier: P(t) = (1−t)³P₀ + 3t(1−t)²P₁ + 3t²(1−t)P₂ + t³P₃
 - Window to viewport scale: sx = viewport width / window width
 - Perspective (centre at origin, plane z = d): x' = xd/z, y' = yd/z
 
-## 5. Solved examples
+### Solved examples
 
 **1. Pointer arithmetic.**
 
@@ -311,7 +323,7 @@ Three calls return **1, 2, 3** because s keeps its value.
 
 **10. Array address.** Row-major int A[10][20], base 1000, 4 bytes, A[2][3]: 1000 + (40 + 3) × 4 = **1172**.
 
-## 6. Common traps
+### Common traps
 
 - `sizeof` of an array parameter gives the pointer size.
 - `char *s = "abc"` must not be modified; `char s[] = "abc"` can be.
@@ -320,12 +332,12 @@ Three calls return **1, 2, 3** because s keeps its value.
 - Valid XML must be well-formed, but not every well-formed document is valid.
 - Gouraud interpolates colours, Phong shading interpolates normals. Phong *illumination* is a different thing.
 
-## 7. Memory aids
+### Memory aids
 
 - Z-buffer = image space, needs memory.
 - **G**ouraud: **G**rades of colour. **P**hong: **P**erpendiculars (normals).
 
-## 8. Quick revision
+### Quick revision
 
 - Constructors: base to derived. Destructors: derived to base.
 - Pure virtual function makes a class abstract.
@@ -335,11 +347,9 @@ Three calls return **1, 2, 3** because s keeps its value.
 - Cavalier 1, cabinet ½.
 - Bezier with n + 1 points: degree n.
 
-## 9. Practice MCQs
+## Unit test
 
-More practice: [Q21 to Q30 on newer topics](../practice/paper-2-newer-topics.md).
-
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** What is the output?
 
@@ -529,7 +539,7 @@ III. A constructor cannot be virtual.
 - (C) C
 - (D) Prolog
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

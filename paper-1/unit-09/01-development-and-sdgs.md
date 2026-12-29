@@ -1,10 +1,12 @@
 # Development, environment and human impact
 
-[Back to Unit 9](../09-people-development-environment.md)
+[Unit 9: People, Development and Environment](../09-people-development-environment.md)
 
 **Syllabus covered:** development and environment: MDGs and SDGs; human and environment interaction: anthropogenic activities and their impacts.
 
-## Sustainable development
+## Learn
+
+### Sustainable development
 
 **Start here.** You inherit a mango orchard. You may cut all the trees and be rich for a year, or pick the fruit every year and leave the orchard to your children. The second way is *sustainable*.
 
@@ -32,7 +34,7 @@ flowchart TD
 | 2012 | Rio+20: *The Future We Want* |
 | **2015** | *Transforming our World*: SDGs |
 
-## MDGs and SDGs
+### MDGs and SDGs
 
 | | MDGs | SDGs |
 |---|---|---|
@@ -57,7 +59,7 @@ flowchart TD
 
 **Asked often:** 4 education, 5 gender, 6 water, 7 energy, 13 climate, 14 water life, 15 land life. The motto is "**Leave no one behind**". In India **NITI Aayog** follows the goals with the *SDG India Index*.
 
-## Humans and nature
+### Humans and nature
 
 | View | Says |
 |---|---|
@@ -73,7 +75,7 @@ flowchart TD
 
 **Deep ecology** (Arne Næss): nature has a value of its own. *Shallow* ecology protects nature for human use.
 
-## Anthropogenic activities
+### Anthropogenic activities
 
 *Anthropogenic* = caused by people.
 
@@ -105,7 +107,11 @@ flowchart TD
 
 **Expert note.** *Planetary boundaries* (Rockström, 2009) name nine limits, such as climate, species loss, and nitrogen. *Anthropocene* is a proposed name for the age shaped by people; geologists voted against making it a formal epoch in 2024.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. Which SDG is about quality education?
 2. How many MDGs were there, and until when?
@@ -119,5 +125,85 @@ flowchart TD
 2. **Eight, until 2015**.
 3. **Possibilism**.
 4. **NITI Aayog**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Global goals.* Match each Sustainable Development Goal with its number.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | No poverty | **I** | SDG 1 |
+| **B** | Quality education | **II** | SDG 6 |
+| **C** | Gender equality | **III** | SDG 5 |
+| **D** | Clean water and sanitation | **IV** | SDG 4 |
+
+Options:
+
+- (A) A-IV, B-III, C-I, D-II
+- (B) A-II, B-IV, C-I, D-III
+- (C) A-III, B-IV, C-I, D-II
+- (D) A-I, B-IV, C-III, D-II
+
+<details><summary>Show answer</summary>
+
+**(D)** A-I, B-IV, C-III, D-II
+
+There are 17 goals. Climate action is number 13.
+
+</details>
+
+**Q2.** *Millennium goals.* How many Millennium Development Goals were there (2000 to 2015)?
+
+- (A) 10
+- (B) 15
+- (C) 17
+- (D) 8
+
+<details><summary>Show answer</summary>
+
+**(D)** 8
+
+They were followed by the 17 Sustainable Development Goals for 2015 to 2030.
+
+</details>
+
+**Q3.** *Three pillars.* The three pillars of sustainable development are
+
+- (A) air, water and soil
+- (B) state, market and family
+- (C) environment, society and economy
+- (D) past, present and future
+
+<details><summary>Show answer</summary>
+
+**(C)** environment, society and economy
+
+A step is sustainable only if it can last in all three.
+
+</details>
+
+**Q4.** *Human effects.* Which human activities lower the variety of species?
+
+- **A.** Clearing forests
+- **B.** Bringing in foreign species
+- **C.** Creating wildlife corridors
+- **D.** Overfishing
+
+Options:
+
+- (A) A, B and D only
+- (B) B and D only
+- (C) D only
+- (D) A only
+
+<details><summary>Show answer</summary>
+
+**(A)** A, B and D only
+
+Corridors join separated habitats and help species.
 
 </details>

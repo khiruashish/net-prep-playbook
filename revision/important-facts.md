@@ -144,7 +144,7 @@ Facts marked † were checked on 26 December 2026 through secondary sources and 
 
 ## Full forms
 
-See the table in [Paper 1, Unit 8](../paper-1/08-ict.md#28-full-forms). Others:
+See the table in [Paper 1, Unit 8](../paper-1/08-ict.md?id=full-forms). Others:
 
 | Short | Full form |
 |---|---|

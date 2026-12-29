@@ -1,8 +1,30 @@
-# Paper 2, Unit 5: System Software and Operating System
+# Unit 5: System Software and Operating System
 
-[Back to index](../README.md)
+[Paper 2](README.md)
 
-## 1. Syllabus checklist
+## Topics
+
+| Topic | Practice questions | Asked in past papers |
+|---|---|---|
+| [1. System software](unit-05/01-system-software.md) | 4 | 6 |
+| [2. Operating system basics](unit-05/02-operating-system-basics.md) | 4 | 12 |
+| [3. Process management](unit-05/03-process-management.md) | 8 | 28 |
+| [4. Threads](unit-05/04-threads.md) | 6 | 6 |
+| [5. CPU scheduling](unit-05/05-cpu-scheduling.md) | 7 | 25 |
+| [6. Deadlocks](unit-05/06-deadlocks.md) | 4 | 8 |
+| [7. Memory management](unit-05/07-memory-management.md) | 9 | 39 |
+| [8. Storage and files](unit-05/08-storage-and-files.md) | 9 | 35 |
+| [9. Security and virtual machines](unit-05/09-security-and-virtual-machines.md) | 6 | 1 |
+| [10. Linux and Windows](unit-05/10-linux-and-windows.md) | 4 | 14 |
+| [11. Distributed systems](unit-05/11-distributed-systems.md) | 5 | 2 |
+
+The last column counts questions in 19 papers, December 2016 to June 2026.
+
+## Revision notes
+
+The whole unit in short form. Use it after 1 day, 7 days and 30 days.
+
+### Syllabus checklist
 
 - [ ] System software: machine, assembly and high-level languages, compilers, interpreters, assemblers, loading, linking, relocation, macros, debuggers
 - [ ] OS basics: structure, operations, system calls, design, boot
@@ -16,18 +38,9 @@
 
 Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
-## 2. Concept notes
+### Concept notes
 
-This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
-
-- [System software and OS basics](unit-05/01-system-software-and-os-basics.md)
-- [Processes, threads and synchronisation](unit-05/02-processes-threads-synchronisation.md)
-- [CPU scheduling and deadlocks](unit-05/03-cpu-scheduling-and-deadlocks.md)
-- [Memory management](unit-05/04-memory-management.md)
-- [Storage, files and input-output](unit-05/05-storage-files-io.md)
-- [Security, virtual machines, Linux, Windows and distributed systems](unit-05/06-security-vm-linux-windows-distributed.md)
-
-### 2.1 System software
+#### System software
 
 | Program | Input to output |
 |---|---|
@@ -43,7 +56,7 @@ This section is the short version for revision. For step-by-step explanations wi
 - **Macro:** expanded inline before translation; no call overhead but larger code. A **subroutine** has one copy and a call overhead.
 - **Debugger:** breakpoints, single step, inspecting variables.
 
-### 2.2 OS basics
+#### OS basics
 
 **User mode vs kernel mode:** a mode bit protects the system. A **system call** moves from user to kernel through a trap.
 
@@ -59,7 +72,7 @@ This section is the short version for revision. For step-by-step explanations wi
 
 **Boot:** power on, firmware (BIOS/UEFI), boot loader, kernel, first process.
 
-### 2.3 Processes and threads
+#### Processes and threads
 
 ```mermaid
 stateDiagram-v2
@@ -86,7 +99,7 @@ stateDiagram-v2
 
 Models: many-to-one, one-to-one, many-to-many.
 
-### 2.4 CPU scheduling
+#### CPU scheduling
 
 - Turnaround = completion − arrival. Waiting = turnaround − burst. Response = first run − arrival.
 
@@ -101,7 +114,7 @@ Models: many-to-one, one-to-one, many-to-many.
 | Multilevel feedback queue | Processes move among queues |
 | HRRN | Response ratio = (waiting + service)/service; no starvation |
 
-### 2.5 Synchronisation
+#### Synchronisation
 
 **Critical section requirements:** mutual exclusion, progress, bounded waiting.
 
@@ -116,7 +129,7 @@ Producer: `wait(empty); wait(mutex); insert; signal(mutex); signal(full);` Rever
 
 **IPC:** shared memory (fast) or message passing (easier across machines). Also pipes, sockets, signals.
 
-### 2.6 Deadlock
+#### Deadlock
 
 **Four necessary conditions (Coffman):** mutual exclusion, hold and wait, no preemption, circular wait.
 
@@ -131,7 +144,7 @@ Producer: `wait(empty); wait(mutex); insert; signal(mutex); signal(full);` Rever
 - An unsafe state is not necessarily a deadlock.
 - m identical resources, n processes each needing at most k: no deadlock if **m ≥ n(k − 1) + 1**.
 
-### 2.7 Main memory
+#### Main memory
 
 **Contiguous allocation:** first fit, best fit (smallest sufficient hole), worst fit (largest hole). *External* fragmentation: free memory is scattered; cured by compaction. *Internal*: unused space inside an allocated block.
 
@@ -145,7 +158,7 @@ Producer: `wait(empty); wait(mutex); insert; signal(mutex); signal(full);` Rever
 - Page table entries = 2^(virtual bits − offset bits).
 - **TLB** caches translations. **Multilevel** page tables save space for sparse address spaces. An **inverted** page table has one entry for each *frame*.
 
-### 2.8 Virtual memory
+#### Virtual memory
 
 **Demand paging** loads a page only when used. A **page fault** traps to the OS, which finds a frame, reads the page, updates the table and restarts the instruction.
 
@@ -163,7 +176,7 @@ Producer: `wait(empty); wait(mutex); insert; signal(mutex); signal(full);` Rever
 
 **Copy-on-write:** parent and child share pages until one writes.
 
-### 2.9 Disk
+#### Disk
 
 | Algorithm | Rule |
 |---|---|
@@ -184,7 +197,7 @@ Producer: `wait(empty); wait(mutex); insert; signal(mutex); signal(full);` Rever
 | 6 | Double distributed parity | 2 |
 | 10 | Mirrors, then stripes | 1 in each pair |
 
-### 2.10 Files
+#### Files
 
 | Allocation | Random access | Problem |
 |---|---|---|
@@ -198,25 +211,25 @@ Producer: `wait(empty); wait(mutex); insert; signal(mutex); signal(full);` Rever
 
 **Hard link:** another name for the same inode. **Symbolic link:** a file containing a path; can cross file systems.
 
-### 2.11 Protection and security
+#### Protection and security
 
 **Access matrix:** rows = domains (subjects), columns = objects. Stored by *column* it is an **access control list**; by *row* it is a **capability list**.
 
 Principle of **least privilege**. Threats: Trojan horse, trap door, logic bomb, stack/buffer overflow, virus, worm, denial of service. See Unit 9 for cryptography.
 
-### 2.12 Virtual machines
+#### Virtual machines
 
 **Type 1 hypervisor:** runs on hardware (Xen, ESXi, Hyper-V). **Type 2:** runs on a host OS (VirtualBox). **Containers** share the host's kernel and are lighter.
 
 **Paravirtualisation:** the guest is modified to cooperate with the hypervisor.
 
-### 2.13 Linux and Windows
+#### Linux and Windows
 
 **Linux:** monolithic with loadable modules. Permissions `rwx` for user, group, others: 754 = rwxr-xr--. Commands: `ls`, `chmod`, `grep`, `ps`, `kill`. Everything is treated as a file; virtual file system layer; `clone()` creates processes and threads.
 
 **Windows:** hybrid kernel, HAL, registry, NTFS (master file table, journaling, ACLs), priority-based preemptive scheduling with 32 levels.
 
-### 2.14 Distributed systems
+#### Distributed systems
 
 Goals: resource sharing, transparency, scalability, fault tolerance.
 
@@ -226,7 +239,7 @@ Goals: resource sharing, transparency, scalability, fault tolerance.
 - **RPC** uses stubs to hide communication. **DFS:** NFS, AFS.
 - **Byzantine agreement** (oral messages): at least **3m + 1** processes to tolerate m traitors.
 
-### 2.15 Further topics named in the official syllabus
+#### Further topics named in the official syllabus
 
 **Threads in practice**
 
@@ -268,7 +281,7 @@ Goals: resource sharing, transparency, scalability, fault tolerance.
 
 **Distributed systems:** a *network* OS (users know the machines) and a *distributed* OS (users see one system). **Robustness:** detect failure with heartbeat messages and time-outs, reconfigure, recover. **DFS:** *location transparency* (name does not show the place) and *location independence* (name stays the same if the file moves); *stateful* or *stateless* servers.
 
-## 3. Comparison to remember
+### Comparison to remember
 
 | Process | Thread |
 |---|---|
@@ -276,7 +289,7 @@ Goals: resource sharing, transparency, scalability, fault tolerance.
 | Costly to create and switch | Cheap |
 | Strong isolation | A fault may affect all |
 
-## 4. Formulas
+### Formulas
 
 | Quantity | Formula |
 |---|---|
@@ -286,7 +299,7 @@ Goals: resource sharing, transparency, scalability, fault tolerance.
 | Physical address | frame × page size + offset |
 | Best page size (overhead) | √(2se), s process size, e entry size |
 
-## 5. Solved examples
+### Solved examples
 
 **1. SRTF.** P1 (arrival 0, burst 8), P2 (1, 4), P3 (2, 9), P4 (3, 5).
 P1 0-1, P2 1-5, P4 5-10, P1 10-17, P3 17-26. Waiting: P1 9, P2 0, P3 15, P4 2. Average 26/4 = **6.5**.
@@ -310,7 +323,7 @@ FIFO with 3 frames: **9** faults; with 4 frames: **10**. This is Belady's anomal
 
 **10. Semaphore.** Value 7, then 20 P and 15 V operations: 7 − 20 + 15 = **2**.
 
-## 6. Common traps
+### Common traps
 
 - SJF is optimal for average *waiting* time, not for response time.
 - Paging has no external fragmentation, but it has internal.
@@ -319,12 +332,12 @@ FIFO with 3 frames: **9** faults; with 4 frames: **10**. This is Belady's anomal
 - Zombie and orphan are opposite: one's child is done and waiting to be collected, the other lost its parent.
 - Threads do not share stacks.
 
-## 7. Memory aids
+### Memory aids
 
 - Deadlock: **M-H-N-C** (Mutual, Hold, No preemption, Circular).
 - **C**-list = **C**apability = ro**w** of a subject; ACL = per object.
 
-## 8. Quick revision
+### Quick revision
 
 - Pass 1: symbol table; pass 2: code.
 - n forks: 2ⁿ processes.
@@ -334,11 +347,9 @@ FIFO with 3 frames: **9** faults; with 4 frames: **10**. This is Belady's anomal
 - Ricart-Agrawala: 2(N − 1) messages.
 - Thrashing: reduce multiprogramming.
 
-## 9. Practice MCQs
+## Unit test
 
-More practice: [Q41 to Q50 on newer topics](../practice/paper-2-newer-topics.md).
-
-Original NET-style questions. Try all 25 in 30 minutes before opening the key.
+25 original questions on the whole unit. Give yourself 30 minutes. They are not previous-year questions.
 
 **Q1.** In a two-pass assembler, the first pass mainly
 
@@ -526,7 +537,7 @@ A. Read the page from disk, B. Trap to the OS, C. Restart the instruction, D. Up
 - (C) Priority scheduling
 - (D) SRTF
 
-## 10. Answer key with explanations
+### Answer key
 
 <details>
 <summary>Show answers</summary>

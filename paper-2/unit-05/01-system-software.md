@@ -1,0 +1,324 @@
+# System software
+
+[Unit 5: System Software and Operating System](../05-system-software-operating-system.md)
+
+*Helper programs: assemblers, macro processors, compilers, interpreters, linkers, loaders, debuggers*
+
+**Exam weight:** 6 questions in 5 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+**System software** runs the computer and helps other programs. **Application software** does jobs for you, such as a browser.
+
+From your code to a running program:
+
+- **Preprocessor:** handles lines such as #include.
+- **Compiler:** turns C code into assembly or object code.
+- **Assembler:** turns assembly into object code.
+- **Linker:** joins your code with library code into one file.
+- **Loader:** puts the program into memory and starts it.
+
+A **two-pass assembler** makes two trips. **Pass 1** gives addresses and builds the **symbol table**. **Pass 2** produces the machine code. This solves the **forward reference**: using a label before it is defined.
+
+A **macro** is a short name for a group of lines. The **macro processor** pastes the full lines wherever the name appears.
+
+**Worked example.** Macro or function? A macro used 10 times is copied 10 times: larger program, no call delay. A function has one copy: smaller program, a small delay for each call.
+
+**Loader jobs:** **allocation** (find space), **linking**, **relocation** (adjust the addresses) and **loading**. An **absolute loader** uses fixed addresses. A **relocating loader** can place the program anywhere. **Dynamic linking** joins library code only at run time, so programs share one copy (DLL files).
+
+An **interpreter** runs code directly. A **debugger** pauses a program so that you can look inside, using **breakpoints**.
+
+**Exam tip.** Table names: MOT (machine opcodes), POT (pseudo-opcodes), ST (symbols), LT (literals), MNT and MDT (macro names and definitions).
+
+**Quick check.** Which program joins several object files into one?
+
+<details>
+<summary>Show the answer</summary>
+
+The linker.
+
+</details>
+
+### Machine, assembly and high-level languages
+
+| | Machine | Assembly | High-level |
+|---|---|---|---|
+| Looks like | 1011 0001 | ADD R1, R2 | total = a + b |
+| Needs | Nothing | Assembler | Compiler or interpreter |
+| Portable | No | No | Yes |
+| Speed of writing | Very slow | Slow | Fast |
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q9.
+
+### From source to running program
+
+```mermaid
+flowchart LR
+  A[prog.c] -->|Preprocessor| B[prog.i] -->|Compiler| C[prog.s] -->|Assembler| D[prog.o] -->|Linker + libraries| E[prog.exe] -->|Loader| F[Running in memory]
+```
+
+### Compiler and interpreter compared
+
+| | Compiler | Interpreter |
+|---|---|---|
+| Translates | Whole program | One statement at a time |
+| Running speed | Faster | Slower |
+| Errors | Shown together | Stops at the first |
+| Makes a separate file | Yes | No |
+| Examples | C, C++ | Python shell, BASIC |
+
+A **just-in-time (JIT)** compiler translates the busy parts while running, as in Java. A **cross compiler** runs on one machine and makes code for another. A compiler written in its own language is built by **bootstrapping**.
+
+### Linking and relocation, worked
+
+File A is placed at address 0 and calls function f, which is in file B. The linker puts B after A, at address 200. If f is at place 30 in B, its final address is 230, and the call in A is corrected to 230.
+
+- **External reference:** a name used here and defined elsewhere.
+- **Relocation:** adjusting addresses because the program was moved.
+- **Static linking:** library code is copied in. Large file, no surprises.
+- **Dynamic linking:** joined while loading or running. Small file, shared copy (.dll, .so).
+
+### Macros in detail
+
+```text
+MACRO
+INCR  &X
+      LDA &X
+      ADD ONE
+      STA &X
+MEND
+INCR  TOTAL      / becomes three lines with TOTAL
+```
+
+&X is a **parameter**. **Conditional macros** (AIF, AGO) keep or skip lines. **Nested macros** use one macro inside another. Expansion happens before assembly, so it adds no delay when running.
+
+### Loaders and debuggers
+
+| Loader | Point |
+|---|---|
+| Compile-and-go | Runs at once; nothing saved |
+| Absolute | Fixed addresses given by the programmer |
+| Relocating | Can go anywhere |
+| Direct linking | Joins several parts; the most general |
+| Dynamic | Loads a part only when needed |
+
+A **debugger** lets you stop at a breakpoint, run one step, look at variables and see which function called which (**stack trace**).
+
+### Lex, YACC and what the linker does
+
+**Lex** takes regular expressions and makes a scanner. **YACC** takes a grammar and makes an LALR parser.
+
+**Linker:** joins object files, resolves external names, relocates. **Loader:** brings the program into memory. **Not** a linker's job: allocating memory at run time.
+
+**Good programming habits (modular programming):** small modules, one entry and one exit, clear interfaces, little shared data, meaningful names. **Structured programming** uses only sequence, choice and loop: the **Böhm-Jacopini** theorem says these are enough.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q33, Q35.
+
+### Matching the system programs
+
+| Program | In one line |
+|---|---|
+| Macro processor | Expands short names into code |
+| Assembler | Assembly → object code |
+| Compiler | High-level → object or machine code |
+| Loader | Gives memory, relocates, starts |
+| Linker | Joins object files |
+| Cross compiler | Runs on machine A, makes code for machine B |
+
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q90; [June 2026](../../previous-papers/sessions/june-2026.md) Q96.
+
+### Load-and-go assembler
+
+It writes the machine code **straight into memory** and starts it. No object file is made, so it is quick for small student programs, but the program must be assembled again every time.
+
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q97.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### From source code to a running program
+
+**Start here.** You write `x = a + b`. The processor understands only numbers. Several programs translate in between.
+
+```mermaid
+flowchart LR
+  S[main.c] --> P[Preprocessor] --> C[Compiler] --> A[Assembler] --> O[main.o]
+  O --> L[Linker]
+  LIB[Libraries] --> L
+  L --> E[Executable] --> LD[Loader] --> M[Process in memory]
+```
+
+| Language level | Example | One line gives |
+|---|---|---|
+| Machine | 10110000 01100001 | – |
+| Assembly | MOV AL, 61h | About one machine instruction |
+| High level | x = a + b; | Several |
+
+| | Compiler | Interpreter |
+|---|---|---|
+| Translates | Whole program first | Statement by statement while running |
+| Speed of the program | Faster | Slower |
+| Errors | Reported together before the run | Found when reached |
+| Example | C | Classic shell, BASIC |
+
+Java uses both: `javac` makes bytecode; the JVM interprets it and compiles the busy parts (JIT).
+
+### Assembler
+
+- **Pass 1:** count addresses with the *location counter*, and put labels in the symbol table.
+- **Pass 2:** produce machine code.
+
+A **forward reference** (a label used before it is defined) is the reason for two passes. A one-pass assembler leaves a gap and fills it later (*backpatching*).
+
+### Macros
+
+A macro is a named piece of text that is **copied** into the program before translation.
+
+| | Macro | Subroutine |
+|---|---|---|
+| Copies of the code | One for each use | One |
+| Call and return cost | None | Yes |
+| Memory | More | Less |
+
+**Trap in C.** `#define SQ(x) x*x` makes SQ(2+3) into 2+3*2+3 = **11**. Write `((x)*(x))`.
+
+### Linking, relocation, loading
+
+**Linker** joins object files and resolves *external references*: main.o calls `printf`, which is in the library.
+
+**Relocation.** Each file was compiled as if it began at 0. When it is placed at 5000, its addresses must be adjusted by 5000.
+
+| Address binding at | Can the program move later? |
+|---|---|
+| Compile time | No; must be recompiled |
+| Load time | Not after loading |
+| Run time | **Yes**, with MMU hardware |
+
+| | Static linking | Dynamic linking |
+|---|---|---|
+| Library code | Copied into the program | Shared, found when loaded or run |
+| File size | Larger | Smaller |
+| Library update | Relink | Automatic |
+| Risk | – | Missing or wrong version |
+
+**Loader's four jobs:** allocation, linking, relocation, loading. An *absolute* loader only loads. **Debugger:** breakpoints, single steps, watching variables.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. Which program resolves a call to a function in another object file?
+2. Which binding time allows a process to be moved while running?
+
+<details>
+<summary>Show answers</summary>
+
+1. The **linker**.
+2. **Run time**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Programs.* Match each program with its result.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Assembler | **I** | Machine code from assembly language |
+| **B** | Compiler | **II** | Translates and runs line by line |
+| **C** | Interpreter | **III** | Translates a whole high-level program |
+| **D** | Linker | **IV** | One program from several object files |
+
+Options:
+
+- (A) A-I, B-III, C-II, D-IV
+- (B) A-II, B-III, C-IV, D-I
+- (C) A-IV, B-III, C-II, D-I
+- (D) A-I, B-II, C-IV, D-III
+
+<details><summary>Show answer</summary>
+
+**(A)** A-I, B-III, C-II, D-IV
+
+The loader then brings the program into memory.
+
+</details>
+
+**Q2.** *Relocation.* A program was linked for address 0 and is loaded at 4000. An address in it says 120. Which address is really used?
+
+- (A) 120
+- (B) 3880
+- (C) 4000
+- (D) 4120
+
+<details><summary>Show answer</summary>
+
+**(D)** 4120
+
+Relocation adds the start address.
+
+</details>
+
+**Q3.** *Macros and subroutines.* Which are true?
+
+- **A.** A macro is expanded before the translation
+- **B.** Many uses of a macro make the program longer
+- **C.** A macro call saves a return address
+- **D.** A subroutine exists only once in memory
+
+Options:
+
+- (A) A and B only
+- (B) A, B and D only
+- (C) A only
+- (D) B, C and D only
+
+<details><summary>Show answer</summary>
+
+**(B)** A, B and D only
+
+So macros save time and subroutines save space.
+
+</details>
+
+**Q4.** *Dynamic linking.* What is an advantage of dynamic linking?
+
+- (A) The program needs no library at all
+- (B) The compiler is no longer needed
+- (C) Several programs can share one copy of a library
+- (D) The program can never fail because of a missing file
+
+<details><summary>Show answer</summary>
+
+**(C)** Several programs can share one copy of a library
+
+The price is that the library must be there when the program starts.
+
+</details>
+
+## Past papers
+
+4 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2026](../../previous-papers/sessions/june-2026.md) | 96 |
+| [June 2023](../../previous-papers/sessions/june-2023.md) | 90 |
+| [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) | 9 |
+| [September 2022](../../previous-papers/sessions/september-2022.md) | 97 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q33: Which tool specifies lexical and syntax analysis?
+- Q35: Functions of a linker.

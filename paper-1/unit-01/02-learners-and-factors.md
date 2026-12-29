@@ -1,10 +1,12 @@
 # Learners and the factors that affect teaching
 
-[Back to Unit 1](../01-teaching-aptitude.md)
+[Unit 1: Teaching Aptitude](../01-teaching-aptitude.md)
 
 **Syllabus covered:** learner's characteristics (adolescent and adult; academic, social, emotional and cognitive); individual differences; factors affecting teaching (teacher, learner, support material, facilities, learning environment, institution).
 
-## Adolescents and adults
+## Learn
+
+### Adolescents and adults
 
 **Start here.** Teach a 15-year-old and a 40-year-old manager the same spreadsheet lesson. The first asks "Will this come in the exam?" The second asks "Will this save me time on Monday?"
 
@@ -15,7 +17,7 @@
 | Emotional | Quick changes; *identity* | Steadier; may fear looking foolish |
 | Cognitive | Begins abstract thinking | Uses experience; solves real problems |
 
-### Andragogy (Malcolm Knowles)
+#### Andragogy (Malcolm Knowles)
 
 Adults: (1) want to know **why**; (2) direct **themselves**; (3) bring **experience**; (4) are **ready** when life needs it; (5) prefer **problems** to subjects; (6) are moved from **within**.
 
@@ -23,7 +25,7 @@ Adults: (1) want to know **why**; (2) direct **themselves**; (3) bring **experie
 |---|---|---|
 | Teacher leads | Learner directs, teacher helps | Learner decides even *what* to learn |
 
-## How thinking and character develop
+### How thinking and character develop
 
 **Piaget: stages of thinking**
 
@@ -52,7 +54,7 @@ flowchart LR
 | Maslow | Needs: physiological, safety, belonging, esteem, self-actualisation |
 | Bandura | Learning by *watching*; self-efficacy |
 
-## Theories of learning
+### Theories of learning
 
 | Theory | Learning is | Teacher | Names |
 |---|---|---|---|
@@ -65,7 +67,7 @@ flowchart LR
 - **Skinner:** *positive* reinforcement adds something good. *Negative* reinforcement removes something bad. **It is not punishment.** Both increase the behaviour.
 - **Gestalt (Köhler):** insight, the "aha" moment.
 
-## Individual differences
+### Individual differences
 
 Learners differ in ability, prior knowledge, interest, speed, language, culture, gender and disability.
 
@@ -80,7 +82,7 @@ Learners differ in ability, prior knowledge, interest, speed, language, culture,
 
 **Expert note.** Books often advise matching teaching to a "visual" or "auditory" learner. Research has not found good evidence that this matching improves results. Using *several* media for everybody does help. In the exam, choose "use varied methods".
 
-## What affects teaching?
+### What affects teaching?
 
 ```mermaid
 flowchart TD
@@ -107,7 +109,11 @@ flowchart TD
 
 **Class control.** Best is prevention: interesting work, clear rules, attention to all. Punishment and public shame are never the right choice in an exam option.
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. A child says that the taller glass has more water, though both hold the same. Which stage is it?
 2. A teacher stops the extra homework because the class did well. Which kind of reinforcement is it?
@@ -121,5 +127,85 @@ flowchart TD
 2. **Negative reinforcement**.
 3. **Prior knowledge**.
 4. **Heutagogy**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Kinds of learners.* Match each kind of learner with a helpful step.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Visual | **I** | Large print and audio files |
+| **B** | Auditory | **II** | Models and doing things by hand |
+| **C** | Kinaesthetic | **III** | Diagrams and charts |
+| **D** | Learner with low vision | **IV** | Discussion and spoken explanation |
+
+Options:
+
+- (A) A-I, B-III, C-II, D-IV
+- (B) A-III, B-I, C-IV, D-II
+- (C) A-III, B-IV, C-II, D-I
+- (D) A-III, B-II, C-I, D-IV
+
+<details><summary>Show answer</summary>
+
+**(C)** A-III, B-IV, C-II, D-I
+
+A mix of ways helps the whole class. Fixed "learning styles" have weak support in research, but exams still ask these pairs.
+
+</details>
+
+**Q2.** *Prior knowledge.* David Ausubel said that the most important single factor in learning is
+
+- (A) the size of the class
+- (B) what the learner already knows
+- (C) the voice of the teacher
+- (D) the age of the learner
+
+<details><summary>Show answer</summary>
+
+**(B)** what the learner already knows
+
+His idea of **advance organisers** builds a bridge from old to new knowledge.
+
+</details>
+
+**Q3.** *Adolescent learners.* Which are typical of adolescent learners?
+
+- **A.** Strong influence of friends of the same age
+- **B.** Search for an own identity
+- **C.** No interest in independence
+- **D.** Growing ability to think in abstract terms
+
+Options:
+
+- (A) B and D only
+- (B) All of them
+- (C) B, C and D only
+- (D) A, B and D only
+
+<details><summary>Show answer</summary>
+
+**(D)** A, B and D only
+
+Erikson calls the main task of this age identity against role confusion.
+
+</details>
+
+**Q4.** *Factors.* Which of these is a factor of the **institution** and not of the teacher or the learner?
+
+- (A) The library and laboratory
+- (B) Family background of the student
+- (C) Knowledge of the subject
+- (D) Motivation to learn
+
+<details><summary>Show answer</summary>
+
+**(A)** The library and laboratory
+
+Buildings, equipment, rules and leadership belong to the institution.
 
 </details>

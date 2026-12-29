@@ -1,0 +1,365 @@
+# Software quality
+
+[Unit 6: Software Engineering](../06-software-engineering.md)
+
+*Is it good? McCall’s factors, ISO 9126, reviews, CMM levels, reliability*
+
+**Exam weight:** 21 questions in 11 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
+
+## Learn
+
+### The basics
+
+**Quality** means the software does what is needed, reliably, and is pleasant to use and change.
+
+**McCall's factors** come in three groups:
+
+- **Using it (operation):** correctness, reliability, efficiency, integrity, usability.
+- **Changing it (revision):** maintainability, flexibility, testability.
+- **Moving it (transition):** portability, reusability, interoperability.
+
+**ISO 9126** has six: functionality, reliability, usability, efficiency, maintainability, portability. **ISO 25010** is its newer replacement.
+
+**Quality assurance (QA)** improves the process, to prevent faults. **Quality control (QC)** checks the product, to find faults.
+
+**Reviews:** a **walkthrough** is informal, led by the author. An **inspection** is formal, with trained roles and a checklist. Reviews find faults early, when they are cheap.
+
+**CMM levels:** 1 **Initial** (chaotic), 2 **Repeatable**, 3 **Defined** (written standard process), 4 **Managed** (measured), 5 **Optimizing** (always improving).
+
+**Reliability:** **MTTF** = average time until it fails. **MTTR** = average time to repair. **MTBF** = MTTF + MTTR. **Availability** = MTTF / (MTTF + MTTR).
+
+**Worked example.** MTTF 98 hours, MTTR 2 hours: availability = 98 / 100 = 98%.
+
+**Six Sigma** aims at no more than 3.4 defects per million chances, using **DMAIC**: define, measure, analyse, improve, control.
+
+**Exam tip.** Error (a person's mistake) → fault or bug (in the code) → failure (seen by the user).
+
+**Quick check.** At which CMM level is the process first standardised for the whole organisation?
+
+<details>
+<summary>Show the answer</summary>
+
+Level 3, Defined.
+
+</details>
+
+### McCall and ISO 9126 side by side
+
+| McCall group | Factors | Question |
+|---|---|---|
+| Operation | Correctness, reliability, efficiency, integrity, usability | Does it work well now? |
+| Revision | Maintainability, flexibility, testability | Can I fix and change it? |
+| Transition | Portability, reusability, interoperability | Can I use it elsewhere? |
+
+**ISO 9126 (six):** functionality, reliability, usability, efficiency, maintainability, portability.
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q83; [June 2025](../../previous-papers/sessions/june-2025.md) Q10, Q25.
+
+### Quality control, assurance and cost of quality
+
+| | Assurance (QA) | Control (QC) |
+|---|---|---|
+| Looks at | The process | The product |
+| Aim | Prevent faults | Find faults |
+| Example | Coding standards, training | Testing, inspection |
+
+**Cost of quality:** **prevention** (training), **appraisal** (testing), **internal failure** (fixing before delivery), **external failure** (complaints, lost trust). A fault found after delivery costs many times more than one found in the needs stage.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q51.
+
+### Reviews and defect removal
+
+**DRE (defect removal efficiency)** = E ÷ (E + D), where E = faults found before delivery and D = after.
+
+**Worked example.** 90 found before and 10 after: DRE = 90%.
+
+A **formal technical review** has 3 to 5 people, lasts under 2 hours, needs preparation, and judges the product, not the person.
+
+### Risk management
+
+| Kind | Example |
+|---|---|
+| Project | Two people leave |
+| Technical | A new tool does not work |
+| Business | Nobody wants the product |
+| Known / predictable / unpredictable | Late plan / staff turnover / flood |
+
+**Risk table:** list each risk with its probability and impact, sort, and manage those above a cut-off line.
+
+**Worked example.** 60 parts are to be reused, but 30% will have to be built new: 18 parts × 100 lines × ₹1,000 per line = ₹18,00,000. If the chance is 80%, exposure = **₹14,40,000**.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q56; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q22.
+
+### RMMM with an example
+
+Risk: key staff may leave (70%).
+
+- **Mitigation** (before): find out why people leave, share knowledge, write documents.
+- **Monitoring** (during): watch morale, pay and other offers.
+- **Management** (if it happens): a trained backup takes over.
+
+**Reactive** strategy waits for trouble. **Proactive** strategy plans for it.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q59.
+
+### Software reliability
+
+Hardware wears out, giving a **bathtub curve**: many early failures, few in the middle, many at the end. Software does not wear out, but each change can add new faults.
+
+**Worked example.** Failure rate λ = 0.01 per hour. MTTF = 1/λ = 100 hours. The chance of running 10 hours without failure is e^(−0.1) ≈ **0.905**.
+
+**Reliability** is no failure for a time. **Availability** is being up when needed. **Safety** is that a failure harms nobody.
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q49.
+
+### CMM levels and availability, worked
+
+| Level | Key word | Typical practice |
+|---|---|---|
+| 1 Initial | Chaos | Success depends on heroes |
+| 2 Repeatable | Project management | Plans, tracking, configuration management |
+| 3 Defined | Standard process | Training, peer reviews |
+| 4 Managed | Numbers | Quality measured |
+| 5 Optimising | Improvement | Preventing faults |
+
+**Worked example.** 10 crashes a year with 3 minutes each: 30 minutes down out of 525,600. Availability = 1 − 30/525,600 = **99.994%**.
+
+**Risks by kind:** business risks include building something nobody wants (market), something that does not fit the plan (**strategic**), losing support (management) or money (budget). Lack of people is a **staffing** (project) risk.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q42; [July 2018](../../previous-papers/july-2018-paper-2.md) Q14, Q15; [November 2020](../../previous-papers/sessions/november-2020.md) Q68; [November 2021](../../previous-papers/sessions/november-2021.md) Q18; [December 2024](../../previous-papers/sessions/december-2024.md) Q87.
+
+### Static and dynamic metrics; reliability from failures
+
+**Static metrics** are measured without running: length, complexity, depth of inheritance. **Dynamic metrics** are measured while running: time taken, number of failures.
+
+**Worked example.** Times between failures: 4, 6, 5, 5 hours. MTBF = 5 hours, λ = 0.2. The chance of one hour without failure = e^(−0.2) ≈ **0.82**.
+
+**Security risk = chance × loss.** Common web risks: injection, broken login, wrong settings, scripts put in by others (XSS).
+
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q30, Q43; [June 2023](../../previous-papers/sessions/june-2023.md) Q71, Q72.
+
+### Naming risks; when must it be repaired?
+
+| Risk | Example |
+|---|---|
+| Project | Staff leave, money runs out |
+| Technical | The design cannot be built |
+| Business | Nobody wants the product |
+| Known / predictable | Seen in past projects |
+| Unpredictable | Comes as a surprise |
+
+**Availability** = MTBF/(MTBF + MTTR). Example: Failure every 1000 minutes, wanted 99.9%: MTTR ≈ 1000 × 0.001/0.999 ≈ **1 minute**.
+
+**Quality control:** checks the **product** (reviews, tests). **Quality assurance:** checks and reports on the **process**.
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q85; [November 2021](../../previous-papers/sessions/november-2021.md) Q15; [December 2024](../../previous-papers/sessions/december-2024.md) Q8.
+
+## Exam notes
+
+A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
+
+### Quality
+
+**Start here.** Quality has two sides: the product *follows its specification*, and the *user is satisfied*.
+
+| | Quality control | Quality assurance |
+|---|---|---|
+| About | The **product** | The **process** |
+| Work | Test, inspect | Standards, audits, training |
+| Aim | Find defects | Prevent defects |
+
+**McCall's 11 factors**
+
+| Product operation | Product revision | Product transition |
+|---|---|---|
+| Correctness, reliability, efficiency, integrity, usability | Maintainability, flexibility, testability | Portability, reusability, interoperability |
+
+**ISO 9126: six factors:** functionality, reliability, usability, efficiency, maintainability, portability. (Its successor ISO 25010 of 2011 has eight, with security and compatibility added.)
+
+**Cost of quality:** prevention, appraisal, internal failure (found before delivery), external failure (found by the customer; the dearest).
+
+**Defect removal efficiency** = E/(E + D), where E is found before delivery and D after. 90 and 10 give **0.9**.
+
+**Formal technical review:** 3 to 5 people, prepared, under 2 hours, a small part of the product. *Review the product, not the producer.* Find problems; do not solve them there.
+
+### Reliability
+
+- **MTBF = MTTF + MTTR** (time to failure + time to repair).
+- **Availability** = MTTF/(MTTF + MTTR). With 98 hours and 2 hours: **98%**.
+- Constant failure rate λ: R(t) = e^(−λt).
+- **Series:** reliabilities multiply. 0.9 × 0.9 = 0.81. **Parallel:** 1 − 0.1 × 0.1 = 0.99.
+
+Hardware failures follow a *bathtub* curve. Software has no wear-out phase, but changes make it jump up.
+
+### Risk
+
+**Start here.** A risk is something that *may* happen and would hurt. *Reactive* teams fight fires. *Proactive* teams plan first.
+
+| Kind | Threatens |
+|---|---|
+| Project | Schedule, budget, staff |
+| Technical | Quality, feasibility |
+| Business | The need for the product |
+
+```mermaid
+flowchart LR
+  I[Identify] --> P[Estimate chance and loss] --> R[Rank] --> M["RMMM: mitigate, monitor, manage"]
+```
+
+> Risk exposure = probability × cost
+
+*Example.* A 60% chance to lose 10 ready components, which cost ₹50,000 each to build: 0.6 × 5,00,000 = **₹3,00,000**.
+
+**RMMM for "a key person may leave":** *mitigate* (share knowledge, good conditions), *monitor* (watch morale), *manage* (the backup person takes over).
+
+**Risk leverage** = (exposure before − exposure after) ÷ cost of the action.
+
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
+
+1. Which are the three product revision factors of McCall?
+2. A system fails once in 200 hours on average and needs 5 hours to repair (MTTF 200). Find the availability.
+
+<details>
+<summary>Show answers</summary>
+
+1. **Maintainability, flexibility, testability**.
+2. **97.6%**. 200/205.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Risk exposure.* A risk has the chance 0.3 and would cost ₹2,00,000. What is the exposure?
+
+- (A) ₹2,00,000
+- (B) ₹60,000
+- (C) ₹1,40,000
+- (D) ₹6,667
+
+<details><summary>Show answer</summary>
+
+**(B)** ₹60,000
+
+0.3 × 2,00,000 = 60,000.
+
+</details>
+
+**Q2.** *CMM levels.* Match each level with its key phrase.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | Initial | **I** | Basic project management |
+| **B** | Repeatable | **II** | One written process for the whole organisation |
+| **C** | Defined | **III** | Depends on single heroes |
+| **D** | Managed | **IV** | Measured with numbers |
+
+Options:
+
+- (A) A-III, B-I, C-II, D-IV
+- (B) A-II, B-I, C-III, D-IV
+- (C) A-II, B-I, C-IV, D-III
+- (D) A-III, B-IV, C-II, D-I
+
+<details><summary>Show answer</summary>
+
+**(A)** A-III, B-I, C-II, D-IV
+
+The fifth level, optimising, keeps improving the process.
+
+</details>
+
+**Q3.** *Availability.* A system runs 190 hours on average between failures and needs 10 hours for repair. What is its availability?
+
+- (A) 95%
+- (B) 90%
+- (C) 99%
+- (D) 5.3%
+
+<details><summary>Show answer</summary>
+
+**(A)** 95%
+
+190/200 = 0.95.
+
+</details>
+
+**Q4.** *Reviews.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** Mistakes should be found as early as possible.
+- **Reason R:** A mistake found late costs much more to repair.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(A)** Both A and R are true, and R explains A
+
+A wrong requirement can spoil design, code and tests.
+
+</details>
+
+**Q5.** *ISO 9126.* Which is NOT one of the six main quality characteristics of ISO 9126?
+
+- (A) Efficiency
+- (B) Usability
+- (C) Portability
+- (D) Testability
+
+<details><summary>Show answer</summary>
+
+**(D)** The six are functionality, reliability, usability, efficiency, maintainability and portability. Testability is a sub-characteristic of maintainability.
+
+</details>
+
+**Q6.** *Risk exposure.* A project planned to reuse 40 components, but only 75% may be usable. Each missing one needs 100 LOC at ₹15 per LOC. If the probability of this risk is 0.6, the risk exposure is
+
+- (A) ₹27,000
+- (B) ₹15,000
+- (C) ₹36,000
+- (D) ₹9,000
+
+<details><summary>Show answer</summary>
+
+**(D)** 10 components must be written: 10 × 100 × 15 = ₹15,000. Exposure = 0.6 × 15,000 = ₹9,000.
+
+</details>
+
+## Past papers
+
+18 questions on this topic since December 2018. The numbers follow the copies named on the [past papers page](../../previous-papers/README.md); open a session to see the matching sub-topic.
+
+| Session | Question numbers |
+|---|---|
+| [June 2025](../../previous-papers/sessions/june-2025.md) | 10, 25 |
+| [December 2024](../../previous-papers/sessions/december-2024.md) | 8, 87 |
+| [June 2023](../../previous-papers/sessions/june-2023.md) | 71, 72 |
+| [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) | 22 |
+| [September 2022](../../previous-papers/sessions/september-2022.md) | 30, 43 |
+| [November 2021](../../previous-papers/sessions/november-2021.md) | 15, 18 |
+| [November 2020](../../previous-papers/sessions/november-2020.md) | 49, 68, 85 |
+| [December 2019](../../previous-papers/sessions/december-2019.md) | 83 |
+| [June 2019](../../previous-papers/sessions/june-2019.md) | 51, 56, 59 |
+
+### Official papers, 2016 to 2018
+
+These have explained answers on this site.
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q42: Which is not in McCall's model?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q14: 20 crashes in a year, 2 minutes each. Availability?
+- Q15: Match the five CMM levels with their descriptions.

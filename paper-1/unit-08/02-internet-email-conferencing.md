@@ -1,10 +1,12 @@
 # Internet, e-mail and conferencing
 
-[Back to Unit 8](../08-ict.md)
+[Unit 8: Information and Communication Technology (ICT)](../08-ict.md)
 
 **Syllabus covered:** basics of internet, intranet, e-mail, audio and video conferencing; safety on the internet.
 
-## Internet and Web
+## Learn
+
+### Internet and Web
 
 **Start here.** The internet is the *road system*. The World Wide Web is one kind of *traffic* on it; e-mail is another.
 
@@ -60,7 +62,7 @@ sequenceDiagram
 
 **Search tips:** quotation marks for an exact phrase, `site:ac.in`, `filetype:pdf`, minus sign to leave out a word.
 
-## E-mail
+### E-mail
 
 `student@example.ac.in` = **user name** @ **domain**.
 
@@ -79,7 +81,7 @@ sequenceDiagram
 
 **Good e-mail:** clear subject, short, polite, one topic, check the attachment, do not use *Reply all* without need. CAPITALS look like shouting. **Netiquette** = good manners online.
 
-## Conferencing
+### Conferencing
 
 | | Audio | Video | Web conference (webinar) |
 |---|---|---|---|
@@ -97,7 +99,7 @@ sequenceDiagram
 
 **Tips:** mute when you do not speak, light from the front, look at the camera, keep a second plan ready.
 
-## Safety
+### Safety
 
 | Threat | Is | Protection |
 |---|---|---|
@@ -122,9 +124,13 @@ sequenceDiagram
 
 In India, financial cyber fraud can be reported on the helpline **1930** or at [cybercrime.gov.in](https://cybercrime.gov.in/) (check that the number is still current).
 
-**Expert note.** HTTPS shows only that the *connection* is private. A cheating site can have it too. More on the technology is in [Networks and security](../../paper-2/unit-09/05-www-and-security.md).
+**Expert note.** HTTPS shows only that the *connection* is private. A cheating site can have it too. More on the technology is in [Networks and security](../../paper-2/unit-09/05-protocols-and-addressing.md).
 
-## Check yourself
+## Practice
+
+### Quick check
+
+Answer aloud or on paper, then open the answers.
 
 1. You write to 50 students and want to hide their addresses. Which field do you use?
 2. Which protocol keeps mail on the server for all your devices?
@@ -138,5 +144,105 @@ In India, financial cyber fraud can be reported on the helpline **1930** or at [
 2. **IMAP**.
 3. **No**, a browser.
 4. **Phishing**.
+
+</details>
+
+### Questions
+
+Original practice questions, not previous-year questions.
+
+**Q1.** *Internet words.* Match each word with its meaning.
+
+| | List I | | List II |
+|---|---|---|---|
+| **A** | URL | **I** | Small note that a site keeps in your browser |
+| **B** | Browser | **II** | Address of a page |
+| **C** | Cookie | **III** | Finds pages by words |
+| **D** | Search engine | **IV** | Program that shows pages |
+
+Options:
+
+- (A) A-II, B-I, C-III, D-IV
+- (B) A-II, B-III, C-IV, D-I
+- (C) A-II, B-IV, C-I, D-III
+- (D) A-III, B-IV, C-I, D-II
+
+<details><summary>Show answer</summary>
+
+**(C)** A-II, B-IV, C-I, D-III
+
+Chrome and Firefox are browsers. Google is a search engine.
+
+</details>
+
+**Q2.** *E-mail.* In which field do addresses stay hidden from the other receivers?
+
+- (A) Cc
+- (B) Bcc
+- (C) Subject
+- (D) To
+
+<details><summary>Show answer</summary>
+
+**(B)** Bcc
+
+Bcc means blind carbon copy.
+
+</details>
+
+**Q3.** *Synchronous.* Which are synchronous (at the same time)?
+
+- **A.** Video conference
+- **B.** Discussion forum
+- **C.** Live chat
+- **D.** Recorded lecture
+
+Options:
+
+- (A) A and C only
+- (B) C and D only
+- (C) A and D only
+- (D) A and B only
+
+<details><summary>Show answer</summary>
+
+**(A)** A and C only
+
+Forums and recordings can be used at any time: asynchronous.
+
+</details>
+
+**Q4.** *Networks.* A network that covers one building is a
+
+- (A) MAN
+- (B) WAN
+- (C) LAN
+- (D) PAN
+
+<details><summary>Show answer</summary>
+
+**(C)** LAN
+
+From small to large: PAN, LAN, MAN, WAN.
+
+</details>
+
+**Q5.** *Safe address.* Read the assertion and the reason, then choose.
+
+- **Assertion A:** The s in https shows that the connection is encrypted.
+- **Reason R:** Every website whose address begins with https is honest.
+
+Options:
+
+- (A) Both A and R are true, and R explains A
+- (B) Both A and R are true, but R does not explain A
+- (C) A is true, but R is false
+- (D) A is false, but R is true
+
+<details><summary>Show answer</summary>
+
+**(C)** A is true, but R is false
+
+Encryption protects the way, not the intention. A false shop can also use https.
 
 </details>
