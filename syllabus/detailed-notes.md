@@ -4,7 +4,7 @@
 
 Every unit already has short notes and 25 practice questions. The detailed notes explain each topic from beginner to expert level, with diagrams and worked examples. They are being written one unit at a time.
 
-**Ready: 17 of 20 units.** The planned topics follow the headings of the official syllabus.
+**Ready: 20 of 20 units.** The planned topics follow the headings of the official syllabus.
 
 ## Paper 1
 
@@ -17,9 +17,9 @@ Every unit already has short notes and 25 practice questions. The detailed notes
 | 5. Mathematical Reasoning and Aptitude | **Done** | [Reasoning, series and codes](../paper-1/unit-05/01-reasoning-series-codes.md), [Ratio, percentage and money](../paper-1/unit-05/02-ratio-percentage-money.md), [Time, distance and work](../paper-1/unit-05/03-time-distance-work.md), [Math tricks: squares](../paper-1/unit-05/04-squares.md) |
 | 6. Logical Reasoning | **Done** | [Arguments and propositions](../paper-1/unit-06/01-arguments-and-propositions.md), [Syllogism, mood, figure and Venn diagrams](../paper-1/unit-06/02-syllogism-and-venn.md), [Fallacies](../paper-1/unit-06/03-fallacies.md), [Indian logic](../paper-1/unit-06/04-indian-logic.md) |
 | 7. Data Interpretation | **Done** | [Data: sources, acquisition and classification](../paper-1/unit-07/01-data-and-classification.md), [Charts and mapping of data](../paper-1/unit-07/02-charts-and-mapping.md), [Data interpretation: solved sets](../paper-1/unit-07/03-solved-sets.md) |
-| 8. Information and Communication Technology | Planned | Terms and abbreviations; internet, e-mail and conferencing; digital initiatives; ICT and governance |
-| 9. People, Development and Environment | Planned | MDGs and SDGs; human impact; pollution, waste and climate; energy; disasters; laws and agreements |
-| 10. Higher Education System | Planned | Ancient India; after independence; learning programmes; professional and value education; policy and governance |
+| 8. Information and Communication Technology | **Done** | [Computer basics and terminology](../paper-1/unit-08/01-computer-basics.md), [Internet, e-mail and conferencing](../paper-1/unit-08/02-internet-email-conferencing.md), [Digital initiatives and ICT in governance](../paper-1/unit-08/03-digital-initiatives-governance.md) |
+| 9. People, Development and Environment | **Done** | [Development, environment and human impact](../paper-1/unit-09/01-development-and-sdgs.md), [Pollution, waste and human health](../paper-1/unit-09/02-pollution-waste-health.md), [Climate, energy, resources and disasters](../paper-1/unit-09/03-climate-energy-disasters.md), [Environmental laws and agreements](../paper-1/unit-09/04-laws-and-agreements.md) |
+| 10. Higher Education System | **Done** | [Higher learning from ancient India to 1947](../paper-1/unit-10/01-ancient-to-british.md), [After independence and NEP 2020](../paper-1/unit-10/02-after-independence-nep.md), [Learning programmes, skills and value education](../paper-1/unit-10/03-programmes-values.md), [Governance and administration of higher education](../paper-1/unit-10/04-governance-administration.md) |
 
 ## Paper 2: Computer Science
 

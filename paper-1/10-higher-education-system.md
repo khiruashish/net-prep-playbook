@@ -17,6 +17,13 @@ Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. I
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [Higher learning from ancient India to 1947](unit-10/01-ancient-to-british.md)
+- [After independence and NEP 2020](unit-10/02-after-independence-nep.md)
+- [Learning programmes, skills and value education](unit-10/03-programmes-values.md)
+- [Governance and administration of higher education](unit-10/04-governance-administration.md)
+
 ### 2.1 Ancient India
 
 **Vedic education:** teacher's home (gurukul), oral teaching, character and self-control. *Upanayana* began study; *samavartana* marked its end. Method: **shravana** (listening), **manana** (reflection), **nididhyasana** (deep contemplation).

@@ -13,6 +13,12 @@ Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. I
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+- [Computer basics and terminology](unit-08/01-computer-basics.md)
+- [Internet, e-mail and conferencing](unit-08/02-internet-email-conferencing.md)
+- [Digital initiatives and ICT in governance](unit-08/03-digital-initiatives-governance.md)
+
 ### 2.1 Computer basics
 
 **CPU** = ALU + control unit + registers. Speed order: registers, cache, RAM, SSD, hard disk, tape. Going down this list, storage becomes slower, cheaper per bit and larger.
