@@ -4,7 +4,7 @@
 
 Every unit already has short notes and 25 practice questions. The detailed notes explain each topic from beginner to expert level, with diagrams and worked examples. They are being written one unit at a time.
 
-**Ready: 2 of 20 units.** The planned topics follow the headings of the official syllabus.
+**Ready: 3 of 20 units.** The planned topics follow the headings of the official syllabus.
 
 ## Paper 1
 
@@ -31,7 +31,7 @@ Every unit already has short notes and 25 practice questions. The detailed notes
 | 4. Database Management Systems | Planned | Architecture; data modelling; SQL; normalization; transactions and recovery; enhanced models; warehousing and mining; big data; NoSQL |
 | 5. System Software and Operating System | Planned | System software; OS basics; processes; threads; CPU scheduling; deadlocks; memory; storage; files and I/O; security; virtual machines; Linux; Windows; distributed systems |
 | 6. Software Engineering | Planned | Process models; requirements; design; quality; estimation and scheduling; testing; configuration management |
-| 7. Data Structures and Algorithms | Planned | Data structures; analysis and recurrences; design techniques; lower bounds; graph algorithms; complexity; selected topics; advanced algorithms |
+| 7. Data Structures and Algorithms | **Done** | [Arrays, stacks, queues and linked lists](../paper-2/unit-07/01-linear-structures.md), [Trees and heaps](../paper-2/unit-07/02-trees-and-heaps.md), [Hashing, sets, searching and sorting](../paper-2/unit-07/03-hashing-searching-sorting.md), [Performance analysis and recurrences](../paper-2/unit-07/04-analysis-and-recurrences.md), [Algorithm design techniques](../paper-2/unit-07/05-design-techniques.md), [Graph algorithms](../paper-2/unit-07/06-graph-algorithms.md), [Lower bounds and complexity theory](../paper-2/unit-07/07-lower-bounds-and-complexity.md), [Selected topics and advanced algorithms](../paper-2/unit-07/08-selected-and-advanced-topics.md) |
 | 8. Theory of Computation and Compilers | Planned | Formal languages; regular; context-free; Turing machines; unsolvable problems; syntax analysis; semantic analysis; run-time; intermediate code; optimisation |
 | 9. Data Communication and Computer Networks | Planned | Data communication; networks; models; layer functions; WWW; security; mobile; cloud and IoT |
 | 10. Artificial Intelligence | Planned | Search and games; knowledge representation; planning; NLP; multi-agent systems; fuzzy sets; genetic algorithms; neural networks |
