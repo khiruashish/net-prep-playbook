@@ -18,6 +18,10 @@ Compared with the official UGC NET syllabus PDF (code 87) on 26 December 2026.
 
 ## 2. Concept notes
 
+This section is the short version for revision. For step-by-step explanations with diagrams, read the detailed notes:
+
+
+
 ### 2.1 System software
 
 | Program | Input to output |
