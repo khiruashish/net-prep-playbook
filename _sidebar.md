@@ -83,6 +83,11 @@
       - [World Wide Web and network security](/paper-2/unit-09/05-www-and-security.md)
       - [Mobile technology, cloud computing and IoT](/paper-2/unit-09/06-mobile-cloud-iot.md)
     - [10. Artificial Intelligence](/paper-2/10-artificial-intelligence.md)
+      - [AI approaches, search and game playing](/paper-2/unit-10/01-search-and-games.md)
+      - [Knowledge representation and uncertainty](/paper-2/unit-10/02-knowledge-and-uncertainty.md)
+      - [Planning, language and multi-agent systems](/paper-2/unit-10/03-planning-nlp-agents.md)
+      - [Fuzzy sets and genetic algorithms](/paper-2/unit-10/04-fuzzy-and-genetic.md)
+      - [Artificial neural networks](/paper-2/unit-10/05-neural-networks.md)
 - **Revision**
   - [Formula sheet](/revision/formula-sheet.md)
   - [Important facts](/revision/important-facts.md)

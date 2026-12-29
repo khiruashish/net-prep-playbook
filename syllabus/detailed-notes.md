@@ -4,7 +4,7 @@
 
 Every unit already has short notes and 25 practice questions. The detailed notes explain each topic from beginner to expert level, with diagrams and worked examples. They are being written one unit at a time.
 
-**Ready: 10 of 20 units.** The planned topics follow the headings of the official syllabus.
+**Ready: 11 of 20 units.** The planned topics follow the headings of the official syllabus.
 
 ## Paper 1
 
@@ -34,6 +34,6 @@ Every unit already has short notes and 25 practice questions. The detailed notes
 | 7. Data Structures and Algorithms | **Done** | [Arrays, stacks, queues and linked lists](../paper-2/unit-07/01-linear-structures.md), [Trees and heaps](../paper-2/unit-07/02-trees-and-heaps.md), [Hashing, sets, searching and sorting](../paper-2/unit-07/03-hashing-searching-sorting.md), [Performance analysis and recurrences](../paper-2/unit-07/04-analysis-and-recurrences.md), [Algorithm design techniques](../paper-2/unit-07/05-design-techniques.md), [Graph algorithms](../paper-2/unit-07/06-graph-algorithms.md), [Lower bounds and complexity theory](../paper-2/unit-07/07-lower-bounds-and-complexity.md), [Selected topics and advanced algorithms](../paper-2/unit-07/08-selected-and-advanced-topics.md) |
 | 8. Theory of Computation and Compilers | **Done** | [Formal languages and regular languages](../paper-2/unit-08/01-regular-languages.md), [Context-free languages](../paper-2/unit-08/02-context-free-languages.md), [Turing machines and undecidability](../paper-2/unit-08/03-turing-machines-and-undecidability.md), [Syntax analysis](../paper-2/unit-08/04-syntax-analysis.md), [Semantic analysis, run time and code](../paper-2/unit-08/05-semantics-runtime-code.md) |
 | 9. Data Communication and Computer Networks | **Done** | [Data communication](../paper-2/unit-09/01-data-communication.md), [Networks, models and switching](../paper-2/unit-09/02-networks-and-models.md), [Data link layer and LANs](../paper-2/unit-09/03-data-link-and-lans.md), [Network and transport layers](../paper-2/unit-09/04-network-and-transport.md), [World Wide Web and network security](../paper-2/unit-09/05-www-and-security.md), [Mobile technology, cloud computing and IoT](../paper-2/unit-09/06-mobile-cloud-iot.md) |
-| 10. Artificial Intelligence | Planned | Search and games; knowledge representation; planning; NLP; multi-agent systems; fuzzy sets; genetic algorithms; neural networks |
+| 10. Artificial Intelligence | **Done** | [AI approaches, search and game playing](../paper-2/unit-10/01-search-and-games.md), [Knowledge representation and uncertainty](../paper-2/unit-10/02-knowledge-and-uncertainty.md), [Planning, language and multi-agent systems](../paper-2/unit-10/03-planning-nlp-agents.md), [Fuzzy sets and genetic algorithms](../paper-2/unit-10/04-fuzzy-and-genetic.md), [Artificial neural networks](../paper-2/unit-10/05-neural-networks.md) |
 
 The rules for writing these pages are in the [master prompt](../MASTER-PROMPT.md).
