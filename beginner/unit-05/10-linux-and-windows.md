@@ -4,7 +4,7 @@
 
 *How two real systems do all of the above*
 
-**In this lesson:** the basics; Linux design and kernel modules; Linux processes and scheduling; Linux memory, files and network; Windows design and components; Terminal services and fast user switching; NTFS and Windows networking; The UNIX file system on disk; UNIX commands and vi.
+**In this lesson:** the basics; Linux design and kernel modules; Linux processes and scheduling; Linux memory, files and network; Windows design and components; Terminal services and fast user switching; NTFS and Windows networking; The UNIX file system on disk; UNIX commands and vi; The four objects of Linux VFS.
 
 ## The basics
 
@@ -121,6 +121,21 @@ A file **name** is in the directory, not in the inode.
 | :w, :q, :wq | Save, quit, both |
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q74, Q75; [July 2018](../../previous-papers/july-2018-paper-2.md) Q55.
+
+## The four objects of Linux VFS
+
+| Object | Stands for |
+|---|---|
+| **Superblock** | A whole mounted file system |
+| **Inode** | One file |
+| **Dentry** | One part of a path, such as "home" |
+| **File** | One **open** file |
+
+**Shell patterns:** \* any letters, ? one letter, [abc] one of these. Example: ls ?a\*.c lists bat.c and max.c, not a.c.
+
+**Pipes:** ls ∣ wc -l counts files.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q80; June 2019 Q75 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

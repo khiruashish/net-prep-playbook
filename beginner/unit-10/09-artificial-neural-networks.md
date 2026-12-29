@@ -4,7 +4,7 @@
 
 *Simple units that learn from examples: perceptron, layers, supervised and unsupervised learning*
 
-**In this lesson:** the basics; Learning AND with a perceptron, worked; Why XOR needs a hidden layer; Backpropagation, one step worked; Supervised, unsupervised and reinforcement learning; Learning rules; Self-organising maps, worked; Hopfield network, worked; Deep networks in brief; Net input and networks by learning type.
+**In this lesson:** the basics; Learning AND with a perceptron, worked; Why XOR needs a hidden layer; Backpropagation, one step worked; Supervised, unsupervised and reinforcement learning; Learning rules; Self-organising maps, worked; Hopfield network, worked; Deep networks in brief; Net input and networks by learning type; Training in order, sigmoid slope and rewards.
 
 ## The basics
 
@@ -148,6 +148,20 @@ Each change lowers the **energy**, so with one-at-a-time updates it always settl
 **RBF units** answer strongly near their centre and weakly far away: e^(−distance²/2σ²).
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q72, Q73.
+
+## Training in order, sigmoid slope and rewards
+
+**One training round:** set weights (once) → forward pass → measure the loss → backpropagate → update weights.
+
+**Sigmoid:** if y = 1/(1 + e⁻ˣ), its slope is **y(1 − y)**. Example: y = 0.5: 0.25, the largest possible.
+
+**Threshold unit:** = inputs 1, 0.5, weights 0.6, 0.8, bias 0.2: net = 0.6 + 0.4 + 0.2 = 1.2. With threshold 1 the output is 1.
+
+**Reinforcement learning** is usually described as a **Markov decision process**: states, actions, chances of moving, rewards. The next state depends only on the present one.
+
+**Supervised** learning uses labelled data; **unsupervised** needs **no** labels and is used for exploring and summarising data.
+
+**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q104, Q133, Q141; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q136; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q123, Q129; June 2019 Q34, Q45, Q85 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

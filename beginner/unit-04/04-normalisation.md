@@ -4,7 +4,7 @@
 
 *Splitting tables to avoid repeated facts: functional dependency, 1NF to 5NF, BCNF*
 
-**In this lesson:** the basics; Why bad tables hurt: anomalies; Rules for functional dependencies; Finding candidate keys, worked; Minimal (canonical) cover, worked; Testing the normal form, worked; Lossless join and dependency preservation; Fourth and fifth normal forms; Lossless or not? Three quick cases.
+**In this lesson:** the basics; Why bad tables hurt: anomalies; Rules for functional dependencies; Finding candidate keys, worked; Minimal (canonical) cover, worked; Testing the normal form, worked; Lossless join and dependency preservation; Fourth and fifth normal forms; Lossless or not? Three quick cases; Several candidate keys, worked.
 
 ## The basics
 
@@ -116,6 +116,21 @@ If the parts share nothing, joining gives every pair, so the original is lost.
 **Prime attribute:** part of some candidate key. **BCNF** may lose a dependency; 3NF never needs to.
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q19; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q10; [July 2018](../../previous-papers/july-2018-paper-2.md) Q64, Q66; [November 2017](../../previous-papers/november-2017-paper-2.md) Q19; June 2025 Q14, Q15, Q16 (from an unofficial copy).
+
+## Several candidate keys, worked
+
+R(A, B, C, D, E) with A → B, BC → D, D → A.
+
+1. E and C are on no right side, so every key contains **CE**.
+2. (CE)⁺ = CE, not enough.
+3. Add one letter: ACE⁺: A → B, BC → D: all. BCE⁺: D, then A: all. DCE⁺: A, then B: all.
+4. Keys: **ACE, BCE, CDE**. Every letter is prime, so R is at least in 3NF.
+
+**When BCNF loses a dependency:** AB → C with C → B. Splitting on C → B separates A, B and C, so AB → C can no longer be checked in one table.
+
+**5NF** is about **join dependency**; **4NF** about multivalued dependency; **DKNF** about domains and keys.
+
+**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q74, Q79, Q80; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q88; June 2023 Q28 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

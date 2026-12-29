@@ -4,7 +4,7 @@
 
 *Groups of things and links between them: equivalence relations, partial order, lattices*
 
-**In this lesson:** the basics; Set operations and their laws; How to show a relation: matrix and graph; Closures; Equivalence classes; Partial order, Hasse diagram and lattice; Laws of set algebra; Functions: one-one, onto, inverse and composition; Boolean product of matrices; Testing relations quickly.
+**In this lesson:** the basics; Set operations and their laws; How to show a relation: matrix and graph; Closures; Equivalence classes; Partial order, Hasse diagram and lattice; Laws of set algebra; Functions: one-one, onto, inverse and composition; Boolean product of matrices; Testing relations quickly; Relations given as lists: which properties?; Power sets inside power sets.
 
 ## The basics
 
@@ -181,6 +181,31 @@ A 4 × 3 matrix with a 3 × 4 matrix gives a 4 × 4 result.
 ≠ is not a partial order, because it is not reflexive.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q88, Q89, Q90.
+
+## Relations given as lists: which properties?
+
+On {1, 2, 3, 4}:
+
+| Relation | Check |
+|---|---|
+| {(1,1), (2,2), (3,3), (4,4), (1,3)} | Reflexive; antisymmetric; transitive |
+| {(1,2), (2,1)} | Symmetric only; not transitive, because (1,1) is missing |
+| {(1,2), (2,3), (1,3)} | Transitive and antisymmetric |
+| {(1,2), (2,3)} | Antisymmetric; not transitive, because (1,3) is missing |
+
+**Trap: "or" in a definition.** On pairs, "(a, b) R (c, d) if a ≤ c **and** b ≤ d" is a partial order. With **or** it is not: (1, 5) R (2, 3) and (2, 3) R (1, 5) both hold, yet the pairs differ, so it is not antisymmetric.
+
+**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q124; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q61; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q54.
+
+## Power sets inside power sets
+
+The power set of n items has 2ⁿ members. Count the **top-level** items only.
+
+**Worked example.** {x, {x, y}, z} has 3 items, because {x, y} counts as one. Its power set has 8.
+
+**Worked example.** P(∅) = {∅} has 1. P(P(∅)) has 2. P(P(P(∅))) has 4.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q62.
 
 ## Previous-year questions on this lesson
 

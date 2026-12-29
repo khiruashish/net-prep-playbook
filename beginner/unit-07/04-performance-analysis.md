@@ -4,7 +4,7 @@
 
 *How time grows with input: big O, omega, theta, recurrences, master theorem*
 
-**In this lesson:** the basics; Time and space complexity; Reading loops, a small table; Little-o and little-omega; Solving recurrences three ways; Amortised analysis; When the master theorem has a log below.
+**In this lesson:** the basics; Time and space complexity; Reading loops, a small table; Little-o and little-omega; Solving recurrences three ways; Amortised analysis; When the master theorem has a log below; Largest input in a given time.
 
 ## The basics
 
@@ -120,6 +120,24 @@ T(n) = 2T(n/2) + n/log n. Each level costs n/log(n/2ⁱ). The sum over the level
 **Worked example.** T(m) = T(3m/4) + 1: a = 1, so m⁰ = 1, k = 0: **Θ(log m)**.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q31; [July 2018](../../previous-papers/july-2018-paper-2.md) Q21.
+
+## Largest input in a given time
+
+**Worked example.** One step takes 1 µs and we have 1 second = 10⁶ steps.
+
+| Steps needed | Largest n |
+|---|---|
+| n | 1,000,000 |
+| n² | 1000 |
+| n³ | 100 |
+| 2ⁿ | 19 |
+| n! | 9 |
+
+**Tower of Hanoi:** T(n) = 2T(n − 1) + 1 = 2ⁿ − 1 moves. Example: 5 discs: 31.
+
+**From quick to slow:** binary search, heap sort, adding two n × n matrices, Hanoi.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q60; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q91; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q128; June 2023 Q56 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

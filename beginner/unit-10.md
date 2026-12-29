@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/10-artificial-intelligence.md)
 
-This unit has 9 lessons and 67 detailed sub-topics.
+This unit has 9 lessons and 74 detailed sub-topics.
 
 ## [1. Approaches to AI](unit-10/01-approaches-to-ai.md)
 
@@ -14,6 +14,7 @@ What it means for a machine to be intelligent: Turing test, agents
 - Agent types with one example: a robot cleaner
 - Kinds of environment, with examples
 - What makes an environment uncertain?
+- Names from the history of AI
 
 ## [2. Problem solving and search](unit-10/02-problem-solving-and-search.md)
 
@@ -42,6 +43,8 @@ Storing facts so a machine can reason: logic, semantic networks, frames, product
 - Handling uncertainty
 - Models, entailment and logical consequence
 - Building a knowledge base
+- Horn clauses
+- Modal logic and referential opacity
 
 ## [4. Planning](unit-10/04-planning.md)
 
@@ -65,6 +68,7 @@ Working with human language: grammar, parsing, meaning
 - Semantic analysis
 - Pragmatics and discourse
 - Language models, worked
+- Order of the language pipeline
 
 ## [6. Multi-agent systems](unit-10/06-multi-agent-systems.md)
 
@@ -77,6 +81,7 @@ Several agents that talk, bargain and cooperate
 - Semantic web and sharing knowledge
 - Agent development tools
 - Bargaining and game theory, worked
+- Agents in a multi-agent system, in exam words
 
 ## [7. Fuzzy sets](unit-10/07-fuzzy-sets.md)
 
@@ -89,6 +94,7 @@ Truth in between, like “fairly tall”: membership, operations, fuzzy rules, d
 - Fuzzy control: a fan, worked
 - Defuzzification methods
 - Composition with larger relations, worked
+- Pairs of fuzzy operations
 
 ## [8. Genetic algorithms](unit-10/08-genetic-algorithms.md)
 
@@ -115,3 +121,4 @@ Simple units that learn from examples: perceptron, layers, supervised and unsupe
 - Hopfield network, worked
 - Deep networks in brief
 - Net input and networks by learning type
+- Training in order, sigmoid slope and rewards

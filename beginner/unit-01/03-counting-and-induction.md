@@ -4,7 +4,7 @@
 
 *Counting without listing: permutations, combinations, pigeonhole, inclusion-exclusion, mathematical induction*
 
-**In this lesson:** the basics; Which counting rule should I use?; Pigeonhole principle in detail; Inclusion-exclusion for three sets; Mathematical induction, a full proof; Binomial theorem and recurrence; Clock (modular) arithmetic; Counting multiples in a range; Arrangements with repeated letters, and poker hands; Working out a recurrence forwards and backwards.
+**In this lesson:** the basics; Which counting rule should I use?; Pigeonhole principle in detail; Inclusion-exclusion for three sets; Mathematical induction, a full proof; Binomial theorem and recurrence; Clock (modular) arithmetic; Counting multiples in a range; Arrangements with repeated letters, and poker hands; Working out a recurrence forwards and backwards; Stars and bars, worked; Prime factors and divisors.
 
 ## The basics
 
@@ -128,6 +128,32 @@ Multiples of k from 1 to N: ⌊N/k⌋. Include 0 and negative numbers if the ran
 **Catalan numbers** 1, 1, 2, 5, 14, 42 count brackets, binary trees and stack orders: C(2n, n)/(n + 1).
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q1; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q24.
+
+## Stars and bars, worked
+
+How many ways can x + y + z = 7 with whole numbers from 0? Draw 7 stars and 2 bars: ★★|★★★★|★ means 2 + 4 + 1. Choose the places of the bars: C(9, 2) = **36**.
+
+**General:** x₁ + … + xᵣ = n has C(n + r − 1, r − 1) answers.
+
+**If each must be at least 1:** give one to each first, then C(n − 1, r − 1). Example: x + y + z = 7 with all ≥ 1: C(6, 2) = 15.
+
+**Minimum values:** subtract them first. Example: x ≥ 2, y ≥ 1, z ≥ 0, sum 7: spread the other 4: C(6, 2) = 15.
+
+The same formula counts 7 equal balls in 3 different boxes.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q52; June 2019 Q1 (from an unofficial copy); June 2023 Q38 (from an unofficial copy).
+
+## Prime factors and divisors
+
+Every whole number above 1 is a product of primes in only one way.
+
+**Worked example.** 360 = 2³ × 3² × 5. It has 3 **distinct** primes. Number of divisors: (3 + 1)(2 + 1)(1 + 1) = **24**.
+
+**GCD × LCM** = product of the two numbers. Example: 12 and 18: 6 × 36 = 216 = 12 × 18.
+
+**Triangles from dots:** choose 3 dots, then subtract those on one line. Example: 10 dots with 4 on a line: C(10,3) − C(4,3) = 120 − 4 = 116.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q53; June 2023 Q59 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

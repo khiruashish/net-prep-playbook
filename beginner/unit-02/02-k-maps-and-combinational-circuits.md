@@ -4,7 +4,7 @@
 
 *Simplifying, then building adders, decoders and multiplexers*
 
-**In this lesson:** the basics; A four-variable map, worked; Don't-care conditions; Product of sums from a map; Quine-McCluskey method; Half adder and full adder; Decoder and multiplexer, worked; Reading a map with don't cares, worked; Demultiplexer, decoder and multiplexer in one line each.
+**In this lesson:** the basics; A four-variable map, worked; Don't-care conditions; Product of sums from a map; Quine-McCluskey method; Half adder and full adder; Decoder and multiplexer, worked; Reading a map with don't cares, worked; Demultiplexer, decoder and multiplexer in one line each; Selection lines from a number.
 
 ## The basics
 
@@ -139,6 +139,18 @@ A decoder with an **enable** input works as a demultiplexer: send the data to th
 **ROM as logic:** a ROM with n address lines and m outputs can store any m functions of n inputs. **PLA:** AND and OR parts both programmable. **PAL:** only the AND part.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q93.
+
+## Selection lines from a number
+
+To send input number k of a multiplexer to the output, write k in binary on the select lines, highest bit first.
+
+**Worked example.** A 32-to-1 MUX has 5 lines. For input 19: 10011.
+
+**Steps of a K-map:** draw the map → fill in the truth table → circle the largest groups → write the expression.
+
+**Two variables** give 4 minterms; n variables give 2ⁿ.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q68, Q69, Q72; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q92.
 
 ## Previous-year questions on this lesson
 

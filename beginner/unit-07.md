@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/07-data-structures-algorithms.md)
 
-This unit has 9 lessons and 62 detailed sub-topics.
+This unit has 9 lessons and 69 detailed sub-topics.
 
 ## [1. Arrays, stacks, queues, linked lists](unit-07/01-arrays-stacks-queues-linked-lists.md)
 
@@ -15,6 +15,7 @@ Ways of keeping data in line, like a stack of plates or a ticket queue
 - Linked lists: insert and delete
 - Priority queues
 - Restricted deques and pushing through a stack and queue
+- XOR linked list
 
 ## [2. Trees](unit-07/02-trees.md)
 
@@ -31,6 +32,7 @@ Family-tree shaped data: binary, search, AVL, B, B+, heaps, tries, forests
 - Counting nodes and leaves
 - Red-black trees and other balanced trees
 - B+ tree by insertion, worked
+- AVL limits, word trees and heap insert
 
 ## [3. Graphs and hashing](unit-07/03-graphs-and-hashing.md)
 
@@ -52,6 +54,7 @@ How time grows with input: big O, omega, theta, recurrences, master theorem
 - Solving recurrences three ways
 - Amortised analysis
 - When the master theorem has a log below
+- Largest input in a given time
 
 ## [5. Searching and sorting](unit-07/05-searching-and-sorting.md)
 
@@ -64,6 +67,7 @@ Linear and binary search; bubble, insertion, merge, quick, heap, radix sort
 - Heap, counting, radix, bucket and shell sort
 - Which sort should I choose?
 - Sorting strings, and passes of radix sort
+- The second smallest, and small facts
 
 ## [6. Design techniques](unit-07/06-design-techniques.md)
 
@@ -77,6 +81,7 @@ Divide and conquer, greedy, dynamic programming, backtracking, branch and bound
 - Backtracking: N queens
 - Branch and bound
 - Which method is which paradigm?
+- Steps and limits of the methods
 
 ## [7. Graph algorithms](unit-07/07-graph-algorithms.md)
 
@@ -89,6 +94,7 @@ BFS, DFS, Dijkstra, Bellman-Ford, spanning trees, maximum flow
 - Prim and Kruskal, worked
 - Maximum flow, worked
 - True or false facts about spanning trees
+- Graph methods by speed and use
 
 ## [8. Complexity theory](unit-07/08-complexity-theory.md)
 
@@ -98,6 +104,7 @@ Which problems are hard: P, NP, NP-complete, reductions, Cook’s theorem
 - P, NP, NP-hard and NP-complete, with a picture
 - Reducibility, worked
 - SAT versions, and the circle of reductions
+- What NP does and does not say
 
 ## [9. Advanced algorithms](unit-07/09-advanced-algorithms.md)
 

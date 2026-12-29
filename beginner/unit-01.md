@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/01-discrete-structures-optimization.md)
 
-This unit has 8 lessons and 65 detailed sub-topics.
+This unit has 8 lessons and 75 detailed sub-topics.
 
 ## [1. Mathematical logic](unit-01/01-mathematical-logic.md)
 
@@ -16,6 +16,8 @@ Rules for deciding if a statement is true: propositions, quantifiers (“for all
 - Every law of logic, with names
 - Axiom, conjecture, theorem and similar words
 - Constructive dilemma and quantifier rules
+- Spotting tautologies quickly
+- True or false over the integers
 
 ## [2. Sets and relations](unit-01/02-sets-and-relations.md)
 
@@ -30,6 +32,8 @@ Groups of things and links between them: equivalence relations, partial order, l
 - Functions: one-one, onto, inverse and composition
 - Boolean product of matrices
 - Testing relations quickly
+- Relations given as lists: which properties?
+- Power sets inside power sets
 
 ## [3. Counting and induction](unit-01/03-counting-and-induction.md)
 
@@ -44,6 +48,8 @@ Counting without listing: permutations, combinations, pigeonhole, inclusion-excl
 - Counting multiples in a range
 - Arrangements with repeated letters, and poker hands
 - Working out a recurrence forwards and backwards
+- Stars and bars, worked
+- Prime factors and divisors
 
 ## [4. Probability](unit-01/04-probability.md)
 
@@ -56,6 +62,7 @@ How likely something is, and Bayes’ theorem for updating a guess after new fac
 - Random variables and common distributions
 - Waiting lines: Poisson arrivals and Little's law
 - A probability from a formula
+- Bayes with rare causes, worked
 
 ## [5. Group theory](unit-01/05-group-theory.md)
 
@@ -68,6 +75,7 @@ Sets with one operation that follow fixed rules: groups, subgroups, cosets, homo
 - Normal subgroups, quotients and products
 - Rings, integral domains and fields
 - Inverses, identity and orders
+- Automorphisms of the integers, and quasigroups
 
 ## [6. Graph theory](unit-01/06-graph-theory.md)
 
@@ -82,6 +90,7 @@ Dots joined by lines, like cities and roads: trees, Euler and Hamilton paths, sh
 - Planar graphs and colouring
 - Edge counts for forests and connected graphs
 - Sufficient conditions for a Hamilton circuit
+- Edges from degrees, and crossing numbers
 
 ## [7. Boolean algebra](unit-01/07-boolean-algebra.md)
 
@@ -108,3 +117,4 @@ Finding the best plan within limits: linear programming, simplex, transportation
 - Standard form and basic feasible solutions
 - Transportation: loops and degeneracy
 - Convex sets and functions
+- Which method for which problem?

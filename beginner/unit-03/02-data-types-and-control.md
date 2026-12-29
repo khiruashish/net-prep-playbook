@@ -4,7 +4,7 @@
 
 *Kinds of data, and how a program chooses and repeats: abstraction, inheritance, subprograms*
 
-**In this lesson:** the basics; Data objects, variables and constants; Scalar types and how they are stored; Composite types; Type equivalence, conversion and coercion; Scope: static and dynamic, worked; Parameter passing, worked; Strong, weak, static and dynamic typing.
+**In this lesson:** the basics; Data objects, variables and constants; Scalar types and how they are stored; Composite types; Type equivalence, conversion and coercion; Scope: static and dynamic, worked; Parameter passing, worked; Strong, weak, static and dynamic typing; Implicit conversion order.
 
 ## The basics
 
@@ -111,6 +111,27 @@ Two separate questions: **when** are types checked, and **how strict** are they?
 **Duck typing:** if it has the needed action, use it; do not ask for its class.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q7.
+
+## Implicit conversion order
+
+When types are mixed, C raises the smaller one:
+
+```text
+char, short → int → unsigned int → long → unsigned long → float → double → long double
+```
+
+**Worked example.** int + double: the int becomes a double. char + char gives an int.
+
+| Type | printf |
+|---|---|
+| long int | %ld |
+| unsigned int | %u |
+| double | %f (scanf %lf) |
+| long double | %Lf |
+| char, unsigned char | %c |
+| address | %p |
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q65; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q79, Q81.
 
 ## Previous-year questions on this lesson
 

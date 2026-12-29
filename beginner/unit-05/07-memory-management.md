@@ -4,7 +4,7 @@
 
 *Sharing memory: allocation, paging, segmentation, demand paging, page replacement, thrashing*
 
-**In this lesson:** the basics; Swapping and contiguous allocation; Paging: address arithmetic; Segmentation, worked; Demand paging and its cost; Page replacement, worked three ways; Frame allocation, thrashing and memory-mapped files; Swap time and page table entries.
+**In this lesson:** the basics; Swapping and contiguous allocation; Paging: address arithmetic; Segmentation, worked; Demand paging and its cost; Page replacement, worked three ways; Frame allocation, thrashing and memory-mapped files; Swap time and page table entries; Rows or columns first? Page faults, worked.
 
 ## The basics
 
@@ -114,6 +114,27 @@ LRU is a good, practical guess at Optimal. True LRU is costly, so systems use th
 **Internal** fragmentation: fixed blocks and paging. **External:** variable blocks and segmentation.
 
 **Asked in:** June 2025 Q21 (from an unofficial copy); [July 2018](../../previous-papers/july-2018-paper-2.md) Q56, Q57, Q58; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q49; [December 2016](../../previous-papers/december-2016-paper-2.md) Q37.
+
+## Rows or columns first? Page faults, worked
+
+```c
+int a[8][64];                  // stored row by row
+for (i...) for (j...) a[i][j]  // row order
+for (j...) for (i...) a[i][j]  // column order
+```
+
+Let one page hold 64 integers, so each row fills a page. There are only 2 free frames.
+
+- **Row order:** one fault for each row: **8** faults.
+- **Column order:** each step goes to another page: 8 × 64 = **512** faults.
+
+The same work, 64 times more faults. Go through arrays in the order in which they are stored.
+
+**Fewest frames for a process** is set by the **instruction set**: all pages that one instruction may touch must fit.
+
+**Thrashing** comes when **too many** programs run with too few frames each.
+
+**Asked in:** June 2023 Q92, Q93, Q94, Q95, Q96 (from an unofficial copy); June 2019 Q69 (from an unofficial copy); [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q82.
 
 ## Previous-year questions on this lesson
 

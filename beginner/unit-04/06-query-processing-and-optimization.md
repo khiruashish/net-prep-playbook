@@ -4,7 +4,7 @@
 
 *How the database finds the fastest way to answer*
 
-**In this lesson:** the basics; Steps of query processing; Heuristic optimisation, worked; Cost of selections and joins; External sorting; Indexes: dense, sparse and multilevel.
+**In this lesson:** the basics; Steps of query processing; Heuristic optimisation, worked; Cost of selections and joins; External sorting; Indexes: dense, sparse and multilevel; Clustered and unclustered index cost.
 
 ## The basics
 
@@ -86,6 +86,16 @@ A file larger than memory is sorted in parts. **Pass 0:** fill memory, sort, wri
 **Worked example.** A file has 30,000 records of 100 bytes and blocks of 1024 bytes. Records per block = 10, so 3000 blocks. An index entry is 15 bytes, so 68 fit in a block. A **sparse** primary index has 3000 entries = 45 blocks. Binary search: ⌈log₂ 45⌉ = 6, plus 1 for the data = **7** reads, against 12 without an index.
 
 **Hash index:** instant for "equals", useless for "between". **B+ tree:** good for both.
+
+## Clustered and unclustered index cost
+
+In a **clustered** index the rows lie in the same order as the index, so a range reads few blocks. In an **unclustered** one each row may lie in another block.
+
+**Worked example.** Read 1000 matching rows, 50 rows to a block. Clustered: 1000/50 = 20 blocks. Unclustered: up to 1000 blocks. A full scan of a 400-block table would be cheaper than that.
+
+**Index facts:** it is separate from the data file, can be made and dropped at any time, can enforce a unique key, speeds up reading and slows down writing.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q77; June 2023 Q16 (from an unofficial copy).
 
 ---
 

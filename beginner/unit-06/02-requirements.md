@@ -4,7 +4,7 @@
 
 *Writing down what the user needs: functional, non-functional, use cases, data-flow diagrams, SRS*
 
-**In this lesson:** the basics; Functional and non-functional, with an example; Collecting requirements; Writing a use case; Analysis models; The SRS document and its review.
+**In this lesson:** the basics; Functional and non-functional, with an example; Collecting requirements; Writing a use case; Analysis models; The SRS document and its review; Ethnography.
 
 ## The basics
 
@@ -97,6 +97,12 @@ Usual parts (IEEE 830 style): introduction, overall description, specific requir
 **Review questions:** Is anything missing? Can it be read in two ways? Do two needs clash? Can it be tested? Where did it come from?
 
 A **traceability matrix** links each need to its design, code and test, so nothing is forgotten.
+
+## Ethnography
+
+In **ethnography** an analyst joins the workplace and watches people for some time. It shows what they **really** do, including habits nobody mentions. It is weak for finding completely new features. The **SRS** then records both functional and non-functional needs.
+
+**Asked in:** June 2023 Q63 (from an unofficial copy); [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q101.
 
 ---
 

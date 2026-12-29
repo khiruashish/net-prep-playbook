@@ -4,7 +4,7 @@
 
 *Planning tables: ER diagrams, relational model, keys, constraints, relational algebra and calculus*
 
-**In this lesson:** the basics; Attributes in an ER diagram; Weak entities and extended ER; From ER diagram to tables, worked; Constraints and what breaks them; Counting super keys; Relational algebra, worked; Relational calculus and Codd's rules; How the kinds of keys relate.
+**In this lesson:** the basics; Attributes in an ER diagram; Weak entities and extended ER; From ER diagram to tables, worked; Constraints and what breaks them; Counting super keys; Relational algebra, worked; Relational calculus and Codd's rules; How the kinds of keys relate; Specialisation and generalisation, in exam words.
 
 ## The basics
 
@@ -119,6 +119,18 @@ Every **primary** key is a **candidate** key, and every candidate key is a **sup
 **When can a foreign key from R1 to R2 break?** On **insert into R1**, **delete from R2**, and updates of these columns. Delete from R1 and insert into R2 are always safe.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q8, Q9; [July 2018](../../previous-papers/july-2018-paper-2.md) Q67, Q69; [November 2017](../../previous-papers/november-2017-paper-2.md) Q18; [December 2016](../../previous-papers/december-2016-paper-2.md) Q17.
+
+## Specialisation and generalisation, in exam words
+
+**Specialisation:** start with Employee and define **subclasses** such as Engineer, each with its own extra attributes and relationships. **Generalisation:** start with Car and Truck and define a **general** type, Vehicle. Making a general type is therefore not specialisation.
+
+**Constraints:** **disjoint** (one subclass at most) or **overlapping**; **total** (must be in one) or **partial**.
+
+A relationship set is a subset of the **Cartesian product** of the entity sets.
+
+**ON DELETE CASCADE, worked:** R(A, C), where C refers to A: (2,4), (3,4), (4,3), (5,2), (7,2). Delete (2,4). Then rows with C = 2 go: (5,2), (7,2). Then rows with C = 5 or 7: none. In all, **3** rows go.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q71; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q89; June 2019 Q78 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

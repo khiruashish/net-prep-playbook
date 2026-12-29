@@ -4,7 +4,7 @@
 
 *A compiler reads words, then grammar: tokens, top-down LL, bottom-up LR parsing*
 
-**In this lesson:** the basics; Associativity and precedence; Grammar transformations, worked; FIRST and FOLLOW, worked; Building and using an LL(1) table; Bottom-up: shift and reduce, worked; LR items and conflicts; Operator precedence and error recovery; What each compiler part produces.
+**In this lesson:** the basics; Associativity and precedence; Grammar transformations, worked; FIRST and FOLLOW, worked; Building and using an LL(1) table; Bottom-up: shift and reduce, worked; LR items and conflicts; Operator precedence and error recovery; What each compiler part produces; FIRST, FOLLOW and table counting, worked.
 
 ## The basics
 
@@ -147,6 +147,26 @@ Joining CLR states into LALR can create a new **reduce-reduce** conflict but nev
 A **top-down** parser gives a **leftmost** derivation. A **bottom-up** parser gives a **rightmost** derivation in reverse.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q39; [November 2017](../../previous-papers/november-2017-paper-2.md) Q35.
+
+## FIRST, FOLLOW and table counting, worked
+
+S → a B D, B → b B ∣ ε, D → d ∣ ε.
+
+- FIRST(B) = {b, ε}, FIRST(D) = {d, ε}
+- FOLLOW(B) = FIRST(D) without ε, and FOLLOW(S) because D can vanish = {d, $}
+- FOLLOW(D) = {$}
+
+| | a | b | d | $ |
+|---|---|---|---|---|
+| **S** | aBD | | | |
+| **B** | | bB | ε | ε |
+| **D** | | | d | ε |
+
+Row B has 3 filled boxes and D has 2. No box has two rules, so it is **LL(1)**.
+
+**What goes into each phase?** Characters → lexical; tokens → syntax; syntax tree → semantic; intermediate code → code generator. **Shift-reduce parser parts:** stack, input buffer, parsing table.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q147, Q148; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q107; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q101; June 2019 Q27 (from an unofficial copy); June 2023 Q77 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

@@ -4,7 +4,7 @@
 
 *Move, turn and resize shapes with matrices; window to viewport; clipping lines and polygons*
 
-**In this lesson:** the basics; Transformation matrices; Reflection and shear; Composite transformations, worked; The viewing pipeline; Line clipping, worked (Cohen-Sutherland); Polygon clipping, worked (Sutherland-Hodgman); Recognising a transformation from its matrix.
+**In this lesson:** the basics; Transformation matrices; Reflection and shear; Composite transformations, worked; The viewing pipeline; Line clipping, worked (Cohen-Sutherland); Polygon clipping, worked (Sutherland-Hodgman); Recognising a transformation from its matrix; Pivot point, fixed point and mirror line.
 
 ## The basics
 
@@ -133,6 +133,23 @@ If points are written as **rows**, the movement numbers stand in the last row an
 The **determinant** of the 2 × 2 part is the factor for area: a scale of 2 and 3 makes the area 6 times. A turn has 1 and a mirror −1.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q10; December 2024 Q4 (from an unofficial copy); June 2025 Q11 (from an unofficial copy).
+
+## Pivot point, fixed point and mirror line
+
+| Term | Belongs to |
+|---|---|
+| Pivot point | Rotation |
+| Fixed point | Scaling |
+| Mirror line | Reflection |
+| Distortion of shape | Shear |
+
+"Reflection about the **y-axis**" is the same as "about the line **x = 0**".
+
+**Affine transformations** keep straight lines straight and parallel lines parallel: move, scale, turn, mirror, shear, and parallel projection. Perspective is not affine.
+
+**3-D window to viewport, worked:** window from (0, 0, 0) to (4, 5, 2), viewport from (1, 1, 1) to (9, 11, 5). Scale: 8/4 = 2, 10/5 = 2, 4/2 = 2. Shift: 1 − 2 × 0 = 1 on each axis. So x′ = 2x + 1, y′ = 2y + 1, z′ = 2z + 1.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q76, Q82; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q61; June 2019 Q4 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

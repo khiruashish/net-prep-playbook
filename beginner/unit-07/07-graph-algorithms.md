@@ -4,7 +4,7 @@
 
 *BFS, DFS, Dijkstra, Bellman-Ford, spanning trees, maximum flow*
 
-**In this lesson:** the basics; BFS and DFS, worked; Topological sort; Dijkstra, worked with a table; Bellman-Ford and Floyd-Warshall; Prim and Kruskal, worked; Maximum flow, worked; True or false facts about spanning trees.
+**In this lesson:** the basics; BFS and DFS, worked; Topological sort; Dijkstra, worked with a table; Bellman-Ford and Floyd-Warshall; Prim and Kruskal, worked; Maximum flow, worked; True or false facts about spanning trees; Graph methods by speed and use.
 
 ## The basics
 
@@ -123,6 +123,23 @@ With all weights different:
 **Flow facts:** if all capacities are whole numbers, Ford-Fulkerson stops and gives a whole-number flow, in at most E × f steps. With irrational capacities it may never stop.
 
 **Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q5, Q23; [July 2018](../../previous-papers/july-2018-paper-2.md) Q24, Q81; [December 2016](../../previous-papers/december-2016-paper-2.md) Q25.
+
+## Graph methods by speed and use
+
+| Method | Time | Used for |
+|---|---|---|
+| BFS, DFS | V + E | Fewest steps; loops, order |
+| Kruskal | E log E | Cable laying |
+| Dijkstra (heap) | (V + E) log V | GPS routes |
+| Bellman-Ford | VE | Negative edges |
+| Floyd-Warshall | V³ | All pairs |
+| Edmonds-Karp | VE² | Network capacity |
+
+**DFS does not** give shortest paths. **A graph may have several** minimum spanning trees, if some weights are equal; Prim and Kruskal still both give a smallest total.
+
+**Rules of a flow network:** **capacity** (flow ≤ limit), **conservation** (in = out, except at the source and sink), **skew symmetry** (f(u, v) = −f(v, u)).
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q92, Q93, Q94, Q95, Q98; June 2019 Q49, Q79 (from an unofficial copy); [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q135.
 
 ## Previous-year questions on this lesson
 

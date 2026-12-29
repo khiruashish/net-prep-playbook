@@ -4,7 +4,7 @@
 
 *How big, how long, how much: LOC, function points, COCOMO, risk, project timeline*
 
-**In this lesson:** the basics; Function points, worked; LOC-based estimation, worked; COCOMO in detail; Other estimation models; Scheduling, staffing and timeline charts; Earned value; Cost and team-size questions, worked.
+**In this lesson:** the basics; Function points, worked; LOC-based estimation, worked; COCOMO in detail; Other estimation models; Scheduling, staffing and timeline charts; Earned value; Cost and team-size questions, worked; COCOMO with a schedule limit, worked.
 
 ## The basics
 
@@ -114,6 +114,21 @@ This is a **timeline (Gantt) chart**: easy to read, but it does not clearly show
 **Always:** effort = size ÷ productivity; time = effort ÷ people; cost = effort × monthly rate.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q11; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q46, Q48.
+
+## COCOMO with a schedule limit, worked
+
+**Worked example.** Size 40 KLOC. Simplified numbers: effort = 3 × KLOC, time = 2.5 × √effort.
+
+1. Effort = 120 person-months.
+2. With 10% spare: 132.
+3. Time from 120: 2.5 × 10.95 ≈ **27.4 months**.
+4. Average team = 120/27.4 ≈ 4.4 people.
+5. If only 3 people may work: 132/3 = **44 months**.
+6. Cost at ₹80,000 a person-month: 132 × 80,000 = ₹1.056 crore.
+
+**Hours:** = 1200 person-hours with 5 people at 8 hours a day: 1200/40 = 30 days.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q141, Q142, Q143; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q60, Q61, Q62.
 
 ## Previous-year questions on this lesson
 

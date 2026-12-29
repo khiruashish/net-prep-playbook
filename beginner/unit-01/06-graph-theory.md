@@ -4,7 +4,7 @@
 
 *Dots joined by lines, like cities and roads: trees, Euler and Hamilton paths, shortest path, colouring, cut sets*
 
-**In this lesson:** the basics; Kinds of graphs; Euler and Hamilton, side by side; Trees, rooted trees and traversals; Prefix codes and Huffman trees; Shortest path and spanning trees; Cut sets, bridges and connectivity; Planar graphs and colouring; Edge counts for forests and connected graphs; Sufficient conditions for a Hamilton circuit.
+**In this lesson:** the basics; Kinds of graphs; Euler and Hamilton, side by side; Trees, rooted trees and traversals; Prefix codes and Huffman trees; Shortest path and spanning trees; Cut sets, bridges and connectivity; Planar graphs and colouring; Edge counts for forests and connected graphs; Sufficient conditions for a Hamilton circuit; Edges from degrees, and crossing numbers.
 
 ## The basics
 
@@ -133,6 +133,27 @@ Each one guarantees a circuit, but none is **necessary**: a ring of 5 dots has a
 **Number of Hamilton circuits in Kₙ:** (n − 1)!/2. For K₅ it is 12. **Perfect matching:** pairs that use every dot. K₂ₙ has (2n)!/(2ⁿ n!). For 4 dots: 3.
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q5.
+
+## Edges from degrees, and crossing numbers
+
+If n dots each have degree d, the number of lines is **nd/2**. Example: 8 dots of degree 5: 20 lines.
+
+**Crossing number:** the fewest crossings when a graph is drawn on paper. Planar graphs have 0.
+
+| Graph | Crossings |
+|---|---|
+| K₅ | 1 |
+| K₆ | 3 |
+| K₇ | 9 |
+| K₃,₃ | 1 |
+| K₄,₄ | 4 |
+| K₅,₅ | 16 |
+
+For Kₘ,ₙ (small cases) it is ⌊m/2⌋⌊(m−1)/2⌋⌊n/2⌋⌊(n−1)/2⌋.
+
+**Ways to describe a tree:** connected with no loop; connected with n − 1 lines; no loop and n − 1 lines; connected, but any removal breaks it. All mean the same.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q58, Q105; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q57; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q83.
 
 ## Previous-year questions on this lesson
 

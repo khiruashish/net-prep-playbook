@@ -4,7 +4,7 @@
 
 *Sets with one operation that follow fixed rules: groups, subgroups, cosets, homomorphism, rings, fields*
 
-**In this lesson:** the basics; From semigroup to group; Reading a Cayley table; Subgroups, cosets and Lagrange's theorem; Homomorphism, isomorphism and automorphism; Normal subgroups, quotients and products; Rings, integral domains and fields; Inverses, identity and orders.
+**In this lesson:** the basics; From semigroup to group; Reading a Cayley table; Subgroups, cosets and Lagrange's theorem; Homomorphism, isomorphism and automorphism; Normal subgroups, quotients and products; Rings, integral domains and fields; Inverses, identity and orders; Automorphisms of the integers, and quasigroups.
 
 ## The basics
 
@@ -112,6 +112,16 @@ Finite fields have pⁿ elements, with p prime. They are used in codes and in en
 **Permutation group Sₙ** has n! members; it is not abelian for n ≥ 3. A **cycle** (1 2 3) sends 1 → 2 → 3 → 1. A permutation is **even** or **odd** by its number of swaps; a cycle of length k needs k − 1.
 
 **Asked in:** December 2024 Q2 (from an unofficial copy); June 2025 Q6 (from an unofficial copy).
+
+## Automorphisms of the integers, and quasigroups
+
+An automorphism of (ℤ, +) must send the generator 1 to a generator: 1 or −1. So there are only **two**: x → x and x → −x. For ℤₙ there are φ(n). Example: ℤ₈ has 4.
+
+**Quasigroup:** every equation a ∗ x = b has exactly one answer, but it need not be associative. A quasigroup with an identity is a **loop**. An associative loop is a group.
+
+**The sign map** sends each non-zero real number to +1 or −1. It is a homomorphism, because sign(ab) = sign(a) × sign(b). Its kernel is the positive numbers.
+
+**Asked in:** June 2023 Q43, Q47, Q82 (from an unofficial copy); [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q63.
 
 ---
 

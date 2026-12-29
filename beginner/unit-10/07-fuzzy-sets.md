@@ -4,7 +4,7 @@
 
 *Truth in between, like “fairly tall”: membership, operations, fuzzy rules, defuzzification*
 
-**In this lesson:** the basics; Membership functions, worked; More operations; Linguistic variables and hedges; Fuzzy relations and composition, worked; Fuzzy control: a fan, worked; Defuzzification methods; Composition with larger relations, worked.
+**In this lesson:** the basics; Membership functions, worked; More operations; Linguistic variables and hedges; Fuzzy relations and composition, worked; Fuzzy control: a fan, worked; Defuzzification methods; Composition with larger relations, worked; Pairs of fuzzy operations.
 
 ## The basics
 
@@ -136,6 +136,22 @@ R (2 × 2) has rows (0.6, 0.3) and (0.2, 0.9). S (2 × 3) has rows (1, 0.5, 0.3)
 Result: (0.6, 0.5, 0.3) and (0.8, 0.4, 0.7).
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q71.
+
+## Pairs of fuzzy operations
+
+A t-norm (AND) and a t-conorm (OR, also called s-norm) form a **dual pair** if De Morgan links them: S(a, b) = 1 − T(1 − a, 1 − b).
+
+| AND | OR |
+|---|---|
+| min(a, b) | max(a, b) |
+| ab | a + b − ab |
+| max(0, a + b − 1) | min(1, a + b) |
+
+**α-cuts shrink:** if α₁ &lt; α₂, the α₂-cut lies inside the α₁-cut.
+
+**Parts of a fuzzy system:** fuzzifier, rule base, inference engine, defuzzifier.
+
+**Asked in:** June 2019 Q11, Q13, Q50 (from an unofficial copy); June 2023 Q8 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

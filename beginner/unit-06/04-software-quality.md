@@ -4,7 +4,7 @@
 
 *Is it good? McCall’s factors, ISO 9126, reviews, CMM levels, reliability*
 
-**In this lesson:** the basics; McCall and ISO 9126 side by side; Quality control, assurance and cost of quality; Reviews and defect removal; Risk management; RMMM with an example; Software reliability; CMM levels and availability, worked.
+**In this lesson:** the basics; McCall and ISO 9126 side by side; Quality control, assurance and cost of quality; Reviews and defect removal; Risk management; RMMM with an example; Software reliability; CMM levels and availability, worked; Static and dynamic metrics; reliability from failures.
 
 ## The basics
 
@@ -115,6 +115,16 @@ Hardware wears out, giving a **bathtub curve**: many early failures, few in the 
 **Risks by kind:** business risks include building something nobody wants (market), something that does not fit the plan (**strategic**), losing support (management) or money (budget). Lack of people is a **staffing** (project) risk.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q14, Q15; December 2024 Q11 (from an unofficial copy); [December 2016](../../previous-papers/december-2016-paper-2.md) Q42.
+
+## Static and dynamic metrics; reliability from failures
+
+**Static metrics** are measured without running: length, complexity, depth of inheritance. **Dynamic metrics** are measured while running: time taken, number of failures.
+
+**Worked example.** Times between failures: 4, 6, 5, 5 hours. MTBF = 5 hours, λ = 0.2. The chance of one hour without failure = e^(−0.2) ≈ **0.82**.
+
+**Security risk = chance × loss.** Common web risks: injection, broken login, wrong settings, scripts put in by others (XSS).
+
+**Asked in:** June 2023 Q3, Q49 (from an unofficial copy); June 2019 Q54 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

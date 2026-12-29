@@ -4,7 +4,7 @@
 
 *Drawing on a screen dot by dot: raster and random scan, line, circle and ellipse drawing, filling*
 
-**In this lesson:** the basics; Display devices and monitors; Input devices; DDA and Bresenham, step by step; Midpoint circle, step by step; Filling shapes; Refresh rate, aspect ratio and memory; Side effects of scan conversion; Segments and GKS.
+**In this lesson:** the basics; Display devices and monitors; Input devices; DDA and Bresenham, step by step; Midpoint circle, step by step; Filling shapes; Refresh rate, aspect ratio and memory; Side effects of scan conversion; Segments and GKS; Aspect ratio, bitmap and pixmap.
 
 ## The basics
 
@@ -124,6 +124,12 @@ A **segment** is a named group of drawing commands. You can move, turn, resize, 
 **DDA, worked:** from (0, 0) to (10, 5): slope 0.5, so (0, 0), (1, 0.5), (2, 1), (3, 1.5) before rounding.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q14, Q16, Q18.
+
+## Aspect ratio, bitmap and pixmap
+
+**Aspect ratio** = pixel columns ÷ scan lines, such as 1920/1080 = 16:9. **Bitmap:** 1 bit for each pixel (black and white). **Pixmap:** several bits for each pixel. **Depth:** bits for each pixel.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q83; June 2019 Q81 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

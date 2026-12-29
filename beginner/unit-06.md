@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/06-software-engineering.md)
 
-This unit has 7 lessons and 50 detailed sub-topics.
+This unit has 7 lessons and 56 detailed sub-topics.
 
 ## [1. Software process models](unit-06/01-software-process-models.md)
 
@@ -17,6 +17,7 @@ The steps of building software: waterfall, prototype, spiral, evolutionary, agil
 - Web engineering
 - Cleanroom, spiral anchor points and why software declines
 - ERP and e-commerce models
+- Test-driven development, CI and FDD steps
 
 ## [2. Requirements](unit-06/02-requirements.md)
 
@@ -27,6 +28,7 @@ Writing down what the user needs: functional, non-functional, use cases, data-fl
 - Writing a use case
 - Analysis models
 - The SRS document and its review
+- Ethnography
 
 ## [3. Software design](unit-06/03-software-design.md)
 
@@ -41,6 +43,7 @@ Planning before coding: architecture, coupling, cohesion, object-oriented design
 - Object-oriented design and UML
 - User interface and component design
 - More design patterns
+- UML packages and components
 
 ## [4. Software quality](unit-06/04-software-quality.md)
 
@@ -53,6 +56,7 @@ Is it good? McCall’s factors, ISO 9126, reviews, CMM levels, reliability
 - RMMM with an example
 - Software reliability
 - CMM levels and availability, worked
+- Static and dynamic metrics; reliability from failures
 
 ## [5. Estimation and scheduling](unit-06/05-estimation-and-scheduling.md)
 
@@ -65,6 +69,7 @@ How big, how long, how much: LOC, function points, COCOMO, risk, project timelin
 - Scheduling, staffing and timeline charts
 - Earned value
 - Cost and team-size questions, worked
+- COCOMO with a schedule limit, worked
 
 ## [6. Testing](unit-06/06-testing.md)
 
@@ -77,6 +82,7 @@ Finding mistakes: unit, integration, system, acceptance, black box, white box, p
 - Black-box methods, worked
 - System tests and after a change
 - Debugging
+- More words about tests
 
 ## [7. Configuration management](unit-06/07-configuration-management.md)
 

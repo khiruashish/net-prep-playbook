@@ -4,7 +4,7 @@
 
 *Working with human language: grammar, parsing, meaning*
 
-**In this lesson:** the basics; Steps of understanding a sentence; Grammar and parse tree, worked; Parsing techniques; Semantic analysis; Pragmatics and discourse; Language models, worked.
+**In this lesson:** the basics; Steps of understanding a sentence; Grammar and parse tree, worked; Parsing techniques; Semantic analysis; Pragmatics and discourse; Language models, worked; Order of the language pipeline.
 
 ## The basics
 
@@ -106,6 +106,12 @@ P(like given I) = 2/3. P(tea given like) = 1/2. So P("I like tea" after I) = 2/3
 If a pair never appeared, its chance would be 0 and spoil everything. **Laplace smoothing** adds 1 to each count.
 
 **Perplexity:** lower is better; how surprised the model is. Modern systems use **transformers** with **attention**, which look at all words together.
+
+## Order of the language pipeline
+
+Morphology (word parts) → syntax (structure) → semantics (meaning) → pragmatics (intention). **CYK** parses with a table for every part of the sentence.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q127; June 2023 Q54 (from an unofficial copy).
 
 ---
 

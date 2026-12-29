@@ -4,7 +4,7 @@
 
 *Sending bits: signals, bandwidth, Nyquist and Shannon, modulation, multiplexing, media, errors*
 
-**In this lesson:** the basics; Components of a communication system; Analog and digital signals; Bandwidth, throughput and latency; Line coding: digital data to digital signal; Analog to digital: PCM and delta modulation; Digital to analog: ASK, FSK, PSK, QAM; Multiplexing, worked; Transmission media; Transmission errors; Frequency and period.
+**In this lesson:** the basics; Components of a communication system; Analog and digital signals; Bandwidth, throughput and latency; Line coding: digital data to digital signal; Analog to digital: PCM and delta modulation; Digital to analog: ASK, FSK, PSK, QAM; Multiplexing, worked; Transmission media; Transmission errors; Frequency and period; RZ coding and choosing a line code.
 
 ## The basics
 
@@ -149,6 +149,21 @@ f = 1/T. Example: A period of 20 ms: f = 1/0.02 = **50 Hz** = 0.05 kHz.
 **Noiseless channel (Nyquist):** = B = 4 kHz, 8 levels: 2 × 4000 × 3 = **24 kbps**.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q42; December 2024 Q3 (from an unofficial copy).
+
+## RZ coding and choosing a line code
+
+**RZ (return to zero):** the signal returns to 0 in the middle of each bit. It gives the timing, but needs three levels and more bandwidth.
+
+| Problem | Meaning | Codes that avoid it |
+|---|---|---|
+| DC component | The average level is not 0 | Manchester, AMI |
+| Lost timing | Long runs without a change | Manchester, RZ |
+
+**Unipolar** uses one voltage level besides 0, has a DC part and loses timing. In **NRZ-I** a 1 **does** turn the signal over.
+
+**PCM in full:** low-pass filter → sample → quantise → encode.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q110, Q112, Q118.
 
 ## Previous-year questions on this lesson
 

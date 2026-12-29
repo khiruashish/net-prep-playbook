@@ -4,7 +4,7 @@
 
 *Rules for deciding if a statement is true: propositions, quantifiers (“for all”, “there exists”), normal forms, inference*
 
-**In this lesson:** the basics; Truth tables step by step; Propositional equivalences; Normal forms: CNF, DNF, PCNF and PDNF; Predicates and nested quantifiers; Rules of inference; Every law of logic, with names; Axiom, conjecture, theorem and similar words; Constructive dilemma and quantifier rules.
+**In this lesson:** the basics; Truth tables step by step; Propositional equivalences; Normal forms: CNF, DNF, PCNF and PDNF; Predicates and nested quantifiers; Rules of inference; Every law of logic, with names; Axiom, conjecture, theorem and similar words; Constructive dilemma and quantifier rules; Spotting tautologies quickly; True or false over the integers.
 
 ## The basics
 
@@ -170,6 +170,39 @@ The new name matters: "someone is as tall as Everest" does not let you say it is
 **Negation:** ¬∃x P(x) ≡ ∀x ¬P(x), and ¬∀x P(x) ≡ ∃x ¬P(x).
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q6; [July 2018](../../previous-papers/july-2018-paper-2.md) Q79, Q85; [November 2017](../../previous-papers/november-2017-paper-2.md) Q9.
+
+## Spotting tautologies quickly
+
+To test an "if … then" formula, try to make the left side true and the right side false. If that is impossible, it is a **tautology**.
+
+**Worked example.** [p ∧ (p → q)] → q. Left side true needs p = T and q = T. Then the right side is true. So it is a tautology (modus ponens).
+
+**Worked example.** ¬(p → q) → q. The left side is true when p = T, q = F. The right side q is then false. **Not** a tautology.
+
+**Useful pairs:**
+
+- p → (q ∨ r) ≡ (p → q) ∨ (p → r)
+- p → (q ∧ r) ≡ (p → q) ∧ (p → r)
+- (p → r) ∧ (q → r) ≡ (p ∨ q) → r
+- p → (q → p) is always true.
+
+**PCNF** (principal conjunctive normal form) uses one full OR group for each F row.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q56; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q54; June 2019 Q9, Q10 (from an unofficial copy).
+
+## True or false over the integers
+
+Read ∀x ∃y as a game: someone gives you x and you must find y.
+
+**Worked example.** ∀x ∃y (x + y = 0). For any x choose y = −x: **true**.
+
+**Worked example.** ∃y ∀x (x + y = 0). One y for every x: **false**.
+
+**Worked example.** ∃x ∃y (x² + y² = 10). x = 1, y = 3: **true**.
+
+**Worked example.** ∃x ∃y (x + y = 5 ∧ x − y = 2). Adding gives 2x = 7, not a whole number: **false**.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q55; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q87.
 
 ## Previous-year questions on this lesson
 

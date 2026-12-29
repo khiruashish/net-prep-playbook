@@ -4,7 +4,7 @@
 
 *Many processors sharing work: interconnection, arbitration, cache coherence, multicore*
 
-**In this lesson:** the basics; Characteristics of multiprocessors; Interconnection structures compared; Interprocessor arbitration; Communication and synchronisation; Cache coherence and the MESI protocol; Multicore processors and false sharing; Gustafson's law and measuring supercomputers.
+**In this lesson:** the basics; Characteristics of multiprocessors; Interconnection structures compared; Interprocessor arbitration; Communication and synchronisation; Cache coherence and the MESI protocol; Multicore processors and false sharing; Gustafson's law and measuring supercomputers; Finishing time with n processors.
 
 ## The basics
 
@@ -111,6 +111,14 @@ A **multicore** chip has several full processors that usually have their own L1 
 **FLOPS** counts floating-point operations per second: tera 10¹², peta 10¹⁵, exa 10¹⁸. The **TOP500** list ranks machines twice a year, so check the newest list and do not learn an old name.
 
 **Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q46, Q50.
+
+## Finishing time with n processors
+
+Time = serial part + parallel part ÷ n.
+
+**Worked example.** Serial 300 cycles, parallel 900 cycles, 9 processors: 300 + 100 = **400**. Speed-up = 1200/400 = 3.
+
+**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q88.
 
 ## Previous-year questions on this lesson
 

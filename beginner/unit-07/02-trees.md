@@ -4,7 +4,7 @@
 
 *Family-tree shaped data: binary, search, AVL, B, B+, heaps, tries, forests*
 
-**In this lesson:** the basics; Tree words and counts; Rebuilding a tree, worked; Forest and general trees; Threaded binary tree; Binary search tree: insert and delete; AVL rotations, worked; B tree, B+ tree and B\* tree; Heaps, worked; Counting nodes and leaves; Red-black trees and other balanced trees; B+ tree by insertion, worked.
+**In this lesson:** the basics; Tree words and counts; Rebuilding a tree, worked; Forest and general trees; Threaded binary tree; Binary search tree: insert and delete; AVL rotations, worked; B tree, B+ tree and B\* tree; Heaps, worked; Counting nodes and leaves; Red-black trees and other balanced trees; B+ tree by insertion, worked; AVL limits, word trees and heap insert.
 
 ## The basics
 
@@ -163,6 +163,20 @@ In a B+ tree a leaf split **copies** the key up. In a B tree the key **moves** u
 **Worked example.** Leaf order: block 512 bytes, key 9, data pointer 7, next-leaf pointer 6. 16p + 6 ≤ 512, so p = **31**.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q12; [December 2016](../../previous-papers/december-2016-paper-2.md) Q20.
+
+## AVL limits, word trees and heap insert
+
+**How many can be added without more height?** An AVL tree of height h holds at most 2^(h+1) − 1 nodes. Example: Height 3, now 9 nodes: up to 15 − 9 = 6 more.
+
+**Heights:** AVL ≤ 1.44 log₂ n; red-black ≤ 2 log₂(n + 1). So AVL trees are flatter.
+
+**BST of words:** compare in dictionary order. Example: Insert mango, apple, pear, banana, plum. mango (level 0); apple, pear (1); banana, plum (2).
+
+**Leaves of a full 4-ary tree with n nodes:** (3n + 1)/4. Example: 13 nodes: 10 leaves.
+
+**Insert in a min-heap:** put it at the end; while it is smaller than its parent, swap. Example: 5 into [3, 8, 6, 12]: it lands under 8; 5 &lt; 8, swap; 5 > 3, stop: [3, 5, 6, 12, 8].
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q106, Q108, Q110, Q111; June 2023 Q31, Q88 (from an unofficial copy); June 2019 Q37 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

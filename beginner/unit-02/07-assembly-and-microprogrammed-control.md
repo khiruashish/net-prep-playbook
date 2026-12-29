@@ -4,7 +4,7 @@
 
 *Short word codes for machine instructions, and control signals stored as small programs*
 
-**In this lesson:** the basics; A complete assembly program with a loop; How a two-pass assembler works; Subroutines; Input-output programming; Control memory and address sequencing; Horizontal and vertical microinstructions, worked; The 8085 microprocessor in brief; Shift, rotate and carry, worked; Blocks of a microprogrammed control unit.
+**In this lesson:** the basics; A complete assembly program with a loop; How a two-pass assembler works; Subroutines; Input-output programming; Control memory and address sequencing; Horizontal and vertical microinstructions, worked; The 8085 microprocessor in brief; Shift, rotate and carry, worked; Blocks of a microprogrammed control unit; Rewriting the slow part in assembly, worked.
 
 ## The basics
 
@@ -155,6 +155,16 @@ flowchart LR
 ```
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q3.
+
+## Rewriting the slow part in assembly, worked
+
+A small part of a program often takes most of the running time, so only that part is written in assembly.
+
+**Worked example.** A program of 5000 lines: one person writes 50 lines a day in either language. In a high-level language it needs 1000 lines, so 20 days. Rewriting 2% of it (20 lines) in assembly needs five times as many lines, 100: 2 more days. The writing time grows by **10%**.
+
+**Worked example.** If that 2% took half of the running time and assembly makes it 5 times quicker: new time = 50 + 50/5 = 60. The program is **40%** quicker.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q141, Q142, Q143, Q144.
 
 ## Previous-year questions on this lesson
 

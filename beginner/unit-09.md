@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/09-data-communication-networks.md)
 
-This unit has 8 lessons and 74 detailed sub-topics.
+This unit has 8 lessons and 82 detailed sub-topics.
 
 ## [1. Data communication](unit-09/01-data-communication.md)
 
@@ -18,6 +18,7 @@ Sending bits: signals, bandwidth, Nyquist and Shannon, modulation, multiplexing,
 - Transmission media
 - Transmission errors
 - Frequency and period
+- RZ coding and choosing a line code
 
 ## [2. Networks and topologies](unit-09/02-networks-and-topologies.md)
 
@@ -29,6 +30,7 @@ How computers are joined: LAN, MAN, WAN, star, ring, bus, mesh, wireless
 - Wireless LANs
 - Backbone networks and virtual LANs
 - Bridges, switches and loops
+- Token ring and bit length
 
 ## [3. Network models](unit-09/03-network-models.md)
 
@@ -41,6 +43,7 @@ Layers that share the job: OSI’s 7 layers and TCP/IP
 - Switching techniques, worked
 - Connecting devices by layer
 - Header overhead and which layer does what
+- Layer order questions
 
 ## [4. Functions of the layers](unit-09/04-functions-of-the-layers.md)
 
@@ -58,6 +61,7 @@ Framing, error control, flow control, medium access, routing, congestion control
 - How many stations succeed? ALOHA, worked
 - What a CRC can catch
 - CDMA with Walsh codes
+- Wi-Fi waiting times and hidden nodes
 
 ## [5. Protocols and addressing](unit-09/05-protocols-and-addressing.md)
 
@@ -76,6 +80,8 @@ The rules and addresses: IPv4, IPv6, subnetting, TCP, UDP, DNS, HTTP, email
 - E-mail, TELNET and FTP
 - DHCP step by step, and booting
 - Binary addresses and largest sizes
+- Reading IPv4 header numbers, worked
+- SMTP reply codes, and a DNS question in order
 
 ## [6. Network security](unit-09/06-network-security.md)
 
@@ -92,6 +98,7 @@ Keeping messages private: attacks, encryption, RSA, digital signatures, firewall
 - Block ciphers at a glance
 - Caesar and columnar transposition, worked
 - Challenge and response
+- Speed of the two kinds of keys; IP spoofing
 
 ## [7. Mobile technology](unit-09/07-mobile-technology.md)
 
@@ -117,3 +124,4 @@ Renting computers over the internet (SaaS, PaaS, IaaS), and everyday objects tha
 - Cloud storage and databases
 - Resource management and SLA
 - IoT: layers, devices and protocols
+- What makes virtual servers possible?

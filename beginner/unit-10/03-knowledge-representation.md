@@ -4,7 +4,7 @@
 
 *Storing facts so a machine can reason: logic, semantic networks, frames, production rules*
 
-**In this lesson:** the basics; From English to logic; Resolution with clauses, worked; Semantic networks and frames; Scripts and conceptual dependency; Rules and conflict resolution; Ontologies and expert systems; Handling uncertainty; Models, entailment and logical consequence; Building a knowledge base.
+**In this lesson:** the basics; From English to logic; Resolution with clauses, worked; Semantic networks and frames; Scripts and conceptual dependency; Rules and conflict resolution; Ontologies and expert systems; Handling uncertainty; Models, entailment and logical consequence; Building a knowledge base; Horn clauses; Modal logic and referential opacity.
 
 ## The basics
 
@@ -154,6 +154,33 @@ A **model** is a row of the truth table where the sentence is true. **KB ⊨ α*
 **First-order logic symbols:** **constants** (Asha), **variables** (x), **functions** (motherOf(Asha), gives an object), **predicates** (Tall(Asha), gives true or false), connectives, quantifiers.
 
 **Asked in:** December 2024 Q7, Q23 (from an unofficial copy).
+
+## Horn clauses
+
+A **literal** is a statement or its opposite. A **clause** is literals joined by OR.
+
+| Name | Positive literals | Example |
+|---|---|---|
+| **Horn clause** | At most one | Any below |
+| **Definite clause** | Exactly one | ¬A ∨ ¬B ∨ C, meaning A ∧ B → C |
+| **Fact** | Exactly one, nothing else | C |
+| **Goal clause** | None | ¬A ∨ ¬B |
+
+With Horn clauses, **forward** and **backward chaining** work in linear time. PROLOG uses definite clauses.
+
+**Worked example.** Facts A, B. Rules A ∧ B → C, C → D. Forward chaining adds C, then D.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q131; June 2023 Q27 (from an unofficial copy).
+
+## Modal logic and referential opacity
+
+Ordinary logic lets you replace a name by another name for the same thing. This fails with "knows" and "believes". Superman is Clark Kent, and Lois **knows** that Superman can fly. It does not follow that she knows that Clark can fly. This is **referential opacity**.
+
+**Modal logic** adds signs for "knows", "necessarily" (□) and "possibly" (◇), so it can handle this.
+
+**Good knowledge representation has:** representational adequacy (can say it), inferential adequacy (can conclude from it), inferential efficiency (quickly) and acquisitional efficiency (easy to add to).
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q120; June 2023 Q98 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

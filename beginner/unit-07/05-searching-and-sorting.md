@@ -4,7 +4,7 @@
 
 *Linear and binary search; bubble, insertion, merge, quick, heap, radix sort*
 
-**In this lesson:** the basics; Searching in detail; Bubble, selection and insertion, worked on 5, 1, 4, 2; Merge sort, worked; Quick sort, worked; Heap, counting, radix, bucket and shell sort; Which sort should I choose?; Sorting strings, and passes of radix sort.
+**In this lesson:** the basics; Searching in detail; Bubble, selection and insertion, worked on 5, 1, 4, 2; Merge sort, worked; Quick sort, worked; Heap, counting, radix, bucket and shell sort; Which sort should I choose?; Sorting strings, and passes of radix sort; The second smallest, and small facts.
 
 ## The basics
 
@@ -112,6 +112,18 @@ Comparing two strings of length n takes up to n steps. So merge sort of n string
 **In a sorted array** the smallest, largest and median are found at once, in O(1); inserting takes O(n).
 
 **Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q24; [July 2018](../../previous-papers/july-2018-paper-2.md) Q28; [December 2016](../../previous-papers/december-2016-paper-2.md) Q21.
+
+## The second smallest, and small facts
+
+**Tournament idea:** find the smallest with n − 1 comparisons, as in a knock-out cup. The second smallest must have lost **directly** to the smallest, so look only at those ⌈log₂ n⌉ losers. Total **n + ⌈log₂ n⌉ − 2**.
+
+**Worked example.** n = 16: 16 + 4 − 2 = 18.
+
+**Whole numbers from a small range** can be sorted in linear time (counting or radix sort).
+
+**Stable:** bubble, insertion, merge. **Not stable:** quick, shell, heap, selection.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q90; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q118; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q107; June 2019 Q77, Q86 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

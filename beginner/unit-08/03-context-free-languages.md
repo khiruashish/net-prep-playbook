@@ -4,7 +4,7 @@
 
 *Grammars and machines with a stack: ambiguity, normal forms, pushdown automata*
 
-**In this lesson:** the basics; Writing grammars, worked; Ambiguity and how to remove it; Cleaning a grammar; Chomsky and Greibach forms, worked; Pushdown automaton, worked; Properties and the pumping lemma; Linear and deterministic context-free languages; Height and steps of a derivation.
+**In this lesson:** the basics; Writing grammars, worked; Ambiguity and how to remove it; Cleaning a grammar; Chomsky and Greibach forms, worked; Pushdown automaton, worked; Properties and the pumping lemma; Linear and deterministic context-free languages; Height and steps of a derivation; Which counts can one stack check?.
 
 ## The basics
 
@@ -134,6 +134,24 @@ If each rule puts at most K symbols on the right, a tree of height h has at most
 **Recognising ambiguity:** find one string with two trees. S → SbS ∣ a gives two for ababa.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q22; [July 2018](../../previous-papers/july-2018-paper-2.md) Q35, Q36; [November 2017](../../previous-papers/november-2017-paper-2.md) Q34.
+
+## Which counts can one stack check?
+
+| Language | CFL? | Why |
+|---|---|---|
+| aⁱbʲcᵏ, i = j or j = k | Yes, not deterministic | Guess which pair to check |
+| aⁱbʲcᵏ, i + j = k | Yes | Push a and b, pop with c |
+| aⁱbʲcᵏdˡ, i = l and j = k | Yes | Nested pairs |
+| aⁱbʲcᵏdˡ, i = k and j = l | No | Crossed pairs |
+| aⁱbʲcᵏ, i = j = k | No | Three equal counts |
+
+**Rule:** pairs that are **nested** or side by side are fine; pairs that **cross** are not.
+
+**Membership** is decided by **CYK** in O(n³) time. Its table needs O(n²) boxes, each holding up to m variables: **O(n²m)** space.
+
+**Deterministic CFLs** are closed under complement, not under union or intersection. **General CFLs** are not closed under complement.
+
+**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q106; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q121; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q121; June 2019 Q39 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

@@ -4,7 +4,7 @@
 
 *Writing machine code, then making it faster: basic blocks, loops, data flow*
 
-**In this lesson:** the basics; Basic blocks and flow graph, worked; Local optimisation, worked; Loop optimisation; Peephole optimisation; Global data-flow analysis; Register allocation, worked; Instruction scheduling; Kinds of peephole optimisation.
+**In this lesson:** the basics; Basic blocks and flow graph, worked; Local optimisation, worked; Loop optimisation; Peephole optimisation; Global data-flow analysis; Register allocation, worked; Instruction scheduling; Kinds of peephole optimisation; Trees and optimisation, short facts.
 
 ## The basics
 
@@ -144,6 +144,12 @@ In the order often listed in books:
 **Machine-independent** optimisation works on intermediate code (common subexpressions, loops). **Machine-dependent** works on registers and special instructions.
 
 **Asked in:** December 2024 Q15 (from an unofficial copy).
+
+## Trees and optimisation, short facts
+
+A **syntax tree** helps with type checking, optimisation and code generation. **Constant folding** works out fixed sums while compiling. The **order of phases** is lexical, syntax, semantic, intermediate code, optimisation, code generation.
+
+**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q117; June 2019 Q12 (from an unofficial copy).
 
 ---
 

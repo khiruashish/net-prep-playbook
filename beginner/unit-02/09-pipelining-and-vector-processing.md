@@ -4,7 +4,7 @@
 
 *Starting the next instruction before the last ends, like a factory line; hazards and array processors*
 
-**In this lesson:** the basics; Parallel processing and Flynn's classes; The instruction pipeline picture; Arithmetic pipeline; Speed-up, efficiency and throughput; Hazards and stalls, worked; Vector and array processors; Reservation table and collisions; Pipelined multiplication: carry-save adders.
+**In this lesson:** the basics; Parallel processing and Flynn's classes; The instruction pipeline picture; Arithmetic pipeline; Speed-up, efficiency and throughput; Hazards and stalls, worked; Vector and array processors; Reservation table and collisions; Pipelined multiplication: carry-save adders; Latency, delay and throughput.
 
 ## The basics
 
@@ -119,6 +119,16 @@ To multiply, make partial products and add them. An ordinary adder waits for car
 **Worked example.** 8 partial products: each level turns 3 rows into 2: 8 → 6 → 4 → 3 → 2: four levels.
 
 **Asked in:** December 2024 Q18 (from an unofficial copy).
+
+## Latency, delay and throughput
+
+- **Latency:** time to finish one task.
+- **Throughput:** tasks finished in a given time.
+- **Delay:** waiting before the next activity starts.
+
+A pipeline raises **throughput**. It does **not** make a single instruction quicker; the latch time even makes each one a little slower.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q70; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q135.
 
 ---
 

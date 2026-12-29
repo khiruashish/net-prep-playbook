@@ -4,7 +4,7 @@
 
 *What it means for a machine to be intelligent: Turing test, agents*
 
-**In this lesson:** the basics; A short history; The Turing test in detail; The rational agent approach; Agent types with one example: a robot cleaner; Kinds of environment, with examples; What makes an environment uncertain?.
+**In this lesson:** the basics; A short history; The Turing test in detail; The rational agent approach; Agent types with one example: a robot cleaner; Kinds of environment, with examples; What makes an environment uncertain?; Names from the history of AI.
 
 ## The basics
 
@@ -86,6 +86,20 @@ Why prefer it to "acting like people"? It is more general than logic alone (some
 It is **uncertain** if it is **not fully observable** or **not deterministic**. A simple reflex agent uses only the **present** percept: IF condition THEN action, with no memory of the past.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q71, Q72.
+
+## Names from the history of AI
+
+| Name | Known for |
+|---|---|
+| ELIZA (1966) | Simple chat program that acted as a therapist |
+| DENDRAL | Finds the structure of molecules |
+| MYCIN | Advice on blood infections |
+| LISP | Language for symbols and lists |
+| PROLOG | Language of facts and rules |
+
+**NLP** is the field about computers and human language.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q139; June 2023 Q39 (from an unofficial copy); [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q133.
 
 ## Previous-year questions on this lesson
 

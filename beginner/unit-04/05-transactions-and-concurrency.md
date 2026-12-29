@@ -4,7 +4,7 @@
 
 *Many users at once without mistakes: ACID, serializability, locks, recovery*
 
-**In this lesson:** the basics; Transaction states; Schedules: view and conflict serialisable; Recoverable, cascadeless and strict; Locking in detail; Timestamp, optimistic and multiversion methods; Recovery with logs, worked; Isolation levels and security; The phantom problem and predicate locks; Drawing the precedence graph, worked.
+**In this lesson:** the basics; Transaction states; Schedules: view and conflict serialisable; Recoverable, cascadeless and strict; Locking in detail; Timestamp, optimistic and multiversion methods; Recovery with logs, worked; Isolation levels and security; The phantom problem and predicate locks; Drawing the precedence graph, worked; Intention locks.
 
 ## The basics
 
@@ -133,6 +133,28 @@ A loop: **not** conflict-serialisable.
 S′: R1(X), W1(X), R2(X), W2(X), R1(Y), W1(Y). The only conflicts are on X: T1 → T2. No loop: it equals T1, T2.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q7; [July 2018](../../previous-papers/july-2018-paper-2.md) Q65.
+
+## Intention locks
+
+Locking one row should warn those who want the whole table. **Intention locks** are put on the bigger item first.
+
+- **IS:** I will read some rows. **IX:** I will write some rows. **SIX:** I read all and write some.
+
+| Held → wanted | IS | IX | S | SIX | X |
+|---|---|---|---|---|---|
+| **IS** | Yes | Yes | Yes | Yes | No |
+| **IX** | Yes | Yes | No | No | No |
+| **S** | Yes | No | Yes | No | No |
+| **SIX** | Yes | No | No | No | No |
+| **X** | No | No | No | No | No |
+
+Lock from the top down (table, page, row) and release from the bottom up.
+
+**Steps of write_item(X):** find the disk block → copy it to a buffer if it is not there → change X in the buffer → write the buffer to disk, now or later.
+
+**Wait-for graph** finds deadlocks; **precedence graph** tests serialisability.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q72, Q75; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q91; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q82.
 
 ## Previous-year questions on this lesson
 

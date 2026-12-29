@@ -2,13 +2,14 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/02-computer-system-architecture.md)
 
-This unit has 12 lessons and 91 detailed sub-topics.
+This unit has 12 lessons and 100 detailed sub-topics.
 
 ## [1. Logic gates and Boolean algebra](unit-02/01-logic-gates-and-boolean-algebra.md)
 
 AND, OR, NOT, NAND, NOR, XOR, XNOR and their laws
 
 - All the laws of Boolean algebra, one by one
+- Naming the laws: a favourite question
 - Commutative, associative and distributive laws, explained
 - De Morgan's laws, proved and drawn
 - Absorption, idempotent and consensus, proved
@@ -29,6 +30,7 @@ Simplifying, then building adders, decoders and multiplexers
 - Decoder and multiplexer, worked
 - Reading a map with don't cares, worked
 - Demultiplexer, decoder and multiplexer in one line each
+- Selection lines from a number
 
 ## [3. Flip-flops and sequential circuits](unit-02/03-flip-flops-and-sequential-circuits.md)
 
@@ -42,6 +44,7 @@ Circuits that remember: registers, shift registers, counters, memory units
 - Memory unit: address and data lines
 - Designing a down counter with JK flip-flops
 - Set-up time, hold time and clock speed
+- Joining counters
 
 ## [4. Data representation](unit-02/04-data-representation.md)
 
@@ -92,6 +95,7 @@ Short word codes for machine instructions, and control signals stored as small p
 - The 8085 microprocessor in brief
 - Shift, rotate and carry, worked
 - Blocks of a microprogrammed control unit
+- Rewriting the slow part in assembly, worked
 
 ## [8. Central processing unit](unit-02/08-central-processing-unit.md)
 
@@ -104,6 +108,7 @@ The part that does the work: registers, stack, instruction formats, addressing m
 - Status flags and program control
 - RISC and CISC
 - Matching addressing modes to uses
+- Special registers and RISC, in exam words
 
 ## [9. Pipelining and vector processing](unit-02/09-pipelining-and-vector-processing.md)
 
@@ -117,6 +122,7 @@ Starting the next instruction before the last ends, like a factory line; hazards
 - Vector and array processors
 - Reservation table and collisions
 - Pipelined multiplication: carry-save adders
+- Latency, delay and throughput
 
 ## [10. Input-output organization](unit-02/10-input-output-organization.md)
 
@@ -130,6 +136,7 @@ Talking to keyboard and disk: interfaces, interrupts, priority, DMA, serial comm
 - Serial communication and the I/O processor
 - Kinds of interrupts
 - Direction words: read and write
+- Programmed I/O against DMA, worked
 
 ## [11. Memory hierarchy](unit-02/11-memory-hierarchy.md)
 
@@ -142,6 +149,7 @@ Small fast memory near, big slow memory far: cache mapping, virtual memory, asso
 - Misses, replacement and writing
 - Virtual memory and memory management hardware
 - Ways to state memory performance
+- Ordering the storage hierarchy
 
 ## [12. Multiprocessors](unit-02/12-multiprocessors.md)
 
@@ -154,3 +162,4 @@ Many processors sharing work: interconnection, arbitration, cache coherence, mul
 - Cache coherence and the MESI protocol
 - Multicore processors and false sharing
 - Gustafson's law and measuring supercomputers
+- Finishing time with n processors
