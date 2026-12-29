@@ -247,6 +247,10 @@
       if (n) art.querySelector('.parts a[data-id="' + p.querySelector('h2').id + '"]').insertAdjacentHTML('beforeend', '<span class="n">' + n + '</span>');
     });
     if (/^\/(mock-tests\/mock-test|previous-papers\/practice\/)/.test(path)) questions(art, path, true);
+    if (YEAR.test(path)) {
+      var ses = [].slice.call(art.querySelectorAll('.part')); if (!ses.length) questions(art, path, false);
+      ses.forEach(function (p) { questions(p, path + '/' + p.querySelector('h2').id, false); });
+    }
     if (UNITQ.test(path)) [].filter.call(art.children, function (e) { return e.tagName === 'H2'; }).forEach(function (h) {
       var s = document.createElement('section'), nx; art.insertBefore(s, h);
       do { nx = h.nextSibling; s.appendChild(h); h = nx; } while (h && h.tagName !== 'H2');

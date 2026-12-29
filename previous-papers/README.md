@@ -6,7 +6,7 @@ Use a real paper as a test: open the official PDF, write your answers, then chec
 
 ## Year by year
 
-Each year page lists every question of every session with its topic, and links to a practice paper on the same topics.
+Open a year to see a full question for every number of every session. They are original questions on the same topics as the real ones.
 
 | Year | Sessions | Questions matched | Practice papers |
 |---|---|---|---|
