@@ -4,7 +4,7 @@
 
 *Several agents that talk, bargain and cooperate*
 
-**In this lesson:** the basics; Agents, objects and expert systems; Generic structure of a multi-agent system; Agent communication; Contract net, worked; Semantic web and sharing knowledge; Agent development tools; Bargaining and game theory, worked.
+**In this lesson:** the basics; Agents, objects and expert systems; Generic structure of a multi-agent system; Agent communication; Contract net, worked; Semantic web and sharing knowledge; Agent development tools; Bargaining and game theory, worked; Agents in a multi-agent system, in exam words.
 
 ## The basics
 
@@ -115,6 +115,12 @@ An **ontology** lets two agents agree: does "price" include tax?
 | **A confesses** | 0, −10 | −5, −5 |
 
 Whatever B does, A gains by confessing (0 > −1 and −5 > −10). The same is true for B. So (confess, confess) is the **Nash equilibrium**, although both silent would be better for both. An outcome is **Pareto optimal** if nobody can gain without someone losing.
+
+## Agents in a multi-agent system, in exam words
+
+They **are** autonomous, act on their own, and interact with each other and the environment. They **need not** be identical or share one goal, and are **not** controlled by one central boss.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q125.
 
 ---
 

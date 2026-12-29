@@ -4,7 +4,7 @@
 
 *Curves, surfaces, 3-D transforms, projection, and hiding surfaces you cannot see*
 
-**In this lesson:** the basics; Polygon and quadric surfaces; 3-D transformations; Bézier curves, worked; B-spline curves and continuity; Projections; Visible surface detection; Illumination and shading; Painter's algorithm and back faces.
+**In this lesson:** the basics; Polygon and quadric surfaces; 3-D transformations; Bézier curves, worked; B-spline curves and continuity; Projections; Visible surface detection; Illumination and shading; Painter's algorithm and back faces; Quadric surface equations.
 
 ## The basics
 
@@ -117,6 +117,25 @@ Light on a surface has three parts:
 **Back-face culling** alone is enough only for a single convex solid. For other scenes it just reduces the work.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q9.
+
+## Quadric surface equations
+
+| Surface | Equation | Looks like |
+|---|---|---|
+| Ellipsoid | x²/a² + y²/b² + z²/c² = 1 | Egg |
+| One-sheet hyperboloid | x²/a² + y²/b² − z²/c² = 1 | Cooling tower |
+| Two-sheet hyperboloid | z²/c² − x²/a² − y²/b² = 1 | Two bowls facing away |
+| Elliptic cone | x²/a² + y²/b² − z²/c² = 0 | Two cones, tip to tip |
+| Elliptic paraboloid | x²/a² + y²/b² = cz | Satellite dish |
+| Hyperbolic paraboloid | x²/a² − y²/b² = cz | Saddle, potato crisp |
+
+**Quick way:** one minus sign with = 1 is one sheet; two minus signs are two sheets.
+
+**Other ways to make shapes:** **sweep** (move or turn a flat shape), **CSG** (join, cut and intersect solids), **octree** (small cubes), **fractals** (self-similar shapes for mountains and clouds).
+
+**Shading:** Gouraud **interpolates** colours. **Painter's** is also called **depth sort**. A Z-buffer keeps the **nearest** depth.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q63, Q68, Q69; June 2023 Q58 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

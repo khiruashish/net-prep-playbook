@@ -4,7 +4,7 @@
 
 *The part that does the work: registers, stack, instruction formats, addressing modes, RISC and CISC*
 
-**In this lesson:** the basics; General register organisation; Stack organisation; Instruction formats, one sum four ways; All addressing modes, worked; Status flags and program control; RISC and CISC; Matching addressing modes to uses.
+**In this lesson:** the basics; General register organisation; Stack organisation; Instruction formats, one sum four ways; All addressing modes, worked; Status flags and program control; RISC and CISC; Matching addressing modes to uses; Special registers and RISC, in exam words.
 
 ## The basics
 
@@ -125,6 +125,21 @@ Some RISC chips use **register windows**: a call uses the next set of registers 
 | Implied | CMA, PUSH: the operand is understood |
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q4.
+
+## Special registers and RISC, in exam words
+
+| Statement | True? |
+|---|---|
+| PC holds the address of the next instruction | Yes |
+| IR holds the instruction now being done | Yes |
+| IR holds an address of the first instruction | No |
+| The accumulator holds ALU results | Yes |
+| RISC has fixed-length, one-cycle instructions | Yes |
+| RISC puts more work on the compiler (software) | Yes |
+| RISC has many addressing modes | No |
+| In RISC, any instruction may use memory | No, only load and store |
+
+**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q109; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q133.
 
 ## Previous-year questions on this lesson
 

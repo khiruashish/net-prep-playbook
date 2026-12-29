@@ -4,7 +4,7 @@
 
 *AND, OR, NOT, NAND, NOR, XOR, XNOR and their laws*
 
-**In this lesson:** the basics; All the laws of Boolean algebra, one by one; Commutative, associative and distributive laws, explained; De Morgan's laws, proved and drawn; Absorption, idempotent and consensus, proved; Laws of XOR and XNOR; Gates with more than two inputs; Building other gates from NAND; Integrated circuits and logic families.
+**In this lesson:** the basics; All the laws of Boolean algebra, one by one; Naming the laws: a favourite question; Commutative, associative and distributive laws, explained; De Morgan's laws, proved and drawn; Absorption, idempotent and consensus, proved; Laws of XOR and XNOR; Gates with more than two inputs; Building other gates from NAND; Integrated circuits and logic families.
 
 ## The basics
 
@@ -177,6 +177,26 @@ Think of A and B as switches. "+" means OR and "·" means AND. Every law has two
 **Duality:** change + to ·, · to +, 0 to 1 and 1 to 0, and one form becomes the other.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q93, Q99; [November 2017](../../previous-papers/november-2017-paper-2.md) Q6, Q10.
+
+## Naming the laws: a favourite question
+
+Recent papers give a list of laws and a list of formulas to match. Look for the **shape**:
+
+| You see | It is |
+|---|---|
+| The same letters in another order | Commutative |
+| Only the brackets move | Associative |
+| One letter spread over a bracket | Distributive |
+| A letter with 1 or 0, answer A | Identity |
+| A letter with 1 or 0, answer 1 or 0 | Domination |
+| A letter alone and again inside | Absorption |
+| A bar over a whole bracket is broken | De Morgan |
+| A letter with itself | Idempotent |
+| A letter with its opposite | Complement |
+
+**Trap:** x + y·z = (x + y)·(x + z) is **distributive**, although it looks strange.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q59; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q138.
 
 ## Commutative, associative and distributive laws, explained
 

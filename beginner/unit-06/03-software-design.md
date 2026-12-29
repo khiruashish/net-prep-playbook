@@ -4,7 +4,7 @@
 
 *Planning before coding: architecture, coupling, cohesion, object-oriented design, interface design*
 
-**In this lesson:** the basics; Design ideas: abstraction, refinement, modularity; Cohesion types with examples; Coupling types with examples; Architectural styles; Design patterns; Data design, transform and transaction mapping; Object-oriented design and UML; User interface and component design; More design patterns.
+**In this lesson:** the basics; Design ideas: abstraction, refinement, modularity; Cohesion types with examples; Coupling types with examples; Architectural styles; Design patterns; Data design, transform and transaction mapping; Object-oriented design and UML; User interface and component design; More design patterns; UML packages and components.
 
 ## The basics
 
@@ -135,6 +135,22 @@ Test it with real users: can they do the task without help?
 **Symbolic execution** runs a program with symbols in place of values, to check its paths.
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q45; [July 2018](../../previous-papers/july-2018-paper-2.md) Q12, Q16, Q17; [December 2016](../../previous-papers/december-2016-paper-2.md) Q43.
+
+## UML packages and components
+
+| Diagram | Shows |
+|---|---|
+| Class | Static structure: classes and links |
+| Object | Actual objects at one moment |
+| Package | Groups of classes and the **dependencies** between groups |
+| Component | Physical parts, their interfaces |
+| State machine | States and events of one object |
+
+A dashed arrow means "depends on". A **subsystem** groups parts with a clear interface.
+
+**Coupling by key phrase:** changes another's internal data = **content**; passes a flag = **control**; passes a whole structure = **stamp**; passes simple values = **data**.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q79, Q139; June 2023 Q37 (from an unofficial copy); [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q136.
 
 ## Previous-year questions on this lesson
 

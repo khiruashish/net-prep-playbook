@@ -4,7 +4,7 @@
 
 *Circuits that remember: registers, shift registers, counters, memory units*
 
-**In this lesson:** the basics; Latch and flip-flop; Excitation tables and conversion; Designing a sequential circuit; Shift registers, worked; Counters, worked; Memory unit: address and data lines; Designing a down counter with JK flip-flops; Set-up time, hold time and clock speed.
+**In this lesson:** the basics; Latch and flip-flop; Excitation tables and conversion; Designing a sequential circuit; Shift registers, worked; Counters, worked; Memory unit: address and data lines; Designing a down counter with JK flip-flops; Set-up time, hold time and clock speed; Joining counters.
 
 ## The basics
 
@@ -136,6 +136,16 @@ Smallest clock period = flip-flop delay + logic delay + set-up time.
 **Worked example.** 5 ns + 12 ns + 3 ns = 20 ns, so at most 50 MHz.
 
 **Metastability:** if the input changes too near the edge, the output may hang between 0 and 1 for a while.
+
+## Joining counters
+
+Counters in a row multiply: mod-5 followed by mod-8 has **40** states. The output frequency is the input ÷ 40.
+
+**JK is called the universal flip-flop,** because it can be turned into SR, D and T.
+
+**Combinational:** present input only. **Sequential:** present input and stored state.
+
+**Asked in:** June 2019 Q42 (from an unofficial copy); [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q72; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q123.
 
 ## Previous-year questions on this lesson
 

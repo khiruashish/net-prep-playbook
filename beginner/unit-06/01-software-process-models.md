@@ -4,7 +4,7 @@
 
 *The steps of building software: waterfall, prototype, spiral, evolutionary, agile, web engineering*
 
-**In this lesson:** the basics; The generic process and umbrella activities; Prescriptive models compared; Component-based, aspect-oriented and formal methods; Agile values and principles; Agile methods compared; Project management: the four Ps; Web engineering; Cleanroom, spiral anchor points and why software declines; ERP and e-commerce models.
+**In this lesson:** the basics; The generic process and umbrella activities; Prescriptive models compared; Component-based, aspect-oriented and formal methods; Agile values and principles; Agile methods compared; Project management: the four Ps; Web engineering; Cleanroom, spiral anchor points and why software declines; ERP and e-commerce models; Test-driven development, CI and FDD steps.
 
 ## The basics
 
@@ -127,6 +127,25 @@ Older papers have a few questions on business systems.
 **Affiliate:** partners earn for links. **Viral:** people tell people. **Group purchase:** join to get a discount. **Barter:** exchange goods. **EDI:** standard electronic business documents. **SCM:** supply chain management. **CRM:** customer relationship management.
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q46, Q50; [November 2017](../../previous-papers/november-2017-paper-2.md) Q47.
+
+## Test-driven development, CI and FDD steps
+
+- **Test-driven development (TDD):** write a failing test → write code to pass it → clean up. Repeat.
+- **Continuous integration (CI):** everyone joins their work to the main branch often, and tests run by themselves.
+- **DevOps:** development and operation work as one, with automatic delivery.
+
+**FDD, five steps in order:** overall model → feature list → plan by feature → design by feature → build by feature.
+
+| Model | Key phrase |
+|---|---|
+| Waterfall | Clear, fixed needs |
+| Prototype | Needs not well understood |
+| Evolutionary | Large problem, delivered in growing versions |
+| Spiral | Risk analysis |
+
+**Software product line:** a family of related products built from shared parts, such as phone models with one common base.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q100, Q103; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q97, Q120; June 2023 Q30 (from an unofficial copy); June 2019 Q2 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

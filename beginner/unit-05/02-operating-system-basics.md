@@ -4,7 +4,7 @@
 
 *The manager between you and the hardware: structure, services, system calls, booting*
 
-**In this lesson:** the basics; What the operating system does for you; System calls, step by step; Structures compared; Policy and mechanism; System boot; Memory-mapped I/O and protection.
+**In this lesson:** the basics; What the operating system does for you; System calls, step by step; Structures compared; Policy and mechanism; System boot; Memory-mapped I/O and protection; Real-time operating systems.
 
 ## The basics
 
@@ -99,6 +99,16 @@ With special I/O instructions, the OS makes them **privileged**. With memory-map
 | XENIX, UNIX, Linux | Many | Many |
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q54; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q66.
+
+## Real-time operating systems
+
+An **RTOS** must answer within a fixed time. It has several tasks with **priorities**, quick interrupts that the programmer can define, pre-emptive scheduling by priority or deadline, small size and predictable delays. Good ones go on with less service after a fault (**graceful degradation**).
+
+**I/O protection:** user programs cannot touch devices directly; a try causes a **trap** to the OS.
+
+**Library call or system call?** strlen works in user mode only. read enters the kernel. printf is a library function that calls write inside.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q84, Q86; June 2023 Q6, Q90 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

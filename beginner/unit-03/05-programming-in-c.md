@@ -4,7 +4,7 @@
 
 *C with objects: constructors, overloading, templates, inheritance, virtual functions, exceptions*
 
-**In this lesson:** the basics; A small C++ class, line by line; Order of constructors and destructors; Virtual functions and abstract classes; Overloading rules; Templates and the STL; Exceptions; Streams, files and multifile programs; Facts about C++ often asked; Which swap works?.
+**In this lesson:** the basics; A small C++ class, line by line; Order of constructors and destructors; Virtual functions and abstract classes; Overloading rules; Templates and the STL; Exceptions; Streams, files and multifile programs; Facts about C++ often asked; Which swap works?; Constructor facts, and copy constructors.
 
 ## The basics
 
@@ -137,6 +137,23 @@ void s4(int *a, int *b) { int *t = a; a = b; b = t; }    // no: swaps copied poi
 ```
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q5.
+
+## Constructor facts, and copy constructors
+
+- Same name as the class; no return type, not even void.
+- Called by itself when an object is made.
+- Can be overloaded; **cannot** be virtual; not inherited in the ordinary way, but the child calls the parent's.
+- It need not be public: a private one is used for the Singleton pattern.
+
+**The copy constructor** runs when a new object is made from another: Box b = a; when an object is passed by value; and often when it is returned.
+
+**Abstract class:** class A { public: virtual void show() = 0; }; You need both **virtual** and **= 0**.
+
+**Static data member:** one copy shared by all objects. **sizeof an object:** its data members (plus padding and a hidden vtable pointer), not its functions.
+
+**With a virtual destructor,** deleting a child through a parent pointer prints: parent constructor, child constructor, child destructor, parent destructor.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q80; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q62, Q64, Q67; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q72, Q73.
 
 ## Previous-year questions on this lesson
 

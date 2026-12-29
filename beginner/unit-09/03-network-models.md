@@ -4,7 +4,7 @@
 
 *Layers that share the job: OSI’s 7 layers and TCP/IP*
 
-**In this lesson:** the basics; Protocols, interfaces and services; What each OSI layer does; OSI and TCP/IP compared; Four kinds of addresses; Switching techniques, worked; Connecting devices by layer; Header overhead and which layer does what.
+**In this lesson:** the basics; Protocols, interfaces and services; What each OSI layer does; OSI and TCP/IP compared; Four kinds of addresses; Switching techniques, worked; Connecting devices by layer; Header overhead and which layer does what; Layer order questions.
 
 ## The basics
 
@@ -116,6 +116,26 @@ On the way, the **MAC address changes at every hop**, but the source and destina
 A packet for another network goes to the **default gateway** (a router). A **virtual circuit** keeps the order; a datagram network does not.
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q26, Q28; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q28; [November 2017](../../previous-papers/november-2017-paper-2.md) Q26, Q29; [July 2018](../../previous-papers/july-2018-paper-2.md) Q46; December 2024 Q19 (from an unofficial copy).
+
+## Layer order questions
+
+**From the bottom:** physical, data link, network, transport, session, presentation, application.
+
+| Phrase | Layer |
+|---|---|
+| Bits on the channel | Physical |
+| Packets into frames | Data link |
+| Controls the subnet, routing | Network |
+| Connection-oriented or not, end to end | Transport |
+| Dialogue control | Session |
+| Encryption, format | Presentation |
+| User's program | Application |
+
+**Protocols:** PPP: data link. BGP: used for routing, so listed under network (it runs on top of TCP). TCP: transport. SMTP: application.
+
+**Units:** segment (transport), datagram or packet (internet), frame (data link).
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q122, Q126, Q127; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q109, Q116; June 2019 Q51 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

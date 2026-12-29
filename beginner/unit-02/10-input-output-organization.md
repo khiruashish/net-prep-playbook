@@ -4,7 +4,7 @@
 
 *Talking to keyboard and disk: interfaces, interrupts, priority, DMA, serial communication*
 
-**In this lesson:** the basics; Peripheral devices and the I/O interface; Asynchronous transfer: strobe and handshake; Three modes of transfer compared; Priority interrupt; DMA in detail; Serial communication and the I/O processor; Kinds of interrupts; Direction words: read and write.
+**In this lesson:** the basics; Peripheral devices and the I/O interface; Asynchronous transfer: strobe and handshake; Three modes of transfer compared; Priority interrupt; DMA in detail; Serial communication and the I/O processor; Kinds of interrupts; Direction words: read and write; Programmed I/O against DMA, worked.
 
 ## The basics
 
@@ -120,6 +120,18 @@ An **I/O processor (channel)** is a small CPU only for input and output. It runs
 **I/O components:** the **interface** changes signals and data forms, the **controller** runs one device, the **channel** or **I/O processor** runs whole programs of transfers.
 
 **Asked in:** June 2025 Q7 (from an unofficial copy); [December 2016](../../previous-papers/december-2016-paper-2.md) Q38.
+
+## Programmed I/O against DMA, worked
+
+**Worked example.** Move 1000 bytes. Programmed I/O needs 8 CPU cycles a byte: **8000** cycles. DMA needs 150 cycles to set up, and then the controller moves the data itself: the CPU spends about **150**. At 2 GHz, 8000 cycles take 4 µs.
+
+Read the question: "total DMA time" includes the transfer, while "CPU time used" is only the set-up and the final interrupt.
+
+**Double buffered:** an **asynchronous serial interface** has two registers in each direction. One is being filled while the other is being read, so no character is lost.
+
+**Which bus master next?** With 16 processors, parallel arbitration uses a 16-to-4 priority encoder and a 4-to-16 decoder.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q146, Q147, Q148; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q75; June 2019 Q76 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

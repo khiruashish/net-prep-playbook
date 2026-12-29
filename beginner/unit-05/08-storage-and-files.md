@@ -4,7 +4,7 @@
 
 *Disk scheduling, disk structure, file access, directories, allocation methods, free space*
 
-**In this lesson:** the basics; Disk capacity and transfer time; All disk scheduling methods on one example; RAID levels; Directories, mounting and sharing; Allocation methods, worked; Free space, efficiency and recovery; I/O hardware and the kernel I/O subsystem; Files on tape: the best order.
+**In this lesson:** the basics; Disk capacity and transfer time; All disk scheduling methods on one example; RAID levels; Directories, mounting and sharing; Allocation methods, worked; Free space, efficiency and recovery; I/O hardware and the kernel I/O subsystem; Files on tape: the best order; Linked allocation and seek facts.
 
 ## The basics
 
@@ -124,6 +124,18 @@ If they are used with different chances, sort by length ÷ chance, smallest firs
 **C-SCAN** goes to the end and returns **without** serving on the way back.
 
 **Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q37, Q38; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q50.
+
+## Linked allocation and seek facts
+
+**Linked allocation:** no external gaps; a file can grow; but jumping to block n means reading all before it, so **random access is slow**. The pointer takes a few bytes, so the data in a block is not a power of 2. A **FAT** in memory cures the slow jumps.
+
+**SSTF with ties:** follow the rule in the question.
+
+**Worked example.** Head 20; requests 6, 30, 22, 14. SSTF: 22 (2), then 14 and 30 are both 8 away. If you go up first: 30 (8), 14 (16), 6 (8): total 34.
+
+**Seek time** depends on how far the arm must move and on its inertia: it has to start and stop.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q86, Q93; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q83; June 2019 Q62 (from an unofficial copy); June 2023 Q12 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

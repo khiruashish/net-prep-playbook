@@ -4,7 +4,7 @@
 
 *Patterns a simple machine can check: DFA, NFA, regular expressions, pumping lemma, minimisation*
 
-**In this lesson:** the basics; DFA, formally and by example; NFA to DFA, worked; Minimising a DFA, worked; Regular expressions; Regular grammars; Pumping lemma, worked; Lexical analysis as an application; Reading regular expressions from UNIX tools; When are two machines equivalent?.
+**In this lesson:** the basics; DFA, formally and by example; NFA to DFA, worked; Minimising a DFA, worked; Regular expressions; Regular grammars; Pumping lemma, worked; Lexical analysis as an application; Reading regular expressions from UNIX tools; When are two machines equivalent?; More rules for regular languages.
 
 ## The basics
 
@@ -149,6 +149,24 @@ Two finite machines are **equivalent** if they accept exactly the same strings (
 **Worked example.** aⁿbⁿ with n ≤ 100 is finite, so it is regular.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q31, Q32; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q19, Q21.
+
+## More rules for regular languages
+
+| Rule | |
+|---|---|
+| L(r₁ + r₂) | L(r₁) ∪ L(r₂) |
+| L(r₁ r₂) | L(r₁) L(r₂) |
+| L(r\*) | (L(r))\* |
+
+**Complement:** swap accepting and other states. This works for a complete **DFA**, not for an NFA.
+
+**Reversal:** turn all arrows round, swap start and accepting states (gives an NFA). The reverse of a regular language is regular.
+
+**NFA and DFA accept the same languages,** so nothing is accepted by an NFA only.
+
+**Order of a pumping proof:** assume regular → choose a long string → consider every split xyz → pump and find a contradiction.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q99, Q101, Q103, Q105; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q113; June 2023 Q51 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

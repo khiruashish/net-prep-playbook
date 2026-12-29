@@ -30,6 +30,10 @@ NTA has published final answer keys for some sessions. They list *question IDs*,
 | June 2020 | [Key](https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2022/04/20220413100.pdf) |
 | Other sessions from December 2018 to December 2026 | Computer Science key not found on the pages checked |
 
+### Copies on another website
+
+These are not official links. On 29 December 2026 the site [ntaexampapers.com](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) showed Computer Science papers for August 2024, June 2025, December 2025 (held January 2026) and June 2026. The beginner lessons name the question numbers from three of them (not June 2025) beside the matching concepts. For June 2019 and June 2023 the numbers come from solved copies on other sites. Numbers for these sessions may differ in your copy, because the online exam can show questions in another order.
+
 ## Why the full questions are not copied here
 
 NTA's [copyright policy](https://ugcnet.nta.nic.in/copyright-policy/) allows its material to be reproduced only after taking its permission. This site is public, so it links to the official papers and gives original explanations instead.

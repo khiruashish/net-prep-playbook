@@ -4,7 +4,7 @@
 
 *Framing, error control, flow control, medium access, routing, congestion control*
 
-**In this lesson:** the basics; Framing; Error detection: parity, checksum and CRC; Flow and error control: three ARQ methods; Sliding window, with a picture; HDLC; Random access: ALOHA and CSMA; Controlled access and channelisation; Routing algorithms, worked; Congestion control; How many stations succeed? ALOHA, worked; What a CRC can catch; CDMA with Walsh codes.
+**In this lesson:** the basics; Framing; Error detection: parity, checksum and CRC; Flow and error control: three ARQ methods; Sliding window, with a picture; HDLC; Random access: ALOHA and CSMA; Controlled access and channelisation; Routing algorithms, worked; Congestion control; How many stations succeed? ALOHA, worked; What a CRC can catch; CDMA with Walsh codes; Wi-Fi waiting times and hidden nodes.
 
 ## The basics
 
@@ -191,6 +191,25 @@ Any two rows multiply and add up to 0: they are **orthogonal**. So 4 stations ca
 **Worked example.** 13 stations need codes of length 16.
 
 **Asked in:** December 2024 Q16 (from an unofficial copy).
+
+## Wi-Fi waiting times and hidden nodes
+
+Wi-Fi gives priority by **how long you wait** after the channel is free. A shorter wait goes first.
+
+| Gap | Length | Used for |
+|---|---|---|
+| **SIFS** | Shortest | ACK, CTS |
+| **PIFS** | SIFS + 1 slot | The access point |
+| **DIFS** | SIFS + 2 slots | Ordinary data |
+| **EIFS** | Longest | After a damaged frame |
+
+**1-persistent CSMA** sends at once when free: small delay under light load, many clashes under heavy load.
+
+**Link state:** every router makes a packet about its own links, **floods** it, holds the same map and runs **Dijkstra**. Count to infinity is a problem of **distance vector**.
+
+**Frame size from cable:** = 2 km, 2 × 10⁸ m/s, 10 Mbps: round trip 20 µs → 200 bits.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q111, Q114, Q117; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q67; June 2023 Q83 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

@@ -4,7 +4,7 @@
 
 *A running program and its life: scheduling, communication, synchronisation, critical section, semaphores*
 
-**In this lesson:** the basics; Process states, with a picture; Creating processes; Interprocess communication; Race condition, worked; Peterson's solution, line by line; Semaphores and the classic problems; Counting with semaphores, more cases.
+**In this lesson:** the basics; Process states, with a picture; Creating processes; Interprocess communication; Race condition, worked; Peterson's solution, line by line; Semaphores and the classic problems; Counting with semaphores, more cases; What a PCB holds, and the four schedulers.
 
 ## The basics
 
@@ -127,6 +127,21 @@ Value after = start − (number of P) + (number of V). A negative value −k mea
 P and V must be **atomic**. The **dispatcher** hands the CPU to the process that the short-term scheduler has chosen; the time it takes is the **dispatch latency**.
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q36; [July 2018](../../previous-papers/july-2018-paper-2.md) Q51, Q60; [November 2017](../../previous-papers/november-2017-paper-2.md) Q39, Q40.
+
+## What a PCB holds, and the four schedulers
+
+**In the PCB:** process ID, state, program counter, CPU registers, scheduling facts, memory facts (page tables), open files, accounting. **Not** in it: the program's code and data themselves.
+
+| Scheduler | Does |
+|---|---|
+| Long-term (job) | Lets jobs into the ready queue; controls how many are in memory |
+| Medium-term | Swaps processes out and in |
+| Short-term (CPU) | Chooses the next to run |
+| I/O | Orders the device requests |
+
+**Monitor:** a module in which only one process can be active at a time. **Critical region:** a language form of the same idea.
+
+**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q110, Q112; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q85; June 2023 Q69 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

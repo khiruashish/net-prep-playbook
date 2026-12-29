@@ -4,7 +4,7 @@
 
 *Everyone waits for everyone else: four conditions, prevention, Banker’s algorithm, detection, recovery*
 
-**In this lesson:** the basics; Resource allocation graph; Breaking each condition; Banker's algorithm, worked in full; Detection; Recovery.
+**In this lesson:** the basics; Resource allocation graph; Breaking each condition; Banker's algorithm, worked in full; Detection; Recovery; Questions about the Banker's algorithm.
 
 ## The basics
 
@@ -92,6 +92,17 @@ With one copy of each resource, draw a **wait-for graph** (only processes) and l
 
 - **Stop processes:** all of them, or one at a time until the loop breaks. Choose by priority, time already spent and resources held.
 - **Take resources:** choose a victim, return it to a safe earlier point (**rollback**), and do not choose the same victim for ever (**starvation**).
+
+## Questions about the Banker's algorithm
+
+- **It needs to know:** what is free, what each has, and the **maximum** each may want.
+- **Data structures:** vectors and matrices: Available, Max, Allocation, Need.
+- **A request is granted if:** it is within the declared maximum, it is available, **and** the state stays safe.
+- **Its aim:** to avoid deadlock, not to find it afterwards.
+
+**How many processes are safe?** With R copies and each needing m: n(m − 1) + 1 ≤ R. Example: 9 drives, each process needs 3: 2n + 1 ≤ 9, so n ≤ 4.
+
+**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q146, Q147, Q148, Q149, Q150; June 2019 Q3 (from an unofficial copy).
 
 ---
 

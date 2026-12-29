@@ -4,7 +4,7 @@
 
 *Renting computers over the internet (SaaS, PaaS, IaaS), and everyday objects that send data*
 
-**In this lesson:** the basics; IaaS, PaaS and SaaS: who manages what; Public, private, community and hybrid cloud; Virtual servers and virtualisation types; Cloud storage and databases; Resource management and SLA; IoT: layers, devices and protocols.
+**In this lesson:** the basics; IaaS, PaaS and SaaS: who manages what; Public, private, community and hybrid cloud; Virtual servers and virtualisation types; Cloud storage and databases; Resource management and SLA; IoT: layers, devices and protocols; What makes virtual servers possible?.
 
 ## The basics
 
@@ -113,6 +113,12 @@ A **sensor** measures; an **actuator** acts. **RFID** tags identify things witho
 | NB-IoT | Kilometres | Low |
 
 **MQTT:** devices **publish** to a topic such as farm/moisture, and others **subscribe**, through a **broker**. **CoAP** is like a small HTTP over UDP.
+
+## What makes virtual servers possible?
+
+The **hypervisor**. A load balancer only shares requests; a firewall only filters; DNS only finds addresses.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q135.
 
 ## Previous-year questions on this lesson
 

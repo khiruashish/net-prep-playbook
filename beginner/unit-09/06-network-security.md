@@ -4,7 +4,7 @@
 
 *Keeping messages private: attacks, encryption, RSA, digital signatures, firewalls*
 
-**In this lesson:** the basics; Goals and kinds of attack; Malware; Old ciphers and steganography; Secret-key algorithms: DES and AES; Public-key algorithms: RSA and Diffie-Hellman; Hash functions and digital signatures; VPN, IPsec and TLS; Firewalls; Block ciphers at a glance; Caesar and columnar transposition, worked; Challenge and response.
+**In this lesson:** the basics; Goals and kinds of attack; Malware; Old ciphers and steganography; Secret-key algorithms: DES and AES; Public-key algorithms: RSA and Diffie-Hellman; Hash functions and digital signatures; VPN, IPsec and TLS; Firewalls; Block ciphers at a glance; Caesar and columnar transposition, worked; Challenge and response; Speed of the two kinds of keys; IP spoofing.
 
 ## The basics
 
@@ -161,6 +161,16 @@ To prove that you know a secret without sending it: the **verifier** sends a fre
 **RSA relation to remember:** e × d ≡ 1 mod φ(n), C = Mᵉ mod n, M = Cᵈ mod n.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q47; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q29.
+
+## Speed of the two kinds of keys; IP spoofing
+
+**Public-key** methods are much **slower**, because they calculate with very large numbers. So real systems use them only to agree on a key, then switch to AES.
+
+**IP spoofing:** sending packets with a false source address. **Defence:** routers drop packets whose source cannot come from that side (**ingress filtering**).
+
+**Signing:** signature = Mᵈ mod n with **my** private key; anyone checks with e. Example: p = 3, q = 11, e = 3, d = 7. Sign 2: 2⁷ mod 33 = 29. Check: 29³ mod 33 = 2.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q113; June 2019 Q59, Q97, Q99 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

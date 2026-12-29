@@ -4,7 +4,7 @@
 
 *How computers are joined: LAN, MAN, WAN, star, ring, bus, mesh, wireless*
 
-**In this lesson:** the basics; Topologies, with pictures; LAN, MAN, WAN and the Internet; Ethernet and its frame; Wireless LANs; Backbone networks and virtual LANs; Bridges, switches and loops.
+**In this lesson:** the basics; Topologies, with pictures; LAN, MAN, WAN and the Internet; Ethernet and its frame; Wireless LANs; Backbone networks and virtual LANs; Bridges, switches and loops; Token ring and bit length.
 
 ## The basics
 
@@ -108,6 +108,18 @@ A **VLAN** groups computers by software, not by cable. Accounts staff on three f
 ## Bridges, switches and loops
 
 A switch **learns**: it notes which address came from which port. If it does not know the destination, it sends to all ports (**flooding**). Two switches joined twice would send frames round for ever, so the **spanning tree protocol** switches off extra links.
+
+## Token ring and bit length
+
+**1-bit delay in metres** = speed ÷ bit rate. Example: 2 × 10⁸ m/s and 4 Mbps: 50 m. So one bit covers 50 m of cable.
+
+**Propagation delay:** distance ÷ speed. Example: 6000 km at 2 × 10⁸ m/s: 30 ms.
+
+**Star** needs a central device. **Mesh** needs the most cable.
+
+**CSMA/CD order:** listen → send if free → notice a clash → wait a random time → try again.
+
+**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q66; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q128, Q132, Q133; June 2023 Q68 (from an unofficial copy).
 
 ---
 

@@ -4,7 +4,7 @@
 
 *Finding mistakes: unit, integration, system, acceptance, black box, white box, path testing*
 
-**In this lesson:** the basics; Error, fault, bug and failure; Levels of testing; Basis path testing, worked; Control structure testing; Black-box methods, worked; System tests and after a change; Debugging.
+**In this lesson:** the basics; Error, fault, bug and failure; Levels of testing; Basis path testing, worked; Control structure testing; Black-box methods, worked; System tests and after a change; Debugging; More words about tests.
 
 ## The basics
 
@@ -122,6 +122,17 @@ A form accepts marks from 0 to 100.
 ## Debugging
 
 Testing shows that something is wrong. Debugging finds why. **Brute force:** print everything. **Backtracking:** go backwards from the failure. **Cause elimination:** guess causes and rule them out one by one; **binary search** through versions finds the change that broke it.
+
+## More words about tests
+
+- **Component test:** one part through its interface. **Scenario test:** a realistic story from start to end.
+- **Release test:** a separate team tests the version meant for customers.
+- **Coverage, weakest to strongest:** statement, branch, condition, path.
+- **Validation:** the right product (ask the user). **Verification:** built right (check against the design).
+
+**Order:** unit → integration → system → acceptance. A higher **cyclomatic complexity** means more independent paths, so more tests.
+
+**Asked in:** June 2023 Q53, Q100 (from an unofficial copy); June 2019 Q26, Q43 (from an unofficial copy); [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q137; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q137.
 
 ## Previous-year questions on this lesson
 

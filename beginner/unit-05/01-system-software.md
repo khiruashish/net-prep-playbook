@@ -4,7 +4,7 @@
 
 *Helper programs: assemblers, macro processors, compilers, interpreters, linkers, loaders, debuggers*
 
-**In this lesson:** the basics; Machine, assembly and high-level languages; From source to running program; Compiler and interpreter compared; Linking and relocation, worked; Macros in detail; Loaders and debuggers; Lex, YACC and what the linker does.
+**In this lesson:** the basics; Machine, assembly and high-level languages; From source to running program; Compiler and interpreter compared; Linking and relocation, worked; Macros in detail; Loaders and debuggers; Lex, YACC and what the linker does; Matching the system programs.
 
 ## The basics
 
@@ -111,6 +111,19 @@ A **debugger** lets you stop at a breakpoint, run one step, look at variables an
 **Good programming habits (modular programming):** small modules, one entry and one exit, clear interfaces, little shared data, meaningful names. **Structured programming** uses only sequence, choice and loop: the **Böhm-Jacopini** theorem says these are enough.
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q33, Q35; December 2024 Q25 (from an unofficial copy).
+
+## Matching the system programs
+
+| Program | In one line |
+|---|---|
+| Macro processor | Expands short names into code |
+| Assembler | Assembly → object code |
+| Compiler | High-level → object or machine code |
+| Loader | Gives memory, relocates, starts |
+| Linker | Joins object files |
+| Cross compiler | Runs on machine A, makes code for machine B |
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q96; June 2023 Q79 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

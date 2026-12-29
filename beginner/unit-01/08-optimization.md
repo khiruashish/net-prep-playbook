@@ -4,7 +4,7 @@
 
 *Finding the best plan within limits: linear programming, simplex, transportation, assignment, PERT-CPM*
 
-**In this lesson:** the basics; Writing the mathematical model; The simplex method in plain steps; Duality and the dual simplex method; Sensitivity analysis; Integer programming; Transportation problem, worked; Assignment problem: the Hungarian method; PERT and CPM, worked; Standard form and basic feasible solutions; Transportation: loops and degeneracy; Convex sets and functions.
+**In this lesson:** the basics; Writing the mathematical model; The simplex method in plain steps; Duality and the dual simplex method; Sensitivity analysis; Integer programming; Transportation problem, worked; Assignment problem: the Hungarian method; PERT and CPM, worked; Standard form and basic feasible solutions; Transportation: loops and degeneracy; Convex sets and functions; Which method for which problem?.
 
 ## The basics
 
@@ -162,6 +162,24 @@ A set is **convex** if the straight line between any two of its points stays ins
 A **convex function** curves up like a bowl. Every local minimum is then a **global** minimum, and the set of minima is convex. If it is strictly convex there is at most one.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q82.
+
+## Which method for which problem?
+
+| Problem | Method |
+|---|---|
+| Linear, two variables | Graph |
+| Linear, many variables | Simplex |
+| Whole-number answers | Branch and bound, Gomory cuts |
+| Transportation | North-west corner, least cost, Vogel, then MODI |
+| Assignment | Hungarian |
+| Non-linear with equations as limits | **Lagrange multipliers** |
+| **Quadratic programming** (squares in the objective, linear limits) | **Wolfe's modified simplex** |
+
+**Lagrange, worked:** make xy largest with x + y = 10. Write L = xy − λ(x + y − 10). Set the slopes to 0: y = λ, x = λ, so x = y = 5 and xy = **25**.
+
+**Dual when variables have no sign limit:** for max cx with Ax ≤ b and x free, the dual is min by with Aᵀy **= c**, y ≥ 0. If x ≥ 0 is given, it is Aᵀy **≥ c**.
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q60; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q65; June 2019 Q53 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

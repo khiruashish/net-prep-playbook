@@ -4,7 +4,7 @@
 
 *Divide and conquer, greedy, dynamic programming, backtracking, branch and bound*
 
-**In this lesson:** the basics; Divide and conquer, more examples; Greedy: activity selection and job sequencing; Dynamic programming: LCS, worked; Dynamic programming: 0/1 knapsack, worked; Dynamic programming: matrix chain, worked; Backtracking: N queens; Branch and bound; Which method is which paradigm?.
+**In this lesson:** the basics; Divide and conquer, more examples; Greedy: activity selection and job sequencing; Dynamic programming: LCS, worked; Dynamic programming: 0/1 knapsack, worked; Dynamic programming: matrix chain, worked; Backtracking: N queens; Branch and bound; Which method is which paradigm?; Steps and limits of the methods.
 
 ## The basics
 
@@ -130,6 +130,16 @@ It works like backtracking for "best" problems. For each branch, work out a **bo
 **Worked example.** Matrix chain with sizes 5, 10, 3, 12: (A₁A₂)A₃ = 5×10×3 + 5×3×12 = 150 + 180 = **330**. A₁(A₂A₃) = 360 + 600 = 960.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q34, Q35, Q36; [July 2018](../../previous-papers/july-2018-paper-2.md) Q25, Q27; December 2024 Q20 (from an unofficial copy).
+
+## Steps and limits of the methods
+
+**Dynamic programming, in order:** describe the best answer → write it from smaller answers → compute from the bottom up → read off the choices. The first step (structure of the best answer) is shared with greedy.
+
+**Weak points of greedy:** it chooses locally, never goes back, and may miss the best. It does not always fail for hard problems: it often gives a fair approximation.
+
+**Bitonic tour:** a round trip that goes only left to right and then only right to left; dynamic programming solves it in O(n²), although the general travelling salesman problem is hard.
+
+**Asked in:** June 2019 Q38 (from an unofficial copy); [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q96, Q97; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q98; June 2023 Q11 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

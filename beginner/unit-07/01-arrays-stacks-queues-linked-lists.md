@@ -4,7 +4,7 @@
 
 *Ways of keeping data in line, like a stack of plates or a ticket queue*
 
-**In this lesson:** the basics; Arrays and address calculation, worked; Sparse matrix; Stack uses, worked; Queues, circular queues and deques; Linked lists: insert and delete; Priority queues; Restricted deques and pushing through a stack and queue.
+**In this lesson:** the basics; Arrays and address calculation, worked; Sparse matrix; Stack uses, worked; Queues, circular queues and deques; Linked lists: insert and delete; Priority queues; Restricted deques and pushing through a stack and queue; XOR linked list.
 
 ## The basics
 
@@ -126,6 +126,18 @@ The most important item leaves first, like an emergency ward.
 **Worked example.** Queue holds a, b, c (a in front). Move all to a stack and back to the queue: c, b, a. A stack **reverses**; a queue does not.
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q22; December 2024 Q5 (from an unofficial copy).
+
+## XOR linked list
+
+A doubly linked list with **one** pointer field: store previous XOR next.
+
+**Worked example.** A–B–C at addresses 4, 6, 9. In B store 4 XOR 9 = 0100 XOR 1001 = 1101 = 13. Coming from A (4): 13 XOR 4 = 9, the address of C. Coming from C (9): 13 XOR 9 = 4.
+
+It saves space, but you must know where you came from.
+
+**Prefix evaluation:** read from **right to left**; push numbers; at an operator take two, the **first** popped is the left one. Example: − × 5 4 / 12 3: 12/3 = 4, 5 × 4 = 20, 20 − 4 = **16**.
+
+**Asked in:** June 2023 Q48, Q55 (from an unofficial copy); [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q58.
 
 ## Previous-year questions on this lesson
 

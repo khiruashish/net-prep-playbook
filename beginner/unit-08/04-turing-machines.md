@@ -4,7 +4,7 @@
 
 *The simplest model of a full computer, and context-sensitive languages*
 
-**In this lesson:** the basics; A Turing machine at work; Variations of the Turing machine; Models of computation and the Church-Turing thesis; Recursive and recursively enumerable, compared; Grammars and the Chomsky hierarchy; The universal Turing machine; Machines compared by power.
+**In this lesson:** the basics; A Turing machine at work; Variations of the Turing machine; Models of computation and the Church-Turing thesis; Recursive and recursively enumerable, compared; Grammars and the Chomsky hierarchy; The universal Turing machine; Machines compared by power; Primitive recursion and Ackermann's function.
 
 ## The basics
 
@@ -102,6 +102,23 @@ Write a machine's table as a string of 0s and 1s and put it on the tape with the
 **Counting languages:** RE languages are countable. **Non-RE** languages are uncountable.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q33, Q37; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q62, Q63.
+
+## Primitive recursion and Ackermann's function
+
+Start with zero, "add one" and "pick an input", and combine them by composition and by **primitive recursion**:
+
+```text
+add(x, 0) = x          add(x, y + 1) = add(x, y) + 1
+mul(x, 0) = 0          mul(x, y + 1) = mul(x, y) + x
+```
+
+In the same way pred gives subtraction, and mul gives powers. All of them stop for certain.
+
+**Ackermann's function** always stops too, but grows too fast to be primitive recursive. So: primitive recursive ⊂ total recursive ⊂ partial recursive (= Turing machines).
+
+**One step of a Turing machine:** read → write → move → change state. **Families, small to large:** regular, context-free, Turing-decidable, Turing-acceptable (RE).
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q116, Q118; June 2023 Q45 (from an unofficial copy); [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q100.
 
 ## Previous-year questions on this lesson
 

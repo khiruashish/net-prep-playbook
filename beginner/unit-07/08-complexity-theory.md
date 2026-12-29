@@ -4,7 +4,7 @@
 
 *Which problems are hard: P, NP, NP-complete, reductions, Cook’s theorem*
 
-**In this lesson:** the basics; Lower bounds and comparison trees; P, NP, NP-hard and NP-complete, with a picture; Reducibility, worked; SAT versions, and the circle of reductions.
+**In this lesson:** the basics; Lower bounds and comparison trees; P, NP, NP-hard and NP-complete, with a picture; Reducibility, worked; SAT versions, and the circle of reductions; What NP does and does not say.
 
 ## The basics
 
@@ -99,6 +99,14 @@ Deciding whether a Boolean function of n variables can be 1 needs up to 2ⁿ row
 **NP-complete and NP-hard:** every NP-complete problem is NP-hard, but not the other way round. If P = NP, all NP-complete problems are in P.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q30; December 2024 Q24 (from an unofficial copy); [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q32.
+
+## What NP does and does not say
+
+If a problem is in NP, it can be solved in **non-deterministic polynomial** time, in **exponential** time and with **polynomial memory**. Whether it can be solved in deterministic polynomial time is **not known** in general.
+
+**co-NP** holds the opposites of NP problems. P lies inside both. If P = NP, then NP = co-NP.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q115; June 2019 Q100 (from an unofficial copy); June 2023 Q74 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

@@ -4,7 +4,7 @@
 
 *Variables, operators, loops, functions, arrays, pointers, structures, files, command-line arguments*
 
-**In this lesson:** the basics; Tokens, identifiers and keywords; Data types and storage classes; Operators and precedence; Control statements; Functions and recursion; Pointers and arrays; Strings; Structures and unions; Files and command-line arguments; The preprocessor; Bit tricks; How \*p++ is read; Union bytes and byte order; Tracing loops.
+**In this lesson:** the basics; Tokens, identifiers and keywords; Data types and storage classes; Operators and precedence; Control statements; Functions and recursion; Pointers and arrays; Strings; Structures and unions; Files and command-line arguments; The preprocessor; Bit tricks; How \*p++ is read; Union bytes and byte order; Tracing loops; Pointer puzzles, worked; typedef and arrays of functions; Counting recursive calls.
 
 ## The basics
 
@@ -209,6 +209,55 @@ do { if (a > b) a = a - b; else if (b > a) b = b - a; } while (a != b);
 A **do-while** checks at the end, so its body runs at least once.
 
 **Asked in:** June 2025 Q10, Q12 (from an unofficial copy).
+
+## Pointer puzzles, worked
+
+```c
+int a[4] = {3, 6, 9, 12};
+int *p = a;
+printf("%d ", *p++);           // 3, then p moves to 6
+printf("%d ", *(p + 1));       // 9
+int *q = (int *)(&a + 1);      // just after the whole array
+printf("%d", *(q - 1));        // 12, the last item
+```
+
+**&a + 1** jumps over the whole array, but **a + 1** over one item.
+
+**Changing pointers in a function:** f(char \*x, char \*y) swaps only its copies. f(char \*\*x, char \*\*y) called with &p, &q really swaps p and q.
+
+**i++ twice in a loop:**
+
+```c
+for (i = 0; i++ < 6; ) printf("%d ", i++);   // 1 3 5
+```
+
+i grows once in the test and once in printf.
+
+**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q55, Q68, Q71; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q77; June 2023 Q73 (from an unofficial copy).
+
+## typedef and arrays of functions
+
+```c
+typedef int (*op)(int, int);       // op = pointer to such a function
+int add(int a, int b) { return a + b; }
+int mul(int a, int b) { return a * b; }
+op f[2] = { add, mul };
+printf("%d", f[1](3, 4));          // 12
+```
+
+**Order for files:** open → check for an error → read or write → close.
+
+**malloc and free:** free each block once; do not use it afterwards.
+
+**Asked in:** June 2023 Q14, Q99 (from an unofficial copy); [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q94.
+
+## Counting recursive calls
+
+**Worked example.** g(x, n): if n = 1 stop, otherwise call g(x, n/2). For n = 32: 32, 16, 8, 4, 2, 1: **6 calls** = log₂ 32 + 1.
+
+A **loop invariant** is a fact that is true before and after each round. Example: Fast power: keep result × baseᵉ equal to the wanted power. For 3¹³, with 13 = 1101 in binary: 3⁸ × 3⁴ × 3¹ = 1,594,323. It needs about log₂ n rounds (**exponentiation by squaring**).
+
+**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q56, Q58; June 2019 Q92 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

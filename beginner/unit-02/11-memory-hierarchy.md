@@ -4,7 +4,7 @@
 
 *Small fast memory near, big slow memory far: cache mapping, virtual memory, associative memory*
 
-**In this lesson:** the basics; Main memory and memory chips; Auxiliary memory; Associative memory; Cache mapping, all three worked; Misses, replacement and writing; Virtual memory and memory management hardware; Ways to state memory performance.
+**In this lesson:** the basics; Main memory and memory chips; Auxiliary memory; Associative memory; Cache mapping, all three worked; Misses, replacement and writing; Virtual memory and memory management hardware; Ways to state memory performance; Ordering the storage hierarchy.
 
 ## The basics
 
@@ -102,6 +102,20 @@ Protection bits in each entry say read, write or execute, so one program cannot 
 The **CMOS** chip on a motherboard is a small RAM kept alive by a battery; it holds the date and set-up values.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q52, Q91, Q98; December 2024 Q1 (from an unofficial copy); June 2025 Q8 (from an unofficial copy).
+
+## Ordering the storage hierarchy
+
+| | Quickest and smallest → slowest and largest |
+|---|---|
+| Order | Registers, L1, L2, L3, main memory, SSD, magnetic disk, optical disc, tape |
+
+Access time, size and cheapness all **grow** downwards.
+
+**DRAM refresh overhead, worked:** 4096 rows are refreshed every 64 ms and each row takes 50 ns. 4096 × 50 ns = 0.2048 ms. Overhead = 0.2048/64 = **0.32%**.
+
+**Two ways to read a hit-ratio question:** if the memory time is given as the time for a **miss in total**, average = h × Tc + (1 − h) × Tmiss.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q66, Q74; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q95; June 2023 Q32 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

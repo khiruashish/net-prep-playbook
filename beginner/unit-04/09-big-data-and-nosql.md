@@ -4,7 +4,7 @@
 
 *Data too large for ordinary databases: Hadoop, MapReduce, CAP, key-value, document and graph stores*
 
-**In this lesson:** the basics; Characteristics and types of big data; HDFS in detail; MapReduce, worked; NoSQL types with examples; Querying, indexing and scaling NoSQL; CAP theorem with an example.
+**In this lesson:** the basics; Characteristics and types of big data; HDFS in detail; MapReduce, worked; NoSQL types with examples; Querying, indexing and scaling NoSQL; CAP theorem with an example; Tools around Hadoop.
 
 ## The basics
 
@@ -109,6 +109,23 @@ Two machines hold copies of your balance, and the link between them breaks. A wi
 - **Choose availability (AP):** accept now and agree later. Example: Cassandra.
 
 **Eventual consistency:** if nothing new is written, all copies become equal after some time. Likes on a post can wait; a bank balance usually cannot.
+
+## Tools around Hadoop
+
+| Tool | Job |
+|---|---|
+| Hive | SQL-like questions |
+| Pig | Data-flow scripts |
+| HBase | Column store on HDFS |
+| Sqoop | Moves data between SQL databases and Hadoop |
+| Flume | Collects logs |
+| ZooKeeper | Keeps machines in agreement |
+| Oozie | Runs jobs in order |
+| Mahout | Machine learning |
+
+**Order in MapReduce:** split the input → map → shuffle and sort → reduce. **HDFS** has a master (NameNode, metadata) and workers (DataNodes, blocks).
+
+**Asked in:** June 2019 Q48 (from an unofficial copy); [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q74, Q76.
 
 ---
 

@@ -4,7 +4,7 @@
 
 *The language for asking a database questions: create, insert, select, join, views, triggers, injection*
 
-**In this lesson:** the basics; Data types and constraints; Queries on a sample table; Joins; Subqueries: IN, EXISTS, ANY, ALL; Views, procedures, functions and triggers; SQL injection and how to stop it; Storage, aggregates and nested queries.
+**In this lesson:** the basics; Data types and constraints; Queries on a sample table; Joins; Subqueries: IN, EXISTS, ANY, ALL; Views, procedures, functions and triggers; SQL injection and how to stop it; Storage, aggregates and nested queries; Query language facts.
 
 ## The basics
 
@@ -152,6 +152,15 @@ The inner query is **correlated**: it runs again for each book. "Fewer than n de
 A **view** is a virtual table. To change values use **UPDATE**; to change the structure use **ALTER**.
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q16; [November 2017](../../previous-papers/november-2017-paper-2.md) Q16, Q17, Q20; [July 2018](../../previous-papers/july-2018-paper-2.md) Q61, Q62; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q11; December 2024 Q17 (from an unofficial copy).
+
+## Query language facts
+
+- **HAVING** filters groups; **GROUP BY** makes them.
+- UNION, INTERSECT and EXCEPT (MINUS) remove duplicates; **UNION ALL** keeps them.
+- An ordinary subquery: the **innermost** runs first. A correlated one runs again for every outer row.
+- **Expressive power:** relational algebra, safe tuple calculus and safe domain calculus are **equal**. SQL is stronger, because it can count, add and repeat (recursive queries).
+
+**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q78; June 2019 Q90 (from an unofficial copy); [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q85.
 
 ## Previous-year questions on this lesson
 

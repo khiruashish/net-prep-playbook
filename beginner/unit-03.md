@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/03-programming-languages-graphics.md)
 
-This unit has 9 lessons and 71 detailed sub-topics.
+This unit has 9 lessons and 80 detailed sub-topics.
 
 ## [1. Language design and translation](unit-03/01-language-design-and-translation.md)
 
@@ -25,6 +25,7 @@ Kinds of data, and how a program chooses and repeats: abstraction, inheritance, 
 - Scope: static and dynamic, worked
 - Parameter passing, worked
 - Strong, weak, static and dynamic typing
+- Implicit conversion order
 
 ## [3. Programming in C](unit-03/03-programming-in-c.md)
 
@@ -44,6 +45,9 @@ Variables, operators, loops, functions, arrays, pointers, structures, files, com
 - How \*p++ is read
 - Union bytes and byte order
 - Tracing loops
+- Pointer puzzles, worked
+- typedef and arrays of functions
+- Counting recursive calls
 
 ## [4. Object-oriented programming](unit-03/04-object-oriented-programming.md)
 
@@ -55,6 +59,7 @@ Building programs from objects that hold data and actions: class, object, encaps
 - Polymorphism: two kinds
 - Association, aggregation and composition
 - Java points that papers like
+- == and equals() in Java
 
 ## [5. Programming in C++](unit-03/05-programming-in-c.md)
 
@@ -69,6 +74,7 @@ C with objects: constructors, overloading, templates, inheritance, virtual funct
 - Streams, files and multifile programs
 - Facts about C++ often asked
 - Which swap works?
+- Constructor facts, and copy constructors
 
 ## [6. Web programming](unit-03/06-web-programming.md)
 
@@ -94,6 +100,7 @@ Drawing on a screen dot by dot: raster and random scan, line, circle and ellipse
 - Refresh rate, aspect ratio and memory
 - Side effects of scan conversion
 - Segments and GKS
+- Aspect ratio, bitmap and pixmap
 
 ## [8. 2-D geometry and viewing](unit-03/08-2-d-geometry-and-viewing.md)
 
@@ -106,6 +113,7 @@ Move, turn and resize shapes with matrices; window to viewport; clipping lines a
 - Line clipping, worked (Cohen-Sutherland)
 - Polygon clipping, worked (Sutherland-Hodgman)
 - Recognising a transformation from its matrix
+- Pivot point, fixed point and mirror line
 
 ## [9. 3-D graphics](unit-03/09-3-d-graphics.md)
 
@@ -119,3 +127,4 @@ Curves, surfaces, 3-D transforms, projection, and hiding surfaces you cannot see
 - Visible surface detection
 - Illumination and shading
 - Painter's algorithm and back faces
+- Quadric surface equations

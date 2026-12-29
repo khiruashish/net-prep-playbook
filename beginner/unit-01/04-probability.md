@@ -4,7 +4,7 @@
 
 *How likely something is, and Bayes’ theorem for updating a guess after new facts*
 
-**In this lesson:** the basics; Sample space and events; Mutually exclusive and independent are different; Conditional probability with a picture; Bayes' theorem with a tree; Random variables and common distributions; Waiting lines: Poisson arrivals and Little's law; A probability from a formula.
+**In this lesson:** the basics; Sample space and events; Mutually exclusive and independent are different; Conditional probability with a picture; Bayes' theorem with a tree; Random variables and common distributions; Waiting lines: Poisson arrivals and Little's law; A probability from a formula; Bayes with rare causes, worked.
 
 ## The basics
 
@@ -100,6 +100,16 @@ If p(i) is given by a rule, add p over the values you want. First check that all
 **Worked example.** p(i) = (5 − i)/15 for i = 0 to 4: 5/15, 4/15, 3/15, 2/15, 1/15, total 1. P(even) = p(0) + p(2) + p(4) = 9/15 = **0.6**.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q84.
+
+## Bayes with rare causes, worked
+
+**Worked example.** A cold causes a cough 80% of the time. 5% of people have a cold and 10% have a cough. P(cold given cough) = 0.8 × 0.05/0.1 = **0.4**.
+
+**Drawing without putting back:** = 5 red and 3 blue balls, take 2. Same colour: (C(5,2) + C(3,2))/C(8,2) = (10 + 3)/28 = **13/28**.
+
+**Three coins, one or two heads:** 3 + 3 = 6 of 8: 3/4.
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q137; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q107, Q126.
 
 ## Previous-year questions on this lesson
 

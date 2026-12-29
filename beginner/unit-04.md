@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/04-database-management-systems.md)
 
-This unit has 9 lessons and 65 detailed sub-topics.
+This unit has 9 lessons and 72 detailed sub-topics.
 
 ## [1. Database concepts and architecture](unit-04/01-database-concepts-and-architecture.md)
 
@@ -27,6 +27,7 @@ Planning tables: ER diagrams, relational model, keys, constraints, relational al
 - Relational algebra, worked
 - Relational calculus and Codd's rules
 - How the kinds of keys relate
+- Specialisation and generalisation, in exam words
 
 ## [3. SQL](unit-04/03-sql.md)
 
@@ -39,6 +40,7 @@ The language for asking a database questions: create, insert, select, join, view
 - Views, procedures, functions and triggers
 - SQL injection and how to stop it
 - Storage, aggregates and nested queries
+- Query language facts
 
 ## [4. Normalisation](unit-04/04-normalisation.md)
 
@@ -52,6 +54,7 @@ Splitting tables to avoid repeated facts: functional dependency, 1NF to 5NF, BCN
 - Lossless join and dependency preservation
 - Fourth and fifth normal forms
 - Lossless or not? Three quick cases
+- Several candidate keys, worked
 
 ## [5. Transactions and concurrency](unit-04/05-transactions-and-concurrency.md)
 
@@ -66,6 +69,7 @@ Many users at once without mistakes: ACID, serializability, locks, recovery
 - Isolation levels and security
 - The phantom problem and predicate locks
 - Drawing the precedence graph, worked
+- Intention locks
 
 ## [6. Query processing and optimization](unit-04/06-query-processing-and-optimization.md)
 
@@ -76,6 +80,7 @@ How the database finds the fastest way to answer
 - Cost of selections and joins
 - External sorting
 - Indexes: dense, sparse and multilevel
+- Clustered and unclustered index cost
 
 ## [7. Enhanced data models](unit-04/07-enhanced-data-models.md)
 
@@ -102,6 +107,7 @@ A big store for analysis, and finding patterns: OLAP, association rules, classif
 - Regression, hidden Markov models and sequences
 - Summarisation, dependency, link and social network analysis
 - Choosing the right mining task
+- Fuzzy c-means, PCA and overfitting
 
 ## [9. Big data and NoSQL](unit-04/09-big-data-and-nosql.md)
 
@@ -113,3 +119,4 @@ Data too large for ordinary databases: Hadoop, MapReduce, CAP, key-value, docume
 - NoSQL types with examples
 - Querying, indexing and scaling NoSQL
 - CAP theorem with an example
+- Tools around Hadoop

@@ -4,7 +4,7 @@
 
 *Building programs from objects that hold data and actions: class, object, encapsulation, polymorphism*
 
-**In this lesson:** the basics; Class, object and instantiation; Inheritance, with a picture; Abstract classes and interfaces; Polymorphism: two kinds; Association, aggregation and composition; Java points that papers like.
+**In this lesson:** the basics; Class, object and instantiation; Inheritance, with a picture; Abstract classes and interfaces; Polymorphism: two kinds; Association, aggregation and composition; Java points that papers like; == and equals() in Java.
 
 ## The basics
 
@@ -103,6 +103,18 @@ q[1] = 9;           // p[1] is now 9 too
 ```
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q3, Q6; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q37, Q38, Q40.
+
+## == and equals() in Java
+
+**==** asks: are these the same object? **equals()** asks: is the content equal, if the class defines it so?
+
+```java
+String a = new String("tea"), b = new String("tea");
+a == b          // false: two objects
+a.equals(b)     // true: same letters
+```
+
+**Asked in:** June 2019 Q30 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 

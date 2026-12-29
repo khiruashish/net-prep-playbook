@@ -4,7 +4,7 @@
 
 *A big store for analysis, and finding patterns: OLAP, association rules, classification, clustering*
 
-**In this lesson:** the basics; OLTP and OLAP compared; Data cube and concept hierarchy; Steps of data mining (KDD); Association rules with Apriori, worked; Classification methods; Clustering, worked with k-means; Regression, hidden Markov models and sequences; Summarisation, dependency, link and social network analysis; Choosing the right mining task.
+**In this lesson:** the basics; OLTP and OLAP compared; Data cube and concept hierarchy; Steps of data mining (KDD); Association rules with Apriori, worked; Classification methods; Clustering, worked with k-means; Regression, hidden Markov models and sequences; Summarisation, dependency, link and social network analysis; Choosing the right mining task; Fuzzy c-means, PCA and overfitting.
 
 ## The basics
 
@@ -130,6 +130,18 @@ A **hidden Markov model (HMM)** has states you cannot see and signs you can. You
 **Data mining** finds useful patterns in large data; it is one step of **KDD**.
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q47; [November 2017](../../previous-papers/november-2017-paper-2.md) Q48.
+
+## Fuzzy c-means, PCA and overfitting
+
+**k-means** puts a point in one group. **Fuzzy c-means** gives it a share in every group, such as 0.8 and 0.2; the shares add up to 1.
+
+**Manhattan distance:** ∣x₁ − x₂∣ + ∣y₁ − y₂∣. Example: (1, 2) to (4, 6): 3 + 4 = 7. Euclidean: 5. With Manhattan distance the best centre is the **median**.
+
+**PCA (principal component analysis)** replaces many related columns by a few new ones that keep most of the variation. It is unsupervised.
+
+**Overfitting:** good on old data, bad on new. **Apriori** uses: every subset of a frequent set is frequent.
+
+**Asked in:** June 2023 Q76 (from an unofficial copy); June 2019 Q29 (from an unofficial copy); [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q73.
 
 ## Previous-year questions on this lesson
 

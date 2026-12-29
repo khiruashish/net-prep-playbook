@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/05-system-software-operating-system.md)
 
-This unit has 11 lessons and 75 detailed sub-topics.
+This unit has 11 lessons and 82 detailed sub-topics.
 
 ## [1. System software](unit-05/01-system-software.md)
 
@@ -15,6 +15,7 @@ Helper programs: assemblers, macro processors, compilers, interpreters, linkers,
 - Macros in detail
 - Loaders and debuggers
 - Lex, YACC and what the linker does
+- Matching the system programs
 
 ## [2. Operating system basics](unit-05/02-operating-system-basics.md)
 
@@ -26,6 +27,7 @@ The manager between you and the hardware: structure, services, system calls, boo
 - Policy and mechanism
 - System boot
 - Memory-mapped I/O and protection
+- Real-time operating systems
 
 ## [3. Process management](unit-05/03-process-management.md)
 
@@ -38,6 +40,7 @@ A running program and its life: scheduling, communication, synchronisation, crit
 - Peterson's solution, line by line
 - Semaphores and the classic problems
 - Counting with semaphores, more cases
+- What a PCB holds, and the four schedulers
 
 ## [4. Threads](unit-05/04-threads.md)
 
@@ -72,6 +75,7 @@ Everyone waits for everyone else: four conditions, prevention, Banker’s algori
 - Banker's algorithm, worked in full
 - Detection
 - Recovery
+- Questions about the Banker's algorithm
 
 ## [7. Memory management](unit-05/07-memory-management.md)
 
@@ -84,6 +88,7 @@ Sharing memory: allocation, paging, segmentation, demand paging, page replacemen
 - Page replacement, worked three ways
 - Frame allocation, thrashing and memory-mapped files
 - Swap time and page table entries
+- Rows or columns first? Page faults, worked
 
 ## [8. Storage and files](unit-05/08-storage-and-files.md)
 
@@ -97,6 +102,7 @@ Disk scheduling, disk structure, file access, directories, allocation methods, f
 - Free space, efficiency and recovery
 - I/O hardware and the kernel I/O subsystem
 - Files on tape: the best order
+- Linked allocation and seek facts
 
 ## [9. Security and virtual machines](unit-05/09-security-and-virtual-machines.md)
 
@@ -121,6 +127,7 @@ How two real systems do all of the above
 - NTFS and Windows networking
 - The UNIX file system on disk
 - UNIX commands and vi
+- The four objects of Linux VFS
 
 ## [11. Distributed systems](unit-05/11-distributed-systems.md)
 

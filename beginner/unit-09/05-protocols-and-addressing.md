@@ -4,7 +4,7 @@
 
 *The rules and addresses: IPv4, IPv6, subnetting, TCP, UDP, DNS, HTTP, email*
 
-**In this lesson:** the basics; The IPv4 header; Subnetting, worked; Fragmentation, worked; IPv6; ARP, ICMP and delivery; UDP and TCP segments; TCP flow, error and congestion control; SCTP; WWW: URL and HTTP; DNS; E-mail, TELNET and FTP; DHCP step by step, and booting; Binary addresses and largest sizes.
+**In this lesson:** the basics; The IPv4 header; Subnetting, worked; Fragmentation, worked; IPv6; ARP, ICMP and delivery; UDP and TCP segments; TCP flow, error and congestion control; SCTP; WWW: URL and HTTP; DNS; E-mail, TELNET and FTP; DHCP step by step, and booting; Binary addresses and largest sizes; Reading IPv4 header numbers, worked; SMTP reply codes, and a DNS question in order.
 
 ## The basics
 
@@ -214,6 +214,40 @@ Remember **DORA**. A computer with no address yet writes **0.0.0.0** ("this host
 An IP packet holds at most 65,535 bytes. Minus 20 (IP) and 20 (TCP) leaves **65,495** bytes of TCP data in one segment. The application itself may hand TCP any amount; TCP cuts it into segments.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q43; [December 2016](../../previous-papers/december-2016-paper-2.md) Q27; [November 2017](../../previous-papers/november-2017-paper-2.md) Q28.
+
+## Reading IPv4 header numbers, worked
+
+Header begins 45 00 02 58 … 40 06 …
+
+- 4 = IPv4. 5 = header of 5 × 4 = **20 bytes**.
+- 0258 in hex = **600** bytes in all, so 580 bytes of data. Efficiency = 580/600 = 96.7%.
+- 40 in hex = 64: it may pass at most **64** more routers.
+- 06 = **TCP** (17 = UDP, 1 = ICMP, 2 = IGMP).
+
+**MTU:** the largest packet a link carries. If the **DF** ("do not fragment") bit is 1 and the packet is too large, the router drops it and sends an ICMP message.
+
+**What may change on the way?** TTL, checksum (because the TTL changed), fragment fields. The source and destination stay, without NAT.
+
+**Special addresses:** 127.x.x.x is the **loopback**: your own machine. **IGMP** manages multicast groups. ICMP reports to the **sender**, not the receiver. IP itself is **unreliable** and connectionless.
+
+**Class B with mask 255.255.240.0:** 12 host bits, so 4094 hosts.
+
+**Asked in:** June 2023 Q84, Q85, Q86, Q87, Q91, Q97 (from an unofficial copy); [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q65, Q115, Q129; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q125; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q115; June 2019 Q6, Q88 (from an unofficial copy).
+
+## SMTP reply codes, and a DNS question in order
+
+| First digit | Means | Example |
+|---|---|---|
+| 2 | Success | 220 ready, 250 done, 221 closing, 214 help |
+| 3 | Go on | 354 send the text |
+| 4 | Problem now, try later | 421 not available, 450 mailbox busy |
+| 5 | Permanent failure | 550 no such mailbox, 554 transaction failed |
+
+**DNS order:** your local server looks in its memory → root server → TLD server (.com) → the server that owns the name.
+
+**If a TCP server crashes and restarts,** it has forgotten the connection. When old data arrives it answers with **RST** (reset).
+
+**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q124; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q103; June 2023 Q24 (from an unofficial copy).
 
 ## Previous-year questions on this lesson
 
