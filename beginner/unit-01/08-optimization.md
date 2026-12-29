@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Writing the mathematical model; The simplex method in plain steps; Duality and the dual simplex method; Sensitivity analysis; Integer programming; Transportation problem, worked; Assignment problem: the Hungarian method; PERT and CPM, worked; Standard form and basic feasible solutions; Transportation: loops and degeneracy; Convex sets and functions; Which method for which problem?; Merge and burst events, and basic solutions.
 
-**Exam weight:** 25 questions in 14 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 26 questions in 15 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -36,6 +36,8 @@ No. Its slack is zero.
 
 </details>
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q2; [November 2020](../../previous-papers/sessions/november-2020.md) Q4; [November 2021](../../previous-papers/sessions/november-2021.md) Q30; [December 2024](../../previous-papers/sessions/december-2024.md) Q62.
+
 ## Writing the mathematical model
 
 Turning words into maths is half the work.
@@ -46,6 +48,8 @@ Turning words into maths is half the work.
 
 **Special cases:** **infeasible** (no point fits all limits), **unbounded** (profit can grow for ever), **many best answers** (the profit line runs along an edge), **degenerate** (more than two lines meet at a corner).
 
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q91, Q92, Q93, Q95.
+
 ## The simplex method in plain steps
 
 1. Add a **slack variable** to each ≤ limit to make it an equation.
@@ -55,6 +59,8 @@ Turning words into maths is half the work.
 5. Change the table (pivot) and repeat until nothing improves.
 
 For ≥ limits subtract a **surplus** variable and add an **artificial** one. The **Big-M** or **two-phase** method then removes the artificial ones.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q10.
 
 ## Duality and the dual simplex method
 
@@ -68,6 +74,8 @@ Every "maximise" problem (**primal**) has a "minimise" partner (**dual**). A lim
 If both have a best answer, the values are equal. The dual values are called **shadow prices**: how much more you would earn with one more unit of a resource.
 
 The **dual simplex method** is for a table that looks best but has a negative right side (not feasible). It picks the **leaving** row first and then the entering column. The ordinary method does it the other way round.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q9; [December 2019](../../previous-papers/sessions/december-2019.md) Q67; [September 2022](../../previous-papers/sessions/september-2022.md) Q10; [December 2023](../../previous-papers/sessions/december-2023.md) Q94.
 
 ## Sensitivity analysis
 
@@ -134,6 +142,8 @@ Paths: A-B-D = 12 and A-C-D = 10. The **critical path** is A-B-D, so the project
 
 **Crashing** spends extra money to shorten tasks. Only critical tasks are worth crashing, starting with the lowest **cost slope** = (crash cost − normal cost) ÷ (normal time − crash time). **Resource levelling** moves tasks within their slack, so that workers are used evenly.
 
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q5.
+
 ## Standard form and basic feasible solutions
 
 **Standard form:** all limits are equations, all variables ≥ 0, all right sides ≥ 0.
@@ -155,7 +165,7 @@ A plan with m factories and n shops should use **m + n − 1** independent cells
 
 A **loop** joins used cells with right-angle turns and returns to the start. It has an **even** number of cells, at least 4, with at most two in any row or column.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q68, Q69.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q68, Q69; [December 2019](../../previous-papers/sessions/december-2019.md) Q1.
 
 ## Convex sets and functions
 
@@ -181,7 +191,7 @@ A **convex function** curves up like a bowl. Every local minimum is then a **glo
 
 **Dual when variables have no sign limit:** for max cx with Ax ≤ b and x free, the dual is min by with Aᵀy **= c**, y ≥ 0. If x ≥ 0 is given, it is Aᵀy **≥ c**.
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q60; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q65; June 2019 Q53 (from an unofficial copy).
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q66; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q60; [June 2026](../../previous-papers/sessions/june-2026.md) Q65.
 
 ## Merge and burst events, and basic solutions
 
@@ -197,7 +207,7 @@ A **convex function** curves up like a bowl. Every local minimum is then a **glo
 
 **Integer linear programming** has no known quick method; ordinary linear programming has.
 
-**Asked in:** [December 2018](../../previous-papers/questions-by-lesson.md) Q8; [December 2019](../../previous-papers/questions-by-lesson.md) Q1; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q76; [December 2023](../../previous-papers/questions-by-lesson.md) Q91, Q94; [December 2024](../../previous-papers/questions-by-lesson.md) Q7.
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q8; [December 2019](../../previous-papers/sessions/december-2019.md) Q1; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q76; [December 2023](../../previous-papers/sessions/december-2023.md) Q91, Q94; [December 2024](../../previous-papers/sessions/december-2024.md) Q7.
 
 ## Previous-year questions on this lesson
 

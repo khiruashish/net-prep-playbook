@@ -156,4 +156,4 @@ A foreign key may be null unless NOT NULL is added. R states the rule correctly.
 
 ---
 
-[Next set: Trees](07-trees.md)
+[Next set: Mathematical logic](01-mathematical-logic.md)

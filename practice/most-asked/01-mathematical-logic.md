@@ -163,4 +163,4 @@ With p false and q true, both given statements hold, but p does not. This wrong 
 
 ---
 
-[Next set: Functions of the layers](09-functions-of-the-layers.md)
+[Next set: Trees](07-trees.md)

@@ -147,4 +147,4 @@ Both are true. The real reason for A is that a tape has to be wound past all the
 
 ---
 
-[Next set: Software design](06-software-design.md)
+[Next set: Artificial neural networks](10-artificial-neural-networks.md)

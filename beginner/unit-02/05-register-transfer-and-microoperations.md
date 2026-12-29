@@ -59,6 +59,8 @@ If each of 8 registers had wires to every other, there would be far too many. A 
 
 **Worked example.** 16 registers of 32 bits: 32 multiplexers, each 16-to-1, with 4 select lines.
 
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q83.
+
 ## Arithmetic micro-operations
 
 One **adder-subtractor** circuit does several jobs, depending on what is sent to its second input.
@@ -95,6 +97,8 @@ Take R = 1001 0110.
 | Arithmetic right | 1100 1011 | A copy of the sign bit |
 
 An arithmetic right shift divides by 2 and keeps the sign.
+
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q7.
 
 ---
 

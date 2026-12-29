@@ -39,6 +39,8 @@ With n bits, 2's complement covers −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1. For 8 bits t
 
 </details>
 
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q8; [December 2024](../../previous-papers/sessions/december-2024.md) Q82.
+
 ## Changing between number systems
 
 - **Any base to decimal:** multiply each digit by its place value. 1A3 in hex = 1 × 256 + 10 × 16 + 3 = 419.
@@ -48,12 +50,16 @@ With n bits, 2's complement covers −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1. For 8 bits t
 
 Some fractions never end in binary. 0.1 is one of them, so computers store it only approximately.
 
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q29.
+
 ## Codes: BCD, Excess-3, Gray and ASCII
 
 - **BCD:** each decimal digit in 4 bits. 59 = 0101 1001.
 - **Excess-3:** BCD plus 3. The digit 5 becomes 1000. It is **self-complementing**: flipping the bits gives the 9's complement.
 - **Gray code:** neighbours differ in one bit. **Binary to Gray:** keep the first bit, then XOR each pair of neighbours. 1011 becomes 1110.
 - **ASCII:** letters as 7-bit numbers. A = 65, a = 97, 0 = 48. **Unicode** covers all scripts, including Hindi and Kannada.
+
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q6; [June 2025](../../previous-papers/sessions/june-2025.md) Q44.
 
 ## Complements and subtraction
 
@@ -69,6 +75,8 @@ For base r there are two complements: **(r − 1)'s** and **r's**. In decimal th
 | 1's complement | −7 to 7 | Two |
 | 2's complement | −8 to 7 | One |
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q10; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q5.
+
 ## Floating point (IEEE 754), worked
 
 A number is stored as sign, exponent and fraction: value = (−1)ˢ × 1.fraction × 2^(exponent − bias).
@@ -83,6 +91,8 @@ A number is stored as sign, exponent and fraction: value = (−1)ˢ × 1.fractio
 **Special values:** exponent all 0s and fraction 0 means zero. Exponent all 1s and fraction 0 means infinity. Exponent all 1s with another fraction means **NaN** (not a number), such as 0 ÷ 0.
 
 **To add two floating-point numbers:** make the exponents equal, add the fractions, normalise and round.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q16.
 
 ## Multiplication: shift-add and Booth
 
@@ -123,6 +133,8 @@ Computers divide like long division: shift, try to subtract, note 1 or 0.
 
 If place 5 is flipped in travel, checks 1 and 4 fail and 1 + 4 = 5: that is the wrong place.
 
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q5.
+
 ## Adding and subtracting in other bases
 
 Work as in decimal, but carry when you reach the base.
@@ -135,7 +147,7 @@ Work as in decimal, but carry when you reach the base.
 
 **Overflow test:** the carry into the sign bit differs from the carry out of it.
 
-**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q2; [December 2016](../../previous-papers/december-2016-paper-2.md) Q34; [July 2018](../../previous-papers/july-2018-paper-2.md) Q96.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q34; [November 2017](../../previous-papers/november-2017-paper-2.md) Q2; [July 2018](../../previous-papers/july-2018-paper-2.md) Q96.
 
 ## Fractions and quick base changes
 
@@ -147,7 +159,7 @@ Digits after the point have weights 1/8, 1/64, … in octal.
 
 **Binary to octal:** 10 111 010 = **272₈**. Group from the right for whole numbers, and from the left after the point.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q9, Q10; [November 2017](../../previous-papers/november-2017-paper-2.md) Q7; [July 2018](../../previous-papers/july-2018-paper-2.md) Q95; June 2025 Q5 (from an unofficial copy).
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q9, Q10; [November 2017](../../previous-papers/november-2017-paper-2.md) Q7; [July 2018](../../previous-papers/july-2018-paper-2.md) Q95; [November 2021](../../previous-papers/sessions/november-2021.md) Q82; [June 2023](../../previous-papers/sessions/june-2023.md) Q32.
 
 ## Hamming distance and the Hamming bound
 
@@ -182,7 +194,7 @@ Detect d − 1; correct ⌊(d − 1)/2⌋. So to correct t errors you need d ≥
 
 2421 and excess-3 are self-complementing; 8421 is not.
 
-**Asked in:** [December 2019](../../previous-papers/questions-by-lesson.md) Q69; [November 2020](../../previous-papers/questions-by-lesson.md) Q8; [November 2021](../../previous-papers/questions-by-lesson.md) Q81.
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q18; [December 2019](../../previous-papers/sessions/december-2019.md) Q12, Q69; [November 2020](../../previous-papers/sessions/november-2020.md) Q8; [November 2021](../../previous-papers/sessions/november-2021.md) Q81; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q11.
 
 ## Previous-year questions on this lesson
 

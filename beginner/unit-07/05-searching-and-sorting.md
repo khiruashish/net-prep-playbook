@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Searching in detail; Bubble, selection and insertion, worked on 5, 1, 4, 2; Merge sort, worked; Quick sort, worked; Heap, counting, radix, bucket and shell sort; Which sort should I choose?; Sorting strings, and passes of radix sort; The second smallest, and small facts.
 
-**Exam weight:** 13 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 12 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -76,6 +76,8 @@ flowchart TD
 
 Merging lists of m and n items needs at most m + n − 1 comparisons.
 
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q78; [June 2026](../../previous-papers/sessions/june-2026.md) Q107.
+
 ## Quick sort, worked
 
 List 7, 2, 9, 4, 5 with the last item 5 as pivot (Lomuto). Smaller ones go left: 2, 4. Then the pivot: 2, 4, **5**, 7, 9. The pivot is now in its final place. Repeat on both sides.
@@ -101,9 +103,13 @@ List 7, 2, 9, 4, 5 with the last item 5 as pivot (Lomuto). Smaller ones go left:
 
 **Bucket sort** spreads items into ranges and sorts each. **Shell sort** is insertion sort with large jumps first.
 
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q2.
+
 ## Which sort should I choose?
 
 Nearly sorted or very small: insertion. Must be stable: merge. Little memory and a guaranteed time: heap. General use: quick. Small whole numbers: counting or radix.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q62; [December 2024](../../previous-papers/sessions/december-2024.md) Q86.
 
 ## Sorting strings, and passes of radix sort
 
@@ -113,7 +119,7 @@ Comparing two strings of length n takes up to n steps. So merge sort of n string
 
 **In a sorted array** the smallest, largest and median are found at once, in O(1); inserting takes O(n).
 
-**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q24; [July 2018](../../previous-papers/july-2018-paper-2.md) Q28; [December 2016](../../previous-papers/december-2016-paper-2.md) Q21.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q21; [November 2017](../../previous-papers/november-2017-paper-2.md) Q24; [July 2018](../../previous-papers/july-2018-paper-2.md) Q28.
 
 ## The second smallest, and small facts
 
@@ -125,7 +131,7 @@ Comparing two strings of length n takes up to n steps. So merge sort of n string
 
 **Stable:** bubble, insertion, merge. **Not stable:** quick, shell, heap, selection.
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q90; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q118; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q107; June 2019 Q77, Q86 (from an unofficial copy).
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q30; [June 2019](../../previous-papers/sessions/june-2019.md) Q64; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q59; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q90; [June 2026](../../previous-papers/sessions/june-2026.md) Q107.
 
 ## Previous-year questions on this lesson
 

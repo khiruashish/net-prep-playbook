@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/10-artificial-intelligence.md)
 
-This unit has 9 lessons and 81 detailed sub-topics.
+This unit has 9 lessons and 83 detailed sub-topics.
 
 ## [1. Approaches to AI](unit-10/01-approaches-to-ai.md)
 
@@ -16,6 +16,7 @@ What it means for a machine to be intelligent: Turing test, agents
 - What makes an environment uncertain?
 - Names from the history of AI
 - Four ways to define AI; kinds of environment
+- What AI problems look like, and the limits of rules
 
 ## [2. Problem solving and search](unit-10/02-problem-solving-and-search.md)
 
@@ -47,6 +48,7 @@ Storing facts so a machine can reason: logic, semantic networks, frames, product
 - Horn clauses
 - Modal logic and referential opacity
 - Reading a joint table; building a knowledge base
+- Generalised modus ponens
 
 ## [4. Planning](unit-10/04-planning.md)
 

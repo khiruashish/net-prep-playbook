@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; A complete assembly program with a loop; How a two-pass assembler works; Subroutines; Input-output programming; Control memory and address sequencing; Horizontal and vertical microinstructions, worked; The 8085 microprocessor in brief; Shift, rotate and carry, worked; Blocks of a microprogrammed control unit; Rewriting the slow part in assembly, worked.
 
-**Exam weight:** 24 questions in 14 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 22 questions in 13 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -62,11 +62,15 @@ The counter starts at −10 and goes up, because the machine has "add 1 and skip
 
 **Worked example.** A jump to label END on line 2 is unknown at first. After pass 1 the table says END = 105, so pass 2 can fill it in.
 
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q84.
+
 ## Subroutines
 
 A **subroutine** is a block of code used from many places, such as "print a character". Calling it must save the **return address**. Simple machines store it at the start of the subroutine; modern ones push it on a **stack**, which also allows a subroutine to call itself.
 
 **Passing data (parameters):** in registers (fast), in memory places after the call, or on the stack.
+
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q8.
 
 ## Input-output programming
 
@@ -99,6 +103,8 @@ The **control memory** holds microinstructions. The **control address register**
 
 Horizontal is wide but quick. Vertical is narrow but needs decoders.
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q11; [September 2022](../../previous-papers/sessions/september-2022.md) Q100.
+
 ## The 8085 microprocessor in brief
 
 Older papers use the **8085**, an 8-bit processor. (The 5 means that it needs only a +5 V supply.)
@@ -128,7 +134,7 @@ STA 2051H
 HLT
 ```
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q100; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q5, Q6.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q5, Q6; [July 2018](../../previous-papers/july-2018-paper-2.md) Q100; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q67; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q67.
 
 ## Shift, rotate and carry, worked
 
@@ -146,7 +152,7 @@ Here ROL and RCL agree only because the old carry (1) equals the first bit (1).
 
 **XOR AX, AX** makes AX zero. **A loop that begins at 0 and subtracts 1:** 0 − 1 = FFFFH, not −1 on paper. After 10 rounds AX = FFF6H.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q32; [November 2017](../../previous-papers/november-2017-paper-2.md) Q31, Q32.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q32; [November 2017](../../previous-papers/november-2017-paper-2.md) Q31, Q32; [December 2018](../../previous-papers/sessions/december-2018.md) Q15.
 
 ## Blocks of a microprogrammed control unit
 
@@ -156,7 +162,7 @@ flowchart LR
   D --> S
 ```
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q3.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q3; [June 2019](../../previous-papers/sessions/june-2019.md) Q14; [December 2019](../../previous-papers/sessions/december-2019.md) Q88; [November 2021](../../previous-papers/sessions/november-2021.md) Q90.
 
 ## Rewriting the slow part in assembly, worked
 
@@ -166,7 +172,7 @@ A small part of a program often takes most of the running time, so only that par
 
 **Worked example.** If that 2% took half of the running time and assembly makes it 5 times quicker: new time = 50 + 50/5 = 60. The program is **40%** quicker.
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q141, Q142, Q143, Q144.
+**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q141, Q142, Q143, Q144, Q145.
 
 ## Previous-year questions on this lesson
 

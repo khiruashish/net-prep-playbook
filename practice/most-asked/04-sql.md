@@ -164,4 +164,4 @@ Use IS NULL. Because of the rule in R, "= NULL" never finds a row.
 
 ---
 
-[Next set: Graph algorithms](07-graph-algorithms.md)
+[Next set: Memory hierarchy](02-memory-hierarchy.md)

@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Linux design and kernel modules; Linux processes and scheduling; Linux memory, files and network; Windows design and components; Terminal services and fast user switching; NTFS and Windows networking; The UNIX file system on disk; UNIX commands and vi; The four objects of Linux VFS; Interrupt levels and small facts about Linux.
 
-**Exam weight:** 16 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 14 questions in 9 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -54,6 +54,8 @@ Linux makes a thread and a process with nearly the same call, **clone**; flags s
 
 For normal jobs Linux long used the **completely fair scheduler (CFS)**: the job that has had the least CPU time runs next, kept in a red-black tree. Recent kernels (6.6 onwards) use a related method called EEVDF. The **nice** value from −20 (most favoured) to 19 changes the share. Real-time jobs use FIFO or round robin and come first.
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q26.
+
 ## Linux memory, files and network
 
 **Memory:** the **buddy system** gives page blocks in powers of 2. Example: A request for 21 KB gets a 32 KB block. **Slab allocation** keeps ready-made spaces for common kernel objects.
@@ -63,6 +65,8 @@ For normal jobs Linux long used the **completely fair scheduler (CFS)**: the job
 **Talking between processes:** signals, pipes, shared memory, semaphores, message queues, sockets. **Network:** socket layer → protocol layer (TCP/IP) → drivers.
 
 **Permissions:** r = 4, w = 2, x = 1, for owner, group and others. chmod 754 = rwxr-xr--.
+
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q23.
 
 ## Windows design and components
 
@@ -85,6 +89,8 @@ The **HAL** hides differences between machines. The **executive** includes the o
 In **NTFS** everything is a file, described in the **master file table (MFT)**. Very small files are kept inside the MFT itself. It has a log for recovery, compression, encryption (EFS) and access lists.
 
 **Networking:** **SMB** for shared folders and printers, **domains** and **Active Directory** for managing many computers together.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q67.
 
 ## The UNIX file system on disk
 
@@ -137,7 +143,7 @@ A file **name** is in the directory, not in the inode.
 
 **Pipes:** ls ∣ wc -l counts files.
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q80; June 2019 Q75 (from an unofficial copy).
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q50; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q80.
 
 ## Interrupt levels and small facts about Linux
 
@@ -149,7 +155,7 @@ The **top half** answers the device quickly. The **bottom half** does the slow r
 
 **lpr** prints a file. **kill** sends a signal. **exec** loads a new program into the present process.
 
-**Asked in:** [December 2023](../../previous-papers/questions-by-lesson.md) Q19, Q80; [June 2025](../../previous-papers/questions-by-lesson.md) Q30; [December 2018](../../previous-papers/questions-by-lesson.md) Q68; [November 2021](../../previous-papers/questions-by-lesson.md) Q74.
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q68; [November 2021](../../previous-papers/sessions/november-2021.md) Q74; [December 2023](../../previous-papers/sessions/december-2023.md) Q19, Q80; [June 2025](../../previous-papers/sessions/june-2025.md) Q30.
 
 ## Previous-year questions on this lesson
 

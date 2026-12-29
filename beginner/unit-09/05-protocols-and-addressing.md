@@ -4,9 +4,9 @@
 
 *The rules and addresses: IPv4, IPv6, subnetting, TCP, UDP, DNS, HTTP, email*
 
-**In this lesson:** the basics; The IPv4 header; Subnetting, worked; Fragmentation, worked; IPv6; ARP, ICMP and delivery; UDP and TCP segments; TCP flow, error and congestion control; SCTP; WWW: URL and HTTP; DNS; E-mail, TELNET and FTP; DHCP step by step, and booting; Binary addresses and largest sizes; Reading IPv4 header numbers, worked; SMTP reply codes, and a DNS question in order; Longest prefix match; DHCP, mail access, sockets and names.
+**In this lesson:** the basics; The IPv4 header; Subnetting, worked; Fragmentation, worked; IPv6; ARP, ICMP and delivery; UDP and TCP segments; TCP flow, error and congestion control; SCTP; WWW: URL and HTTP; DNS; E-mail, TELNET and FTP; DHCP step by step, and booting; Binary addresses and largest sizes; Reading IPv4 header numbers, worked; SMTP reply codes, and a DNS question in order; Longest prefix match; DHCP, mail access, sockets and names; How much of IPv4 has each class?; When a TCP partner disappears.
 
-**Exam weight:** 61 questions in 18 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 59 questions in 18 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -42,6 +42,8 @@
 
 </details>
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q62; [December 2019](../../previous-papers/sessions/december-2019.md) Q53; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q32; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q115.
+
 ## The IPv4 header
 
 | Field | Bits | Use |
@@ -73,6 +75,8 @@ The header has 20 to 60 bytes. The TTL stops packets from travelling for ever.
 
 **Supernetting** joins blocks: four /24 blocks starting at a multiple of 4 make one /22. Routers use the **longest matching prefix**.
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q87; [November 2021](../../previous-papers/sessions/november-2021.md) Q95; [September 2022](../../previous-papers/sessions/september-2022.md) Q48; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q91, Q93, Q94, Q95.
+
 ## Fragmentation, worked
 
 A packet of 4000 bytes (20 header + 3980 data) must cross a link that allows 1500.
@@ -84,6 +88,8 @@ A packet of 4000 bytes (20 header + 3980 data) must cross a link that allows 150
 | 3 | 1020 | 370 | No |
 
 The data of each piece except the last must be a multiple of 8. In IPv4 only the final receiver joins them.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q63; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q61; [June 2023](../../previous-papers/sessions/june-2023.md) Q55.
 
 ## IPv6
 
@@ -108,6 +114,8 @@ Its header has a fixed 40 bytes: version, traffic class, flow label, payload len
 
 **ICMP** reports problems: destination unreachable, time exceeded, echo (ping). **traceroute** uses growing TTLs to find each router.
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q82; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q33; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q134.
+
 ## UDP and TCP segments
 
 **UDP header (8 bytes):** source port, destination port, length, checksum.
@@ -123,6 +131,8 @@ sequenceDiagram
 
 Closing takes four steps: FIN, ACK, FIN, ACK.
 
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q46; [December 2023](../../previous-papers/sessions/december-2023.md) Q34; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q68; [June 2026](../../previous-papers/sessions/june-2026.md) Q130.
+
 ## TCP flow, error and congestion control
 
 **Flow control:** the receiver tells how much room it has (**window**). **Error control:** checksum, acknowledgements, timers; three repeated ACKs mean a loss (**fast retransmit**).
@@ -136,6 +146,8 @@ Closing takes four steps: FIN, ACK, FIN, ACK.
 Doubling up to 8, then +1. **If a timer ends** at window 10: threshold = 5 and the window goes back to 1. **If three repeated ACKs come** (Reno): threshold = 5 and it continues from 5.
 
 **Silly window syndrome:** sending tiny pieces. **Nagle** (sender) and **Clark** (receiver) cure it.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q88; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q62; [December 2023](../../previous-papers/sessions/december-2023.md) Q61.
 
 ## SCTP
 
@@ -177,6 +189,8 @@ sequenceDiagram
 
 **Recursive:** "find it for me". **Iterative:** "tell me whom to ask next". Records: **A** (name to IPv4), **AAAA** (IPv6), **MX** (mail), **CNAME** (other name), **PTR** (address to name). DNS mostly uses UDP port 53.
 
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q56.
+
 ## E-mail, TELNET and FTP
 
 ```mermaid
@@ -193,6 +207,8 @@ flowchart LR
 
 **TELNET** (port 23) logs in to a far computer but sends everything openly. Use **SSH** (22). **FTP** uses two connections: 21 for commands and 20 for data (active mode). It also sends passwords openly; SFTP is safe.
 
+**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q23.
+
 ## DHCP step by step, and booting
 
 ```mermaid
@@ -205,7 +221,7 @@ sequenceDiagram
 
 Remember **DORA**. A computer with no address yet writes **0.0.0.0** ("this host"). **255.255.255.255** means everyone on this network. Older helpers: **RARP** (MAC to IP) and **BOOTP** (fixed list).
 
-**Asked in:** December 2024 Q10 (from an unofficial copy); [November 2017](../../previous-papers/november-2017-paper-2.md) Q30.
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q30.
 
 ## Binary addresses and largest sizes
 
@@ -215,7 +231,7 @@ Remember **DORA**. A computer with no address yet writes **0.0.0.0** ("this host
 
 An IP packet holds at most 65,535 bytes. Minus 20 (IP) and 20 (TCP) leaves **65,495** bytes of TCP data in one segment. The application itself may hand TCP any amount; TCP cuts it into segments.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q43; [December 2016](../../previous-papers/december-2016-paper-2.md) Q27; [November 2017](../../previous-papers/november-2017-paper-2.md) Q28.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q27; [November 2017](../../previous-papers/november-2017-paper-2.md) Q28; [July 2018](../../previous-papers/july-2018-paper-2.md) Q43.
 
 ## Reading IPv4 header numbers, worked
 
@@ -234,7 +250,7 @@ Header begins 45 00 02 58 … 40 06 …
 
 **Class B with mask 255.255.240.0:** 12 host bits, so 4094 hosts.
 
-**Asked in:** June 2023 Q84, Q85, Q86, Q87, Q91, Q97 (from an unofficial copy); [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q65, Q115, Q129; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q125; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q115; June 2019 Q6, Q88 (from an unofficial copy).
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q85; [June 2023](../../previous-papers/sessions/june-2023.md) Q96, Q97, Q98, Q99, Q100; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q19; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q115; [June 2026](../../previous-papers/sessions/june-2026.md) Q125.
 
 ## SMTP reply codes, and a DNS question in order
 
@@ -249,7 +265,7 @@ Header begins 45 00 02 58 … 40 06 …
 
 **If a TCP server crashes and restarts,** it has forgotten the connection. When old data arrives it answers with **RST** (reset).
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q124; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q103; June 2023 Q24 (from an unofficial copy).
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q89; [June 2025](../../previous-papers/sessions/june-2025.md) Q55; [June 2026](../../previous-papers/sessions/june-2026.md) Q124.
 
 ## Longest prefix match
 
@@ -261,7 +277,7 @@ A router chooses the matching line with the **longest** mask.
 
 **Two hosts, each with its own mask,** may disagree about being in the same network. Test with **each** mask.
 
-**Asked in:** [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q62; [December 2019](../../previous-papers/questions-by-lesson.md) Q53; [November 2021](../../previous-papers/questions-by-lesson.md) Q95; [December 2018](../../previous-papers/questions-by-lesson.md) Q87.
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q87; [June 2019](../../previous-papers/sessions/june-2019.md) Q84; [December 2019](../../previous-papers/sessions/december-2019.md) Q53; [November 2021](../../previous-papers/sessions/november-2021.md) Q95; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q62; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q92; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q58, Q69, Q80.
 
 ## DHCP, mail access, sockets and names
 
@@ -283,7 +299,34 @@ A router chooses the matching line with the **longest** mask.
 
 **UDP header in hex:** source port, destination port, length, checksum: 4 hex digits each. Example: 0035…: port 53.
 
-**Asked in:** [December 2023](../../previous-papers/questions-by-lesson.md) Q84; [December 2024](../../previous-papers/questions-by-lesson.md) Q88; [November 2020](../../previous-papers/questions-by-lesson.md) Q59; [September 2022](../../previous-papers/questions-by-lesson.md) Q51, Q83; [December 2019](../../previous-papers/questions-by-lesson.md) Q57; [June 2025](../../previous-papers/questions-by-lesson.md) Q15.
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q57; [November 2020](../../previous-papers/sessions/november-2020.md) Q59; [November 2021](../../previous-papers/sessions/november-2021.md) Q96; [September 2022](../../previous-papers/sessions/september-2022.md) Q51, Q83; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q33; [December 2023](../../previous-papers/sessions/december-2023.md) Q84; [December 2024](../../previous-papers/sessions/december-2024.md) Q88; [June 2025](../../previous-papers/sessions/june-2025.md) Q15.
+
+## How much of IPv4 has each class?
+
+| Class | First bits | Share of all addresses |
+|---|---|---|
+| A | 0 | 50% |
+| B | 10 | 25% |
+| C | 110 | 12.5% |
+| D | 1110 | 6.25% |
+| E | 1111 | 6.25% |
+
+Each further fixed bit halves the share. Class A has few networks, but they are huge.
+
+**Kinds of delivery:** **unicast** (one receiver), **multicast** (a group), **broadcast** (all in the network), **anycast** (the nearest of a group).
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q88.
+
+## When a TCP partner disappears
+
+The server crashes and starts again. It knows nothing about the old connection.
+
+- **The client sends something:** the server answers with **RST**, and the client learns that the connection is gone.
+- **The client only waits:** nothing arrives, so it may wait for ever.
+
+The **keepalive timer** solves the second case: after a long silence TCP sends a small test message. With no answer after several tries, the connection is closed.
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q90; [June 2023](../../previous-papers/sessions/june-2023.md) Q8.
 
 ## Previous-year questions on this lesson
 

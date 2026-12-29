@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Annotated parse tree, worked; Inherited attributes, worked; Dependency graph and evaluation order; Type checking.
 
-**Exam weight:** 2 questions in 2 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 1 questions in 1 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -94,6 +94,8 @@ A **type expression** describes a type: array(10, int), pointer(char), int × in
 **Overloading** picks a version by the argument types. **Polymorphic** functions work for many types. **Type inference** works types out without being told: x = 5 makes x an int.
 
 **Sound type system:** a program that passes never has a type error while running.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q60.
 
 ---
 

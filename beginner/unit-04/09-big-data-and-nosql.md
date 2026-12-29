@@ -70,6 +70,8 @@ flowchart TD
 
 Files are written once and read many times. Each DataNode sends a **heartbeat**; if it stops, its blocks are copied elsewhere. The **secondary NameNode** joins logs; it is not a live backup.
 
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q76.
+
 ## MapReduce, worked
 
 Find the highest temperature for each city from (Delhi, 30), (Pune, 28), (Delhi, 35), (Pune, 31).
@@ -79,6 +81,8 @@ Find the highest temperature for each city from (Delhi, 30), (Pune, 28), (Delhi,
 3. **Reduce:** Delhi 35, Pune 31.
 
 A **combiner** is a small reduce on each machine, to send less. It is safe for max and sum but not for a plain average. **Spark** keeps data in memory, so repeated work is much quicker than with MapReduce.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q74.
 
 ## NoSQL types with examples
 
@@ -127,7 +131,7 @@ Two machines hold copies of your balance, and the link between them breaks. A wi
 
 **Order in MapReduce:** split the input → map → shuffle and sort → reduce. **HDFS** has a master (NameNode, metadata) and workers (DataNodes, blocks).
 
-**Asked in:** June 2019 Q48 (from an unofficial copy); [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q74, Q76.
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q80; [June 2019](../../previous-papers/sessions/june-2019.md) Q38; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q69; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q74, Q76.
 
 ## More names to match
 
@@ -143,7 +147,7 @@ Two machines hold copies of your balance, and the link between them breaks. A wi
 
 **Veracity** = can we trust the data? **Hadoop roles:** NameNode is the master, DataNodes are workers.
 
-**Asked in:** [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q69; [September 2022](../../previous-papers/questions-by-lesson.md) Q75; [December 2024](../../previous-papers/questions-by-lesson.md) Q61; [November 2020](../../previous-papers/questions-by-lesson.md) Q13.
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q13; [September 2022](../../previous-papers/sessions/september-2022.md) Q75; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q69; [December 2024](../../previous-papers/sessions/december-2024.md) Q61.
 
 ---
 

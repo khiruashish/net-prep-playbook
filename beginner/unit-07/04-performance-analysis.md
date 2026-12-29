@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Time and space complexity; Reading loops, a small table; Little-o and little-omega; Solving recurrences three ways; Amortised analysis; When the master theorem has a log below; Largest input in a given time.
 
-**Exam weight:** 24 questions in 15 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 22 questions in 15 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -49,6 +49,8 @@ n².
 
 </details>
 
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q47.
+
 ## Time and space complexity
 
 **Time complexity** counts steps as the input grows. **Space complexity** counts extra memory.
@@ -73,6 +75,8 @@ Time O(n²), extra space O(1). Recursion uses stack space: a depth of n means O(
 | j = j × 2 inside i up to n | n log n | O(n log n) |
 | while i × i ≤ n | √n | O(√n) |
 
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q9.
+
 ## Little-o and little-omega
 
 - f = **O**(g): f grows no faster than g (like ≤).
@@ -82,6 +86,8 @@ Time O(n²), extra space O(1). Recursion uses stack space: a depth of n means O(
 - f = **ω**(g): strictly faster (like >).
 
 **Worked example.** log(n!) = Θ(n log n). 2ⁿ⁺¹ = O(2ⁿ), but 2²ⁿ is not O(2ⁿ).
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q52; [September 2022](../../previous-papers/sessions/september-2022.md) Q52; [June 2023](../../previous-papers/sessions/june-2023.md) Q12, Q86; [December 2023](../../previous-papers/sessions/december-2023.md) Q27; [June 2026](../../previous-papers/sessions/june-2026.md) Q104.
 
 ## Solving recurrences three ways
 
@@ -103,6 +109,8 @@ Time O(n²), extra space O(1). Recursion uses stack space: a depth of n means O(
 
 **Worked example.** T(n) = 2T(√n) + log n. Put n = 2ᵐ: S(m) = 2S(m/2) + m = Θ(m log m). So T(n) = Θ(log n × log log n).
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q21; [December 2019](../../previous-papers/sessions/december-2019.md) Q39; [September 2022](../../previous-papers/sessions/september-2022.md) Q53; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q26; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q30, Q86; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q88.
+
 ## Amortised analysis
 
 A list doubles its space when full. Most insertions cost 1, but some cost n for copying. For n insertions the copying costs 1 + 2 + 4 + … &lt; 2n, so the total is below 3n and the **average is O(1)**. Methods: **aggregate**, **accounting** (save a little each time) and **potential**.
@@ -121,7 +129,7 @@ T(n) = 2T(n/2) + n/log n. Each level costs n/log(n/2ⁱ). The sum over the level
 
 **Worked example.** T(m) = T(3m/4) + 1: a = 1, so m⁰ = 1, k = 0: **Θ(log m)**.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q31; [July 2018](../../previous-papers/july-2018-paper-2.md) Q21.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q31; [July 2018](../../previous-papers/july-2018-paper-2.md) Q21; [December 2024](../../previous-papers/sessions/december-2024.md) Q72; [June 2025](../../previous-papers/sessions/june-2025.md) Q82.
 
 ## Largest input in a given time
 
@@ -139,7 +147,7 @@ T(n) = 2T(n/2) + n/log n. Each level costs n/log(n/2ⁱ). The sum over the level
 
 **From quick to slow:** binary search, heap sort, adding two n × n matrices, Hanoi.
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q60; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q91; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q128; June 2023 Q56 (from an unofficial copy).
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q25; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q91; [June 2026](../../previous-papers/sessions/june-2026.md) Q60.
 
 ## Previous-year questions on this lesson
 

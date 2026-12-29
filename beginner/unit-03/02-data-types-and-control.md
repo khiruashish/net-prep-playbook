@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Data objects, variables and constants; Scalar types and how they are stored; Composite types; Type equivalence, conversion and coercion; Scope: static and dynamic, worked; Parameter passing, worked; Strong, weak, static and dynamic typing; Implicit conversion order.
 
-**Exam weight:** 4 questions in 4 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 5 questions in 4 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -58,6 +58,8 @@ A **data object** is a place that holds a value while the program runs. A **vari
 | Enumeration | Small whole numbers: {Mon, Tue} as 0, 1 |
 | Subrange | A part of another type: 1..100 |
 | Pointer | An address |
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q10.
 
 ## Composite types
 
@@ -133,7 +135,7 @@ char, short → int → unsigned int → long → unsigned long → float → do
 | char, unsigned char | %c |
 | address | %p |
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q65; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q79, Q81.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q65; [June 2026](../../previous-papers/sessions/june-2026.md) Q79, Q81.
 
 ## Previous-year questions on this lesson
 

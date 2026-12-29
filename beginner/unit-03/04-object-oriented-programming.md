@@ -67,6 +67,8 @@ flowchart BT
 
 Read the arrow as "is a kind of". ElectricCar gets everything from Car and Vehicle and adds a battery. Inheritance saves repeated code, but too many levels make it hard to follow.
 
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q46.
+
 ## Abstract classes and interfaces
 
 "Shape" has an area, but you cannot work it out until you know which shape. So Shape is **abstract**: it names area() and leaves the body to Circle and Square. You cannot make a plain Shape object.
@@ -82,6 +84,8 @@ An **interface** (Java) is only a list of promised actions. A class may follow m
 | Chosen by | Types of the arguments | Real object |
 
 **Worked example.** A list holds a Circle and a Square, both seen as Shape. Calling area() on each runs the right version. The loop never needs to ask "what are you?".
+
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q57.
 
 ## Association, aggregation and composition
 
@@ -104,7 +108,7 @@ int[] q = p;        // same array
 q[1] = 9;           // p[1] is now 9 too
 ```
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q3, Q6; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q37, Q38, Q40.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q37, Q38, Q40; [July 2018](../../previous-papers/july-2018-paper-2.md) Q3, Q6.
 
 ## == and equals() in Java
 
@@ -116,7 +120,7 @@ a == b          // false: two objects
 a.equals(b)     // true: same letters
 ```
 
-**Asked in:** June 2019 Q30 (from an unofficial copy).
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q23.
 
 ## Previous-year questions on this lesson
 

@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/09-data-communication-networks.md)
 
-This unit has 8 lessons and 90 detailed sub-topics.
+This unit has 8 lessons and 95 detailed sub-topics.
 
 ## [1. Data communication](unit-09/01-data-communication.md)
 
@@ -20,6 +20,7 @@ Sending bits: signals, bandwidth, Nyquist and Shannon, modulation, multiplexing,
 - Frequency and period
 - RZ coding and choosing a line code
 - TDM speed, and baud in Manchester code
+- How much bandwidth does a website need?
 
 ## [2. Networks and topologies](unit-09/02-networks-and-topologies.md)
 
@@ -87,6 +88,8 @@ The rules and addresses: IPv4, IPv6, subnetting, TCP, UDP, DNS, HTTP, email
 - SMTP reply codes, and a DNS question in order
 - Longest prefix match
 - DHCP, mail access, sockets and names
+- How much of IPv4 has each class?
+- When a TCP partner disappears
 
 ## [6. Network security](unit-09/06-network-security.md)
 
@@ -105,6 +108,7 @@ Keeping messages private: attacks, encryption, RSA, digital signatures, firewall
 - Challenge and response
 - Speed of the two kinds of keys; IP spoofing
 - Inside one DES round; key lengths; cipher kinds
+- The five modes of a block cipher
 
 ## [7. Mobile technology](unit-09/07-mobile-technology.md)
 
@@ -133,3 +137,4 @@ Renting computers over the internet (SaaS, PaaS, IaaS), and everyday objects tha
 - IoT: layers, devices and protocols
 - What makes virtual servers possible?
 - Service agreement and virtual machines, in order
+- Cloud product names, and serverless

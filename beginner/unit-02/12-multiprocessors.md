@@ -42,6 +42,8 @@ A **multiprocessor** is one computer with several processors sharing the work, l
 
 </details>
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q20; [June 2023](../../previous-papers/sessions/june-2023.md) Q62; [June 2026](../../previous-papers/sessions/june-2026.md) Q73.
+
 ## Characteristics of multiprocessors
 
 Sharing work gives speed, and if one processor fails the others can go on. Work is shared in two ways: many separate jobs, or one job cut into parts.
@@ -53,6 +55,8 @@ Sharing work gives speed, and if one processor fails the others can go on. Work 
 | Grows to | Tens of processors | Thousands |
 
 **UMA:** every processor reaches all memory equally fast. **NUMA:** its own part is nearer.
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q44; [September 2022](../../previous-papers/sessions/september-2022.md) Q80; [December 2023](../../previous-papers/sessions/december-2023.md) Q51.
 
 ## Interconnection structures compared
 
@@ -66,9 +70,13 @@ Sharing work gives speed, and if one processor fails the others can go on. Work 
 
 **Worked example.** Omega network for 8: 3 stages × 4 switches = 12 small 2 × 2 switches. A crossbar needs 64 crosspoints.
 
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q4.
+
 ## Interprocessor arbitration
 
 Only one may use the shared bus. **Static** priority is fixed, such as a daisy chain. **Dynamic** priority changes: **time slice** (equal turns), **rotating** (the last user goes to the end), **LRU** (the one that waited longest since its last use), **FIFO** (order of asking).
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q17.
 
 ## Communication and synchronisation
 
@@ -98,6 +106,8 @@ When P1 writes, its copy becomes Modified and P2's becomes Invalid. When P2 read
 
 **Directory-based** schemes keep a list of who has each block. They suit large machines with no shared bus to watch.
 
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q88.
+
 ## Multicore processors and false sharing
 
 A **multicore** chip has several full processors that usually have their own L1 and L2 caches and share an L3. More cores help only if the program is split into threads.
@@ -120,7 +130,7 @@ Time = serial part + parallel part ÷ n.
 
 **Worked example.** Serial 300 cycles, parallel 900 cycles, 9 processors: 300 + 100 = **400**. Speed-up = 1200/400 = 3.
 
-**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q88.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q84.
 
 ## Previous-year questions on this lesson
 

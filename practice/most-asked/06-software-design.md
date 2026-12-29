@@ -172,4 +172,4 @@ Both are true. The reason for A is that the view and the model are separate part
 
 ---
 
-[Next set: Testing](06-testing.md)
+[Next set: Counting and induction](01-counting-and-induction.md)

@@ -38,6 +38,8 @@ A **data structure** is a way of arranging data so that it is easy to use.
 
 </details>
 
+**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q113.
+
 ## Arrays and address calculation, worked
 
 **1-D:** address of a[i] = base + (i − lower bound) × size.
@@ -52,6 +54,8 @@ A **data structure** is a way of arranging data so that it is easy to use.
 | Column-major | base + (j × r + i) × size |
 
 **Worked example.** 4 × 5 array, base 1000, size 4: a[2][3] row-major = 1000 + 13 × 4 = 1052. Column-major = 1000 + 14 × 4 = 1056.
+
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q45.
 
 ## Sparse matrix
 
@@ -84,6 +88,8 @@ A matrix that is mostly zeros wastes space. Store only the non-zero items as **t
 
 **Worked example.** How many output orders can a stack give for 1, 2, 3 pushed in order? The Catalan number 5. The impossible one is 3, 1, 2.
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q24; [November 2021](../../previous-papers/sessions/november-2021.md) Q41, Q85; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q57; [December 2023](../../previous-papers/sessions/december-2023.md) Q4; [June 2025](../../previous-papers/sessions/june-2025.md) Q22.
+
 ## Queues, circular queues and deques
 
 In a simple array queue, freed places at the front are wasted. A **circular queue** wraps round with (rear + 1) mod n.
@@ -91,6 +97,8 @@ In a simple array queue, freed places at the front are wasted. A **circular queu
 **Worked example.** Size 5, front = 3, rear = 1, where rear is the next free place: items = (1 − 3 + 5) mod 5 = 3.
 
 **Two stacks make a queue:** push into S1. To remove, if S2 is empty, move everything from S1 to S2 (this reverses the order), then pop S2. **Uses:** printers, CPU scheduling, BFS.
+
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q42; [June 2023](../../previous-papers/sessions/june-2023.md) Q18; [December 2024](../../previous-papers/sessions/december-2024.md) Q33; [June 2025](../../previous-papers/sessions/june-2025.md) Q49.
 
 ## Linked lists: insert and delete
 
@@ -111,6 +119,8 @@ The order matters: if you change P.next first, the rest of the list is lost.
 
 **Reverse a list** with three pointers: previous, current, next. **Find a loop** with one slow and one fast pointer: they meet if there is a loop (**Floyd**).
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q29.
+
 ## Priority queues
 
 The most important item leaves first, like an emergency ward.
@@ -121,13 +131,15 @@ The most important item leaves first, like an emergency ward.
 | Sorted array | O(n) | O(1) |
 | Heap | O(log n) | O(log n) |
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q37.
+
 ## Restricted deques and pushing through a stack and queue
 
 **Deque:** add and remove at both ends. **Input-restricted:** add at one end only, remove at both. **Output-restricted:** add at both, remove at one.
 
 **Worked example.** Queue holds a, b, c (a in front). Move all to a stack and back to the queue: c, b, a. A stack **reverses**; a queue does not.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q22; December 2024 Q5 (from an unofficial copy).
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q22.
 
 ## XOR linked list
 
@@ -139,7 +151,7 @@ It saves space, but you must know where you came from.
 
 **Prefix evaluation:** read from **right to left**; push numbers; at an operator take two, the **first** popped is the left one. Example: − × 5 4 / 12 3: 12/3 = 4, 5 × 4 = 20, 20 − 4 = **16**.
 
-**Asked in:** June 2023 Q48, Q55 (from an unofficial copy); [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q58.
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q89; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q58.
 
 ## Previous-year questions on this lesson
 

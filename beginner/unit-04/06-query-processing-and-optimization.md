@@ -4,9 +4,9 @@
 
 *How the database finds the fastest way to answer*
 
-**In this lesson:** the basics; Steps of query processing; Heuristic optimisation, worked; Cost of selections and joins; External sorting; Indexes: dense, sparse and multilevel; Clustered and unclustered index cost; How many pointers fit in one index block?.
+**In this lesson:** the basics; Steps of query processing; Heuristic optimisation, worked; Cost of selections and joins; External sorting; Indexes: dense, sparse and multilevel; Clustered and unclustered index cost; How many pointers fit in one index block?; Hash files that can grow.
 
-**Exam weight:** 7 questions in 6 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 8 questions in 6 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -54,6 +54,8 @@ flowchart LR
 
 The optimiser uses facts from the catalogue: number of rows, number of blocks, number of different values, and which indexes exist.
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q20.
+
 ## Heuristic optimisation, worked
 
 Question: names of students in CS who take course C1.
@@ -89,6 +91,8 @@ A file larger than memory is sorted in parts. **Pass 0:** fill memory, sort, wri
 
 **Hash index:** instant for "equals", useless for "between". **B+ tree:** good for both.
 
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q50.
+
 ## Clustered and unclustered index cost
 
 In a **clustered** index the rows lie in the same order as the index, so a range reads few blocks. In an **unclustered** one each row may lie in another block.
@@ -97,7 +101,7 @@ In a **clustered** index the rows lie in the same order as the index, so a range
 
 **Index facts:** it is separate from the data file, can be made and dropped at any time, can enforce a unique key, speeds up reading and slows down writing.
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q77; June 2023 Q16 (from an unofficial copy).
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q14; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q77.
 
 ## How many pointers fit in one index block?
 
@@ -109,7 +113,19 @@ In a **clustered** index the rows lie in the same order as the index, so a range
 
 **Binary search** in a sorted file of B blocks: log₂ B block reads.
 
-**Asked in:** [November 2021](../../previous-papers/questions-by-lesson.md) Q48, Q63, Q66; [December 2019](../../previous-papers/questions-by-lesson.md) Q38; [December 2018](../../previous-papers/questions-by-lesson.md) Q85.
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q85; [December 2019](../../previous-papers/sessions/december-2019.md) Q38; [November 2021](../../previous-papers/sessions/november-2021.md) Q48, Q63, Q66.
+
+## Hash files that can grow
+
+Plain hashing uses a fixed number of buckets. When the file grows, chains of overflow blocks make it slow.
+
+**Extendible hashing:** a **directory** uses the first (or last) few bits of the hash value. The number of bits is the **global depth**. When a bucket is full, only that bucket is split; sometimes the directory doubles.
+
+**Worked example.** Global depth 2: the directory has 2² = 4 entries: 00, 01, 10, 11. If a full bucket needs a third bit, it grows to 8 entries.
+
+**Linear hashing** needs no directory: it splits the buckets one after another, in a fixed order.
+
+**Hashing or B+ tree?** Hashing is good for "key = 25". Only a tree helps with "key between 20 and 30".
 
 ---
 

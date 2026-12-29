@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/06-software-engineering.md)
 
-This unit has 7 lessons and 62 detailed sub-topics.
+This unit has 7 lessons and 66 detailed sub-topics.
 
 ## [1. Software process models](unit-06/01-software-process-models.md)
 
@@ -31,6 +31,7 @@ Writing down what the user needs: functional, non-functional, use cases, data-fl
 - The SRS document and its review
 - Ethnography
 - Jackson's three kinds of statements; good SRS words
+- The five checks on requirements
 
 ## [3. Software design](unit-06/03-software-design.md)
 
@@ -47,6 +48,7 @@ Planning before coding: architecture, coupling, cohesion, object-oriented design
 - More design patterns
 - UML packages and components
 - Web design layers and object-oriented steps
+- Rules of good coding
 
 ## [4. Software quality](unit-06/04-software-quality.md)
 
@@ -74,6 +76,7 @@ How big, how long, how much: LOC, function points, COCOMO, risk, project timelin
 - Earned value
 - Cost and team-size questions, worked
 - COCOMO with a schedule limit, worked
+- Size-oriented metrics
 
 ## [6. Testing](unit-06/06-testing.md)
 
@@ -100,3 +103,4 @@ Tracking every change: versions, change control, audits, maintenance
 - Re-engineering and reverse engineering
 - Version, release and variant
 - Software maturity index
+- What "open source" means

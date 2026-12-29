@@ -50,6 +50,8 @@ Partial-order.
 
 </details>
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q93.
+
 ## Parts of a planning system
 
 Choose a rule → apply it → notice a solution → notice a dead end → repair an almost right plan. The hard part is that goals affect each other.
@@ -66,6 +68,8 @@ Choose a rule → apply it → notice a solution → notice a dead end → repai
 | Unstack(x, y) | On(x, y), Clear(x), HandEmpty | Holding(x), Clear(y) | On(x, y), HandEmpty, Clear(x) |
 
 **Worked example.** Start: B on A, A on the table. Goal: A on B. Plan: Unstack(B, A), PutDown(B), PickUp(A), Stack(A, B): 4 steps.
+
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q81.
 
 ## Goal stack planning
 
@@ -126,7 +130,7 @@ flowchart LR
 
 **A classical problem has:** initial state, actions, goal.
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q119; [December 2024](../../previous-papers/questions-by-lesson.md) Q73; [June 2025](../../previous-papers/questions-by-lesson.md) Q81.
+**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q73; [June 2025](../../previous-papers/sessions/june-2025.md) Q81; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q119.
 
 ## Previous-year questions on this lesson
 

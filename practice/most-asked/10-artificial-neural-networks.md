@@ -156,4 +156,4 @@ Both are true for plain backpropagation. The reason for A is that big steps jump
 
 ---
 
-[Next set: Lexical and syntax analysis](08-lexical-and-syntax-analysis.md)
+[Next set: Normalisation](04-normalisation.md)

@@ -43,6 +43,8 @@ It uses only whole-number addition, so it is faster and has no rounding error bu
 
 </details>
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q41; [June 2019](../../previous-papers/sessions/june-2019.md) Q27.
+
 ## Display devices and monitors
 
 - **CRT:** an electron beam hits a phosphor-coated screen. The glow fades, so the picture is redrawn (**refreshed**) many times a second.
@@ -53,9 +55,13 @@ It uses only whole-number addition, so it is faster and has no rounding error bu
 
 **Worked example.** A 640 × 480 screen refreshed 60 times a second: 640 × 480 × 60 = 18,432,000 pixels per second. Each pixel gets about 54 ns, ignoring the time for the beam to return.
 
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q87.
+
 ## Input devices
 
 Keyboard, mouse, trackball, joystick, touch panel, **light pen** (senses the glow on a CRT), **digitiser tablet** (traces drawings) and scanner. Graphics software groups them by what they give: **locator** (a position), **stroke** (many positions), **valuator** (a number), **choice**, **pick** (an object) and **string**.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q68.
 
 ## DDA and Bresenham, step by step
 
@@ -74,6 +80,8 @@ Line from (0, 0) to (5, 3). Δx = 5, Δy = 3.
 | 4 | 5 | (5, 3) |
 
 Both choose the same dots, but Bresenham used only whole numbers.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q43; [November 2021](../../previous-papers/sessions/november-2021.md) Q7.
 
 ## Midpoint circle, step by step
 
@@ -96,6 +104,8 @@ Mirror each dot 8 ways: (2, 5) also gives (5, 2), (−2, 5) and so on. The **mid
 
 **Boundary fill** starts inside and spreads until it meets the border colour. **Flood fill** replaces the old inside colour, so the border may have many colours. Both spread to **4** neighbours (up, down, left, right) or **8** (with diagonals). An 8-connected fill can leak through a thin diagonal border.
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q70.
+
 ## Refresh rate, aspect ratio and memory
 
 **Worked example.** 800 × 600 pixels with 100 ns for each pixel. One picture: 480,000 × 100 ns = 48 ms, so about **20.8** pictures a second.
@@ -106,7 +116,7 @@ Mirror each dot 8 ways: (2, 5) also gives (5, 2), (−2, 5) and so on. The **mid
 
 **Layers of an LCD:** polarising film, glass, transparent conductor, liquid crystal, and the same again. The crystal turns the light; the film lets only one direction through.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q8; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q13, Q15.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q13, Q15; [July 2018](../../previous-papers/july-2018-paper-2.md) Q8.
 
 ## Side effects of scan conversion
 
@@ -117,7 +127,7 @@ Mirror each dot 8 ways: (2, 5) also gives (5, 2), (−2, 5) and so on. The **mid
 
 **Anti-aliasing:** **supersampling** (work at a higher resolution, then average) and **area sampling** (brightness = part of the pixel covered).
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q17.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q17; [December 2024](../../previous-papers/sessions/december-2024.md) Q51.
 
 ## Segments and GKS
 
@@ -131,7 +141,7 @@ A **segment** is a named group of drawing commands. You can move, turn, resize, 
 
 **Aspect ratio** = pixel columns ÷ scan lines, such as 1920/1080 = 16:9. **Bitmap:** 1 bit for each pixel (black and white). **Pixmap:** several bits for each pixel. **Depth:** bits for each pixel.
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q83; June 2019 Q81 (from an unofficial copy).
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q19; [June 2026](../../previous-papers/sessions/june-2026.md) Q83.
 
 ## Colour and screen words
 
@@ -141,7 +151,7 @@ A **segment** is a named group of drawing commands. You can move, turn, resize, 
 
 **Worked example.** A 12-megapixel picture with 24-bit colour needs 12 × 3 = 36 MB; black and white at 1 bit needs 1.5 MB.
 
-**Asked in:** [December 2023](../../previous-papers/questions-by-lesson.md) Q12; [December 2024](../../previous-papers/questions-by-lesson.md) Q51, Q80; [November 2021](../../previous-papers/questions-by-lesson.md) Q6.
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q6; [December 2023](../../previous-papers/sessions/december-2023.md) Q12; [December 2024](../../previous-papers/sessions/december-2024.md) Q51, Q80.
 
 ## Previous-year questions on this lesson
 

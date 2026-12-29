@@ -52,6 +52,8 @@ Here A ∪ A′ is not everything: 0.7 OR 0.3 is 0.7, not 1. The "in or out" law
 
 </details>
 
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q39.
+
 ## Membership functions, worked
 
 **Triangle (a, b, c):** 0 at a, rises to 1 at b, falls to 0 at c.
@@ -73,6 +75,8 @@ A(x) = 0.6, B(x) = 0.3.
 | Cardinality of {0.2, 0.7, 1} | Sum | 1.9 |
 
 An AND rule is a **t-norm** (min, product). An OR rule is a **t-conorm** (max, algebraic sum).
+
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q60.
 
 ## Linguistic variables and hedges
 
@@ -101,6 +105,8 @@ R links people to skills, S links skills to jobs.
 
 A fuzzy relation can be reflexive (diagonal all 1), symmetric and max-min transitive. All three make a **fuzzy equivalence (similarity)** relation.
 
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q74.
+
 ## Fuzzy control: a fan, worked
 
 Temperature 28. "Warm" = 0.4 and "hot" = triangle (25, 35, 45) gives 0.3.
@@ -128,6 +134,8 @@ flowchart LR
 
 **Worked example.** Outputs 10, 20, 30 with memberships 0.2, 0.8, 0.5. Centroid = (2 + 16 + 15)/1.5 = **22**. Max-membership = 20.
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q96.
+
 ## Composition with larger relations, worked
 
 R (2 × 2) has rows (0.6, 0.3) and (0.2, 0.9). S (2 × 3) has rows (1, 0.5, 0.3) and (0.8, 0.4, 0.7).
@@ -153,7 +161,7 @@ A t-norm (AND) and a t-conorm (OR, also called s-norm) form a **dual pair** if D
 
 **Parts of a fuzzy system:** fuzzifier, rule base, inference engine, defuzzifier.
 
-**Asked in:** June 2019 Q11, Q13, Q50 (from an unofficial copy); June 2023 Q8 (from an unofficial copy).
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q94, Q95; [June 2023](../../previous-papers/sessions/june-2023.md) Q28.
 
 ## Crossover point, λ-cuts and more pairs
 
@@ -171,7 +179,7 @@ A t-norm (AND) and a t-conorm (OR, also called s-norm) form a **dual pair** if D
 
 **Rule models:** Mamdani (the answer is a fuzzy set), Takagi-Sugeno-Kang (a formula), Kosko's standard additive model. The last two are called **additive** rule models, because they add up the results of the rules.
 
-**Asked in:** [December 2023](../../previous-papers/questions-by-lesson.md) Q38; [June 2025](../../previous-papers/questions-by-lesson.md) Q60, Q74; [December 2019](../../previous-papers/questions-by-lesson.md) Q61, Q62.
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q61, Q62; [December 2023](../../previous-papers/sessions/december-2023.md) Q38; [June 2025](../../previous-papers/sessions/june-2025.md) Q60, Q74.
 
 ## Previous-year questions on this lesson
 

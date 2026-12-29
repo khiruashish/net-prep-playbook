@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Basic blocks and flow graph, worked; Local optimisation, worked; Loop optimisation; Peephole optimisation; Global data-flow analysis; Register allocation, worked; Instruction scheduling; Kinds of peephole optimisation; Trees and optimisation, short facts.
 
-**Exam weight:** 9 questions in 5 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 10 questions in 6 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -68,6 +68,8 @@ The arrow from B2 to itself is the loop.
 
 **Dominator:** d dominates n if every way to n passes d. A **natural loop** comes from a back edge n → d where d dominates n.
 
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q39; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q59; [June 2025](../../previous-papers/sessions/june-2025.md) Q91, Q93, Q94, Q95.
+
 ## Local optimisation, worked
 
 | Before | After | Name |
@@ -79,6 +81,8 @@ The arrow from B2 to itself is the loop.
 | t = 5, never used | removed | Dead code |
 
 Common subexpressions are safe only if b, c and a were not changed in between.
+
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q92.
 
 ## Loop optimisation
 
@@ -145,13 +149,13 @@ In the order often listed in books:
 
 **Machine-independent** optimisation works on intermediate code (common subexpressions, loops). **Machine-dependent** works on registers and special instructions.
 
-**Asked in:** December 2024 Q15 (from an unofficial copy).
+**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q31.
 
 ## Trees and optimisation, short facts
 
 A **syntax tree** helps with type checking, optimisation and code generation. **Constant folding** works out fixed sums while compiling. The **order of phases** is lexical, syntax, semantic, intermediate code, optimisation, code generation.
 
-**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q117; June 2019 Q12 (from an unofficial copy).
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q73; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q51.
 
 ---
 

@@ -53,6 +53,8 @@ Level 3, Defined.
 
 **ISO 9126 (six):** functionality, reliability, usability, efficiency, maintainability, portability.
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q83; [June 2025](../../previous-papers/sessions/june-2025.md) Q10, Q25.
+
 ## Quality control, assurance and cost of quality
 
 | | Assurance (QA) | Control (QC) |
@@ -62,6 +64,8 @@ Level 3, Defined.
 | Example | Coding standards, training | Testing, inspection |
 
 **Cost of quality:** **prevention** (training), **appraisal** (testing), **internal failure** (fixing before delivery), **external failure** (complaints, lost trust). A fault found after delivery costs many times more than one found in the needs stage.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q51.
 
 ## Reviews and defect removal
 
@@ -84,6 +88,8 @@ A **formal technical review** has 3 to 5 people, lasts under 2 hours, needs prep
 
 **Worked example.** 60 parts are to be reused, but 30% will have to be built new: 18 parts × 100 lines × ₹1,000 per line = ₹18,00,000. If the chance is 80%, exposure = **₹14,40,000**.
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q56; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q22.
+
 ## RMMM with an example
 
 Risk: key staff may leave (70%).
@@ -94,6 +100,8 @@ Risk: key staff may leave (70%).
 
 **Reactive** strategy waits for trouble. **Proactive** strategy plans for it.
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q59.
+
 ## Software reliability
 
 Hardware wears out, giving a **bathtub curve**: many early failures, few in the middle, many at the end. Software does not wear out, but each change can add new faults.
@@ -101,6 +109,8 @@ Hardware wears out, giving a **bathtub curve**: many early failures, few in the 
 **Worked example.** Failure rate λ = 0.01 per hour. MTTF = 1/λ = 100 hours. The chance of running 10 hours without failure is e^(−0.1) ≈ **0.905**.
 
 **Reliability** is no failure for a time. **Availability** is being up when needed. **Safety** is that a failure harms nobody.
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q49.
 
 ## CMM levels and availability, worked
 
@@ -116,7 +126,7 @@ Hardware wears out, giving a **bathtub curve**: many early failures, few in the 
 
 **Risks by kind:** business risks include building something nobody wants (market), something that does not fit the plan (**strategic**), losing support (management) or money (budget). Lack of people is a **staffing** (project) risk.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q14, Q15; December 2024 Q11 (from an unofficial copy); [December 2016](../../previous-papers/december-2016-paper-2.md) Q42.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q42; [July 2018](../../previous-papers/july-2018-paper-2.md) Q14, Q15; [November 2020](../../previous-papers/sessions/november-2020.md) Q68; [November 2021](../../previous-papers/sessions/november-2021.md) Q18; [December 2024](../../previous-papers/sessions/december-2024.md) Q87.
 
 ## Static and dynamic metrics; reliability from failures
 
@@ -126,7 +136,7 @@ Hardware wears out, giving a **bathtub curve**: many early failures, few in the 
 
 **Security risk = chance × loss.** Common web risks: injection, broken login, wrong settings, scripts put in by others (XSS).
 
-**Asked in:** June 2023 Q3, Q49 (from an unofficial copy); June 2019 Q54 (from an unofficial copy).
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q30, Q43; [June 2023](../../previous-papers/sessions/june-2023.md) Q71, Q72.
 
 ## Naming risks; when must it be repaired?
 
@@ -142,7 +152,7 @@ Hardware wears out, giving a **bathtub curve**: many early failures, few in the 
 
 **Quality control:** checks the **product** (reviews, tests). **Quality assurance:** checks and reports on the **process**.
 
-**Asked in:** [December 2024](../../previous-papers/questions-by-lesson.md) Q8; [November 2021](../../previous-papers/questions-by-lesson.md) Q15; [November 2020](../../previous-papers/questions-by-lesson.md) Q85.
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q85; [November 2021](../../previous-papers/sessions/november-2021.md) Q15; [December 2024](../../previous-papers/sessions/december-2024.md) Q8.
 
 ## Previous-year questions on this lesson
 

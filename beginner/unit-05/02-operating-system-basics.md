@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; What the operating system does for you; System calls, step by step; Structures compared; Policy and mechanism; System boot; Memory-mapped I/O and protection; Real-time operating systems; Passing values to a system call, and layers.
 
-**Exam weight:** 13 questions in 10 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 12 questions in 9 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -41,11 +41,15 @@ Hard real-time.
 
 </details>
 
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q16.
+
 ## What the operating system does for you
 
 **For users:** runs programs, input and output, files, communication, finding errors. **For the system:** sharing resources, accounting, protection.
 
 You reach it through a **command line**, a **graphical screen** or, for programs, **system calls**.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q42; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q57; [June 2026](../../previous-papers/sessions/june-2026.md) Q98.
 
 ## System calls, step by step
 
@@ -65,6 +69,8 @@ sequenceDiagram
 | Information | getpid, time |
 | Communication | pipe, socket |
 | Protection | chmod |
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q86.
 
 ## Structures compared
 
@@ -90,6 +96,8 @@ sequenceDiagram
 
 Dual-mode, a **timer** that stops endless loops, and memory limits protect the system from then on.
 
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q80.
+
 ## Memory-mapped I/O and protection
 
 With special I/O instructions, the OS makes them **privileged**. With memory-mapped I/O there is no special instruction, so the OS keeps the device addresses **out of the user's address space**, and the memory hardware enforces it.
@@ -100,7 +108,7 @@ With special I/O instructions, the OS makes them **privileged**. With memory-map
 | OS/2 | One | Many |
 | XENIX, UNIX, Linux | Many | Many |
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q54; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q66.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q66; [July 2018](../../previous-papers/july-2018-paper-2.md) Q54.
 
 ## Real-time operating systems
 
@@ -110,7 +118,7 @@ An **RTOS** must answer within a fixed time. It has several tasks with **priorit
 
 **Library call or system call?** strlen works in user mode only. read enters the kernel. printf is a library function that calls write inside.
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q84, Q86; June 2023 Q6, Q90 (from an unofficial copy).
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q9; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q84, Q86.
 
 ## Passing values to a system call, and layers
 
@@ -120,7 +128,7 @@ An **RTOS** must answer within a fixed time. It has several tasks with **priorit
 
 **Microkernel:** keeps only messages, basic scheduling and memory in the kernel. It lets **client** programs talk to **services** that run as ordinary programs.
 
-**Asked in:** [December 2019](../../previous-papers/questions-by-lesson.md) Q31; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q18, Q80.
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q31; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q18, Q80.
 
 ## Previous-year questions on this lesson
 

@@ -154,4 +154,4 @@ Options:
 
 ---
 
-[Next set: Memory hierarchy](02-memory-hierarchy.md)
+[Next set: Problem solving and search](10-problem-solving-and-search.md)

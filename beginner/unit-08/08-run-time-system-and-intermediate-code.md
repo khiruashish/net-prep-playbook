@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Storage organisation; Activation tree and activation records; Parameter passing mechanisms; Symbol table; Heap management and garbage collection; Translating assignments and arrays; Translating conditions, loops and calls; Quadruples, triples and DAG, worked.
 
-**Exam weight:** 10 questions in 5 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 11 questions in 6 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -47,6 +47,8 @@ The heap.
 
 </details>
 
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q30, Q54.
+
 ## Storage organisation
 
 ```text
@@ -80,6 +82,8 @@ An **activation tree** shows who called whom. At any moment the stack holds the 
 
 **Display:** an array of pointers, one for each nesting level. It is quicker than following access links.
 
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q67; [December 2024](../../previous-papers/sessions/december-2024.md) Q36; [June 2026](../../previous-papers/sessions/june-2026.md) Q99.
+
 ## Parameter passing mechanisms
 
 | Way | Sends | Changes seen by the caller |
@@ -100,6 +104,8 @@ It stores each name with its type, scope, address and size.
 | Hash table | O(1) average | O(1) average |
 
 For nested blocks, keep a stack of tables: look in the innermost first.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q71; [November 2020](../../previous-papers/sessions/november-2020.md) Q41; [December 2023](../../previous-papers/sessions/december-2023.md) Q23.
 
 ## Heap management and garbage collection
 
@@ -147,6 +153,8 @@ a = b \* −c + b \* −c
 | 5 | (=, t5, , a) | (=, a, (4)) |
 
 A **DAG** notices that b \* −c is repeated and keeps one copy: only minus, \*, + remain.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q72; [November 2020](../../previous-papers/sessions/november-2020.md) Q30; [December 2024](../../previous-papers/sessions/december-2024.md) Q43.
 
 ---
 

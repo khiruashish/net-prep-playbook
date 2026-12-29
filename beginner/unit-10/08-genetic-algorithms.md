@@ -49,6 +49,8 @@ Also two-point and uniform.
 
 </details>
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q97; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q63.
+
 ## The GA cycle
 
 ```mermaid
@@ -68,6 +70,8 @@ flowchart TD
 | Tree | (+ x (\* 2 y)) | Programs |
 
 **Worked example.** To cover 0 to 10 with steps of 0.01 you need 1001 values, so 10 bits (1024).
+
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q59; [December 2023](../../previous-papers/sessions/december-2023.md) Q83.
 
 ## One full generation, worked
 
@@ -92,6 +96,8 @@ Cross 0110∣1 with 1100∣0: 01100 (12) and 11001 (25). Cross 11∣000 with 10�
 - **Inversion:** turn a part round.
 
 **Selection:** roulette wheel, rank, tournament, **stochastic universal sampling**, steady state, elitism.
+
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q41.
 
 ## Fitness functions and limits
 
@@ -132,7 +138,7 @@ Timetables, routes (travelling salesman), aircraft parts, choosing features, tra
 
 **Order of a schema:** the number of fixed places. Example: 1∗∗0∗1 has order 3 and length 5.
 
-**Asked in:** [June 2025](../../previous-papers/questions-by-lesson.md) Q16, Q40, Q47; [December 2019](../../previous-papers/questions-by-lesson.md) Q64, Q65; [December 2023](../../previous-papers/questions-by-lesson.md) Q39.
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q64, Q65; [December 2023](../../previous-papers/sessions/december-2023.md) Q39; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q26; [June 2025](../../previous-papers/sessions/june-2025.md) Q16, Q40, Q47.
 
 ---
 

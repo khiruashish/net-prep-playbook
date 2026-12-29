@@ -42,6 +42,8 @@ Yes. That is decidable.
 
 </details>
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q38; [June 2019](../../previous-papers/sessions/june-2019.md) Q79.
+
 ## The halting problem as a story
 
 Suppose a perfect checker H tells for any program whether it stops. Write a program D that takes a program P, asks H about P running on itself, and does the **opposite**. Now run D on D. If H says "stops", D runs for ever. If H says "runs for ever", D stops. H is wrong either way. So H cannot exist.
@@ -65,6 +67,8 @@ Order 3, 2, 3, 1: top = bba ab bba a = bbaabbbaa. Bottom = bb aa bb baa = bbaabb
 
 One solution is easy to check, but no method can always tell whether a solution exists. With an alphabet of a single letter it is decidable.
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q52; [September 2022](../../previous-papers/sessions/september-2022.md) Q65.
+
 ## What is decidable? A table
 
 | Question | Regular | CFL | CSL | RE |
@@ -77,6 +81,8 @@ One solution is easy to check, but no method can always tell whether a solution 
 | Is the grammar ambiguous? | Yes | No | No | No |
 
 "No" means undecidable.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q37; [June 2019](../../previous-papers/sessions/june-2019.md) Q77; [December 2019](../../previous-papers/sessions/december-2019.md) Q51; [November 2020](../../previous-papers/sessions/november-2020.md) Q55, Q87; [September 2022](../../previous-papers/sessions/september-2022.md) Q66; [June 2023](../../previous-papers/sessions/june-2023.md) Q66.
 
 ## Measuring complexity: tractable and intractable
 

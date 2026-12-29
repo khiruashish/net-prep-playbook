@@ -4,9 +4,9 @@
 
 *A big store for analysis, and finding patterns: OLAP, association rules, classification, clustering*
 
-**In this lesson:** the basics; OLTP and OLAP compared; Data cube and concept hierarchy; Steps of data mining (KDD); Association rules with Apriori, worked; Classification methods; Clustering, worked with k-means; Regression, hidden Markov models and sequences; Summarisation, dependency, link and social network analysis; Choosing the right mining task; Fuzzy c-means, PCA and overfitting; Data scrubbing, and rules from a decision tree.
+**In this lesson:** the basics; OLTP and OLAP compared; Data cube and concept hierarchy; Steps of data mining (KDD); Association rules with Apriori, worked; Classification methods; Clustering, worked with k-means; Regression, hidden Markov models and sequences; Summarisation, dependency, link and social network analysis; Choosing the right mining task; Fuzzy c-means, PCA and overfitting; Data scrubbing, and rules from a decision tree; Underfitting and overfitting.
 
-**Exam weight:** 18 questions in 13 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 17 questions in 13 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -40,6 +40,8 @@ Drill-down.
 
 </details>
 
+**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q54; [June 2025](../../previous-papers/sessions/june-2025.md) Q42.
+
 ## OLTP and OLAP compared
 
 | | OLTP | OLAP |
@@ -51,6 +53,8 @@ Drill-down.
 | Design | Normalised | Star schema |
 
 **ROLAP** keeps data in tables, **MOLAP** in multi-dimensional arrays, and **HOLAP** mixes them.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q73.
 
 ## Data cube and concept hierarchy
 
@@ -103,6 +107,8 @@ Points 1, 2, 9, 10, with k = 2 and starting centres 1 and 2.
 
 **Hierarchical** clustering joins the nearest groups step by step into a tree (**dendrogram**). **DBSCAN** finds crowded areas and marks lonely points as noise.
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q40; [November 2020](../../previous-papers/sessions/november-2020.md) Q83; [December 2023](../../previous-papers/sessions/december-2023.md) Q85.
+
 ## Regression, hidden Markov models and sequences
 
 **Linear regression** fits y = a + bx, the line with the least squared error. For points (1, 2), (2, 4), (3, 6) it is y = 2x. **Logistic regression** gives a probability for yes or no.
@@ -110,6 +116,8 @@ Points 1, 2, 9, 10, with k = 2 and starting centres 1 and 2.
 A **hidden Markov model (HMM)** has states you cannot see and signs you can. You see a friend carry an umbrella and guess the weather. **Forward algorithm:** how likely are these signs? **Viterbi:** what is the most likely hidden path? **Baum-Welch:** learn the numbers. Used in speech recognition.
 
 **Sequence mining** finds order: "phone, then case, then earphones".
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q64.
 
 ## Summarisation, dependency, link and social network analysis
 
@@ -143,7 +151,7 @@ A **hidden Markov model (HMM)** has states you cannot see and signs you can. You
 
 **Overfitting:** good on old data, bad on new. **Apriori** uses: every subset of a frequent set is frequent.
 
-**Asked in:** June 2023 Q76 (from an unofficial copy); June 2019 Q29 (from an unofficial copy); [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q73.
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q64; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q73.
 
 ## Data scrubbing, and rules from a decision tree
 
@@ -157,7 +165,23 @@ A **hidden Markov model (HMM)** has states you cannot see and signs you can. You
 
 **DBSCAN, in order:** find neighbours and mark core points → start a cluster at a core point → add everything reachable → leave the rest as noise.
 
-**Asked in:** [December 2018](../../previous-papers/questions-by-lesson.md) Q78, Q81; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q16; [December 2024](../../previous-papers/questions-by-lesson.md) Q15; [December 2019](../../previous-papers/questions-by-lesson.md) Q81; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q64, Q75.
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q78, Q81; [December 2019](../../previous-papers/sessions/december-2019.md) Q81; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q16; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q64, Q75, Q79; [December 2024](../../previous-papers/sessions/december-2024.md) Q15.
+
+## Underfitting and overfitting
+
+| | Training data | New data | Cause |
+|---|---|---|---|
+| **Underfitting** | Bad | Bad | The model is too simple |
+| Good fit | Good | Good | |
+| **Overfitting** | Very good | Bad | The model has learned the noise |
+
+**Worked example.** A straight line through points that lie on a curve underfits. A wild curve through every single point overfits.
+
+**Against underfitting:** a richer model, better columns, longer training. **Against overfitting:** more data, a simpler model, pruning a tree, stopping early.
+
+**Is a rule interesting?** Support (how often), confidence (how sure) and lift (better than chance) measure this.
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q13.
 
 ## Previous-year questions on this lesson
 

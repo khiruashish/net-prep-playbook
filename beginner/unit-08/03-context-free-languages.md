@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Writing grammars, worked; Ambiguity and how to remove it; Cleaning a grammar; Chomsky and Greibach forms, worked; Pushdown automaton, worked; Properties and the pumping lemma; Linear and deterministic context-free languages; Height and steps of a derivation; Which counts can one stack check?; Cleaning a grammar in the safe order.
 
-**Exam weight:** 41 questions in 17 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 42 questions in 16 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -42,6 +42,8 @@ A **context-free grammar (CFG)** makes strings using rules. S → aSb | ε means
 
 </details>
 
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q34.
+
 ## Writing grammars, worked
 
 | Language | Grammar |
@@ -52,6 +54,8 @@ A **context-free grammar (CFG)** makes strings using rules. S → aSb | ε means
 | Balanced brackets | S → (S) ∣ SS ∣ ε |
 | aⁿb²ⁿ | S → aSbb ∣ ε |
 | Equal a's and b's | S → aSbS ∣ bSaS ∣ ε |
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q78; [December 2019](../../previous-papers/sessions/december-2019.md) Q43, Q44; [November 2021](../../previous-papers/sessions/november-2021.md) Q32; [September 2022](../../previous-papers/sessions/september-2022.md) Q13; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q73.
 
 ## Ambiguity and how to remove it
 
@@ -64,6 +68,8 @@ F → (E) | a
 ```
 
 Now × is always done before +. Left recursion makes + work from left to right.
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q57; [September 2022](../../previous-papers/sessions/september-2022.md) Q69.
 
 ## Cleaning a grammar
 
@@ -100,6 +106,8 @@ A PDA accepts by **final state** or by **empty stack**; for non-deterministic on
 
 **CFG to PDA:** push S; replace a variable on top by its rule; match letters on top with the input. So CFGs and PDAs describe the same languages.
 
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q37; [September 2022](../../previous-papers/sessions/september-2022.md) Q16.
+
 ## Properties and the pumping lemma
 
 | Operation | CFL | Deterministic CFL |
@@ -115,6 +123,8 @@ A PDA accepts by **final state** or by **empty stack**; for non-deterministic on
 
 **Pumping lemma for CFLs:** a long string is uvwxy, with |vwx| ≤ p and v, x not both empty, and uvⁱwxⁱy stays in the language for every i. In aᵖbᵖcᵖ, v and x can touch at most two kinds of letters, so pumping breaks the balance.
 
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q27; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q29.
+
 ## Linear and deterministic context-free languages
 
 **Linear grammar:** at most one variable on the right side. S → aSb ∣ ab is linear.
@@ -123,7 +133,7 @@ Regular ⊂ linear ⊂ context-free.
 
 **Deterministic CFLs** can be read by a DPDA, with no guessing. aⁿbⁿ is one. {aⁿbⁿ} ∪ {aⁿb²ⁿ} is **not**: the machine must guess whether to pop once or twice. "Equal numbers of a and b" is deterministic but **not linear**.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q23, Q61; [July 2018](../../previous-papers/july-2018-paper-2.md) Q34, Q38.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q23, Q61; [July 2018](../../previous-papers/july-2018-paper-2.md) Q34, Q38; [December 2019](../../previous-papers/sessions/december-2019.md) Q47; [November 2020](../../previous-papers/sessions/november-2020.md) Q29; [November 2021](../../previous-papers/sessions/november-2021.md) Q34; [September 2022](../../previous-papers/sessions/september-2022.md) Q92; [June 2023](../../previous-papers/sessions/june-2023.md) Q40; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q49; [June 2026](../../previous-papers/sessions/june-2026.md) Q117.
 
 ## Height and steps of a derivation
 
@@ -135,7 +145,7 @@ If each rule puts at most K symbols on the right, a tree of height h has at most
 
 **Recognising ambiguity:** find one string with two trees. S → SbS ∣ a gives two for ababa.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q22; [July 2018](../../previous-papers/july-2018-paper-2.md) Q35, Q36; [November 2017](../../previous-papers/november-2017-paper-2.md) Q34.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q22; [November 2017](../../previous-papers/november-2017-paper-2.md) Q34; [July 2018](../../previous-papers/july-2018-paper-2.md) Q35, Q36.
 
 ## Which counts can one stack check?
 
@@ -153,7 +163,7 @@ If each rule puts at most K symbols on the right, a tree of height h has at most
 
 **Deterministic CFLs** are closed under complement, not under union or intersection. **General CFLs** are not closed under complement.
 
-**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q106; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q121; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q121; June 2019 Q39 (from an unofficial copy).
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q35, Q36; [December 2019](../../previous-papers/sessions/december-2019.md) Q48; [November 2021](../../previous-papers/sessions/november-2021.md) Q33; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q58; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q90; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q106, Q121; [June 2026](../../previous-papers/sessions/june-2026.md) Q121.
 
 ## Cleaning a grammar in the safe order
 
@@ -167,7 +177,7 @@ If each rule puts at most K symbols on the right, a tree of height h has at most
 
 **CNF** rules: A → BC or A → a. **GNF** rules: A → a followed by variables.
 
-**Asked in:** [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q81; [September 2022](../../previous-papers/questions-by-lesson.md) Q12; [December 2024](../../previous-papers/questions-by-lesson.md) Q66; [November 2021](../../previous-papers/questions-by-lesson.md) Q38.
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q49; [November 2021](../../previous-papers/sessions/november-2021.md) Q38; [September 2022](../../previous-papers/sessions/september-2022.md) Q12; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q81; [December 2024](../../previous-papers/sessions/december-2024.md) Q66.
 
 ## Previous-year questions on this lesson
 

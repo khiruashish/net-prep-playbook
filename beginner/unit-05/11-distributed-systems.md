@@ -104,7 +104,7 @@ sequenceDiagram
 
 A **distributed operating system** makes many computers look like **one**, with no shared memory between them.
 
-**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q36; [December 2016](../../previous-papers/december-2016-paper-2.md) Q40.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q40; [November 2017](../../previous-papers/november-2017-paper-2.md) Q36.
 
 ## Previous-year questions on this lesson
 

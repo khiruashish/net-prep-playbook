@@ -43,6 +43,8 @@ An interpreter.
 
 </details>
 
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q5.
+
 ## Language models and programming environments
 
 A **programming environment** is the set of tools you work with: editor, compiler, debugger, library. An **IDE** puts them together, such as Eclipse or VS Code.
@@ -61,6 +63,8 @@ A **binding** joins a name to a property. Its time matters.
 | Link | Which code printf refers to |
 | Load | Address of a global variable |
 | Run | Value of x; address of a local variable |
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q9.
 
 ## Syntax: BNF and EBNF
 

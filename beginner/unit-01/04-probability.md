@@ -34,6 +34,8 @@
 
 </details>
 
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q1; [June 2025](../../previous-papers/sessions/june-2025.md) Q27.
+
 ## Sample space and events
 
 The **sample space** is the list of all outcomes. An **event** is the part you care about.
@@ -44,11 +46,15 @@ Two dice give 6 × 6 = 36 outcomes. "The sum is 7" has 6 of them: (1,6), (2,5), 
 
 **Worked example.** Roll a die 4 times. P(at least one 6) = 1 − (5/6)⁴ = 1 − 625/1296 ≈ 0.518.
 
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q45, Q72.
+
 ## Mutually exclusive and independent are different
 
 **Mutually exclusive:** both cannot happen together (a coin cannot be head and tail). P(A ∩ B) = 0. **Independent:** one tells you nothing about the other. P(A ∩ B) = P(A)P(B).
 
 If two events can each happen (probability above 0), they cannot be both exclusive and independent. If one happened, you would know that the other did not.
+
+**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q22.
 
 ## Conditional probability with a picture
 
@@ -67,6 +73,8 @@ flowchart LR
 ```
 
 Positive tests in total: 0.009 + 0.0495 = 0.0585. P(ill given positive) = 0.009/0.0585 ≈ **0.154**. Even with a good test, most positives here are well, because the illness is rare.
+
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q2.
 
 ## Random variables and common distributions
 
@@ -93,7 +101,7 @@ In a simple one-server queue (M/M/1) with arrival rate λ and service rate μ: u
 
 **Worked example.** λ = 8, μ = 10 an hour: ρ = 0.8, 4 customers on average, 0.5 hour each.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q53; June 2025 Q20 (from an unofficial copy).
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q53; [June 2023](../../previous-papers/sessions/june-2023.md) Q57.
 
 ## A probability from a formula
 
@@ -111,7 +119,7 @@ If p(i) is given by a rule, add p over the values you want. First check that all
 
 **Three coins, one or two heads:** 3 + 3 = 6 of 8: 3/4.
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q137; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q107, Q126.
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q3; [June 2026](../../previous-papers/sessions/june-2026.md) Q137.
 
 ## Previous-year questions on this lesson
 

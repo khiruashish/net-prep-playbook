@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Data models; Three-schema architecture, with an example; Database languages and interfaces; People who use a database; Centralised and client-server architecture; Phases of database design.
 
-**Exam weight:** 7 questions in 6 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 11 questions in 8 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -44,6 +44,8 @@ Internal (physical).
 
 </details>
 
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q61; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q48.
+
 ## Data models
 
 A **data model** is a way of describing data.
@@ -55,6 +57,8 @@ A **data model** is a way of describing data.
 | Relational | Tables | MySQL, Oracle |
 | Object-oriented | Objects | ObjectDB |
 | ER (conceptual) | Entities and links | Used for planning |
+
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q44.
 
 ## Three-schema architecture, with an example
 
@@ -77,6 +81,8 @@ The student sees marks, the accounts office sees fees, and neither sees how the 
 | TCL | Transactions | COMMIT, ROLLBACK, SAVEPOINT |
 
 **Procedural** DML says what and how. **Declarative** DML, such as SQL, says only what. Interfaces include menus, forms, natural language and commands typed by the DBA.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q37; [November 2021](../../previous-papers/sessions/november-2021.md) Q70; [December 2023](../../previous-papers/sessions/december-2023.md) Q13; [December 2024](../../previous-papers/sessions/december-2024.md) Q35.
 
 ## People who use a database
 
@@ -103,7 +109,7 @@ Conceptual design does not depend on any DBMS. Logical design depends on the **k
 
 **If a DBMS leaves permission checks to the operating system,** control is coarse: the OS knows files, not rows or columns.
 
-**Asked in:** December 2024 Q8 (from an unofficial copy); [July 2018](../../previous-papers/july-2018-paper-2.md) Q63, Q68.
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q63, Q68; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q67; [December 2024](../../previous-papers/sessions/december-2024.md) Q10; [June 2026](../../previous-papers/sessions/june-2026.md) Q90.
 
 ## Previous-year questions on this lesson
 

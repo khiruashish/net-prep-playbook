@@ -147,4 +147,4 @@ The chain has height n − 1, and that is why the search can be slow.
 
 ---
 
-[Next set: Mathematical logic](01-mathematical-logic.md)
+[Next set: Functions of the layers](09-functions-of-the-layers.md)

@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Learning AND with a perceptron, worked; Why XOR needs a hidden layer; Backpropagation, one step worked; Supervised, unsupervised and reinforcement learning; Learning rules; Self-organising maps, worked; Hopfield network, worked; Deep networks in brief; Net input and networks by learning type; Training in order, sigmoid slope and rewards; What networks can learn; learning from rewards.
 
-**Exam weight:** 30 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 34 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -49,6 +49,8 @@ No. It needs a hidden layer.
 
 </details>
 
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q85; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q85; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q92, Q94, Q95; [December 2024](../../previous-papers/sessions/december-2024.md) Q42.
+
 ## Learning AND with a perceptron, worked
 
 Output 1 if w₁x₁ + w₂x₂ + b > 0. Try w₁ = w₂ = 1 and b = −1.5.
@@ -61,6 +63,8 @@ Output 1 if w₁x₁ + w₂x₂ + b > 0. Try w₁ = w₂ = 1 and b = −1.5.
 | 1 | 1 | 0.5 | 1 |
 
 For **OR** use b = −0.5. The **perceptron convergence theorem:** if a straight line can separate the classes, the learning rule finds one in a finite number of steps.
+
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q36.
 
 ## Why XOR needs a hidden layer
 
@@ -78,6 +82,8 @@ flowchart LR
 
 Two hidden units draw two lines, and the output takes the area between them.
 
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q65; [December 2024](../../previous-papers/sessions/december-2024.md) Q85.
+
 ## Backpropagation, one step worked
 
 One neuron, sigmoid. Input x = 1, weight w = 0.5, bias 0, target 1, rate η = 1.
@@ -89,6 +95,8 @@ One neuron, sigmoid. Input x = 1, weight w = 0.5, bias 0, target 1, rate η = 1.
 For a hidden unit, δ = y(1 − y) × the sum of (δ of the next layer × weight).
 
 **Learning rate:** too large jumps about; too small is slow. **Momentum** adds part of the last step. **Vanishing gradient:** in deep sigmoid networks the error fades; ReLU helps.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q90; [December 2023](../../previous-papers/sessions/december-2023.md) Q40; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q91.
 
 ## Supervised, unsupervised and reinforcement learning
 
@@ -103,6 +111,8 @@ For a hidden unit, δ = y(1 − y) × the sum of (δ of the next layer × weight
 
 **Explore or exploit?** Try something new, or use what works? ε-greedy does a random action with a small chance ε.
 
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q64, Q75; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q73; [December 2024](../../previous-papers/sessions/december-2024.md) Q15; [June 2026](../../previous-papers/sessions/june-2026.md) Q140.
+
 ## Learning rules
 
 | Rule | Change of w | Type |
@@ -111,6 +121,8 @@ For a hidden unit, δ = y(1 − y) × the sum of (δ of the next layer × weight
 | Perceptron | η × (t − y) × x | Supervised |
 | Delta (Widrow-Hoff, LMS) | η × (t − net) × x | Supervised |
 | Competitive | η × (x − w), winner only | Unsupervised |
+
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q13.
 
 ## Self-organising maps, worked
 
@@ -121,6 +133,8 @@ A **Kohonen map** puts similar inputs near each other on a grid, with no teacher
 3. Slowly make the neighbourhood and the rate smaller.
 
 **Worked example.** Input (1, 0). Weights A (0.8, 0.2), B (0.3, 0.9). Squared distances: A 0.08, B 1.30. A wins. With η = 0.5, A becomes (0.9, 0.1).
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q98; [June 2025](../../previous-papers/sessions/june-2025.md) Q80.
 
 ## Hopfield network, worked
 
@@ -135,6 +149,8 @@ Each change lowers the **energy**, so with one-at-a-time updates it always settl
 **CNN:** small filters slide over a picture. Output size = (n − f + 2p)/s + 1. Example: Picture 32, filter 5, padding 0, step 1: 28. **RNN and LSTM:** remember earlier words. **Transformers:** attention, used in modern chatbots.
 
 **Overfitting cures:** more data, **dropout**, early stopping, smaller weights (**regularisation**). Keep three data sets: training, validation, test.
+
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q93.
 
 ## Net input and networks by learning type
 
@@ -163,7 +179,7 @@ Each change lowers the **energy**, so with one-at-a-time updates it always settl
 
 **Supervised** learning uses labelled data; **unsupervised** needs **no** labels and is used for exploring and summarising data.
 
-**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q104, Q133, Q141; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q136; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q123, Q129; June 2019 Q34, Q45, Q85 (from an unofficial copy).
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q99, Q100; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q39; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q123, Q129; [June 2026](../../previous-papers/sessions/june-2026.md) Q136.
 
 ## What networks can learn; learning from rewards
 
@@ -183,7 +199,7 @@ Each change lowers the **energy**, so with one-at-a-time updates it always settl
 
 **Expert systems:** diagnosis. **NLP:** text summaries. **Computer vision:** images.
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q124, Q128, Q130; [December 2019](../../previous-papers/questions-by-lesson.md) Q63; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q40.
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q63; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q40; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q124, Q128, Q130.
 
 ## Previous-year questions on this lesson
 

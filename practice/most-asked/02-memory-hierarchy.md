@@ -154,4 +154,4 @@ Both are true. The reason for A is locality: programs use the same and neighbour
 
 ---
 
-[Next set: Problem solving and search](10-problem-solving-and-search.md)
+[All practice sets](../README.md)

@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Transaction states; Schedules: view and conflict serialisable; Recoverable, cascadeless and strict; Locking in detail; Timestamp, optimistic and multiversion methods; Recovery with logs, worked; Isolation levels and security; The phantom problem and predicate locks; Drawing the precedence graph, worked; Intention locks; The phantom, and Thomas's write rule.
 
-**Exam weight:** 22 questions in 15 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 21 questions in 15 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -40,6 +40,8 @@ Durability.
 
 </details>
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q73; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q49; [June 2023](../../previous-papers/sessions/june-2023.md) Q53.
+
 ## Transaction states
 
 ```mermaid
@@ -54,6 +56,8 @@ stateDiagram-v2
 
 **Commit** makes the changes permanent. **Rollback** undoes them.
 
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q69.
+
 ## Schedules: view and conflict serialisable
 
 A **serial** schedule runs one transaction fully, then the next. A **conflict-serialisable** schedule can be turned into a serial one by swapping steps that do not conflict. **View-serialisable** is wider: each read sees the same value and the last writes match.
@@ -61,6 +65,8 @@ A **serial** schedule runs one transaction fully, then the next. A **conflict-se
 **Worked example.** The number of serial schedules of n transactions is n!. For 3 it is 6.
 
 **Worked example.** The number of ways to mix T1 with 2 steps and T2 with 3 steps is 5!/(2! 3!) = 10.
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q48; [December 2023](../../previous-papers/sessions/december-2023.md) Q49; [June 2025](../../previous-papers/sessions/june-2025.md) Q77.
 
 ## Recoverable, cascadeless and strict
 
@@ -71,6 +77,8 @@ If T2 reads what T1 wrote and T1 then fails, T2 used a wrong value.
 - **Strict:** T2 neither reads nor overwrites uncommitted data.
 
 Strict is inside cascadeless, which is inside recoverable.
+
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q36.
 
 ## Locking in detail
 
@@ -86,6 +94,8 @@ Strict is inside cascadeless, which is inside recoverable.
 **Deadlock rules by age:** **wait-die:** an older one waits, a younger one is restarted. **Wound-wait:** an older one forces the younger to restart, and a younger one waits.
 
 **Granularity:** you may lock a row, page, table or whole database. Small locks allow more users but need more bookkeeping.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q69; [June 2026](../../previous-papers/sessions/june-2026.md) Q91.
 
 ## Timestamp, optimistic and multiversion methods
 
@@ -104,6 +114,8 @@ The log holds: T1 start; T1 A: 100 → 50; T1 commit; T2 start; T2 B: 20 → 70;
 
 **Deferred update** writes data only after commit: only redo is needed. **Immediate update** may write earlier: both undo and redo are needed. **Shadow paging** keeps an old page table to return to. **ARIES** works in three phases: analysis, redo, undo.
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q83.
+
 ## Isolation levels and security
 
 | SQL level | Dirty read | Unrepeatable read | Phantom |
@@ -121,7 +133,7 @@ T1 counts all employees with salary above 50,000. T2 adds a new one. T1 counts a
 
 **Cures:** **predicate lock** (lock the condition "salary > 50,000"), **index locking** (lock that part of the index), or lock the whole table.
 
-**Asked in:** December 2024 Q12 (from an unofficial copy).
+**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q25.
 
 ## Drawing the precedence graph, worked
 
@@ -134,7 +146,7 @@ A loop: **not** conflict-serialisable.
 
 S′: R1(X), W1(X), R2(X), W2(X), R1(Y), W1(Y). The only conflicts are on X: T1 → T2. No loop: it equals T1, T2.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q7; [July 2018](../../previous-papers/july-2018-paper-2.md) Q65.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q7; [July 2018](../../previous-papers/july-2018-paper-2.md) Q65; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q79; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q36.
 
 ## Intention locks
 
@@ -156,7 +168,7 @@ Lock from the top down (table, page, row) and release from the bottom up.
 
 **Wait-for graph** finds deadlocks; **precedence graph** tests serialisability.
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q72, Q75; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q91; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q82.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q72, Q75; [June 2026](../../previous-papers/sessions/june-2026.md) Q91.
 
 ## The phantom, and Thomas's write rule
 
@@ -166,7 +178,7 @@ Lock from the top down (table, page, row) and release from the bottom up.
 
 **Conservative 2PL** takes all locks at the start: no deadlock. **Strict 2PL** keeps write locks to the end.
 
-**Asked in:** [December 2024](../../previous-papers/questions-by-lesson.md) Q25; [September 2022](../../previous-papers/questions-by-lesson.md) Q88; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q69; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q91.
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q88; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q69; [June 2023](../../previous-papers/sessions/june-2023.md) Q63; [December 2024](../../previous-papers/sessions/december-2024.md) Q25; [June 2026](../../previous-papers/sessions/june-2026.md) Q91.
 
 ## Previous-year questions on this lesson
 
