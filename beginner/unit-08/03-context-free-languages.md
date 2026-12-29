@@ -4,7 +4,7 @@
 
 *Grammars and machines with a stack: ambiguity, normal forms, pushdown automata*
 
-**In this lesson:** the basics; Writing grammars, worked; Ambiguity and how to remove it; Cleaning a grammar; Chomsky and Greibach forms, worked; Pushdown automaton, worked; Properties and the pumping lemma.
+**In this lesson:** the basics; Writing grammars, worked; Ambiguity and how to remove it; Cleaning a grammar; Chomsky and Greibach forms, worked; Pushdown automaton, worked; Properties and the pumping lemma; Linear and deterministic context-free languages; Height and steps of a derivation.
 
 ## The basics
 
@@ -112,6 +112,50 @@ A PDA accepts by **final state** or by **empty stack**; for non-deterministic on
 **Worked example.** aⁿbⁿcᵐ and aᵐbⁿcⁿ are context-free. Their intersection aⁿbⁿcⁿ is not.
 
 **Pumping lemma for CFLs:** a long string is uvwxy, with |vwx| ≤ p and v, x not both empty, and uvⁱwxⁱy stays in the language for every i. In aᵖbᵖcᵖ, v and x can touch at most two kinds of letters, so pumping breaks the balance.
+
+## Linear and deterministic context-free languages
+
+**Linear grammar:** at most one variable on the right side. S → aSb ∣ ab is linear.
+
+Regular ⊂ linear ⊂ context-free.
+
+**Deterministic CFLs** can be read by a DPDA, with no guessing. aⁿbⁿ is one. {aⁿbⁿ} ∪ {aⁿb²ⁿ} is **not**: the machine must guess whether to pop once or twice. "Equal numbers of a and b" is deterministic but **not linear**.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q23, Q61; [July 2018](../../previous-papers/july-2018-paper-2.md) Q34, Q38.
+
+## Height and steps of a derivation
+
+If each rule puts at most K symbols on the right, a tree of height h has at most Kʰ leaves. So for a string w: h ≥ log_K |w|. If each step adds exactly K − 1 symbols, h ≤ (|w| − 1)/(K − 1).
+
+**Worked example.** K = 2, |w| = 8: the height lies between 3 and 7.
+
+**CNF:** a string of n letters needs exactly 2n − 1 steps: n − 1 to make pairs and n for letters.
+
+**Recognising ambiguity:** find one string with two trees. S → SbS ∣ a gives two for ababa.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q22; [July 2018](../../previous-papers/july-2018-paper-2.md) Q35, Q36; [November 2017](../../previous-papers/november-2017-paper-2.md) Q34.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q22: Height of a derivation tree with K symbols on each right side.
+- Q23: aⁿbⁿ with n ≠ 100, and equal numbers of a, b, c.
+- Q61: Statements on deterministic and linear languages.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q34: Three statements on grammars.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q34: Which grammars' languages can a PDA recognise?
+- Q35: Productions needed to derive n terminals in Chomsky normal form.
+- Q36: S → SbS | a, and S → aB | ab with B → b possible.
+- Q38: 0ⁿ1ⁿ2ⁿ
 
 ---
 

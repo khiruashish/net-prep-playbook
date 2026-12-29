@@ -4,7 +4,7 @@
 
 *Finding the best plan within limits: linear programming, simplex, transportation, assignment, PERT-CPM*
 
-**In this lesson:** the basics; Writing the mathematical model; The simplex method in plain steps; Duality and the dual simplex method; Sensitivity analysis; Integer programming; Transportation problem, worked; Assignment problem: the Hungarian method; PERT and CPM, worked.
+**In this lesson:** the basics; Writing the mathematical model; The simplex method in plain steps; Duality and the dual simplex method; Sensitivity analysis; Integer programming; Transportation problem, worked; Assignment problem: the Hungarian method; PERT and CPM, worked; Standard form and basic feasible solutions; Transportation: loops and degeneracy; Convex sets and functions.
 
 ## The basics
 
@@ -131,6 +131,53 @@ flowchart LR
 Paths: A-B-D = 12 and A-C-D = 10. The **critical path** is A-B-D, so the project takes **12 days**. C can be 2 days late without harm; this is its **slack (float)**.
 
 **Crashing** spends extra money to shorten tasks. Only critical tasks are worth crashing, starting with the lowest **cost slope** = (crash cost − normal cost) ÷ (normal time − crash time). **Resource levelling** moves tasks within their slack, so that workers are used evenly.
+
+## Standard form and basic feasible solutions
+
+**Standard form:** all limits are equations, all variables ≥ 0, all right sides ≥ 0.
+
+- x + y ≤ 4 becomes x + y + s = 4 (slack).
+- x + y ≥ 2 becomes x + y − s = 2 (surplus).
+- A variable that may be negative becomes x = x′ − x″.
+- Minimise z is the same as maximise −z.
+
+With m equations and n variables, set n − m of them to 0 and solve. That is a **basic solution**. If nothing is negative it is **feasible**, and it is a corner of the region. There are at most nCm of them.
+
+**Worked example.** 2 equations and 4 variables: at most 4C2 = 6 basic solutions.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q70; [July 2018](../../previous-papers/july-2018-paper-2.md) Q83.
+
+## Transportation: loops and degeneracy
+
+A plan with m factories and n shops should use **m + n − 1** independent cells. With fewer it is **degenerate**: put a tiny amount ε in an empty cell to go on.
+
+A **loop** joins used cells with right-angle turns and returns to the start. It has an **even** number of cells, at least 4, with at most two in any row or column.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q68, Q69.
+
+## Convex sets and functions
+
+A set is **convex** if the straight line between any two of its points stays inside. A circle is convex; a crescent is not. The feasible region of an LPP is always convex.
+
+A **convex function** curves up like a bowl. Every local minimum is then a **global** minimum, and the set of minima is convex. If it is strictly convex there is at most one.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q82.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q68: Which is wrong about a loop in the transportation table?
+- Q69: Where does degeneracy *not* occur?
+- Q70: Standard form of an LPP.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q82: Which is false for convex minimisation?
+- Q83: LPP with three constraints and x ≥ 0.
 
 ---
 

@@ -4,7 +4,7 @@
 
 *Variables, operators, loops, functions, arrays, pointers, structures, files, command-line arguments*
 
-**In this lesson:** the basics; Tokens, identifiers and keywords; Data types and storage classes; Operators and precedence; Control statements; Functions and recursion; Pointers and arrays; Strings; Structures and unions; Files and command-line arguments; The preprocessor.
+**In this lesson:** the basics; Tokens, identifiers and keywords; Data types and storage classes; Operators and precedence; Control statements; Functions and recursion; Pointers and arrays; Strings; Structures and unions; Files and command-line arguments; The preprocessor; Bit tricks; How \*p++ is read; Union bytes and byte order; Tracing loops.
 
 ## The basics
 
@@ -153,6 +153,80 @@ printf("%d", SQ(2 + 3));   // 2 + 3 * 2 + 3 = 11, not 25
 ```
 
 The fix is brackets: #define SQ(x) ((x) \* (x)).
+
+## Bit tricks
+
+| Expression | Use |
+|---|---|
+| x & 1 | 1 if x is odd |
+| x & (x − 1) | Clears the lowest 1; 0 if x is a power of 2 |
+| x ∣ (1 &lt;&lt; k) | Sets bit k |
+| x & ~(1 &lt;&lt; k) | Clears bit k |
+| x ^ (1 &lt;&lt; k) | Flips bit k |
+| x &lt;&lt; k, x >> k | × 2ᵏ, ÷ 2ᵏ for non-negative x |
+
+**Worked example.** x = 8 = 1000, x − 1 = 0111. AND = 0, so 8 is a power of 2. (Check x > 0 first: 0 also gives 0.)
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q15.
+
+## How \*p++ is read
+
+| Expression | Value | What changes |
+|---|---|---|
+| \*p++ | The item p points to | p moves on |
+| (\*p)++ | The item | The item grows by 1 |
+| \*++p | The next item | p moves first |
+| ++\*p | The item + 1 | The item grows by 1 |
+
+++ after a name binds tighter than \*, so \*p++ means \*(p++).
+
+**Array and pointer forms of a[i][j]:** \*(\*(a + i) + j) and (\*(a + i))[j].
+
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q11; June 2025 Q13 (from an unofficial copy).
+
+## Union bytes and byte order
+
+```c
+union { short s; char c[2]; } u;
+u.c[0] = 3;  u.c[1] = 1;
+printf("%d", u.s);
+```
+
+**Little-endian** (Intel): the first byte is the low one: 1 × 256 + 3 = **259**. **Big-endian:** 3 × 256 + 1 = 769.
+
+**Scope of names:** **extern** makes a global name visible in other files; **static** at file level hides it.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q4; [December 2016](../../previous-papers/december-2016-paper-2.md) Q13.
+
+## Tracing loops
+
+Write a small table and fill it line by line. Example: Subtractive GCD of 12 and 18: (12, 18) → (12, 6) → (6, 6): answer 6.
+
+```c
+do { if (a > b) a = a - b; else if (b > a) b = b - a; } while (a != b);
+```
+
+A **do-while** checks at the end, so its body runs at least once.
+
+**Asked in:** June 2025 Q10, Q12 (from an unofficial copy).
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q13: Storage class with global visibility.
+- Q15: X & (X − 1) for a power of 2.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q11: How is `*ptrdata++` evaluated?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q4: C union of a short and two chars, little-endian, bytes 5 and 2.
 
 ---
 

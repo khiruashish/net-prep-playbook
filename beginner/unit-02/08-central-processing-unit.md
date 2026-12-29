@@ -4,7 +4,7 @@
 
 *The part that does the work: registers, stack, instruction formats, addressing modes, RISC and CISC*
 
-**In this lesson:** the basics; General register organisation; Stack organisation; Instruction formats, one sum four ways; All addressing modes, worked; Status flags and program control; RISC and CISC.
+**In this lesson:** the basics; General register organisation; Stack organisation; Instruction formats, one sum four ways; All addressing modes, worked; Status flags and program control; RISC and CISC; Matching addressing modes to uses.
 
 ## The basics
 
@@ -109,6 +109,31 @@ After each calculation the ALU sets **flags**: **Z** (zero), **S** (negative), *
 | Example | ARM, MIPS | Intel x86 |
 
 Some RISC chips use **register windows**: a call uses the next set of registers instead of saving to memory.
+
+## Matching addressing modes to uses
+
+| Mode | Typical use |
+|---|---|
+| Immediate | Constants |
+| Direct | Global variables |
+| Indirect | Pointers |
+| Register indirect | Walking through memory |
+| Indexed | Arrays |
+| Base register | Moving programs in memory (relocation) |
+| Relative | Short jumps; code that can run anywhere |
+| Auto-increment and decrement | Loops, stacks |
+| Implied | CMA, PUSH: the operand is understood |
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q4.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q4: Match addressing modes.
 
 ---
 

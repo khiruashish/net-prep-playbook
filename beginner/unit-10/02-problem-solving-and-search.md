@@ -4,7 +4,7 @@
 
 *Finding a route to the goal: state space, heuristics, A\*, hill climbing, min-max, alpha-beta*
 
-**In this lesson:** the basics; State space representation, worked; Blind search compared; Heuristics, worked with the 8-puzzle; A\* step by step; Local search and its traps; Constraint satisfaction and means-ends analysis; Min-max with alpha-beta, worked.
+**In this lesson:** the basics; State space representation, worked; Blind search compared; Heuristics, worked with the 8-puzzle; A\* step by step; Local search and its traps; Constraint satisfaction and means-ends analysis; Min-max with alpha-beta, worked; Joining heuristics, and what A\* expands; AND-OR graphs, worked.
 
 ## The basics
 
@@ -118,6 +118,42 @@ Max to move; leaves from left to right: [3, 12, 8], [2, 4, 6], [14, 5, 2].
 Max chooses **3**. Two leaves were never looked at.
 
 **Alpha:** best so far for Max. **Beta:** best so far for Min. Cut when alpha ≥ beta. Real games stop at some depth and use an **evaluation function**.
+
+## Joining heuristics, and what A\* expands
+
+If you have several admissible heuristics and none is always best, use **h(n) = max(h₁(n), h₂(n), …)**. It never guesses too high and is at least as good as each. (Adding them may guess too high.)
+
+Let C\* be the best cost. A\* expands **all** nodes with f &lt; C\*, **some** with f = C\*, and **none** with f > C\*.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q73, Q74.
+
+## AND-OR graphs, worked
+
+Node A can be solved by B **alone**, or by C **and** D **together**. Costs to finish: B 12, C 4, D 5. Each arrow costs 1.
+
+- Through B: 12 + 1 = 13.
+- Through C and D: (4 + 1) + (5 + 1) = 11.
+
+Choose C and D: **11**. **AO\*** repeats this, updating costs upwards whenever a node is opened.
+
+**For game playing** use min-max with alpha-beta; not hill climbing or plain best-first search.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q56, Q58.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q56: AO\* graph with an OR arc and an AND arc.
+- Q58: Best method for game playing.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q73: Several admissible heuristics, none dominating. Which to use?
+- Q74: Statements about A* and C*.
 
 ---
 

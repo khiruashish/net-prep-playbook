@@ -4,7 +4,7 @@
 
 *Writing machine code, then making it faster: basic blocks, loops, data flow*
 
-**In this lesson:** the basics; Basic blocks and flow graph, worked; Local optimisation, worked; Loop optimisation; Peephole optimisation; Global data-flow analysis; Register allocation, worked; Instruction scheduling.
+**In this lesson:** the basics; Basic blocks and flow graph, worked; Local optimisation, worked; Loop optimisation; Peephole optimisation; Global data-flow analysis; Register allocation, worked; Instruction scheduling; Kinds of peephole optimisation.
 
 ## The basics
 
@@ -131,6 +131,19 @@ ADD  R4, R3, 1        ADD  R4, R3, 1
 ```
 
 After the change, each ADD has had time to get its loaded value. **List scheduling** draws the dependencies and picks ready instructions by priority. It must respect RAW, WAR and WAW.
+
+## Kinds of peephole optimisation
+
+In the order often listed in books:
+
+1. **Redundant instructions:** a load right after a store of the same value.
+2. **Flow of control:** jumps to jumps.
+3. **Algebraic simplification:** x + 0, x × 1.
+4. **Machine idioms:** use special instructions, such as auto-increment for i = i + 1.
+
+**Machine-independent** optimisation works on intermediate code (common subexpressions, loops). **Machine-dependent** works on registers and special instructions.
+
+**Asked in:** December 2024 Q15 (from an unofficial copy).
 
 ---
 

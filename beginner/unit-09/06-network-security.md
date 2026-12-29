@@ -4,7 +4,7 @@
 
 *Keeping messages private: attacks, encryption, RSA, digital signatures, firewalls*
 
-**In this lesson:** the basics; Goals and kinds of attack; Malware; Old ciphers and steganography; Secret-key algorithms: DES and AES; Public-key algorithms: RSA and Diffie-Hellman; Hash functions and digital signatures; VPN, IPsec and TLS; Firewalls.
+**In this lesson:** the basics; Goals and kinds of attack; Malware; Old ciphers and steganography; Secret-key algorithms: DES and AES; Public-key algorithms: RSA and Diffie-Hellman; Hash functions and digital signatures; VPN, IPsec and TLS; Firewalls; Block ciphers at a glance; Caesar and columnar transposition, worked; Challenge and response.
 
 ## The basics
 
@@ -124,6 +124,59 @@ A small list of rules:
 | 3 | Anyone | Any | Block |
 
 Rules are read from the top, and the first match wins. A **DMZ** is a middle zone for public servers. A firewall cannot stop an attack that starts inside.
+
+## Block ciphers at a glance
+
+| Cipher | Block | Key | Rounds |
+|---|---|---|---|
+| DES | 64 | 56 (written as 64) | 16 |
+| IDEA | 64 | 128 | 8.5 |
+| Blowfish | 64 | 32 to 448 | 16 |
+| RC5 | 32, 64, 128 | 0 to 2040 | 0 to 255 |
+| AES | 128 | 128, 192, 256 | 10, 12, 14 |
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q45.
+
+## Caesar and columnar transposition, worked
+
+**Caesar, decrypt:** go back by the key. Example: KHOOR with key 3: H E L L O.
+
+**Columnar transposition:** write in rows, read by columns in the order of the key. Example: MEET ME NOW, key 3 1 2:
+
+```text
+key  3 1 2
+     M E E
+     T M E
+     N O W
+```
+
+Read column 1 (E M O), 2 (E E W), 3 (M T N): **EMOEEWMTN**. The letters are the same, only their order changed.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q48, Q50.
+
+## Challenge and response
+
+To prove that you know a secret without sending it: the **verifier** sends a fresh random number (a **nonce**). You, the **claimant**, encrypt or hash it with the secret and send the answer back. A listener cannot use it again, because the next number will differ.
+
+**RSA relation to remember:** e × d ≡ 1 mod φ(n), C = Mᵉ mod n, M = Cᵈ mod n.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q47; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q29.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q29: Correct RSA equations.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q45: Match DES, IDEA, Blowfish and AES with their sizes.
+- Q47: What does the claimant do in challenge-response?
+- Q48: Decrypt WTAAD, Caesar key 15.
+- Q50: Transposition with plaintext order 2, 4, 1, 3.
 
 ---
 

@@ -4,7 +4,7 @@
 
 *Many processors sharing work: interconnection, arbitration, cache coherence, multicore*
 
-**In this lesson:** the basics; Characteristics of multiprocessors; Interconnection structures compared; Interprocessor arbitration; Communication and synchronisation; Cache coherence and the MESI protocol; Multicore processors and false sharing.
+**In this lesson:** the basics; Characteristics of multiprocessors; Interconnection structures compared; Interprocessor arbitration; Communication and synchronisation; Cache coherence and the MESI protocol; Multicore processors and false sharing; Gustafson's law and measuring supercomputers.
 
 ## The basics
 
@@ -101,6 +101,26 @@ When P1 writes, its copy becomes Modified and P2's becomes Invalid. When P2 read
 A **multicore** chip has several full processors that usually have their own L1 and L2 caches and share an L3. More cores help only if the program is split into threads.
 
 **False sharing:** two cores change different variables that happen to lie in the same cache block. The block keeps jumping between them and the program slows down.
+
+## Gustafson's law and measuring supercomputers
+
+**Amdahl:** the problem size is fixed. Example: 5% sequential, endless processors: at most 1/0.05 = **20** times. With 20 processors: 1/(0.05 + 0.95/20) ≈ 10.3.
+
+**Gustafson:** with more processors we solve bigger problems, so speed-up = n − s(n − 1). Example: 20 processors, s = 5%: 20 − 0.95 = 19.05.
+
+**FLOPS** counts floating-point operations per second: tera 10¹², peta 10¹⁵, exa 10¹⁸. The **TOP500** list ranks machines twice a year, so check the newest list and do not learn an old name.
+
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q46, Q50.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q46: Fastest supercomputer (2017).
+- Q50: Amdahl's law with a 5% sequential part.
 
 ---
 

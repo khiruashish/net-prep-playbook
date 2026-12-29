@@ -4,7 +4,7 @@
 
 *Starting the next instruction before the last ends, like a factory line; hazards and array processors*
 
-**In this lesson:** the basics; Parallel processing and Flynn's classes; The instruction pipeline picture; Arithmetic pipeline; Speed-up, efficiency and throughput; Hazards and stalls, worked; Vector and array processors.
+**In this lesson:** the basics; Parallel processing and Flynn's classes; The instruction pipeline picture; Arithmetic pipeline; Speed-up, efficiency and throughput; Hazards and stalls, worked; Vector and array processors; Reservation table and collisions; Pipelined multiplication: carry-save adders.
 
 ## The basics
 
@@ -91,6 +91,34 @@ Weather, pictures and AI work on long lists of numbers. A **vector instruction**
 
 - **Memory interleaving** puts neighbouring numbers in different memory modules, so several can be read together.
 - **Array processor (SIMD):** many processing elements obey one control unit. An **attached array processor** is a helper joined to an ordinary computer.
+
+## Reservation table and collisions
+
+A **reservation table** shows which stage is busy at which time. Rows are stages, columns are times.
+
+| Stage | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| S1 | X | | | | X |
+| S2 | | X | | X | |
+| S3 | | | X | | |
+
+**Forbidden latency:** a gap between two X marks in one row. S1: 5 − 1 = 4. S2: 4 − 2 = 2. If a new job starts after 2 or 4 ticks, two jobs want the same stage.
+
+**Collision vector** C₄C₃C₂C₁ (1 = forbidden): **1010**. **Allowed** gaps: 1, 3, and 5 or more.
+
+**Linear** pipelines use each stage once. **Non-linear** ones reuse stages, so they need this table. The **minimum average latency (MAL)** is the best steady gap; it is at least the largest number of X marks in one row (here 2).
+
+**Asked in:** December 2024 Q14 (from an unofficial copy).
+
+## Pipelined multiplication: carry-save adders
+
+To multiply, make partial products and add them. An ordinary adder waits for carries. A **carry-save adder (CSA)** adds three numbers and gives two: a sum row and a carry row, with no waiting. A tree of CSAs reduces many rows to two (**Wallace tree**). Only the last step uses a normal **carry-propagate adder**.
+
+**Worked example.** Add 5, 3 and 6 with a CSA. 101, 011, 110: sum bits (XOR) 000, carry bits (majority) 111 shifted left = 1110 = 14. 0 + 14 = **14**.
+
+**Worked example.** 8 partial products: each level turns 3 rows into 2: 8 → 6 → 4 → 3 → 2: four levels.
+
+**Asked in:** December 2024 Q18 (from an unofficial copy).
 
 ---
 

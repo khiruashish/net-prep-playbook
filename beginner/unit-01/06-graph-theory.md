@@ -4,7 +4,7 @@
 
 *Dots joined by lines, like cities and roads: trees, Euler and Hamilton paths, shortest path, colouring, cut sets*
 
-**In this lesson:** the basics; Kinds of graphs; Euler and Hamilton, side by side; Trees, rooted trees and traversals; Prefix codes and Huffman trees; Shortest path and spanning trees; Cut sets, bridges and connectivity; Planar graphs and colouring.
+**In this lesson:** the basics; Kinds of graphs; Euler and Hamilton, side by side; Trees, rooted trees and traversals; Prefix codes and Huffman trees; Shortest path and spanning trees; Cut sets, bridges and connectivity; Planar graphs and colouring; Edge counts for forests and connected graphs; Sufficient conditions for a Hamilton circuit.
 
 ## The basics
 
@@ -109,6 +109,39 @@ Euler's formula V − E + F = 2 works for connected planar graphs. From it come 
 **Kuratowski:** a graph is non-planar exactly when it contains a stretched copy of K₅ or K₃,₃.
 
 **Colouring uses:** exam timetables. Subjects sharing a student get different slots. A ring with an even number of dots needs 2 colours, and with an odd number it needs 3.
+
+## Edge counts for forests and connected graphs
+
+- A connected graph with n dots has at least **n − 1** edges.
+- A forest with n dots and k separate trees has **n − k** edges.
+- A simple graph with n dots and k parts has at most (n − k)(n − k + 1)/2 edges.
+- If a simple graph has more than (n − 1)(n − 2)/2 edges, it must be connected.
+- A tree with at least 2 dots has at least 2 leaves.
+
+**Worked example.** 10 dots and 3 trees: 7 edges.
+
+## Sufficient conditions for a Hamilton circuit
+
+| Name | Condition for a simple graph with n ≥ 3 dots |
+|---|---|
+| Dirac | Every degree ≥ n/2 |
+| Ore | deg(u) + deg(v) ≥ n for every pair not joined |
+| Edge count | At least (n − 1)(n − 2)/2 + 2 edges |
+
+Each one guarantees a circuit, but none is **necessary**: a ring of 5 dots has a Hamilton circuit and fails all three.
+
+**Number of Hamilton circuits in Kₙ:** (n − 1)!/2. For K₅ it is 12. **Perfect matching:** pairs that use every dot. K₂ₙ has (2n)!/(2ⁿ n!). For 4 dots: 3.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q5.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q5: Conditions on a Hamiltonian graph.
 
 ---
 

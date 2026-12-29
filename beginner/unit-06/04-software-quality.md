@@ -4,7 +4,7 @@
 
 *Is it good? McCall’s factors, ISO 9126, reviews, CMM levels, reliability*
 
-**In this lesson:** the basics; McCall and ISO 9126 side by side; Quality control, assurance and cost of quality; Reviews and defect removal; Risk management; RMMM with an example; Software reliability.
+**In this lesson:** the basics; McCall and ISO 9126 side by side; Quality control, assurance and cost of quality; Reviews and defect removal; Risk management; RMMM with an example; Software reliability; CMM levels and availability, worked.
 
 ## The basics
 
@@ -99,6 +99,36 @@ Hardware wears out, giving a **bathtub curve**: many early failures, few in the 
 **Worked example.** Failure rate λ = 0.01 per hour. MTTF = 1/λ = 100 hours. The chance of running 10 hours without failure is e^(−0.1) ≈ **0.905**.
 
 **Reliability** is no failure for a time. **Availability** is being up when needed. **Safety** is that a failure harms nobody.
+
+## CMM levels and availability, worked
+
+| Level | Key word | Typical practice |
+|---|---|---|
+| 1 Initial | Chaos | Success depends on heroes |
+| 2 Repeatable | Project management | Plans, tracking, configuration management |
+| 3 Defined | Standard process | Training, peer reviews |
+| 4 Managed | Numbers | Quality measured |
+| 5 Optimising | Improvement | Preventing faults |
+
+**Worked example.** 10 crashes a year with 3 minutes each: 30 minutes down out of 525,600. Availability = 1 − 30/525,600 = **99.994%**.
+
+**Risks by kind:** business risks include building something nobody wants (market), something that does not fit the plan (**strategic**), losing support (management) or money (budget). Lack of people is a **staffing** (project) risk.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q14, Q15; December 2024 Q11 (from an unofficial copy); [December 2016](../../previous-papers/december-2016-paper-2.md) Q42.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q42: Which is not in McCall's model?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q14: 20 crashes in a year, 2 minutes each. Availability?
+- Q15: Match the five CMM levels with their descriptions.
 
 ---
 

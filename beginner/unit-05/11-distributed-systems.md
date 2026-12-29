@@ -4,7 +4,7 @@
 
 *Many computers acting as one: network operating systems, clocks, remote calls, distributed files*
 
-**In this lesson:** the basics; Network OS and distributed OS compared; Network and communication structure; Robustness; Design issues; Clocks and ordering, worked; Distributed file systems.
+**In this lesson:** the basics; Network OS and distributed OS compared; Network and communication structure; Robustness; Design issues; Clocks and ordering, worked; Distributed file systems; Three words about growth and failure.
 
 ## The basics
 
@@ -95,6 +95,27 @@ sequenceDiagram
 **Naming:** **location transparent** means the name does not show where the file is. **Location independent** means the name stays the same even if the file moves. **Stateless** servers recover easily after a crash; **stateful** ones are quicker.
 
 **Consensus:** to agree in spite of f lying (**Byzantine**) machines, you need at least 3f + 1 machines.
+
+## Three words about growth and failure
+
+**Scalability:** can take more load by adding machines. **Fault tolerance:** goes on after a failure. **Transparency:** hides that there are many machines.
+
+A **distributed operating system** makes many computers look like **one**, with no shared memory between them.
+
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q36; [December 2016](../../previous-papers/december-2016-paper-2.md) Q40.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q40: What is a distributed operating system?
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q36: Ability to adapt to increased load.
 
 ---
 

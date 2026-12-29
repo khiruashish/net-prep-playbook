@@ -4,7 +4,7 @@
 
 *Choosing a series of actions to reach a goal*
 
-**In this lesson:** the basics; Parts of a planning system; STRIPS in the blocks world, worked; Goal stack planning; Linear and non-linear planning: the Sussman anomaly; Partial order planning; Hierarchical planning.
+**In this lesson:** the basics; Parts of a planning system; STRIPS in the blocks world, worked; Goal stack planning; Linear and non-linear planning: the Sussman anomaly; Partial order planning; Hierarchical planning; Planning graphs.
 
 ## The basics
 
@@ -95,6 +95,35 @@ One partial plan stands for **6** full orders. A **causal link** says "this acti
 ## Hierarchical planning
 
 Plan the big steps first: "go to Delhi" → buy a ticket, reach the station, travel. Then open each step. **HTN** (hierarchical task network) planners do this. **ABSTRIPS** ranked the needs by importance and handled the critical ones first.
+
+## Planning graphs
+
+A **planning graph** is made of levels by turns: facts (S₀), actions (A₀), facts (S₁), actions (A₁), and so on.
+
+```mermaid
+flowchart LR
+  S0["S0: have cake"] --> A0["A0: eat"] --> S1["S1: eaten, not have cake"]
+  S0 -->|no action| S1b["S1: have cake"]
+```
+
+**Mutex** links join things that cannot be true or done together. Facts only grow from level to level, so the graph stops changing at some point (**levels off**). **GRAPHPLAN** takes a plan out of it. The level where a goal first appears never overestimates the work, so it is a good **heuristic**.
+
+**Ignore delete lists:** another heuristic. Pretend that actions never undo anything; the easier problem gives a guess.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q57; [July 2018](../../previous-papers/july-2018-paper-2.md) Q78.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q57: What does a planning graph contain?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q78: Planning graphs, and dropping negative effects.
 
 ---
 

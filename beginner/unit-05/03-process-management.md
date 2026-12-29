@@ -4,7 +4,7 @@
 
 *A running program and its life: scheduling, communication, synchronisation, critical section, semaphores*
 
-**In this lesson:** the basics; Process states, with a picture; Creating processes; Interprocess communication; Race condition, worked; Peterson's solution, line by line; Semaphores and the classic problems.
+**In this lesson:** the basics; Process states, with a picture; Creating processes; Interprocess communication; Race condition, worked; Peterson's solution, line by line; Semaphores and the classic problems; Counting with semaphores, more cases.
 
 ## The basics
 
@@ -115,6 +115,37 @@ Swapping the first two waits can cause deadlock: the producer holds mutex and wa
 - **Dining philosophers:** five people, five forks, each needs two. If all take the left fork, all starve. Fixes: allow only four at the table, or make one take the right fork first.
 
 **Busy waiting (spinlock)** keeps checking. It is fine for very short waits on multicore systems.
+
+## Counting with semaphores, more cases
+
+Value after = start − (number of P) + (number of V). A negative value −k means k processes are waiting (in the blocking version).
+
+**Worked example.** Start 1, three P and two V: 1 − 3 + 2 = 0.
+
+**Worked example.** Start 10, then 12 P and x V, final 7: 10 − 12 + x = 7, so x = 9.
+
+P and V must be **atomic**. The **dispatcher** hands the CPU to the process that the short-term scheduler has chosen; the time it takes is the **dispatch latency**.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q36; [July 2018](../../previous-papers/july-2018-paper-2.md) Q51, Q60; [November 2017](../../previous-papers/november-2017-paper-2.md) Q39, Q40.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q36: Semaphore 1; three waits, two signals.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q39: Who hands the CPU to the chosen process?
+- Q40: Two atomic semaphore operations.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q51: Semaphore 10, then 12 P and x V, final value 7.
+- Q60: Where does (forced) context switching never happen?
 
 ---
 

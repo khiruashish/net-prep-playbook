@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/05-system-software-operating-system.md)
 
-This unit has 11 lessons and 65 detailed sub-topics.
+This unit has 11 lessons and 75 detailed sub-topics.
 
 ## [1. System software](unit-05/01-system-software.md)
 
@@ -14,6 +14,7 @@ Helper programs: assemblers, macro processors, compilers, interpreters, linkers,
 - Linking and relocation, worked
 - Macros in detail
 - Loaders and debuggers
+- Lex, YACC and what the linker does
 
 ## [2. Operating system basics](unit-05/02-operating-system-basics.md)
 
@@ -24,6 +25,7 @@ The manager between you and the hardware: structure, services, system calls, boo
 - Structures compared
 - Policy and mechanism
 - System boot
+- Memory-mapped I/O and protection
 
 ## [3. Process management](unit-05/03-process-management.md)
 
@@ -35,6 +37,7 @@ A running program and its life: scheduling, communication, synchronisation, crit
 - Race condition, worked
 - Peterson's solution, line by line
 - Semaphores and the classic problems
+- Counting with semaphores, more cases
 
 ## [4. Threads](unit-05/04-threads.md)
 
@@ -46,6 +49,7 @@ Several workers inside one process
 - Thread libraries
 - Implicit threading
 - Threading issues
+- User threads, kernel threads and Pthreads
 
 ## [5. CPU scheduling](unit-05/05-cpu-scheduling.md)
 
@@ -57,6 +61,7 @@ Who uses the processor next: FCFS, SJF, priority, round robin, multilevel queues
 - Priority scheduling, worked
 - Thread and multiprocessor scheduling
 - Real-time scheduling
+- Fair-share scheduling and starvation
 
 ## [6. Deadlocks](unit-05/06-deadlocks.md)
 
@@ -78,6 +83,7 @@ Sharing memory: allocation, paging, segmentation, demand paging, page replacemen
 - Demand paging and its cost
 - Page replacement, worked three ways
 - Frame allocation, thrashing and memory-mapped files
+- Swap time and page table entries
 
 ## [8. Storage and files](unit-05/08-storage-and-files.md)
 
@@ -90,6 +96,7 @@ Disk scheduling, disk structure, file access, directories, allocation methods, f
 - Allocation methods, worked
 - Free space, efficiency and recovery
 - I/O hardware and the kernel I/O subsystem
+- Files on tape: the best order
 
 ## [9. Security and virtual machines](unit-05/09-security-and-virtual-machines.md)
 
@@ -112,6 +119,8 @@ How two real systems do all of the above
 - Windows design and components
 - Terminal services and fast user switching
 - NTFS and Windows networking
+- The UNIX file system on disk
+- UNIX commands and vi
 
 ## [11. Distributed systems](unit-05/11-distributed-systems.md)
 
@@ -123,3 +132,4 @@ Many computers acting as one: network operating systems, clocks, remote calls, d
 - Design issues
 - Clocks and ordering, worked
 - Distributed file systems
+- Three words about growth and failure

@@ -4,7 +4,7 @@
 
 *Divide and conquer, greedy, dynamic programming, backtracking, branch and bound*
 
-**In this lesson:** the basics; Divide and conquer, more examples; Greedy: activity selection and job sequencing; Dynamic programming: LCS, worked; Dynamic programming: 0/1 knapsack, worked; Dynamic programming: matrix chain, worked; Backtracking: N queens; Branch and bound.
+**In this lesson:** the basics; Divide and conquer, more examples; Greedy: activity selection and job sequencing; Dynamic programming: LCS, worked; Dynamic programming: 0/1 knapsack, worked; Dynamic programming: matrix chain, worked; Backtracking: N queens; Branch and bound; Which method is which paradigm?.
 
 ## The basics
 
@@ -114,6 +114,38 @@ It works like backtracking for "best" problems. For each branch, work out a **bo
 | Finds | Any or all valid answers | The best answer |
 | Search | Depth first | Often best first |
 | Cuts by | Broken rules | Bounds |
+
+## Which method is which paradigm?
+
+| Paradigm | Problems |
+|---|---|
+| Greedy | Dijkstra, Prim, Kruskal, Huffman, fractional knapsack, job sequencing |
+| Dynamic programming | Floyd-Warshall, Bellman-Ford, LCS, matrix chain, 0/1 knapsack, optimal BST |
+| Divide and conquer | Merge sort, quick sort, binary search, Strassen |
+| Backtracking | N queens, colouring, Hamilton circuit |
+| Branch and bound | TSP, integer programming |
+
+**Optimal BST:** put often-searched keys near the top. With n keys it takes O(n³), or O(n²) with Knuth's trick.
+
+**Worked example.** Matrix chain with sizes 5, 10, 3, 12: (A₁A₂)A₃ = 5×10×3 + 5×3×12 = 150 + 180 = **330**. A₁(A₂A₃) = 360 + 600 = 960.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q34, Q35, Q36; [July 2018](../../previous-papers/july-2018-paper-2.md) Q25, Q27; December 2024 Q20 (from an unofficial copy).
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q34: Matrix chain 5, 10, 3, 12, 5.
+- Q35: Paradigm of Dijkstra's algorithm.
+- Q36: Match algorithms with paradigms.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q25: Average Huffman length for 0.08, 0.40, 0.25, 0.15, 0.12.
+- Q27: Match problems with algorithm design methods.
 
 ---
 

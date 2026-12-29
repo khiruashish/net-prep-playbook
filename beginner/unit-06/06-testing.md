@@ -123,6 +123,22 @@ A form accepts marks from 0 to 100.
 
 Testing shows that something is wrong. Debugging finds why. **Brute force:** print everything. **Backtracking:** go backwards from the failure. **Cause elimination:** guess causes and rule them out one by one; **binary search** through versions finds the change that broke it.
 
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q43: Regression testing and equivalence partitioning.
+- Q44: Top-down testing.
+- Q47: Validation, verification, testing, debugging.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q44: Normal order of testing.
+- Q45: Which testing follows a maintenance change?
+
 ---
 
 [Previous: Estimation and scheduling](../unit-06/05-estimation-and-scheduling.md) · [Next: Configuration management](../unit-06/07-configuration-management.md)

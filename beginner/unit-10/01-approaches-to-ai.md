@@ -4,7 +4,7 @@
 
 *What it means for a machine to be intelligent: Turing test, agents*
 
-**In this lesson:** the basics; A short history; The Turing test in detail; The rational agent approach; Agent types with one example: a robot cleaner; Kinds of environment, with examples.
+**In this lesson:** the basics; A short history; The Turing test in detail; The rational agent approach; Agent types with one example: a robot cleaner; Kinds of environment, with examples; What makes an environment uncertain?.
 
 ## The basics
 
@@ -80,6 +80,22 @@ Why prefer it to "acting like people"? It is more general than logic alone (some
 | Agents | Single | Multi | Multi | Multi |
 
 **Episodic** means each step stands alone, like checking parts on a belt. **Sequential** means that present choices affect later ones.
+
+## What makes an environment uncertain?
+
+It is **uncertain** if it is **not fully observable** or **not deterministic**. A simple reflex agent uses only the **present** percept: IF condition THEN action, with no memory of the past.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q71, Q72.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q71: When is an AI environment uncertain?
+- Q72: How does a simple reflex agent choose?
 
 ---
 

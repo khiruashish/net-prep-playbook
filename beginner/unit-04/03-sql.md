@@ -4,7 +4,7 @@
 
 *The language for asking a database questions: create, insert, select, join, views, triggers, injection*
 
-**In this lesson:** the basics; Data types and constraints; Queries on a sample table; Joins; Subqueries: IN, EXISTS, ANY, ALL; Views, procedures, functions and triggers; SQL injection and how to stop it.
+**In this lesson:** the basics; Data types and constraints; Queries on a sample table; Joins; Subqueries: IN, EXISTS, ANY, ALL; Views, procedures, functions and triggers; SQL injection and how to stop it; Storage, aggregates and nested queries.
 
 ## The basics
 
@@ -131,6 +131,51 @@ ps.setString(1, userInput);
 ```
 
 Also check the input, give the program only the permissions it needs, and do not show raw database errors.
+
+## Storage, aggregates and nested queries
+
+**CHAR(n)** always takes n places. **VARCHAR(n)** takes the real length plus a small length field. Example: 'Asha' in CHAR(10) takes 10; in VARCHAR(10) it holds 4 characters (plus the length).
+
+**Aggregate functions:** COUNT, SUM, AVG, MIN, MAX. They ignore NULL, except COUNT(\*).
+
+```sql
+INSERT INTO Emp VALUES (5, 'Tara', 'IT', 45000);            -- all columns
+INSERT INTO Emp (id, name) VALUES (6, 'Omar'), (7, 'Lila'); -- chosen columns, two rows
+
+-- the 3 most expensive books: fewer than 3 books cost more
+SELECT title FROM Book B
+WHERE (SELECT COUNT(*) FROM Book T WHERE T.price > B.price) < 3;
+```
+
+The inner query is **correlated**: it runs again for each book. "Fewer than n dearer books" means the **n most expensive**.
+
+A **view** is a virtual table. To change values use **UPDATE**; to change the structure use **ALTER**.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q16; [November 2017](../../previous-papers/november-2017-paper-2.md) Q16, Q17, Q20; [July 2018](../../previous-papers/july-2018-paper-2.md) Q61, Q62; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q11; December 2024 Q17 (from an unofficial copy).
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q16: Space for varchar(20) 'Ram' and char(20) 'Sita'.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q11: Meaning of a correlated SQL query.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q16: What is a view?
+- Q17: Which is an aggregate function?
+- Q20: Which command changes fields of a record?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q61: Which join returns the rows that satisfy the condition?
+- Q62: Query counting dearer books, condition "less than 7".
 
 ---
 

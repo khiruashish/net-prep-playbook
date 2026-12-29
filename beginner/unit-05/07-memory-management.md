@@ -4,7 +4,7 @@
 
 *Sharing memory: allocation, paging, segmentation, demand paging, page replacement, thrashing*
 
-**In this lesson:** the basics; Swapping and contiguous allocation; Paging: address arithmetic; Segmentation, worked; Demand paging and its cost; Page replacement, worked three ways; Frame allocation, thrashing and memory-mapped files.
+**In this lesson:** the basics; Swapping and contiguous allocation; Paging: address arithmetic; Segmentation, worked; Demand paging and its cost; Page replacement, worked three ways; Frame allocation, thrashing and memory-mapped files; Swap time and page table entries.
 
 ## The basics
 
@@ -100,6 +100,39 @@ LRU is a good, practical guess at Optimal. True LRU is costly, so systems use th
 **Working set:** the pages used in the last Δ steps. If the working sets of all processes together exceed the memory, pause one.
 
 **Memory-mapped file:** a file appears as part of memory, so reading a variable reads the file. Two processes can share it.
+
+## Swap time and page table entries
+
+**Worked example.** Swap out and in a 100 MB process. Transfer 50 MB a second, plus 8 ms delay each way. One way: 2 s + 0.008 s. Both: **4.016 s**. So systems swap pages, not whole processes.
+
+**Which part must a page table entry contain?** The **frame number**. The page number is not stored: it is the position in the table.
+
+**Worked example.** 64 pages of 512 bytes and 32 frames. Logical address: 6 + 9 = 15 bits. Physical: 5 + 9 = 14 bits.
+
+**Worked example.** LRU with 3 frames: 1, 2, 3, 2, 4, 2, 5, 2, 3, 4. Faults: 1, 2, 3, 4 (removes 1), 5 (removes 3), 3 (removes 4), 4 (removes 5): **7**.
+
+**Internal** fragmentation: fixed blocks and paging. **External:** variable blocks and segmentation.
+
+**Asked in:** June 2025 Q21 (from an unofficial copy); [July 2018](../../previous-papers/july-2018-paper-2.md) Q56, Q57, Q58; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q49; [December 2016](../../previous-papers/december-2016-paper-2.md) Q37.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q37: TLB 30 ns, memory 90 ns, hit ratio 70%.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q49: 64 pages and 32 frames of 512 bytes.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q56: Statements about fragmentation.
+- Q57: What must a page table entry contain?
+- Q58: LRU, 3 frames: 1, 2, 3, 2, 4, 2, 5, 2, 3, 4.
 
 ---
 

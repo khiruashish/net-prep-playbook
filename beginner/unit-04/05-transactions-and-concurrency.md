@@ -4,7 +4,7 @@
 
 *Many users at once without mistakes: ACID, serializability, locks, recovery*
 
-**In this lesson:** the basics; Transaction states; Schedules: view and conflict serialisable; Recoverable, cascadeless and strict; Locking in detail; Timestamp, optimistic and multiversion methods; Recovery with logs, worked; Isolation levels and security.
+**In this lesson:** the basics; Transaction states; Schedules: view and conflict serialisable; Recoverable, cascadeless and strict; Locking in detail; Timestamp, optimistic and multiversion methods; Recovery with logs, worked; Isolation levels and security; The phantom problem and predicate locks; Drawing the precedence graph, worked.
 
 ## The basics
 
@@ -112,6 +112,41 @@ The log holds: T1 start; T1 A: 100 → 50; T1 commit; T2 start; T2 B: 20 → 70;
 | Serializable | No | No | No |
 
 **Security:** **discretionary** control uses GRANT and REVOKE. **Mandatory** control gives labels such as secret and top secret: no read up, no write down (**Bell-LaPadula**). **Role-based** control gives rights to jobs, not people. **Statistical database security** stops people from working out one person's data from totals.
+
+## The phantom problem and predicate locks
+
+T1 counts all employees with salary above 50,000. T2 adds a new one. T1 counts again and finds one more: a **phantom**. Locking the rows that exist does not help, because the new row was not there to lock.
+
+**Cures:** **predicate lock** (lock the condition "salary > 50,000"), **index locking** (lock that part of the index), or lock the whole table.
+
+**Asked in:** December 2024 Q12 (from an unofficial copy).
+
+## Drawing the precedence graph, worked
+
+S: R1(X), R2(Y), W1(Y), W2(X).
+
+- R2(Y) before W1(Y): T2 → T1.
+- R1(X) before W2(X): T1 → T2.
+
+A loop: **not** conflict-serialisable.
+
+S′: R1(X), W1(X), R2(X), W2(X), R1(Y), W1(Y). The only conflicts are on X: T1 → T2. No loop: it equals T1, T2.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q7; [July 2018](../../previous-papers/july-2018-paper-2.md) Q65.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q7: Conflict serializability of two schedules.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q65: Are two schedules conflict serializable?
+- Q68: Which is *false* when a DBMS uses the operating system's authorisation?
 
 ---
 

@@ -4,7 +4,7 @@
 
 *Counting without listing: permutations, combinations, pigeonhole, inclusion-exclusion, mathematical induction*
 
-**In this lesson:** the basics; Which counting rule should I use?; Pigeonhole principle in detail; Inclusion-exclusion for three sets; Mathematical induction, a full proof; Binomial theorem and recurrence.
+**In this lesson:** the basics; Which counting rule should I use?; Pigeonhole principle in detail; Inclusion-exclusion for three sets; Mathematical induction, a full proof; Binomial theorem and recurrence; Clock (modular) arithmetic; Counting multiples in a range; Arrangements with repeated letters, and poker hands; Working out a recurrence forwards and backwards.
 
 ## The basics
 
@@ -88,6 +88,69 @@ Show that 1 + 2 + … + n = n(n + 1)/2.
 A **recurrence** defines a term from earlier terms, such as Fibonacci: F(n) = F(n−1) + F(n−2).
 
 **Worked example.** Solve a(n) = 5a(n−1) − 6a(n−2). Write r² − 5r + 6 = 0, so r = 2 or 3. The answer has the form a(n) = A·2ⁿ + B·3ⁿ. Find A and B from the first two terms.
+
+## Clock (modular) arithmetic
+
+a mod n is the remainder. a ≡ b (mod n) means that n divides a − b.
+
+**Worked example.** It is 4 o'clock on a 12-hour clock. After 101 hours: 101 mod 12 = 5, so it is **9 o'clock**.
+
+You may take remainders at any step: (a + b) mod n = ((a mod n) + (b mod n)) mod n. The same goes for ×. **Do not** do this with division.
+
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q1.
+
+## Counting multiples in a range
+
+Multiples of k from 1 to N: ⌊N/k⌋. Include 0 and negative numbers if the range has them.
+
+**Worked example.** Multiples of 6 from 0 to 100: 0, 6, …, 96: 17 of them.
+
+**Worked example.** Multiples of 6 from −6 to 34: −6, 0, 6, 12, 18, 24, 30: 7.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q4; June 2025 Q3 (from an unofficial copy).
+
+## Arrangements with repeated letters, and poker hands
+
+**Worked example.** BANANA has 6 letters: A three times, N twice. 6!/(3! 2!) = 720/12 = **60**.
+
+**Worked example.** 5 cards from 52: 52C5 = **2,598,960**.
+
+**Circular arrangements:** (n − 1)!, because turning the table changes nothing. Six people round a table: 120. For a necklace that can be turned over: (n − 1)!/2.
+
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q4; [July 2018](../../previous-papers/july-2018-paper-2.md) Q80; June 2025 Q2 (from an unofficial copy).
+
+## Working out a recurrence forwards and backwards
+
+**Worked example.** F(0) = 1, F(1) = 2, F(n) = F(n−1) + 2F(n−2). F(2) = 4, F(3) = 8, F(4) = 16. The pattern is 2ⁿ.
+
+**Backwards:** if h(n) = 2h(n−1) + 4 and h(4) = 92, then h(3) = (92 − 4)/2 = 44, h(2) = 20, h(1) = 8, h(0) = 2.
+
+**Catalan numbers** 1, 1, 2, 5, 14, 42 count brackets, binary trees and stack orders: C(2n, n)/(n + 1).
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q1; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q24.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q1: Values of a recursive sequence F(n) = (10F(n−1) + 100)/F(n−2).
+- Q4: Multiples of 6 between 0 and 100, and −6 and 34.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q24: h(4) = 88. Find h(0) = k.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q1: The time is 4. What is it after 101 hours?
+- Q4: Different arrangements of BANANA.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q80: Number of five-card hands.
 
 ---
 

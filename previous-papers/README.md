@@ -14,6 +14,8 @@ Use a real paper as a test: open the official PDF, write your answers, then chec
 
 Until 2017 the exam had three papers. Papers 2 and 3 were both on the subject. The present two-paper pattern began in July 2018, and the present syllabus in 2019.
 
+To study first, see [which lesson teaches each question](questions-by-lesson.md).
+
 ## Sessions since December 2018
 
 These exams are held on computers. I found **no official question paper** for them on the UGC or NTA pages I could open on 26 December 2026. Candidates see their own paper and responses for a few days when the provisional key is published.

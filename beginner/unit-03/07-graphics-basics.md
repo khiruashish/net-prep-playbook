@@ -4,7 +4,7 @@
 
 *Drawing on a screen dot by dot: raster and random scan, line, circle and ellipse drawing, filling*
 
-**In this lesson:** the basics; Display devices and monitors; Input devices; DDA and Bresenham, step by step; Midpoint circle, step by step; Filling shapes.
+**In this lesson:** the basics; Display devices and monitors; Input devices; DDA and Bresenham, step by step; Midpoint circle, step by step; Filling shapes; Refresh rate, aspect ratio and memory; Side effects of scan conversion; Segments and GKS.
 
 ## The basics
 
@@ -93,6 +93,55 @@ Mirror each dot 8 ways: (2, 5) also gives (5, 2), (−2, 5) and so on. The **mid
 **Inside or outside?** **Odd-even rule:** draw a ray from the point; an odd number of crossings means inside. **Non-zero winding rule:** count direction as well.
 
 **Boundary fill** starts inside and spreads until it meets the border colour. **Flood fill** replaces the old inside colour, so the border may have many colours. Both spread to **4** neighbours (up, down, left, right) or **8** (with diagonals). An 8-connected fill can leak through a thin diagonal border.
+
+## Refresh rate, aspect ratio and memory
+
+**Worked example.** 800 × 600 pixels with 100 ns for each pixel. One picture: 480,000 × 100 ns = 48 ms, so about **20.8** pictures a second.
+
+**Persistence:** how long the phosphor glows. **Flicker** is seen below about 50 to 60 pictures a second.
+
+**Parts of a CRT:** electron gun, control grid (brightness), focusing system, deflection plates or coils, phosphor screen.
+
+**Layers of an LCD:** polarising film, glass, transparent conductor, liquid crystal, and the same again. The crystal turns the light; the film lets only one direction through.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q8; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q13, Q15.
+
+## Side effects of scan conversion
+
+- **Staircase (jaggies):** a slanting line looks like steps.
+- **Unequal intensity:** a diagonal line has the same number of dots over a longer length, so it looks fainter: by a factor of √2 at 45°.
+- **Overstrike:** a dot drawn twice looks brighter.
+- **Picket fence problem:** evenly spaced bars do not fall on whole pixels. **Global aliasing** moves the bars unevenly; **local aliasing** keeps the distance but changes the total length.
+
+**Anti-aliasing:** **supersampling** (work at a higher resolution, then average) and **area sampling** (brightness = part of the pixel covered).
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q17.
+
+## Segments and GKS
+
+A **segment** is a named group of drawing commands. You can move, turn, resize, hide, highlight or delete it as a unit. **GKS** was the first international graphics standard; **PHIGS** added 3-D and nested structures.
+
+**DDA, worked:** from (0, 0) to (10, 5): slope 0.5, so (0, 0), (1, 0.5), (2, 1), (3, 1.5) before rounding.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q14, Q16, Q18.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q13: Statements on a CRT.
+- Q14: Operations on GKS segments.
+- Q15: Match parts of an LCD.
+- Q16: Which step of Bresenham's circle algorithm is wrong?
+- Q17: Side effects of scan conversion.
+- Q18: First four DDA points from (0,0) to (8,4).
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q8: 640 × 480 pixels, 200 ns each. Refresh rate?
 
 ---
 

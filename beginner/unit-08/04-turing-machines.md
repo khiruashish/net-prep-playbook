@@ -4,7 +4,7 @@
 
 *The simplest model of a full computer, and context-sensitive languages*
 
-**In this lesson:** the basics; A Turing machine at work; Variations of the Turing machine; Models of computation and the Church-Turing thesis; Recursive and recursively enumerable, compared; Grammars and the Chomsky hierarchy; The universal Turing machine.
+**In this lesson:** the basics; A Turing machine at work; Variations of the Turing machine; Models of computation and the Church-Turing thesis; Recursive and recursively enumerable, compared; Grammars and the Chomsky hierarchy; The universal Turing machine; Machines compared by power.
 
 ## The basics
 
@@ -87,6 +87,36 @@ Every type is properly inside the one above it (leaving aside the empty string f
 ## The universal Turing machine
 
 Write a machine's table as a string of 0s and 1s and put it on the tape with the input. A **universal** machine reads both and acts as that machine. So one machine can run all programs, as your phone does.
+
+## Machines compared by power
+
+| Machine | Does non-determinism add power? |
+|---|---|
+| Finite automaton | No |
+| Pushdown automaton | **Yes** |
+| Linear bounded automaton | Not known |
+| Turing machine | No |
+
+**Adding memory:** finite automaton + 1 stack = PDA. + 2 stacks = Turing machine. + 3 or more stacks: still a Turing machine. A finite automaton with one **queue** is also as strong as a Turing machine.
+
+**Counting languages:** RE languages are countable. **Non-RE** languages are uncountable.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q33, Q37; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q62, Q63.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q62: Which pair differs in power?
+- Q63: Which is false?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q33: How many auxiliary memories (stacks) make a PDA equal to a Turing machine?
+- Q37: Which machine recognises context-sensitive languages?
 
 ---
 

@@ -4,7 +4,7 @@
 
 *How two real systems do all of the above*
 
-**In this lesson:** the basics; Linux design and kernel modules; Linux processes and scheduling; Linux memory, files and network; Windows design and components; Terminal services and fast user switching; NTFS and Windows networking.
+**In this lesson:** the basics; Linux design and kernel modules; Linux processes and scheduling; Linux memory, files and network; Windows design and components; Terminal services and fast user switching; NTFS and Windows networking; The UNIX file system on disk; UNIX commands and vi.
 
 ## The basics
 
@@ -83,6 +83,60 @@ The **HAL** hides differences between machines. The **executive** includes the o
 In **NTFS** everything is a file, described in the **master file table (MFT)**. Very small files are kept inside the MFT itself. It has a log for recovery, compression, encryption (EFS) and access lists.
 
 **Networking:** **SMB** for shared folders and printers, **domains** and **Active Directory** for managing many computers together.
+
+## The UNIX file system on disk
+
+| Block | Holds |
+|---|---|
+| Boot block | The program that starts the system |
+| Superblock | Facts about the file system: size, free blocks |
+| Inode list | One inode for each file: owner, size, times, block addresses |
+| Data blocks | The contents |
+
+A file **name** is in the directory, not in the inode.
+
+**init** is process 1: the first **user** process and the ancestor of all others. Process 0 (swapper or idle) comes before it. Modern Linux uses **systemd** as process 1.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q51, Q54.
+
+## UNIX commands and vi
+
+| Command | Does |
+|---|---|
+| chmod a+x f | Everyone may run f |
+| chmod -R a+x d | The same for a whole folder tree |
+| head -3 f ∣ tr '[a-z]' '[A-Z]' | First three lines in capitals |
+| sed 's/old/new/g' f | Replace words |
+| wc -l f | Count lines |
+| sort f ∣ uniq | Remove repeated lines |
+| > and >> | Write to a file; add to a file |
+| vi key | Does |
+|---|---|
+| i, a | Insert before, after the cursor |
+| Esc | Back to command mode |
+| x, dd | Delete a letter, a line |
+| yy, p | Copy a line, paste |
+| r, R | Replace one letter, many |
+| u | Undo |
+| :w, :q, :wq | Save, quit, both |
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q74, Q75; [July 2018](../../previous-papers/july-2018-paper-2.md) Q55.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q51: Match blocks of the UNIX file system.
+- Q54: Which is wrong about init?
+- Q74: Change the first three lines to capitals.
+- Q75: Match vi commands.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q55: Make a directory tree executable by all.
 
 ---
 

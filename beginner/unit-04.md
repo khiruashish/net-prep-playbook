@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/04-database-management-systems.md)
 
-This unit has 9 lessons and 58 detailed sub-topics.
+This unit has 9 lessons and 65 detailed sub-topics.
 
 ## [1. Database concepts and architecture](unit-04/01-database-concepts-and-architecture.md)
 
@@ -13,6 +13,7 @@ A database is an organised store of facts: schemas, instances, three levels, dat
 - Database languages and interfaces
 - People who use a database
 - Centralised and client-server architecture
+- Phases of database design
 
 ## [2. Data modelling](unit-04/02-data-modelling.md)
 
@@ -25,6 +26,7 @@ Planning tables: ER diagrams, relational model, keys, constraints, relational al
 - Counting super keys
 - Relational algebra, worked
 - Relational calculus and Codd's rules
+- How the kinds of keys relate
 
 ## [3. SQL](unit-04/03-sql.md)
 
@@ -36,6 +38,7 @@ The language for asking a database questions: create, insert, select, join, view
 - Subqueries: IN, EXISTS, ANY, ALL
 - Views, procedures, functions and triggers
 - SQL injection and how to stop it
+- Storage, aggregates and nested queries
 
 ## [4. Normalisation](unit-04/04-normalisation.md)
 
@@ -48,6 +51,7 @@ Splitting tables to avoid repeated facts: functional dependency, 1NF to 5NF, BCN
 - Testing the normal form, worked
 - Lossless join and dependency preservation
 - Fourth and fifth normal forms
+- Lossless or not? Three quick cases
 
 ## [5. Transactions and concurrency](unit-04/05-transactions-and-concurrency.md)
 
@@ -60,6 +64,8 @@ Many users at once without mistakes: ACID, serializability, locks, recovery
 - Timestamp, optimistic and multiversion methods
 - Recovery with logs, worked
 - Isolation levels and security
+- The phantom problem and predicate locks
+- Drawing the precedence graph, worked
 
 ## [6. Query processing and optimization](unit-04/06-query-processing-and-optimization.md)
 
@@ -95,6 +101,7 @@ A big store for analysis, and finding patterns: OLAP, association rules, classif
 - Clustering, worked with k-means
 - Regression, hidden Markov models and sequences
 - Summarisation, dependency, link and social network analysis
+- Choosing the right mining task
 
 ## [9. Big data and NoSQL](unit-04/09-big-data-and-nosql.md)
 

@@ -4,7 +4,7 @@
 
 *Circuits that remember: registers, shift registers, counters, memory units*
 
-**In this lesson:** the basics; Latch and flip-flop; Excitation tables and conversion; Designing a sequential circuit; Shift registers, worked; Counters, worked; Memory unit: address and data lines.
+**In this lesson:** the basics; Latch and flip-flop; Excitation tables and conversion; Designing a sequential circuit; Shift registers, worked; Counters, worked; Memory unit: address and data lines; Designing a down counter with JK flip-flops; Set-up time, hold time and clock speed.
 
 ## The basics
 
@@ -106,6 +106,50 @@ Memory is a long row of numbered boxes. With k **address lines** you can name 2�
 **Worked example.** To build 4K × 8 from 1K × 4 chips: (4 ÷ 1) × (8 ÷ 4) = **8 chips**. A 2-to-4 decoder chooses the row of chips.
 
 **RAM** can be read and written. **ROM** is read only. **PROM** is written once, **EPROM** is erased by ultraviolet light, and **EEPROM / flash** is erased electrically (pen drives).
+
+## Designing a down counter with JK flip-flops
+
+A 3-bit down counter goes 7, 6, 5, …, 0, 7. A bit flips when all lower bits are **0**.
+
+| Flip-flop | J = K = |
+|---|---|
+| Q0 (lowest) | 1 |
+| Q1 | Q0′ |
+| Q2 | Q1′·Q0′ |
+
+**Worked example.** From 100 (4): Q0 flips to 1; Q0 was 0, so Q1 flips to 1; both were 0, so Q2 flips to 0. The result is 011 (3). Correct.
+
+For an **up** counter, use Q0 and Q1·Q0 without the bars.
+
+**Two flip-flops where the first clocks the second** make a ripple counter. If both toggle on the falling edge, it counts 00, 01, 10, 11. If the second is clocked from Q′ of the first, it counts down.
+
+**When does an RS flip-flop stay the same?** When S = R = 0.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q8; [July 2018](../../previous-papers/july-2018-paper-2.md) Q92, Q94.
+
+## Set-up time, hold time and clock speed
+
+**Set-up time:** the input must be steady before the clock edge. **Hold time:** and a little after it.
+
+Smallest clock period = flip-flop delay + logic delay + set-up time.
+
+**Worked example.** 5 ns + 12 ns + 3 ns = 20 ns, so at most 50 MHz.
+
+**Metastability:** if the input changes too near the edge, the output may hang between 0 and 1 for a while.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q8: JK inputs of a 3-bit down counter.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q92: RS flip-flop: when is the state unchanged?
+- Q94: Two JK flip-flops, the first one's output clocking the second.
 
 ---
 

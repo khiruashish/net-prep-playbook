@@ -2,7 +2,7 @@
 
 [Back to index](../README.md)
 
-Lessons for people with **no computer background**, in simple words: 91 lessons and 564 detailed sub-topics across all ten units. Each lesson starts with the basics, then explains every sub-topic, mostly with worked examples, tables or diagrams.
+Lessons for people with **no computer background**, in simple words: 91 lessons and 681 detailed sub-topics across all ten units. Each lesson starts with the basics, then explains every sub-topic, mostly with worked examples, tables or diagrams.
 
 New to computers? Start with [logic gates](unit-02/01-logic-gates-and-boolean-algebra.md), and press the switches in the [logic lab](beginner/logic-lab.html ':ignore').
 

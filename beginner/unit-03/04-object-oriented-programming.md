@@ -4,7 +4,7 @@
 
 *Building programs from objects that hold data and actions: class, object, encapsulation, polymorphism*
 
-**In this lesson:** the basics; Class, object and instantiation; Inheritance, with a picture; Abstract classes and interfaces; Polymorphism: two kinds; Association, aggregation and composition.
+**In this lesson:** the basics; Class, object and instantiation; Inheritance, with a picture; Abstract classes and interfaces; Polymorphism: two kinds; Association, aggregation and composition; Java points that papers like.
 
 ## The basics
 
@@ -86,6 +86,40 @@ An **interface** (Java) is only a list of promised actions. A class may follow m
 - **Association:** they know each other. A teacher and a student.
 - **Aggregation:** "has a", but the part can live alone. A team and its players.
 - **Composition:** "owns a"; the part ends with the whole. A house and its rooms.
+
+## Java points that papers like
+
+- A variable of a class or array type holds a **reference**. Passing it copies the reference, not the object, so a method can change the object's contents.
+- a = b for arrays makes both names show the **same** array. To copy the contents use clone() or a loop.
+- **final** variable: cannot change. **final** method: cannot be overridden. **final** class: cannot be extended.
+- A class extends **one** class but implements many interfaces.
+- An **abstract** class may have constructors and ordinary methods; it cannot be instantiated.
+- Replacing an inherited method is **overriding** (not overloading).
+
+```java
+int[] p = {3, 4, 5};
+int[] q = p;        // same array
+q[1] = 9;           // p[1] is now 9 too
+```
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q3, Q6; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q37, Q38, Q40.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q37: Abstraction and encapsulation.
+- Q38: Java arrays: copy the elements, then assign a reference.
+- Q39: Recursive Java method called with 60.
+- Q40: Abstract classes in Java.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q3: Java: a method changes one element of an array parameter and returns it.
+- Q6: Java: `final` class, single inheritance with interfaces, replacing an inherited method.
 
 ---
 

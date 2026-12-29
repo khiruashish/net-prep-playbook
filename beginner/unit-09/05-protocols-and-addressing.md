@@ -4,7 +4,7 @@
 
 *The rules and addresses: IPv4, IPv6, subnetting, TCP, UDP, DNS, HTTP, email*
 
-**In this lesson:** the basics; The IPv4 header; Subnetting, worked; Fragmentation, worked; IPv6; ARP, ICMP and delivery; UDP and TCP segments; TCP flow, error and congestion control; SCTP; WWW: URL and HTTP; DNS; E-mail, TELNET and FTP.
+**In this lesson:** the basics; The IPv4 header; Subnetting, worked; Fragmentation, worked; IPv6; ARP, ICMP and delivery; UDP and TCP segments; TCP flow, error and congestion control; SCTP; WWW: URL and HTTP; DNS; E-mail, TELNET and FTP; DHCP step by step, and booting; Binary addresses and largest sizes.
 
 ## The basics
 
@@ -190,6 +190,48 @@ flowchart LR
 | Folders, many devices | No | Yes |
 
 **TELNET** (port 23) logs in to a far computer but sends everything openly. Use **SSH** (22). **FTP** uses two connections: 21 for commands and 20 for data (active mode). It also sends passwords openly; SFTP is safe.
+
+## DHCP step by step, and booting
+
+```mermaid
+sequenceDiagram
+  New PC->>Everyone: DISCOVER (from 0.0.0.0)
+  DHCP server->>New PC: OFFER 192.168.1.20
+  New PC->>Everyone: REQUEST that one
+  DHCP server->>New PC: ACK, yours for 24 hours
+```
+
+Remember **DORA**. A computer with no address yet writes **0.0.0.0** ("this host"). **255.255.255.255** means everyone on this network. Older helpers: **RARP** (MAC to IP) and **BOOTP** (fixed list).
+
+**Asked in:** December 2024 Q10 (from an unofficial copy); [November 2017](../../previous-papers/november-2017-paper-2.md) Q30.
+
+## Binary addresses and largest sizes
+
+**Worked example.** 11000000 10101000 00000101 00001010 = 192.168.5.10. Turn each group of 8 separately.
+
+**MAC address:** 48 bits in every kind of Ethernet, Gigabit too.
+
+An IP packet holds at most 65,535 bytes. Minus 20 (IP) and 20 (TCP) leaves **65,495** bytes of TCP data in one segment. The application itself may hand TCP any amount; TCP cuts it into segments.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q43; [December 2016](../../previous-papers/december-2016-paper-2.md) Q27; [November 2017](../../previous-papers/november-2017-paper-2.md) Q28.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q27: Largest data the application can pass to TCP.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q28: Address size in Gigabit Ethernet.
+- Q30: Address used by a host while booting.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q43: Binary IPv4 address to dotted decimal.
 
 ---
 

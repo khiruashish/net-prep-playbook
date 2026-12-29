@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/03-programming-languages-graphics.md)
 
-This unit has 9 lessons and 56 detailed sub-topics.
+This unit has 9 lessons and 71 detailed sub-topics.
 
 ## [1. Language design and translation](unit-03/01-language-design-and-translation.md)
 
@@ -24,6 +24,7 @@ Kinds of data, and how a program chooses and repeats: abstraction, inheritance, 
 - Type equivalence, conversion and coercion
 - Scope: static and dynamic, worked
 - Parameter passing, worked
+- Strong, weak, static and dynamic typing
 
 ## [3. Programming in C](unit-03/03-programming-in-c.md)
 
@@ -39,6 +40,10 @@ Variables, operators, loops, functions, arrays, pointers, structures, files, com
 - Structures and unions
 - Files and command-line arguments
 - The preprocessor
+- Bit tricks
+- How \*p++ is read
+- Union bytes and byte order
+- Tracing loops
 
 ## [4. Object-oriented programming](unit-03/04-object-oriented-programming.md)
 
@@ -49,6 +54,7 @@ Building programs from objects that hold data and actions: class, object, encaps
 - Abstract classes and interfaces
 - Polymorphism: two kinds
 - Association, aggregation and composition
+- Java points that papers like
 
 ## [5. Programming in C++](unit-03/05-programming-in-c.md)
 
@@ -61,6 +67,8 @@ C with objects: constructors, overloading, templates, inheritance, virtual funct
 - Templates and the STL
 - Exceptions
 - Streams, files and multifile programs
+- Facts about C++ often asked
+- Which swap works?
 
 ## [6. Web programming](unit-03/06-web-programming.md)
 
@@ -71,6 +79,8 @@ Making web pages: HTML, DHTML, XML, scripting, Java, servlets, applets
 - XML, DTD and schema
 - Scripting: client side and server side
 - Java, applets and servlets
+- JavaScript scope and closures
+- HTML alignment, and CSS and XML facts
 
 ## [7. Graphics basics](unit-03/07-graphics-basics.md)
 
@@ -81,6 +91,9 @@ Drawing on a screen dot by dot: raster and random scan, line, circle and ellipse
 - DDA and Bresenham, step by step
 - Midpoint circle, step by step
 - Filling shapes
+- Refresh rate, aspect ratio and memory
+- Side effects of scan conversion
+- Segments and GKS
 
 ## [8. 2-D geometry and viewing](unit-03/08-2-d-geometry-and-viewing.md)
 
@@ -92,6 +105,7 @@ Move, turn and resize shapes with matrices; window to viewport; clipping lines a
 - The viewing pipeline
 - Line clipping, worked (Cohen-Sutherland)
 - Polygon clipping, worked (Sutherland-Hodgman)
+- Recognising a transformation from its matrix
 
 ## [9. 3-D graphics](unit-03/09-3-d-graphics.md)
 
@@ -104,3 +118,4 @@ Curves, surfaces, 3-D transforms, projection, and hiding surfaces you cannot see
 - Projections
 - Visible surface detection
 - Illumination and shading
+- Painter's algorithm and back faces

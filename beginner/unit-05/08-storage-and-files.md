@@ -4,7 +4,7 @@
 
 *Disk scheduling, disk structure, file access, directories, allocation methods, free space*
 
-**In this lesson:** the basics; Disk capacity and transfer time; All disk scheduling methods on one example; RAID levels; Directories, mounting and sharing; Allocation methods, worked; Free space, efficiency and recovery; I/O hardware and the kernel I/O subsystem.
+**In this lesson:** the basics; Disk capacity and transfer time; All disk scheduling methods on one example; RAID levels; Directories, mounting and sharing; Allocation methods, worked; Free space, efficiency and recovery; I/O hardware and the kernel I/O subsystem; Files on tape: the best order.
 
 ## The basics
 
@@ -112,6 +112,32 @@ C-SCAN and C-LOOK here count the return jump.
 A **controller** runs the device, and a **device driver** is the program that knows how to talk to it. **Block devices** (disk) move blocks. **Character devices** (keyboard) move single characters.
 
 The kernel offers: **scheduling** (order), **buffering** (hold data between fast and slow), **caching** (keep a copy), **spooling** (queue print jobs on disk) and error handling.
+
+## Files on tape: the best order
+
+On a tape you must pass all earlier files. If all are used equally often, store them **shortest first**.
+
+**Worked example.** Lengths 10, 5, 3. In that order the reading times are 10, 15, 18: average 14.3. Shortest first: 3, 8, 18: average **9.67**.
+
+If they are used with different chances, sort by length ÷ chance, smallest first.
+
+**C-SCAN** goes to the end and returns **without** serving on the way back.
+
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q37, Q38; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q50.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q50: SCAN from cylinder 23, moving down, 150 cylinders.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q37: Head goes to the end and returns without serving.
+- Q38: Best order of files on a sequential device.
 
 ---
 

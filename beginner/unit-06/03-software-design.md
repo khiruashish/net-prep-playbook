@@ -4,7 +4,7 @@
 
 *Planning before coding: architecture, coupling, cohesion, object-oriented design, interface design*
 
-**In this lesson:** the basics; Design ideas: abstraction, refinement, modularity; Cohesion types with examples; Coupling types with examples; Architectural styles; Design patterns; Data design, transform and transaction mapping; Object-oriented design and UML; User interface and component design.
+**In this lesson:** the basics; Design ideas: abstraction, refinement, modularity; Cohesion types with examples; Coupling types with examples; Architectural styles; Design patterns; Data design, transform and transaction mapping; Object-oriented design and UML; User interface and component design; More design patterns.
 
 ## The basics
 
@@ -118,6 +118,39 @@ In **structured design** a DFD becomes a **structure chart**. **Transform mappin
 Test it with real users: can they do the task without help?
 
 **Component design** fills in the inside with flowcharts, pseudocode or **decision tables**, which list every mix of conditions with its action.
+
+## More design patterns
+
+| Pattern | Does |
+|---|---|
+| Decorator | Adds behaviour to one object while running, like toppings on a pizza |
+| Proxy | Stands in for an object and controls access to it |
+| Composite | Treats one item and a group alike (files and folders) |
+| Iterator | Walks through items without showing the inside |
+| Template method | Fixed steps; children fill in some |
+| Command | Turns a request into an object, so undo is possible |
+| Builder | Makes a complicated object step by step |
+| Prototype | Copies an existing object |
+
+**Symbolic execution** runs a program with symbols in place of values, to check its paths.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q45; [July 2018](../../previous-papers/july-2018-paper-2.md) Q12, Q16, Q17; [December 2016](../../previous-papers/december-2016-paper-2.md) Q43.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q43: Statements on coupling and cohesion.
+- Q45: Pattern that adds behaviour at run time.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q12: Match software engineering terms.
+- Q16: Which statements on common, data and stamp coupling are right?
+- Q17: Which design pattern restricts access to an object?
 
 ---
 

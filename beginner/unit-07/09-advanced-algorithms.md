@@ -4,7 +4,7 @@
 
 *Number theory, polynomials and FFT, string matching, parallel, approximation and randomized methods*
 
-**In this lesson:** the basics; Number theoretic algorithms; Polynomials and the FFT; String matching, worked; Parallel sorting, searching and merging; Approximation algorithms; Randomised algorithms.
+**In this lesson:** the basics; Number theoretic algorithms; Polynomials and the FFT; String matching, worked; Parallel sorting, searching and merging; Approximation algorithms; Randomised algorithms; LZW and other compression, worked.
 
 ## The basics
 
@@ -119,6 +119,32 @@ Without the triangle inequality, no constant factor is possible for TSP unless P
 **Worked example.** A **Miller-Rabin** prime test is wrong with chance at most 1/4 in one round. After 10 rounds: at most (1/4)¹⁰, about one in a million.
 
 **Skip lists**, **random hashing** and **Karger's minimum cut** also use chance.
+
+## LZW and other compression, worked
+
+**LZW** builds a dictionary while reading. Send ababab. Start: a = 1, b = 2.
+
+| Read | Send | Add |
+|---|---|---|
+| a, next b | 1 | ab = 3 |
+| b, next a | 2 | ba = 4 |
+| ab, next a | 3 | aba = 5 |
+| ab, end | 3 | |
+
+Output 1, 2, 3, 3: four codes in place of six letters. The receiver rebuilds the same dictionary, so it need not be sent.
+
+**Run-length coding:** aaaabb → 4a2b. **Huffman:** short codes for common letters. These are **lossless**. JPEG and MP3 are **lossy**.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q67.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q67: Which is not in the LZ dictionary for abbaabbaab?
 
 ---
 
