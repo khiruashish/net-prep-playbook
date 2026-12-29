@@ -178,6 +178,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q67: Many-to-one from r1 to r2 as a functional dependency.
 - Q69: Which operations can violate a foreign key from R1 to R2?
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/04-data-modelling.md), in the style of the exam.
+
 ---
 
 [Previous: Database concepts and architecture](../unit-04/01-database-concepts-and-architecture.md) · [Next: SQL](../unit-04/03-sql.md)

@@ -170,6 +170,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q64: Which normal form do relations from an E-R model have?
 - Q66: R(a, b, c, d) with a → c and b → d.
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/04-normalisation.md), in the style of the exam.
+
 ---
 
 [Previous: SQL](../unit-04/03-sql.md) · [Next: Transactions and concurrency](../unit-04/05-transactions-and-concurrency.md)

@@ -303,6 +303,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 
 - Q43: Binary IPv4 address to dotted decimal.
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/09-protocols-and-addressing.md), in the style of the exam.
+
 ---
 
 [Previous: Functions of the layers](../unit-09/04-functions-of-the-layers.md) · [Next: Network security](../unit-09/06-network-security.md)

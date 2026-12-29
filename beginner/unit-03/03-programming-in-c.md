@@ -302,6 +302,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 
 - Q4: C union of a short and two chars, little-endian, bytes 5 and 2.
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/03-programming-in-c.md), in the style of the exam.
+
 ---
 
 [Previous: Data types and control](../unit-03/02-data-types-and-control.md) · [Next: Object-oriented programming](../unit-03/04-object-oriented-programming.md)

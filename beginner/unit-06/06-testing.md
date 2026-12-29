@@ -168,6 +168,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q44: Normal order of testing.
 - Q45: Which testing follows a maintenance change?
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/06-testing.md), in the style of the exam.
+
 ---
 
 [Previous: Estimation and scheduling](../unit-06/05-estimation-and-scheduling.md) · [Next: Configuration management](../unit-06/07-configuration-management.md)

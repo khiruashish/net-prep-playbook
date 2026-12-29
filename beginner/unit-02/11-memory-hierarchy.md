@@ -146,6 +146,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q91: What kind of chip is the motherboard's "CMOS"?
 - Q98: Which is not a cache mapping?
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/02-memory-hierarchy.md), in the style of the exam.
+
 ---
 
 [Previous: Input-output organization](../unit-02/10-input-output-organization.md) · [Next: Multiprocessors](../unit-02/12-multiprocessors.md)

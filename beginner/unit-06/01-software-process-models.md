@@ -187,6 +187,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 
 - Q19: Which is not a cleanroom strategy?
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/06-software-process-models.md), in the style of the exam.
+
 ---
 
 [Previous: Distributed systems](../unit-05/11-distributed-systems.md) · [Next: Requirements](../unit-06/02-requirements.md)

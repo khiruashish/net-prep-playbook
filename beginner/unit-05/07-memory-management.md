@@ -189,6 +189,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q57: What must a page table entry contain?
 - Q58: LRU, 3 frames: 1, 2, 3, 2, 4, 2, 5, 2, 3, 4.
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/05-memory-management.md), in the style of the exam.
+
 ---
 
 [Previous: Deadlocks](../unit-05/06-deadlocks.md) · [Next: Storage and files](../unit-05/08-storage-and-files.md)

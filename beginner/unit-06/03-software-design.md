@@ -184,6 +184,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q16: Which statements on common, data and stamp coupling are right?
 - Q17: Which design pattern restricts access to an object?
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/06-software-design.md), in the style of the exam.
+
 ---
 
 [Previous: Requirements](../unit-06/02-requirements.md) · [Next: Software quality](../unit-06/04-software-quality.md)

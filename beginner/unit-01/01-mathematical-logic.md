@@ -249,6 +249,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q79: Existential instantiation of ∃x AsHighAs(x, Everest).
 - Q85: Equivalent of ¬∃x Q(x).
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/01-mathematical-logic.md), in the style of the exam.
+
 ---
 
 [Next: Sets and relations](../unit-01/02-sets-and-relations.md)

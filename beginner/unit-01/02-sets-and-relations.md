@@ -264,6 +264,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q89: Which relation on functions Z to Z is an equivalence?
 - Q90: Which statement on orderings is true?
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/01-sets-and-relations.md), in the style of the exam.
+
 ---
 
 [Previous: Mathematical logic](../unit-01/01-mathematical-logic.md) · [Next: Counting and induction](../unit-01/03-counting-and-induction.md)

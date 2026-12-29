@@ -191,6 +191,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q36: S → SbS | a, and S → aB | ab with B → b possible.
 - Q38: 0ⁿ1ⁿ2ⁿ
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/08-context-free-languages.md), in the style of the exam.
+
 ---
 
 [Previous: Regular languages](../unit-08/02-regular-languages.md) · [Next: Turing machines](../unit-08/04-turing-machines.md)

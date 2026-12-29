@@ -210,6 +210,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 - Q31: When are two finite state machines equivalent?
 - Q32: Four-state machine; what does it accept?
 
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/08-regular-languages.md), in the style of the exam.
+
 ---
 
 [Previous: Theory of computation basics](../unit-08/01-theory-of-computation-basics.md) · [Next: Context-free languages](../unit-08/03-context-free-languages.md)
