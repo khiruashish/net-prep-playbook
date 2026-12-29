@@ -45,6 +45,8 @@ Uniform cost.
 
 </details>
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q92; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q82.
+
 ## State space representation, worked
 
 **Water jugs:** a 4-litre and a 3-litre jug; get exactly 2 litres. A state is (x, y).
@@ -54,6 +56,8 @@ Uniform cost.
 **A problem has five parts:** start state, actions, result of actions, goal test, path cost.
 
 **Worked example.** The 8-puzzle has 9! = 362,880 arrangements, but only half, 181,440, can be reached.
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q35.
 
 ## Blind search compared
 
@@ -66,6 +70,8 @@ Uniform cost.
 **Bidirectional search** starts from both ends and meets in the middle: about 2 × b^(d/2).
 
 **Worked example.** b = 10, d = 6: BFS makes about 1.1 million nodes; bidirectional about 2200.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q93; [November 2021](../../previous-papers/sessions/november-2021.md) Q52; [December 2023](../../previous-papers/sessions/december-2023.md) Q75.
 
 ## Heuristics, worked with the 8-puzzle
 
@@ -87,6 +93,8 @@ Edges: S–A 1, S–B 4, A–B 2, A–G 12, B–G 5. Guesses h: S 7, A 6, B 4, G
 
 Best path **S-A-B-G**, cost 8.
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q94; [November 2020](../../previous-papers/sessions/november-2020.md) Q73; [November 2021](../../previous-papers/sessions/november-2021.md) Q54; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q37; [December 2023](../../previous-papers/sessions/december-2023.md) Q73.
+
 ## Local search and its traps
 
 | Trap | Meaning | Cure |
@@ -101,6 +109,8 @@ Best path **S-A-B-G**, cost 8.
 
 **Beam search** keeps the best k states only.
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q80.
+
 ## Constraint satisfaction and means-ends analysis
 
 **Constraint satisfaction:** give values to variables without breaking rules: Sudoku, map colouring, timetables. Helpful tricks: choose the variable with the fewest options (**MRV**), and remove impossible values early (**forward checking**, **arc consistency**).
@@ -108,6 +118,8 @@ Best path **S-A-B-G**, cost 8.
 **Means-ends analysis:** find the biggest difference between now and the goal, and choose an action that reduces it.
 
 **AO\*:** for problems that split into parts that must **all** be solved.
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q69.
 
 ## Min-max with alpha-beta, worked
 
@@ -121,13 +133,15 @@ Max chooses **3**. Two leaves were never looked at.
 
 **Alpha:** best so far for Max. **Beta:** best so far for Min. Cut when alpha ≥ beta. Real games stop at some depth and use an **evaluation function**.
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q97; [June 2019](../../previous-papers/sessions/june-2019.md) Q91; [December 2019](../../previous-papers/sessions/december-2019.md) Q60; [November 2020](../../previous-papers/sessions/november-2020.md) Q63; [November 2021](../../previous-papers/sessions/november-2021.md) Q53; [September 2022](../../previous-papers/sessions/september-2022.md) Q70; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q39; [December 2023](../../previous-papers/sessions/december-2023.md) Q65.
+
 ## Joining heuristics, and what A\* expands
 
 If you have several admissible heuristics and none is always best, use **h(n) = max(h₁(n), h₂(n), …)**. It never guesses too high and is at least as good as each. (Adding them may guess too high.)
 
 Let C\* be the best cost. A\* expands **all** nodes with f &lt; C\*, **some** with f = C\*, and **none** with f > C\*.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q73, Q74.
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q73, Q74; [December 2018](../../previous-papers/sessions/december-2018.md) Q95; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q37.
 
 ## AND-OR graphs, worked
 
@@ -140,7 +154,7 @@ Choose C and D: **11**. **AO\*** repeats this, updating costs upwards whenever a
 
 **For game playing** use min-max with alpha-beta; not hill climbing or plain best-first search.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q56, Q58.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q56, Q58; [December 2018](../../previous-papers/sessions/december-2018.md) Q96; [November 2020](../../previous-papers/sessions/november-2020.md) Q90.
 
 ## Previous-year questions on this lesson
 

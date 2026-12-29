@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; General register organisation; Stack organisation; Instruction formats, one sum four ways; All addressing modes, worked; Status flags and program control; RISC and CISC; Matching addressing modes to uses; Special registers and RISC, in exam words.
 
-**Exam weight:** 7 questions in 6 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 10 questions in 7 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -77,6 +77,8 @@ Fewer addresses make each instruction shorter but the program longer.
 
 **Worked example.** A 32-bit instruction has two 12-bit addresses. 8 bits remain, giving 256 two-address instructions. If only 250 are used, the 6 free codes give 6 × 2¹² = 24,576 one-address instructions. This is **expanding opcode**.
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q14; [December 2019](../../previous-papers/sessions/december-2019.md) Q10.
+
 ## All addressing modes, worked
 
 The instruction holds the number 500. PC = 202 after fetching, R1 = 400, index register = 100. Memory: M[500] = 800, M[400] = 700.
@@ -93,11 +95,15 @@ The instruction holds the number 500. PC = 202 after fetching, R1 = 400, index r
 | Auto-increment | 400, then R1 = 401 | 700 |
 | Auto-decrement | R1 = 399 first, then 399 | M[399] |
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q13; [June 2019](../../previous-papers/sessions/june-2019.md) Q11; [December 2019](../../previous-papers/sessions/december-2019.md) Q86.
+
 ## Status flags and program control
 
 After each calculation the ALU sets **flags**: **Z** (zero), **S** (negative), **C** (carry), **V** (overflow). A conditional jump looks at them. "Jump if equal" is really "subtract and jump if Z = 1".
 
 **Worked example.** 0111 + 0001 = 1000 in 4 bits. As signed numbers 7 + 1 gives −8, so V = 1. There is no carry out, so C = 0.
+
+**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q83.
 
 ## RISC and CISC
 
@@ -111,6 +117,8 @@ After each calculation the ALU sets **flags**: **Z** (zero), **S** (negative), *
 | Example | ARM, MIPS | Intel x86 |
 
 Some RISC chips use **register windows**: a call uses the next set of registers instead of saving to memory.
+
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q89.
 
 ## Matching addressing modes to uses
 
@@ -141,7 +149,7 @@ Some RISC chips use **register windows**: a call uses the next set of registers 
 | RISC has many addressing modes | No |
 | In RISC, any instruction may use memory | No, only load and store |
 
-**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q109; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q133.
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q68; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q133.
 
 ## Previous-year questions on this lesson
 

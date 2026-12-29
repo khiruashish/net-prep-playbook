@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Working with strings and languages; Non-computational problems; The diagonal argument; Russell's paradox.
 
-**Exam weight:** 1 questions in 1 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 0 questions in 0 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 

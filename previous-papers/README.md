@@ -32,9 +32,14 @@ NTA has published final answer keys for some sessions. They list *question IDs*,
 
 ### Copies on another website
 
-These are not official links. On 29 December 2026 the site [ntaexampapers.com](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) showed Computer Science papers for August 2024, June 2025, December 2025 (held January 2026) and June 2026. The beginner lessons name the question numbers from three of them (not June 2025) beside the matching concepts. For June 2019 and June 2023 the numbers come from solved copies on other sites. Numbers for these sessions may differ in your copy, because the online exam can show questions in another order.
+These are not official links. On 29 December 2026 the site [ntaexampapers.com](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) showed Computer Science papers for August 2024, June 2025, December 2025 (held January 2026) and June 2026.
 
-For every session from December 2018 to June 2026, the page [questions by lesson](questions-by-lesson.md) lists the question numbers of the Physics Wallah PDFs or of the NTA file, and says which. Where a lesson links a session name to that page, it uses those numbers.
+### How the lessons use these papers
+
+Every session from December 2018 to June 2026 has been matched question by question. Under a sub-topic, "Asked in" names the sessions and question numbers. The page of each session, linked from [questions by lesson](questions-by-lesson.md), shows the sub-topic for every question.
+
+- **Numbering:** the numbers follow the Physics Wallah previous-year PDFs (1 to 100). December 2025 and June 2026 follow the NTA file (Q51 to Q150). The online exam shows questions in a different order to different people, so another copy may have other numbers.
+- **A guide, not a key:** many questions touch more than one sub-topic. Only the closest one is named. A few lines marked "from an unofficial copy" use the numbers of other solved copies.
 
 ## Why the full questions are not copied here
 

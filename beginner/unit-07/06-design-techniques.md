@@ -4,9 +4,9 @@
 
 *Divide and conquer, greedy, dynamic programming, backtracking, branch and bound*
 
-**In this lesson:** the basics; Divide and conquer, more examples; Greedy: activity selection and job sequencing; Dynamic programming: LCS, worked; Dynamic programming: 0/1 knapsack, worked; Dynamic programming: matrix chain, worked; Backtracking: N queens; Branch and bound; Which method is which paradigm?; Steps and limits of the methods.
+**In this lesson:** the basics; Divide and conquer, more examples; Greedy: activity selection and job sequencing; Dynamic programming: LCS, worked; Dynamic programming: 0/1 knapsack, worked; Dynamic programming: matrix chain, worked; Backtracking: N queens; Branch and bound; Which method is which paradigm?; Steps and limits of the methods; Memoisation, and four ways to Fibonacci.
 
-**Exam weight:** 24 questions in 12 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 25 questions in 13 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -37,12 +37,16 @@ It stores each answer, so nothing is worked out twice.
 
 </details>
 
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q91, Q92, Q93, Q94.
+
 ## Divide and conquer, more examples
 
 - **Maximum and minimum together:** 3n/2 − 2 comparisons instead of 2n − 2. For 8 items 10, not 14.
 - **Strassen:** multiplies 2 × 2 blocks with 7 multiplications, not 8.
 - **Karatsuba:** multiplies long numbers in about n^1.58.
 - **Closest pair of points:** O(n log n).
+
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q56; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q58; [December 2024](../../previous-papers/sessions/december-2024.md) Q63.
 
 ## Greedy: activity selection and job sequencing
 
@@ -70,6 +74,8 @@ Longest common subsequence of ABCB and BDCB. If the letters match: diagonal + 1.
 
 Length **3**: BCB.
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q23; [December 2023](../../previous-papers/sessions/december-2023.md) Q2; [June 2025](../../previous-papers/sessions/june-2025.md) Q41.
+
 ## Dynamic programming: 0/1 knapsack, worked
 
 Capacity 5. Items (weight, value): (2, 3), (3, 4), (4, 5).
@@ -82,6 +88,8 @@ Capacity 5. Items (weight, value): (2, 3), (3, 4), (4, 5).
 | All | 0 | 0 | 3 | 4 | 5 | 7 |
 
 Best value **7**, with the first two items. Rule: the larger of "skip it" and "take it + best for the room left".
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q95; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q83.
 
 ## Dynamic programming: matrix chain, worked
 
@@ -131,7 +139,7 @@ It works like backtracking for "best" problems. For each branch, work out a **bo
 
 **Worked example.** Matrix chain with sizes 5, 10, 3, 12: (A₁A₂)A₃ = 5×10×3 + 5×3×12 = 150 + 180 = **330**. A₁(A₂A₃) = 360 + 600 = 960.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q34, Q35, Q36; [July 2018](../../previous-papers/july-2018-paper-2.md) Q25, Q27; December 2024 Q20 (from an unofficial copy).
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q34, Q35, Q36; [July 2018](../../previous-papers/july-2018-paper-2.md) Q25, Q27; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q72; [June 2025](../../previous-papers/sessions/june-2025.md) Q37; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q97.
 
 ## Steps and limits of the methods
 
@@ -141,7 +149,23 @@ It works like backtracking for "best" problems. For each branch, work out a **bo
 
 **Bitonic tour:** a round trip that goes only left to right and then only right to left; dynamic programming solves it in O(n²), although the general travelling salesman problem is hard.
 
-**Asked in:** June 2019 Q38 (from an unofficial copy); [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q96, Q97; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q98; June 2023 Q11 (from an unofficial copy).
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q68; [June 2025](../../previous-papers/sessions/june-2025.md) Q83; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q96, Q97.
+
+## Memoisation, and four ways to Fibonacci
+
+**Memoisation:** work from the top, but write each answer in a table and look there first. **Tabulation:** fill the table from the bottom. Both are dynamic programming and need **overlapping** smaller problems.
+
+| Fibonacci number n | Steps |
+|---|---|
+| Plain recursion | Θ(φⁿ), φ ≈ 1.618 |
+| Memoisation or tabulation | Θ(n) |
+| Powers of the matrix (1 1; 1 0) by squaring | Θ(log n) |
+
+**Worked example.** Plain recursion for f(5) calls f(2) three times. With a table each value is worked out only once.
+
+Merge sort gains nothing from a table, because its smaller problems are all different.
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q76; [June 2023](../../previous-papers/sessions/june-2023.md) Q85.
 
 ## Previous-year questions on this lesson
 

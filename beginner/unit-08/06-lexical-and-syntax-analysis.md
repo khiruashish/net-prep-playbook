@@ -4,9 +4,9 @@
 
 *A compiler reads words, then grammar: tokens, top-down LL, bottom-up LR parsing*
 
-**In this lesson:** the basics; Associativity and precedence; Grammar transformations, worked; FIRST and FOLLOW, worked; Building and using an LL(1) table; Bottom-up: shift and reduce, worked; LR items and conflicts; Operator precedence and error recovery; What each compiler part produces; FIRST, FOLLOW and table counting, worked; Finding handles.
+**In this lesson:** the basics; Associativity and precedence; Grammar transformations, worked; FIRST and FOLLOW, worked; Building and using an LL(1) table; Bottom-up: shift and reduce, worked; LR items and conflicts; Operator precedence and error recovery; What each compiler part produces; FIRST, FOLLOW and table counting, worked; Finding handles; Start and end of LL and LR parsing.
 
-**Exam weight:** 30 questions in 15 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 28 questions in 15 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -43,6 +43,8 @@ Syntax analysis.
 
 </details>
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q39; [November 2021](../../previous-papers/sessions/november-2021.md) Q40; [December 2023](../../previous-papers/sessions/december-2023.md) Q81.
+
 ## Associativity and precedence
 
 **Precedence:** × before +. **Associativity:** the order for equal operators. 9 − 5 − 2 = 2 from left to right, but 6 if done from the right. Most are **left** associative; power and = are **right** associative: 2^3^2 = 2^9 = 512.
@@ -67,6 +69,8 @@ X  → else S | ε
 
 A top-down parser would loop for ever on left recursion, and could not choose between two rules that begin alike.
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q40; [June 2026](../../previous-papers/sessions/june-2026.md) Q149.
+
 ## FIRST and FOLLOW, worked
 
 ```text
@@ -84,6 +88,8 @@ F → ( E ) | id
 | F | ( id | \* + $ ) |
 
 **FOLLOW rules:** put $ after the start symbol. In A → αBβ, FOLLOW(B) gets FIRST(β) without ε. If β can vanish, it also gets FOLLOW(A).
+
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q18; [June 2026](../../previous-papers/sessions/june-2026.md) Q146, Q147.
 
 ## Building and using an LL(1) table
 
@@ -129,6 +135,8 @@ An **item** has a dot that shows how far we have read: E → E · + T. A set of 
 
 Joining CLR states into LALR can create a new **reduce-reduce** conflict but never a new shift-reduce one.
 
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q48; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q1; [June 2026](../../previous-papers/sessions/june-2026.md) Q150.
+
 ## Operator precedence and error recovery
 
 **Operator precedence parsing** compares neighbouring operators with &lt;·, ≐ and ·>. It suits expressions and needs a grammar with no ε rules and no two variables side by side.
@@ -148,7 +156,7 @@ Joining CLR states into LALR can create a new **reduce-reduce** conflict but nev
 
 A **top-down** parser gives a **leftmost** derivation. A **bottom-up** parser gives a **rightmost** derivation in reverse.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q39; [November 2017](../../previous-papers/november-2017-paper-2.md) Q35.
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q35; [July 2018](../../previous-papers/july-2018-paper-2.md) Q39; [June 2023](../../previous-papers/sessions/june-2023.md) Q60; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q71; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q100.
 
 ## FIRST, FOLLOW and table counting, worked
 
@@ -168,7 +176,7 @@ Row B has 3 filled boxes and D has 2. No box has two rules, so it is **LL(1)**.
 
 **What goes into each phase?** Characters → lexical; tokens → syntax; syntax tree → semantic; intermediate code → code generator. **Shift-reduce parser parts:** stack, input buffer, parsing table.
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q147, Q148; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q107; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q101; June 2019 Q27 (from an unofficial copy); June 2023 Q77 (from an unofficial copy).
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q74; [December 2023](../../previous-papers/sessions/december-2023.md) Q71; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q107; [June 2026](../../previous-papers/sessions/june-2026.md) Q147, Q148.
 
 ## Finding handles
 
@@ -180,7 +188,22 @@ A **handle** is the piece to be reduced next in bottom-up parsing.
 
 **yacc** makes **LALR(1)** parsers. **Weak to strong:** LR(0), SLR(1), LALR(1), LR(1).
 
-**Asked in:** [December 2023](../../previous-papers/questions-by-lesson.md) Q24; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q31; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q31; [December 2024](../../previous-papers/questions-by-lesson.md) Q74; [June 2025](../../previous-papers/questions-by-lesson.md) Q88.
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q91; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q31; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q31; [June 2023](../../previous-papers/sessions/june-2023.md) Q68; [December 2023](../../previous-papers/sessions/december-2023.md) Q24; [December 2024](../../previous-papers/sessions/december-2024.md) Q74; [June 2025](../../previous-papers/sessions/june-2025.md) Q88.
+
+## Start and end of LL and LR parsing
+
+w is the input and $ marks the end. The top of the stack is written on the right for LR and on the left for LL.
+
+| | Stack | Input |
+|---|---|---|
+| LL starts | S $ | w $ |
+| LL ends | $ | $ |
+| LR starts | $ | w $ |
+| LR ends | $ S | $ |
+
+**Why so different?** LL begins with the start symbol and breaks it down. LR begins with an empty stack and builds up to the start symbol.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q73.
 
 ## Previous-year questions on this lesson
 

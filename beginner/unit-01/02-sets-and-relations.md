@@ -4,9 +4,9 @@
 
 *Groups of things and links between them: equivalence relations, partial order, lattices*
 
-**In this lesson:** the basics; Set operations and their laws; How to show a relation: matrix and graph; Closures; Equivalence classes; Partial order, Hasse diagram and lattice; Laws of set algebra; Functions: one-one, onto, inverse and composition; Boolean product of matrices; Testing relations quickly; Relations given as lists: which properties?; Power sets inside power sets; Joining two relations, and counting relations; Member or subset? And dictionary order.
+**In this lesson:** the basics; Set operations and their laws; How to show a relation: matrix and graph; Closures; Equivalence classes; Partial order, Hasse diagram and lattice; Laws of set algebra; Functions: one-one, onto, inverse and composition; Boolean product of matrices; Testing relations quickly; Relations given as lists: which properties?; Power sets inside power sets; Joining two relations, and counting relations; Member or subset? And dictionary order; Floor and ceiling, worked; Numbers that are in two lists at once; Counting more kinds of relations and functions.
 
-**Exam weight:** 29 questions in 16 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 30 questions in 16 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -39,6 +39,8 @@ No. It is not reflexive (nobody is taller than themselves) and not symmetric.
 
 </details>
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q5.
+
 ## Set operations and their laws
 
 Take U = {1, …, 8}, A = {1, 2, 3, 4}, B = {3, 4, 5}.
@@ -52,6 +54,8 @@ Take U = {1, …, 8}, A = {1, 2, 3, 4}, B = {3, 4, 5}.
 De Morgan also works for sets: (A ∪ B)′ = A′ ∩ B′. **Disjoint** sets share nothing. A **partition** cuts a set into pieces that do not overlap and leave nothing out.
 
 **Cartesian product** A × B is every pair (a, b). If A has m items and B has n, it has m × n pairs.
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q64; [June 2023](../../previous-papers/sessions/june-2023.md) Q76.
 
 ## How to show a relation: matrix and graph
 
@@ -83,6 +87,8 @@ A **closure** adds the fewest pairs needed to give a relation some property.
 
 **Worked example.** R = {(1,2), (2,3)} on {1, 2, 3}. Transitive closure: add (1,3). Reflexive closure: add (1,1), (2,2), (3,3).
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q9.
+
 ## Equivalence classes
 
 An equivalence relation puts items into boxes. Each box is an **equivalence class**. Everyone in a box is related to everyone else in it, and to nobody outside.
@@ -90,6 +96,8 @@ An equivalence relation puts items into boxes. Each box is an **equivalence clas
 **Worked example.** On whole numbers, say a R b if a − b is divisible by 3. The classes are {…, 0, 3, 6, …}, {…, 1, 4, 7, …} and {…, 2, 5, 8, …}: three boxes, by remainder.
 
 **The number of equivalence relations** on n items equals the number of ways to partition them. These are the **Bell numbers**: 1, 2, 5, 15, 52 for n = 1 to 5.
+
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q33; [December 2023](../../previous-papers/sessions/december-2023.md) Q43.
 
 ## Partial order, Hasse diagram and lattice
 
@@ -109,6 +117,8 @@ flowchart BT
 - **Least upper bound (join)** of 2 and 3 is 6. **Greatest lower bound (meet)** is 1.
 - If every pair has a join and a meet, it is a **lattice**. This one is.
 - **Total order:** every pair can be compared, as with ≤ on numbers. Its Hasse diagram is a straight line.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q1; [December 2019](../../previous-papers/sessions/december-2019.md) Q4; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q2.
 
 ## Laws of set algebra
 
@@ -182,7 +192,7 @@ A 4 × 3 matrix with a 3 × 4 matrix gives a 4 × 4 result.
 
 ≠ is not a partial order, because it is not reflexive.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q88, Q89, Q90.
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q88, Q89, Q90; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q7.
 
 ## Relations given as lists: which properties?
 
@@ -197,7 +207,7 @@ On {1, 2, 3, 4}:
 
 **Trap: "or" in a definition.** On pairs, "(a, b) R (c, d) if a ≤ c **and** b ≤ d" is a partial order. With **or** it is not: (1, 5) R (2, 3) and (2, 3) R (1, 5) both hold, yet the pairs differ, so it is not antisymmetric.
 
-**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q124; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q61; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q54.
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q39; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q43; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q54; [June 2026](../../previous-papers/sessions/june-2026.md) Q61.
 
 ## Power sets inside power sets
 
@@ -207,7 +217,7 @@ The power set of n items has 2ⁿ members. Count the **top-level** items only.
 
 **Worked example.** P(∅) = {∅} has 1. P(P(∅)) has 2. P(P(P(∅))) has 4.
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q62.
+**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q62.
 
 ## Joining two relations, and counting relations
 
@@ -225,7 +235,7 @@ The power set of n items has 2ⁿ members. Count the **top-level** items only.
 
 **"Nearly equal" is not transitive.** Let x R y mean "x and y differ by less than 1". 0 R 0.7 and 0.7 R 1.4, but 0 and 1.4 differ too much. It is reflexive and symmetric only.
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q64; [December 2019](../../previous-papers/questions-by-lesson.md) Q8; [September 2022](../../previous-papers/questions-by-lesson.md) Q74.
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q8; [September 2022](../../previous-papers/sessions/september-2022.md) Q74; [June 2026](../../previous-papers/sessions/june-2026.md) Q64.
 
 ## Member or subset? And dictionary order
 
@@ -241,7 +251,54 @@ The power set of n items has 2ⁿ members. Count the **top-level** items only.
 
 **Lexicographic (dictionary) order:** compare from the left; a shorter word that is the start of a longer one comes first. Example: 0 &lt; 00 &lt; 01 &lt; 010 &lt; 1.
 
-**Asked in:** [November 2020](../../previous-papers/questions-by-lesson.md) Q74; [December 2024](../../previous-papers/questions-by-lesson.md) Q89; [December 2023](../../previous-papers/questions-by-lesson.md) Q66.
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q74; [December 2023](../../previous-papers/sessions/december-2023.md) Q66; [December 2024](../../previous-papers/sessions/december-2024.md) Q89.
+
+## Floor and ceiling, worked
+
+**Floor** ⌊x⌋ is the largest whole number not above x. **Ceiling** ⌈x⌉ is the smallest whole number not below x.
+
+| x | ⌊x⌋ | ⌈x⌉ |
+|---|---|---|
+| 4.2 | 4 | 5 |
+| 7 | 7 | 7 |
+| −4.2 | −5 | −4 |
+
+**Watch the minus sign:** the floor always goes **down**, so ⌊−4.2⌋ is −5.
+
+**Always true:** ⌈−x⌉ = −⌊x⌋, and ⌊2x⌋ = ⌊x⌋ + ⌊x + ½⌋.
+
+**Not always true:** ⌈x + y⌉ = ⌈x⌉ + ⌈y⌉. Example: x = y = 0.5: the left side is 1 and the right side is 2.
+
+**A handy test:** to show that a rule is false, one example is enough. Try 0.5 first.
+
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q22.
+
+## Numbers that are in two lists at once
+
+Which numbers are in both 3k + 1 and 5k + 2 (k = 0, 1, 2 …)?
+
+1. Write both: 1, 4, **7**, 10, 13, 16, 19, **22** … and 2, **7**, 12, 17, **22** …
+2. The first common number is 7.
+3. After that they meet again every LCM(3, 5) = 15 steps.
+
+So the common numbers are **15k + 7**: 7, 22, 37 …
+
+If the two steps share a factor, there may be no common number at all. Example: 4k + 1 is always odd and 6k + 2 always even: they never meet.
+
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q84.
+
+## Counting more kinds of relations and functions
+
+For a set with n items:
+
+| Kind | Number | n = 3 |
+|---|---|---|
+| Antisymmetric | 2ⁿ × 3^(n(n − 1)/2) | 216 |
+| Equivalence relations (Bell numbers) | 1, 2, 5, 15, 52 … | 5 |
+| Functions to itself | nⁿ | 27 |
+| One-to-one functions to itself | n! | 6 |
+
+**Why 3 in the first line?** For two different items a and b there are three choices: only (a, b), only (b, a), or neither.
 
 ## Previous-year questions on this lesson
 

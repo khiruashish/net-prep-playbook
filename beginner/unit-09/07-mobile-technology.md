@@ -43,6 +43,8 @@ HLR.
 
 </details>
 
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q74; [June 2023](../../previous-papers/sessions/june-2023.md) Q39.
+
 ## Cellular ideas, worked
 
 **Worked example.** 1001 channels, cluster of 7: each cell gets 143.
@@ -124,7 +126,7 @@ GSM voice holds a line for the whole call. **GPRS** (2.5G) adds packets: always 
 | 4G | LTE | Over IP | OFDMA |
 | 5G | NR | Over IP | Millimetre waves, very low delay |
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q44; [December 2016](../../previous-papers/december-2016-paper-2.md) Q48, Q49.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q48, Q49; [July 2018](../../previous-papers/july-2018-paper-2.md) Q44; [December 2018](../../previous-papers/sessions/december-2018.md) Q65.
 
 ## Wireless numbers, MANET and satellites
 
@@ -141,7 +143,7 @@ GSM voice holds a line for the whole call. **GPRS** (2.5G) adds packets: always 
 
 **Piconet:** one master, up to 7 active slaves.
 
-**Asked in:** [December 2024](../../previous-papers/questions-by-lesson.md) Q4; [June 2025](../../previous-papers/questions-by-lesson.md) Q3; [November 2021](../../previous-papers/questions-by-lesson.md) Q92; [December 2019](../../previous-papers/questions-by-lesson.md) Q55.
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q55; [November 2021](../../previous-papers/sessions/november-2021.md) Q92; [December 2024](../../previous-papers/sessions/december-2024.md) Q4; [June 2025](../../previous-papers/sessions/june-2025.md) Q3.
 
 ## Previous-year questions on this lesson
 

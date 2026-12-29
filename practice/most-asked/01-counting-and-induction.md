@@ -138,4 +138,4 @@ Choosing 17 things to take is the same as choosing 3 to leave: C(n, r) = C(n, n 
 
 ---
 
-[Next set: SQL](04-sql.md)
+[Next set: Sets and relations](01-sets-and-relations.md)

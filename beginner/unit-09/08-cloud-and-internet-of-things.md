@@ -4,7 +4,7 @@
 
 *Renting computers over the internet (SaaS, PaaS, IaaS), and everyday objects that send data*
 
-**In this lesson:** the basics; IaaS, PaaS and SaaS: who manages what; Public, private, community and hybrid cloud; Virtual servers and virtualisation types; Cloud storage and databases; Resource management and SLA; IoT: layers, devices and protocols; What makes virtual servers possible?; Service agreement and virtual machines, in order.
+**In this lesson:** the basics; IaaS, PaaS and SaaS: who manages what; Public, private, community and hybrid cloud; Virtual servers and virtualisation types; Cloud storage and databases; Resource management and SLA; IoT: layers, devices and protocols; What makes virtual servers possible?; Service agreement and virtual machines, in order; Cloud product names, and serverless.
 
 **Exam weight:** 7 questions in 7 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
@@ -47,6 +47,8 @@ PaaS.
 
 </details>
 
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q58.
+
 ## IaaS, PaaS and SaaS: who manages what
 
 | | Own server | IaaS | PaaS | SaaS |
@@ -55,6 +57,8 @@ PaaS.
 | Data | You | You | You | You use it |
 | Runtime, OS | You | You | Provider | Provider |
 | Machines, network | You | Provider | Provider | Provider |
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q64.
 
 ## Public, private, community and hybrid cloud
 
@@ -120,7 +124,7 @@ A **sensor** measures; an **actuator** acts. **RFID** tags identify things witho
 
 The **hypervisor**. A load balancer only shares requests; a firewall only filters; DNS only finds addresses.
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q135.
+**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q135.
 
 ## Service agreement and virtual machines, in order
 
@@ -128,7 +132,22 @@ The **hypervisor**. A load balancer only shares requests; a firewall only filter
 
 **Order:** put a hypervisor on the server → create virtual machines → give them CPU and memory → run separate work on them.
 
-**Asked in:** [December 2024](../../previous-papers/questions-by-lesson.md) Q68; [June 2025](../../previous-papers/questions-by-lesson.md) Q26.
+**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q68; [June 2025](../../previous-papers/sessions/june-2025.md) Q26.
+
+## Cloud product names, and serverless
+
+| Name | Kind |
+|---|---|
+| Amazon EC2 | Virtual machines (IaaS) |
+| Amazon S3 | Storage |
+| Amazon CloudFront | Delivers content from places near the user |
+| Google App Engine | Platform to run your code (PaaS) |
+| Microsoft Azure | Whole cloud platform: IaaS and PaaS |
+| Gmail, Office on the web | SaaS |
+
+**Serverless (function as a service, FaaS):** you upload one small function. It runs only when something calls it, and you pay only for those moments. Servers still exist, but the provider looks after them.
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q78.
 
 ## Previous-year questions on this lesson
 

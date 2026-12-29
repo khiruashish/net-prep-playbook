@@ -4,7 +4,7 @@
 
 *Planning before coding: architecture, coupling, cohesion, object-oriented design, interface design*
 
-**In this lesson:** the basics; Design ideas: abstraction, refinement, modularity; Cohesion types with examples; Coupling types with examples; Architectural styles; Design patterns; Data design, transform and transaction mapping; Object-oriented design and UML; User interface and component design; More design patterns; UML packages and components; Web design layers and object-oriented steps.
+**In this lesson:** the basics; Design ideas: abstraction, refinement, modularity; Cohesion types with examples; Coupling types with examples; Architectural styles; Design patterns; Data design, transform and transaction mapping; Object-oriented design and UML; User interface and component design; More design patterns; UML packages and components; Web design layers and object-oriented steps; Rules of good coding.
 
 **Exam weight:** 31 questions in 16 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
@@ -40,6 +40,8 @@ Common coupling.
 
 </details>
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q60; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q64.
+
 ## Design ideas: abstraction, refinement, modularity
 
 - **Abstraction:** say "open the door" without describing the lock.
@@ -48,6 +50,8 @@ Common coupling.
 - **Separation of concerns:** solve one matter at a time.
 - **Information hiding (Parnas):** hide decisions that may change inside a module.
 - **Functional independence:** high cohesion and low coupling together.
+
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q90.
 
 ## Cohesion types with examples
 
@@ -61,6 +65,8 @@ Common coupling.
 | Logical | "All input functions", chosen by a flag |
 | Coincidental | Unrelated bits together |
 
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q77; [September 2022](../../previous-papers/sessions/september-2022.md) Q44; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q83; [June 2025](../../previous-papers/sessions/june-2025.md) Q21.
+
 ## Coupling types with examples
 
 | Type, best first | Example |
@@ -71,6 +77,8 @@ Common coupling.
 | External | Both depend on the same outside format or device |
 | Common | Both use a global variable |
 | Content | One changes the inside of the other |
+
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q69.
 
 ## Architectural styles
 
@@ -93,6 +101,8 @@ A **pattern** is a proven answer to a common design problem ("Gang of Four", 23 
 - **Structural:** **Adapter** (joins two that do not fit, like a plug adapter), **Facade** (one simple front).
 - **Behavioural:** **Observer** (tells all followers of a change, like a channel's subscribers), **Strategy** (swap the method while running).
 
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q68.
+
 ## Data design, transform and transaction mapping
 
 **Data design** chooses tables, files and structures; poor data makes good code useless.
@@ -113,6 +123,8 @@ In **structured design** a DFD becomes a **structure chart**. **Transform mappin
 
 **SOLID** principles: single responsibility, open-closed (add without changing), Liskov substitution (a child can replace its parent), interface segregation (small interfaces), dependency inversion (depend on abstractions).
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q54; [December 2019](../../previous-papers/sessions/december-2019.md) Q33, Q89; [November 2020](../../previous-papers/sessions/november-2020.md) Q19, Q50.
+
 ## User interface and component design
 
 **Golden rules:** put the user in control, reduce the load on memory, be consistent. Always give undo, clear error messages and shortcuts for experts.
@@ -120,6 +132,8 @@ In **structured design** a DFD becomes a **structure chart**. **Transform mappin
 Test it with real users: can they do the task without help?
 
 **Component design** fills in the inside with flowcharts, pseudocode or **decision tables**, which list every mix of conditions with its action.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q52; [November 2021](../../previous-papers/sessions/november-2021.md) Q12.
 
 ## More design patterns
 
@@ -136,7 +150,7 @@ Test it with real users: can they do the task without help?
 
 **Symbolic execution** runs a program with symbols in place of values, to check its paths.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q45; [July 2018](../../previous-papers/july-2018-paper-2.md) Q12, Q16, Q17; [December 2016](../../previous-papers/december-2016-paper-2.md) Q43.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q43, Q45; [July 2018](../../previous-papers/july-2018-paper-2.md) Q12, Q16, Q17.
 
 ## UML packages and components
 
@@ -152,7 +166,7 @@ A dashed arrow means "depends on". A **subsystem** groups parts with a clear int
 
 **Coupling by key phrase:** changes another's internal data = **content**; passes a flag = **control**; passes a whole structure = **stamp**; passes simple values = **data**.
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q79, Q139; June 2023 Q37 (from an unofficial copy); [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q136.
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q88; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q79, Q139.
 
 ## Web design layers and object-oriented steps
 
@@ -166,7 +180,21 @@ A dashed arrow means "depends on". A **subsystem** groups parts with a clear int
 
 **Level 0 data flow diagram** = context diagram: the whole system as one circle.
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q136; [December 2023](../../previous-papers/questions-by-lesson.md) Q36, Q79; [September 2022](../../previous-papers/questions-by-lesson.md) Q77; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q23.
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q77; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q23; [December 2023](../../previous-papers/sessions/december-2023.md) Q36, Q79; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q136.
+
+## Rules of good coding
+
+**Before coding:** understand the problem, choose fitting data structures, write the unit tests first.
+
+**While coding:** clear names, short functions, a clean visual layout, simple conditions, comments that say **why**.
+
+**After coding:** walk through the code, run the unit tests, **refactor** (tidy up without changing what it does).
+
+**Self-documenting code** (good names and structure) is a good aim, but it does **not** replace documentation.
+
+**A module** should do one thing. Modules should talk to each other only through the calls meant for that, and not reach into each other's data.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q21; [December 2024](../../previous-papers/sessions/december-2024.md) Q90.
 
 ## Previous-year questions on this lesson
 

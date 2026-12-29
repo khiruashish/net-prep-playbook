@@ -99,8 +99,18 @@
           });
         }, 0);
         if (!document.querySelector('.markdown-section .mermaid')) return;
+        var moved = false;
+        ['wheel', 'touchmove', 'keydown'].forEach(function (e) {
+          window.addEventListener(e, function () { moved = true; }, { once: true, passive: true });
+        });
         loadMermaid().then(function () {
-          mermaid.run({ querySelector: '.markdown-section .mermaid' });
+          return mermaid.run({ querySelector: '.markdown-section .mermaid' });
+        }).then(function () {
+          // Diagrams change the height of the page, so go to the linked heading again,
+          // unless the reader has already moved on or scrolled.
+          var id = vm.route.query && vm.route.query.id;
+          var target = id && document.getElementById(id);
+          if (target && !moved) window.scrollTo(0, target.getBoundingClientRect().top + window.pageYOffset - 60);
         });
       });
     }]

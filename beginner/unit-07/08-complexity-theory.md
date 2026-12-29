@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Lower bounds and comparison trees; P, NP, NP-hard and NP-complete, with a picture; Reducibility, worked; SAT versions, and the circle of reductions; What NP does and does not say.
 
-**Exam weight:** 8 questions in 8 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 9 questions in 8 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -43,6 +43,8 @@ P = NP.
 
 </details>
 
+**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q26.
+
 ## Lower bounds and comparison trees
 
 How quick can sorting ever be? Draw every comparison as a fork with two ways: a **decision tree**. It needs at least n! leaves, one for each possible order. A tree with that many leaves has height at least log₂(n!), which is about n log n.
@@ -52,6 +54,8 @@ How quick can sorting ever be? Draw every comparison as a fork with two ways: a 
 **Worked example.** Searching a sorted list of n: at least ⌈log₂(n + 1)⌉ comparisons.
 
 **Lower bound by reduction:** if a quick method for problem B would give a quick method for sorting, then B cannot be quicker than sorting. Example: finding the **convex hull** needs at least n log n.
+
+**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q109.
 
 ## P, NP, NP-hard and NP-complete, with a picture
 
@@ -72,6 +76,8 @@ This picture assumes P ≠ NP, which most people believe but nobody has proved.
 | 2-colouring | 3-colouring |
 | Minimum spanning tree | Travelling salesman (yes/no form) |
 | Fractional knapsack | 0/1 knapsack (yes/no form) |
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q57; [June 2023](../../previous-papers/sessions/june-2023.md) Q16.
 
 ## Reducibility, worked
 
@@ -100,7 +106,7 @@ Deciding whether a Boolean function of n variables can be 1 needs up to 2ⁿ row
 
 **NP-complete and NP-hard:** every NP-complete problem is NP-hard, but not the other way round. If P = NP, all NP-complete problems are in P.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q30; December 2024 Q24 (from an unofficial copy); [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q32.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q32; [July 2018](../../previous-papers/july-2018-paper-2.md) Q30; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q56.
 
 ## What NP does and does not say
 
@@ -108,7 +114,7 @@ If a problem is in NP, it can be solved in **non-deterministic polynomial** time
 
 **co-NP** holds the opposites of NP problems. P lies inside both. If P = NP, then NP = co-NP.
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q115; June 2019 Q100 (from an unofficial copy); June 2023 Q74 (from an unofficial copy).
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q67; [June 2026](../../previous-papers/sessions/june-2026.md) Q115.
 
 ## Previous-year questions on this lesson
 

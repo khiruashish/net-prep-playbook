@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Building a function from a truth table; Simplifying by algebra, step by step; Complement, dual and self-dual; Functionally complete sets; The laws in one place, with names; Which lattices are Boolean algebras?.
 
-**Exam weight:** 7 questions in 6 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 8 questions in 7 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -35,6 +35,8 @@ A **Boolean function** of n inputs has a truth table with 2ⁿ rows. Each row ca
 
 </details>
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q13.
+
 ## Building a function from a truth table
 
 Suppose a lamp must light when at least two of three switches are on.
@@ -53,6 +55,8 @@ Suppose a lamp must light when at least two of three switches are on.
 Rows are numbered by reading ABC as binary. F is 1 in rows 3, 5, 6, 7, so F = Σ(3, 5, 6, 7). The other rows give F = Π(0, 1, 2, 4).
 
 Write each 1 row as a product: A′BC + AB′C + ABC′ + ABC. This is the **canonical SOP**. A K-map shortens it to **AB + BC + CA**.
+
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q9.
 
 ## Simplifying by algebra, step by step
 
@@ -102,6 +106,8 @@ These are the axioms and theorems that define a Boolean algebra. Proofs and pict
 | ′ | ¬ | Complement |
 | 0 and 1 | False and true | ∅ and U |
 
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q28; [December 2024](../../previous-papers/sessions/december-2024.md) Q79.
+
 ## Which lattices are Boolean algebras?
 
 - A finite Boolean algebra has 2ⁿ elements. So none has 5 or 6 elements.
@@ -113,7 +119,7 @@ These are the axioms and theorems that define a Boolean algebra. Proofs and pict
 
 Two Boolean algebras with the same number of atoms have the same shape.
 
-**Asked in:** [December 2018](../../previous-papers/questions-by-lesson.md) Q5; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q42; [September 2022](../../previous-papers/questions-by-lesson.md) Q93.
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q5, Q6; [September 2022](../../previous-papers/sessions/september-2022.md) Q93; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q42.
 
 ---
 

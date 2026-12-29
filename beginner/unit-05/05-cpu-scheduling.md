@@ -38,9 +38,13 @@ SJF.
 
 </details>
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q73; [November 2021](../../previous-papers/sessions/november-2021.md) Q75; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q51; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q51, Q88; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q55; [December 2024](../../previous-papers/sessions/december-2024.md) Q98.
+
 ## Scheduling criteria
 
 Good scheduling means **high** CPU use and throughput, and **low** turnaround, waiting and response times. Batch systems care about turnaround. Interactive systems care about response.
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q74.
 
 ## Jobs with different arrival times, worked
 
@@ -62,6 +66,8 @@ Good scheduling means **high** CPU use and throughput, and **low** turnaround, w
 
 Average waiting = 12/4 = **3**. With non-preemptive SJF the order is P1, P3, P2, P4 and the average is 4.
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q45; [December 2019](../../previous-papers/sessions/december-2019.md) Q30; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q52; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q20; [June 2023](../../previous-papers/sessions/june-2023.md) Q42; [December 2024](../../previous-papers/sessions/december-2024.md) Q99; [June 2025](../../previous-papers/sessions/june-2025.md) Q67.
+
 ## Guessing the next burst
 
 SJF needs the length of the next burst, so we estimate it: next = α × last real + (1 − α) × last guess.
@@ -73,6 +79,8 @@ SJF needs the length of the next burst, so we estimate it: next = α × last rea
 Smaller number = more important. P1 (burst 10, priority 3), P2 (1, 1), P3 (2, 4), P4 (1, 5), P5 (5, 2), all at time 0.
 
 Order: P2, P5, P1, P3, P4. Waits: P2 0, P5 1, P1 6, P3 16, P4 18. Average = 41/5 = **8.2**.
+
+**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q77, Q96; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q81.
 
 ## Thread and multiprocessor scheduling
 
@@ -91,6 +99,8 @@ Jobs repeat with a period and must finish in time.
 
 **Worked example.** Jobs (25, 50) and (35, 80): use = 0.5 + 0.4375 = 0.94. Above 0.83, so rate monotonic is not guaranteed (here it fails), but EDF works.
 
+**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q92.
+
 ## Fair-share scheduling and starvation
 
 **Fair share:** the CPU is divided among **groups** first, then among the group's processes. If user A runs 9 programs and user B runs 1, plain round robin gives A 90%. Fair share gives each 50%.
@@ -101,7 +111,7 @@ Jobs repeat with a period and must finish in time.
 
 **Worked example.** SRTF: A (arrives 0, burst 5), B (1, 2), C (3, 1). A 0–1, B 1–3, C 3–4, A 4–8. Waits: A 3, B 0, C 0. Average 1.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q52; [December 2016](../../previous-papers/december-2016-paper-2.md) Q39; [July 2018](../../previous-papers/july-2018-paper-2.md) Q59; June 2025 Q18 (from an unofficial copy).
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q52; [December 2016](../../previous-papers/december-2016-paper-2.md) Q39; [July 2018](../../previous-papers/july-2018-paper-2.md) Q59.
 
 ## HRRN, weighted turnaround and Little's rule
 
@@ -117,7 +127,7 @@ Jobs repeat with a period and must finish in time.
 
 **Rate monotonic, worked:** period 50 ms, work 20 ms: use 20/50 = 0.4, rate 1/0.05 = 20 Hz.
 
-**Asked in:** [December 2024](../../previous-papers/questions-by-lesson.md) Q97, Q100; [June 2025](../../previous-papers/questions-by-lesson.md) Q4; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q92.
+**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q97, Q100; [June 2025](../../previous-papers/sessions/june-2025.md) Q4; [June 2026](../../previous-papers/sessions/june-2026.md) Q92.
 
 ## Previous-year questions on this lesson
 

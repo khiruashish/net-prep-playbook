@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Protocols, interfaces and services; What each OSI layer does; OSI and TCP/IP compared; Four kinds of addresses; Switching techniques, worked; Connecting devices by layer; Header overhead and which layer does what; Layer order questions.
 
-**Exam weight:** 30 questions in 19 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 28 questions in 18 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -61,6 +61,8 @@ A **protocol** is the agreement between the same layers of two computers. An **i
 | 2 Data link | Framing, errors, access | Frame | Ethernet, PPP, HDLC |
 | 1 Physical | Bits on the medium | Bit | Cables, hubs |
 
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q84.
+
 ## OSI and TCP/IP compared
 
 | | OSI | TCP/IP |
@@ -81,6 +83,8 @@ A **protocol** is the agreement between the same layers of two computers. An **i
 
 On the way, the **MAC address changes at every hop**, but the source and destination IP addresses stay the same (without NAT).
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q86; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q14.
+
 ## Switching techniques, worked
 
 | | Circuit | Datagram packet | Virtual circuit |
@@ -91,6 +95,8 @@ On the way, the **MAC address changes at every hop**, but the source and destina
 | Example | Old phone | Internet | ATM, Frame Relay |
 
 **Worked example.** Send 8000 bits through 3 links of 1 Mbps, ignoring travel time. **Message switching:** 3 × 8 = 24 ms. **Packets of 1000 bits:** 8 packets: (3 + 8 − 1) × 1 = **10 ms**. Pieces overlap, as in a pipeline.
+
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q93; [December 2024](../../previous-papers/sessions/december-2024.md) Q70; [June 2025](../../previous-papers/sessions/june-2025.md) Q61.
 
 ## Connecting devices by layer
 
@@ -117,7 +123,7 @@ On the way, the **MAC address changes at every hop**, but the source and destina
 
 A packet for another network goes to the **default gateway** (a router). A **virtual circuit** keeps the order; a datagram network does not.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q26, Q28; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q28; [November 2017](../../previous-papers/november-2017-paper-2.md) Q26, Q29; [July 2018](../../previous-papers/july-2018-paper-2.md) Q46; December 2024 Q19 (from an unofficial copy).
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q28; [December 2016](../../previous-papers/december-2016-paper-2.md) Q26, Q28; [November 2017](../../previous-papers/november-2017-paper-2.md) Q26, Q29; [July 2018](../../previous-papers/july-2018-paper-2.md) Q46; [June 2019](../../previous-papers/sessions/june-2019.md) Q86.
 
 ## Layer order questions
 
@@ -137,7 +143,7 @@ A packet for another network goes to the **default gateway** (a router). A **vir
 
 **Units:** segment (transport), datagram or packet (internet), frame (data link).
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q122, Q126, Q127; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q109, Q116; June 2019 Q51 (from an unofficial copy).
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q63; [June 2019](../../previous-papers/sessions/june-2019.md) Q87; [December 2019](../../previous-papers/sessions/december-2019.md) Q82; [November 2020](../../previous-papers/sessions/november-2020.md) Q72; [November 2021](../../previous-papers/sessions/november-2021.md) Q91; [September 2022](../../previous-papers/sessions/september-2022.md) Q49; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q74; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q84; [June 2023](../../previous-papers/sessions/june-2023.md) Q22; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q109, Q116; [June 2026](../../previous-papers/sessions/june-2026.md) Q122, Q126, Q127, Q134.
 
 ## Previous-year questions on this lesson
 

@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Machine, assembly and high-level languages; From source to running program; Compiler and interpreter compared; Linking and relocation, worked; Macros in detail; Loaders and debuggers; Lex, YACC and what the linker does; Matching the system programs; Load-and-go assembler.
 
-**Exam weight:** 5 questions in 4 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 6 questions in 5 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -49,6 +49,8 @@ The linker.
 | Needs | Nothing | Assembler | Compiler or interpreter |
 | Portable | No | No | Yes |
 | Speed of writing | Very slow | Slow | Fast |
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q9.
 
 ## From source to running program
 
@@ -112,7 +114,7 @@ A **debugger** lets you stop at a breakpoint, run one step, look at variables an
 
 **Good programming habits (modular programming):** small modules, one entry and one exit, clear interfaces, little shared data, meaningful names. **Structured programming** uses only sequence, choice and loop: the **Böhm-Jacopini** theorem says these are enough.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q33, Q35; December 2024 Q25 (from an unofficial copy).
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q33, Q35.
 
 ## Matching the system programs
 
@@ -125,13 +127,13 @@ A **debugger** lets you stop at a breakpoint, run one step, look at variables an
 | Linker | Joins object files |
 | Cross compiler | Runs on machine A, makes code for machine B |
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q96; June 2023 Q79 (from an unofficial copy).
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q90; [June 2026](../../previous-papers/sessions/june-2026.md) Q96.
 
 ## Load-and-go assembler
 
 It writes the machine code **straight into memory** and starts it. No object file is made, so it is quick for small student programs, but the program must be assembled again every time.
 
-**Asked in:** [September 2022](../../previous-papers/questions-by-lesson.md) Q97.
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q97.
 
 ## Previous-year questions on this lesson
 

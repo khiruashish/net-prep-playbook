@@ -86,6 +86,8 @@ Safe order: **P1, P3, P4, P0, P2**. There may be others. Needs = maximum − has
 
 **When a request comes:** pretend to give it, run this check, and really give it only if the state stays safe.
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q28.
+
 ## Detection
 
 With one copy of each resource, draw a **wait-for graph** (only processes) and look for a loop. With many copies, run a check like the Banker's, using the actual requests instead of the maximum needs. Run it often to find deadlock early, or seldom to save time.
@@ -104,7 +106,7 @@ With one copy of each resource, draw a **wait-for graph** (only processes) and l
 
 **How many processes are safe?** With R copies and each needing m: n(m − 1) + 1 ≤ R. Example: 9 drives, each process needs 3: 2n + 1 ≤ 9, so n ≤ 4.
 
-**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q146, Q147, Q148, Q149, Q150; June 2019 Q3 (from an unofficial copy).
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q70; [June 2019](../../previous-papers/sessions/june-2019.md) Q48; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q96, Q97, Q98, Q99, Q100.
 
 ---
 

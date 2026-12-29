@@ -4,9 +4,9 @@
 
 *Starting the next instruction before the last ends, like a factory line; hazards and array processors*
 
-**In this lesson:** the basics; Parallel processing and Flynn's classes; The instruction pipeline picture; Arithmetic pipeline; Speed-up, efficiency and throughput; Hazards and stalls, worked; Vector and array processors; Reservation table and collisions; Pipelined multiplication: carry-save adders; Latency, delay and throughput; A pipeline for multiplication.
+**In this lesson:** the basics; Parallel processing and Flynn's classes; The instruction pipeline picture; Arithmetic pipeline; Speed-up, efficiency and throughput; Hazards and stalls, worked; Vector and array processors; Reservation table and collisions; Pipelined multiplication: carry-save adders; Latency, delay and throughput; A pipeline for multiplication; Vector lanes, worked.
 
-**Exam weight:** 12 questions in 9 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 13 questions in 9 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -50,6 +50,8 @@ Data hazards have three names: **RAW** (read after write, a true dependency), **
 | MISD | Many | One | Very rare |
 | MIMD | Many | Many | Multicore, clusters |
 
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q75.
+
 ## The instruction pipeline picture
 
 Four stages: fetch (F), decode (D), execute (E), write (W).
@@ -62,9 +64,13 @@ Four stages: fetch (F), decode (D), execute (E), write (W).
 
 Three instructions finish in 4 + 3 − 1 = 6 ticks, not 12.
 
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q37.
+
 ## Arithmetic pipeline
 
 Long calculations can be split too. Floating-point addition has four stages: compare exponents, line up the fractions, add, normalise. While one pair is being added, the next pair is being lined up.
+
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q90.
 
 ## Speed-up, efficiency and throughput
 
@@ -73,6 +79,8 @@ Long calculations can be split too. Floating-point addition has four stages: com
 - **Throughput** = instructions finished per second
 
 **Worked example.** Stages of 60, 50, 90 and 80 ns with a 10 ns latch. Tick = 90 + 10 = 100 ns. Without a pipeline: 280 ns each. For very many instructions the speed-up is 280/100 = **2.8**, not 4, because the stages are unequal.
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q9; [November 2020](../../previous-papers/sessions/november-2020.md) Q7, Q43; [September 2022](../../previous-papers/sessions/september-2022.md) Q50; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q8.
 
 ## Hazards and stalls, worked
 
@@ -110,7 +118,7 @@ A **reservation table** shows which stage is busy at which time. Rows are stages
 
 **Linear** pipelines use each stage once. **Non-linear** ones reuse stages, so they need this table. The **minimum average latency (MAL)** is the best steady gap; it is at least the largest number of X marks in one row (here 2).
 
-**Asked in:** December 2024 Q14 (from an unofficial copy).
+**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q24.
 
 ## Pipelined multiplication: carry-save adders
 
@@ -130,7 +138,7 @@ To multiply, make partial products and add them. An ordinary adder waits for car
 
 A pipeline raises **throughput**. It does **not** make a single instruction quicker; the latch time even makes each one a little slower.
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q70; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q135.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q135; [June 2026](../../previous-papers/sessions/june-2026.md) Q70.
 
 ## A pipeline for multiplication
 
@@ -140,7 +148,17 @@ A **carry-save adder (CSA)** turns three numbers into two without waiting for ca
 
 A **reservation table** shows which stage is busy in which step. It matters most when data goes back to an earlier stage (non-linear pipeline).
 
-**Asked in:** [December 2024](../../previous-papers/questions-by-lesson.md) Q9, Q24.
+**Asked in:** [December 2024](../../previous-papers/sessions/december-2024.md) Q9, Q24.
+
+## Vector lanes, worked
+
+A vector processor with several **lanes** works on several items at the same time, one in each lane.
+
+**Worked example.** 512 items, 8 lanes, and each round takes 4 cycles. 512/8 = 64 rounds, so 64 × 4 = **256 cycles**.
+
+Twice as many lanes halve the number of rounds. If the number of items does not divide evenly, round **up**: the last round is only partly filled.
+
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q88.
 
 ---
 

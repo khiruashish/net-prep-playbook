@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; BFS and DFS, worked; Topological sort; Dijkstra, worked with a table; Bellman-Ford and Floyd-Warshall; Prim and Kruskal, worked; Maximum flow, worked; True or false facts about spanning trees; Graph methods by speed and use; What DFS and BFS trees look like.
 
-**Exam weight:** 30 questions in 13 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 31 questions in 13 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -43,6 +43,8 @@ Bellman-Ford.
 
 </details>
 
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q72; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q74; [December 2024](../../previous-papers/sessions/december-2024.md) Q46.
+
 ## BFS and DFS, worked
 
 ```mermaid
@@ -61,6 +63,8 @@ Taking neighbours in alphabetical order from A:
 
 **DFS edge types** in a directed graph: **tree**, **back** (to an ancestor; means a loop), **forward**, **cross**. An undirected graph has only tree and back edges.
 
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q26; [November 2021](../../previous-papers/sessions/november-2021.md) Q45; [September 2022](../../previous-papers/sessions/september-2022.md) Q73; [December 2024](../../previous-papers/sessions/december-2024.md) Q71.
+
 ## Topological sort
 
 Order tasks so that each comes after those it needs. It is possible only without loops (**DAG**).
@@ -68,6 +72,8 @@ Order tasks so that each comes after those it needs. It is possible only without
 **Worked example.** Edges: A→C, B→C, C→D. Repeatedly take a task with no arrows coming in (**Kahn**): A, B, C, D or B, A, C, D. There are 2 orders.
 
 **Strongly connected components:** groups in which everyone can reach everyone. Found by **Kosaraju** (two DFS runs) or **Tarjan** (one).
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q27; [June 2019](../../previous-papers/sessions/june-2019.md) Q65; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q94.
 
 ## Dijkstra, worked with a table
 
@@ -84,6 +90,8 @@ Shortest: B 1, A 3 (through B), C 8 (S-B-A-C). With a binary heap: O((V + E) log
 
 **Why not negative edges?** Once a dot is fixed, Dijkstra never looks again. A later negative edge might have made it shorter.
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q40, Q41.
+
 ## Bellman-Ford and Floyd-Warshall
 
 **Bellman-Ford:** go through all the edges V − 1 times and improve distances. If a further round still improves something, there is a **negative loop**.
@@ -98,6 +106,8 @@ Edges: A–B 1, B–C 4, A–C 3, C–D 2, B–D 5.
 - **Prim** from A: A–B 1, A–C 3, C–D 2. Total **6**.
 
 **Cut property:** the cheapest edge across any division of the dots belongs to some minimum spanning tree.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q12; [December 2019](../../previous-papers/sessions/december-2019.md) Q6; [November 2020](../../previous-papers/sessions/november-2020.md) Q78; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q82.
 
 ## Maximum flow, worked
 
@@ -124,7 +134,7 @@ With all weights different:
 
 **Flow facts:** if all capacities are whole numbers, Ford-Fulkerson stops and gives a whole-number flow, in at most E × f steps. With irrational capacities it may never stop.
 
-**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q5, Q23; [July 2018](../../previous-papers/july-2018-paper-2.md) Q24, Q81; [December 2016](../../previous-papers/december-2016-paper-2.md) Q25.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q25; [November 2017](../../previous-papers/november-2017-paper-2.md) Q5, Q23; [July 2018](../../previous-papers/july-2018-paper-2.md) Q24, Q81.
 
 ## Graph methods by speed and use
 
@@ -141,7 +151,7 @@ With all weights different:
 
 **Rules of a flow network:** **capacity** (flow ≤ limit), **conservation** (in = out, except at the source and sink), **skew symmetry** (f(u, v) = −f(v, u)).
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q92, Q93, Q94, Q95, Q98; June 2019 Q49, Q79 (from an unofficial copy); [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q135.
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q61, Q69; [November 2020](../../previous-papers/sessions/november-2020.md) Q70; [November 2021](../../previous-papers/sessions/november-2021.md) Q50; [September 2022](../../previous-papers/sessions/september-2022.md) Q85; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q92, Q93, Q94, Q95, Q98.
 
 ## What DFS and BFS trees look like
 
@@ -152,7 +162,7 @@ In an **undirected** graph:
 
 **Best-first search** always opens the node that looks nearest to the goal. **Prim's order:** always add the cheapest line that leaves the tree so far.
 
-**Asked in:** [November 2020](../../previous-papers/questions-by-lesson.md) Q78, Q86; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q82; [November 2021](../../previous-papers/questions-by-lesson.md) Q45.
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q78, Q86; [November 2021](../../previous-papers/sessions/november-2021.md) Q45; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q82.
 
 ## Previous-year questions on this lesson
 

@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Stored program idea; Registers of the basic computer; Three kinds of instructions; Instruction cycle with timing; Interrupt cycle; Hardwired and microprogrammed control; Skip instructions, and what happens at an interrupt.
 
-**Exam weight:** 13 questions in 10 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 14 questions in 10 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -60,6 +60,8 @@ Textbooks (Mano) use a small teaching computer with 4096 words of 16 bits.
 
 Its instruction has 1 bit I (direct or indirect), 3 bits of opcode and a 12-bit address.
 
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q82.
+
 ## Three kinds of instructions
 
 - **Memory-reference:** use an address. AND, ADD, LDA (load), STA (store), BUN (jump), BSA (jump and save the return address), ISZ (add 1 and skip if zero).
@@ -67,6 +69,8 @@ Its instruction has 1 bit I (direct or indirect), 3 bits of opcode and a 12-bit 
 - **Input-output:** INP (input), OUT (output), ION and IOF (interrupts on and off).
 
 In this machine the opcode 111 means "not a memory instruction". Then the bit I decides between register-reference (0) and input-output (1).
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q13; [November 2020](../../previous-papers/sessions/november-2020.md) Q6; [December 2024](../../previous-papers/sessions/december-2024.md) Q84.
 
 ## Instruction cycle with timing
 
@@ -82,6 +86,8 @@ The control unit counts T0, T1, T2, … Each step happens at one count.
 
 **Worked example.** ADD: T4: DR ← M[AR]. T5: AC ← AC + DR, and start the next cycle.
 
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q77; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q77; [December 2023](../../previous-papers/sessions/december-2023.md) Q77; [December 2024](../../previous-papers/sessions/december-2024.md) Q38; [June 2025](../../previous-papers/sessions/june-2025.md) Q73.
+
 ## Interrupt cycle
 
 At the end of each instruction the CPU checks: is a device calling, and are interrupts allowed? If yes:
@@ -93,6 +99,8 @@ At the end of each instruction the CPU checks: is a device calling, and are inte
 
 Without interrupts the CPU would ask a slow keyboard "anything yet?" millions of times for each key press.
 
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q60.
+
 ## Hardwired and microprogrammed control
 
 | | Hardwired | Microprogrammed |
@@ -101,6 +109,8 @@ Without interrupts the CPU would ask a slow keyboard "anything yet?" millions of
 | Speed | Faster | Slower |
 | To change it | Redesign the circuit | Change the stored bits |
 | Usual in | RISC | CISC |
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q81.
 
 ## Skip instructions, and what happens at an interrupt
 
@@ -117,7 +127,7 @@ Without interrupts the CPU would ask a slow keyboard "anything yet?" millions of
 
 **Inside the routine:** save registers → find which flag is set → serve that device → restore registers → turn interrupts on → return.
 
-**Asked in:** [December 2023](../../previous-papers/questions-by-lesson.md) Q67; [December 2024](../../previous-papers/questions-by-lesson.md) Q60; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q132.
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q67; [December 2024](../../previous-papers/sessions/december-2024.md) Q60; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q132.
 
 ---
 

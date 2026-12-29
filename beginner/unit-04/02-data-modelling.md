@@ -4,9 +4,9 @@
 
 *Planning tables: ER diagrams, relational model, keys, constraints, relational algebra and calculus*
 
-**In this lesson:** the basics; Attributes in an ER diagram; Weak entities and extended ER; From ER diagram to tables, worked; Constraints and what breaks them; Counting super keys; Relational algebra, worked; Relational calculus and Codd's rules; How the kinds of keys relate; Specialisation and generalisation, in exam words; Kinds of attributes, and counting join rows.
+**In this lesson:** the basics; Attributes in an ER diagram; Weak entities and extended ER; From ER diagram to tables, worked; Constraints and what breaks them; Counting super keys; Relational algebra, worked; Relational calculus and Codd's rules; How the kinds of keys relate; Specialisation and generalisation, in exam words; Kinds of attributes, and counting join rows; Kinds of join.
 
-**Exam weight:** 45 questions in 17 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 46 questions in 18 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -52,6 +52,8 @@ The **relational model** stores data in tables. A row is a **tuple**, a column i
 
 **Participation:** **total** (double line) means every entity must take part. **Partial** (single line) means it may.
 
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q61.
+
 ## Weak entities and extended ER
 
 A **weak entity** has no key of its own. "Room 5" means nothing without the hostel name. It uses its owner's key plus a **partial key**.
@@ -61,6 +63,8 @@ A **weak entity** has no key of its own. "Room 5" means nothing without the host
 - **Specialisation:** top down, Employee into Engineer and Clerk.
 - **Generalisation:** bottom up, Car and Truck into Vehicle.
 - **Aggregation:** treats a relationship as one unit, so that another relationship can use it.
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q67.
 
 ## From ER diagram to tables, worked
 
@@ -73,6 +77,8 @@ A **weak entity** has no key of its own. "Room 5" means nothing without the host
 
 **Worked example.** Student (M) enrols in Course (N), and Teacher (1) teaches Course (N). Tables: Student, Course (with teacher_id), Teacher and Enrols (roll, course_id). That is **4 tables**.
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q23; [November 2021](../../previous-papers/sessions/november-2021.md) Q68.
+
 ## Constraints and what breaks them
 
 | Operation | May break |
@@ -82,6 +88,8 @@ A **weak entity** has no key of its own. "Room 5" means nothing without the host
 | Update | Any of them, depending on the column |
 
 If you delete a department that still has students, the DBMS may **restrict** (refuse), **cascade** (delete the students too) or **set null**.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q35, Q39; [November 2021](../../previous-papers/sessions/november-2021.md) Q64; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q14, Q15; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q31; [June 2025](../../previous-papers/sessions/june-2025.md) Q70.
 
 ## Counting super keys
 
@@ -104,11 +112,15 @@ Student: (1, Asha, CS), (2, Ravi, IT), (3, Meena, CS). Marks: (1, 80), (3, 65).
 
 **Division** answers "for all": Takes ÷ Courses gives students who take **every** course.
 
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q31, Q32, Q33, Q34, Q35; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q50; [June 2025](../../previous-papers/sessions/june-2025.md) Q17; [June 2026](../../previous-papers/sessions/june-2026.md) Q84.
+
 ## Relational calculus and Codd's rules
 
 **Tuple calculus:** { t.name ∣ Student(t) ∧ t.dept = 'CS' } means "names of all rows t in Student whose dept is CS". A **safe** expression gives a finite answer. Safe calculus and relational algebra have equal power.
 
 **Codd's rules** (numbered 0 to 12) say what a truly relational system must do. Key ones: all data is in tables (information rule), every value can be reached by table, column and key (guaranteed access), NULL is handled in one way, the catalogue is itself in tables, views that can be updated in theory must be updatable, and physical and logical data independence.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q31; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q87; [June 2026](../../previous-papers/sessions/june-2026.md) Q85.
 
 ## How the kinds of keys relate
 
@@ -120,7 +132,7 @@ Every **primary** key is a **candidate** key, and every candidate key is a **sup
 
 **When can a foreign key from R1 to R2 break?** On **insert into R1**, **delete from R2**, and updates of these columns. Delete from R1 and insert into R2 are always safe.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q8, Q9; [July 2018](../../previous-papers/july-2018-paper-2.md) Q67, Q69; [November 2017](../../previous-papers/november-2017-paper-2.md) Q18; [December 2016](../../previous-papers/december-2016-paper-2.md) Q17.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q8, Q9; [December 2016](../../previous-papers/december-2016-paper-2.md) Q17; [November 2017](../../previous-papers/november-2017-paper-2.md) Q18; [July 2018](../../previous-papers/july-2018-paper-2.md) Q67, Q69; [June 2019](../../previous-papers/sessions/june-2019.md) Q36; [June 2026](../../previous-papers/sessions/june-2026.md) Q87.
 
 ## Specialisation and generalisation, in exam words
 
@@ -132,7 +144,7 @@ A relationship set is a subset of the **Cartesian product** of the entity sets.
 
 **ON DELETE CASCADE, worked:** R(A, C), where C refers to A: (2,4), (3,4), (4,3), (5,2), (7,2). Delete (2,4). Then rows with C = 2 go: (5,2), (7,2). Then rows with C = 5 or 7: none. In all, **3** rows go.
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q71; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q89; June 2019 Q78 (from an unofficial copy).
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q71; [June 2026](../../previous-papers/sessions/june-2026.md) Q89.
 
 ## Kinds of attributes, and counting join rows
 
@@ -152,7 +164,24 @@ A relationship set is a subset of the **Cartesian product** of the entity sets.
 
 **Alternate key:** a candidate key that was not chosen as the primary key.
 
-**Asked in:** [September 2022](../../previous-papers/questions-by-lesson.md) Q89; [December 2023](../../previous-papers/questions-by-lesson.md) Q96, Q98, Q99, Q100; [December 2024](../../previous-papers/questions-by-lesson.md) Q11, Q65; [December 2019](../../previous-papers/questions-by-lesson.md) Q21.
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q32; [December 2019](../../previous-papers/sessions/december-2019.md) Q21; [November 2021](../../previous-papers/sessions/november-2021.md) Q62; [September 2022](../../previous-papers/sessions/september-2022.md) Q89; [December 2023](../../previous-papers/sessions/december-2023.md) Q96, Q97, Q98, Q99, Q100; [December 2024](../../previous-papers/sessions/december-2024.md) Q11, Q65.
+
+## Kinds of join
+
+| Join | Keeps |
+|---|---|
+| Theta join | Pairs that meet any condition, such as A.x > B.y |
+| Equi join | Pairs with equal values; both columns stay |
+| Natural join | Like equi join on all columns with the same name; the repeated column is dropped |
+| Semi join | Rows of A that have a partner in B, only the columns of A |
+| Anti join | Rows of A that have **no** partner in B |
+| Outer joins | Also the rows without a partner, filled with NULL |
+
+Every join can be made from a Cartesian product followed by a selection.
+
+**Set operations** from mathematics (union, intersection, difference, product) are also part of relational algebra. The first three need tables with matching columns.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q33; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q13.
 
 ## Previous-year questions on this lesson
 

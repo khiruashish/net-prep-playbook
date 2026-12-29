@@ -4,7 +4,7 @@
 
 *Variables, operators, loops, functions, arrays, pointers, structures, files, command-line arguments*
 
-**In this lesson:** the basics; Tokens, identifiers and keywords; Data types and storage classes; Operators and precedence; Control statements; Functions and recursion; Pointers and arrays; Strings; Structures and unions; Files and command-line arguments; The preprocessor; Bit tricks; How \*p++ is read; Union bytes and byte order; Tracing loops; Pointer puzzles, worked; typedef and arrays of functions; Counting recursive calls; Struct padding, the comma, and moving in files.
+**In this lesson:** the basics; Tokens, identifiers and keywords; Data types and storage classes; Operators and precedence; Control statements; Functions and recursion; Pointers and arrays; Strings; Structures and unions; Files and command-line arguments; The preprocessor; Bit tricks; How \*p++ is read; Union bytes and byte order; Tracing loops; Pointer puzzles, worked; typedef and arrays of functions; Counting recursive calls; Struct padding, the comma, and moving in files; Number styles, freeing memory and logical errors.
 
 **Exam weight:** 53 questions in 17 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
@@ -78,6 +78,8 @@ printf("%d", a > b ? a : b); // 5
 
 **Short circuit:** in x && y, y is not checked if x is false.
 
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q19; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q4; [December 2024](../../previous-papers/sessions/december-2024.md) Q2, Q50; [June 2025](../../previous-papers/sessions/june-2025.md) Q72; [June 2026](../../previous-papers/sessions/june-2026.md) Q78.
+
 ## Control statements
 
 ```c
@@ -89,6 +91,8 @@ for (int i = 1; i <= 3; i++) {
 
 **break** leaves the loop or switch. **continue** goes to the next round. In a **switch**, forgetting break makes it run into the next case (**fall through**).
 
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q78.
+
 ## Functions and recursion
 
 ```c
@@ -99,6 +103,8 @@ int fact(int n) {
 ```
 
 fact(4) = 4 × 3 × 2 × 1 = 24. Every recursion needs a stopping case, or the stack overflows. A **prototype** such as int fact(int); tells the compiler about a function before its code appears.
+
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q98.
 
 ## Pointers and arrays
 
@@ -119,9 +125,13 @@ p + 1 moves by one int (4 bytes), not one byte.
 
 **Dangers:** a **null pointer** points to nothing. A **dangling pointer** points to freed memory. A **memory leak** is memory you forgot to free.
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q72; [September 2022](../../previous-papers/sessions/september-2022.md) Q20; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q10; [June 2023](../../previous-papers/sessions/june-2023.md) Q69, Q83; [December 2023](../../previous-papers/sessions/december-2023.md) Q78; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q3, Q12, Q76; [June 2025](../../previous-papers/sessions/june-2025.md) Q13.
+
 ## Strings
 
 A string ends with the hidden character '\\0'. strlen("CAT") is 3, but sizeof("CAT") is 4. Copy with strcpy, compare with strcmp (0 means equal), join with strcat. Do not compare strings with ==, because that compares addresses.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q51.
 
 ## Structures and unions
 
@@ -131,6 +141,8 @@ union  U { char c; int i; };   // 4 bytes: the largest member
 ```
 
 The empty bytes are **padding**, which puts the int at an address divisible by 4. Use s.i for a structure and p->i for a pointer to one.
+
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q52.
 
 ## Files and command-line arguments
 
@@ -156,6 +168,8 @@ printf("%d", SQ(2 + 3));   // 2 + 3 * 2 + 3 = 11, not 25
 
 The fix is brackets: #define SQ(x) ((x) \* (x)).
 
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q16.
+
 ## Bit tricks
 
 | Expression | Use |
@@ -169,7 +183,7 @@ The fix is brackets: #define SQ(x) ((x) \* (x)).
 
 **Worked example.** x = 8 = 1000, x − 1 = 0111. AND = 0, so 8 is a power of 2. (Check x > 0 first: 0 also gives 0.)
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q15.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q15; [December 2018](../../previous-papers/sessions/december-2018.md) Q49; [June 2019](../../previous-papers/sessions/june-2019.md) Q24; [November 2021](../../previous-papers/sessions/november-2021.md) Q2.
 
 ## How \*p++ is read
 
@@ -184,7 +198,7 @@ The fix is brackets: #define SQ(x) ((x) \* (x)).
 
 **Array and pointer forms of a[i][j]:** \*(\*(a + i) + j) and (\*(a + i))[j].
 
-**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q11; June 2025 Q13 (from an unofficial copy).
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q11.
 
 ## Union bytes and byte order
 
@@ -198,7 +212,7 @@ printf("%d", u.s);
 
 **Scope of names:** **extern** makes a global name visible in other files; **static** at file level hides it.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q4; [December 2016](../../previous-papers/december-2016-paper-2.md) Q13.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q13; [July 2018](../../previous-papers/july-2018-paper-2.md) Q4.
 
 ## Tracing loops
 
@@ -210,7 +224,7 @@ do { if (a > b) a = a - b; else if (b > a) b = b - a; } while (a != b);
 
 A **do-while** checks at the end, so its body runs at least once.
 
-**Asked in:** June 2025 Q10, Q12 (from an unofficial copy).
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q14; [December 2023](../../previous-papers/sessions/december-2023.md) Q11; [June 2025](../../previous-papers/sessions/june-2025.md) Q8, Q54.
 
 ## Pointer puzzles, worked
 
@@ -235,7 +249,7 @@ for (i = 0; i++ < 6; ) printf("%d ", i++);   // 1 3 5
 
 i grows once in the test and once in printf.
 
-**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q55, Q68, Q71; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q77; June 2023 Q73 (from an unofficial copy).
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q27, Q62; [June 2026](../../previous-papers/sessions/june-2026.md) Q77.
 
 ## typedef and arrays of functions
 
@@ -251,7 +265,7 @@ printf("%d", f[1](3, 4));          // 12
 
 **malloc and free:** free each block once; do not use it afterwards.
 
-**Asked in:** June 2023 Q14, Q99 (from an unofficial copy); [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q94.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q9, Q54.
 
 ## Counting recursive calls
 
@@ -259,7 +273,7 @@ printf("%d", f[1](3, 4));          // 12
 
 A **loop invariant** is a fact that is true before and after each round. Example: Fast power: keep result × baseᵉ equal to the wanted power. For 3¹³, with 13 = 1101 in binary: 3⁸ × 3⁴ × 3¹ = 1,594,323. It needs about log₂ n rounds (**exponentiation by squaring**).
 
-**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q56, Q58; June 2019 Q92 (from an unofficial copy).
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q46, Q48; [June 2019](../../previous-papers/sessions/june-2019.md) Q21; [November 2020](../../previous-papers/sessions/november-2020.md) Q12; [November 2021](../../previous-papers/sessions/november-2021.md) Q3; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q6, Q50.
 
 ## Struct padding, the comma, and moving in files
 
@@ -282,7 +296,30 @@ A **loop invariant** is a fact that is true before and after each round. Example
 
 **Global variables** can be changed by any function by accident, which makes them risky.
 
-**Asked in:** [November 2020](../../previous-papers/questions-by-lesson.md) Q11; [December 2024](../../previous-papers/questions-by-lesson.md) Q2, Q5, Q53; [June 2025](../../previous-papers/questions-by-lesson.md) Q65, Q68, Q72.
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q22; [November 2020](../../previous-papers/sessions/november-2020.md) Q11; [December 2024](../../previous-papers/sessions/december-2024.md) Q2, Q5, Q53; [June 2025](../../previous-papers/sessions/june-2025.md) Q65, Q68, Q72.
+
+## Number styles, freeing memory and logical errors
+
+**A number in C can be written in three bases:**
+
+| Written | Base | Value |
+|---|---|---|
+| 24 | Ten | 24 |
+| 030 | Eight, because of the leading 0 | 24 |
+| 0x18 | Sixteen, because of 0x | 24 |
+
+**Worked example.** 0x10 + 010 is 16 + 8 = **24**. The leading 0 surprises many people.
+
+**Freeing a table made row by row:** free every row first and the list of rows last. The other way round, the addresses of the rows are lost.
+
+```c
+for (i = 0; i < rows; i++) free(t[i]);
+free(t);
+```
+
+**Two kinds of mistakes:** a **syntax error** breaks the rules, and the compiler stops (a missing semicolon). A **logical error** compiles but gives wrong results: instead of == in an if, a loop that runs once too often, or a semicolon directly after for( … ).
+
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q96; [June 2023](../../previous-papers/sessions/june-2023.md) Q31, Q74.
 
 ## Previous-year questions on this lesson
 

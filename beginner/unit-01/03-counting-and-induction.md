@@ -4,7 +4,7 @@
 
 *Counting without listing: permutations, combinations, pigeonhole, inclusion-exclusion, mathematical induction*
 
-**In this lesson:** the basics; Which counting rule should I use?; Pigeonhole principle in detail; Inclusion-exclusion for three sets; Mathematical induction, a full proof; Binomial theorem and recurrence; Clock (modular) arithmetic; Counting multiples in a range; Arrangements with repeated letters, and poker hands; Working out a recurrence forwards and backwards; Stars and bars, worked; Prime factors and divisors; Onto functions, equal boxes and climbing stairs.
+**In this lesson:** the basics; Which counting rule should I use?; Pigeonhole principle in detail; Inclusion-exclusion for three sets; Mathematical induction, a full proof; Binomial theorem and recurrence; Clock (modular) arithmetic; Counting multiples in a range; Arrangements with repeated letters, and poker hands; Working out a recurrence forwards and backwards; Stars and bars, worked; Prime factors and divisors; Onto functions, equal boxes and climbing stairs; Adding up all numbers made from given digits.
 
 **Exam weight:** 30 questions in 13 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
@@ -53,6 +53,8 @@ Ask two questions: does order matter, and can items repeat?
 
 **Worked example.** How many 4-digit PINs are there? Repeats are allowed and order matters: 10⁴ = 10,000.
 
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q1.
+
 ## Pigeonhole principle in detail
 
 If n items go into k boxes, some box holds at least ⌈n/k⌉ items. (⌈ ⌉ means round up.)
@@ -63,6 +65,8 @@ If n items go into k boxes, some box holds at least ⌈n/k⌉ items. (⌈ ⌉ me
 
 **Formula:** to force r items into one of k boxes you need k(r − 1) + 1.
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q7; [November 2021](../../previous-papers/sessions/november-2021.md) Q24; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q4.
+
 ## Inclusion-exclusion for three sets
 
 Add the singles, subtract the pairs, add back the triple:
@@ -72,6 +76,8 @@ Add the singles, subtract the pairs, add back the triple:
 **Worked example.** Numbers from 1 to 100 divisible by 2, 3 or 5. Singles: 50 + 33 + 20 = 103. Pairs (by 6, 10, 15): 16 + 10 + 6 = 32. Triple (by 30): 3. Total 103 − 32 + 3 = **74**.
 
 **Derangement:** nobody gets their own item. For 1, 2, 3, 4, 5 items the counts are 0, 1, 2, 9, 44.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q4; [June 2019](../../previous-papers/sessions/june-2019.md) Q3; [November 2020](../../previous-papers/sessions/november-2020.md) Q1; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q79; [June 2025](../../previous-papers/sessions/june-2025.md) Q35; [June 2026](../../previous-papers/sessions/june-2026.md) Q56.
 
 ## Mathematical induction, a full proof
 
@@ -109,7 +115,7 @@ Multiples of k from 1 to N: ⌊N/k⌋. Include 0 and negative numbers if the ran
 
 **Worked example.** Multiples of 6 from −6 to 34: −6, 0, 6, 12, 18, 24, 30: 7.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q4; June 2025 Q3 (from an unofficial copy).
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q4; [June 2023](../../previous-papers/sessions/june-2023.md) Q23.
 
 ## Arrangements with repeated letters, and poker hands
 
@@ -119,7 +125,7 @@ Multiples of k from 1 to N: ⌊N/k⌋. Include 0 and negative numbers if the ran
 
 **Circular arrangements:** (n − 1)!, because turning the table changes nothing. Six people round a table: 120. For a necklace that can be turned over: (n − 1)!/2.
 
-**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q4; [July 2018](../../previous-papers/july-2018-paper-2.md) Q80; June 2025 Q2 (from an unofficial copy).
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q4; [July 2018](../../previous-papers/july-2018-paper-2.md) Q80.
 
 ## Working out a recurrence forwards and backwards
 
@@ -129,7 +135,7 @@ Multiples of k from 1 to N: ⌊N/k⌋. Include 0 and negative numbers if the ran
 
 **Catalan numbers** 1, 1, 2, 5, 14, 42 count brackets, binary trees and stack orders: C(2n, n)/(n + 1).
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q1; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q24.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q24; [December 2016](../../previous-papers/december-2016-paper-2.md) Q1.
 
 ## Stars and bars, worked
 
@@ -143,7 +149,7 @@ How many ways can x + y + z = 7 with whole numbers from 0? Draw 7 stars and 2 ba
 
 The same formula counts 7 equal balls in 3 different boxes.
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q52; June 2019 Q1 (from an unofficial copy); June 2023 Q38 (from an unofficial copy).
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q2; [June 2023](../../previous-papers/sessions/june-2023.md) Q50; [June 2026](../../previous-papers/sessions/june-2026.md) Q52.
 
 ## Prime factors and divisors
 
@@ -155,7 +161,7 @@ Every whole number above 1 is a product of primes in only one way.
 
 **Triangles from dots:** choose 3 dots, then subtract those on one line. Example: 10 dots with 4 on a line: C(10,3) − C(4,3) = 120 − 4 = 116.
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q53; June 2023 Q59 (from an unofficial copy).
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q27; [June 2025](../../previous-papers/sessions/june-2025.md) Q87; [June 2026](../../previous-papers/sessions/june-2026.md) Q53.
 
 ## Onto functions, equal boxes and climbing stairs
 
@@ -171,7 +177,22 @@ Every whole number above 1 is a product of primes in only one way.
 
 **Always divisible:** n³ − n = (n − 1)n(n + 1), three neighbours, so 6 divides it.
 
-**Asked in:** [November 2020](../../previous-papers/questions-by-lesson.md) Q2, Q80; [November 2021](../../previous-papers/questions-by-lesson.md) Q23, Q25; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q2, Q3.
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q2, Q80; [November 2021](../../previous-papers/sessions/november-2021.md) Q23, Q25; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q2, Q3.
+
+## Adding up all numbers made from given digits
+
+Make every 3-digit number from the digits 1, 3 and 5, each used once. What is their sum?
+
+1. There are 3! = 6 numbers.
+2. In each place every digit appears 6/3 = 2 times.
+3. The digits add up to 9, so each place adds 2 × 9 = 18.
+4. Sum = 18 × (100 + 10 + 1) = 18 × 111 = **1998**.
+
+Check: 135 + 153 + 315 + 351 + 513 + 531 = 1998.
+
+**General:** (n − 1)! × (sum of the digits) × 11…1 (n ones), for n different digits.
+
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q70.
 
 ## Previous-year questions on this lesson
 

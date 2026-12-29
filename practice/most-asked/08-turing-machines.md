@@ -168,4 +168,4 @@ It can cross off one a, one b and one c in each round on the same cells, so it d
 
 ---
 
-[Next set: Data representation](02-data-representation.md)
+[Next set: Network models](09-network-models.md)

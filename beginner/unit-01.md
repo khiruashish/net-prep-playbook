@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/01-discrete-structures-optimization.md)
 
-This unit has 8 lessons and 84 detailed sub-topics.
+This unit has 8 lessons and 88 detailed sub-topics.
 
 ## [1. Mathematical logic](unit-01/01-mathematical-logic.md)
 
@@ -37,6 +37,9 @@ Groups of things and links between them: equivalence relations, partial order, l
 - Power sets inside power sets
 - Joining two relations, and counting relations
 - Member or subset? And dictionary order
+- Floor and ceiling, worked
+- Numbers that are in two lists at once
+- Counting more kinds of relations and functions
 
 ## [3. Counting and induction](unit-01/03-counting-and-induction.md)
 
@@ -54,6 +57,7 @@ Counting without listing: permutations, combinations, pigeonhole, inclusion-excl
 - Stars and bars, worked
 - Prime factors and divisors
 - Onto functions, equal boxes and climbing stairs
+- Adding up all numbers made from given digits
 
 ## [4. Probability](unit-01/04-probability.md)
 

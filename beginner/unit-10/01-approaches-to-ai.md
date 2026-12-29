@@ -4,9 +4,9 @@
 
 *What it means for a machine to be intelligent: Turing test, agents*
 
-**In this lesson:** the basics; A short history; The Turing test in detail; The rational agent approach; Agent types with one example: a robot cleaner; Kinds of environment, with examples; What makes an environment uncertain?; Names from the history of AI; Four ways to define AI; kinds of environment.
+**In this lesson:** the basics; A short history; The Turing test in detail; The rational agent approach; Agent types with one example: a robot cleaner; Kinds of environment, with examples; What makes an environment uncertain?; Names from the history of AI; Four ways to define AI; kinds of environment; What AI problems look like, and the limits of rules.
 
-**Exam weight:** 14 questions in 10 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 15 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -55,6 +55,8 @@ A judge types questions to a person and a machine in other rooms. If the judge c
 
 **Chinese room (Searle):** a person who follows a rule book can answer in Chinese without understanding it. So does passing the test prove understanding? The debate goes on.
 
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q122.
+
 ## The rational agent approach
 
 An agent is a function from what it has sensed to an action. **Rational** depends on four things: the measure of success, what it already knows, what it can do, and what it has sensed so far.
@@ -70,6 +72,8 @@ Why prefer it to "acting like people"? It is more general than logic alone (some
 | Goal-based | Plan a way to clean all rooms |
 | Utility-based | Choose the way that saves battery |
 | Learning | Notice that the kitchen gets dirty fastest |
+
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q5.
 
 ## Kinds of environment, with examples
 
@@ -101,7 +105,7 @@ It is **uncertain** if it is **not fully observable** or **not deterministic**. 
 
 **NLP** is the field about computers and human language.
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q139; June 2023 Q39 (from an unofficial copy); [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q133.
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q47, Q56; [June 2026](../../previous-papers/sessions/june-2026.md) Q139.
 
 ## Four ways to define AI; kinds of environment
 
@@ -116,7 +120,17 @@ It is **uncertain** if it is **not fully observable** or **not deterministic**. 
 
 **4 Ws problem canvas:** who, what, where, why. It belongs to **problem scoping**, the first step of an AI project.
 
-**Asked in:** [December 2024](../../previous-papers/questions-by-lesson.md) Q75; [December 2018](../../previous-papers/questions-by-lesson.md) Q91, Q92; [November 2021](../../previous-papers/questions-by-lesson.md) Q51; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q40.
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q91, Q92; [November 2021](../../previous-papers/sessions/november-2021.md) Q51; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q40; [December 2024](../../previous-papers/sessions/december-2024.md) Q75.
+
+## What AI problems look like, and the limits of rules
+
+**Typical for AI problems:** the steps to the solution are not known beforehand, knowledge is incomplete or not exact, and **heuristics** guide the search. Merely repeating fixed steps is ordinary programming.
+
+**Pattern matching** finds links between objects and events by comparing them with known forms.
+
+**A rule-based system:** its learning is **static**. The rules stay as they were written, it does not improve from feedback, and new data change nothing until a person changes the rules. **A learning system** adjusts itself from examples.
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q36; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q65; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q38.
 
 ## Previous-year questions on this lesson
 

@@ -4,9 +4,9 @@
 
 *Sending bits: signals, bandwidth, Nyquist and Shannon, modulation, multiplexing, media, errors*
 
-**In this lesson:** the basics; Components of a communication system; Analog and digital signals; Bandwidth, throughput and latency; Line coding: digital data to digital signal; Analog to digital: PCM and delta modulation; Digital to analog: ASK, FSK, PSK, QAM; Multiplexing, worked; Transmission media; Transmission errors; Frequency and period; RZ coding and choosing a line code; TDM speed, and baud in Manchester code.
+**In this lesson:** the basics; Components of a communication system; Analog and digital signals; Bandwidth, throughput and latency; Line coding: digital data to digital signal; Analog to digital: PCM and delta modulation; Digital to analog: ASK, FSK, PSK, QAM; Multiplexing, worked; Transmission media; Transmission errors; Frequency and period; RZ coding and choosing a line code; TDM speed, and baud in Manchester code; How much bandwidth does a website need?.
 
-**Exam weight:** 16 questions in 9 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 18 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -58,6 +58,8 @@ A sine wave has **amplitude** (height), **frequency** (waves per second, in Hz) 
 
 **Bit rate** is bits per second. **Baud rate** is signal changes per second. Bit rate = baud × log₂(levels). Example: 2400 baud with 16 levels: 9600 bps.
 
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q88; [December 2024](../../previous-papers/sessions/december-2024.md) Q16; [June 2026](../../previous-papers/sessions/june-2026.md) Q131.
+
 ## Bandwidth, throughput and latency
 
 **Bandwidth** is the width of the road, **throughput** is the traffic that really passes, and **latency** is the travel time.
@@ -67,6 +69,8 @@ A sine wave has **amplitude** (height), **frequency** (waves per second, in Hz) 
 **Worked example.** Send 1000 bytes over a 1 Mbps link of 2000 km (speed 2 × 10⁸ m/s). Transmission = 8000/10⁶ = 8 ms. Propagation = 2 × 10⁶/2 × 10⁸ = 10 ms. Total **18 ms**.
 
 **Bandwidth-delay product** = bits that fill the pipe: 10⁶ × 0.01 = 10,000 bits.
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q35; [June 2023](../../previous-papers/sessions/june-2023.md) Q81.
 
 ## Line coding: digital data to digital signal
 
@@ -80,6 +84,8 @@ A sine wave has **amplitude** (height), **frequency** (waves per second, in Hz) 
 | AMI | 0 = zero; 1s alternate + and − |
 
 **Problem:** a long run of the same bit loses the timing. Manchester solves it but needs twice the bandwidth. **4B/5B** and **scrambling** (B8ZS, HDB3) are other cures.
+
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q84.
 
 ## Analog to digital: PCM and delta modulation
 
@@ -130,6 +136,8 @@ Rounding causes **quantisation error**; more bits make it smaller, about 6 dB fo
 
 **Fibre:** light stays in by **total internal reflection**. **Single-mode** (one path, long distance) and **multimode** (many paths, shorter).
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q77.
+
 ## Transmission errors
 
 **Attenuation:** the signal weakens; an **amplifier** or **repeater** helps. **Distortion:** the shape changes. **Noise:** unwanted signals (thermal, crosstalk, impulse).
@@ -137,6 +145,8 @@ Rounding causes **quantisation error**; more bits make it smaller, about 6 dB fo
 **Worked example.** Power falls from 10 mW to 5 mW: 10 log₁₀(0.5) = −3 dB.
 
 **Single-bit error:** one bit. **Burst error:** several near each other. **Handling:** detect and resend (**ARQ**), or send enough extra to repair (**forward error correction**).
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q110.
 
 ## Frequency and period
 
@@ -150,7 +160,7 @@ f = 1/T. Example: A period of 20 ms: f = 1/0.02 = **50 Hz** = 0.05 kHz.
 
 **Noiseless channel (Nyquist):** = B = 4 kHz, 8 levels: 2 × 4000 × 3 = **24 kbps**.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q42; December 2024 Q3 (from an unofficial copy).
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q42; [November 2020](../../previous-papers/sessions/november-2020.md) Q34.
 
 ## RZ coding and choosing a line code
 
@@ -165,7 +175,7 @@ f = 1/T. Example: A period of 20 ms: f = 1/0.02 = **50 Hz** = 0.05 kHz.
 
 **PCM in full:** low-pass filter → sample → quantise → encode.
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q110, Q112, Q118.
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q63; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q110, Q112, Q118.
 
 ## TDM speed, and baud in Manchester code
 
@@ -177,7 +187,19 @@ f = 1/T. Example: A period of 20 ms: f = 1/0.02 = **50 Hz** = 0.05 kHz.
 
 **Real throughput** = frames per second × bits per frame. Example: 6000 frames a minute of 5000 bits: 500,000 bps.
 
-**Asked in:** [December 2023](../../previous-papers/questions-by-lesson.md) Q33; [November 2021](../../previous-papers/questions-by-lesson.md) Q94, Q98; [December 2019](../../previous-papers/questions-by-lesson.md) Q56.
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q56; [November 2021](../../previous-papers/sessions/november-2021.md) Q94, Q98; [December 2023](../../previous-papers/sessions/december-2023.md) Q33.
+
+## How much bandwidth does a website need?
+
+**Worked example.** 6000 users each ask for a page of 5000 bytes once a minute.
+
+1. Requests a second: 6000/60 = 100.
+2. Bits for each page: 5000 × 8 = 40,000.
+3. Together: 100 × 40,000 = **4 Mbps**.
+
+**Traps:** bytes against bits (× 8), and minutes against seconds (÷ 60).
+
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q49.
 
 ## Previous-year questions on this lesson
 

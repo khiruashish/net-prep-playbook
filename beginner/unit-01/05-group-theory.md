@@ -53,6 +53,8 @@ Each step adds one rule.
 
 If order does not matter as well, we add the word **abelian** (or commutative).
 
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q72; [June 2023](../../previous-papers/sessions/june-2023.md) Q82; [June 2026](../../previous-papers/sessions/june-2026.md) Q63.
+
 ## Reading a Cayley table
 
 A **Cayley table** is a multiplication table for the group. This is {0, 1, 2} with addition mod 3.
@@ -91,6 +93,8 @@ A subgroup is **normal** if its left and right cosets match. Every subgroup of a
 
 A **direct product** G × H uses pairs and works on each part separately. Its size is |G| × |H|. ℤ₂ × ℤ₃ is cyclic because 2 and 3 share no factor. ℤ₂ × ℤ₂ is not cyclic.
 
+**Asked in:** [June 2026](../../previous-papers/sessions/june-2026.md) Q51.
+
 ## Rings, integral domains and fields
 
 - **Ring:** + makes an abelian group, × is associative, and × distributes over +. Integers are a ring.
@@ -123,7 +127,7 @@ An automorphism of (ℤ, +) must send the generator 1 to a generator: 1 or −1.
 
 **The sign map** sends each non-zero real number to +1 or −1. It is a homomorphism, because sign(ab) = sign(a) × sign(b). Its kernel is the positive numbers.
 
-**Asked in:** June 2023 Q43, Q47, Q82 (from an unofficial copy); [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q63.
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q4, Q67; [June 2026](../../previous-papers/sessions/june-2026.md) Q63.
 
 ## Quick facts about groups
 
@@ -134,7 +138,7 @@ An automorphism of (ℤ, +) must send the generator 1 to a generator: 1 or −1.
 - A group with an even number of elements has an element a ≠ e with a ∗ a = e.
 - The only idempotent (a ∗ a = a) in a group is e. In a semigroup there can be many.
 
-**Asked in:** [December 2019](../../previous-papers/questions-by-lesson.md) Q66; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q41; [December 2023](../../previous-papers/questions-by-lesson.md) Q86; [December 2024](../../previous-papers/questions-by-lesson.md) Q40; [June 2025](../../previous-papers/questions-by-lesson.md) Q53.
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q66; [November 2021](../../previous-papers/sessions/november-2021.md) Q29; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q41; [December 2023](../../previous-papers/sessions/december-2023.md) Q86; [December 2024](../../previous-papers/sessions/december-2024.md) Q40; [June 2025](../../previous-papers/sessions/june-2025.md) Q53; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q53.
 
 ## Subrings, ideals, integral domains and fields
 
@@ -145,7 +149,7 @@ An automorphism of (ℤ, +) must send the generator 1 to a generator: 1 or −1.
 
 Every field is an integral domain. The integers are an integral domain but **not** a field. A **finite** integral domain is always a field. ℤₙ is a field exactly when n is prime.
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q51, Q52, Q53.
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q51, Q52, Q53.
 
 ---
 

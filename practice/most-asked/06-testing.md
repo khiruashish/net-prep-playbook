@@ -163,4 +163,4 @@ Testing can show that mistakes exist, not that there are none.
 
 ---
 
-[Next set: Counting and induction](01-counting-and-induction.md)
+[Next set: Graph algorithms](07-graph-algorithms.md)

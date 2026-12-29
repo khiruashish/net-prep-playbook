@@ -4,9 +4,9 @@
 
 *C with objects: constructors, overloading, templates, inheritance, virtual functions, exceptions*
 
-**In this lesson:** the basics; A small C++ class, line by line; Order of constructors and destructors; Virtual functions and abstract classes; Overloading rules; Templates and the STL; Exceptions; Streams, files and multifile programs; Facts about C++ often asked; Which swap works?; Constructor facts, and copy constructors; File modes, protected inheritance and explicit.
+**In this lesson:** the basics; A small C++ class, line by line; Order of constructors and destructors; Virtual functions and abstract classes; Overloading rules; Templates and the STL; Exceptions; Streams, files and multifile programs; Facts about C++ often asked; Which swap works?; Constructor facts, and copy constructors; File modes, protected inheritance and explicit; Ways to make a string in C++.
 
-**Exam weight:** 26 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 27 questions in 12 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -38,6 +38,8 @@
 No. It is abstract.
 
 </details>
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q64.
 
 ## A small C++ class, line by line
 
@@ -77,6 +79,8 @@ delete p;                           // correct only with a virtual destructor
 ```
 
 Each class with virtual functions has a table of addresses, the **vtable**. Each object keeps a hidden pointer to it. Constructors cannot be virtual; destructors can.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q11; [December 2023](../../previous-papers/sessions/december-2023.md) Q10; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q29, Q48.
 
 ## Overloading rules
 
@@ -127,7 +131,7 @@ A large program has a **header file** (.h) with declarations and **source files*
 
 **Right to left:** unary operators, ?:, assignment. **Left to right:** most others, including [ ] and ->.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q11, Q12, Q14; [November 2017](../../previous-papers/november-2017-paper-2.md) Q12, Q13, Q14, Q15; December 2024 Q13 (from an unofficial copy).
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q11, Q12, Q14; [November 2017](../../previous-papers/november-2017-paper-2.md) Q12, Q13, Q14, Q15; [December 2019](../../previous-papers/sessions/december-2019.md) Q71; [December 2024](../../previous-papers/sessions/december-2024.md) Q64.
 
 ## Which swap works?
 
@@ -138,7 +142,7 @@ void s3(int &a, int &b) { int t = a; a = b; b = t; }     // yes: s3(x, y)
 void s4(int *a, int *b) { int *t = a; a = b; b = t; }    // no: swaps copied pointers
 ```
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q5.
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q5; [December 2018](../../previous-papers/sessions/december-2018.md) Q47; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q42.
 
 ## Constructor facts, and copy constructors
 
@@ -155,7 +159,7 @@ void s4(int *a, int *b) { int *t = a; a = b; b = t; }    // no: swaps copied poi
 
 **With a virtual destructor,** deleting a child through a parent pointer prints: parent constructor, child constructor, child destructor, parent destructor.
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q80; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q62, Q64, Q67; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q72, Q73.
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q48; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q23; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q62, Q64, Q67; [June 2026](../../previous-papers/sessions/june-2026.md) Q80.
 
 ## File modes, protected inheritance and explicit
 
@@ -182,7 +186,24 @@ So with protected inheritance, an **object** of the child cannot use the base cl
 
 A **friend** can use private data, but is not a member.
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q70; [December 2019](../../previous-papers/questions-by-lesson.md) Q15; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q11; [December 2023](../../previous-papers/questions-by-lesson.md) Q87.
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q15; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q11; [December 2023](../../previous-papers/sessions/december-2023.md) Q87; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q70.
+
+## Ways to make a string in C++
+
+| Code | Result |
+|---|---|
+| string a; | Empty |
+| string b("hi"); | hi |
+| string c(b); | A copy of b: hi |
+| string d{'a'}; | a |
+| string e(3, 'x'); | xxx |
+| string f{65, 'a'}; | Aa: a **list** of two letters, and 65 is the code of A |
+
+**Round or curly brackets?** With ( ) the two values mean "how many" and "which letter". With { } they are the letters themselves.
+
+Some books call string s{7} an error, because 7 is not a letter. Compilers of today accept it and use the character with the code 7. In an exam, follow the book's rule.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q47.
 
 ## Previous-year questions on this lesson
 

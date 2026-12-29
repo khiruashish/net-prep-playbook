@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/04-database-management-systems.md)
 
-This unit has 9 lessons and 79 detailed sub-topics.
+This unit has 9 lessons and 82 detailed sub-topics.
 
 ## [1. Database concepts and architecture](unit-04/01-database-concepts-and-architecture.md)
 
@@ -29,6 +29,7 @@ Planning tables: ER diagrams, relational model, keys, constraints, relational al
 - How the kinds of keys relate
 - Specialisation and generalisation, in exam words
 - Kinds of attributes, and counting join rows
+- Kinds of join
 
 ## [3. SQL](unit-04/03-sql.md)
 
@@ -86,6 +87,7 @@ How the database finds the fastest way to answer
 - Indexes: dense, sparse and multilevel
 - Clustered and unclustered index cost
 - How many pointers fit in one index block?
+- Hash files that can grow
 
 ## [7. Enhanced data models](unit-04/07-enhanced-data-models.md)
 
@@ -114,6 +116,7 @@ A big store for analysis, and finding patterns: OLAP, association rules, classif
 - Choosing the right mining task
 - Fuzzy c-means, PCA and overfitting
 - Data scrubbing, and rules from a decision tree
+- Underfitting and overfitting
 
 ## [9. Big data and NoSQL](unit-04/09-big-data-and-nosql.md)
 

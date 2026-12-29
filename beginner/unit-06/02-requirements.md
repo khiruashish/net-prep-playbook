@@ -4,7 +4,7 @@
 
 *Writing down what the user needs: functional, non-functional, use cases, data-flow diagrams, SRS*
 
-**In this lesson:** the basics; Functional and non-functional, with an example; Collecting requirements; Writing a use case; Analysis models; The SRS document and its review; Ethnography; Jackson's three kinds of statements; good SRS words.
+**In this lesson:** the basics; Functional and non-functional, with an example; Collecting requirements; Writing a use case; Analysis models; The SRS document and its review; Ethnography; Jackson's three kinds of statements; good SRS words; The five checks on requirements.
 
 **Exam weight:** 14 questions in 9 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
@@ -51,6 +51,8 @@ For an online exam system:
 
 **Domain requirements** come from the field itself, such as "marks must follow university rules".
 
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q21.
+
 ## Collecting requirements
 
 | Method | Good for |
@@ -63,6 +65,8 @@ For an online exam system:
 | Prototype | Unclear needs |
 
 **Quality function deployment (QFD)** sorts needs into **normal** (asked for), **expected** (so obvious that nobody says it) and **exciting** (a pleasant surprise).
+
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q29; [June 2025](../../previous-papers/sessions/june-2025.md) Q66.
 
 ## Writing a use case
 
@@ -100,11 +104,13 @@ Usual parts (IEEE 830 style): introduction, overall description, specific requir
 
 A **traceability matrix** links each need to its design, code and test, so nothing is forgotten.
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q52; [December 2024](../../previous-papers/sessions/december-2024.md) Q48; [June 2026](../../previous-papers/sessions/june-2026.md) Q101.
+
 ## Ethnography
 
 In **ethnography** an analyst joins the workplace and watches people for some time. It shows what they **really** do, including habits nobody mentions. It is weak for finding completely new features. The **SRS** then records both functional and non-functional needs.
 
-**Asked in:** June 2023 Q63 (from an unofficial copy); [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q101.
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q37; [June 2026](../../previous-papers/sessions/june-2026.md) Q101.
 
 ## Jackson's three kinds of statements; good SRS words
 
@@ -120,7 +126,23 @@ Michael Jackson says a description of needs contains **designations** (what our 
 
 **Traceability tables:** features, source, dependency, subsystem, interface.
 
-**Asked in:** [December 2024](../../previous-papers/questions-by-lesson.md) Q6, Q57; [November 2021](../../previous-papers/questions-by-lesson.md) Q14; [September 2022](../../previous-papers/questions-by-lesson.md) Q26; [December 2018](../../previous-papers/questions-by-lesson.md) Q52.
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q52; [November 2021](../../previous-papers/sessions/november-2021.md) Q14; [September 2022](../../previous-papers/sessions/september-2022.md) Q26, Q94; [December 2024](../../previous-papers/sessions/december-2024.md) Q6, Q57.
+
+## The five checks on requirements
+
+| Check | Question |
+|---|---|
+| **Validity** | Is this what the users really need? |
+| **Consistency** | Do any two requirements disagree? |
+| **Completeness** | Is every wanted function and limit there? |
+| **Realism** | Can we build it with our money, time and tools? |
+| **Verifiability** | Can we test it later? |
+
+**Ways to check:** reviews by a mixed team, a prototype, and writing test cases early.
+
+**Integrated product team (IPT):** people from all sides (users, designers, testers, maintainers) work as one team. In a software IPT they collect the needs, specify the software and plan the work together.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q88; [June 2023](../../previous-papers/sessions/june-2023.md) Q1.
 
 ---
 

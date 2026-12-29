@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Framing; Error detection: parity, checksum and CRC; Flow and error control: three ARQ methods; Sliding window, with a picture; HDLC; Random access: ALOHA and CSMA; Controlled access and channelisation; Routing algorithms, worked; Congestion control; How many stations succeed? ALOHA, worked; What a CRC can catch; CDMA with Walsh codes; Wi-Fi waiting times and hidden nodes; Choke packets, code distance and CRC facts.
 
-**Exam weight:** 41 questions in 17 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 42 questions in 17 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -52,6 +52,8 @@
 
 **Worked example.** Data 0111111011111 becomes 011111**0**1011111**0**: an extra 0 after each run of five 1s.
 
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q35.
+
 ## Error detection: parity, checksum and CRC
 
 **Two-dimensional parity:** parity for each row and column. It finds and corrects any single error.
@@ -63,6 +65,8 @@
 **CRC, worked:** data 1101, generator 1011 (x³ + x + 1). Add three 0s: 1101000. Divide with XOR. The remainder is **001**, so send 1101001.
 
 CRC with a good generator of degree r finds all bursts of length up to r.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q34; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q36.
 
 ## Flow and error control: three ARQ methods
 
@@ -79,6 +83,8 @@ Let a = propagation ÷ transmission. Efficiency = N/(1 + 2a), at most 1.
 
 **Piggybacking:** put the acknowledgement inside data going the other way.
 
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q33.
+
 ## Sliding window, with a picture
 
 ```mermaid
@@ -93,6 +99,8 @@ sequenceDiagram
 ```
 
 This is Go-back-N: packet 2 is sent again too.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q83; [September 2022](../../previous-papers/sessions/september-2022.md) Q36, Q37, Q38, Q39, Q40, Q47; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q35; [December 2024](../../previous-papers/sessions/december-2024.md) Q32; [June 2026](../../previous-papers/sessions/june-2026.md) Q129.
 
 ## HDLC
 
@@ -120,6 +128,8 @@ This is Go-back-N: packet 2 is sent again too.
 
 **Binary exponential backoff:** after the n-th clash, wait a random 0 to 2ⁿ − 1 slots (n counted up to 10). After 3 clashes: 0 to 7.
 
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q59; [December 2024](../../previous-papers/sessions/december-2024.md) Q29; [June 2026](../../previous-papers/sessions/june-2026.md) Q132.
+
 ## Controlled access and channelisation
 
 **Reservation:** book a slot first. **Polling:** a main station asks each in turn. **Token passing:** whoever holds the token may send. There are no clashes, but the token must not be lost.
@@ -145,11 +155,15 @@ This is Go-back-N: packet 2 is sent again too.
 
 **Others:** flooding, broadcast, multicast, hierarchical routing.
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q54; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q61; [December 2023](../../previous-papers/sessions/december-2023.md) Q62.
+
 ## Congestion control
 
 **Open loop** prevents it; **closed loop** reacts. **Leaky bucket:** water drips out at a steady rate whatever comes in. **Token bucket:** saved tokens allow a burst.
 
 **Worked example.** Token bucket: capacity C = 1 Mb, token rate r = 2 Mbps, output M = 10 Mbps. Longest burst = C/(M − r) = 1/8 = **0.125 s**.
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q34.
 
 ## How many stations succeed? ALOHA, worked
 
@@ -174,7 +188,7 @@ If each of n stations sends with chance p in a slot, exactly **one** sends with 
 
 **Routing words:** **static (non-adaptive)** ignores present traffic; **adaptive** reacts. **Distance vector** tables are exchanged with neighbours; **link state** routers know the whole map and run Dijkstra.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q26, Q27, Q30; [November 2017](../../previous-papers/november-2017-paper-2.md) Q27; [December 2016](../../previous-papers/december-2016-paper-2.md) Q29, Q30.
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q26, Q27, Q30; [December 2016](../../previous-papers/december-2016-paper-2.md) Q29, Q30; [November 2017](../../previous-papers/november-2017-paper-2.md) Q27.
 
 ## CDMA with Walsh codes
 
@@ -211,7 +225,7 @@ Wi-Fi gives priority by **how long you wait** after the channel is free. A short
 
 **Frame size from cable:** = 2 km, 2 × 10⁸ m/s, 10 Mbps: round trip 20 µs → 200 bits.
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q111, Q114, Q117; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q67; June 2023 Q83 (from an unofficial copy).
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q17; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q111, Q114, Q117.
 
 ## Choke packets, code distance and CRC facts
 
@@ -229,7 +243,7 @@ CDMA uses **Walsh codes**.
 
 **Bandwidth-delay product** = bits that fit in the pipe. Example: 2 Mbps × 20 ms = 40,000 bits.
 
-**Asked in:** [June 2025](../../previous-papers/questions-by-lesson.md) Q24, Q38, Q39; [November 2020](../../previous-papers/questions-by-lesson.md) Q31; [November 2021](../../previous-papers/questions-by-lesson.md) Q100; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q36; [December 2024](../../previous-papers/questions-by-lesson.md) Q3.
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q31; [November 2021](../../previous-papers/sessions/november-2021.md) Q100; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q36; [December 2024](../../previous-papers/sessions/december-2024.md) Q3, Q17; [June 2025](../../previous-papers/sessions/june-2025.md) Q24, Q38, Q39; [June 2026](../../previous-papers/sessions/june-2026.md) Q123.
 
 ## Previous-year questions on this lesson
 

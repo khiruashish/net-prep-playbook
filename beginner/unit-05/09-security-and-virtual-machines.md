@@ -54,6 +54,8 @@ With the file.
 
 Special rights: **copy** (pass a right on), **owner** (change the column), **control** (change a row).
 
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q17.
+
 ## Taking rights back
 
 **Revocation** is easy with ACLs: change the list. With capabilities the rights are scattered. Ways: they expire and must be renewed, the file keeps back-pointers, or the capability points through a table that can be cut. Questions to ask: at once or later, for one or all users, for some or all rights, for a time or for ever.

@@ -172,4 +172,4 @@ Each layer uses only the **service** of the layer below. That is the main gain o
 
 ---
 
-[Next set: Artificial neural networks](10-artificial-neural-networks.md)
+[Next set: Process management](05-process-management.md)

@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/02-computer-system-architecture.md)
 
-This unit has 12 lessons and 105 detailed sub-topics.
+This unit has 12 lessons and 106 detailed sub-topics.
 
 ## [1. Logic gates and Boolean algebra](unit-02/01-logic-gates-and-boolean-algebra.md)
 
@@ -126,6 +126,7 @@ Starting the next instruction before the last ends, like a factory line; hazards
 - Pipelined multiplication: carry-save adders
 - Latency, delay and throughput
 - A pipeline for multiplication
+- Vector lanes, worked
 
 ## [10. Input-output organization](unit-02/10-input-output-organization.md)
 

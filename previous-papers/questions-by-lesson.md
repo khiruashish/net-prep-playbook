@@ -315,6 +315,8 @@ These lists give only the question number and the lesson. They were matched by r
 
 ## June 2019 (PW numbering)
 
+[Exact sub-topic for each question](sessions/june-2019.md)
+
 | Lesson | Questions |
 |---|---|
 | 1. [Mathematical logic](../beginner/unit-01/01-mathematical-logic.md) | 6, 8 |
@@ -323,11 +325,11 @@ These lists give only the question number and the lesson. They were matched by r
 | 1. [Graph theory](../beginner/unit-01/06-graph-theory.md) | 4, 5 |
 | 1. [Boolean algebra](../beginner/unit-01/07-boolean-algebra.md) | 13 |
 | 1. [Optimization](../beginner/unit-01/08-optimization.md) | 10 |
-| 2. [Flip-flops and sequential circuits](../beginner/unit-02/03-flip-flops-and-sequential-circuits.md) | 15 |
+| 2. [Flip-flops and sequential circuits](../beginner/unit-02/03-flip-flops-and-sequential-circuits.md) | 15, 19, 49 |
 | 2. [Data representation](../beginner/unit-02/04-data-representation.md) | 18 |
 | 2. [Assembly and microprogrammed control](../beginner/unit-02/07-assembly-and-microprogrammed-control.md) | 14 |
 | 2. [Central processing unit](../beginner/unit-02/08-central-processing-unit.md) | 11 |
-| 2. [Memory hierarchy](../beginner/unit-02/11-memory-hierarchy.md) | 12, 19, 49 |
+| 2. [Memory hierarchy](../beginner/unit-02/11-memory-hierarchy.md) | 12 |
 | 2. [Multiprocessors](../beginner/unit-02/12-multiprocessors.md) | 17, 20 |
 | 3. [Programming in C](../beginner/unit-03/03-programming-in-c.md) | 21, 22, 24 |
 | 3. [Object-oriented programming](../beginner/unit-03/04-object-oriented-programming.md) | 23 |
@@ -335,8 +337,8 @@ These lists give only the question number and the lesson. They were matched by r
 | 3. [Graphics basics](../beginner/unit-03/07-graphics-basics.md) | 27 |
 | 3. [2-D geometry and viewing](../beginner/unit-03/08-2-d-geometry-and-viewing.md) | 28 |
 | 3. [3-D graphics](../beginner/unit-03/09-3-d-graphics.md) | 29, 30 |
+| 4. [Database concepts and architecture](../beginner/unit-04/01-database-concepts-and-architecture.md) | 37 |
 | 4. [Data modelling](../beginner/unit-04/02-data-modelling.md) | 31, 32, 33, 35, 36, 39 |
-| 4. [SQL](../beginner/unit-04/03-sql.md) | 37 |
 | 4. [Normalisation](../beginner/unit-04/04-normalisation.md) | 34 |
 | 4. [Data warehousing and mining](../beginner/unit-04/08-data-warehousing-and-mining.md) | 40 |
 | 4. [Big data and NoSQL](../beginner/unit-04/09-big-data-and-nosql.md) | 38 |
@@ -379,6 +381,8 @@ These lists give only the question number and the lesson. They were matched by r
 
 ## December 2018 (PW numbering)
 
+[Exact sub-topic for each question](sessions/december-2018.md)
+
 | Lesson | Questions |
 |---|---|
 | 1. [Mathematical logic](../beginner/unit-01/01-mathematical-logic.md) | 1, 2, 98 |
@@ -389,11 +393,10 @@ These lists give only the question number and the lesson. They were matched by r
 | 1. [Optimization](../beginner/unit-01/08-optimization.md) | 8, 9 |
 | 2. [Logic gates and Boolean algebra](../beginner/unit-02/01-logic-gates-and-boolean-algebra.md) | 7, 11, 17 |
 | 2. [Data representation](../beginner/unit-02/04-data-representation.md) | 10, 16 |
-| 2. [Basic computer organization](../beginner/unit-02/06-basic-computer-organization.md) | 14 |
 | 2. [Assembly and microprogrammed control](../beginner/unit-02/07-assembly-and-microprogrammed-control.md) | 15 |
-| 2. [Central processing unit](../beginner/unit-02/08-central-processing-unit.md) | 13 |
+| 2. [Central processing unit](../beginner/unit-02/08-central-processing-unit.md) | 13, 14 |
 | 2. [Memory hierarchy](../beginner/unit-02/11-memory-hierarchy.md) | 19, 71 |
-| 3. [Programming in C](../beginner/unit-03/03-programming-in-c.md) | 48, 49, 51 |
+| 3. [Programming in C](../beginner/unit-03/03-programming-in-c.md) | 46, 48, 49, 51 |
 | 3. [Programming in C++](../beginner/unit-03/05-programming-in-c.md) | 47 |
 | 3. [Web programming](../beginner/unit-03/06-web-programming.md) | 50 |
 | 3. [Graphics basics](../beginner/unit-03/07-graphics-basics.md) | 41, 43 |
@@ -418,12 +421,11 @@ These lists give only the question number and the lesson. They were matched by r
 | 6. [Configuration management](../beginner/unit-06/07-configuration-management.md) | 53, 57, 58 |
 | 7. [Arrays, stacks, queues, linked lists](../beginner/unit-07/01-arrays-stacks-queues-linked-lists.md) | 24, 29 |
 | 7. [Trees](../beginner/unit-07/02-trees.md) | 22, 25, 26 |
-| 7. [Performance analysis](../beginner/unit-07/04-performance-analysis.md) | 21, 46 |
+| 7. [Performance analysis](../beginner/unit-07/04-performance-analysis.md) | 21 |
 | 7. [Searching and sorting](../beginner/unit-07/05-searching-and-sorting.md) | 30 |
 | 7. [Design techniques](../beginner/unit-07/06-design-techniques.md) | 23 |
 | 7. [Graph algorithms](../beginner/unit-07/07-graph-algorithms.md) | 12, 27 |
-| 8. [Theory of computation basics](../beginner/unit-08/01-theory-of-computation-basics.md) | 33 |
-| 8. [Regular languages](../beginner/unit-08/02-regular-languages.md) | 31, 32, 34 |
+| 8. [Regular languages](../beginner/unit-08/02-regular-languages.md) | 31, 32, 33, 34 |
 | 8. [Context-free languages](../beginner/unit-08/03-context-free-languages.md) | 35, 36 |
 | 8. [Unsolvable problems](../beginner/unit-08/05-unsolvable-problems.md) | 37, 38 |
 | 8. [Lexical and syntax analysis](../beginner/unit-08/06-lexical-and-syntax-analysis.md) | 39, 40 |
@@ -438,6 +440,8 @@ These lists give only the question number and the lesson. They were matched by r
 
 ## December 2019 (PW numbering)
 
+[Exact sub-topic for each question](sessions/december-2019.md)
+
 | Lesson | Questions |
 |---|---|
 | 1. [Mathematical logic](../beginner/unit-01/01-mathematical-logic.md) | 59 |
@@ -447,9 +451,9 @@ These lists give only the question number and the lesson. They were matched by r
 | 1. [Optimization](../beginner/unit-01/08-optimization.md) | 1, 2, 67 |
 | 2. [Logic gates and Boolean algebra](../beginner/unit-02/01-logic-gates-and-boolean-algebra.md) | 3 |
 | 2. [Data representation](../beginner/unit-02/04-data-representation.md) | 12, 69 |
-| 2. [Basic computer organization](../beginner/unit-02/06-basic-computer-organization.md) | 10, 13 |
+| 2. [Basic computer organization](../beginner/unit-02/06-basic-computer-organization.md) | 13 |
 | 2. [Assembly and microprogrammed control](../beginner/unit-02/07-assembly-and-microprogrammed-control.md) | 11, 88 |
-| 2. [Central processing unit](../beginner/unit-02/08-central-processing-unit.md) | 68, 86 |
+| 2. [Central processing unit](../beginner/unit-02/08-central-processing-unit.md) | 10, 68, 86 |
 | 2. [Pipelining and vector processing](../beginner/unit-02/09-pipelining-and-vector-processing.md) | 9 |
 | 2. [Input-output organization](../beginner/unit-02/10-input-output-organization.md) | 87 |
 | 3. [Programming in C](../beginner/unit-03/03-programming-in-c.md) | 14, 72 |
@@ -486,7 +490,8 @@ These lists give only the question number and the lesson. They were matched by r
 | 8. [Unsolvable problems](../beginner/unit-08/05-unsolvable-problems.md) | 51, 52 |
 | 9. [Data communication](../beginner/unit-09/01-data-communication.md) | 56, 77 |
 | 9. [Network models](../beginner/unit-09/03-network-models.md) | 82 |
-| 9. [Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md) | 53, 54, 57 |
+| 9. [Functions of the layers](../beginner/unit-09/04-functions-of-the-layers.md) | 54 |
+| 9. [Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md) | 53, 57 |
 | 9. [Network security](../beginner/unit-09/06-network-security.md) | 25, 79, 90 |
 | 9. [Mobile technology](../beginner/unit-09/07-mobile-technology.md) | 55 |
 | 9. [Cloud and Internet of Things](../beginner/unit-09/08-cloud-and-internet-of-things.md) | 78 |
@@ -498,6 +503,8 @@ These lists give only the question number and the lesson. They were matched by r
 
 ## November 2020 (PW numbering)
 
+[Exact sub-topic for each question](sessions/november-2020.md)
+
 | Lesson | Questions |
 |---|---|
 | 1. [Mathematical logic](../beginner/unit-01/01-mathematical-logic.md) | 3, 38, 40 |
@@ -507,16 +514,16 @@ These lists give only the question number and the lesson. They were matched by r
 | 1. [Optimization](../beginner/unit-01/08-optimization.md) | 4 |
 | 2. [K-maps and combinational circuits](../beginner/unit-02/02-k-maps-and-combinational-circuits.md) | 42 |
 | 2. [Data representation](../beginner/unit-02/04-data-representation.md) | 8 |
-| 2. [Basic computer organization](../beginner/unit-02/06-basic-computer-organization.md) | 6 |
-| 2. [Assembly and microprogrammed control](../beginner/unit-02/07-assembly-and-microprogrammed-control.md) | 81 |
-| 2. [Pipelining and vector processing](../beginner/unit-02/09-pipelining-and-vector-processing.md) | 7, 43 |
+| 2. [Basic computer organization](../beginner/unit-02/06-basic-computer-organization.md) | 6, 81 |
+| 2. [Pipelining and vector processing](../beginner/unit-02/09-pipelining-and-vector-processing.md) | 7, 43, 75 |
 | 2. [Input-output organization](../beginner/unit-02/10-input-output-organization.md) | 65 |
 | 2. [Memory hierarchy](../beginner/unit-02/11-memory-hierarchy.md) | 5 |
-| 2. [Multiprocessors](../beginner/unit-02/12-multiprocessors.md) | 44, 75 |
+| 2. [Multiprocessors](../beginner/unit-02/12-multiprocessors.md) | 44 |
 | 3. [Programming in C](../beginner/unit-03/03-programming-in-c.md) | 11, 12 |
 | 3. [Web programming](../beginner/unit-03/06-web-programming.md) | 10, 45 |
 | 3. [2-D geometry and viewing](../beginner/unit-03/08-2-d-geometry-and-viewing.md) | 66 |
 | 3. [3-D graphics](../beginner/unit-03/09-3-d-graphics.md) | 46, 47, 76, 82 |
+| 4. [Data modelling](../beginner/unit-04/02-data-modelling.md) | 67 |
 | 4. [SQL](../beginner/unit-04/03-sql.md) | 96, 97, 98, 99, 100 |
 | 4. [Normalisation](../beginner/unit-04/04-normalisation.md) | 14 |
 | 4. [Transactions and concurrency](../beginner/unit-04/05-transactions-and-concurrency.md) | 48 |
@@ -524,8 +531,7 @@ These lists give only the question number and the lesson. They were matched by r
 | 4. [Big data and NoSQL](../beginner/unit-04/09-big-data-and-nosql.md) | 13 |
 | 5. [Process management](../beginner/unit-05/03-process-management.md) | 84 |
 | 5. [Memory management](../beginner/unit-05/07-memory-management.md) | 15, 18 |
-| 5. [Storage and files](../beginner/unit-05/08-storage-and-files.md) | 16, 91, 92, 93, 94, 95 |
-| 5. [Linux and Windows](../beginner/unit-05/10-linux-and-windows.md) | 17 |
+| 5. [Storage and files](../beginner/unit-05/08-storage-and-files.md) | 16, 17, 91, 92, 93, 94, 95 |
 | 6. [Software design](../beginner/unit-06/03-software-design.md) | 19, 50, 77 |
 | 6. [Software quality](../beginner/unit-06/04-software-quality.md) | 49, 68, 85 |
 | 6. [Estimation and scheduling](../beginner/unit-06/05-estimation-and-scheduling.md) | 21, 22 |
@@ -543,14 +549,15 @@ These lists give only the question number and the lesson. They were matched by r
 | 9. [Network models](../beginner/unit-09/03-network-models.md) | 72 |
 | 9. [Functions of the layers](../beginner/unit-09/04-functions-of-the-layers.md) | 31, 33 |
 | 9. [Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md) | 59 |
-| 9. [Network security](../beginner/unit-09/06-network-security.md) | 32, 60, 89 |
+| 9. [Network security](../beginner/unit-09/06-network-security.md) | 32, 54, 60, 89 |
 | 9. [Cloud and Internet of Things](../beginner/unit-09/08-cloud-and-internet-of-things.md) | 58 |
 | 10. [Approaches to AI](../beginner/unit-10/01-approaches-to-ai.md) | 36 |
 | 10. [Problem solving and search](../beginner/unit-10/02-problem-solving-and-search.md) | 35, 63, 69, 73, 90 |
-| 10. [Knowledge representation](../beginner/unit-10/03-knowledge-representation.md) | 37, 61 |
-| Not matched | 54, 62, 67 |
+| 10. [Knowledge representation](../beginner/unit-10/03-knowledge-representation.md) | 37, 61, 62 |
 
 ## November 2021 (PW numbering)
+
+[Exact sub-topic for each question](sessions/november-2021.md)
 
 | Lesson | Questions |
 |---|---|
@@ -574,12 +581,12 @@ These lists give only the question number and the lesson. They were matched by r
 | 3. [Graphics basics](../beginner/unit-03/07-graphics-basics.md) | 6, 7 |
 | 3. [2-D geometry and viewing](../beginner/unit-03/08-2-d-geometry-and-viewing.md) | 8, 10 |
 | 3. [3-D graphics](../beginner/unit-03/09-3-d-graphics.md) | 9 |
-| 4. [Database concepts and architecture](../beginner/unit-04/01-database-concepts-and-architecture.md) | 61 |
+| 4. [Database concepts and architecture](../beginner/unit-04/01-database-concepts-and-architecture.md) | 61, 70 |
 | 4. [Data modelling](../beginner/unit-04/02-data-modelling.md) | 62, 64, 68 |
-| 4. [SQL](../beginner/unit-04/03-sql.md) | 65, 70 |
+| 4. [SQL](../beginner/unit-04/03-sql.md) | 65 |
 | 4. [Normalisation](../beginner/unit-04/04-normalisation.md) | 67 |
 | 4. [Transactions and concurrency](../beginner/unit-04/05-transactions-and-concurrency.md) | 69 |
-| 4. [Query processing and optimization](../beginner/unit-04/06-query-processing-and-optimization.md) | 63, 66 |
+| 4. [Query processing and optimization](../beginner/unit-04/06-query-processing-and-optimization.md) | 48, 63, 66 |
 | 5. [Process management](../beginner/unit-05/03-process-management.md) | 74 |
 | 5. [CPU scheduling](../beginner/unit-05/05-cpu-scheduling.md) | 75 |
 | 5. [Memory management](../beginner/unit-05/07-memory-management.md) | 71, 76, 77, 78, 79, 80 |
@@ -591,7 +598,7 @@ These lists give only the question number and the lesson. They were matched by r
 | 6. [Testing](../beginner/unit-06/06-testing.md) | 11, 20 |
 | 6. [Configuration management](../beginner/unit-06/07-configuration-management.md) | 16 |
 | 7. [Arrays, stacks, queues, linked lists](../beginner/unit-07/01-arrays-stacks-queues-linked-lists.md) | 41, 42, 85 |
-| 7. [Trees](../beginner/unit-07/02-trees.md) | 43, 44, 48 |
+| 7. [Trees](../beginner/unit-07/02-trees.md) | 43, 44 |
 | 7. [Graphs and hashing](../beginner/unit-07/03-graphs-and-hashing.md) | 49 |
 | 7. [Performance analysis](../beginner/unit-07/04-performance-analysis.md) | 47 |
 | 7. [Graph algorithms](../beginner/unit-07/07-graph-algorithms.md) | 45, 50 |
@@ -612,9 +619,11 @@ These lists give only the question number and the lesson. They were matched by r
 
 ## September 2022 (PW numbering)
 
+[Exact sub-topic for each question](sessions/september-2022.md)
+
 | Lesson | Questions |
 |---|---|
-| 1. [Mathematical logic](../beginner/unit-01/01-mathematical-logic.md) | 11, 71 |
+| 1. [Mathematical logic](../beginner/unit-01/01-mathematical-logic.md) | 11, 71, 95 |
 | 1. [Sets and relations](../beginner/unit-01/02-sets-and-relations.md) | 74 |
 | 1. [Probability](../beginner/unit-01/04-probability.md) | 2 |
 | 1. [Group theory](../beginner/unit-01/05-group-theory.md) | 72 |
@@ -624,16 +633,17 @@ These lists give only the question number and the lesson. They were matched by r
 | 2. [K-maps and combinational circuits](../beginner/unit-02/02-k-maps-and-combinational-circuits.md) | 7 |
 | 2. [Data representation](../beginner/unit-02/04-data-representation.md) | 5 |
 | 2. [Basic computer organization](../beginner/unit-02/06-basic-computer-organization.md) | 60 |
+| 2. [Assembly and microprogrammed control](../beginner/unit-02/07-assembly-and-microprogrammed-control.md) | 100 |
 | 2. [Pipelining and vector processing](../beginner/unit-02/09-pipelining-and-vector-processing.md) | 50 |
 | 2. [Memory hierarchy](../beginner/unit-02/11-memory-hierarchy.md) | 3, 9 |
-| 2. [Multiprocessors](../beginner/unit-02/12-multiprocessors.md) | 4 |
+| 2. [Multiprocessors](../beginner/unit-02/12-multiprocessors.md) | 4, 80 |
 | 3. [Programming in C](../beginner/unit-03/03-programming-in-c.md) | 19, 20, 96, 98 |
 | 3. [Web programming](../beginner/unit-03/06-web-programming.md) | 21 |
 | 3. [2-D geometry and viewing](../beginner/unit-03/08-2-d-geometry-and-viewing.md) | 24 |
 | 3. [3-D graphics](../beginner/unit-03/09-3-d-graphics.md) | 17 |
 | 4. [Data modelling](../beginner/unit-04/02-data-modelling.md) | 31, 32, 33, 34, 35, 89 |
 | 4. [SQL](../beginner/unit-04/03-sql.md) | 62 |
-| 4. [Normalisation](../beginner/unit-04/04-normalisation.md) | 61, 76 |
+| 4. [Normalisation](../beginner/unit-04/04-normalisation.md) | 61 |
 | 4. [Transactions and concurrency](../beginner/unit-04/05-transactions-and-concurrency.md) | 88 |
 | 4. [Big data and NoSQL](../beginner/unit-04/09-big-data-and-nosql.md) | 75 |
 | 5. [System software](../beginner/unit-05/01-system-software.md) | 97 |
@@ -651,22 +661,25 @@ These lists give only the question number and the lesson. They were matched by r
 | 7. [Graphs and hashing](../beginner/unit-07/03-graphs-and-hashing.md) | 57 |
 | 7. [Performance analysis](../beginner/unit-07/04-performance-analysis.md) | 52, 53 |
 | 7. [Design techniques](../beginner/unit-07/06-design-techniques.md) | 56 |
-| 7. [Graph algorithms](../beginner/unit-07/07-graph-algorithms.md) | 73 |
+| 7. [Graph algorithms](../beginner/unit-07/07-graph-algorithms.md) | 73, 85 |
 | 7. [Advanced algorithms](../beginner/unit-07/09-advanced-algorithms.md) | 86, 87 |
 | 8. [Regular languages](../beginner/unit-08/02-regular-languages.md) | 14, 15 |
-| 8. [Context-free languages](../beginner/unit-08/03-context-free-languages.md) | 12, 13, 16, 92 |
+| 8. [Context-free languages](../beginner/unit-08/03-context-free-languages.md) | 12, 13, 16, 69, 92 |
 | 8. [Turing machines](../beginner/unit-08/04-turing-machines.md) | 78 |
 | 8. [Unsolvable problems](../beginner/unit-08/05-unsolvable-problems.md) | 65, 66 |
-| 8. [Lexical and syntax analysis](../beginner/unit-08/06-lexical-and-syntax-analysis.md) | 69, 91 |
-| 9. [Network models](../beginner/unit-09/03-network-models.md) | 49, 51, 84 |
+| 8. [Lexical and syntax analysis](../beginner/unit-08/06-lexical-and-syntax-analysis.md) | 91 |
+| 8. [Run-time system and intermediate code](../beginner/unit-08/08-run-time-system-and-intermediate-code.md) | 67 |
+| 9. [Network models](../beginner/unit-09/03-network-models.md) | 49, 84 |
 | 9. [Functions of the layers](../beginner/unit-09/04-functions-of-the-layers.md) | 36, 37, 38, 39, 40, 47 |
-| 9. [Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md) | 46, 48, 83 |
+| 9. [Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md) | 46, 48, 51, 83 |
 | 9. [Network security](../beginner/unit-09/06-network-security.md) | 18, 45, 82 |
 | 10. [Problem solving and search](../beginner/unit-10/02-problem-solving-and-search.md) | 70 |
-| 10. [Knowledge representation](../beginner/unit-10/03-knowledge-representation.md) | 1, 99 |
-| Not matched | 67, 79, 80, 81, 85, 95, 100 |
+| 10. [Knowledge representation](../beginner/unit-10/03-knowledge-representation.md) | 1, 79, 99 |
+| Not matched | 76, 81 |
 
 ## December 2022, Shift I (PW numbering)
+
+[Exact sub-topic for each question](sessions/december-2022-shift-i.md)
 
 | Lesson | Questions |
 |---|---|
@@ -694,7 +707,7 @@ These lists give only the question number and the lesson. They were matched by r
 | 4. [SQL](../beginner/unit-04/03-sql.md) | 96, 97, 98, 99, 100 |
 | 4. [Normalisation](../beginner/unit-04/04-normalisation.md) | 14, 50 |
 | 4. [Transactions and concurrency](../beginner/unit-04/05-transactions-and-concurrency.md) | 49, 69, 79 |
-| 4. [Data warehousing and mining](../beginner/unit-04/08-data-warehousing-and-mining.md) | 16, 75 |
+| 4. [Data warehousing and mining](../beginner/unit-04/08-data-warehousing-and-mining.md) | 16 |
 | 5. [Process management](../beginner/unit-05/03-process-management.md) | 18 |
 | 5. [Threads](../beginner/unit-05/04-threads.md) | 20 |
 | 5. [CPU scheduling](../beginner/unit-05/05-cpu-scheduling.md) | 51, 52 |
@@ -718,16 +731,18 @@ These lists give only the question number and the lesson. They were matched by r
 | 8. [Lexical and syntax analysis](../beginner/unit-08/06-lexical-and-syntax-analysis.md) | 31, 73 |
 | 8. [Semantic analysis](../beginner/unit-08/07-semantic-analysis.md) | 60 |
 | 9. [Network models](../beginner/unit-09/03-network-models.md) | 74 |
-| 9. [Functions of the layers](../beginner/unit-09/04-functions-of-the-layers.md) | 34, 35, 36 |
-| 9. [Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md) | 33, 61, 62, 63 |
+| 9. [Functions of the layers](../beginner/unit-09/04-functions-of-the-layers.md) | 34, 35, 36, 61 |
+| 9. [Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md) | 33, 62, 63 |
 | 9. [Network security](../beginner/unit-09/06-network-security.md) | 84 |
 | 10. [Approaches to AI](../beginner/unit-10/01-approaches-to-ai.md) | 40, 65 |
 | 10. [Problem solving and search](../beginner/unit-10/02-problem-solving-and-search.md) | 37, 82 |
 | 10. [Knowledge representation](../beginner/unit-10/03-knowledge-representation.md) | 38 |
 | 10. [Fuzzy sets](../beginner/unit-10/07-fuzzy-sets.md) | 39 |
-| 10. [Artificial neural networks](../beginner/unit-10/09-artificial-neural-networks.md) | 64, 85, 90 |
+| 10. [Artificial neural networks](../beginner/unit-10/09-artificial-neural-networks.md) | 64, 75, 85, 90 |
 
 ## December 2022, Shift II (PW numbering)
+
+[Exact sub-topic for each question](sessions/december-2022-shift-ii.md)
 
 | Lesson | Questions |
 |---|---|
@@ -737,10 +752,11 @@ These lists give only the question number and the lesson. They were matched by r
 | 1. [Boolean algebra](../beginner/unit-01/07-boolean-algebra.md) | 42 |
 | 1. [Optimization](../beginner/unit-01/08-optimization.md) | 76 |
 | 2. [K-maps and combinational circuits](../beginner/unit-02/02-k-maps-and-combinational-circuits.md) | 7 |
+| 2. [Flip-flops and sequential circuits](../beginner/unit-02/03-flip-flops-and-sequential-circuits.md) | 6 |
 | 2. [Basic computer organization](../beginner/unit-02/06-basic-computer-organization.md) | 77 |
-| 2. [Assembly and microprogrammed control](../beginner/unit-02/07-assembly-and-microprogrammed-control.md) | 9, 67 |
+| 2. [Assembly and microprogrammed control](../beginner/unit-02/07-assembly-and-microprogrammed-control.md) | 67 |
 | 2. [Pipelining and vector processing](../beginner/unit-02/09-pipelining-and-vector-processing.md) | 8 |
-| 2. [Memory hierarchy](../beginner/unit-02/11-memory-hierarchy.md) | 5, 6, 44, 45 |
+| 2. [Memory hierarchy](../beginner/unit-02/11-memory-hierarchy.md) | 5, 44, 45 |
 | 3. [Data types and control](../beginner/unit-03/02-data-types-and-control.md) | 10 |
 | 3. [Programming in C](../beginner/unit-03/03-programming-in-c.md) | 4, 78 |
 | 3. [Programming in C++](../beginner/unit-03/05-programming-in-c.md) | 11 |
@@ -750,15 +766,15 @@ These lists give only the question number and the lesson. They were matched by r
 | 4. [Database concepts and architecture](../beginner/unit-04/01-database-concepts-and-architecture.md) | 48 |
 | 4. [Data modelling](../beginner/unit-04/02-data-modelling.md) | 14, 15, 50 |
 | 4. [Normalisation](../beginner/unit-04/04-normalisation.md) | 16 |
-| 4. [Data warehousing and mining](../beginner/unit-04/08-data-warehousing-and-mining.md) | 13, 64, 75 |
+| 4. [Data warehousing and mining](../beginner/unit-04/08-data-warehousing-and-mining.md) | 13, 64, 75, 79 |
 | 4. [Big data and NoSQL](../beginner/unit-04/09-big-data-and-nosql.md) | 69 |
+| 5. [System software](../beginner/unit-05/01-system-software.md) | 9 |
 | 5. [Operating system basics](../beginner/unit-05/02-operating-system-basics.md) | 18, 80 |
-| 5. [Process management](../beginner/unit-05/03-process-management.md) | 52, 70 |
+| 5. [Process management](../beginner/unit-05/03-process-management.md) | 17, 52, 70 |
 | 5. [CPU scheduling](../beginner/unit-05/05-cpu-scheduling.md) | 20, 51, 88 |
 | 5. [Memory management](../beginner/unit-05/07-memory-management.md) | 43 |
 | 5. [Storage and files](../beginner/unit-05/08-storage-and-files.md) | 19 |
-| 5. [Linux and Windows](../beginner/unit-05/10-linux-and-windows.md) | 17 |
-| 6. [Software process models](../beginner/unit-06/01-software-process-models.md) | 53 |
+| 6. [Software process models](../beginner/unit-06/01-software-process-models.md) | 53, 54 |
 | 6. [Requirements](../beginner/unit-06/02-requirements.md) | 21 |
 | 6. [Software design](../beginner/unit-06/03-software-design.md) | 68, 83 |
 | 6. [Estimation and scheduling](../beginner/unit-06/05-estimation-and-scheduling.md) | 22 |
@@ -775,71 +791,80 @@ These lists give only the question number and the lesson. They were matched by r
 | 8. [Turing machines](../beginner/unit-08/04-turing-machines.md) | 29, 96, 97, 98, 99, 100 |
 | 8. [Lexical and syntax analysis](../beginner/unit-08/06-lexical-and-syntax-analysis.md) | 31 |
 | 8. [Code generation and optimization](../beginner/unit-08/09-code-generation-and-optimization.md) | 59 |
+| 9. [Data communication](../beginner/unit-09/01-data-communication.md) | 35 |
 | 9. [Network models](../beginner/unit-09/03-network-models.md) | 84 |
-| 9. [Functions of the layers](../beginner/unit-09/04-functions-of-the-layers.md) | 33, 34, 35, 36 |
-| 9. [Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md) | 61, 62, 90, 91, 92, 93, 94, 95 |
+| 9. [Functions of the layers](../beginner/unit-09/04-functions-of-the-layers.md) | 34, 36 |
+| 9. [Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md) | 33, 61, 62, 90, 91, 92, 93, 94, 95 |
 | 9. [Mobile technology](../beginner/unit-09/07-mobile-technology.md) | 74 |
 | 10. [Approaches to AI](../beginner/unit-10/01-approaches-to-ai.md) | 38 |
 | 10. [Problem solving and search](../beginner/unit-10/02-problem-solving-and-search.md) | 37, 39 |
 | 10. [Genetic algorithms](../beginner/unit-10/08-genetic-algorithms.md) | 63 |
 | 10. [Artificial neural networks](../beginner/unit-10/09-artificial-neural-networks.md) | 40, 65, 85 |
-| Not matched | 49, 54, 71, 79 |
+| Not matched | 49, 71 |
 
 ## June 2023 (PW numbering)
+
+[Exact sub-topic for each question](sessions/june-2023.md)
 
 | Lesson | Questions |
 |---|---|
 | 1. [Mathematical logic](../beginner/unit-01/01-mathematical-logic.md) | 3 |
-| 1. [Sets and relations](../beginner/unit-01/02-sets-and-relations.md) | 33, 84 |
+| 1. [Sets and relations](../beginner/unit-01/02-sets-and-relations.md) | 33, 76, 84 |
 | 1. [Counting and induction](../beginner/unit-01/03-counting-and-induction.md) | 23, 27, 50, 70 |
 | 1. [Probability](../beginner/unit-01/04-probability.md) | 57 |
 | 1. [Group theory](../beginner/unit-01/05-group-theory.md) | 4, 67, 82 |
+| 1. [Optimization](../beginner/unit-01/08-optimization.md) | 5 |
 | 2. [Logic gates and Boolean algebra](../beginner/unit-02/01-logic-gates-and-boolean-algebra.md) | 35 |
 | 2. [Data representation](../beginner/unit-02/04-data-representation.md) | 32 |
 | 2. [Memory hierarchy](../beginner/unit-02/11-memory-hierarchy.md) | 87 |
 | 2. [Multiprocessors](../beginner/unit-02/12-multiprocessors.md) | 62 |
 | 3. [Programming in C](../beginner/unit-03/03-programming-in-c.md) | 31, 52, 69, 74, 83 |
 | 3. [2-D geometry and viewing](../beginner/unit-03/08-2-d-geometry-and-viewing.md) | 65, 77, 79, 80 |
+| 3. [3-D graphics](../beginner/unit-03/09-3-d-graphics.md) | 11 |
 | 4. [Data modelling](../beginner/unit-04/02-data-modelling.md) | 61 |
 | 4. [Normalisation](../beginner/unit-04/04-normalisation.md) | 24, 29, 51 |
-| 4. [Transactions and concurrency](../beginner/unit-04/05-transactions-and-concurrency.md) | 36, 49, 53, 63 |
+| 4. [Transactions and concurrency](../beginner/unit-04/05-transactions-and-concurrency.md) | 36, 53, 63 |
 | 4. [Query processing and optimization](../beginner/unit-04/06-query-processing-and-optimization.md) | 14 |
 | 4. [Data warehousing and mining](../beginner/unit-04/08-data-warehousing-and-mining.md) | 64 |
 | 5. [System software](../beginner/unit-05/01-system-software.md) | 90 |
 | 5. [Operating system basics](../beginner/unit-05/02-operating-system-basics.md) | 9 |
-| 5. [Process management](../beginner/unit-05/03-process-management.md) | 58 |
+| 5. [Process management](../beginner/unit-05/03-process-management.md) | 54, 58 |
 | 5. [Threads](../beginner/unit-05/04-threads.md) | 20 |
 | 5. [CPU scheduling](../beginner/unit-05/05-cpu-scheduling.md) | 42 |
 | 5. [Memory management](../beginner/unit-05/07-memory-management.md) | 13, 26, 38, 91, 92, 93, 94, 95 |
-| 5. [Storage and files](../beginner/unit-05/08-storage-and-files.md) | 78 |
+| 5. [Storage and files](../beginner/unit-05/08-storage-and-files.md) | 46, 78 |
 | 6. [Requirements](../beginner/unit-06/02-requirements.md) | 1, 37 |
 | 6. [Software design](../beginner/unit-06/03-software-design.md) | 88 |
 | 6. [Software quality](../beginner/unit-06/04-software-quality.md) | 71, 72 |
 | 6. [Estimation and scheduling](../beginner/unit-06/05-estimation-and-scheduling.md) | 6 |
-| 6. [Testing](../beginner/unit-06/06-testing.md) | 7 |
+| 6. [Testing](../beginner/unit-06/06-testing.md) | 7, 15 |
 | 6. [Configuration management](../beginner/unit-06/07-configuration-management.md) | 19 |
 | 7. [Arrays, stacks, queues, linked lists](../beginner/unit-07/01-arrays-stacks-queues-linked-lists.md) | 18, 45, 89 |
 | 7. [Trees](../beginner/unit-07/02-trees.md) | 17, 21 |
 | 7. [Graphs and hashing](../beginner/unit-07/03-graphs-and-hashing.md) | 44 |
-| 7. [Performance analysis](../beginner/unit-07/04-performance-analysis.md) | 12, 85, 86 |
+| 7. [Performance analysis](../beginner/unit-07/04-performance-analysis.md) | 12, 86 |
 | 7. [Searching and sorting](../beginner/unit-07/05-searching-and-sorting.md) | 2 |
+| 7. [Design techniques](../beginner/unit-07/06-design-techniques.md) | 85 |
 | 7. [Complexity theory](../beginner/unit-07/08-complexity-theory.md) | 16 |
+| 7. [Advanced algorithms](../beginner/unit-07/09-advanced-algorithms.md) | 10 |
 | 8. [Regular languages](../beginner/unit-08/02-regular-languages.md) | 25 |
 | 8. [Context-free languages](../beginner/unit-08/03-context-free-languages.md) | 34, 40 |
 | 8. [Turing machines](../beginner/unit-08/04-turing-machines.md) | 73 |
 | 8. [Unsolvable problems](../beginner/unit-08/05-unsolvable-problems.md) | 66 |
 | 8. [Lexical and syntax analysis](../beginner/unit-08/06-lexical-and-syntax-analysis.md) | 48, 60, 68 |
+| 9. [Data communication](../beginner/unit-09/01-data-communication.md) | 49, 81 |
 | 9. [Network models](../beginner/unit-09/03-network-models.md) | 22 |
-| 9. [Functions of the layers](../beginner/unit-09/04-functions-of-the-layers.md) | 81 |
 | 9. [Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md) | 8, 55, 96, 97, 98, 99, 100 |
 | 9. [Mobile technology](../beginner/unit-09/07-mobile-technology.md) | 39 |
-| 10. [Knowledge representation](../beginner/unit-10/03-knowledge-representation.md) | 30, 56, 75 |
+| 10. [Approaches to AI](../beginner/unit-10/01-approaches-to-ai.md) | 47, 56 |
+| 10. [Knowledge representation](../beginner/unit-10/03-knowledge-representation.md) | 30, 75 |
 | 10. [Natural language processing](../beginner/unit-10/05-natural-language-processing.md) | 43 |
 | 10. [Fuzzy sets](../beginner/unit-10/07-fuzzy-sets.md) | 28 |
 | 10. [Genetic algorithms](../beginner/unit-10/08-genetic-algorithms.md) | 41, 59 |
-| Not matched | 5, 10, 11, 15, 46, 47, 54, 76 |
 
 ## December 2023 (PW numbering)
+
+[Exact sub-topic for each question](sessions/december-2023.md)
 
 | Lesson | Questions |
 |---|---|
@@ -847,6 +872,7 @@ These lists give only the question number and the lesson. They were matched by r
 | 1. [Sets and relations](../beginner/unit-01/02-sets-and-relations.md) | 43, 66 |
 | 1. [Probability](../beginner/unit-01/04-probability.md) | 1 |
 | 1. [Group theory](../beginner/unit-01/05-group-theory.md) | 86 |
+| 1. [Graph theory](../beginner/unit-01/06-graph-theory.md) | 58 |
 | 1. [Optimization](../beginner/unit-01/08-optimization.md) | 91, 92, 93, 94, 95 |
 | 2. [Flip-flops and sequential circuits](../beginner/unit-02/03-flip-flops-and-sequential-circuits.md) | 5 |
 | 2. [Data representation](../beginner/unit-02/04-data-representation.md) | 6 |
@@ -861,12 +887,13 @@ These lists give only the question number and the lesson. They were matched by r
 | 3. [Graphics basics](../beginner/unit-03/07-graphics-basics.md) | 12 |
 | 3. [2-D geometry and viewing](../beginner/unit-03/08-2-d-geometry-and-viewing.md) | 9, 68 |
 | 3. [3-D graphics](../beginner/unit-03/09-3-d-graphics.md) | 47 |
+| 4. [Database concepts and architecture](../beginner/unit-04/01-database-concepts-and-architecture.md) | 13 |
 | 4. [Data modelling](../beginner/unit-04/02-data-modelling.md) | 96, 97, 98, 99, 100 |
-| 4. [SQL](../beginner/unit-04/03-sql.md) | 13 |
 | 4. [Normalisation](../beginner/unit-04/04-normalisation.md) | 69 |
 | 4. [Transactions and concurrency](../beginner/unit-04/05-transactions-and-concurrency.md) | 49 |
 | 4. [Query processing and optimization](../beginner/unit-04/06-query-processing-and-optimization.md) | 50 |
 | 4. [Data warehousing and mining](../beginner/unit-04/08-data-warehousing-and-mining.md) | 85 |
+| 5. [Process management](../beginner/unit-05/03-process-management.md) | 53 |
 | 5. [Threads](../beginner/unit-05/04-threads.md) | 88 |
 | 5. [Memory management](../beginner/unit-05/07-memory-management.md) | 14, 18, 70 |
 | 5. [Storage and files](../beginner/unit-05/08-storage-and-files.md) | 17, 52 |
@@ -884,9 +911,9 @@ These lists give only the question number and the lesson. They were matched by r
 | 8. [Lexical and syntax analysis](../beginner/unit-08/06-lexical-and-syntax-analysis.md) | 24, 71, 81 |
 | 8. [Run-time system and intermediate code](../beginner/unit-08/08-run-time-system-and-intermediate-code.md) | 23, 30, 54 |
 | 9. [Data communication](../beginner/unit-09/01-data-communication.md) | 33, 63 |
-| 9. [Network models](../beginner/unit-09/03-network-models.md) | 90 |
-| 9. [Functions of the layers](../beginner/unit-09/04-functions-of-the-layers.md) | 35, 59 |
-| 9. [Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md) | 34, 61, 62, 84 |
+| 9. [Networks and topologies](../beginner/unit-09/02-networks-and-topologies.md) | 90 |
+| 9. [Functions of the layers](../beginner/unit-09/04-functions-of-the-layers.md) | 35, 59, 62 |
+| 9. [Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md) | 34, 61, 84 |
 | 9. [Network security](../beginner/unit-09/06-network-security.md) | 20, 74 |
 | 10. [Problem solving and search](../beginner/unit-10/02-problem-solving-and-search.md) | 65, 73, 75 |
 | 10. [Natural language processing](../beginner/unit-10/05-natural-language-processing.md) | 64 |
@@ -894,9 +921,10 @@ These lists give only the question number and the lesson. They were matched by r
 | 10. [Fuzzy sets](../beginner/unit-10/07-fuzzy-sets.md) | 38 |
 | 10. [Genetic algorithms](../beginner/unit-10/08-genetic-algorithms.md) | 39, 83 |
 | 10. [Artificial neural networks](../beginner/unit-10/09-artificial-neural-networks.md) | 40 |
-| Not matched | 53, 58 |
 
 ## June 2024 (re-exam, August) (PW numbering)
+
+[Exact sub-topic for each question](sessions/june-2024-re-exam-august.md)
 
 | Lesson | Questions |
 |---|---|
@@ -939,16 +967,17 @@ These lists give only the question number and the lesson. They were matched by r
 | 8. [Context-free languages](../beginner/unit-08/03-context-free-languages.md) | 49, 90 |
 | 8. [Turing machines](../beginner/unit-08/04-turing-machines.md) | 63, 77 |
 | 8. [Lexical and syntax analysis](../beginner/unit-08/06-lexical-and-syntax-analysis.md) | 1, 18, 71 |
-| 8. [Semantic analysis](../beginner/unit-08/07-semantic-analysis.md) | 51 |
+| 8. [Code generation and optimization](../beginner/unit-08/09-code-generation-and-optimization.md) | 51 |
 | 9. [Networks and topologies](../beginner/unit-09/02-networks-and-topologies.md) | 4 |
 | 9. [Network models](../beginner/unit-09/03-network-models.md) | 14 |
 | 9. [Functions of the layers](../beginner/unit-09/04-functions-of-the-layers.md) | 17 |
 | 9. [Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md) | 19, 32, 56, 58, 68, 69, 80 |
-| 10. [Approaches to AI](../beginner/unit-10/01-approaches-to-ai.md) | 73 |
 | 10. [Genetic algorithms](../beginner/unit-10/08-genetic-algorithms.md) | 26 |
-| 10. [Artificial neural networks](../beginner/unit-10/09-artificial-neural-networks.md) | 13, 39, 91, 92, 93, 94, 95 |
+| 10. [Artificial neural networks](../beginner/unit-10/09-artificial-neural-networks.md) | 13, 39, 73, 91, 92, 93, 94, 95 |
 
 ## December 2024 (PW numbering)
+
+[Exact sub-topic for each question](sessions/december-2024.md)
 
 | Lesson | Questions |
 |---|---|
@@ -962,22 +991,22 @@ These lists give only the question number and the lesson. They were matched by r
 | 2. [Logic gates and Boolean algebra](../beginner/unit-02/01-logic-gates-and-boolean-algebra.md) | 59 |
 | 2. [K-maps and combinational circuits](../beginner/unit-02/02-k-maps-and-combinational-circuits.md) | 20 |
 | 2. [Data representation](../beginner/unit-02/04-data-representation.md) | 82 |
-| 2. [Basic computer organization](../beginner/unit-02/06-basic-computer-organization.md) | 38, 84 |
-| 2. [Assembly and microprogrammed control](../beginner/unit-02/07-assembly-and-microprogrammed-control.md) | 83 |
+| 2. [Basic computer organization](../beginner/unit-02/06-basic-computer-organization.md) | 38, 60, 84 |
+| 2. [Central processing unit](../beginner/unit-02/08-central-processing-unit.md) | 83 |
 | 2. [Pipelining and vector processing](../beginner/unit-02/09-pipelining-and-vector-processing.md) | 9, 24 |
-| 2. [Input-output organization](../beginner/unit-02/10-input-output-organization.md) | 60 |
+| 2. [Input-output organization](../beginner/unit-02/10-input-output-organization.md) | 76 |
 | 2. [Memory hierarchy](../beginner/unit-02/11-memory-hierarchy.md) | 12, 18 |
 | 3. [Programming in C](../beginner/unit-03/03-programming-in-c.md) | 2, 5, 50, 53 |
+| 3. [Programming in C++](../beginner/unit-03/05-programming-in-c.md) | 64 |
 | 3. [Graphics basics](../beginner/unit-03/07-graphics-basics.md) | 51, 80 |
 | 3. [2-D geometry and viewing](../beginner/unit-03/08-2-d-geometry-and-viewing.md) | 21 |
-| 4. [Database concepts and architecture](../beginner/unit-04/01-database-concepts-and-architecture.md) | 10 |
+| 4. [Database concepts and architecture](../beginner/unit-04/01-database-concepts-and-architecture.md) | 10, 35 |
 | 4. [Data modelling](../beginner/unit-04/02-data-modelling.md) | 11, 65 |
-| 4. [SQL](../beginner/unit-04/03-sql.md) | 35, 55 |
+| 4. [SQL](../beginner/unit-04/03-sql.md) | 55 |
 | 4. [Normalisation](../beginner/unit-04/04-normalisation.md) | 34, 78 |
 | 4. [Transactions and concurrency](../beginner/unit-04/05-transactions-and-concurrency.md) | 25 |
-| 4. [Data warehousing and mining](../beginner/unit-04/08-data-warehousing-and-mining.md) | 15, 54 |
+| 4. [Data warehousing and mining](../beginner/unit-04/08-data-warehousing-and-mining.md) | 54 |
 | 4. [Big data and NoSQL](../beginner/unit-04/09-big-data-and-nosql.md) | 61 |
-| 5. [Operating system basics](../beginner/unit-05/02-operating-system-basics.md) | 76 |
 | 5. [CPU scheduling](../beginner/unit-05/05-cpu-scheduling.md) | 77, 96, 97, 98, 99, 100 |
 | 5. [Memory management](../beginner/unit-05/07-memory-management.md) | 47 |
 | 5. [Storage and files](../beginner/unit-05/08-storage-and-files.md) | 27, 41 |
@@ -1010,10 +1039,11 @@ These lists give only the question number and the lesson. They were matched by r
 | 10. [Approaches to AI](../beginner/unit-10/01-approaches-to-ai.md) | 75 |
 | 10. [Knowledge representation](../beginner/unit-10/03-knowledge-representation.md) | 44, 45, 49 |
 | 10. [Planning](../beginner/unit-10/04-planning.md) | 73 |
-| 10. [Artificial neural networks](../beginner/unit-10/09-artificial-neural-networks.md) | 42, 85 |
-| Not matched | 64 |
+| 10. [Artificial neural networks](../beginner/unit-10/09-artificial-neural-networks.md) | 15, 42, 85 |
 
 ## June 2025 (PW numbering)
+
+[Exact sub-topic for each question](sessions/june-2025.md)
 
 | Lesson | Questions |
 |---|---|
@@ -1021,7 +1051,9 @@ These lists give only the question number and the lesson. They were matched by r
 | 1. [Counting and induction](../beginner/unit-01/03-counting-and-induction.md) | 1, 35, 87 |
 | 1. [Probability](../beginner/unit-01/04-probability.md) | 27 |
 | 1. [Group theory](../beginner/unit-01/05-group-theory.md) | 53 |
-| 2. [Logic gates and Boolean algebra](../beginner/unit-02/01-logic-gates-and-boolean-algebra.md) | 9, 51 |
+| 1. [Graph theory](../beginner/unit-01/06-graph-theory.md) | 86 |
+| 1. [Boolean algebra](../beginner/unit-01/07-boolean-algebra.md) | 9 |
+| 2. [Logic gates and Boolean algebra](../beginner/unit-02/01-logic-gates-and-boolean-algebra.md) | 51 |
 | 2. [Data representation](../beginner/unit-02/04-data-representation.md) | 29, 44 |
 | 2. [Basic computer organization](../beginner/unit-02/06-basic-computer-organization.md) | 73 |
 | 2. [Pipelining and vector processing](../beginner/unit-02/09-pipelining-and-vector-processing.md) | 90 |
@@ -1050,13 +1082,12 @@ These lists give only the question number and the lesson. They were matched by r
 | 6. [Testing](../beginner/unit-06/06-testing.md) | 43, 85 |
 | 6. [Configuration management](../beginner/unit-06/07-configuration-management.md) | 18 |
 | 7. [Arrays, stacks, queues, linked lists](../beginner/unit-07/01-arrays-stacks-queues-linked-lists.md) | 22, 49 |
-| 7. [Trees](../beginner/unit-07/02-trees.md) | 23, 86 |
+| 7. [Trees](../beginner/unit-07/02-trees.md) | 23 |
 | 7. [Graphs and hashing](../beginner/unit-07/03-graphs-and-hashing.md) | 45, 48 |
 | 7. [Performance analysis](../beginner/unit-07/04-performance-analysis.md) | 82 |
 | 7. [Design techniques](../beginner/unit-07/06-design-techniques.md) | 37, 41, 83 |
 | 8. [Regular languages](../beginner/unit-08/02-regular-languages.md) | 50, 75 |
-| 8. [Context-free languages](../beginner/unit-08/03-context-free-languages.md) | 14 |
-| 8. [Turing machines](../beginner/unit-08/04-turing-machines.md) | 76 |
+| 8. [Turing machines](../beginner/unit-08/04-turing-machines.md) | 14, 76 |
 | 8. [Lexical and syntax analysis](../beginner/unit-08/06-lexical-and-syntax-analysis.md) | 88 |
 | 8. [Code generation and optimization](../beginner/unit-08/09-code-generation-and-optimization.md) | 91, 92, 93, 94, 95 |
 | 9. [Data communication](../beginner/unit-09/01-data-communication.md) | 84 |
@@ -1075,6 +1106,8 @@ These lists give only the question number and the lesson. They were matched by r
 
 ## December 2025 (held January 2026) (NTA numbering)
 
+[Exact sub-topic for each question](sessions/december-2025-held-january-2026.md)
+
 | Lesson | Questions |
 |---|---|
 | 1. [Mathematical logic](../beginner/unit-01/01-mathematical-logic.md) | 55, 56 |
@@ -1083,13 +1116,15 @@ These lists give only the question number and the lesson. They were matched by r
 | 1. [Graph theory](../beginner/unit-01/06-graph-theory.md) | 57 |
 | 1. [Optimization](../beginner/unit-01/08-optimization.md) | 60 |
 | 2. [Logic gates and Boolean algebra](../beginner/unit-02/01-logic-gates-and-boolean-algebra.md) | 59 |
+| 2. [Basic computer organization](../beginner/unit-02/06-basic-computer-organization.md) | 132 |
 | 2. [Central processing unit](../beginner/unit-02/08-central-processing-unit.md) | 133 |
 | 2. [Pipelining and vector processing](../beginner/unit-02/09-pipelining-and-vector-processing.md) | 135 |
-| 2. [Input-output organization](../beginner/unit-02/10-input-output-organization.md) | 132, 146, 147, 148, 149, 150 |
+| 2. [Input-output organization](../beginner/unit-02/10-input-output-organization.md) | 146, 147, 148, 149, 150 |
 | 3. [Data types and control](../beginner/unit-03/02-data-types-and-control.md) | 65 |
 | 3. [Programming in C++](../beginner/unit-03/05-programming-in-c.md) | 62, 64, 67, 70 |
 | 3. [Web programming](../beginner/unit-03/06-web-programming.md) | 66 |
-| 3. [3-D graphics](../beginner/unit-03/09-3-d-graphics.md) | 61, 63, 68, 69 |
+| 3. [2-D geometry and viewing](../beginner/unit-03/08-2-d-geometry-and-viewing.md) | 61 |
+| 3. [3-D graphics](../beginner/unit-03/09-3-d-graphics.md) | 63, 68, 69 |
 | 4. [Data modelling](../beginner/unit-04/02-data-modelling.md) | 71 |
 | 4. [SQL](../beginner/unit-04/03-sql.md) | 78 |
 | 4. [Transactions and concurrency](../beginner/unit-04/05-transactions-and-concurrency.md) | 72, 75 |
@@ -1112,23 +1147,25 @@ These lists give only the question number and the lesson. They were matched by r
 | 7. [Searching and sorting](../beginner/unit-07/05-searching-and-sorting.md) | 90 |
 | 7. [Design techniques](../beginner/unit-07/06-design-techniques.md) | 96, 97 |
 | 7. [Graph algorithms](../beginner/unit-07/07-graph-algorithms.md) | 92, 93, 94, 95, 98 |
-| 8. [Regular languages](../beginner/unit-08/02-regular-languages.md) | 99, 101, 103, 105 |
-| 8. [Context-free languages](../beginner/unit-08/03-context-free-languages.md) | 106 |
+| 8. [Regular languages](../beginner/unit-08/02-regular-languages.md) | 99, 101, 103, 104, 105 |
+| 8. [Context-free languages](../beginner/unit-08/03-context-free-languages.md) | 106, 121 |
 | 8. [Turing machines](../beginner/unit-08/04-turing-machines.md) | 102, 108 |
-| 8. [Lexical and syntax analysis](../beginner/unit-08/06-lexical-and-syntax-analysis.md) | 100, 104, 107 |
+| 8. [Lexical and syntax analysis](../beginner/unit-08/06-lexical-and-syntax-analysis.md) | 100, 107 |
 | 9. [Data communication](../beginner/unit-09/01-data-communication.md) | 110, 112, 118 |
 | 9. [Network models](../beginner/unit-09/03-network-models.md) | 109, 116 |
-| 9. [Functions of the layers](../beginner/unit-09/04-functions-of-the-layers.md) | 114, 117 |
-| 9. [Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md) | 111, 115, 134 |
+| 9. [Functions of the layers](../beginner/unit-09/04-functions-of-the-layers.md) | 111, 114, 117 |
+| 9. [Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md) | 115, 134 |
 | 9. [Network security](../beginner/unit-09/06-network-security.md) | 113 |
-| 10. [Approaches to AI](../beginner/unit-10/01-approaches-to-ai.md) | 122, 130 |
+| 10. [Approaches to AI](../beginner/unit-10/01-approaches-to-ai.md) | 122 |
 | 10. [Knowledge representation](../beginner/unit-10/03-knowledge-representation.md) | 120, 131 |
 | 10. [Planning](../beginner/unit-10/04-planning.md) | 119 |
-| 10. [Natural language processing](../beginner/unit-10/05-natural-language-processing.md) | 121, 126, 127 |
+| 10. [Natural language processing](../beginner/unit-10/05-natural-language-processing.md) | 126, 127 |
 | 10. [Multi-agent systems](../beginner/unit-10/06-multi-agent-systems.md) | 125 |
-| 10. [Artificial neural networks](../beginner/unit-10/09-artificial-neural-networks.md) | 123, 124, 128, 129 |
+| 10. [Artificial neural networks](../beginner/unit-10/09-artificial-neural-networks.md) | 123, 124, 128, 129, 130 |
 
 ## June 2026 (NTA numbering)
+
+[Exact sub-topic for each question](sessions/june-2026.md)
 
 | Lesson | Questions |
 |---|---|
@@ -1146,8 +1183,8 @@ These lists give only the question number and the lesson. They were matched by r
 | 2. [Input-output organization](../beginner/unit-02/10-input-output-organization.md) | 75 |
 | 2. [Memory hierarchy](../beginner/unit-02/11-memory-hierarchy.md) | 66, 71, 74 |
 | 2. [Multiprocessors](../beginner/unit-02/12-multiprocessors.md) | 73 |
-| 3. [Data types and control](../beginner/unit-03/02-data-types-and-control.md) | 81 |
-| 3. [Programming in C](../beginner/unit-03/03-programming-in-c.md) | 77, 78, 79 |
+| 3. [Data types and control](../beginner/unit-03/02-data-types-and-control.md) | 79, 81 |
+| 3. [Programming in C](../beginner/unit-03/03-programming-in-c.md) | 77, 78 |
 | 3. [Programming in C++](../beginner/unit-03/05-programming-in-c.md) | 80 |
 | 3. [Graphics basics](../beginner/unit-03/07-graphics-basics.md) | 83 |
 | 3. [2-D geometry and viewing](../beginner/unit-03/08-2-d-geometry-and-viewing.md) | 76, 82 |
@@ -1161,25 +1198,24 @@ These lists give only the question number and the lesson. They were matched by r
 | 5. [CPU scheduling](../beginner/unit-05/05-cpu-scheduling.md) | 92 |
 | 5. [Memory management](../beginner/unit-05/07-memory-management.md) | 94 |
 | 5. [Storage and files](../beginner/unit-05/08-storage-and-files.md) | 86, 93 |
-| 6. [Software process models](../beginner/unit-06/01-software-process-models.md) | 100, 103 |
+| 6. [Software process models](../beginner/unit-06/01-software-process-models.md) | 100, 102, 103 |
 | 6. [Requirements](../beginner/unit-06/02-requirements.md) | 101 |
-| 6. [Estimation and scheduling](../beginner/unit-06/05-estimation-and-scheduling.md) | 102 |
 | 7. [Arrays, stacks, queues, linked lists](../beginner/unit-07/01-arrays-stacks-queues-linked-lists.md) | 113 |
 | 7. [Trees](../beginner/unit-07/02-trees.md) | 106, 108, 110, 111, 112 |
 | 7. [Graphs and hashing](../beginner/unit-07/03-graphs-and-hashing.md) | 95 |
 | 7. [Performance analysis](../beginner/unit-07/04-performance-analysis.md) | 60, 104 |
-| 7. [Searching and sorting](../beginner/unit-07/05-searching-and-sorting.md) | 107, 109 |
-| 7. [Complexity theory](../beginner/unit-07/08-complexity-theory.md) | 115 |
+| 7. [Searching and sorting](../beginner/unit-07/05-searching-and-sorting.md) | 107 |
+| 7. [Complexity theory](../beginner/unit-07/08-complexity-theory.md) | 109, 115 |
 | 8. [Regular languages](../beginner/unit-08/02-regular-languages.md) | 119 |
 | 8. [Context-free languages](../beginner/unit-08/03-context-free-languages.md) | 117, 121 |
 | 8. [Turing machines](../beginner/unit-08/04-turing-machines.md) | 116, 118, 120 |
 | 8. [Lexical and syntax analysis](../beginner/unit-08/06-lexical-and-syntax-analysis.md) | 146, 147, 148, 149, 150 |
 | 8. [Run-time system and intermediate code](../beginner/unit-08/08-run-time-system-and-intermediate-code.md) | 99 |
-| 9. [Data communication](../beginner/unit-09/01-data-communication.md) | 128, 131 |
-| 9. [Networks and topologies](../beginner/unit-09/02-networks-and-topologies.md) | 133 |
+| 9. [Data communication](../beginner/unit-09/01-data-communication.md) | 131 |
+| 9. [Networks and topologies](../beginner/unit-09/02-networks-and-topologies.md) | 128, 133 |
 | 9. [Network models](../beginner/unit-09/03-network-models.md) | 122, 126, 127, 134 |
 | 9. [Functions of the layers](../beginner/unit-09/04-functions-of-the-layers.md) | 123, 129, 132 |
 | 9. [Protocols and addressing](../beginner/unit-09/05-protocols-and-addressing.md) | 124, 125, 130 |
 | 9. [Cloud and Internet of Things](../beginner/unit-09/08-cloud-and-internet-of-things.md) | 135 |
-| 10. [Natural language processing](../beginner/unit-10/05-natural-language-processing.md) | 139 |
+| 10. [Approaches to AI](../beginner/unit-10/01-approaches-to-ai.md) | 139 |
 | 10. [Artificial neural networks](../beginner/unit-10/09-artificial-neural-networks.md) | 136, 140 |

@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/08-theory-of-computation-compilers.md)
 
-This unit has 9 lessons and 70 detailed sub-topics.
+This unit has 9 lessons and 71 detailed sub-topics.
 
 ## [1. Theory of computation basics](unit-08/01-theory-of-computation-basics.md)
 
@@ -82,6 +82,7 @@ A compiler reads words, then grammar: tokens, top-down LL, bottom-up LR parsing
 - What each compiler part produces
 - FIRST, FOLLOW and table counting, worked
 - Finding handles
+- Start and end of LL and LR parsing
 
 ## [7. Semantic analysis](unit-08/07-semantic-analysis.md)
 

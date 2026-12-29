@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/03-programming-languages-graphics.md)
 
-This unit has 9 lessons and 86 detailed sub-topics.
+This unit has 9 lessons and 90 detailed sub-topics.
 
 ## [1. Language design and translation](unit-03/01-language-design-and-translation.md)
 
@@ -49,6 +49,7 @@ Variables, operators, loops, functions, arrays, pointers, structures, files, com
 - typedef and arrays of functions
 - Counting recursive calls
 - Struct padding, the comma, and moving in files
+- Number styles, freeing memory and logical errors
 
 ## [4. Object-oriented programming](unit-03/04-object-oriented-programming.md)
 
@@ -77,6 +78,7 @@ C with objects: constructors, overloading, templates, inheritance, virtual funct
 - Which swap works?
 - Constructor facts, and copy constructors
 - File modes, protected inheritance and explicit
+- Ways to make a string in C++
 
 ## [6. Web programming](unit-03/06-web-programming.md)
 
@@ -119,6 +121,7 @@ Move, turn and resize shapes with matrices; window to viewport; clipping lines a
 - Recognising a transformation from its matrix
 - Pivot point, fixed point and mirror line
 - Scaling around a point; how many corners after clipping?
+- Which clipping method is for what?
 
 ## [9. 3-D graphics](unit-03/09-3-d-graphics.md)
 
@@ -134,3 +137,4 @@ Curves, surfaces, 3-D transforms, projection, and hiding surfaces you cannot see
 - Painter's algorithm and back faces
 - Quadric surface equations
 - The middle of a Bézier curve; what projections keep
+- Which point hides another?

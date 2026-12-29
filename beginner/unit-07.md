@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/07-data-structures-algorithms.md)
 
-This unit has 9 lessons and 73 detailed sub-topics.
+This unit has 9 lessons and 75 detailed sub-topics.
 
 ## [1. Arrays, stacks, queues, linked lists](unit-07/01-arrays-stacks-queues-linked-lists.md)
 
@@ -34,6 +34,7 @@ Family-tree shaped data: binary, search, AVL, B, B+, heaps, tries, forests
 - B+ tree by insertion, worked
 - AVL limits, word trees and heap insert
 - 2-3-4 trees, labelled trees and weighted paths
+- How many nodes can have height h in a heap?
 
 ## [3. Graphs and hashing](unit-07/03-graphs-and-hashing.md)
 
@@ -84,6 +85,7 @@ Divide and conquer, greedy, dynamic programming, backtracking, branch and bound
 - Branch and bound
 - Which method is which paradigm?
 - Steps and limits of the methods
+- Memoisation, and four ways to Fibonacci
 
 ## [7. Graph algorithms](unit-07/07-graph-algorithms.md)
 

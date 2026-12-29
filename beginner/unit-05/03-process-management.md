@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Process states, with a picture; Creating processes; Interprocess communication; Race condition, worked; Peterson's solution, line by line; Semaphores and the classic problems; Counting with semaphores, more cases; What a PCB holds, and the four schedulers; Parts of a process; when a parent ends.
 
-**Exam weight:** 25 questions in 16 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 28 questions in 17 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -39,6 +39,8 @@ Ready, not running.
 
 </details>
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q74; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q52, Q70; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q5.
+
 ## Process states, with a picture
 
 ```mermaid
@@ -56,6 +58,8 @@ A process cannot go straight from waiting to running, or from ready to waiting.
 
 **Schedulers:** **long-term** (which jobs enter memory), **short-term** (which gets the CPU; runs very often), **medium-term** (swaps out and in).
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q75; [June 2025](../../previous-papers/sessions/june-2025.md) Q2.
+
 ## Creating processes
 
 ```c
@@ -65,6 +69,8 @@ else { wait(NULL); printf("parent"); }   // prints childparent
 ```
 
 After fork there are two processes, each with its own copy of the variables. If one changes x, the other does not see it. Actual copying is delayed until a write (**copy-on-write**).
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q76; [November 2020](../../previous-papers/sessions/november-2020.md) Q84; [November 2021](../../previous-papers/sessions/november-2021.md) Q74.
 
 ## Interprocess communication
 
@@ -77,6 +83,8 @@ After fork there are two processes, each with its own copy of the variables. If 
 **Direct:** send to a named process. **Indirect:** through a mailbox. **Blocking (synchronous):** wait until done. **Non-blocking:** go on.
 
 **Client-server:** **pipes** (parent and child on one machine), **sockets** (IP address + port), **remote procedure calls**.
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q29; [June 2026](../../previous-papers/sessions/june-2026.md) Q97.
 
 ## Race condition, worked
 
@@ -118,6 +126,8 @@ Swapping the first two waits can cause deadlock: the producer holds mutex and wa
 
 **Busy waiting (spinlock)** keeps checking. It is fine for very short waits on multicore systems.
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q69; [June 2023](../../previous-papers/sessions/june-2023.md) Q54; [December 2023](../../previous-papers/sessions/december-2023.md) Q53; [June 2025](../../previous-papers/sessions/june-2025.md) Q58.
+
 ## Counting with semaphores, more cases
 
 Value after = start − (number of P) + (number of V). A negative value −k means k processes are waiting (in the blocking version).
@@ -128,7 +138,7 @@ Value after = start − (number of P) + (number of V). A negative value −k mea
 
 P and V must be **atomic**. The **dispatcher** hands the CPU to the process that the short-term scheduler has chosen; the time it takes is the **dispatch latency**.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q36; [July 2018](../../previous-papers/july-2018-paper-2.md) Q51, Q60; [November 2017](../../previous-papers/november-2017-paper-2.md) Q39, Q40.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q36; [November 2017](../../previous-papers/november-2017-paper-2.md) Q39, Q40; [July 2018](../../previous-papers/july-2018-paper-2.md) Q51, Q60; [June 2019](../../previous-papers/sessions/june-2019.md) Q46; [December 2019](../../previous-papers/sessions/december-2019.md) Q24; [June 2023](../../previous-papers/sessions/june-2023.md) Q58.
 
 ## What a PCB holds, and the four schedulers
 
@@ -143,7 +153,7 @@ P and V must be **atomic**. The **dispatcher** hands the CPU to the process that
 
 **Monitor:** a module in which only one process can be active at a time. **Critical region:** a language form of the same idea.
 
-**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q110, Q112; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q85; June 2023 Q69 (from an unofficial copy).
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q75; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q85.
 
 ## Parts of a process; when a parent ends
 
@@ -160,7 +170,7 @@ P and V must be **atomic**. The **dispatcher** hands the CPU to the process that
 
 **n forks in a row** make 2ⁿ processes. Example: Three forks and then one print: 8 lines.
 
-**Asked in:** [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q18; [September 2022](../../previous-papers/questions-by-lesson.md) Q22; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q17; [November 2020](../../previous-papers/questions-by-lesson.md) Q84.
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q84; [September 2022](../../previous-papers/sessions/september-2022.md) Q22; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q18; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q17.
 
 ## Previous-year questions on this lesson
 
@@ -180,6 +190,10 @@ Try these in the official papers. The explained answers are on the linked pages.
 
 - Q51: Semaphore 10, then 12 P and x V, final value 7.
 - Q60: Where does (forced) context switching never happen?
+
+## Practise this lesson
+
+[8 original questions with answers](../../practice/most-asked/05-process-management.md), in the style of the exam.
 
 ---
 

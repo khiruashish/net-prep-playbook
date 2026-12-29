@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Error, fault, bug and failure; Levels of testing; Basis path testing, worked; Control structure testing; Black-box methods, worked; System tests and after a change; Debugging; More words about tests; Volume test and testability.
 
-**Exam weight:** 31 questions in 16 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 32 questions in 16 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -47,6 +47,8 @@ Boundary value analysis.
 
 </details>
 
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q20; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q54, Q71; [December 2023](../../previous-papers/sessions/december-2023.md) Q32.
+
 ## Error, fault, bug and failure
 
 A tired programmer types &lt; instead of &lt;= (**error**, a human mistake). The code now holds a wrong line (**fault**, also called **bug** or **defect**). A user aged exactly 60 is refused (**failure**, seen from outside). A fault may stay hidden for years until the right input arrives.
@@ -67,6 +69,8 @@ flowchart LR
 
 **Smoke testing:** a quick daily check that the main functions work.
 
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q11; [September 2022](../../previous-papers/sessions/september-2022.md) Q28; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q55; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q81; [June 2025](../../previous-papers/sessions/june-2025.md) Q85; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q138.
+
 ## Basis path testing, worked
 
 ```text
@@ -83,6 +87,8 @@ Decisions: while and if = 2. V(G) = 2 + 1 = **3**. Three independent paths: the 
 
 **Three ways to get V(G):** E − N + 2; decisions + 1; number of regions of the flow graph. Up to 10 is usually called acceptable.
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q91, Q92, Q93, Q94, Q95; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q24.
+
 ## Control structure testing
 
 - **Condition testing:** every simple condition both true and false.
@@ -90,6 +96,8 @@ Decisions: while and if = 2. V(G) = 2 + 1 = **3**. Three independent paths: the 
 - **Loop testing:** 0 times, once, twice, a typical number, n − 1, n, n + 1.
 
 **Strength:** path coverage includes branch coverage, which includes statement coverage.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q56; [June 2019](../../previous-papers/sessions/june-2019.md) Q53.
 
 ## Black-box methods, worked
 
@@ -104,6 +112,8 @@ A form accepts marks from 0 to 100.
 | State transition | ATM: card in → PIN → menu |
 
 **Worked example.** Boundary value analysis for n inputs gives 4n + 1 tests. For 2 inputs: 9. **Robust** testing also goes just outside: 6n + 1 = 13.
+
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q51; [June 2025](../../previous-papers/sessions/june-2025.md) Q43.
 
 ## System tests and after a change
 
@@ -134,7 +144,7 @@ Testing shows that something is wrong. Debugging finds why. **Brute force:** pri
 
 **Order:** unit → integration → system → acceptance. A higher **cyclomatic complexity** means more independent paths, so more tests.
 
-**Asked in:** June 2023 Q53, Q100 (from an unofficial copy); June 2019 Q26, Q43 (from an unofficial copy); [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q137; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q137.
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q60; [June 2023](../../previous-papers/sessions/june-2023.md) Q7, Q15; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q137.
 
 ## Volume test and testability
 
@@ -150,7 +160,7 @@ Testing shows that something is wrong. Debugging finds why. **Brute force:** pri
 
 **Boundary value cases for n inputs:** 4n + 1. Example: 3 inputs: 13. Robust testing: 6n + 1 = 19.
 
-**Asked in:** [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q71; [December 2024](../../previous-papers/questions-by-lesson.md) Q28; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q24; [September 2022](../../previous-papers/questions-by-lesson.md) Q27.
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q27; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q71; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q24; [December 2024](../../previous-papers/sessions/december-2024.md) Q28.
 
 ## Previous-year questions on this lesson
 

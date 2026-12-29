@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Why bad tables hurt: anomalies; Rules for functional dependencies; Finding candidate keys, worked; Minimal (canonical) cover, worked; Testing the normal form, worked; Lossless join and dependency preservation; Fourth and fifth normal forms; Lossless or not? Three quick cases; Several candidate keys, worked; Minimal cover, worked.
 
-**Exam weight:** 33 questions in 18 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 32 questions in 18 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -61,6 +61,8 @@ Splitting into Student, Course and Teacher cures all three.
 
 From these come **union** (X → Y and X → Z give X → YZ), **decomposition** (the reverse) and **pseudo-transitivity**.
 
+**Asked in:** [November 2021](../../previous-papers/sessions/november-2021.md) Q67; [September 2022](../../previous-papers/sessions/september-2022.md) Q61; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q16; [June 2023](../../previous-papers/sessions/june-2023.md) Q51; [June 2025](../../previous-papers/sessions/june-2025.md) Q33; [June 2026](../../previous-papers/sessions/june-2026.md) Q88.
+
 ## Finding candidate keys, worked
 
 R(A, B, C, D, E) with A → B, BC → D, D → E.
@@ -68,6 +70,8 @@ R(A, B, C, D, E) with A → B, BC → D, D → E.
 1. A and C never appear on a right side, so every key must contain them.
 2. (AC)⁺: start AC. A → B gives ABC. BC → D gives ABCD. D → E gives ABCDE. All columns.
 3. So **AC** is the only candidate key.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q82; [December 2019](../../previous-papers/sessions/december-2019.md) Q97; [November 2020](../../previous-papers/sessions/november-2020.md) Q14; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q14; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q8.
 
 ## Minimal (canonical) cover, worked
 
@@ -89,9 +93,13 @@ R(A, B, C, D), key AB, with AB → C and B → D.
 
 **Worked example.** R(Student, Subject, Teacher): (Student, Subject) → Teacher and Teacher → Subject. Teacher is not a super key, but Subject is prime. So R is in 3NF and not in BCNF.
 
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q98; [June 2023](../../previous-papers/sessions/june-2023.md) Q29; [June 2025](../../previous-papers/sessions/june-2025.md) Q52.
+
 ## Lossless join and dependency preservation
 
 Splitting R into R1 and R2 is **lossless** if their shared columns are a key of R1 or R2. In the example, the shared column B is the key of R2, so it is lossless. If not, joining creates false rows (**spurious tuples**).
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q100; [June 2023](../../previous-papers/sessions/june-2023.md) Q24; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q21.
 
 ## Fourth and fifth normal forms
 
@@ -100,6 +108,8 @@ A person has several hobbies and several languages, and they are not connected. 
 **Worked example.** 3 hobbies and 2 languages need 6 rows in one table, but 3 + 2 = 5 rows in two tables. With 10 and 10 it is 100 against 20.
 
 **5NF** splits tables that can be rebuilt only by joining three or more parts.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q34; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q35; [December 2024](../../previous-papers/sessions/december-2024.md) Q34, Q78.
 
 ## Lossless or not? Three quick cases
 
@@ -117,7 +127,7 @@ If the parts share nothing, joining gives every pair, so the original is lost.
 
 **Prime attribute:** part of some candidate key. **BCNF** may lose a dependency; 3NF never needs to.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q19; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q10; [July 2018](../../previous-papers/july-2018-paper-2.md) Q64, Q66; [November 2017](../../previous-papers/november-2017-paper-2.md) Q19; June 2025 Q14, Q15, Q16 (from an unofficial copy).
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q10; [December 2016](../../previous-papers/december-2016-paper-2.md) Q19; [November 2017](../../previous-papers/november-2017-paper-2.md) Q19; [July 2018](../../previous-papers/july-2018-paper-2.md) Q64, Q66.
 
 ## Several candidate keys, worked
 
@@ -132,7 +142,7 @@ R(A, B, C, D, E) with A → B, BC → D, D → A.
 
 **5NF** is about **join dependency**; **4NF** about multivalued dependency; **DKNF** about domains and keys.
 
-**Asked in:** [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q74, Q79, Q80; [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q88; June 2023 Q28 (from an unofficial copy).
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q2, Q41; [June 2026](../../previous-papers/sessions/june-2026.md) Q88.
 
 ## Minimal cover, worked
 
@@ -146,7 +156,7 @@ Make the smallest set of rules that means the same.
 
 **Match quickly:** BCNF: every FD comes from a key. 4NF: every MVD. 5NF (project-join normal form): every join dependency. 1NF: single values only.
 
-**Asked in:** [December 2019](../../previous-papers/questions-by-lesson.md) Q96, Q99; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q50; [September 2022](../../previous-papers/questions-by-lesson.md) Q61; [December 2023](../../previous-papers/questions-by-lesson.md) Q69; [December 2024](../../previous-papers/questions-by-lesson.md) Q78.
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q96, Q99; [September 2022](../../previous-papers/sessions/september-2022.md) Q61; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q50; [December 2023](../../previous-papers/sessions/december-2023.md) Q69; [December 2024](../../previous-papers/sessions/december-2024.md) Q78.
 
 ## Previous-year questions on this lesson
 

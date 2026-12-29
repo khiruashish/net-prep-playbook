@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Latch and flip-flop; Excitation tables and conversion; Designing a sequential circuit; Shift registers, worked; Counters, worked; Memory unit: address and data lines; Designing a down counter with JK flip-flops; Set-up time, hold time and clock speed; Joining counters.
 
-**Exam weight:** 8 questions in 6 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 11 questions in 7 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -51,6 +51,8 @@ A **latch** listens the whole time its control is on, like an open window. A **f
 | 1 | 0 | 1 | Set |
 | 1 | 1 | ? | Not allowed |
 
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q5.
+
 ## Excitation tables and conversion
 
 An ordinary table says "with this input, what happens?". An **excitation table** asks the reverse: "I want this change, so what input do I need?". X means either value.
@@ -73,6 +75,8 @@ An ordinary table says "with this input, what happens?". An **excitation table**
 5. Draw the circuit.
 
 **Mealy machine:** the output depends on the state and the input. **Moore machine:** the output depends on the state only.
+
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q40.
 
 ## Shift registers, worked
 
@@ -99,6 +103,8 @@ A **mod-n counter** has n states. Joining counters multiplies: mod-6 then mod-10
 
 **Ring counter (4 bits):** 1000, 0100, 0010, 0001. **Johnson counter (4 bits):** 0000, 1000, 1100, 1110, 1111, 0111, 0011, 0001: 8 states.
 
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q7; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q53.
+
 ## Memory unit: address and data lines
 
 Memory is a long row of numbered boxes. With k **address lines** you can name 2ᵏ boxes. The number of **data lines** is the bits in each box.
@@ -108,6 +114,8 @@ Memory is a long row of numbered boxes. With k **address lines** you can name 2�
 **Worked example.** To build 4K × 8 from 1K × 4 chips: (4 ÷ 1) × (8 ÷ 4) = **8 chips**. A 2-to-4 decoder chooses the row of chips.
 
 **RAM** can be read and written. **ROM** is read only. **PROM** is written once, **EPROM** is erased by ultraviolet light, and **EEPROM / flash** is erased electrically (pen drives).
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q19, Q49; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q6.
 
 ## Designing a down counter with JK flip-flops
 
@@ -147,7 +155,7 @@ Counters in a row multiply: mod-5 followed by mod-8 has **40** states. The outpu
 
 **Combinational:** present input only. **Sequential:** present input and stored state.
 
-**Asked in:** June 2019 Q42 (from an unofficial copy); [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q72; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q123.
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q15; [June 2026](../../previous-papers/sessions/june-2026.md) Q72.
 
 ## Previous-year questions on this lesson
 

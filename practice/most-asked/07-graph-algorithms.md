@@ -163,4 +163,4 @@ A is a known fact. Kruskal takes the lightest edge anywhere and Prim the lightes
 
 ---
 
-[Next set: Network models](09-network-models.md)
+[Next set: Software design](06-software-design.md)

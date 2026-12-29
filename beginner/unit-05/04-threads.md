@@ -48,6 +48,8 @@ One-to-one.
 | Talk | IPC | Shared variables |
 | If one crashes | Others go on | Whole process may end |
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q43; [December 2023](../../previous-papers/sessions/december-2023.md) Q88.
+
 ## Multicore programming
 
 **Concurrency** means several jobs make progress. **Parallelism** means they run at the same instant, which needs several cores.
@@ -64,6 +66,8 @@ One-to-one.
 | Many-to-one | Many : 1 | One blocking call stops all; no parallelism |
 | One-to-one | 1 : 1 | Making many costs more |
 | Many-to-many | Many : some | Hard to build |
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q20.
 
 ## Thread libraries
 
@@ -103,7 +107,7 @@ pthread_create(&t, NULL, work, NULL);   // start work() in a new thread
 pthread_join(t, NULL);                  // wait for it
 ```
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q53; June 2025 Q19 (from an unofficial copy).
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q53; [June 2023](../../previous-papers/sessions/june-2023.md) Q20; [June 2025](../../previous-papers/sessions/june-2025.md) Q71.
 
 ## Previous-year questions on this lesson
 

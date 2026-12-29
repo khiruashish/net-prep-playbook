@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Kinds of graphs; Euler and Hamilton, side by side; Trees, rooted trees and traversals; Prefix codes and Huffman trees; Shortest path and spanning trees; Cut sets, bridges and connectivity; Planar graphs and colouring; Edge counts for forests and connected graphs; Sufficient conditions for a Hamilton circuit; Edges from degrees, and crossing numbers; Leaves from degrees, and ordering famous graphs.
 
-**Exam weight:** 25 questions in 12 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 27 questions in 14 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -38,6 +38,8 @@ No. The degrees must add up to an even number, so the count of odd vertices is a
 
 </details>
 
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q28; [November 2021](../../previous-papers/sessions/november-2021.md) Q46; [June 2026](../../previous-papers/sessions/june-2026.md) Q58, Q114.
+
 ## Kinds of graphs
 
 - **Simple graph:** no loops and at most one line between two dots.
@@ -48,6 +50,8 @@ No. The degrees must add up to an even number, so the count of odd vertices is a
 - **Isomorphic graphs:** the same graph drawn differently. Their dots, lines and degrees must match, but matching these is not always enough.
 
 A simple graph on n labelled dots can be made in 2^(n(n−1)/2) ways, since each possible line is in or out. For n = 3 that is 8.
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q36.
 
 ## Euler and Hamilton, side by side
 
@@ -60,6 +64,8 @@ A simple graph on n labelled dots can be made in 2^(n(n−1)/2) ways, since each
 **Dirac's rule:** a simple graph with n ≥ 3 dots, each of degree at least n/2, has a Hamilton circuit. The reverse need not hold: a 6-dot ring has a Hamilton circuit with degree only 2.
 
 **Worked example.** K₅: each degree is 4, which is even, so it has an Euler circuit. K₄: each degree is 3, and there are four odd dots, so it has no Euler path.
+
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q5.
 
 ## Trees, rooted trees and traversals
 
@@ -87,11 +93,15 @@ On a tree, put letters only at the leaves. Left is 0 and right is 1. **Huffman's
 
 **Worked example.** Frequencies a 45, b 25, c 20, d 10. Join d + c = 30, then b + 30 = 55, then a + 55 = 100. Lengths: a 1, b 2, c 3, d 3. Average = 0.45 + 0.5 + 0.6 + 0.3 = **1.85 bits**.
 
+**Asked in:** [June 2025](../../previous-papers/sessions/june-2025.md) Q86.
+
 ## Shortest path and spanning trees
 
 A **spanning tree** keeps all the dots and just enough lines to stay connected. The complete graph K₄ has 16 of them. The **minimum** spanning tree has the least total weight.
 
 The **shortest path** between two dots is a different question: the best route between two places need not lie on the minimum spanning tree. The step-by-step methods (Dijkstra, Prim, Kruskal) are taught in [graph algorithms](../unit-07/07-graph-algorithms.md).
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q28.
 
 ## Cut sets, bridges and connectivity
 
@@ -112,6 +122,8 @@ Euler's formula V − E + F = 2 works for connected planar graphs. From it come 
 
 **Colouring uses:** exam timetables. Subjects sharing a student get different slots. A ring with an even number of dots needs 2 colours, and with an odd number it needs 3.
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q4; [November 2020](../../previous-papers/sessions/november-2020.md) Q53; [November 2021](../../previous-papers/sessions/november-2021.md) Q27; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q66; [December 2024](../../previous-papers/sessions/december-2024.md) Q69; [June 2026](../../previous-papers/sessions/june-2026.md) Q59.
+
 ## Edge counts for forests and connected graphs
 
 - A connected graph with n dots has at least **n − 1** edges.
@@ -121,6 +133,8 @@ Euler's formula V − E + F = 2 works for connected planar graphs. From it come 
 - A tree with at least 2 dots has at least 2 leaves.
 
 **Worked example.** 10 dots and 3 trees: 7 edges.
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q41.
 
 ## Sufficient conditions for a Hamilton circuit
 
@@ -134,7 +148,7 @@ Each one guarantees a circuit, but none is **necessary**: a ring of 5 dots has a
 
 **Number of Hamilton circuits in Kₙ:** (n − 1)!/2. For K₅ it is 12. **Perfect matching:** pairs that use every dot. K₂ₙ has (2n)!/(2ⁿ n!). For 4 dots: 3.
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q5.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q5; [December 2018](../../previous-papers/sessions/december-2018.md) Q20; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q34.
 
 ## Edges from degrees, and crossing numbers
 
@@ -155,7 +169,7 @@ For Kₘ,ₙ (small cases) it is ⌊m/2⌋⌊(m−1)/2⌋⌊n/2⌋⌊(n−1)/2�
 
 **Ways to describe a tree:** connected with no loop; connected with n − 1 lines; no loop and n − 1 lines; connected, but any removal breaks it. All mean the same.
 
-**Asked in:** [June 2026](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q58, Q105; [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q57; [August 2024](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q83.
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q58; [June 2024 (re-exam, August)](../../previous-papers/sessions/june-2024-re-exam-august.md) Q78; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q57; [June 2026](../../previous-papers/sessions/june-2026.md) Q58, Q105.
 
 ## Leaves from degrees, and ordering famous graphs
 
@@ -177,7 +191,7 @@ The order of Kₙ and Wₙ changes with n: they are equal at n = 5. A wheel is r
 
 **The handshake puzzle:** 3 couples meet, nobody greets their own partner, and one man hears 5 different answers from the others. The answers must be 0, 1, 2, 3, 4. The person with 4 is married to the one with 0, 3 goes with 1, so his partner shook **2** hands.
 
-**Asked in:** [December 2019](../../previous-papers/questions-by-lesson.md) Q7; [November 2021](../../previous-papers/questions-by-lesson.md) Q26; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q76; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q3; [December 2024](../../previous-papers/questions-by-lesson.md) Q58.
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q7; [November 2021](../../previous-papers/sessions/november-2021.md) Q26; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q76; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q3; [December 2024](../../previous-papers/sessions/december-2024.md) Q58.
 
 ## Previous-year questions on this lesson
 

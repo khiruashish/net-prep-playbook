@@ -135,4 +135,4 @@ Excess-3 is 7 + 3 = 10. In 2421, 2 + 4 + 1 = 7.
 
 ---
 
-[All practice sets](../README.md)
+[Next set: SQL](04-sql.md)

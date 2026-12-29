@@ -45,6 +45,8 @@
 
 </details>
 
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q25.
+
 ## Adjacency matrix and list, worked
 
 Edges: 1–2, 1–3, 2–3, 3–4.
@@ -85,6 +87,8 @@ Table size 10, h(k) = k mod 10, insert 23, 43, 13, 27.
 
 **Worked example.** Expected probes in linear probing, load α: success ½(1 + 1/(1 − α)). For α = 0.5: 1.5. For α = 0.9: 5.5.
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q66; [November 2021](../../previous-papers/sessions/november-2021.md) Q49; [September 2022](../../previous-papers/sessions/september-2022.md) Q57; [June 2023](../../previous-papers/sessions/june-2023.md) Q44; [December 2023](../../previous-papers/sessions/december-2023.md) Q26; [June 2025](../../previous-papers/sessions/june-2025.md) Q45; [June 2026](../../previous-papers/sessions/june-2026.md) Q95.
+
 ## Sets and union-find, worked
 
 Start with {1}, {2}, {3}, {4}. Union(1, 2) and Union(3, 4) give two trees. Union(2, 4) joins the roots. Find(1) and Find(3) now give the same root, so they are in the same set.
@@ -111,7 +115,7 @@ If someone knows your hash function, they can choose keys that all collide. **Un
 
 **Adjacency matrix** = "sequential representation"; adjacency list = "linked representation".
 
-**Asked in:** [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q28; [June 2025](../../previous-papers/questions-by-lesson.md) Q48.
+**Asked in:** [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q28; [June 2025](../../previous-papers/sessions/june-2025.md) Q48.
 
 ## Previous-year questions on this lesson
 

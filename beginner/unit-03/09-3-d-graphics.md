@@ -4,9 +4,9 @@
 
 *Curves, surfaces, 3-D transforms, projection, and hiding surfaces you cannot see*
 
-**In this lesson:** the basics; Polygon and quadric surfaces; 3-D transformations; Bézier curves, worked; B-spline curves and continuity; Projections; Visible surface detection; Illumination and shading; Painter's algorithm and back faces; Quadric surface equations; The middle of a Bézier curve; what projections keep.
+**In this lesson:** the basics; Polygon and quadric surfaces; 3-D transformations; Bézier curves, worked; B-spline curves and continuity; Projections; Visible surface detection; Illumination and shading; Painter's algorithm and back faces; Quadric surface equations; The middle of a Bézier curve; what projections keep; Which point hides another?.
 
-**Exam weight:** 18 questions in 10 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 18 questions in 11 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -70,6 +70,8 @@ A curve with points P₀…Pₙ is the sum of each point × C(n, i) uⁱ (1 − 
 
 The weights always add up to 1, which is why the curve stays inside the shape made by its points. A **Bézier surface** uses a grid of points.
 
+**Asked in:** [November 2020](../../previous-papers/sessions/november-2020.md) Q82; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q12; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q63.
+
 ## B-spline curves and continuity
 
 A B-spline of **order k** has degree k − 1. With n + 1 points it uses n + k + 1 **knots**. Each point affects only k pieces, so changes stay local.
@@ -89,6 +91,8 @@ flowchart TD
 ```
 
 **Orthographic** rays meet the screen at 90°. **Oblique** rays meet it at a slant. **Isometric** shows three faces with all axes shortened equally.
+
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q44; [June 2025](../../previous-papers/sessions/june-2025.md) Q63.
 
 ## Visible surface detection
 
@@ -112,13 +116,15 @@ Light on a surface has three parts:
 | Gouraud | At corners, then blends colours | Smooth, may miss bright spots |
 | Phong | Blends normals, light at every pixel | Best, slowest |
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q30; [November 2020](../../previous-papers/sessions/november-2020.md) Q47.
+
 ## Painter's algorithm and back faces
 
 **Painter's algorithm:** sort faces by depth and paint from far to near, as an artist paints the sky first. It fails when faces overlap in a ring (A over B, B over C, C over A) or pass through each other; then a face must be cut.
 
 **Back-face culling** alone is enough only for a single convex solid. For other scenes it just reduces the work.
 
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q9.
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q9; [September 2022](../../previous-papers/sessions/september-2022.md) Q17; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q68.
 
 ## Quadric surface equations
 
@@ -137,7 +143,7 @@ Light on a surface has three parts:
 
 **Shading:** Gouraud **interpolates** colours. **Painter's** is also called **depth sort**. A Z-buffer keeps the **nearest** depth.
 
-**Asked in:** [December 2025](https://ntaexampapers.com/ugc-net-computer-science-and-applications-question-paper/) Q63, Q68, Q69; June 2023 Q58 (from an unofficial copy).
+**Asked in:** [June 2023](../../previous-papers/sessions/june-2023.md) Q11; [December 2025 (held January 2026)](../../previous-papers/sessions/december-2025-held-january-2026.md) Q63, Q68, Q69.
 
 ## The middle of a Bézier curve; what projections keep
 
@@ -155,7 +161,21 @@ The curve touches only the **first and last** control points, and stays inside t
 
 **Back-face culling** works on the object (object precision). **Z-buffer** works on pixels (image precision).
 
-**Asked in:** [November 2021](../../previous-papers/questions-by-lesson.md) Q9; [November 2020](../../previous-papers/questions-by-lesson.md) Q46, Q76; [December 2018](../../previous-papers/questions-by-lesson.md) Q44, Q45; [December 2022 Shift I](../../previous-papers/questions-by-lesson.md) Q12.
+**Asked in:** [December 2018](../../previous-papers/sessions/december-2018.md) Q44, Q45; [June 2019](../../previous-papers/sessions/june-2019.md) Q29; [November 2020](../../previous-papers/sessions/november-2020.md) Q46, Q76; [November 2021](../../previous-papers/sessions/november-2021.md) Q9; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q12.
+
+## Which point hides another?
+
+You stand at C and look at points P and Q. P hides Q when both lie on the **same ray** from C and P is nearer.
+
+**Worked example.** C = (0, 0, −10), P = (1, 1, 0), Q = (2, 2, 10), R = (2, 1, 10).
+
+1. Subtract C: P gives (1, 1, 10), Q gives (2, 2, 20), R gives (2, 1, 20).
+2. Q's direction is exactly 2 × P's direction: the same ray. P is nearer, so **P hides Q**.
+3. R's direction is not a multiple of P's, so P does not hide R.
+
+**Foreshortening:** in an oblique projection, lines that go away from you can be drawn shorter. **Cavalier** keeps their full length. **Cabinet** draws them at **half** length, which looks more natural.
+
+**Asked in:** [December 2023](../../previous-papers/sessions/december-2023.md) Q47.
 
 ## Previous-year questions on this lesson
 

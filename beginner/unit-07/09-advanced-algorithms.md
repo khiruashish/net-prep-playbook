@@ -6,7 +6,7 @@
 
 **In this lesson:** the basics; Number theoretic algorithms; Polynomials and the FFT; String matching, worked; Parallel sorting, searching and merging; Approximation algorithms; Randomised algorithms; LZW and other compression, worked; Modular powers, worked; parallel transpose.
 
-**Exam weight:** 12 questions in 7 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
+**Exam weight:** 13 questions in 8 of 19 past papers ([compare lessons](../../previous-papers/most-asked-topics.md)).
 
 ## The basics
 
@@ -56,6 +56,8 @@
 
 **Chinese remainder theorem:** x = 2 (mod 3) and x = 3 (mod 5) gives x = 8 (mod 15).
 
+**Asked in:** [June 2019](../../previous-papers/sessions/june-2019.md) Q63, Q70; [December 2023](../../previous-papers/sessions/december-2023.md) Q76.
+
 ## Polynomials and the FFT
 
 A polynomial can be stored by its **coefficients** or by its **values** at enough points. Multiplying values is easy: point by point.
@@ -68,6 +70,8 @@ flowchart LR
 The FFT chooses special points, the **complex roots of unity**, so that halves can be shared: T(n) = 2T(n/2) + n.
 
 **Horner's rule** finds a value with n multiplications: 2x³ + 3x + 1 = ((2x + 0)x + 3)x + 1. At x = 2: 23.
+
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q42; [December 2022, Shift I](../../previous-papers/sessions/december-2022-shift-i.md) Q26; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q27; [June 2023](../../previous-papers/sessions/june-2023.md) Q10.
 
 ## String matching, worked
 
@@ -113,6 +117,8 @@ An answer within a known factor of the best.
 
 Without the triangle inequality, no constant factor is possible for TSP unless P = NP.
 
+**Asked in:** [September 2022](../../previous-papers/sessions/september-2022.md) Q86, Q87; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q89.
+
 ## Randomised algorithms
 
 - **Las Vegas:** always right, time varies. Random quick sort: expected O(n log n) for **every** input.
@@ -151,7 +157,7 @@ Output 1, 2, 3, 3: four codes in place of six letters. The receiver rebuilds the
 
 **Rabin-Karp** compares hash values first: worst case Θ((n − m + 1)m).
 
-**Asked in:** [December 2019](../../previous-papers/questions-by-lesson.md) Q35, Q75; [September 2022](../../previous-papers/questions-by-lesson.md) Q86, Q87; [December 2022 Shift II](../../previous-papers/questions-by-lesson.md) Q89.
+**Asked in:** [December 2019](../../previous-papers/sessions/december-2019.md) Q35, Q75; [September 2022](../../previous-papers/sessions/september-2022.md) Q86, Q87; [December 2022, Shift II](../../previous-papers/sessions/december-2022-shift-ii.md) Q89.
 
 ## Previous-year questions on this lesson
 
