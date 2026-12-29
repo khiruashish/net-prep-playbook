@@ -4,7 +4,7 @@
 
 *How big, how long, how much: LOC, function points, COCOMO, risk, project timeline*
 
-**In this lesson:** the basics; Function points, worked; LOC-based estimation, worked; COCOMO in detail; Other estimation models; Scheduling, staffing and timeline charts; Earned value.
+**In this lesson:** the basics; Function points, worked; LOC-based estimation, worked; COCOMO in detail; Other estimation models; Scheduling, staffing and timeline charts; Earned value; Cost and team-size questions, worked.
 
 ## The basics
 
@@ -102,6 +102,32 @@ This is a **timeline (Gantt) chart**: easy to read, but it does not clearly show
 **SPI = EV/PV** and **CPI = EV/AC**. Below 1 is bad.
 
 **Worked example.** PV ₹100, EV ₹80, AC ₹90 (thousands): SPI = 0.8 (late), CPI = 0.89 (over the budget).
+
+## Cost and team-size questions, worked
+
+**Worked example.** 24,000 LOC at 600 LOC per person-month = 40 person-months. With 5 developers: 8 months. At ₹60,000 each per month: 40 × 60,000 = **₹24 lakh**.
+
+**Worked example.** 240 FP at 6 FP per person-month = 40 person-months. A team of 4 needs **10 months**.
+
+**Worked example.** FP to LOC: 200 FP × 50 LOC per FP = 10,000 LOC = 10 KLOC. Put 10 in COCOMO.
+
+**Always:** effort = size ÷ productivity; time = effort ÷ people; cost = effort × monthly rate.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q11; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q46, Q48.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q46: 352 FP, 8 FP per person-month, four-person team.
+- Q48: Basic COCOMO: 1000 FP, 50 LOC per FP, given constants.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q11: 33,480 LOC, 620 LOC per person-month, 6 developers, ₹50,000 a month.
 
 ---
 

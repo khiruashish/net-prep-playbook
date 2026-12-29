@@ -4,7 +4,7 @@
 
 *Storing facts so a machine can reason: logic, semantic networks, frames, production rules*
 
-**In this lesson:** the basics; From English to logic; Resolution with clauses, worked; Semantic networks and frames; Scripts and conceptual dependency; Rules and conflict resolution; Ontologies and expert systems; Handling uncertainty.
+**In this lesson:** the basics; From English to logic; Resolution with clauses, worked; Semantic networks and frames; Scripts and conceptual dependency; Rules and conflict resolution; Ontologies and expert systems; Handling uncertainty; Models, entailment and logical consequence; Building a knowledge base.
 
 ## The basics
 
@@ -125,6 +125,50 @@ flowchart LR
 **Worked example.** Rain (0.2) and Sprinkler (0.1), independent, both cause Wet. The joint chance: P(R, S, W) = P(R) P(S) P(W given R, S). For three yes/no variables the full table needs 7 numbers; this network needs 1 + 1 + 4 = 6. For large networks the saving is huge.
 
 **Dempster-Shafer** keeps "I do not know" apart from "no". **Fuzzy logic** handles vague words. **Non-monotonic logic** allows taking back a conclusion.
+
+## Models, entailment and logical consequence
+
+A **model** is a row of the truth table where the sentence is true. **KB ⊨ α** (KB entails α) means: α is true in **every** model of KB.
+
+- False ⊨ anything (there are no models to check). Anything ⊨ True.
+- α ⊨ β exactly when α → β is valid, and exactly when α ∧ ¬β can never be true.
+
+**Worked example.** With 4 propositions A, B, C, D, how many models has B ∨ C? 16 rows; it is false when B = C = F (4 rows). So **12**.
+
+**Worked example.** "Asha and Ravi are both here" is Here(Asha) ∧ Here(Ravi). Writing ∨ is a common mistake.
+
+**Sound:** proves only true things. **Complete:** can prove every true thing. Resolution is sound and refutation-complete.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q75, Q76, Q77; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q59.
+
+## Building a knowledge base
+
+1. Choose the task and what is inside the domain.
+2. Collect the knowledge.
+3. Choose the names: constants, functions, predicates (the **vocabulary**).
+4. Decide what each symbol means (**intended interpretation**).
+5. Write the general rules (**axiomatise** the domain).
+6. Add the facts of the present problem.
+7. Ask questions and correct mistakes.
+
+**First-order logic symbols:** **constants** (Asha), **variables** (x), **functions** (motherOf(Asha), gives an object), **predicates** (Tall(Asha), gives true or false), connectives, quantifiers.
+
+**Asked in:** December 2024 Q7, Q23 (from an unofficial copy).
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q59: When is S a logical consequence of S₁ ... Sₙ?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q75: Models of B ∨ C with four propositions.
+- Q76: False entails True; α ⊨ β ∧ γ gives α ⊨ β and α ⊨ γ.
+- Q77: "Agra and Gwalior are in India" written with ∨.
 
 ---
 

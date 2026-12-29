@@ -4,7 +4,7 @@
 
 *Making web pages: HTML, DHTML, XML, scripting, Java, servlets, applets*
 
-**In this lesson:** the basics; A complete small web page; CSS and the DOM; XML, DTD and schema; Scripting: client side and server side; Java, applets and servlets.
+**In this lesson:** the basics; A complete small web page; CSS and the DOM; XML, DTD and schema; Scripting: client side and server side; Java, applets and servlets; JavaScript scope and closures; HTML alignment, and CSS and XML facts.
 
 ## The basics
 
@@ -100,6 +100,49 @@ Java code is compiled to **bytecode**, which the **JVM** runs on any system: "wr
 **Applet life:** init() once, start() each time it is shown, paint() to draw, stop() when hidden, destroy() at the end. Modern browsers no longer support applets.
 
 **Servlet life:** init() once, service() for each request (it calls doGet or doPost), destroy() at the end. One servlet object serves many users with threads.
+
+## JavaScript scope and closures
+
+```html
+<script>
+  var y = 1;
+  function outer() {
+    var y = 2;
+    function inner() { console.log(y); }   // looks outwards: 2
+    inner();
+    console.log(this.y);                   // plain call, non-strict: global y = 1
+  }
+  outer();
+</script>
+```
+
+A function remembers the variables around the place where it was **written**. This is a **closure**. **this** depends on how the function is **called**.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q2.
+
+## HTML alignment, and CSS and XML facts
+
+- In a table cell: **align** = left, center, right; **valign** = top, middle, bottom. Modern pages use CSS (text-align, vertical-align).
+- **colspan** joins columns, **rowspan** joins rows.
+- **CSS** is not a programming language; it describes looks. **XML** has no ready-made tags. **JavaScript** is not a short form of Java.
+- **Well-formed** = correct syntax. **Valid** = well-formed and follows its DTD or schema.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q1; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q41, Q42.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q41: HTML that sets vertical alignment.
+- Q42: Statements on XML, JavaScript and CSS.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q1: What is an XML document called when it follows its DTD?
+- Q2: JavaScript: a global y, a local y, `this.y`, and an inner function that alerts y.
 
 ---
 

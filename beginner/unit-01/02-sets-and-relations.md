@@ -4,7 +4,7 @@
 
 *Groups of things and links between them: equivalence relations, partial order, lattices*
 
-**In this lesson:** the basics; Set operations and their laws; How to show a relation: matrix and graph; Closures; Equivalence classes; Partial order, Hasse diagram and lattice.
+**In this lesson:** the basics; Set operations and their laws; How to show a relation: matrix and graph; Closures; Equivalence classes; Partial order, Hasse diagram and lattice; Laws of set algebra; Functions: one-one, onto, inverse and composition; Boolean product of matrices; Testing relations quickly.
 
 ## The basics
 
@@ -107,6 +107,101 @@ flowchart BT
 - **Least upper bound (join)** of 2 and 3 is 6. **Greatest lower bound (meet)** is 1.
 - If every pair has a join and a meet, it is a **lattice**. This one is.
 - **Total order:** every pair can be compared, as with ≤ on numbers. Its Hasse diagram is a straight line.
+
+## Laws of set algebra
+
+| Law | ∪ form | ∩ form |
+|---|---|---|
+| Commutative | A ∪ B = B ∪ A | A ∩ B = B ∩ A |
+| Associative | (A ∪ B) ∪ C = A ∪ (B ∪ C) | (A ∩ B) ∩ C = A ∩ (B ∩ C) |
+| Distributive | A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C) | A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) |
+| Identity | A ∪ ∅ = A | A ∩ U = A |
+| Domination | A ∪ U = U | A ∩ ∅ = ∅ |
+| Idempotent | A ∪ A = A | A ∩ A = A |
+| Complement | A ∪ A′ = U | A ∩ A′ = ∅ |
+| Absorption | A ∪ (A ∩ B) = A | A ∩ (A ∪ B) = A |
+| De Morgan | (A ∪ B)′ = A′ ∩ B′ | (A ∩ B)′ = A′ ∪ B′ |
+
+**Difference:** A − B = A ∩ B′. It is neither commutative nor associative. **Symmetric difference** A ⊕ B = (A − B) ∪ (B − A) is both.
+
+**Worked example.** Simplify (A − B) ∪ (A ∩ B). It is (A ∩ B′) ∪ (A ∩ B) = A ∩ (B′ ∪ B) = A ∩ U = **A**.
+
+**Worked example.** The union of {−1, 0, 1}, {−2, …, 2}, {−3, …, 3}, and so on for ever is the set of **all integers**. Their intersection is {−1, 0, 1}.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q86.
+
+## Functions: one-one, onto, inverse and composition
+
+| Kind | Test | Example |
+|---|---|---|
+| One-one (injective) | f(a) = f(b) forces a = b | f(x) = 2x on integers |
+| Onto (surjective) | Every target is hit | f(x) = x − 1 on integers |
+| Bijective | Both | f(x) = x + 5 on integers |
+| Constant | One output for all | f(x) = 7 |
+| Identity | f(x) = x | |
+
+Only a **bijection** has an inverse. To find it, solve y = f(x) for x. f(x) = 2x + 3 on real numbers has f⁻¹(y) = (y − 3)/2.
+
+**Composition** (f ∘ g)(x) = f(g(x)): do g first, then f.
+
+**Worked example.** f(x) = x², g(x) = x + 1. (f ∘ g)(2) = f(3) = 9, but (g ∘ f)(2) = g(4) = 5. So composition is **not commutative**. It is **associative**: f ∘ (g ∘ h) = (f ∘ g) ∘ h. Also (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹.
+
+**Counting functions** from m items to n items: all nᵐ; one-one n!/(n − m)! when m ≤ n; onto by inclusion-exclusion.
+
+**Worked example.** From 4 items onto 2 items: 2⁴ − 2 = 14.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q3; [July 2018](../../previous-papers/july-2018-paper-2.md) Q87.
+
+## Boolean product of matrices
+
+To join relation R (matrix A) with S (matrix B), multiply the matrices with AND in place of × and OR in place of +. The answer has a 1 where a path goes through some middle item.
+
+**Worked example.** A has rows (1 0) and (1 1). B has rows (0 1) and (1 0).
+
+- Row 1: (1∧0) ∨ (0∧1) = 0, (1∧1) ∨ (0∧0) = 1 → (0 1)
+- Row 2: (1∧0) ∨ (1∧1) = 1, (1∧1) ∨ (1∧0) = 1 → (1 1)
+
+A 4 × 3 matrix with a 3 × 4 matrix gives a 4 × 4 result.
+
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q3.
+
+## Testing relations quickly
+
+**Worked example.** On {0, 1, 2, 3}, is R = {(0,0), (1,1), (2,2), (3,3), (1,2), (2,1)} an equivalence? All (a, a) are there: reflexive. (1,2) has (2,1): symmetric. (1,2) and (2,1) need (1,1), which is there: transitive. **Yes**, with classes {0}, {1, 2}, {3}.
+
+**Worked example.** On functions from Z to Z, "f(1) = g(1)" is an equivalence. "f(0) = g(0) **or** f(1) = g(1)" is not: f may agree with g at 0 and g with h at 1, while f and h agree nowhere.
+
+**Order words:**
+
+- **Poset:** reflexive, antisymmetric, transitive. Example: ⊆ on a power set.
+- **Total (linear) order:** a poset where any two can be compared. Example: ≤ on integers.
+- **Well-order:** a total order where every non-empty subset has a least item. Example: ≤ on 0, 1, 2, … but not on all integers.
+- **Strict order:** irreflexive and transitive, such as &lt;.
+
+≠ is not a partial order, because it is not reflexive.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q88, Q89, Q90.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q3: Compositions of three functions.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q3: Boolean product of a 4 × 3 and a 3 × 4 matrix.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q86: Union of {−i, ..., i} for all i ≥ 1.
+- Q87: Match conditions with injective, surjective and constant.
+- Q88: Which relation on {0, 1, 2, 3} is an equivalence?
+- Q89: Which relation on functions Z to Z is an equivalence?
+- Q90: Which statement on orderings is true?
 
 ---
 

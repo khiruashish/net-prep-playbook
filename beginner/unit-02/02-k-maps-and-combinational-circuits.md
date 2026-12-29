@@ -4,7 +4,7 @@
 
 *Simplifying, then building adders, decoders and multiplexers*
 
-**In this lesson:** the basics; A four-variable map, worked; Don't-care conditions; Product of sums from a map; Quine-McCluskey method; Half adder and full adder; Decoder and multiplexer, worked.
+**In this lesson:** the basics; A four-variable map, worked; Don't-care conditions; Product of sums from a map; Quine-McCluskey method; Half adder and full adder; Decoder and multiplexer, worked; Reading a map with don't cares, worked; Demultiplexer, decoder and multiplexer in one line each.
 
 ## The basics
 
@@ -110,6 +110,50 @@ A **2-to-4 decoder** has 2 inputs and 4 outputs. For input 10 only output number
 **Worked example.** An 8-to-1 multiplexer from 2-to-1 ones needs 4 + 2 + 1 = **7**.
 
 **Other blocks:** a **priority encoder** reports the most important active input. A **code converter** changes binary to Gray or BCD to seven-segment (the digits on a calculator). A **parity generator** uses XOR gates.
+
+## Reading a map with don't cares, worked
+
+**Worked example.** F(A, B, C, D) = Σ(0, 1, 4, 5, 10, 11) with don't cares (14, 15).
+
+1. 0, 1, 4, 5 have A = 0 and C = 0: the term **A′C′**.
+2. 10, 11 with the X squares 14, 15 have A = 1 and C = 1: the term **AC**.
+3. F = A′C′ + AC = A XNOR C.
+
+Without the don't cares the second term would be AB′C, which needs one more letter.
+
+**Circuit from a formula:** three OR gates feeding one AND gate is a **product of sums**, (A + B)(C + D)(E + F). Three ANDs feeding an OR is a sum of products.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q99; [November 2017](../../previous-papers/november-2017-paper-2.md) Q6, Q10.
+
+## Demultiplexer, decoder and multiplexer in one line each
+
+| Circuit | Inputs | Outputs |
+|---|---|---|
+| Decoder | n | 2ⁿ |
+| Encoder | 2ⁿ | n |
+| Multiplexer | 2ⁿ data and n select | 1 |
+| Demultiplexer | 1 data and n select | 2ⁿ |
+
+A decoder with an **enable** input works as a demultiplexer: send the data to the enable.
+
+**ROM as logic:** a ROM with n address lines and m outputs can store any m functions of n inputs. **PLA:** AND and OR parts both programmable. **PAL:** only the AND part.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q93.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q6: Simplify a four-variable K-map.
+- Q10: Three OR gates feeding an AND gate.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q93: Match decoder, multiplexer and demultiplexer.
+- Q99: K-map: Σ(0, 1, 2, 8, 9, 12, 13), d(10, 11, 14, 15).
 
 ---
 

@@ -4,7 +4,7 @@
 
 *Family-tree shaped data: binary, search, AVL, B, B+, heaps, tries, forests*
 
-**In this lesson:** the basics; Tree words and counts; Rebuilding a tree, worked; Forest and general trees; Threaded binary tree; Binary search tree: insert and delete; AVL rotations, worked; B tree, B+ tree and B\* tree; Heaps, worked.
+**In this lesson:** the basics; Tree words and counts; Rebuilding a tree, worked; Forest and general trees; Threaded binary tree; Binary search tree: insert and delete; AVL rotations, worked; B tree, B+ tree and B\* tree; Heaps, worked; Counting nodes and leaves; Red-black trees and other balanced trees; B+ tree by insertion, worked.
 
 ## The basics
 
@@ -122,6 +122,74 @@ Build a max-heap from 4, 10, 3, 5, 1. Children of place i are 2i and 2i + 1.
 Result: **10, 5, 3, 4, 1**.
 
 **Insert:** add at the end and move up. **Remove the top:** put the last item on top and move down. Building by moving down takes O(n); by inserting one at a time O(n log n).
+
+## Counting nodes and leaves
+
+- **Strictly (full) binary tree** with L leaves: 2L − 1 nodes. = 12 leaves: 23 nodes.
+- **Full m-ary tree** with i inner nodes: mi + 1 nodes and (m − 1)i + 1 leaves. = m = 3, i = 5: 16 nodes, 11 leaves.
+- **Heap stored from place 1:** parent of i is ⌊i/2⌋. **From place 0:** ⌊(i − 1)/2⌋.
+
+**Worked example.** Height of a BST from 8, 3, 10, 1, 6, 14, 4: 8 → 3 → 6 → 4 gives height **3** (counting edges).
+
+**A BST from its postorder alone:** sort it to get the inorder. The two together fix the tree. So the inorder of any BST is simply the sorted list.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q22, Q26, Q29; [November 2017](../../previous-papers/november-2017-paper-2.md) Q21, Q22, Q25; [December 2016](../../previous-papers/december-2016-paper-2.md) Q23.
+
+## Red-black trees and other balanced trees
+
+A **red-black tree** is a BST with colours:
+
+1. Every node is red or black; the root is black.
+2. Empty leaves count as black.
+3. A red node has black children (no two reds in a row).
+4. Every path from a node down to a leaf has the same number of black nodes.
+
+So the longest path is at most twice the shortest, and height ≤ 2 log₂(n + 1). Search, insert and delete take O(log n). It is less strictly balanced than AVL, so it needs fewer rotations when changing; AVL is quicker for searching.
+
+**Splay tree:** moves the last used item to the root; O(log n) on average over many steps. **2-3 tree:** a B tree of order 3. **Treap:** BST with random priorities.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q33.
+
+## B+ tree by insertion, worked
+
+Order: at most 3 pointers, so at most 2 keys in a node. Insert 10, 20, 30, 40.
+
+1. [10 20].
+2. Insert 30: split into [10] and [20 30]; copy 20 up.
+3. Insert 40: [20 30 40] is too full: [20] and [30 40]; copy 30 up. Root [20 30], leaves [10] [20] [30 40].
+
+In a B+ tree a leaf split **copies** the key up. In a B tree the key **moves** up.
+
+**Worked example.** Leaf order: block 512 bytes, key 9, data pointer 7, next-leaf pointer 6. 16p + 6 ≤ 512, so p = **31**.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q12; [December 2016](../../previous-papers/december-2016-paper-2.md) Q20.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q20: Order of a B+ tree leaf: 1 KB block, 7-byte pointer, 14-byte key.
+- Q23: Which tree is a valid max-heap?
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q12: B+ tree with 3 pointers after eight insertions.
+- Q33: Operations on a red-black tree.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q21: Parent index in a heap stored from 1.
+- Q22: Height of a BST from 10, 1, 3, 5, 15, 12, 16.
+- Q25: In-order of a BST from its postorder.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q22: Build a max-heap from ten given numbers. Depth, and the root's right child?
+- Q26: Strictly binary tree with 19 leaves. Nodes?
+- Q29: 5-ary tree with 8 internal nodes. Leaves?
 
 ---
 

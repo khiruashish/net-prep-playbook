@@ -4,7 +4,7 @@
 
 *Patterns a simple machine can check: DFA, NFA, regular expressions, pumping lemma, minimisation*
 
-**In this lesson:** the basics; DFA, formally and by example; NFA to DFA, worked; Minimising a DFA, worked; Regular expressions; Regular grammars; Pumping lemma, worked; Lexical analysis as an application.
+**In this lesson:** the basics; DFA, formally and by example; NFA to DFA, worked; Minimising a DFA, worked; Regular expressions; Regular grammars; Pumping lemma, worked; Lexical analysis as an application; Reading regular expressions from UNIX tools; When are two machines equivalent?.
 
 ## The basics
 
@@ -118,6 +118,61 @@ Rules have at most one variable, at one end. **Right linear:** S → aS ∣ b. *
 ## Lexical analysis as an application
 
 The scanner is a DFA. Identifier: letter(letter + digit)\*. It takes the **longest match**: >= is one token, not two. If two rules match the same length, the first rule wins, so keywords are listed before identifiers.
+
+## Reading regular expressions from UNIX tools
+
+| Sign | Means | Example |
+|---|---|---|
+| \* | Zero or more | ab\* : a, ab, abb |
+| + | One or more | ab+ : ab, abb |
+| ? | Zero or one | ab? : a, ab |
+| [3-5] | One of 3, 4, 5 | |
+| [^a] | Anything but a | |
+| . | Any one character | |
+
+**Worked example.** p+[3-5]\*[xyz] matches px, pp34y, p5z; not 34x (no p) and not p3 (no x, y or z).
+
+**Careful:** in theory books, + between items means **or**.
+
+**With ∅ and ε:** ∅\* = {ε}. ε\* = {ε}. L∅ = ∅. So ∅\* ∪ 1\* = **1\***, because 1\* already contains ε.
+
+**Odd binary numbers** end in 1: (0+1)\*1.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q31; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q20; [November 2017](../../previous-papers/november-2017-paper-2.md) Q33.
+
+## When are two machines equivalent?
+
+Two finite machines are **equivalent** if they accept exactly the same strings (for machines with output: the same output for every input). The number of states need not match. **Test:** minimise both; they must be equal except for names.
+
+**Regular languages** are closed under union, intersection, complement and difference. **They need not be closed under infinite union:** {ab} ∪ {aabb} ∪ {aaabbb} ∪ … is not regular.
+
+**Worked example.** aⁿbⁿ with n ≤ 100 is finite, so it is regular.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q31, Q32; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q19, Q21.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q31: Strings matching `p+[3-5]*[xyz]`.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q19: Which are not regular?
+- Q20: `φ* ∪ {1}*φ*`
+- Q21: Closure under union, complement and intersection.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q33: Which expression gives only odd binary numbers?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q31: When are two finite state machines equivalent?
+- Q32: Four-state machine; what does it accept?
 
 ---
 

@@ -4,7 +4,7 @@
 
 *The steps of building software: waterfall, prototype, spiral, evolutionary, agile, web engineering*
 
-**In this lesson:** the basics; The generic process and umbrella activities; Prescriptive models compared; Component-based, aspect-oriented and formal methods; Agile values and principles; Agile methods compared; Project management: the four Ps; Web engineering.
+**In this lesson:** the basics; The generic process and umbrella activities; Prescriptive models compared; Component-based, aspect-oriented and formal methods; Agile values and principles; Agile methods compared; Project management: the four Ps; Web engineering; Cleanroom, spiral anchor points and why software declines; ERP and e-commerce models.
 
 ## The basics
 
@@ -99,6 +99,56 @@ flowchart LR
 ## Web engineering
 
 Web apps are **network-intensive**, serve unknown users, change all the time and must be safe and quick. Steps: formulate the goal, plan, analyse (content, interaction, function, configuration), design (interface, look, content, navigation, architecture), build, test. Test on many browsers, screens and load levels.
+
+## Cleanroom, spiral anchor points and why software declines
+
+**Cleanroom:** formal specification, incremental work, **static** checking by proof, and statistical testing. There is no unit testing by the author.
+
+**Spiral, anchor point milestones** (Boehm's WINWIN version): **LCO** life-cycle objectives, **LCA** life-cycle architecture, **IOC** initial operational capability.
+
+**Software does not wear out; it deteriorates** because of repeated changes, each of which may add faults.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q19; December 2024 Q6 (from an unofficial copy); [November 2017](../../previous-papers/november-2017-paper-2.md) Q41, Q43; [December 2016](../../previous-papers/december-2016-paper-2.md) Q41, Q44.
+
+## ERP and e-commerce models
+
+Older papers have a few questions on business systems.
+
+**ERP** (enterprise resource planning) joins finance, stock, staff, buying and sales in one system with shared data. It works across departments in real time but costs much to introduce.
+
+| Model | Between | Example |
+|---|---|---|
+| B2C | Business and customer | Online shop |
+| B2B | Businesses | Wholesale portal |
+| C2C | Customers | Second-hand site |
+| C2B | Customer offers, business buys | Freelancer sites |
+| G2C | Government and citizen | Tax portal |
+
+**Affiliate:** partners earn for links. **Viral:** people tell people. **Group purchase:** join to get a discount. **Barter:** exchange goods. **EDI:** standard electronic business documents. **SCM:** supply chain management. **CRM:** customer relationship management.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q46, Q50; [November 2017](../../previous-papers/november-2017-paper-2.md) Q47.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q41: What does software engineering cover?
+- Q44: When is prototyping useful?
+- Q46: Match e-commerce models.
+- Q50: Statements on ERP.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q41: Why does software deteriorate?
+- Q43: Which is *not* an agile idea?
+- Q47: Which statement on ERP is true?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q19: Which is not a cleanroom strategy?
 
 ---
 

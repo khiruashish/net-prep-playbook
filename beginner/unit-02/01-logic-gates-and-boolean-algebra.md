@@ -4,7 +4,7 @@
 
 *AND, OR, NOT, NAND, NOR, XOR, XNOR and their laws*
 
-**In this lesson:** the basics; Gates with more than two inputs; Building other gates from NAND; Integrated circuits and logic families.
+**In this lesson:** the basics; All the laws of Boolean algebra, one by one; Commutative, associative and distributive laws, explained; De Morgan's laws, proved and drawn; Absorption, idempotent and consensus, proved; Laws of XOR and XNOR; Gates with more than two inputs; Building other gates from NAND; Integrated circuits and logic families.
 
 ## The basics
 
@@ -154,6 +154,107 @@ XOR.
 
 </details>
 
+## All the laws of Boolean algebra, one by one
+
+Think of A and B as switches. "+" means OR and "·" means AND. Every law has two forms.
+
+| Law | OR form | AND form | In plain words |
+|---|---|---|---|
+| Commutative | A + B = B + A | A·B = B·A | Order does not matter |
+| Associative | (A + B) + C = A + (B + C) | (A·B)·C = A·(B·C) | Grouping does not matter |
+| Distributive | A + B·C = (A + B)·(A + C) | A·(B + C) = A·B + A·C | One can be shared over the other |
+| Identity | A + 0 = A | A·1 = A | 0 and 1 leave A unchanged |
+| Null (domination, annulment) | A + 1 = 1 | A·0 = 0 | 1 wins in OR, 0 wins in AND |
+| Idempotent | A + A = A | A·A = A | Repeating changes nothing |
+| Complement (inverse) | A + A′ = 1 | A·A′ = 0 | A or its opposite is always on |
+| Involution (double negation) | (A′)′ = A | | Two NOTs cancel |
+| Absorption | A + A·B = A | A·(A + B) = A | The larger one swallows the smaller |
+| Redundant literal | A + A′·B = A + B | A·(A′ + B) = A·B | The A′ is not needed |
+| De Morgan | (A + B)′ = A′·B′ | (A·B)′ = A′ + B′ | Break the bar, change the sign |
+| Consensus | A·B + A′·C + B·C = A·B + A′·C | (A + B)(A′ + C)(B + C) = (A + B)(A′ + C) | The third part is extra |
+| Combining (adjacency) | A·B + A·B′ = A | (A + B)(A + B′) = A | Used in every K-map group |
+
+**Duality:** change + to ·, · to +, 0 to 1 and 1 to 0, and one form becomes the other.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q93, Q99; [November 2017](../../previous-papers/november-2017-paper-2.md) Q6, Q10.
+
+## Commutative, associative and distributive laws, explained
+
+**Commutative:** two switches side by side (OR) or one after another (AND) work the same if you exchange them.
+
+**Associative:** a 3-input OR can be built from two 2-input ORs in any grouping.
+
+```mermaid
+flowchart LR
+  A1[A] --> G1[OR]
+  B1[B] --> G1
+  G1 --> G2[OR] --> Y1["(A + B) + C"]
+  C1[C] --> G2
+```
+
+**Distributive:** A·(B + C) = A·B + A·C looks like school algebra: "tea with (milk or sugar)" = "tea with milk, or tea with sugar". The left side needs 2 gates and the right side 3, so taking out a common letter saves a gate.
+
+The second form, A + B·C = (A + B)·(A + C), is **not** true for ordinary numbers. Prove it:
+
+1. (A + B)(A + C) = A·A + A·C + B·A + B·C
+2. A·A = A, so it is A + A·C + A·B + B·C
+3. Example: A·(1 + C + B) + B·C = A·1 + B·C = **A + B·C**
+
+**Not every gate is associative.** AND, OR, XOR and XNOR are associative. NAND and NOR are commutative but **not** associative.
+
+**Worked example.** A = 0, B = 0, C = 1. (A NAND B) NAND C = 1 NAND 1 = 0. A NAND (B NAND C) = 0 NAND 1 = 1. The answers differ.
+
+## De Morgan's laws, proved and drawn
+
+| A | B | A + B | (A + B)′ | A′·B′ | A·B | (A·B)′ | A′ + B′ |
+|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 1 | 1 | 0 | 1 | 1 |
+| 0 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 0 | 0 | 1 | 1 |
+| 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
+
+Columns 4 and 5 match, and so do columns 7 and 8. That is a full proof.
+
+**In gates:** NOR = AND with both inputs inverted. NAND = OR with both inputs inverted (a "bubbled OR").
+
+**For many letters:** (A + B + C)′ = A′B′C′ and (ABC)′ = A′ + B′ + C′.
+
+**Worked example.** Find the complement of F = A·B′ + C. Break the main bar first: (A·B′)′ · C′. Then (A·B′)′ = A′ + B. So F′ = **(A′ + B)·C′**.
+
+**Worked example.** (A′ + B)′ = A·B′. **Wrong answer to avoid:** A + B′, where the sign was not changed.
+
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q8 (the logic form); June 2025 Q4 (from an unofficial copy).
+
+## Absorption, idempotent and consensus, proved
+
+- **Idempotent:** A + A = (A + A)·1 = (A + A)(A + A′) = A + A·A′ = A + 0 = A.
+- **Absorption:** A + A·B = A·1 + A·B = A·(1 + B) = A·1 = A.
+- **Redundant literal:** A + A′·B = (A + A′)(A + B) = 1·(A + B) = A + B.
+- **Consensus:** B·C = B·C·(A + A′) = A·B·C + A′·B·C. The first is inside A·B and the second is inside A′·C, so B·C adds nothing.
+
+**Worked example.** Simplify F = A·B + A·(B + C) + B·(B + C).
+
+1. Distribute: A·B + A·B + A·C + B·B + B·C
+2. Idempotent: A·B + A·C + B + B·C
+3. Absorption: B swallows A·B and B·C
+4. F = **B + A·C**
+
+## Laws of XOR and XNOR
+
+| Rule | Result |
+|---|---|
+| A ⊕ 0 | A |
+| A ⊕ 1 | A′ |
+| A ⊕ A | 0 |
+| A ⊕ A′ | 1 |
+| A ⊕ B | A·B′ + A′·B |
+| A ⊙ B | A·B + A′·B′ = (A ⊕ B)′ |
+| A′ ⊕ B | (A ⊕ B)′ |
+
+XOR is commutative and associative. If A ⊕ B = C, then A ⊕ C = B: this is why the same key can encrypt and decrypt.
+
+AND distributes over XOR: A·(B ⊕ C) = A·B ⊕ A·C. OR does not.
+
 ## Gates with more than two inputs
 
 AND, OR, NAND and NOR extend easily: a 3-input AND gives 1 only when all three are 1. A 3-input **XOR** gives 1 when the number of 1s is **odd**. This is why XOR is used for parity checks.
@@ -185,6 +286,15 @@ An **integrated circuit (IC)** is a small chip holding many gates. Chips are gro
 - **Noise margin:** how much disturbance is allowed before 0 and 1 are confused.
 
 **Positive logic** treats the high voltage as 1. **Negative logic** treats the low voltage as 1. A positive AND gate is a negative OR gate.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q7: Why is ECL fast?
 
 ---
 

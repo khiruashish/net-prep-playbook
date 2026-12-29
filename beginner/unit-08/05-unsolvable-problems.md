@@ -91,6 +91,15 @@ One solution is easy to check, but no method can always tell whether a solution 
 
 P ⊆ NP ⊆ PSPACE ⊆ EXPTIME, and P ≠ EXPTIME is proved. **Savitch:** non-determinism saves little memory, so NPSPACE = PSPACE.
 
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q40: Equality of Turing machines, and halting.
+
 ---
 
 [Previous: Turing machines](../unit-08/04-turing-machines.md) · [Next: Lexical and syntax analysis](../unit-08/06-lexical-and-syntax-analysis.md)

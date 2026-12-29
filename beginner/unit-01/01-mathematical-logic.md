@@ -4,7 +4,7 @@
 
 *Rules for deciding if a statement is true: propositions, quantifiers (“for all”, “there exists”), normal forms, inference*
 
-**In this lesson:** the basics; Truth tables step by step; Propositional equivalences; Normal forms: CNF, DNF, PCNF and PDNF; Predicates and nested quantifiers; Rules of inference.
+**In this lesson:** the basics; Truth tables step by step; Propositional equivalences; Normal forms: CNF, DNF, PCNF and PDNF; Predicates and nested quantifiers; Rules of inference; Every law of logic, with names; Axiom, conjecture, theorem and similar words; Constructive dilemma and quantifier rules.
 
 ## The basics
 
@@ -111,6 +111,90 @@ These are safe steps from known facts to a new one.
 **Two false friends.** From p → q and q, you cannot get p (**affirming the conclusion**). From p → q and ¬p, you cannot get ¬q (**denying the hypothesis**). The road can be wet without rain.
 
 **Worked example.** "If I study, I pass. If I pass, I celebrate. I did not celebrate." From the first two: study → celebrate. With "not celebrate", modus tollens gives: I did not study.
+
+## Every law of logic, with names
+
+| Law | ∧ form | ∨ form |
+|---|---|---|
+| Commutative | p ∧ q ≡ q ∧ p | p ∨ q ≡ q ∨ p |
+| Associative | (p ∧ q) ∧ r ≡ p ∧ (q ∧ r) | (p ∨ q) ∨ r ≡ p ∨ (q ∨ r) |
+| Distributive | p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r) | p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r) |
+| Identity | p ∧ T ≡ p | p ∨ F ≡ p |
+| Domination | p ∧ F ≡ F | p ∨ T ≡ T |
+| Idempotent | p ∧ p ≡ p | p ∨ p ≡ p |
+| Negation | p ∧ ¬p ≡ F | p ∨ ¬p ≡ T |
+| Absorption | p ∧ (p ∨ q) ≡ p | p ∨ (p ∧ q) ≡ p |
+| De Morgan | ¬(p ∧ q) ≡ ¬p ∨ ¬q | ¬(p ∨ q) ≡ ¬p ∧ ¬q |
+
+**For arrows:**
+
+- **Exportation:** (p ∧ q) → r ≡ p → (q → r)
+- **Biconditional:** p ↔ q ≡ (p → q) ∧ (q → p) ≡ (p ∧ q) ∨ (¬p ∧ ¬q)
+- **Its negation:** ¬(p ↔ q) ≡ p ↔ ¬q ≡ p ⊕ q
+- → is **not** commutative and **not** associative.
+
+**Worked example.** Simplify (r ∨ q) ∧ (p ∨ ¬q). Distribute: (r ∧ p) ∨ (r ∧ ¬q) ∨ (q ∧ p) ∨ (q ∧ ¬q). The last is F and the first is extra (consensus). Result: **(p ∧ q) ∨ (r ∧ ¬q)**.
+
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q8; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q60.
+
+## Axiom, conjecture, theorem and similar words
+
+| Word | Meaning |
+|---|---|
+| Axiom | Accepted as true without proof |
+| Theorem | Proved from axioms and earlier results |
+| Lemma | A small helper theorem |
+| Corollary | Follows at once from a theorem |
+| Conjecture | Believed but not yet proved |
+| Contradiction (absurd) | Can never be true |
+| Contingency | True in some rows, false in others |
+| Ambiguous | Has more than one meaning |
+| Satisfiable | True in at least one row |
+| Valid | True in every row |
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q2.
+
+## Constructive dilemma and quantifier rules
+
+**Constructive dilemma:** from (p → q) ∧ (r → s) and p ∨ r, get q ∨ s. **Destructive dilemma:** from the same rules and ¬q ∨ ¬s, get ¬p ∨ ¬r.
+
+| Rule | From | Get |
+|---|---|---|
+| Universal instantiation | ∀x P(x) | P(c) for any c |
+| Universal generalisation | P(c) for an arbitrary c | ∀x P(x) |
+| Existential instantiation | ∃x P(x) | P(k), where k is a **new** name |
+| Existential generalisation | P(c) for some c | ∃x P(x) |
+
+The new name matters: "someone is as tall as Everest" does not let you say it is Ravi. **Uniqueness:** ∃!x P(x) means exactly one.
+
+**Negation:** ¬∃x P(x) ≡ ∀x ¬P(x), and ¬∀x P(x) ≡ ∃x ¬P(x).
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q6; [July 2018](../../previous-papers/july-2018-paper-2.md) Q79, Q85; [November 2017](../../previous-papers/november-2017-paper-2.md) Q9.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q2: Match absurd, ambiguous, axiom, conjecture.
+- Q6: (P→Q) ∧ (R→S), P ∨ R.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q55: Modus ponens and modus tollens.
+- Q60: Equivalent of (R ∨ Q) ∧ (P ∨ ¬Q).
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q8: Equivalent of ¬(P ↔ Q).
+- Q9: Negation of ∃x H(x).
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q79: Existential instantiation of ∃x AsHighAs(x, Everest).
+- Q85: Equivalent of ¬∃x Q(x).
 
 ---
 

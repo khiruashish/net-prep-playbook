@@ -4,7 +4,7 @@
 
 *Short word codes for machine instructions, and control signals stored as small programs*
 
-**In this lesson:** the basics; A complete assembly program with a loop; How a two-pass assembler works; Subroutines; Input-output programming; Control memory and address sequencing; Horizontal and vertical microinstructions, worked.
+**In this lesson:** the basics; A complete assembly program with a loop; How a two-pass assembler works; Subroutines; Input-output programming; Control memory and address sequencing; Horizontal and vertical microinstructions, worked; The 8085 microprocessor in brief; Shift, rotate and carry, worked; Blocks of a microprogrammed control unit.
 
 ## The basics
 
@@ -96,6 +96,89 @@ The **control memory** holds microinstructions. The **control address register**
 **Worked example.** A machine has 3 groups of signals with 10, 20 and 30 signals, and at most one from each group is active. **Horizontal:** 60 bits. **Vertical:** each group is encoded with room for "none": 4 + 5 + 5 = 14 bits, because 11 ≤ 16, 21 ≤ 32 and 31 ≤ 32.
 
 Horizontal is wide but quick. Vertical is narrow but needs decoders.
+
+## The 8085 microprocessor in brief
+
+Older papers use the **8085**, an 8-bit processor. (The 5 means that it needs only a +5 V supply.)
+
+- **Data bus** 8 bits, **address bus** 16 bits, so 64 KB of memory.
+- **Registers:** A (accumulator), B, C, D, E, H, L (8 bits each), and SP and PC (16 bits). B-C, D-E and H-L work as pairs.
+- **Flags:** sign, zero, auxiliary carry, parity, carry.
+
+| Instruction | Does |
+|---|---|
+| MVI B, 30H | B = 30H |
+| LXI H, 2000H | HL pair = 2000H |
+| LDA 2050H | A = memory at 2050H |
+| STA 2051H | Memory at 2051H = A |
+| MOV A, M | A = memory at the address in HL |
+| ADD B | A = A + B |
+| INR C, DCR C | C + 1, C − 1 |
+| INX H | HL + 1 |
+| JNZ label | Jump if the result was not zero |
+| CMP B | Compare A with B; only the flags change |
+
+```text
+LDA 2050H     / A = 25H, say
+MVI B, 30H
+ADD B         / A = 55H
+STA 2051H
+HLT
+```
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q100; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q5, Q6.
+
+## Shift, rotate and carry, worked
+
+**SHL / SHR:** shift; the bit that falls off goes to the carry flag. **ROL / ROR:** rotate; it comes back at the other end. **RCL / RCR:** rotate through the carry flag, so 9 bits go round. **ADC:** add with the carry. **STC** sets the carry.
+
+**Worked example.** AL = 1010 0110, carry = 1.
+
+| Do | AL | Carry |
+|---|---|---|
+| ROL 1 | 0100 1101 | 1 |
+| RCL 1 (from the start) | 0100 1101 | 1 |
+| SHR 1 (from the start) | 0101 0011 | 0 |
+
+Here ROL and RCL agree only because the old carry (1) equals the first bit (1).
+
+**XOR AX, AX** makes AX zero. **A loop that begins at 0 and subtracts 1:** 0 − 1 = FFFFH, not −1 on paper. After 10 rounds AX = FFF6H.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q32; [November 2017](../../previous-papers/november-2017-paper-2.md) Q31, Q32.
+
+## Blocks of a microprogrammed control unit
+
+```mermaid
+flowchart LR
+  I[External input, status] --> S[Sequencer: next address] --> C[Control address register] --> M[Control memory] --> D[Control data register] --> W[Control word]
+  D --> S
+```
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q3.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q32: Assembly: xor, shift by 3, add 90H, adc.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q3: Blocks B and C of a microprogrammed control unit.
+- Q5: What does the 5 in 8085 mean?
+- Q6: 8085: load a register pair with immediate data.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q31: Loop that decrements ax ten times from 0.
+- Q32: stc, rcl 3, rol 4, shr 2, mul 2 on 11010110.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q100: 8085: LDA, MVI B 30H, ADD B, STA.
 
 ---
 

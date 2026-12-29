@@ -4,7 +4,7 @@
 
 *Splitting tables to avoid repeated facts: functional dependency, 1NF to 5NF, BCNF*
 
-**In this lesson:** the basics; Why bad tables hurt: anomalies; Rules for functional dependencies; Finding candidate keys, worked; Minimal (canonical) cover, worked; Testing the normal form, worked; Lossless join and dependency preservation; Fourth and fifth normal forms.
+**In this lesson:** the basics; Why bad tables hurt: anomalies; Rules for functional dependencies; Finding candidate keys, worked; Minimal (canonical) cover, worked; Testing the normal form, worked; Lossless join and dependency preservation; Fourth and fifth normal forms; Lossless or not? Three quick cases.
 
 ## The basics
 
@@ -98,6 +98,46 @@ A person has several hobbies and several languages, and they are not connected. 
 **Worked example.** 3 hobbies and 2 languages need 6 rows in one table, but 3 + 2 = 5 rows in two tables. With 10 and 10 it is 100 against 20.
 
 **5NF** splits tables that can be rebuilt only by joining three or more parts.
+
+## Lossless or not? Three quick cases
+
+| Split | Shared | Lossless? | Dependencies kept? |
+|---|---|---|---|
+| R(A,B,C), A→B: (A,B), (A,C) | A, key of (A,B) | Yes | Yes |
+| R(A,B,C), A→B, B→C: (A,B), (A,C) | A | Yes | No, B→C is lost |
+| R(A,B,C,D), A→B, C→D: (A,B), (C,D) | None | No | Yes |
+
+If the parts share nothing, joining gives every pair, so the original is lost.
+
+**Worked example.** R(a, b, c, d) with a → c and b → d. The key is **ab**. c depends on only a, a part of the key, so R is only in **1NF**.
+
+**Good ER designs usually give 3NF tables.** Only 1NF is truly guaranteed.
+
+**Prime attribute:** part of some candidate key. **BCNF** may lose a dependency; 3NF never needs to.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q19; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q10; [July 2018](../../previous-papers/july-2018-paper-2.md) Q64, Q66; [November 2017](../../previous-papers/november-2017-paper-2.md) Q19; June 2025 Q14, Q15, Q16 (from an unofficial copy).
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q19: R(MNPQ), M→N, P→Q, split into MN and PQ.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q10: R(A, B, C, D), A→C, B→D.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q19: What prevents modification anomalies?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q64: Which normal form do relations from an E-R model have?
+- Q66: R(a, b, c, d) with a → c and b → d.
 
 ---
 

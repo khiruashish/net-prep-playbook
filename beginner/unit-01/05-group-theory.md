@@ -4,7 +4,7 @@
 
 *Sets with one operation that follow fixed rules: groups, subgroups, cosets, homomorphism, rings, fields*
 
-**In this lesson:** the basics; From semigroup to group; Reading a Cayley table; Subgroups, cosets and Lagrange's theorem; Homomorphism, isomorphism and automorphism; Normal subgroups, quotients and products; Rings, integral domains and fields.
+**In this lesson:** the basics; From semigroup to group; Reading a Cayley table; Subgroups, cosets and Lagrange's theorem; Homomorphism, isomorphism and automorphism; Normal subgroups, quotients and products; Rings, integral domains and fields; Inverses, identity and orders.
 
 ## The basics
 
@@ -98,6 +98,20 @@ A **direct product** G × H uses pairs and works on each part separately. Its si
 **Worked example.** In ℤ₇, the inverse of 3 is 5, because 3 × 5 = 15 = 1 (mod 7).
 
 Finite fields have pⁿ elements, with p prime. They are used in codes and in encryption such as AES.
+
+## Inverses, identity and orders
+
+- The identity is unique, and each item has exactly one inverse.
+- **Inverse of a product:** (ab)⁻¹ = b⁻¹a⁻¹. The order turns round, like taking off shoes before socks.
+- **Cancellation:** ab = ac gives b = c.
+- a and a⁻¹ have the same order. The order of a divides the size of the group.
+- If a² = e for every a, the group is abelian.
+
+**Worked example.** Operation a ∗ b = a + b − 3 on integers. Identity: a + e − 3 = a, so e = 3. Inverse of a: a + x − 3 = 3, so x = 6 − a.
+
+**Permutation group Sₙ** has n! members; it is not abelian for n ≥ 3. A **cycle** (1 2 3) sends 1 → 2 → 3 → 1. A permutation is **even** or **odd** by its number of swaps; a cycle of length k needs k − 1.
+
+**Asked in:** December 2024 Q2 (from an unofficial copy); June 2025 Q6 (from an unofficial copy).
 
 ---
 

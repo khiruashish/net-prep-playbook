@@ -4,7 +4,7 @@
 
 *Tracking every change: versions, change control, audits, maintenance*
 
-**In this lesson:** the basics; Change control, step by step; Version control in practice; Software reuse; Maintenance and Lehman's laws; Re-engineering and reverse engineering.
+**In this lesson:** the basics; Change control, step by step; Version control in practice; Software reuse; Maintenance and Lehman's laws; Re-engineering and reverse engineering; Version, release and variant.
 
 ## The basics
 
@@ -85,6 +85,39 @@ Of all maintenance work, perfective is usually said to be about half, and correc
 **Steps:** list the systems, rebuild the documents, reverse engineer, restructure the code, restructure the data, forward engineer.
 
 Choose it when the software still matters to the business but is hard to change.
+
+## Version, release and variant
+
+| Word | Meaning |
+|---|---|
+| Version | Differs from others in some way |
+| Release | A version given to customers |
+| Variant | Same work on another platform or setting |
+
+**Source code management** gives history, branches, merging and copies (forks). It does not give syntax highlighting; the editor does that.
+
+**Refactoring** changes the structure, not the behaviour. It improves design and helps to find bugs. **Re-engineering** makes an old system easier to maintain.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q45; [July 2018](../../previous-papers/july-2018-paper-2.md) Q13, Q18, Q20; [November 2017](../../previous-papers/november-2017-paper-2.md) Q42.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q45: Version, release, variant.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q42: What is software re-engineering?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q13: What does source code management *not* usually provide?
+- Q18: Why re-engineer software?
+- Q20: Two statements on refactoring.
 
 ---
 

@@ -4,7 +4,7 @@
 
 *Several workers inside one process*
 
-**In this lesson:** the basics; Process and thread compared; Multicore programming; Multithreading models; Thread libraries; Implicit threading; Threading issues.
+**In this lesson:** the basics; Process and thread compared; Multicore programming; Multithreading models; Thread libraries; Implicit threading; Threading issues; User threads, kernel threads and Pthreads.
 
 ## The basics
 
@@ -88,6 +88,29 @@ Writing threads by hand is hard, so tools do it.
 - **Cancellation:** stop at once (**asynchronous**) or at a safe point (**deferred**).
 - **Signals:** which thread receives it?
 - **Thread-local storage:** private data for each thread.
+
+## User threads, kernel threads and Pthreads
+
+**Weak point of user-level threads:** the kernel sees one process, so one blocking call stops all, and they cannot use several cores.
+
+**Pthreads** is a **specification** (POSIX standard) of thread behaviour, not one fixed implementation. UNIX and Linux systems provide it; Windows has its own thread API.
+
+```c
+pthread_t t;
+pthread_create(&t, NULL, work, NULL);   // start work() in a new thread
+pthread_join(t, NULL);                  // wait for it
+```
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q53; June 2025 Q19 (from an unofficial copy).
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q53: Disadvantage of user-level threads.
 
 ---
 

@@ -4,7 +4,7 @@
 
 *Kinds of data, and how a program chooses and repeats: abstraction, inheritance, subprograms*
 
-**In this lesson:** the basics; Data objects, variables and constants; Scalar types and how they are stored; Composite types; Type equivalence, conversion and coercion; Scope: static and dynamic, worked; Parameter passing, worked.
+**In this lesson:** the basics; Data objects, variables and constants; Scalar types and how they are stored; Composite types; Type equivalence, conversion and coercion; Scope: static and dynamic, worked; Parameter passing, worked; Strong, weak, static and dynamic typing.
 
 ## The basics
 
@@ -96,6 +96,30 @@ swap(i, A[i])
 - **By value:** nothing changes outside.
 - **By reference:** i = 2 and A[1] = 1.
 - **By name:** t = i = 1; i = A[1] = 2; then A[i] is now A[2], so A[2] = 1. The final values are i = 2, A[1] = 2, A[2] = 1. The swap fails, because A[i] is worked out again each time.
+
+## Strong, weak, static and dynamic typing
+
+Two separate questions: **when** are types checked, and **how strict** are they?
+
+| | Static (before running) | Dynamic (while running) |
+|---|---|---|
+| **Strong** (few silent changes) | Java, Haskell | Python |
+| **Weak** (many silent changes) | C | JavaScript |
+
+**Worked example.** In JavaScript "5" \* 2 gives 10. In Python "5" + 2 is an error.
+
+**Duck typing:** if it has the needed action, use it; do not ask for its class.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q7.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q7: C as weak and static; Java as strong and static.
 
 ---
 

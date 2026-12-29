@@ -4,7 +4,7 @@
 
 *How time grows with input: big O, omega, theta, recurrences, master theorem*
 
-**In this lesson:** the basics; Time and space complexity; Reading loops, a small table; Little-o and little-omega; Solving recurrences three ways; Amortised analysis.
+**In this lesson:** the basics; Time and space complexity; Reading loops, a small table; Little-o and little-omega; Solving recurrences three ways; Amortised analysis; When the master theorem has a log below.
 
 ## The basics
 
@@ -104,6 +104,35 @@ Time O(n²), extra space O(1). Recursion uses stack space: a depth of n means O(
 ## Amortised analysis
 
 A list doubles its space when full. Most insertions cost 1, but some cost n for copying. For n insertions the copying costs 1 + 2 + 4 + … &lt; 2n, so the total is below 3n and the **average is O(1)**. Methods: **aggregate**, **accounting** (save a little each time) and **potential**.
+
+## When the master theorem has a log below
+
+T(n) = 2T(n/2) + n/log n. Each level costs n/log(n/2ⁱ). The sum over the levels is n × (1 + 1/2 + 1/3 + …) = **Θ(n log log n)**.
+
+**Extended rule** for T(n) = aT(n/b) + n^(log_b a) × (log n)^k:
+
+| k | Answer |
+|---|---|
+| k > −1 | n^(log_b a) (log n)^(k + 1) |
+| k = −1 | n^(log_b a) log log n |
+| k &lt; −1 | n^(log_b a) |
+
+**Worked example.** T(m) = T(3m/4) + 1: a = 1, so m⁰ = 1, k = 0: **Θ(log m)**.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q31; [July 2018](../../previous-papers/july-2018-paper-2.md) Q21.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q31: T(n) = 2T(n/2) + n/lg n
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q21: T(m) = T(3m/4) + 1
 
 ---
 

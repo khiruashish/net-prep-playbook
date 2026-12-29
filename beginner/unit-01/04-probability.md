@@ -4,7 +4,7 @@
 
 *How likely something is, and Bayes’ theorem for updating a guess after new facts*
 
-**In this lesson:** the basics; Sample space and events; Mutually exclusive and independent are different; Conditional probability with a picture; Bayes' theorem with a tree; Random variables and common distributions.
+**In this lesson:** the basics; Sample space and events; Mutually exclusive and independent are different; Conditional probability with a picture; Bayes' theorem with a tree; Random variables and common distributions; Waiting lines: Poisson arrivals and Little's law; A probability from a formula.
 
 ## The basics
 
@@ -76,6 +76,40 @@ A **random variable** is a number that depends on chance.
 - **Normal:** the bell curve. About 68% lies within one standard deviation and 95% within two.
 
 **Worked example.** 5 fair coins, exactly 2 heads: C(5,2)/2⁵ = 10/32 = 0.3125.
+
+## Waiting lines: Poisson arrivals and Little's law
+
+If events come at an average rate, the chance of exactly k in a period with mean λ is e^(−λ) λᵏ/k!. The chance of **none** is e^(−λ).
+
+**Worked example.** 30 customers an hour on average. In 40 minutes the mean is 20. P(none) = e^(−20).
+
+**Little's law:** average number in the system L = arrival rate λ × average time W.
+
+**Worked example.** 10 customers arrive a minute and 40 are inside on average: each stays 40/10 = **4 minutes**.
+
+In a simple one-server queue (M/M/1) with arrival rate λ and service rate μ: use ρ = λ/μ, average number in the system = ρ/(1 − ρ), average time = 1/(μ − λ).
+
+**Worked example.** λ = 8, μ = 10 an hour: ρ = 0.8, 4 customers on average, 0.5 hour each.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q53; June 2025 Q20 (from an unofficial copy).
+
+## A probability from a formula
+
+If p(i) is given by a rule, add p over the values you want. First check that all of them add up to 1.
+
+**Worked example.** p(i) = (5 − i)/15 for i = 0 to 4: 5/15, 4/15, 3/15, 2/15, 1/15, total 1. P(even) = p(0) + p(2) + p(4) = 9/15 = **0.6**.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q84.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q53: Poisson arrivals, 30 an hour. Probability of none in 40 minutes.
+- Q84: p(i) = (33 − i)/561 for i = 0 to 32. Probability of an even number.
 
 ---
 

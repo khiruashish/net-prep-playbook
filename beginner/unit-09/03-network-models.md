@@ -4,7 +4,7 @@
 
 *Layers that share the job: OSI’s 7 layers and TCP/IP*
 
-**In this lesson:** the basics; Protocols, interfaces and services; What each OSI layer does; OSI and TCP/IP compared; Four kinds of addresses; Switching techniques, worked; Connecting devices by layer.
+**In this lesson:** the basics; Protocols, interfaces and services; What each OSI layer does; OSI and TCP/IP compared; Four kinds of addresses; Switching techniques, worked; Connecting devices by layer; Header overhead and which layer does what.
 
 ## The basics
 
@@ -98,6 +98,47 @@ On the way, the **MAC address changes at every hop**, but the source and destina
 | Bridge, switch | 2 | MAC address |
 | Router, layer-3 switch | 3 | IP address |
 | Gateway | Up to 7 | Changes between protocols |
+
+## Header overhead and which layer does what
+
+**Worked example.** Send a 60-byte message through 3 layers, each adding a 20-byte header: 120 bytes in all. Overhead 50%.
+
+**Worked example.** A 100-byte message cut into 20 packets with 4-byte headers: 100 + 80 = 180 bytes.
+
+| Job | Layer |
+|---|---|
+| Process to process (end to end) | Transport |
+| Host to host, routing | Network |
+| Hop to hop, frames | Data link |
+| Dialogue control | Session |
+| Encryption, compression | Presentation |
+
+A packet for another network goes to the **default gateway** (a router). A **virtual circuit** keeps the order; a datagram network does not.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q26, Q28; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q28; [November 2017](../../previous-papers/november-2017-paper-2.md) Q26, Q29; [July 2018](../../previous-papers/july-2018-paper-2.md) Q46; December 2024 Q19 (from an unofficial copy).
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q26: Match layers and protocols.
+- Q28: Where does a packet for another network go?
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q28: 48-byte message in 24 packets with 3-byte headers.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q26: Which device forwards by MAC address?
+- Q29: Which is the end-to-end layer?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q46: Circuit, packet and message switching.
 
 ---
 

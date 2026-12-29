@@ -4,7 +4,7 @@
 
 *Who uses the processor next: FCFS, SJF, priority, round robin, multilevel queues*
 
-**In this lesson:** the basics; Scheduling criteria; Jobs with different arrival times, worked; Guessing the next burst; Priority scheduling, worked; Thread and multiprocessor scheduling; Real-time scheduling.
+**In this lesson:** the basics; Scheduling criteria; Jobs with different arrival times, worked; Guessing the next burst; Priority scheduling, worked; Thread and multiprocessor scheduling; Real-time scheduling; Fair-share scheduling and starvation.
 
 ## The basics
 
@@ -88,6 +88,35 @@ Jobs repeat with a period and must finish in time.
 **Worked example.** Jobs (time 20, period 50) and (35, 100): use = 0.4 + 0.35 = 0.75, which is below 0.83. Rate monotonic works.
 
 **Worked example.** Jobs (25, 50) and (35, 80): use = 0.5 + 0.4375 = 0.94. Above 0.83, so rate monotonic is not guaranteed (here it fails), but EDF works.
+
+## Fair-share scheduling and starvation
+
+**Fair share:** the CPU is divided among **groups** first, then among the group's processes. If user A runs 9 programs and user B runs 1, plain round robin gives A 90%. Fair share gives each 50%.
+
+**Can starve:** SJF, SRTF, priority without ageing, multilevel queues. **Cannot starve:** FCFS, round robin.
+
+**Lottery scheduling:** give tickets and draw one; more tickets, more CPU.
+
+**Worked example.** SRTF: A (arrives 0, burst 5), B (1, 2), C (3, 1). A 0–1, B 1–3, C 3–4, A 4–8. Waits: A 3, B 0, C 0. Average 1.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q52; [December 2016](../../previous-papers/december-2016-paper-2.md) Q39; [July 2018](../../previous-papers/july-2018-paper-2.md) Q59; June 2025 Q18 (from an unofficial copy).
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q39: Which scheduling can cause starvation?
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q52: What does fair-share scheduling use?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q59: Preemptive SJF for three processes.
 
 ---
 

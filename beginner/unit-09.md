@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/09-data-communication-networks.md)
 
-This unit has 8 lessons and 63 detailed sub-topics.
+This unit has 8 lessons and 74 detailed sub-topics.
 
 ## [1. Data communication](unit-09/01-data-communication.md)
 
@@ -17,6 +17,7 @@ Sending bits: signals, bandwidth, Nyquist and Shannon, modulation, multiplexing,
 - Multiplexing, worked
 - Transmission media
 - Transmission errors
+- Frequency and period
 
 ## [2. Networks and topologies](unit-09/02-networks-and-topologies.md)
 
@@ -39,6 +40,7 @@ Layers that share the job: OSI’s 7 layers and TCP/IP
 - Four kinds of addresses
 - Switching techniques, worked
 - Connecting devices by layer
+- Header overhead and which layer does what
 
 ## [4. Functions of the layers](unit-09/04-functions-of-the-layers.md)
 
@@ -53,6 +55,9 @@ Framing, error control, flow control, medium access, routing, congestion control
 - Controlled access and channelisation
 - Routing algorithms, worked
 - Congestion control
+- How many stations succeed? ALOHA, worked
+- What a CRC can catch
+- CDMA with Walsh codes
 
 ## [5. Protocols and addressing](unit-09/05-protocols-and-addressing.md)
 
@@ -69,6 +74,8 @@ The rules and addresses: IPv4, IPv6, subnetting, TCP, UDP, DNS, HTTP, email
 - WWW: URL and HTTP
 - DNS
 - E-mail, TELNET and FTP
+- DHCP step by step, and booting
+- Binary addresses and largest sizes
 
 ## [6. Network security](unit-09/06-network-security.md)
 
@@ -82,6 +89,9 @@ Keeping messages private: attacks, encryption, RSA, digital signatures, firewall
 - Hash functions and digital signatures
 - VPN, IPsec and TLS
 - Firewalls
+- Block ciphers at a glance
+- Caesar and columnar transposition, worked
+- Challenge and response
 
 ## [7. Mobile technology](unit-09/07-mobile-technology.md)
 
@@ -95,6 +105,7 @@ GSM, CDMA, handoff, mobile IP, SMS, wireless ad hoc networks
 - Mobile IP, step by step
 - Communication satellites
 - Ad hoc networks and geolocation
+- Mobile generations
 
 ## [8. Cloud and Internet of Things](unit-09/08-cloud-and-internet-of-things.md)
 

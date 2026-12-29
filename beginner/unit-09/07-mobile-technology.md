@@ -4,7 +4,7 @@
 
 *GSM, CDMA, handoff, mobile IP, SMS, wireless ad hoc networks*
 
-**In this lesson:** the basics; Cellular ideas, worked; GSM architecture; CDMA and soft handoff; GPRS and SMS; Mobile computing, middleware and gateways; Mobile IP, step by step; Communication satellites; Ad hoc networks and geolocation.
+**In this lesson:** the basics; Cellular ideas, worked; GSM architecture; CDMA and soft handoff; GPRS and SMS; Mobile computing, middleware and gateways; Mobile IP, step by step; Communication satellites; Ad hoc networks and geolocation; Mobile generations.
 
 ## The basics
 
@@ -110,6 +110,33 @@ GSM voice holds a line for the whole call. **GPRS** (2.5G) adds packets: always 
 **Exposed terminal:** a node stays silent although its sending would harm nobody. **Hidden terminal:** two senders clash at a receiver without hearing each other.
 
 **Finding a place:** **GPS** needs 4 satellites (three for the position, one for the clock error). Others: cell ID, **time of arrival**, **time difference**, **angle of arrival**, signal strength.
+
+## Mobile generations
+
+| | System | Voice | Notes |
+|---|---|---|---|
+| 1G | AMPS | Analog, FDMA | Calls only |
+| 2G | GSM (TDMA), IS-95 (CDMA) | Digital | SMS |
+| 2.5G | GPRS, EDGE | Digital | Packet data |
+| 3G | W-CDMA (UMTS), CDMA2000 | Digital | 5 MHz carriers in W-CDMA |
+| 4G | LTE | Over IP | OFDMA |
+| 5G | NR | Over IP | Millimetre waves, very low delay |
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q44; [December 2016](../../previous-papers/december-2016-paper-2.md) Q48, Q49.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q48: Uses of mobile computing.
+- Q49: Minimum spectrum for W-CDMA.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q44: Which statements about AMPS, IS-95 and 3G are true?
 
 ---
 

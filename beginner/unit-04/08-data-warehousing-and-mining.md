@@ -4,7 +4,7 @@
 
 *A big store for analysis, and finding patterns: OLAP, association rules, classification, clustering*
 
-**In this lesson:** the basics; OLTP and OLAP compared; Data cube and concept hierarchy; Steps of data mining (KDD); Association rules with Apriori, worked; Classification methods; Clustering, worked with k-means; Regression, hidden Markov models and sequences; Summarisation, dependency, link and social network analysis.
+**In this lesson:** the basics; OLTP and OLAP compared; Data cube and concept hierarchy; Steps of data mining (KDD); Association rules with Apriori, worked; Classification methods; Clustering, worked with k-means; Regression, hidden Markov models and sequences; Summarisation, dependency, link and social network analysis; Choosing the right mining task.
 
 ## The basics
 
@@ -112,6 +112,37 @@ A **hidden Markov model (HMM)** has states you cannot see and signs you can. You
 ## Summarisation, dependency, link and social network analysis
 
 **Summarisation** gives short descriptions, such as averages for each group. **Dependency modelling** finds which facts depend on others. **Link analysis** studies connections: **PageRank** says that a page is important if important pages link to it. **Social network analysis** looks at people as dots: who has the most links (**degree centrality**), who lies on many paths (**betweenness**), and which groups are close (**communities**).
+
+## Choosing the right mining task
+
+| Question | Task |
+|---|---|
+| Is this mail spam? | Classification |
+| Which customers are alike? (no labels) | Clustering |
+| What will the price be? | Regression |
+| What sells together? | Association |
+| Which payment looks strange? | Outlier (anomaly) detection |
+
+**Clustering families:** partitioning (k-means, k-medoids), hierarchical (AGNES joins, DIANA splits), density (DBSCAN), grid (STING), model (EM). Decision trees and k-NN are **not** clustering.
+
+**Ensembles:** **bagging** trains on random samples and votes (random forest). **Boosting** gives more weight to earlier mistakes.
+
+**Data mining** finds useful patterns in large data; it is one step of **KDD**.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q47; [November 2017](../../previous-papers/november-2017-paper-2.md) Q48.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q47: Finding useful patterns in large databases.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q48: Which is not clustering?
 
 ---
 

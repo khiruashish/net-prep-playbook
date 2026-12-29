@@ -4,7 +4,7 @@
 
 *Move, turn and resize shapes with matrices; window to viewport; clipping lines and polygons*
 
-**In this lesson:** the basics; Transformation matrices; Reflection and shear; Composite transformations, worked; The viewing pipeline; Line clipping, worked (Cohen-Sutherland); Polygon clipping, worked (Sutherland-Hodgman).
+**In this lesson:** the basics; Transformation matrices; Reflection and shear; Composite transformations, worked; The viewing pipeline; Line clipping, worked (Cohen-Sutherland); Polygon clipping, worked (Sutherland-Hodgman); Recognising a transformation from its matrix.
 
 ## The basics
 
@@ -116,6 +116,32 @@ Take each side of the polygon and one edge of the window. Four cases decide what
 | Outside | Outside | Nothing |
 
 Do this for left, right, bottom and top in turn. For a concave polygon that splits in two, it may leave an extra joining line; **Weiler-Atherton** avoids this.
+
+## Recognising a transformation from its matrix
+
+Look at the pattern (points as columns):
+
+```text
+1 0 3        2 0 0        0 -1 0       1 0 0        1 2 0
+0 1 4        0 3 0        1  0 0       0 -1 0       0 1 0
+0 0 1        0 0 1        0  0 1       0 0 1        0 0 1
+move 3,4     scale 2,3    turn 90°     mirror x     shear x
+```
+
+If points are written as **rows**, the movement numbers stand in the last row and the matrices are multiplied in the other order. Check which way the question writes points.
+
+The **determinant** of the 2 × 2 part is the factor for area: a scale of 2 and 3 makes the area 6 times. A turn has 1 and a mirror −1.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q10; December 2024 Q4 (from an unofficial copy); June 2025 Q11 (from an unofficial copy).
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q10: What does the given 3 × 3 homogeneous matrix do?
 
 ---
 

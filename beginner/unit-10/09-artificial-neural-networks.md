@@ -4,7 +4,7 @@
 
 *Simple units that learn from examples: perceptron, layers, supervised and unsupervised learning*
 
-**In this lesson:** the basics; Learning AND with a perceptron, worked; Why XOR needs a hidden layer; Backpropagation, one step worked; Supervised, unsupervised and reinforcement learning; Learning rules; Self-organising maps, worked; Hopfield network, worked; Deep networks in brief.
+**In this lesson:** the basics; Learning AND with a perceptron, worked; Why XOR needs a hidden layer; Backpropagation, one step worked; Supervised, unsupervised and reinforcement learning; Learning rules; Self-organising maps, worked; Hopfield network, worked; Deep networks in brief; Net input and networks by learning type.
 
 ## The basics
 
@@ -133,6 +133,31 @@ Each change lowers the **energy**, so with one-at-a-time updates it always settl
 **CNN:** small filters slide over a picture. Output size = (n − f + 2p)/s + 1. Example: Picture 32, filter 5, padding 0, step 1: 28. **RNN and LSTM:** remember earlier words. **Transformers:** attention, used in modern chatbots.
 
 **Overfitting cures:** more data, **dropout**, early stopping, smaller weights (**regularisation**). Keep three data sets: training, validation, test.
+
+## Net input and networks by learning type
+
+**Worked example.** Inputs 0.5, 0.2, 0.8, weights 0.4, −0.5, 0.1, bias 0.3: net = 0.20 − 0.10 + 0.08 + 0.3 = **0.48**.
+
+| Network | Learning |
+|---|---|
+| Perceptron, Adaline, backpropagation | Supervised |
+| Radial basis function (RBF) | Mostly supervised; centres may be found by clustering |
+| Kohonen map, ART | Unsupervised |
+| Hopfield, associative memory | Weights fixed by the stored patterns |
+
+**RBF units** answer strongly near their centre and weakly far away: e^(−distance²/2σ²).
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q72, Q73.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q72: Net input of a neuron with three inputs.
+- Q73: Which network uses supervised learning?
 
 ---
 

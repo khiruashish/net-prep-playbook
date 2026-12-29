@@ -4,7 +4,7 @@
 
 *Planning tables: ER diagrams, relational model, keys, constraints, relational algebra and calculus*
 
-**In this lesson:** the basics; Attributes in an ER diagram; Weak entities and extended ER; From ER diagram to tables, worked; Constraints and what breaks them; Counting super keys; Relational algebra, worked; Relational calculus and Codd's rules.
+**In this lesson:** the basics; Attributes in an ER diagram; Weak entities and extended ER; From ER diagram to tables, worked; Constraints and what breaks them; Counting super keys; Relational algebra, worked; Relational calculus and Codd's rules; How the kinds of keys relate.
 
 ## The basics
 
@@ -107,6 +107,42 @@ Student: (1, Asha, CS), (2, Ravi, IT), (3, Meena, CS). Marks: (1, 80), (3, 65).
 **Tuple calculus:** { t.name ∣ Student(t) ∧ t.dept = 'CS' } means "names of all rows t in Student whose dept is CS". A **safe** expression gives a finite answer. Safe calculus and relational algebra have equal power.
 
 **Codd's rules** (numbered 0 to 12) say what a truly relational system must do. Key ones: all data is in tables (information rule), every value can be reached by table, column and key (guaranteed access), NULL is handled in one way, the catalogue is itself in tables, views that can be updated in theory must be updatable, and physical and logical data independence.
+
+## How the kinds of keys relate
+
+Every **primary** key is a **candidate** key, and every candidate key is a **super** key. **Alternate keys** are candidate keys not chosen. A **composite** key has several columns. A **surrogate** key is an invented number.
+
+**A many-to-one relationship as a rule:** if many rows of R1 go with one row of R2, then pk(R1) → pk(R2). One-to-one gives arrows both ways.
+
+**Kinds of integrity:** **entity** (no duplicate or empty key), **domain** (allowed values), **referential** (links are valid), **user-defined** (business rules).
+
+**When can a foreign key from R1 to R2 break?** On **insert into R1**, **delete from R2**, and updates of these columns. Delete from R1 and insert into R2 are always safe.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q8, Q9; [July 2018](../../previous-papers/july-2018-paper-2.md) Q67, Q69; [November 2017](../../previous-papers/november-2017-paper-2.md) Q18; [December 2016](../../previous-papers/december-2016-paper-2.md) Q17.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q17: Examples of integrity constraints.
+- Q18: Tables for M, N, a 1-to-many and a many-to-many relationship.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q8: Relation among keys.
+- Q9: Many-to-one from R1 to R2.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q18: Match kinds of integrity.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q67: Many-to-one from r1 to r2 as a functional dependency.
+- Q69: Which operations can violate a foreign key from R1 to R2?
 
 ---
 

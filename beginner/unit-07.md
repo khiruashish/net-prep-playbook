@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/07-data-structures-algorithms.md)
 
-This unit has 9 lessons and 51 detailed sub-topics.
+This unit has 9 lessons and 62 detailed sub-topics.
 
 ## [1. Arrays, stacks, queues, linked lists](unit-07/01-arrays-stacks-queues-linked-lists.md)
 
@@ -14,6 +14,7 @@ Ways of keeping data in line, like a stack of plates or a ticket queue
 - Queues, circular queues and deques
 - Linked lists: insert and delete
 - Priority queues
+- Restricted deques and pushing through a stack and queue
 
 ## [2. Trees](unit-07/02-trees.md)
 
@@ -27,6 +28,9 @@ Family-tree shaped data: binary, search, AVL, B, B+, heaps, tries, forests
 - AVL rotations, worked
 - B tree, B+ tree and B\* tree
 - Heaps, worked
+- Counting nodes and leaves
+- Red-black trees and other balanced trees
+- B+ tree by insertion, worked
 
 ## [3. Graphs and hashing](unit-07/03-graphs-and-hashing.md)
 
@@ -36,6 +40,7 @@ Networks of points, and finding data instantly from a computed address
 - Hash functions
 - Collision methods, worked
 - Sets and union-find, worked
+- Universal hashing
 
 ## [4. Performance analysis](unit-07/04-performance-analysis.md)
 
@@ -46,6 +51,7 @@ How time grows with input: big O, omega, theta, recurrences, master theorem
 - Little-o and little-omega
 - Solving recurrences three ways
 - Amortised analysis
+- When the master theorem has a log below
 
 ## [5. Searching and sorting](unit-07/05-searching-and-sorting.md)
 
@@ -57,6 +63,7 @@ Linear and binary search; bubble, insertion, merge, quick, heap, radix sort
 - Quick sort, worked
 - Heap, counting, radix, bucket and shell sort
 - Which sort should I choose?
+- Sorting strings, and passes of radix sort
 
 ## [6. Design techniques](unit-07/06-design-techniques.md)
 
@@ -69,6 +76,7 @@ Divide and conquer, greedy, dynamic programming, backtracking, branch and bound
 - Dynamic programming: matrix chain, worked
 - Backtracking: N queens
 - Branch and bound
+- Which method is which paradigm?
 
 ## [7. Graph algorithms](unit-07/07-graph-algorithms.md)
 
@@ -80,6 +88,7 @@ BFS, DFS, Dijkstra, Bellman-Ford, spanning trees, maximum flow
 - Bellman-Ford and Floyd-Warshall
 - Prim and Kruskal, worked
 - Maximum flow, worked
+- True or false facts about spanning trees
 
 ## [8. Complexity theory](unit-07/08-complexity-theory.md)
 
@@ -88,6 +97,7 @@ Which problems are hard: P, NP, NP-complete, reductions, Cook’s theorem
 - Lower bounds and comparison trees
 - P, NP, NP-hard and NP-complete, with a picture
 - Reducibility, worked
+- SAT versions, and the circle of reductions
 
 ## [9. Advanced algorithms](unit-07/09-advanced-algorithms.md)
 
@@ -99,3 +109,4 @@ Number theory, polynomials and FFT, string matching, parallel, approximation and
 - Parallel sorting, searching and merging
 - Approximation algorithms
 - Randomised algorithms
+- LZW and other compression, worked

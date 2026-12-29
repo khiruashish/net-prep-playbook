@@ -4,7 +4,7 @@
 
 *Ways of keeping data in line, like a stack of plates or a ticket queue*
 
-**In this lesson:** the basics; Arrays and address calculation, worked; Sparse matrix; Stack uses, worked; Queues, circular queues and deques; Linked lists: insert and delete; Priority queues.
+**In this lesson:** the basics; Arrays and address calculation, worked; Sparse matrix; Stack uses, worked; Queues, circular queues and deques; Linked lists: insert and delete; Priority queues; Restricted deques and pushing through a stack and queue.
 
 ## The basics
 
@@ -118,6 +118,23 @@ The most important item leaves first, like an emergency ward.
 | Unsorted array | O(1) | O(n) |
 | Sorted array | O(n) | O(1) |
 | Heap | O(log n) | O(log n) |
+
+## Restricted deques and pushing through a stack and queue
+
+**Deque:** add and remove at both ends. **Input-restricted:** add at one end only, remove at both. **Output-restricted:** add at both, remove at one.
+
+**Worked example.** Queue holds a, b, c (a in front). Move all to a stack and back to the queue: c, b, a. A stack **reverses**; a queue does not.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q22; December 2024 Q5 (from an unofficial copy).
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q22: Stack, queue and back.
 
 ---
 

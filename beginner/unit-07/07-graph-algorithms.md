@@ -4,7 +4,7 @@
 
 *BFS, DFS, Dijkstra, Bellman-Ford, spanning trees, maximum flow*
 
-**In this lesson:** the basics; BFS and DFS, worked; Topological sort; Dijkstra, worked with a table; Bellman-Ford and Floyd-Warshall; Prim and Kruskal, worked; Maximum flow, worked.
+**In this lesson:** the basics; BFS and DFS, worked; Topological sort; Dijkstra, worked with a table; Bellman-Ford and Floyd-Warshall; Prim and Kruskal, worked; Maximum flow, worked; True or false facts about spanning trees.
 
 ## The basics
 
@@ -108,6 +108,40 @@ Edges with limits: S→A 10, S→B 5, A→B 4, A→T 6, B→T 9.
 Total **15**. The cut {A→T, B→T} has limit 6 + 9 = 15, equal to the flow, so it is the maximum.
 
 **Edmonds-Karp** finds the path by BFS: O(VE²). **Use:** matching workers to jobs in a bipartite graph.
+
+## True or false facts about spanning trees
+
+With all weights different:
+
+- The minimum spanning tree is **unique**.
+- The **smallest** edge is always in it. So is the second smallest (in a simple graph).
+- The **largest** edge is usually left out, but it must be in if it is a **bridge**.
+- The largest edge of any loop is never in it.
+
+**BFS** also finds connected components and tests whether a graph is bipartite. **DFS** finds loops, bridges and a topological order.
+
+**Flow facts:** if all capacities are whole numbers, Ford-Fulkerson stops and gives a whole-number flow, in at most E × f steps. With irrational capacities it may never stop.
+
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q5, Q23; [July 2018](../../previous-papers/july-2018-paper-2.md) Q24, Q81; [December 2016](../../previous-papers/december-2016-paper-2.md) Q25.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q25: Which statement on algorithms is false?
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q5: Kruskal's algorithm on a seven-vertex graph.
+- Q23: Which is false, with distinct weights?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q24: Which algorithm solves single-source shortest paths?
+- Q81: Ford-Fulkerson with integer capacities.
 
 ---
 

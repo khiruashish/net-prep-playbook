@@ -4,7 +4,7 @@
 
 *A compiler reads words, then grammar: tokens, top-down LL, bottom-up LR parsing*
 
-**In this lesson:** the basics; Associativity and precedence; Grammar transformations, worked; FIRST and FOLLOW, worked; Building and using an LL(1) table; Bottom-up: shift and reduce, worked; LR items and conflicts; Operator precedence and error recovery.
+**In this lesson:** the basics; Associativity and precedence; Grammar transformations, worked; FIRST and FOLLOW, worked; Building and using an LL(1) table; Bottom-up: shift and reduce, worked; LR items and conflicts; Operator precedence and error recovery; What each compiler part produces.
 
 ## The basics
 
@@ -132,6 +132,34 @@ Joining CLR states into LALR can create a new **reduce-reduce** conflict but nev
 **Operator precedence parsing** compares neighbouring operators with &lt;·, ≐ and ·>. It suits expressions and needs a grammar with no ε rules and no two variables side by side.
 
 **After an error:** **panic mode** (skip to a safe symbol such as ;), **phrase level** (small repair), **error productions** (rules for common mistakes), **global correction** (fewest changes; mostly theory).
+
+## What each compiler part produces
+
+| Part | Takes | Gives |
+|---|---|---|
+| Scanner | Characters | Tokens |
+| Parser | Tokens | Parse tree |
+| Semantic analysis | Parse tree | Checked, annotated tree |
+| Intermediate code | Annotated tree | Three-address code |
+| Optimiser | Intermediate code | Better intermediate code |
+| Code generator | Intermediate code | Machine code |
+
+A **top-down** parser gives a **leftmost** derivation. A **bottom-up** parser gives a **rightmost** derivation in reverse.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q39; [November 2017](../../previous-papers/november-2017-paper-2.md) Q35.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q35: Match parts of a compiler.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q39: What does a bottom-up parser produce?
 
 ---
 

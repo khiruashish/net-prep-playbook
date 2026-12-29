@@ -4,7 +4,7 @@
 
 *Small fast memory near, big slow memory far: cache mapping, virtual memory, associative memory*
 
-**In this lesson:** the basics; Main memory and memory chips; Auxiliary memory; Associative memory; Cache mapping, all three worked; Misses, replacement and writing; Virtual memory and memory management hardware.
+**In this lesson:** the basics; Main memory and memory chips; Auxiliary memory; Associative memory; Cache mapping, all three worked; Misses, replacement and writing; Virtual memory and memory management hardware; Ways to state memory performance.
 
 ## The basics
 
@@ -82,6 +82,41 @@ The program uses **virtual addresses**. The **MMU** changes them to real ones wi
 **Worked example.** Virtual address 32 bits, page 4 KB = 2¹². Pages = 2²⁰. With 4-byte entries the page table is 4 MB for each process. This is why **multilevel** page tables are used.
 
 Protection bits in each entry say read, write or execute, so one program cannot spoil another.
+
+## Ways to state memory performance
+
+- **Hit ratio** = hits ÷ all requests. **Miss ratio** = 1 − hit ratio.
+- **Hit time** and **miss penalty.** **Average time** = hit time + miss ratio × miss penalty.
+- **Latency:** time to the first word. **Transfer rate (bandwidth):** data per second after that.
+- **Cache trace:** a list of addresses used to test a cache design.
+
+**Two formulas, read the question carefully:**
+
+| Memory is asked | Average time |
+|---|---|
+| Only after a miss (hierarchical) | h × Tc + (1 − h)(Tc + Tm) |
+| At the same time (simultaneous) | h × Tc + (1 − h) × Tm |
+
+**Worked example.** h = 0.4, Tc = 15, Tm = 120. Hierarchical: 6 + 0.6 × 135 = 87 ns. Simultaneous: 6 + 72 = 78 ns.
+
+The **CMOS** chip on a motherboard is a small RAM kept alive by a battery; it holds the date and set-up values.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q52, Q91, Q98; December 2024 Q1 (from an unofficial copy); June 2025 Q8 (from an unofficial copy).
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q2: Which is *incorrect* for virtual memory?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q52: Hit ratio 0.40, memory 15 ns, secondary 120 ns.
+- Q91: What kind of chip is the motherboard's "CMOS"?
+- Q98: Which is not a cache mapping?
 
 ---
 

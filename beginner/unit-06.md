@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/06-software-engineering.md)
 
-This unit has 7 lessons and 44 detailed sub-topics.
+This unit has 7 lessons and 50 detailed sub-topics.
 
 ## [1. Software process models](unit-06/01-software-process-models.md)
 
@@ -15,6 +15,8 @@ The steps of building software: waterfall, prototype, spiral, evolutionary, agil
 - Agile methods compared
 - Project management: the four Ps
 - Web engineering
+- Cleanroom, spiral anchor points and why software declines
+- ERP and e-commerce models
 
 ## [2. Requirements](unit-06/02-requirements.md)
 
@@ -38,6 +40,7 @@ Planning before coding: architecture, coupling, cohesion, object-oriented design
 - Data design, transform and transaction mapping
 - Object-oriented design and UML
 - User interface and component design
+- More design patterns
 
 ## [4. Software quality](unit-06/04-software-quality.md)
 
@@ -49,6 +52,7 @@ Is it good? McCall’s factors, ISO 9126, reviews, CMM levels, reliability
 - Risk management
 - RMMM with an example
 - Software reliability
+- CMM levels and availability, worked
 
 ## [5. Estimation and scheduling](unit-06/05-estimation-and-scheduling.md)
 
@@ -60,6 +64,7 @@ How big, how long, how much: LOC, function points, COCOMO, risk, project timelin
 - Other estimation models
 - Scheduling, staffing and timeline charts
 - Earned value
+- Cost and team-size questions, worked
 
 ## [6. Testing](unit-06/06-testing.md)
 
@@ -82,3 +87,4 @@ Tracking every change: versions, change control, audits, maintenance
 - Software reuse
 - Maintenance and Lehman's laws
 - Re-engineering and reverse engineering
+- Version, release and variant

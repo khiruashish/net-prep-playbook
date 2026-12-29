@@ -4,7 +4,7 @@
 
 *C with objects: constructors, overloading, templates, inheritance, virtual functions, exceptions*
 
-**In this lesson:** the basics; A small C++ class, line by line; Order of constructors and destructors; Virtual functions and abstract classes; Overloading rules; Templates and the STL; Exceptions; Streams, files and multifile programs.
+**In this lesson:** the basics; A small C++ class, line by line; Order of constructors and destructors; Virtual functions and abstract classes; Overloading rules; Templates and the STL; Exceptions; Streams, files and multifile programs; Facts about C++ often asked; Which swap works?.
 
 ## The basics
 
@@ -110,6 +110,55 @@ The first matching catch runs. **catch(...)** catches everything, so it must be 
 cin, cout and cerr are **streams**. For files use ifstream (read), ofstream (write) and fstream (both).
 
 A large program has a **header file** (.h) with declarations and **source files** (.cpp) with code. **Include guards** (#ifndef … #endif) stop a header being read twice. A **namespace** keeps names from clashing.
+
+## Facts about C++ often asked
+
+- **Operators that cannot be overloaded:** :: . .\* ?: sizeof typeid.
+- **Static member function:** has no **this** pointer, so it can use only static members directly.
+- **Friend function:** not a member; may use private data. Friendship is not inherited and not mutual.
+- A **member function** can use all members of its class, private ones too.
+- **virtual** functions: must be members, cannot be static, are chosen by the real object. A constructor cannot be virtual.
+- **Virtual base class:** one shared copy of a grandparent.
+- **Templates:** the compiler makes a separate version for each type used.
+- You can pass variables, constants, functions (as pointers) and structures to a function, but not a header file.
+- Overloaded functions become separate functions with changed names (**name mangling**).
+
+**Right to left:** unary operators, ?:, assignment. **Left to right:** most others, including [ ] and ->.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q11, Q12, Q14; [November 2017](../../previous-papers/november-2017-paper-2.md) Q12, Q13, Q14, Q15; December 2024 Q13 (from an unofficial copy).
+
+## Which swap works?
+
+```cpp
+void s1(int a, int b)   { int t = a; a = b; b = t; }     // no: copies
+void s2(int *a, int *b) { int t = *a; *a = *b; *b = t; } // yes: s2(&x, &y)
+void s3(int &a, int &b) { int t = a; a = b; b = t; }     // yes: s3(x, y)
+void s4(int *a, int *b) { int *t = a; a = b; b = t; }    // no: swaps copied pointers
+```
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q5.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q11: What cannot be passed to a C++ function?
+- Q12: How does C++ treat overloaded functions?
+- Q14: Operator that cannot be overloaded.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q12: Which C++ operator associates left to right?
+- Q13: What can a member function always access?
+- Q14: Which is *not* correct for virtual functions?
+- Q15: Which statement on C++ templates is not correct?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q5: Which of three C++ swap functions really swaps?
 
 ---
 

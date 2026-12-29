@@ -4,7 +4,7 @@
 
 *Helper programs: assemblers, macro processors, compilers, interpreters, linkers, loaders, debuggers*
 
-**In this lesson:** the basics; Machine, assembly and high-level languages; From source to running program; Compiler and interpreter compared; Linking and relocation, worked; Macros in detail; Loaders and debuggers.
+**In this lesson:** the basics; Machine, assembly and high-level languages; From source to running program; Compiler and interpreter compared; Linking and relocation, worked; Macros in detail; Loaders and debuggers; Lex, YACC and what the linker does.
 
 ## The basics
 
@@ -101,6 +101,26 @@ INCR  TOTAL      / becomes three lines with TOTAL
 | Dynamic | Loads a part only when needed |
 
 A **debugger** lets you stop at a breakpoint, run one step, look at variables and see which function called which (**stack trace**).
+
+## Lex, YACC and what the linker does
+
+**Lex** takes regular expressions and makes a scanner. **YACC** takes a grammar and makes an LALR parser.
+
+**Linker:** joins object files, resolves external names, relocates. **Loader:** brings the program into memory. **Not** a linker's job: allocating memory at run time.
+
+**Good programming habits (modular programming):** small modules, one entry and one exit, clear interfaces, little shared data, meaningful names. **Structured programming** uses only sequence, choice and loop: the **Böhm-Jacopini** theorem says these are enough.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q33, Q35; December 2024 Q25 (from an unofficial copy).
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q33: Which tool specifies lexical and syntax analysis?
+- Q35: Functions of a linker.
 
 ---
 

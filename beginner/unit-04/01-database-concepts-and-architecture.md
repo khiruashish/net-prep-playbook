@@ -4,7 +4,7 @@
 
 *A database is an organised store of facts: schemas, instances, three levels, data independence*
 
-**In this lesson:** the basics; Data models; Three-schema architecture, with an example; Database languages and interfaces; People who use a database; Centralised and client-server architecture.
+**In this lesson:** the basics; Data models; Three-schema architecture, with an example; Database languages and interfaces; People who use a database; Centralised and client-server architecture; Phases of database design.
 
 ## The basics
 
@@ -87,6 +87,30 @@ The student sees marks, the accounts office sees fees, and neither sees how the 
 - **Three-tier:** client → **application server** (rules) → database. Safer, and it handles many users.
 
 **Inside a DBMS:** the query processor, transaction manager, buffer manager and storage manager. The **data dictionary (catalogue)** stores data about data (**metadata**).
+
+## Phases of database design
+
+```mermaid
+flowchart LR
+  A[Collect requirements] --> B[Conceptual design: ER diagram] --> C[Logical design: tables, normalise] --> D[Physical design: indexes, files] --> E[Security and application]
+```
+
+Conceptual design does not depend on any DBMS. Logical design depends on the **kind** (relational). Physical design depends on the product.
+
+**In a hierarchical database (IMS)** the root record may be found by hashing, and the rest through the tree.
+
+**If a DBMS leaves permission checks to the operating system,** control is coarse: the OS knows files, not rows or columns.
+
+**Asked in:** December 2024 Q8 (from an unofficial copy); [July 2018](../../previous-papers/july-2018-paper-2.md) Q63, Q68.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q63: In a hierarchical database, hashing locates what?
 
 ---
 

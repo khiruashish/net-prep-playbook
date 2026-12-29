@@ -4,7 +4,7 @@
 
 *Talking to keyboard and disk: interfaces, interrupts, priority, DMA, serial communication*
 
-**In this lesson:** the basics; Peripheral devices and the I/O interface; Asynchronous transfer: strobe and handshake; Three modes of transfer compared; Priority interrupt; DMA in detail; Serial communication and the I/O processor.
+**In this lesson:** the basics; Peripheral devices and the I/O interface; Asynchronous transfer: strobe and handshake; Three modes of transfer compared; Priority interrupt; DMA in detail; Serial communication and the I/O processor; Kinds of interrupts; Direction words: read and write.
 
 ## The basics
 
@@ -93,6 +93,50 @@ The CPU gives the DMA controller four facts: the start address, the word count, 
 **Worked example.** 8 data bits, 1 start, 1 parity, 2 stop: 12 bits per character. At 2400 bps that is 200 characters per second. Efficiency 8/12 = 66.7%.
 
 An **I/O processor (channel)** is a small CPU only for input and output. It runs its own channel program, so the main CPU only starts it and hears when it is done.
+
+## Kinds of interrupts
+
+| Kind | Meaning |
+|---|---|
+| Maskable | Can be delayed or ignored |
+| Non-maskable | Must be served, such as power failure |
+| Vectored | Tells where its program is |
+| Non-vectored | Always goes to a fixed place |
+| Hardware | From a device |
+| Software | From an instruction (used for system calls) |
+| Internal (exception, trap) | Caused by the program: divide by zero, page fault |
+| External | From outside the CPU |
+| Synchronous | In step with the clock or the program |
+| Asynchronous | At any time |
+
+**Order in the 8085:** TRAP, RST 7.5, RST 6.5, RST 5.5, INTR. TRAP cannot be masked; INTR is not vectored.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q1; [July 2018](../../previous-papers/july-2018-paper-2.md) Q97.
+
+## Direction words: read and write
+
+"Read" and "write" are seen from the **CPU**. An **input** (I/O read) brings data from a device towards memory. An **output** (I/O write) sends data from memory to the device.
+
+**I/O components:** the **interface** changes signals and data forms, the **controller** runs one device, the **channel** or **I/O processor** runs whole programs of transfers.
+
+**Asked in:** June 2025 Q7 (from an unofficial copy); [December 2016](../../previous-papers/december-2016-paper-2.md) Q38.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q38: Match I/O components.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q1: Interrupt classified by its timing with the system clock.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q97: Match kinds of interrupt.
 
 ---
 

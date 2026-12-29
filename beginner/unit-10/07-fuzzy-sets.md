@@ -4,7 +4,7 @@
 
 *Truth in between, like “fairly tall”: membership, operations, fuzzy rules, defuzzification*
 
-**In this lesson:** the basics; Membership functions, worked; More operations; Linguistic variables and hedges; Fuzzy relations and composition, worked; Fuzzy control: a fan, worked; Defuzzification methods.
+**In this lesson:** the basics; Membership functions, worked; More operations; Linguistic variables and hedges; Fuzzy relations and composition, worked; Fuzzy control: a fan, worked; Defuzzification methods; Composition with larger relations, worked.
 
 ## The basics
 
@@ -125,6 +125,26 @@ flowchart LR
 | Max-membership | The single peak |
 
 **Worked example.** Outputs 10, 20, 30 with memberships 0.2, 0.8, 0.5. Centroid = (2 + 16 + 15)/1.5 = **22**. Max-membership = 20.
+
+## Composition with larger relations, worked
+
+R (2 × 2) has rows (0.6, 0.3) and (0.2, 0.9). S (2 × 3) has rows (1, 0.5, 0.3) and (0.8, 0.4, 0.7).
+
+- Row 1: max(min(0.6, 1), min(0.3, 0.8)) = 0.6; max(0.5, 0.3) = 0.5; max(0.3, 0.3) = 0.3
+- Row 2: max(0.2, 0.8) = 0.8; max(0.2, 0.4) = 0.4; max(0.2, 0.7) = 0.7
+
+Result: (0.6, 0.5, 0.3) and (0.8, 0.4, 0.7).
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q71.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q71: Max-min composition of two fuzzy relations.
 
 ---
 

@@ -4,7 +4,7 @@
 
 *Linear and binary search; bubble, insertion, merge, quick, heap, radix sort*
 
-**In this lesson:** the basics; Searching in detail; Bubble, selection and insertion, worked on 5, 1, 4, 2; Merge sort, worked; Quick sort, worked; Heap, counting, radix, bucket and shell sort; Which sort should I choose?.
+**In this lesson:** the basics; Searching in detail; Bubble, selection and insertion, worked on 5, 1, 4, 2; Merge sort, worked; Quick sort, worked; Heap, counting, radix, bucket and shell sort; Which sort should I choose?; Sorting strings, and passes of radix sort.
 
 ## The basics
 
@@ -102,6 +102,33 @@ List 7, 2, 9, 4, 5 with the last item 5 as pivot (Lomuto). Smaller ones go left:
 ## Which sort should I choose?
 
 Nearly sorted or very small: insertion. Must be stable: merge. Little memory and a guaranteed time: heap. General use: quick. Small whole numbers: counting or radix.
+
+## Sorting strings, and passes of radix sort
+
+Comparing two strings of length n takes up to n steps. So merge sort of n strings of length n costs n log n comparisons × n = **O(n² log n)**.
+
+**Radix sort** with d digits and base k makes d passes, each looking at n items and k buckets. Example: 9 items with 5 octal digits: 5 passes.
+
+**In a sorted array** the smallest, largest and median are found at once, in O(1); inserting takes O(n).
+
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q24; [July 2018](../../previous-papers/july-2018-paper-2.md) Q28; [December 2016](../../previous-papers/december-2016-paper-2.md) Q21.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q21: Costs in a sorted array.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q24: Merge sort of n strings of length n.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q28: Radix sort of 9 items with 5 octal digits.
 
 ---
 

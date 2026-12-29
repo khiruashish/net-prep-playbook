@@ -4,7 +4,7 @@
 
 *Framing, error control, flow control, medium access, routing, congestion control*
 
-**In this lesson:** the basics; Framing; Error detection: parity, checksum and CRC; Flow and error control: three ARQ methods; Sliding window, with a picture; HDLC; Random access: ALOHA and CSMA; Controlled access and channelisation; Routing algorithms, worked; Congestion control.
+**In this lesson:** the basics; Framing; Error detection: parity, checksum and CRC; Flow and error control: three ARQ methods; Sliding window, with a picture; HDLC; Random access: ALOHA and CSMA; Controlled access and channelisation; Routing algorithms, worked; Congestion control; How many stations succeed? ALOHA, worked; What a CRC can catch; CDMA with Walsh codes.
 
 ## The basics
 
@@ -148,6 +148,74 @@ This is Go-back-N: packet 2 is sent again too.
 **Open loop** prevents it; **closed loop** reacts. **Leaky bucket:** water drips out at a steady rate whatever comes in. **Token bucket:** saved tokens allow a burst.
 
 **Worked example.** Token bucket: capacity C = 1 Mb, token rate r = 2 Mbps, output M = 10 Mbps. Longest burst = C/(M − r) = 1/8 = **0.125 s**.
+
+## How many stations succeed? ALOHA, worked
+
+If each of n stations sends with chance p in a slot, exactly **one** sends with chance **n p (1 − p)ⁿ⁻¹**. It is best when p = 1/n, and tends to 1/e ≈ 0.368 for many stations.
+
+**Worked example.** n = 3, p = 1/3: 3 × 1/3 × (2/3)² = 4/9 ≈ 0.444.
+
+**Throughput:** slotted S = G e^(−G), pure S = G e^(−2G), where G = average frames tried in one frame time.
+
+**Worked example.** Slotted ALOHA, 100-bit frames, 100 kbps: a frame takes 1 ms. If all stations together make 500 frames a second, G = 0.5. S = 0.5 × e^(−0.5) = **0.303**, so about 152 frames a second succeed.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q25; [July 2018](../../previous-papers/july-2018-paper-2.md) Q41.
+
+## What a CRC can catch
+
+- **All single-bit errors**, if the generator has more than one term.
+- **All odd numbers of errors**, if **(x + 1)** is a factor of the generator.
+- **All double errors**, if the generator does not divide xᵏ + 1 for the lengths used.
+- **All bursts** of length up to r (the degree).
+
+**Worked example.** Window needed: 100-byte packets, 64 kbps, 100 ms round trip. Pipe = 64,000 × 0.1 = 6400 bits = 800 bytes = 8 packets. With the sending time of the packet itself, 9.
+
+**Routing words:** **static (non-adaptive)** ignores present traffic; **adaptive** reacts. **Distance vector** tables are exchanged with neighbours; **link state** routers know the whole map and run Dijkstra.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q26, Q27, Q30; [November 2017](../../previous-papers/november-2017-paper-2.md) Q27; [December 2016](../../previous-papers/december-2016-paper-2.md) Q29, Q30.
+
+## CDMA with Walsh codes
+
+**Walsh codes** come from a small pattern repeated:
+
+```text
+W1 = [+1]
+W2 = [+1 +1]        W4 = [+1 +1 +1 +1]
+     [+1 -1]             [+1 -1 +1 -1]
+                         [+1 +1 -1 -1]
+                         [+1 -1 -1 +1]
+```
+
+Any two rows multiply and add up to 0: they are **orthogonal**. So 4 stations can talk together, each with one row. The size is always a power of 2.
+
+**Worked example.** 13 stations need codes of length 16.
+
+**Asked in:** December 2024 Q16 (from an unofficial copy).
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q29: How are distance vector tables updated?
+- Q30: How does link state routing find routes?
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q25: Exactly one of n stations transmits.
+- Q26: Window size: 32-byte packets, 40 ms, 64 kbps.
+- Q27: CRC condition for an odd number of errors.
+- Q30: Token bucket: 16 Mb, fill 2 Mbps, output 10 Mbps.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q27: Which routing ignores current traffic?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q41: Slotted ALOHA: 200-bit frames, 200 kbps, 250 frames per second in total.
 
 ---
 

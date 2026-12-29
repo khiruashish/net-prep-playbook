@@ -114,6 +114,15 @@ A **sensor** measures; an **actuator** acts. **RFID** tags identify things witho
 
 **MQTT:** devices **publish** to a topic such as farm/moisture, and others **subscribe**, through a **broker**. **CoAP** is like a small HTTP over UDP.
 
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q49: Lowest-power IoT radio among the options.
+
 ---
 
 [Previous: Mobile technology](../unit-09/07-mobile-technology.md) · [Next: Approaches to AI](../unit-10/01-approaches-to-ai.md)

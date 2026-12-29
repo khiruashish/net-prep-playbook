@@ -2,7 +2,7 @@
 
 [All beginner lessons](README.md) · [Detailed notes for this unit](../paper-2/10-artificial-intelligence.md)
 
-This unit has 9 lessons and 59 detailed sub-topics.
+This unit has 9 lessons and 67 detailed sub-topics.
 
 ## [1. Approaches to AI](unit-10/01-approaches-to-ai.md)
 
@@ -13,6 +13,7 @@ What it means for a machine to be intelligent: Turing test, agents
 - The rational agent approach
 - Agent types with one example: a robot cleaner
 - Kinds of environment, with examples
+- What makes an environment uncertain?
 
 ## [2. Problem solving and search](unit-10/02-problem-solving-and-search.md)
 
@@ -25,6 +26,8 @@ Finding a route to the goal: state space, heuristics, A\*, hill climbing, min-ma
 - Local search and its traps
 - Constraint satisfaction and means-ends analysis
 - Min-max with alpha-beta, worked
+- Joining heuristics, and what A\* expands
+- AND-OR graphs, worked
 
 ## [3. Knowledge representation](unit-10/03-knowledge-representation.md)
 
@@ -37,6 +40,8 @@ Storing facts so a machine can reason: logic, semantic networks, frames, product
 - Rules and conflict resolution
 - Ontologies and expert systems
 - Handling uncertainty
+- Models, entailment and logical consequence
+- Building a knowledge base
 
 ## [4. Planning](unit-10/04-planning.md)
 
@@ -48,6 +53,7 @@ Choosing a series of actions to reach a goal
 - Linear and non-linear planning: the Sussman anomaly
 - Partial order planning
 - Hierarchical planning
+- Planning graphs
 
 ## [5. Natural language processing](unit-10/05-natural-language-processing.md)
 
@@ -82,6 +88,7 @@ Truth in between, like “fairly tall”: membership, operations, fuzzy rules, d
 - Fuzzy relations and composition, worked
 - Fuzzy control: a fan, worked
 - Defuzzification methods
+- Composition with larger relations, worked
 
 ## [8. Genetic algorithms](unit-10/08-genetic-algorithms.md)
 
@@ -107,3 +114,4 @@ Simple units that learn from examples: perceptron, layers, supervised and unsupe
 - Self-organising maps, worked
 - Hopfield network, worked
 - Deep networks in brief
+- Net input and networks by learning type

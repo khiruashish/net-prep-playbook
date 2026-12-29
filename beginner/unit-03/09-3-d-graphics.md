@@ -4,7 +4,7 @@
 
 *Curves, surfaces, 3-D transforms, projection, and hiding surfaces you cannot see*
 
-**In this lesson:** the basics; Polygon and quadric surfaces; 3-D transformations; Bézier curves, worked; B-spline curves and continuity; Projections; Visible surface detection; Illumination and shading.
+**In this lesson:** the basics; Polygon and quadric surfaces; 3-D transformations; Bézier curves, worked; B-spline curves and continuity; Projections; Visible surface detection; Illumination and shading; Painter's algorithm and back faces.
 
 ## The basics
 
@@ -109,6 +109,23 @@ Light on a surface has three parts:
 | Flat | Once for each face | Faces visible |
 | Gouraud | At corners, then blends colours | Smooth, may miss bright spots |
 | Phong | Blends normals, light at every pixel | Best, slowest |
+
+## Painter's algorithm and back faces
+
+**Painter's algorithm:** sort faces by depth and paint from far to near, as an artist paints the sky first. It fails when faces overlap in a ring (A over B, B over C, C over A) or pass through each other; then a face must be cut.
+
+**Back-face culling** alone is enough only for a single convex solid. For other scenes it just reduces the work.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q9.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q9: Painter's algorithm and back-face culling.
 
 ---
 

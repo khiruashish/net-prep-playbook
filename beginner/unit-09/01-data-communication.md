@@ -4,7 +4,7 @@
 
 *Sending bits: signals, bandwidth, Nyquist and Shannon, modulation, multiplexing, media, errors*
 
-**In this lesson:** the basics; Components of a communication system; Analog and digital signals; Bandwidth, throughput and latency; Line coding: digital data to digital signal; Analog to digital: PCM and delta modulation; Digital to analog: ASK, FSK, PSK, QAM; Multiplexing, worked; Transmission media; Transmission errors.
+**In this lesson:** the basics; Components of a communication system; Analog and digital signals; Bandwidth, throughput and latency; Line coding: digital data to digital signal; Analog to digital: PCM and delta modulation; Digital to analog: ASK, FSK, PSK, QAM; Multiplexing, worked; Transmission media; Transmission errors; Frequency and period.
 
 ## The basics
 
@@ -135,6 +135,29 @@ Rounding causes **quantisation error**; more bits make it smaller, about 6 dB fo
 **Worked example.** Power falls from 10 mW to 5 mW: 10 log₁₀(0.5) = −3 dB.
 
 **Single-bit error:** one bit. **Burst error:** several near each other. **Handling:** detect and resend (**ARQ**), or send enough extra to repair (**forward error correction**).
+
+## Frequency and period
+
+f = 1/T. Example: A period of 20 ms: f = 1/0.02 = **50 Hz** = 0.05 kHz.
+
+| Unit | Seconds | Partner |
+|---|---|---|
+| ms | 10⁻³ | kHz |
+| µs | 10⁻⁶ | MHz |
+| ns | 10⁻⁹ | GHz |
+
+**Noiseless channel (Nyquist):** = B = 4 kHz, 8 levels: 2 × 4000 × 3 = **24 kbps**.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q42; December 2024 Q3 (from an unofficial copy).
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q42: Frequency for a period of 100 ms.
 
 ---
 

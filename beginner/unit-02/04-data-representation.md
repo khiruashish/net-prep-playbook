@@ -4,7 +4,7 @@
 
 *Writing numbers in bits: number systems, complements, fixed point, floating point, error detection codes*
 
-**In this lesson:** the basics; Changing between number systems; Codes: BCD, Excess-3, Gray and ASCII; Complements and subtraction; Floating point (IEEE 754), worked; Multiplication: shift-add and Booth; Division: restoring and non-restoring; Error-detecting and error-correcting codes.
+**In this lesson:** the basics; Changing between number systems; Codes: BCD, Excess-3, Gray and ASCII; Complements and subtraction; Floating point (IEEE 754), worked; Multiplication: shift-add and Booth; Division: restoring and non-restoring; Error-detecting and error-correcting codes; Adding and subtracting in other bases; Fractions and quick base changes; Hamming distance and the Hamming bound.
 
 ## The basics
 
@@ -120,6 +120,77 @@ Computers divide like long division: shift, try to subtract, note 1 or 0.
 **Worked example.** Data 1011 at places 3, 5, 6, 7, with even parity. P1 checks 1, 3, 5, 7: 1, 0, 1 has two 1s, so P1 = 0. P2 checks 2, 3, 6, 7: 1, 1, 1 gives P2 = 1. P4 checks 4, 5, 6, 7: 0, 1, 1 gives P4 = 0. The code is **0110011**.
 
 If place 5 is flipped in travel, checks 1 and 4 fail and 1 + 4 = 5: that is the wrong place.
+
+## Adding and subtracting in other bases
+
+Work as in decimal, but carry when you reach the base.
+
+**Worked example.** Base 4: 313 + 322. 3 + 2 = 5 = 11₄: write 1, carry 1. 1 + 2 + 1 = 4 = 10₄: write 0, carry 1. 3 + 3 + 1 = 7 = 13₄. Answer **1301₄**.
+
+**Worked example.** Hexadecimal: 3A − 49. This is 58 − 73 = −15. In 8 bits: 256 − 15 = 241 = **F1**.
+
+**Worked example.** (−14) + (−15) in 8 bits: 11110010 + 11110001 = 1 11100011. Drop the carry: **11100011** = −29. No overflow.
+
+**Overflow test:** the carry into the sign bit differs from the carry out of it.
+
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q2; [December 2016](../../previous-papers/december-2016-paper-2.md) Q34; [July 2018](../../previous-papers/july-2018-paper-2.md) Q96.
+
+## Fractions and quick base changes
+
+Digits after the point have weights 1/8, 1/64, … in octal.
+
+**Worked example.** 0.4₈ = 4/8 = 0.5. 0.24₈ = 2/8 + 4/64 = 0.3125.
+
+**Octal to hexadecimal:** go through binary. 57₈ = 101 111 = 0010 1111 = **2F**.
+
+**Binary to octal:** 10 111 010 = **272₈**. Group from the right for whole numbers, and from the left after the point.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q9, Q10; [November 2017](../../previous-papers/november-2017-paper-2.md) Q7; [July 2018](../../previous-papers/july-2018-paper-2.md) Q95; June 2025 Q5 (from an unofficial copy).
+
+## Hamming distance and the Hamming bound
+
+| Smallest distance d | Can detect | Can correct |
+|---|---|---|
+| 1 | 0 | 0 |
+| 2 | 1 | 0 |
+| 3 | 2 | 1 |
+| 4 | 3 | 1 |
+| 5 | 4 | 2 |
+
+Detect d − 1; correct ⌊(d − 1)/2⌋. So to correct t errors you need d ≥ **2t + 1**.
+
+**Hamming bound:** M code words of length n over q symbols, correcting t errors, must fit: M × (sum of C(n, i)(q − 1)ⁱ for i = 0 to t) ≤ qⁿ. A code that meets it exactly is **perfect**.
+
+**Worked example.** Hamming (7, 4): 2⁴ × (1 + 7) = 128 = 2⁷. It is perfect.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q64, Q65; [July 2018](../../previous-papers/july-2018-paper-2.md) Q49.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q9: Octal 0.4051 in decimal.
+- Q10: Octal 2357 in hexadecimal.
+- Q34: 3AH − 49H in 8 bits.
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q64: Errors corrected with minimum distance 2t + 1.
+- Q65: Hamming bound for a t-error-correcting code.
+
+[November 2017, Paper 2](../../previous-papers/november-2017-paper-2.md)
+
+- Q2: Add 313 and 322 in base 4.
+- Q7: Binary 1011101011 in octal.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q49: Minimum Hamming distance to correct t errors.
+- Q95: 110101101 in hexadecimal.
+- Q96: (−14) + (−15) in 8 bits.
 
 ---
 

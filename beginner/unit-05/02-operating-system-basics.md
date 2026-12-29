@@ -4,7 +4,7 @@
 
 *The manager between you and the hardware: structure, services, system calls, booting*
 
-**In this lesson:** the basics; What the operating system does for you; System calls, step by step; Structures compared; Policy and mechanism; System boot.
+**In this lesson:** the basics; What the operating system does for you; System calls, step by step; Structures compared; Policy and mechanism; System boot; Memory-mapped I/O and protection.
 
 ## The basics
 
@@ -87,6 +87,31 @@ sequenceDiagram
 5. The kernel starts the drivers and the first process, which starts everything else.
 
 Dual-mode, a **timer** that stops endless loops, and memory limits protect the system from then on.
+
+## Memory-mapped I/O and protection
+
+With special I/O instructions, the OS makes them **privileged**. With memory-mapped I/O there is no special instruction, so the OS keeps the device addresses **out of the user's address space**, and the memory hardware enforces it.
+
+| System | Users | Tasks |
+|---|---|---|
+| MS-DOS | One | One |
+| OS/2 | One | Many |
+| XENIX, UNIX, Linux | Many | Many |
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q54; [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q66.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q66: Which of MS-DOS, XENIX and OS/2 lack multi-user support?
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q54: How is I/O protected with memory-mapped I/O?
 
 ---
 

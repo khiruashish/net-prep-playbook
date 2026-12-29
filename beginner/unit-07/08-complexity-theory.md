@@ -4,7 +4,7 @@
 
 *Which problems are hard: P, NP, NP-complete, reductions, Cook’s theorem*
 
-**In this lesson:** the basics; Lower bounds and comparison trees; P, NP, NP-hard and NP-complete, with a picture; Reducibility, worked.
+**In this lesson:** the basics; Lower bounds and comparison trees; P, NP, NP-hard and NP-complete, with a picture; Reducibility, worked; SAT versions, and the circle of reductions.
 
 ## The basics
 
@@ -84,6 +84,34 @@ So a quick method for vertex cover would give one for clique. **Direction:** kno
 **co-NP:** problems where a "no" answer can be checked quickly, such as "is this formula always true?".
 
 **Pseudo-polynomial:** knapsack takes O(nW). It looks quick, but W may be a huge number written in a few digits, so it is not truly polynomial.
+
+## SAT versions, and the circle of reductions
+
+| Problem | Class |
+|---|---|
+| 2-SAT, Horn-SAT | P |
+| SAT, 3-SAT, circuit SAT | NP-complete |
+| "Is a DNF formula satisfiable?" | P: check each group |
+| "Is a formula always true?" | co-NP-complete |
+
+Deciding whether a Boolean function of n variables can be 1 needs up to 2ⁿ rows by trying all; no quick general method is known.
+
+**NP-complete and NP-hard:** every NP-complete problem is NP-hard, but not the other way round. If P = NP, all NP-complete problems are in P.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q30; December 2024 Q24 (from an unofficial copy); [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q32.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 3](../../previous-papers/december-2016-paper-3.md)
+
+- Q32: Height of a decision tree for sorting.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q30: Cost of deciding whether an n-variable Boolean function can be 1.
 
 ---
 

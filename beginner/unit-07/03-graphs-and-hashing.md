@@ -4,7 +4,7 @@
 
 *Networks of points, and finding data instantly from a computed address*
 
-**In this lesson:** the basics; Adjacency matrix and list, worked; Hash functions; Collision methods, worked; Sets and union-find, worked.
+**In this lesson:** the basics; Adjacency matrix and list, worked; Hash functions; Collision methods, worked; Sets and union-find, worked; Universal hashing.
 
 ## The basics
 
@@ -90,6 +90,32 @@ Start with {1}, {2}, {3}, {4}. Union(1, 2) and Union(3, 4) give two trees. Union
 Two tricks make it nearly constant time: **union by rank** (the shorter tree goes under the taller) and **path compression** (while finding, link every node straight to the root).
 
 **Bit vector:** a set of small numbers as 0s and 1s; union is OR and intersection is AND.
+
+## Universal hashing
+
+If someone knows your hash function, they can choose keys that all collide. **Universal hashing** picks the function at random from a family where any two different keys collide with chance at most 1/m.
+
+**Worked example.** n keys in m places: a given key meets on average (n − 1)/m others. If n ≤ m, that is **less than 1**.
+
+**Perfect hashing:** no collisions at all for a fixed set of keys.
+
+**Worked example.** Linear probing, h = k mod 7: insert 15, 8, 22, 3. 15 → 1. 8 → 1, taken → 2. 22 → 1, 2 taken → 3. 3 → 3, taken → **4**.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q24; [July 2018](../../previous-papers/july-2018-paper-2.md) Q23, Q70.
+
+## Previous-year questions on this lesson
+
+Try these in the official papers. The explained answers are on the linked pages.
+
+
+[December 2016, Paper 2](../../previous-papers/december-2016-paper-2.md)
+
+- Q24: Expected collisions of one key under universal hashing, n ≤ m.
+
+[July 2018, Paper 2](../../previous-papers/july-2018-paper-2.md)
+
+- Q23: Hashing mod 7 with linear probing. Where does 18 go?
+- Q70: h = (7x + 3) mod 4, insert 1, 3, 8, 10.
 
 ---
 
