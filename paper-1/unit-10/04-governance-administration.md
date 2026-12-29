@@ -94,7 +94,7 @@ UGC's motto is *Gyan-Vigyan Vimuktaye*: knowledge liberates.
 | **NBA** | **Programmes** (technical) | Accreditation; Washington Accord |
 | **NIRF** (2015) | Institutions and subjects | **Rank** |
 
-**NAAC's seven criteria** (the classic frame): curricular aspects; teaching, learning and evaluation; research, innovation and extension; infrastructure; student support; governance, leadership and management; institutional values and best practices. NAAC has been moving to new forms (*binary* accreditation and maturity levels), so check [naac.gov.in](http://www.naac.gov.in/) before your exam.
+**NAAC's seven criteria** (the classic frame): curricular aspects; teaching, learning and evaluation; research, innovation and extension; infrastructure; student support; governance, leadership and management; institutional values and best practices. † NAAC is moving to a two-stage system: *binary* accreditation (accredited or not), then *maturity-based* levels 1 to 5. Reports differ on how far it has started, so check [naac.gov.in](http://www.naac.gov.in/) before your exam (checked on 29 December 2026).
 
 **NIRF's five parameters:** teaching, learning and resources; research and professional practice; graduation outcomes; outreach and inclusivity; perception.
 

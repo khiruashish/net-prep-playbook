@@ -123,7 +123,7 @@ flowchart LR
 | Heat wave | Heat action plans |
 
 - **Richter / moment magnitude:** energy; logarithmic. One step more = 10 times the amplitude and about **32** times the energy. **Mercalli:** damage felt.
-- *Focus* is below; the *epicentre* is above it on the surface. India has been divided into seismic zones of rising danger; check the current map of the Bureau of Indian Standards.
+- *Focus* is below; the *epicentre* is above it on the surface. India uses four seismic zones, **II to V**, with V the most dangerous. A 2025 code with a new Zone VI was withdrawn in March 2026, so the 2016 code applies † ([Drishti IAS](https://www.drishtiias.com/daily-updates/daily-news-analysis/rollback-of-seismic-code-of-2025), checked on 29 December 2026).
 
 **In India:** Disaster Management Act, **2005**; **NDMA** (chair: Prime Minister), State authorities (Chief Minister), District authorities (Collector); **NDRF** for rescue.
 

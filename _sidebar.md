@@ -3,7 +3,7 @@
 - [Progress tracker](/progress-tracker.md)
 - **Syllabus**
   - [Syllabus overview](/syllabus/README.md)
-  - [Detailed notes status](/syllabus/detailed-notes.md)
+  - [Detailed notes list](/syllabus/detailed-notes.md)
   - **Paper 1**
     - [1. Teaching Aptitude](/paper-1/01-teaching-aptitude.md)
       - [Teaching: concept, objectives and levels](/paper-1/unit-01/01-teaching-levels-and-objectives.md)

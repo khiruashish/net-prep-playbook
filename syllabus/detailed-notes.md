@@ -2,9 +2,7 @@
 
 [Back to index](../README.md)
 
-Every unit already has short notes and 25 practice questions. The detailed notes explain each topic from beginner to expert level, with diagrams and worked examples. They are being written one unit at a time.
-
-**Ready: 20 of 20 units.** The planned topics follow the headings of the official syllabus.
+Every unit already has short notes and 25 practice questions. The detailed notes explain each topic from beginner to expert level, with diagrams and worked examples. **Ready: 20 of 20 units, 93 pages.** The pages follow the headings of the official syllabus. Facts marked † change with time; check them again before the exam.
 
 ## Paper 1
 

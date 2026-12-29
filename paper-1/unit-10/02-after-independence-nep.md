@@ -93,7 +93,7 @@ Medical and legal education stay outside. The idea is that one body should not m
 **What happened since?**
 
 - The **ANRF Act, 2023** set up the Anusandhan National Research Foundation. It took the place of SERB.
-- The **VBSA Bill, 2025** † proposes one commission in place of UGC, AICTE and NCTE. It was with a Joint Parliamentary Committee, and no report of its passage was found on the check date. So **UGC, AICTE and NCTE continue**.
+- The **VBSA Bill, 2025** † proposes one commission in place of UGC, AICTE and NCTE. It is before a Joint Parliamentary Committee, whose report was not expected in the winter session of December 2026 ([Careers360, 17 December 2026](https://news.careers360.com/vbsa-bill-not-in-parliament-winter-session-2026-dec-21-30-ugc-aicte-ncte-higher-education-commission-jpc-d-purandeswari-report)). So **UGC, AICTE and NCTE continue**. It plans three councils: regulation, accreditation and standards.
 
 **For and against**
 
