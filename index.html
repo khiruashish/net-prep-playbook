@@ -16,6 +16,20 @@
   .sidebar-nav > ul > li > ul > li > ul > li > ul:not(.app-sub-sidebar) { display: none; }
   .sidebar-nav > ul > li > ul > li > ul > li.active > ul:not(.app-sub-sidebar),
   .sidebar-nav > ul > li > ul > li > ul > li:has(li.active) > ul:not(.app-sub-sidebar) { display: block; }
+  /* Tabs at the top of every page. They scroll sideways on a phone. */
+  .app-nav { position: fixed; top: 0; left: 300px; right: 0; margin: 0 !important; background: #fff; border-bottom: 1px solid #ddd; text-align: left; overflow-x: auto; z-index: 15; transition: left .25s ease; }
+  .app-nav > ul { display: flex; padding: 0 80px 0 15px; }
+  .app-nav li { flex: none; margin: 0 22px 0 0; padding: 0; }
+  .app-nav a { display: block; padding: 12px 0; font-weight: 600; border-bottom: 3px solid transparent; }
+  .app-nav a.active { border-bottom: 3px solid #42b983; color: #1f7a54; }
+  body.close .app-nav { left: 0; }
+  .github-corner { top: 48px; }
+  @media (max-width: 768px) {
+    .app-nav, body.close .app-nav { left: 0; }
+    .app-nav > ul { padding-right: 15px; }
+    .github-corner { display: none; }
+    .content { padding-top: 50px; }
+  }
   .markdown-section img { max-width: 100%; }
   .markdown-section .mermaid { text-align: center; overflow-x: auto; }
 </style>
@@ -44,10 +58,12 @@
     name: 'UGC NET Playbook',
     repo: 'https://github.com/khiruashish/net-prep-playbook',
     loadSidebar: true,
-    alias: { '/.*/_sidebar.md': '/_sidebar.md' },
+    loadNavbar: true,
+    alias: { '/.*/_sidebar.md': '/_sidebar.md', '/.*/_navbar.md': '/_navbar.md' },
     relativePath: true,
     subMaxLevel: 2,
     auto2top: true,
+    topMargin: 60,
     noEmoji: true,
     search: { placeholder: 'Search the notes', noData: 'No results', depth: 3 },
     markdown: {
@@ -62,8 +78,22 @@
         }
       }
     },
-    plugins: [function (hook) {
+    plugins: [function (hook, vm) {
       hook.doneEach(function () {
+        // Light the tab of the section that the open page belongs to.
+        var path = vm.route.path;
+        var tab = /^\/beginner\//.test(path) ? '/beginner/'
+          : /^\/(syllabus|paper-[12])\//.test(path) ? '/syllabus/'
+          : /^\/(practice|mock-tests|previous-papers|study-plan)/.test(path) ? path.match(/^\/[^\/]+/)[0]
+          : null;
+        setTimeout(function () {
+          document.querySelectorAll('.app-nav a').forEach(function (a) {
+            var href = a.getAttribute('href').replace('#', '');
+            var on = tab ? href.indexOf(tab) === 0 : (path === '/' || path === '/README') && href === '/';
+            a.classList.toggle('active', on);
+            if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+          });
+        }, 0);
         if (!document.querySelector('.markdown-section .mermaid')) return;
         loadMermaid().then(function () {
           mermaid.run({ querySelector: '.markdown-section .mermaid' });
