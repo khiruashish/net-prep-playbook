@@ -1,6 +1,18 @@
 - [Home](/)
 - [Study plan](/study-plan.md)
 - [Progress tracker](/progress-tracker.md)
+- **Paper 2 from zero (beginners)**
+  - [All lessons](/beginner/README.md)
+  - [1. Discrete Structures and Optimization](/beginner/unit-01.md)
+  - [2. Computer System Architecture](/beginner/unit-02.md)
+  - [3. Programming Languages and Computer Graphics](/beginner/unit-03.md)
+  - [4. Database Management Systems](/beginner/unit-04.md)
+  - [5. System Software and Operating System](/beginner/unit-05.md)
+  - [6. Software Engineering](/beginner/unit-06.md)
+  - [7. Data Structures and Algorithms](/beginner/unit-07.md)
+  - [8. Theory of Computation and Compilers](/beginner/unit-08.md)
+  - [9. Data Communication and Computer Networks](/beginner/unit-09.md)
+  - [10. Artificial Intelligence](/beginner/unit-10.md)
 - **Syllabus**
   - [Syllabus overview](/syllabus/README.md)
   - [Detailed notes list](/syllabus/detailed-notes.md)

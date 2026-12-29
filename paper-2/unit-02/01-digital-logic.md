@@ -4,7 +4,7 @@
 
 **Syllabus covered:** digital computers; logic gates; Boolean algebra; map simplification; combinational circuits; flip-flops; sequential circuits; integrated circuits; decoders; multiplexers; registers and counters; memory unit.
 
-Boolean algebra and maps are explained in [Boolean algebra](../unit-01/06-boolean-algebra.md).
+Boolean algebra and maps are explained in [Boolean algebra](../unit-01/06-boolean-algebra.md). For the seven gates with symbols, truth tables and a circuit diagram, see [logic gates from zero](../../beginner/unit-02.md).
 
 ## From switch to computer
 
