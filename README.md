@@ -8,6 +8,8 @@ Self-study notes for UGC NET **Paper 1** and **Paper 2, Computer Science and App
 2. Choose a schedule in the [study plan](study-plan.md).
 3. Mark your progress in the [tracker](progress-tracker.md).
 
+New to computers? Read [Paper 2 from zero](beginner/README.md) before the detailed notes. It has simple lessons on all ten units, starting with logic gates.
+
 ## Exam pattern
 
 | | Paper 1 | Paper 2 | Total |
