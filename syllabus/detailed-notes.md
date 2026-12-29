@@ -4,7 +4,7 @@
 
 Every unit already has short notes and 25 practice questions. The detailed notes explain each topic from beginner to expert level, with diagrams and worked examples. They are being written one unit at a time.
 
-**Ready: 6 of 20 units.** The planned topics follow the headings of the official syllabus.
+**Ready: 7 of 20 units.** The planned topics follow the headings of the official syllabus.
 
 ## Paper 1
 
@@ -30,7 +30,7 @@ Every unit already has short notes and 25 practice questions. The detailed notes
 | 3. Programming Languages and Computer Graphics | Planned | Language design; data types; C; OOP; C++; web programming; graphics basics; 2-D; 3-D |
 | 4. Database Management Systems | **Done** | [Database concepts and data modelling](../paper-2/unit-04/01-concepts-and-data-modelling.md), [SQL](../paper-2/unit-04/02-sql.md), [Normalisation](../paper-2/unit-04/03-normalisation.md), [Files, indexes and query processing](../paper-2/unit-04/04-query-processing-indexing.md), [Transactions, concurrency, recovery and security](../paper-2/unit-04/05-transactions-recovery-security.md), [Object, distributed and other enhanced databases](../paper-2/unit-04/06-enhanced-data-models.md), [Data warehousing, mining, big data and NoSQL](../paper-2/unit-04/07-warehousing-mining-bigdata-nosql.md) |
 | 5. System Software and Operating System | **Done** | [System software and OS basics](../paper-2/unit-05/01-system-software-and-os-basics.md), [Processes, threads and synchronisation](../paper-2/unit-05/02-processes-threads-synchronisation.md), [CPU scheduling and deadlocks](../paper-2/unit-05/03-cpu-scheduling-and-deadlocks.md), [Memory management](../paper-2/unit-05/04-memory-management.md), [Storage, files and input-output](../paper-2/unit-05/05-storage-files-io.md), [Security, virtual machines, Linux, Windows and distributed systems](../paper-2/unit-05/06-security-vm-linux-windows-distributed.md) |
-| 6. Software Engineering | Planned | Process models; requirements; design; quality; estimation and scheduling; testing; configuration management |
+| 6. Software Engineering | **Done** | [Software process models](../paper-2/unit-06/01-process-models.md), [Requirements and design](../paper-2/unit-06/02-requirements-and-design.md), [Quality, risk, estimation and scheduling](../paper-2/unit-06/03-quality-risk-estimation.md), [Testing and configuration management](../paper-2/unit-06/04-testing-and-configuration.md) |
 | 7. Data Structures and Algorithms | **Done** | [Arrays, stacks, queues and linked lists](../paper-2/unit-07/01-linear-structures.md), [Trees and heaps](../paper-2/unit-07/02-trees-and-heaps.md), [Hashing, sets, searching and sorting](../paper-2/unit-07/03-hashing-searching-sorting.md), [Performance analysis and recurrences](../paper-2/unit-07/04-analysis-and-recurrences.md), [Algorithm design techniques](../paper-2/unit-07/05-design-techniques.md), [Graph algorithms](../paper-2/unit-07/06-graph-algorithms.md), [Lower bounds and complexity theory](../paper-2/unit-07/07-lower-bounds-and-complexity.md), [Selected topics and advanced algorithms](../paper-2/unit-07/08-selected-and-advanced-topics.md) |
 | 8. Theory of Computation and Compilers | Planned | Formal languages; regular; context-free; Turing machines; unsolvable problems; syntax analysis; semantic analysis; run-time; intermediate code; optimisation |
 | 9. Data Communication and Computer Networks | Planned | Data communication; networks; models; layer functions; WWW; security; mobile; cloud and IoT |
