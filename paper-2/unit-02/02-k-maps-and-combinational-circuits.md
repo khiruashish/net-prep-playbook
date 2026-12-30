@@ -221,6 +221,50 @@ To send input number k of a multiplexer to the output, write k in binary on the 
 
 **Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q46; [June 2026](../../previous-papers/2026.md?id=june-2026) Q68, Q69, Q72.
 
+### Half subtractor and full subtractor
+
+A **half subtractor** finds A − B for two bits. It gives a difference D and a **borrow**.
+
+| A | B | D | Borrow |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 1 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 0 |
+
+- D = A ⊕ B, the same as the sum of a half adder.
+- Borrow = A′B. A half adder has AB here, so the only extra part is a NOT gate.
+
+A **full subtractor** also takes the borrow from the column before, called Z:
+
+- D = A ⊕ B ⊕ Z
+- Next borrow = A′B + A′Z + BZ
+
+**One circuit for both jobs.** Computers rarely build a separate subtractor. They pass each bit of B through an XOR gate with a control line M, and also send M into the first carry. M = 0 gives A + B. M = 1 gives A + B′ + 1, which is A − B in 2's complement.
+
+### BCD adder
+
+In **BCD**, each decimal digit has its own 4 bits, so only 0000 to 1001 are allowed. A normal 4-bit adder can give 1010 or more, which is not a BCD digit. The cure is to **add 6 (0110)** when the sum is more than 9.
+
+**Worked example.** 7 + 5: 0111 + 0101 = 1100, which is 12 and too big. Add 0110: 1100 + 0110 = 1 0010. Read it as 1 and 2, so the answer is **12**.
+
+The test for "more than 9" is C = K + Z₈Z₄ + Z₈Z₂, where K is the carry and Z₈, Z₄, Z₂ are sum bits. One BCD digit needs two 4-bit adders and a few gates.
+
+### Making any function with a multiplexer
+
+A multiplexer can replace a whole group of gates. For 3 letters, use a **4-to-1** multiplexer: put A and B on the selection lines, and give each data input 0, 1, C or C′.
+
+**Worked example.** F(A, B, C) = Σ(1, 2, 6, 7)
+
+| A B | Rows | F when C = 0, 1 | Data input |
+|---|---|---|---|
+| 0 0 | 0, 1 | 0, 1 | I₀ = C |
+| 0 1 | 2, 3 | 1, 0 | I₁ = C′ |
+| 1 0 | 4, 5 | 0, 0 | I₂ = 0 |
+| 1 1 | 6, 7 | 1, 1 | I₃ = 1 |
+
+**Rule.** A function of n letters needs a multiplexer with n − 1 selection lines, plus perhaps one NOT gate.
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
@@ -436,6 +480,51 @@ Rows depend on the inputs only: 2⁵ = 32.
 **(B)** a sequential circuit
 
 The same input gave two different outputs, so the circuit remembers something.
+
+</details>
+
+**Q10.** *Subtractor.* What is the borrow output of a half subtractor that finds A − B?
+
+- (A) AB
+- (B) A′B
+- (C) AB′
+- (D) A ⊕ B
+
+<details><summary>Show answer</summary>
+
+**(B)** A′B
+
+You borrow only when A = 0 and B = 1.
+
+</details>
+
+**Q11.** *BCD.* In a BCD adder, two digits give the sum 1101. What must the circuit do next?
+
+- (A) Subtract 0110
+- (B) Add 1010
+- (C) Add 0110
+- (D) Nothing
+
+<details><summary>Show answer</summary>
+
+**(C)** Add 0110
+
+1101 is 13, which is more than 9. 1101 + 0110 = 1 0011, read as 13.
+
+</details>
+
+**Q12.** *Multiplexer.* F(A, B, C) = Σ(1, 2, 6, 7) is built with a 4-to-1 multiplexer. A and B are the selection lines. What goes to the input I₁ (A = 0, B = 1)?
+
+- (A) C′
+- (B) C
+- (C) 0
+- (D) 1
+
+<details><summary>Show answer</summary>
+
+**(A)** C′
+
+Rows 2 and 3 have A B = 0 1. F is 1 at row 2 (C = 0) and 0 at row 3, so the input is C′.
 
 </details>
 

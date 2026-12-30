@@ -24,7 +24,7 @@ For past papers, open [past papers by year](../previous-papers/README.md).
 | Unit | Topics | Questions | Unit test |
 |---|---|---|---|
 | [1. Discrete Structures and Optimization](paper-2-unit-01.md) | 8 | 54 | [25 questions](../paper-2/01-discrete-structures-optimization.md?id=unit-test) |
-| [2. Computer System Architecture](paper-2-unit-02.md) | 12 | 76 | [25 questions](../paper-2/02-computer-system-architecture.md?id=unit-test) |
+| [2. Computer System Architecture](paper-2-unit-02.md) | 12 | 82 | [25 questions](../paper-2/02-computer-system-architecture.md?id=unit-test) |
 | [3. Programming Languages and Computer Graphics](paper-2-unit-03.md) | 9 | 50 | [25 questions](../paper-2/03-programming-languages-graphics.md?id=unit-test) |
 | [4. Database Management Systems](paper-2-unit-04.md) | 9 | 58 | [25 questions](../paper-2/04-database-management-systems.md?id=unit-test) |
 | [5. System Software and Operating System](paper-2-unit-05.md) | 11 | 66 | [25 questions](../paper-2/05-system-software-operating-system.md?id=unit-test) |
