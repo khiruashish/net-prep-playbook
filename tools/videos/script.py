@@ -6,7 +6,7 @@ H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, '..', '..')
 WORDS = set('''AND OR NOT NAND NOR IN OUT IS IF THEN BY TO ADD PUSH POP SELECT DELETE FROM CREATE INSERT GRANT DROP CHAR KEY WHERE GROUP HAVING COUNT
 UPDATE COMMIT ALTER DECIMAL DATE TRUNCATE PRIMARY FOREIGN UNIQUE CHECK DEFAULT INTO SET REVOKE EXPLAIN ORDER SCAN LOOK FIRST FOLLOW NULL RAM ROM RAID LAN WAN MAN
 RISC CISC PERT ZIP JADE STRIPS YARN CAP SACK UNIX MINIX TELNET SOLID SIM FAT ACID MUX OWL WAP RAD ARM ACK COCOMO CAT START ARE A I GEO MEO LEO LOOP END'''.split())
-SAY = {'XOR': 'ex-or', 'XNOR': 'ex-nor', 'CMOS': 'see-moss', 'DRAM': 'dee-ram', 'SRAM': 'ess-ram', 'ASCII': 'askey', 'JPEG': 'jay-peg', 'JSON': 'jason', 'OLAP': 'oh-lap',
+SAY = {'SaaS': 'software as a service', 'PaaS': 'platform as a service', 'IaaS': 'infrastructure as a service', 'XOR': 'ex-or', 'XNOR': 'ex-nor', 'CMOS': 'see-moss', 'DRAM': 'dee-ram', 'SRAM': 'ess-ram', 'ASCII': 'askey', 'JPEG': 'jay-peg', 'JSON': 'jason', 'OLAP': 'oh-lap',
        'NoSQL': 'no S Q L', 'NOSQL': 'no S Q L', 'NewSQL': 'new S Q L', 'VARCHAR': 'var-char', 'INT': 'int', 'DBSCAN': 'D B scan', 'SPARQL': 'sparkle', 'CIDR': 'cider', 'MESI': 'messy', 'MYCIN': 'my-sin',
        'ATRANS': 'A-trans', 'MODI': 'moddy', 'MoSCoW': 'moscow', 'PSPACE': 'P space', 'EXPTIME': 'exp time', 'I/O': 'input output', 'TCP/IP': 'T C P, I P', 'OSPF': 'O S P F', 'POP3': 'pop 3', 'IMAP': 'eye-map',
        'Dijkstra': 'Dike-stra', 'Bezier': 'bezzy-ay', 'Euler': 'oiler', 'Eulerian': 'oilerian', 'Boyce-Codd': 'Boyce Cod', 'Codd': 'Cod', "Codd's": "Cod's", 'Huffman': 'Huffman', 'Bresenham': 'Brezen-ham',

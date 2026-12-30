@@ -1,0 +1,1165 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.576
+UGC NET, paper 2. Unit 10: Artificial Intelligence. This video explains every subtopic from zero, in 9 topics.
+
+00:00:09.600 --> 00:00:11.790
+Topic 1. Approaches to AI.
+
+00:00:12.400 --> 00:00:22.861
+A chess program beats you but cannot make tea. Is it intelligent? AI builds machines that do things which need intelligence when people do them, and it argues about what that means.
+
+00:00:23.600 --> 00:00:25.488
+First, some words that you will need.
+
+00:00:26.000 --> 00:00:28.377
+Agent: something that senses and acts.
+
+00:00:28.800 --> 00:00:31.249
+Rational: does what is best with what it knows.
+
+00:00:31.600 --> 00:00:33.624
+Environment: the world around it.
+
+00:00:34.000 --> 00:00:35.808
+Percept: what it senses now.
+
+00:00:36.200 --> 00:00:37.875
+Here is the whole picture.
+
+00:00:42.400 --> 00:00:43.623
+What AI is.
+
+00:00:44.000 --> 00:00:48.425
+Four views: think like people, act like people, think logically, act rationally.
+
+00:00:49.000 --> 00:00:52.263
+The advantages: Never tired; quick with large data.
+
+00:00:52.600 --> 00:00:53.907
+Dangerous work.
+
+00:00:54.600 --> 00:00:55.900
+The limits: Cost.
+
+00:00:56.400 --> 00:00:58.487
+Copies the prejudice in its data.
+
+00:00:58.800 --> 00:01:00.002
+Jobs change.
+
+00:01:00.400 --> 00:01:01.750
+Hard to explain.
+
+00:01:02.400 --> 00:01:05.666
+Where it helps: Translation, maps, medicine, games, search.
+
+00:01:06.200 --> 00:01:07.311
+Turing test.
+
+00:01:07.800 --> 00:01:13.983
+A judge chats by text with a person and a machine. If the judge cannot tell which is which, the machine passes.
+
+00:01:14.600 --> 00:01:18.090
+The advantage: Simple; needs no definition of thinking.
+
+00:01:18.600 --> 00:01:22.492
+The limit: Tests imitation, not understanding, Searle's Chinese room.
+
+00:01:23.000 --> 00:01:24.745
+Rational agent approach.
+
+00:01:25.200 --> 00:01:29.783
+Judge an agent by how well it reaches its goal and not by how human it is.
+
+00:01:30.400 --> 00:01:34.906
+For example: A vacuum cleaner is rational if it cleans well with what it can sense.
+
+00:01:35.600 --> 00:01:39.163
+The advantage: Can be measured; fits all kinds of machines.
+
+00:01:39.800 --> 00:01:42.484
+The limit: Perfect decisions may take too long.
+
+00:01:43.000 --> 00:01:47.299
+A common mistake. Rational does not mean all-knowing. It may still be unlucky.
+
+00:01:47.800 --> 00:01:49.081
+Kinds of agents.
+
+00:01:49.600 --> 00:01:58.384
+Simple reflex: if this, then that. Model-based: remembers the world. Goal-based: plans. Utility-based: chooses the best. Learning: improves.
+
+00:01:59.000 --> 00:02:02.855
+Picture it like this. A thermostat is a simple reflex agent.
+
+00:02:03.400 --> 00:02:05.650
+Where it helps: Reflex: thermostat.
+
+00:02:06.000 --> 00:02:07.648
+Goal-based: route planner.
+
+00:02:08.000 --> 00:02:09.738
+Learning: recommendations.
+
+00:02:10.400 --> 00:02:11.869
+Kinds of environments.
+
+00:02:12.400 --> 00:02:18.799
+Fully or partly visible, certain or uncertain, one step or many, still or changing, single or many agents.
+
+00:02:19.400 --> 00:02:24.434
+For example: Chess: fully visible, many agents. Driving: partly visible, changing.
+
+00:02:25.000 --> 00:02:27.658
+Where it helps: Shows which kind of agent is needed.
+
+00:02:28.800 --> 00:02:31.170
+Topic 2. Problem solving and search.
+
+00:02:31.800 --> 00:02:39.874
+You lost your keys. You may search room by room, or first where you usually put them. The second is heuristic search: a good hint saves work.
+
+00:02:40.600 --> 00:02:42.488
+First, some words that you will need.
+
+00:02:43.000 --> 00:02:44.727
+State: one situation.
+
+00:02:45.200 --> 00:02:47.147
+Goal: the wanted situation.
+
+00:02:47.600 --> 00:02:49.607
+Operator: a possible action.
+
+00:02:50.000 --> 00:02:53.051
+Heuristic h, n,: a guess of the remaining cost.
+
+00:02:53.600 --> 00:02:55.389
+g of n: the cost so far.
+
+00:02:55.800 --> 00:02:57.475
+Here is the whole picture.
+
+00:03:02.000 --> 00:03:03.916
+State space representation.
+
+00:03:04.400 --> 00:03:09.550
+Describe a problem by start, actions, goal and cost. Solving means finding a way.
+
+00:03:10.200 --> 00:03:15.398
+For example: 8-puzzle: a state is one arrangement and an action moves the empty place.
+
+00:03:16.000 --> 00:03:18.672
+The advantage: One method for many problems.
+
+00:03:19.200 --> 00:03:21.454
+The limit: The number of states explodes.
+
+00:03:22.000 --> 00:03:23.424
+Uninformed search.
+
+00:03:23.800 --> 00:03:28.334
+Without a hint: breadth-first, depth-first, iterative deepening, uniform cost.
+
+00:03:29.000 --> 00:03:31.326
+The advantage: Works for every problem.
+
+00:03:32.000 --> 00:03:33.269
+The limit: Slow.
+
+00:03:33.800 --> 00:03:35.496
+Heuristic search techniques.
+
+00:03:36.000 --> 00:03:38.355
+Use a hint to go first where it looks good.
+
+00:03:39.000 --> 00:03:41.070
+The advantage: Much less searching.
+
+00:03:41.600 --> 00:03:43.681
+The limit: A poor hint misleads.
+
+00:03:44.200 --> 00:03:46.449
+Where it helps: Maps, puzzles, planning.
+
+00:03:47.000 --> 00:03:49.255
+Greedy best-first and hill climbing.
+
+00:03:49.800 --> 00:03:54.170
+Greedy: go to the smallest h. Hill climbing: always to the best neighbour.
+
+00:03:54.800 --> 00:03:57.558
+The advantage: Quick, little memory, hill climbing.
+
+00:03:58.200 --> 00:04:00.131
+The limits: May miss the best way.
+
+00:04:00.600 --> 00:04:02.680
+Hill climbing stops on a small hill.
+
+00:04:03.200 --> 00:04:04.462
+A-star search.
+
+00:04:05.000 --> 00:04:09.559
+Choose the smallest f equals g plus h: the way so far plus the guess.
+
+00:04:10.200 --> 00:04:14.540
+For example: f of a node with g equals 3 and h equals 4 is 7.
+
+00:04:15.200 --> 00:04:19.735
+The advantage: Finds the best way if h never guesses too high, tree search.
+
+00:04:20.400 --> 00:04:22.233
+The limit: Needs much memory.
+
+00:04:22.800 --> 00:04:24.988
+Where it helps: Maps, games, robots.
+
+00:04:25.600 --> 00:04:26.696
+Game playing.
+
+00:04:27.200 --> 00:04:31.461
+Two players with opposite wishes. We draw a tree of moves and counter-moves.
+
+00:04:32.000 --> 00:04:35.362
+The limit: Chess has far too many positions to look at all of them.
+
+00:04:36.000 --> 00:04:40.627
+Where it helps: Chess, draughts; also trade and defence questions with an opponent.
+
+00:04:41.200 --> 00:04:42.454
+Min-max search.
+
+00:04:43.000 --> 00:04:47.323
+I choose the largest value; I expect my opponent to choose the smallest.
+
+00:04:48.000 --> 00:04:49.747
+Look at the picture for a moment.
+
+00:04:54.400 --> 00:05:00.751
+For example: My moves lead to, 3, 5, and, 2, 9. The opponent would give 3 and 2, so I take the first.
+
+00:05:01.400 --> 00:05:06.082
+The limit: The tree is too large for whole games, so we stop at some depth and estimate.
+
+00:05:06.600 --> 00:05:08.117
+Alpha-beta cut-off.
+
+00:05:08.600 --> 00:05:11.410
+Do not look at branches that cannot change the decision.
+
+00:05:12.000 --> 00:05:21.714
+Picture it like this. One shop offers 100 rupees. In the second shop, once you hear at least 120 rupees, you need not ask for the exact price.
+
+00:05:22.400 --> 00:05:25.117
+The advantage: Same answer, much less work.
+
+00:05:25.800 --> 00:05:28.733
+The limit: Saves most only with a good order of moves.
+
+00:05:30.000 --> 00:05:32.368
+Topic 3. Knowledge representation.
+
+00:05:33.000 --> 00:05:42.110
+How would you tell a computer that birds usually fly but penguins do not? Facts must be put into a form with which it can think. That is knowledge representation.
+
+00:05:43.000 --> 00:05:44.887
+First, some words that you will need.
+
+00:05:45.400 --> 00:05:47.410
+Fact: a statement about the world.
+
+00:05:47.800 --> 00:05:49.063
+Rule: if... then.
+
+00:05:49.600 --> 00:05:51.422
+Inference: getting new facts.
+
+00:05:51.800 --> 00:05:54.275
+Inheritance: taking properties from above.
+
+00:05:54.800 --> 00:05:57.603
+Ontology: agreed words and their relations.
+
+00:05:58.000 --> 00:05:59.675
+Here is the whole picture.
+
+00:06:04.200 --> 00:06:05.342
+Logic.
+
+00:06:05.800 --> 00:06:08.017
+Facts as formulas: Bird, tweety.
+
+00:06:08.600 --> 00:06:11.375
+The advantage: Exact; safe conclusions.
+
+00:06:12.000 --> 00:06:14.218
+The limit: Poor with usually and perhaps.
+
+00:06:14.800 --> 00:06:16.235
+Semantic networks.
+
+00:06:16.600 --> 00:06:19.450
+A picture of things and links such as is a and has.
+
+00:06:20.000 --> 00:06:22.370
+The advantage: Natural, easy to see.
+
+00:06:23.000 --> 00:06:25.227
+The limits: Meaning of links is not fixed.
+
+00:06:25.600 --> 00:06:27.211
+Exceptions are difficult.
+
+00:06:27.800 --> 00:06:28.644
+Frames.
+
+00:06:29.000 --> 00:06:34.193
+A form with slots: Bird: wings equals 2, flies equals yes, unless told otherwise.
+
+00:06:34.800 --> 00:06:38.163
+The advantage: Default values, everything in one place.
+
+00:06:38.800 --> 00:06:41.009
+The limit: No standard way of reasoning.
+
+00:06:41.600 --> 00:06:42.427
+Rules.
+
+00:06:42.800 --> 00:06:50.172
+if fever and cough then perhaps flu. Forward chaining: from facts to conclusion. Backward chaining: from a question to the facts.
+
+00:06:50.800 --> 00:06:53.563
+The advantage: Easy to add and to explain.
+
+00:06:54.200 --> 00:06:56.391
+The limit: Many rules may conflict.
+
+00:06:57.000 --> 00:06:57.739
+Scripts.
+
+00:06:58.200 --> 00:07:02.367
+The usual order of events: restaurant: enter, order, eat, pay, leave.
+
+00:07:03.000 --> 00:07:05.498
+The advantage: Fills in what was not said.
+
+00:07:06.000 --> 00:07:08.571
+The limit: Fits only standard situations.
+
+00:07:09.200 --> 00:07:10.898
+Conceptual dependency.
+
+00:07:11.400 --> 00:07:16.589
+Reduces sentences to a few basic actions, so different words with one meaning look alike.
+
+00:07:17.200 --> 00:07:21.472
+For example: Give, sell and present are all a transfer of possession, A-trans.
+
+00:07:22.000 --> 00:07:24.842
+The limit: Much work even for simple sentences.
+
+00:07:25.400 --> 00:07:26.538
+Ontologies.
+
+00:07:27.000 --> 00:07:30.247
+A shared dictionary with classes, properties and relations.
+
+00:07:30.800 --> 00:07:33.582
+Where it helps: Medicine, Semantic Web, agents.
+
+00:07:34.200 --> 00:07:35.549
+Expert systems.
+
+00:07:36.000 --> 00:07:42.211
+A program with the knowledge of an expert: knowledge base, inference engine, explanation, user interface.
+
+00:07:42.800 --> 00:07:44.547
+Look at the picture for a moment.
+
+00:07:49.200 --> 00:07:52.593
+The advantage: Always there, never tired, explains itself.
+
+00:07:53.200 --> 00:07:55.669
+The limits: Narrow; knowledge is hard to collect.
+
+00:07:56.000 --> 00:07:57.329
+No common sense.
+
+00:07:58.000 --> 00:08:00.893
+Where it helps: Diagnosis, MYCIN, repair, loans.
+
+00:08:01.400 --> 00:08:02.967
+Handling uncertainty.
+
+00:08:03.400 --> 00:08:07.658
+Probability and Bayes, certainty factors, fuzzy logic, Dempster-Shafer.
+
+00:08:08.200 --> 00:08:10.927
+For example: 80% sure that it is flu.
+
+00:08:11.600 --> 00:08:14.917
+The advantage: Useful advice from incomplete facts.
+
+00:08:15.600 --> 00:08:17.687
+The limit: The numbers are hard to get.
+
+00:08:18.200 --> 00:08:20.938
+Where it helps: Diagnosis, weather, fault finding.
+
+00:08:22.200 --> 00:08:23.624
+Topic 4. Planning.
+
+00:08:24.400 --> 00:08:31.512
+To make tea you need hot water, and for that a filled kettle. You think backwards from the goal and then act forwards. That is planning.
+
+00:08:32.400 --> 00:08:34.288
+First, some words that you will need.
+
+00:08:34.800 --> 00:08:36.662
+Goal: what must be true at the end.
+
+00:08:37.200 --> 00:08:39.682
+Precondition: what must be true before an action.
+
+00:08:40.200 --> 00:08:42.215
+Effect: what the action changes.
+
+00:08:42.600 --> 00:08:44.615
+Operator: an action with both.
+
+00:08:45.000 --> 00:08:46.668
+Plan: actions in order.
+
+00:08:47.200 --> 00:08:53.099
+Here is the whole picture: Fill the kettle, then Boil water, then Put in tea, then Pour, then Tea is ready.
+
+00:08:54.000 --> 00:08:55.853
+Components of a planning system.
+
+00:08:56.400 --> 00:09:01.063
+Choose an action, carry it out in thought, notice success, notice dead ends, repair.
+
+00:09:01.600 --> 00:09:04.402
+Where it helps: Robots, factories, space missions.
+
+00:09:05.000 --> 00:09:05.743
+strips.
+
+00:09:06.200 --> 00:09:09.661
+Each action has three lists: precondition, add, delete.
+
+00:09:10.200 --> 00:09:16.596
+For example: Pick up A: needs hand empty and A free. Add: holding A. Delete: hand empty, A on the table.
+
+00:09:17.200 --> 00:09:19.232
+The advantage: Simple and clear.
+
+00:09:19.800 --> 00:09:22.588
+The limit: Cannot express time or uncertainty.
+
+00:09:23.200 --> 00:09:24.581
+Goal stack planning.
+
+00:09:25.000 --> 00:09:27.720
+Put goals on a pile and solve the top one first.
+
+00:09:28.400 --> 00:09:31.009
+The limit: Solving one goal may destroy another.
+
+00:09:31.600 --> 00:09:33.564
+Linear and non-linear planning.
+
+00:09:34.000 --> 00:09:38.515
+Linear: one goal after another. Non-linear: steps of several goals are mixed.
+
+00:09:39.200 --> 00:09:42.228
+The advantages: Linear: simple, little searching.
+
+00:09:42.600 --> 00:09:44.735
+Non-linear: finds better plans.
+
+00:09:45.400 --> 00:09:47.578
+The limits: Linear: may miss short plans.
+
+00:09:48.000 --> 00:09:50.088
+Non-linear: much larger search.
+
+00:09:50.600 --> 00:09:56.306
+A common mistake. The Sussman anomaly: three blocks that a linear planner cannot stack in the best way.
+
+00:09:57.000 --> 00:09:58.464
+Hierarchical planning.
+
+00:09:59.000 --> 00:10:01.200
+First the large steps, then the details.
+
+00:10:01.800 --> 00:10:07.051
+Picture it like this. Holiday: book, travel, stay. Only later: which bus to the station?
+
+00:10:07.600 --> 00:10:09.403
+The advantage: Less searching.
+
+00:10:10.000 --> 00:10:11.451
+Partial order planning.
+
+00:10:12.000 --> 00:10:13.952
+Fix the order only where needed.
+
+00:10:14.600 --> 00:10:20.561
+For example: Left sock before left shoe, right sock before right shoe; left or right first does not matter.
+
+00:10:21.200 --> 00:10:24.552
+The advantage: Flexible; steps can run in parallel.
+
+00:10:25.200 --> 00:10:27.465
+The limit: More complicated to manage.
+
+00:10:28.600 --> 00:10:31.066
+Topic 5. Natural language processing.
+
+00:10:31.800 --> 00:10:41.204
+I saw the man with the telescope. Who has the telescope? You guess from the situation. A computer must learn even this. Natural language processing teaches it.
+
+00:10:42.000 --> 00:10:43.888
+First, some words that you will need.
+
+00:10:44.400 --> 00:10:46.698
+Corpus: a large collection of texts.
+
+00:10:47.200 --> 00:10:49.090
+Morphology: parts of words.
+
+00:10:49.600 --> 00:10:51.324
+Syntax: order of words.
+
+00:10:51.800 --> 00:10:53.155
+Semantics: meaning.
+
+00:10:53.600 --> 00:10:55.892
+Pragmatics: meaning in the situation.
+
+00:10:56.400 --> 00:11:02.485
+Here is the whole picture: Sound or text, then Words, then Sentence structure, then Meaning, then Intention.
+
+00:11:03.400 --> 00:11:04.880
+What NLP is.
+
+00:11:05.400 --> 00:11:08.412
+Computers that understand and make human language.
+
+00:11:09.000 --> 00:11:11.482
+The advantage: Talk to machines naturally.
+
+00:11:12.000 --> 00:11:15.510
+The limit: Language is ambiguous, changes, and has irony.
+
+00:11:16.200 --> 00:11:19.100
+Where it helps: Translation, chat, search, correction.
+
+00:11:19.800 --> 00:11:21.200
+Grammar and language.
+
+00:11:21.600 --> 00:11:26.731
+A grammar says which sentences are correct: sentence, then noun phrase plus verb phrase.
+
+00:11:27.400 --> 00:11:30.747
+The advantage: Few rules describe endless sentences.
+
+00:11:31.400 --> 00:11:34.359
+The limit: People often speak without following the rules.
+
+00:11:35.000 --> 00:11:36.276
+Parsing techniques.
+
+00:11:36.800 --> 00:11:45.446
+Find the structure. Top-down: from the sentence to the words. Bottom-up: from words to the sentence. Chart parsing remembers parts already found.
+
+00:11:46.000 --> 00:11:47.747
+Look at the picture for a moment.
+
+00:11:52.400 --> 00:11:55.003
+The limit: One sentence may have many trees.
+
+00:11:55.600 --> 00:11:57.117
+Semantic analysis.
+
+00:11:57.600 --> 00:11:59.269
+What do the words mean together?
+
+00:11:59.800 --> 00:12:02.358
+For example: Bank near river or near money.
+
+00:12:03.000 --> 00:12:06.692
+Where it helps: Search engines, translation, answering questions.
+
+00:12:07.200 --> 00:12:08.315
+Pragmatics.
+
+00:12:08.800 --> 00:12:10.354
+What does the speaker want?
+
+00:12:11.000 --> 00:12:15.746
+For example: Can you open the window? is a request and not a question about strength.
+
+00:12:16.400 --> 00:12:19.137
+The limit: Needs knowledge of the world and the speaker.
+
+00:12:19.800 --> 00:12:21.645
+Where it helps: Voice assistants.
+
+00:12:22.200 --> 00:12:27.982
+A common mistake. Syntax: form. Semantics: literal meaning. Pragmatics: meaning in use.
+
+00:12:29.200 --> 00:12:31.442
+Topic 6. Multi-agent systems.
+
+00:12:32.200 --> 00:12:41.044
+Ants have no manager, yet they build a city. Many simple beings that talk to each other solve big tasks. Multi-agent systems copy this idea.
+
+00:12:41.800 --> 00:12:43.688
+First, some words that you will need.
+
+00:12:44.200 --> 00:12:46.726
+Agent: a program that decides for itself.
+
+00:12:47.200 --> 00:12:49.301
+Autonomy: acting without orders.
+
+00:12:49.800 --> 00:12:51.933
+Protocol: rules of conversation.
+
+00:12:52.400 --> 00:12:54.653
+Negotiation: reaching an agreement.
+
+00:12:55.200 --> 00:12:57.389
+Ontology: shared meaning of words.
+
+00:12:57.800 --> 00:12:59.475
+Here is the whole picture.
+
+00:13:04.000 --> 00:13:05.538
+Agents and objects.
+
+00:13:06.000 --> 00:13:10.125
+An object does what it is told. An agent decides whether to do it.
+
+00:13:10.800 --> 00:13:15.601
+Picture it like this. Objects do it for free; agents do it because they want to.
+
+00:13:16.200 --> 00:13:21.403
+Where it helps: Use objects for obedient parts, agents for partners with their own aims.
+
+00:13:22.000 --> 00:13:23.865
+Agents and expert systems.
+
+00:13:24.400 --> 00:13:30.304
+An expert system gives advice when asked. An agent also senses, acts and talks with others.
+
+00:13:31.000 --> 00:13:34.251
+Where it helps: Expert system: advice on a disease.
+
+00:13:34.600 --> 00:13:37.277
+Agent: watches the patient and calls for help.
+
+00:13:37.800 --> 00:13:39.999
+Structure of a multi-agent system.
+
+00:13:40.400 --> 00:13:45.726
+Agents, environment, a way to talk, rules and roles, and a directory: who can do what?
+
+00:13:46.400 --> 00:13:49.342
+The advantage: Parallel, robust, grows easily.
+
+00:13:50.000 --> 00:13:52.056
+The limits: Hard to predict and test.
+
+00:13:52.400 --> 00:13:53.565
+Much talking.
+
+00:13:54.200 --> 00:13:57.308
+Where it helps: Traffic, energy networks, trade, robots.
+
+00:13:58.000 --> 00:13:59.592
+Agent communication.
+
+00:14:00.000 --> 00:14:06.585
+Messages with a purpose: ask, tell, offer, accept. Languages: KQML, FIPA-ACL.
+
+00:14:07.200 --> 00:14:10.706
+The advantage: Agents by different makers can work together.
+
+00:14:11.400 --> 00:14:14.356
+The limit: Only if they also share the meaning of words.
+
+00:14:15.000 --> 00:14:16.278
+Semantic Web.
+
+00:14:16.800 --> 00:14:19.022
+Web pages with meaning for machines.
+
+00:14:19.600 --> 00:14:23.341
+The main points. RDF: subject, predicate, object.
+
+00:14:23.800 --> 00:14:25.525
+owl: describes classes.
+
+00:14:26.000 --> 00:14:27.823
+SPARQL: asks questions.
+
+00:14:28.400 --> 00:14:30.147
+Look at the picture for a moment.
+
+00:14:34.800 --> 00:14:38.332
+The advantage: Machines can combine facts from many sites.
+
+00:14:39.000 --> 00:14:41.508
+The limit: Somebody must write the descriptions.
+
+00:14:42.200 --> 00:14:44.178
+Knowledge sharing with ontologies.
+
+00:14:44.600 --> 00:14:49.322
+Both sides use the same word for the same thing. Price means with or without tax?
+
+00:14:50.000 --> 00:14:52.214
+The advantage: No misunderstanding.
+
+00:14:52.800 --> 00:14:55.189
+The limit: Agreeing on the words takes long.
+
+00:14:55.800 --> 00:14:57.466
+Agent development tools.
+
+00:14:58.000 --> 00:15:01.043
+jade, Java, JSON, Net Logo, simulation.
+
+00:15:01.600 --> 00:15:05.218
+The advantage: Messages and directories are ready to use.
+
+00:15:05.800 --> 00:15:07.885
+The limit: Each tool must be learned.
+
+00:15:09.000 --> 00:15:10.798
+Topic 7. Fuzzy sets.
+
+00:15:11.400 --> 00:15:22.958
+Is 25 degrees warm? Partly. Is a man of 175 cm tall? A little. Ordinary logic knows only yes and no; fuzzy logic allows 0.6 yes.
+
+00:15:23.800 --> 00:15:25.688
+First, some words that you will need.
+
+00:15:26.200 --> 00:15:27.839
+Crisp: with a sharp border.
+
+00:15:28.200 --> 00:15:30.887
+Membership: degree of belonging, 0 to 1.
+
+00:15:31.400 --> 00:15:34.902
+Linguistic variable: a variable with words as values.
+
+00:15:35.400 --> 00:15:37.254
+Fuzzify: number to words.
+
+00:15:37.800 --> 00:15:39.681
+Defuzzify: words to number.
+
+00:15:40.200 --> 00:15:48.080
+Here is the whole picture: Measured number, then Fuzzification, then Rules, then Inference, then Defuzzification, then Control number.
+
+00:15:49.000 --> 00:15:50.439
+Notion of fuzziness.
+
+00:15:50.800 --> 00:15:52.903
+Things can belong partly to a group.
+
+00:15:53.600 --> 00:15:55.757
+The advantage: Fits human words.
+
+00:15:56.400 --> 00:15:58.812
+The limit: The borders are a matter of opinion.
+
+00:15:59.400 --> 00:16:08.975
+A common mistake. Fuzzy is not probability. 0.7 full describes a glass that you can see. 70% chance is about something you do not know.
+
+00:16:09.600 --> 00:16:11.095
+Membership functions.
+
+00:16:11.600 --> 00:16:14.921
+A curve that tells the degree: triangle, trapezium, bell.
+
+00:16:15.600 --> 00:16:22.287
+For example: Warm as triangle, 15, 25, 35: 20 degrees has degree 0.5.
+
+00:16:22.800 --> 00:16:29.749
+Triangles and trapeziums for cold, warm and hot. They overlap, so one temperature can be partly warm and partly hot.
+
+00:16:31.400 --> 00:16:34.985
+Where it helps: Turning expert words such as warm into numbers.
+
+00:16:35.600 --> 00:16:37.925
+Fuzzification and defuzzification.
+
+00:16:38.400 --> 00:16:45.422
+First turn a number into degrees; at the end turn the fuzzy result into one number, usually by the centre of gravity.
+
+00:16:46.000 --> 00:16:49.157
+The limit: Defuzzifying throws away some information.
+
+00:16:49.800 --> 00:16:51.737
+Operations on fuzzy sets.
+
+00:16:52.200 --> 00:16:56.540
+Union: maximum. Intersection: minimum. Complement: 1 minus degree.
+
+00:16:57.200 --> 00:17:05.520
+For example: Degrees 0.3 and 0.8: or 0.8, and 0.3, not 0.7 and 0.2.
+
+00:17:06.200 --> 00:17:08.676
+Where it helps: Joining conditions in rules.
+
+00:17:09.200 --> 00:17:11.968
+A common mistake. A or not A need not be 1.
+
+00:17:12.600 --> 00:17:15.207
+Fuzzy functions and linguistic variables.
+
+00:17:15.600 --> 00:17:23.538
+A variable whose values are words: speed equals slow, medium, fast. Very makes sharper, square, and more or less makes wider, root.
+
+00:17:24.200 --> 00:17:27.100
+The advantage: Rules read like normal speech.
+
+00:17:27.600 --> 00:17:28.925
+Fuzzy relations.
+
+00:17:29.400 --> 00:17:34.832
+x is much larger than y with a degree for each pair. Relations are joined by max-min.
+
+00:17:35.400 --> 00:17:38.644
+Where it helps: Similarity of customers, matching patterns.
+
+00:17:39.200 --> 00:17:40.907
+Fuzzy rules and inference.
+
+00:17:41.400 --> 00:17:48.607
+if it is hot and humid then fan is fast. Mamdani: the result is a fuzzy set. Sugeno: a number or formula.
+
+00:17:49.200 --> 00:17:52.223
+The advantages: Mamdani: easy to understand.
+
+00:17:52.600 --> 00:17:54.559
+Sugeno: quick to calculate.
+
+00:17:55.200 --> 00:17:57.858
+The limit: Many inputs need very many rules.
+
+00:17:58.400 --> 00:18:00.688
+Fuzzy control and rule-based systems.
+
+00:18:01.200 --> 00:18:04.679
+Four parts: fuzzifier, rule base, inference, defuzzifier.
+
+00:18:05.200 --> 00:18:08.549
+The advantages: No exact mathematical model needed.
+
+00:18:09.000 --> 00:18:10.251
+Smooth control.
+
+00:18:10.800 --> 00:18:13.247
+The limits: Rules must be found by trial.
+
+00:18:13.600 --> 00:18:15.112
+Hard to prove correct.
+
+00:18:15.800 --> 00:18:19.467
+Where it helps: Washing machines, air conditioners, trains, cameras.
+
+00:18:20.600 --> 00:18:22.794
+Topic 8. Genetic algorithms.
+
+00:18:23.400 --> 00:18:32.117
+Farmers have bred better wheat for centuries: choose the best, cross them, now and then something new appears. Genetic algorithms do this with solutions.
+
+00:18:33.000 --> 00:18:34.888
+First, some words that you will need.
+
+00:18:35.400 --> 00:18:37.518
+Chromosome: one coded solution.
+
+00:18:38.000 --> 00:18:39.637
+Gene: one part of it.
+
+00:18:40.000 --> 00:18:41.958
+Population: many solutions.
+
+00:18:42.400 --> 00:18:44.005
+Fitness: how good it is.
+
+00:18:44.400 --> 00:18:46.128
+Generation: one round.
+
+00:18:46.600 --> 00:18:55.174
+Here is the whole picture: Start population, then Measure fitness, then Select, then Crossover, then Mutation, then New population, and round again.
+
+00:18:56.000 --> 00:18:57.934
+What a genetic algorithm is.
+
+00:18:58.400 --> 00:19:02.085
+A search that improves many solutions together by copying evolution.
+
+00:19:02.600 --> 00:19:04.946
+The advantages: Needs no derivative.
+
+00:19:05.400 --> 00:19:07.373
+Searches many places at once.
+
+00:19:07.800 --> 00:19:09.475
+Good for strange problems.
+
+00:19:10.000 --> 00:19:12.374
+The limits: No promise of the best answer.
+
+00:19:12.800 --> 00:19:13.401
+Slow.
+
+00:19:13.800 --> 00:19:15.021
+Many settings.
+
+00:19:15.600 --> 00:19:18.394
+Where it helps: Timetables, design, routes, tuning.
+
+00:19:19.000 --> 00:19:20.533
+Encoding strategies.
+
+00:19:21.000 --> 00:19:25.799
+Write a solution as a string: binary, numbers, order, for routes, or tree, for programs.
+
+00:19:26.400 --> 00:19:29.483
+For example: 13 as 01101.
+
+00:19:30.000 --> 00:19:32.656
+The limit: A bad coding makes useless children.
+
+00:19:33.200 --> 00:19:34.440
+Fitness function.
+
+00:19:34.800 --> 00:19:37.340
+A number for quality. It guides everything.
+
+00:19:38.000 --> 00:19:40.935
+The limit: A wrong fitness function brings a wrong winner.
+
+00:19:41.600 --> 00:19:42.491
+Selection.
+
+00:19:43.000 --> 00:19:49.366
+Better ones become parents more often: roulette wheel, tournament, rank. Elitism keeps the best unchanged.
+
+00:19:50.000 --> 00:19:53.342
+The advantages: Tournament: simple, easily adjusted.
+
+00:19:53.800 --> 00:19:56.035
+Elitism: the best is never lost.
+
+00:19:56.600 --> 00:19:59.657
+The limit: Too strong a choice removes variety early.
+
+00:20:00.200 --> 00:20:01.493
+Crossover.
+
+00:20:02.000 --> 00:20:03.918
+Two parents exchange parts.
+
+00:20:04.600 --> 00:20:15.232
+For example: Cut both after the third bit. 110 and 0 1, with 001 and 1 0, give 11010 and 00101.
+
+00:20:15.800 --> 00:20:18.732
+The advantage: Joins good parts of two solutions.
+
+00:20:19.400 --> 00:20:24.145
+The limit: For routes, simple cutting visits a city twice; special methods are needed.
+
+00:20:24.800 --> 00:20:25.812
+Mutation.
+
+00:20:26.200 --> 00:20:28.198
+A small random change, seldom.
+
+00:20:28.800 --> 00:20:31.398
+The advantage: Brings back lost variety.
+
+00:20:32.000 --> 00:20:34.467
+The limit: Too much makes it a blind search.
+
+00:20:35.000 --> 00:20:36.447
+The GA cycle.
+
+00:20:36.800 --> 00:20:40.733
+Repeat until it is good enough, no longer improves, or time is over.
+
+00:20:41.400 --> 00:20:45.451
+Where it helps: Any problem where you can say which of two solutions is better.
+
+00:20:46.000 --> 00:20:47.891
+Problem solving using GA.
+
+00:20:48.400 --> 00:20:53.545
+Decide coding, fitness, population size and rates, run, and check with several starts.
+
+00:20:54.200 --> 00:20:56.915
+The limit: Try a simple exact method first.
+
+00:20:57.600 --> 00:21:00.866
+Where it helps: Timetables, delivery routes, antenna shapes.
+
+00:21:02.000 --> 00:21:04.457
+Topic 9. Artificial neural networks.
+
+00:21:05.200 --> 00:21:15.119
+A child sees many cats and dogs and one day tells them apart without a rule. A neural network learns so too: from examples, by changing the strength of its connections.
+
+00:21:16.000 --> 00:21:17.888
+First, some words that you will need.
+
+00:21:18.400 --> 00:21:20.724
+Neuron: a small calculating unit.
+
+00:21:21.200 --> 00:21:23.040
+Weight: strength of a connection.
+
+00:21:23.400 --> 00:21:25.004
+Bias: shifts the limit.
+
+00:21:25.400 --> 00:21:28.000
+Activation: turns the sum into an output.
+
+00:21:28.400 --> 00:21:30.745
+Epoch: one pass through all examples.
+
+00:21:31.200 --> 00:21:33.266
+Learning rate: size of the steps.
+
+00:21:33.800 --> 00:21:35.475
+Here is the whole picture.
+
+00:21:40.000 --> 00:21:41.594
+What a neural network is.
+
+00:21:42.000 --> 00:21:48.325
+Many simple units joined in layers. Each multiplies its inputs by weights, adds, and passes on a result.
+
+00:21:49.000 --> 00:21:51.395
+The advantages: Learns from examples.
+
+00:21:51.800 --> 00:21:53.099
+Tolerates noise.
+
+00:21:53.400 --> 00:21:54.784
+Runs in parallel.
+
+00:21:55.400 --> 00:21:57.650
+The limits: Needs much data and power.
+
+00:21:58.000 --> 00:21:59.350
+Hard to explain.
+
+00:22:00.000 --> 00:22:03.163
+Where it helps: Pictures, speech, translation, forecasts.
+
+00:22:03.800 --> 00:22:05.224
+Supervised learning.
+
+00:22:05.600 --> 00:22:08.669
+With a teacher: every example has the right answer.
+
+00:22:09.200 --> 00:22:11.080
+The limit: Labels cost work.
+
+00:22:11.600 --> 00:22:14.332
+Where it helps: Recognising letters, prices.
+
+00:22:15.000 --> 00:22:16.607
+Unsupervised learning.
+
+00:22:17.000 --> 00:22:19.649
+Without answers: finds groups by itself.
+
+00:22:20.200 --> 00:22:22.930
+Where it helps: Customer groups, compressing data.
+
+00:22:23.600 --> 00:22:25.117
+Reinforcement learning.
+
+00:22:25.600 --> 00:22:28.321
+By reward and punishment, like training a dog.
+
+00:22:29.000 --> 00:22:31.715
+The limit: Many trials; reward may come late.
+
+00:22:32.400 --> 00:22:34.247
+Where it helps: Games, robots.
+
+00:22:34.800 --> 00:22:36.124
+Single perceptron.
+
+00:22:36.600 --> 00:22:38.982
+One unit that divides with a straight line.
+
+00:22:39.600 --> 00:22:45.550
+For example: Weights 1 and 1, limit 1.5: gives and. Limit 0.5: gives or.
+
+00:22:46.200 --> 00:22:51.335
+One straight line can separate the results of and. No single line can do it for XOR.
+
+00:22:53.000 --> 00:22:56.434
+The advantage: Simple; surely learns if a line exists.
+
+00:22:57.000 --> 00:22:58.873
+The limit: Cannot learn XOR.
+
+00:22:59.400 --> 00:23:00.995
+Multi-layer perceptron.
+
+00:23:01.400 --> 00:23:07.983
+Hidden layers between input and output, trained by backpropagation: compare, send the error back, correct the weights.
+
+00:23:08.600 --> 00:23:10.347
+Look at the picture for a moment.
+
+00:23:15.000 --> 00:23:17.773
+The advantage: Can learn nearly every relation.
+
+00:23:18.400 --> 00:23:19.972
+The limits: May get stuck.
+
+00:23:20.400 --> 00:23:22.451
+May learn by heart, overfitting.
+
+00:23:23.000 --> 00:23:24.574
+Self-organising map.
+
+00:23:25.000 --> 00:23:29.801
+Similar inputs move to neighbouring places on a map; the winner and its neighbours learn.
+
+00:23:30.400 --> 00:23:35.134
+Picture it like this. Guests at a party slowly stand near people like themselves.
+
+00:23:35.800 --> 00:23:38.983
+Where it helps: Showing complicated data on a flat map.
+
+00:23:39.600 --> 00:23:41.000
+Hopfield network.
+
+00:23:41.400 --> 00:23:46.157
+Every unit is joined to every other. It stores patterns and completes a damaged one.
+
+00:23:46.800 --> 00:23:50.440
+Picture it like this. You hear three notes and remember the whole song.
+
+00:23:51.000 --> 00:23:55.664
+The limit: Stores few patterns: about 0.14 times number of units.
+
+00:23:56.800 --> 00:24:04.400
+That is the whole of unit 10. Now open each topic in the playbook, read the Learn tab, and try the practice questions. Good luck!

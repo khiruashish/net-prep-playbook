@@ -1,0 +1,47 @@
+{
+"n": 9,
+"name": "Data Communication and Computer Networks",
+"len": 2019,
+"topics": [
+{
+"t": "Data communication",
+"p": "/paper-2/unit-09/01-data-communication",
+"at": 10.6
+},
+{
+"t": "Networks and topologies",
+"p": "/paper-2/unit-09/02-networks-and-topologies",
+"at": 313.8
+},
+{
+"t": "Network models",
+"p": "/paper-2/unit-09/03-network-models",
+"at": 502.0
+},
+{
+"t": "Functions of the layers",
+"p": "/paper-2/unit-09/04-functions-of-the-layers",
+"at": 671.4
+},
+{
+"t": "Protocols and addressing",
+"p": "/paper-2/unit-09/05-protocols-and-addressing",
+"at": 926.0
+},
+{
+"t": "Network security",
+"p": "/paper-2/unit-09/06-network-security",
+"at": 1267.0
+},
+{
+"t": "Mobile technology",
+"p": "/paper-2/unit-09/07-mobile-technology",
+"at": 1480.6
+},
+{
+"t": "Cloud and Internet of Things",
+"p": "/paper-2/unit-09/08-cloud-and-internet-of-things",
+"at": 1786.0
+}
+]
+}

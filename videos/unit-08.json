@@ -1,0 +1,52 @@
+{
+"n": 8,
+"name": "Theory of Computation and Compilers",
+"len": 1522,
+"topics": [
+{
+"t": "Theory of computation basics",
+"p": "/paper-2/unit-08/01-theory-of-computation-basics",
+"at": 10.4
+},
+{
+"t": "Regular languages",
+"p": "/paper-2/unit-08/02-regular-languages",
+"at": 123.0
+},
+{
+"t": "Context-free languages",
+"p": "/paper-2/unit-08/03-context-free-languages",
+"at": 314.2
+},
+{
+"t": "Turing machines",
+"p": "/paper-2/unit-08/04-turing-machines",
+"at": 481.2
+},
+{
+"t": "Unsolvable problems",
+"p": "/paper-2/unit-08/05-unsolvable-problems",
+"at": 674.6
+},
+{
+"t": "Lexical and syntax analysis",
+"p": "/paper-2/unit-08/06-lexical-and-syntax-analysis",
+"at": 812.6
+},
+{
+"t": "Semantic analysis",
+"p": "/paper-2/unit-08/07-semantic-analysis",
+"at": 990.0
+},
+{
+"t": "Run-time system and intermediate code",
+"p": "/paper-2/unit-08/08-run-time-system-and-intermediate-code",
+"at": 1131.8
+},
+{
+"t": "Code generation and optimization",
+"p": "/paper-2/unit-08/09-code-generation-and-optimization",
+"at": 1340.6
+}
+]
+}
