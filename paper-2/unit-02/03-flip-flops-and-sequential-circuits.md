@@ -93,15 +93,39 @@ A **synchronous** circuit changes state only at a clock pulse, like a school whe
 
 ### Where sequential circuits are used
 
-| Circuit | In a computer | In daily life |
-|---|---|---|
-| Register | Holding numbers inside the CPU | Holding the digits of a phone number as you type |
-| Counter | Program counter, timers | Digital clock, counting visitors at a gate |
-| Shift register | Serial ports, multiply and divide by 2 | Moving message boards |
-| State machine | Control unit | Traffic lights, lift, washing machine, vending machine |
-| Clocked memory | SDRAM main memory | Phone memory |
-| Latch (asynchronous) | Holding an address on a shared bus | Removing the bounce of a push button |
-| Handshake (asynchronous) | Data between devices of different speeds | Printer that says "ready" before each page |
+**Counters** count pulses.
+
+- **Digital clock:** a watch crystal ticks 32,768 times a second. As 32,768 = 2¹⁵, a chain of 15 flip-flops turns it into one tick a second. Then mod-60 counters give the seconds and minutes.
+- **Event counter:** people through a gate, items on a factory belt.
+- **Frequency counter:** counts the pulses in a known time. 500 pulses in 0.1 second means 5,000 a second, or 5 kHz.
+- **In a CPU:** the program counter, which holds the address of the next instruction.
+
+**Registers** hold a group of bits.
+
+- **Store:** the numbers that the CPU is working on.
+- **Transfer:** copy data from one register to another over the bus.
+- **Change:** a shift register moves the bits. One place left multiplies an unsigned number by 2, if no 1 falls off the end.
+
+**Memory elements** keep bits for a while.
+
+- **RAM** and cache hold running programs. They lose the data when the power goes off.
+- **Latches** hold an address steady on a shared bus.
+
+**State machines** follow steps and make decisions.
+
+- **Control systems:** traffic lights, lifts, washing machines, vending machines.
+- **Communication:** a protocol waits, sends, waits for the reply, then sends again. Each of these is a state.
+- **In a CPU:** the control unit.
+
+**Timers** measure time, make a delay or start work at a fixed moment. A timer is a counter fed by a clock of known speed.
+
+- **Delay:** a microwave oven, or a screen that turns off when nobody touches it.
+- **Scheduling:** the timer interrupt tells the operating system when to give the CPU to the next process.
+- **Watchdog timer:** restarts a machine if its program hangs.
+
+**Worked example.** A 16-bit timer counts a 1 MHz clock, so each tick is 1 µs. It overflows after 2¹⁶ = 65,536 ticks, which is about **65.5 ms**.
+
+**Asynchronous circuits** are used for handshakes between devices of different speeds, and for removing the bounce of a push button.
 
 ### Latch and flip-flop
 
@@ -219,6 +243,53 @@ Counters in a row multiply: mod-5 followed by mod-8 has **40** states. The outpu
 **Combinational:** present input only. **Sequential:** present input and stored state.
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q15; [June 2026](../../previous-papers/2026.md?id=june-2026) Q72.
+
+### Sequence detector, worked
+
+A **sequence detector** is a state machine that watches a line of bits and says 1 when a pattern appears. Take the pattern **101**, where one pattern may share bits with the next (**overlapping**).
+
+Each state remembers how much of the pattern has been seen.
+
+| State | Meaning | Input 0: next, output | Input 1: next, output |
+|---|---|---|---|
+| S0 | Nothing useful yet | S0, 0 | S1, 0 |
+| S1 | Seen 1 | S2, 0 | S1, 0 |
+| S2 | Seen 10 | S0, 0 | S1, **1** |
+
+After 101 the machine goes to S1, not S0, because the last 1 can start the next 101.
+
+**Check.** Input 1 1 0 1 0 1 1 gives output 0 0 0 1 0 1 0.
+
+This is a **Mealy** machine with 3 states, so it needs 2 flip-flops. The **Moore** machine for the same job needs 4 states, because "found it" must be a state of its own.
+
+### Making the state table smaller
+
+Two states are **equivalent** if, for every input, they give the same output and go to the same or equivalent states. Keep one and remove the other.
+
+| State | Input 0: next, output | Input 1: next, output |
+|---|---|---|
+| a | b, 0 | c, 0 |
+| b | d, 0 | c, 1 |
+| c | a, 0 | b, 0 |
+| d | b, 0 | c, 0 |
+
+Rows a and d are the same, so remove d and write a in its place. State b now goes to a. **3 states** are left.
+
+**State assignment** then gives each state a code of 0s and 1s. With s states you need at least ⌈log₂ s⌉ flip-flops. Going from 4 states to 3 saves no flip-flop, but going from 9 to 8 saves one (4 becomes 3).
+
+### Unused states, preset and clear
+
+A mod-10 counter has 4 flip-flops, so 16 patterns but only 10 used states. The other **6 are unused**. Noise can push the counter into one of them.
+
+- **Lock-out:** the counter moves among unused states and never comes back.
+- **Self-starting:** every unused state leads back to the count. Good designs check this.
+
+Most flip-flops also have two inputs that work **without waiting for the clock**:
+
+- **Preset** makes Q = 1.
+- **Clear** makes Q = 0.
+
+They set a known start when the power comes on. A ripple mod-10 counter also uses clear: when the count reaches 1010 (ten), a gate clears all the flip-flops to 0000 at once.
 
 ## Exam notes
 
@@ -458,6 +529,51 @@ It adds one pair of bits at each pulse. The last carry stays in the flip-flop.
 **(D)** In a Moore machine the output depends on the state only
 
 In a Mealy machine the output depends on the state and the input.
+
+</details>
+
+**Q10.** *Timer.* A 10-bit timer counts a clock of 1 kHz from 0. After how long does it overflow?
+
+- (A) 0.1 s
+- (B) 1.024 s
+- (C) 10 s
+- (D) 10.24 s
+
+<details><summary>Show answer</summary>
+
+**(B)** 1.024 s
+
+It needs 2¹⁰ = 1,024 ticks of 1 ms each.
+
+</details>
+
+**Q11.** *State reduction.* Reduction brings a machine from 9 states to 8. How many flip-flops are saved, with the fewest flip-flops used each time?
+
+- (A) 0
+- (B) 3
+- (C) 2
+- (D) 1
+
+<details><summary>Show answer</summary>
+
+**(D)** 1
+
+9 states need 4 flip-flops and 8 states need 3.
+
+</details>
+
+**Q12.** *Lock-out.* A counter reaches an unused state and never returns to its normal count. This is called
+
+- (A) lock-out
+- (B) race-around
+- (C) clock skew
+- (D) fan-out
+
+<details><summary>Show answer</summary>
+
+**(A)** lock-out
+
+A self-starting counter avoids it: every unused state leads back to the count.
 
 </details>
 
