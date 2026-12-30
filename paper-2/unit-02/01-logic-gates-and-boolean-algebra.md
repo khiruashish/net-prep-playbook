@@ -462,6 +462,108 @@ A common case is the **DIP** (dual in-line package): two rows of pins. A small *
 
 **Timer or counter?** Both count pulses. A **timer** counts pulses of a known clock, so it measures time. A **counter** counts outside events, which may come at any moment.
 
+### Analog, linear and digital integrated circuits
+
+Chips are grouped by the kind of signal they work with. An **analog** signal changes smoothly, like the volume of a voice. A **digital** signal has only two levels, 0 and 1.
+
+![An analog signal takes any value in a range; a digital signal takes only two levels, 1 and 0](../../assets/diagrams/analog-and-digital-signal.svg)
+
+#### Analog integrated circuit
+
+- **Feature:** works with signals that can take any value in a range.
+- **Advantage:** connects directly to the real world: sound, light, heat, radio.
+- **Disadvantage:** noise is added at each step and is hard to remove; the design is difficult.
+- **Used in:** sensors, radio, audio, power supplies.
+
+#### Linear integrated circuit
+
+An analog chip whose output is **proportional** to its input: double the input and the output doubles. Many books use "linear IC" and "analog IC" for the same thing.
+
+- **Feature:** keeps the shape of the signal and changes only its size.
+- **Advantage:** little change in the shape of the signal; one chip replaces many parts.
+- **Disadvantage:** works well only inside its limits. Beyond the supply voltage the wave is cut flat (**clipping**).
+- **Used in:** operational amplifiers (741, LM358), audio amplifiers, voltage regulators.
+
+**Exam trap.** All linear ICs are analog, but not every analog IC is linear. A comparator takes analog inputs, but its output jumps between two levels.
+
+#### Digital integrated circuit
+
+- **Feature:** works with only two levels, 0 and 1, and is built from logic gates.
+- **Advantage:** not easily upset by noise; easy to store, copy and program; millions of gates fit in one chip.
+- **Disadvantage:** the real world must first be changed to numbers by an ADC, with a small rounding error.
+- **Used in:** processors, memory, counters, the 74-series logic chips.
+
+| Point | Analog or linear IC | Digital IC |
+|---|---|---|
+| Signal | Any value | 0 or 1 |
+| Basic part | Amplifier | Logic gate |
+| Transistors work as | Amplifiers | Switches |
+| Effect of noise | Changes the signal | Mostly ignored |
+| Design | Harder, by hand | Easier, with software |
+| Examples | 741, 7805 | 7400, 8085, RAM |
+
+**Mixed-signal** chips hold both kinds, such as ADC, DAC and phone chips. The 555 timer also uses both ideas inside.
+
+### Operational amplifier (op-amp)
+
+An **op-amp** is a linear chip that makes the **difference** between its two inputs much larger.
+
+![Operational amplifier: the symbol with its two inputs, and the inverting amplifier with gain minus Rf over Rin](../../assets/diagrams/operational-amplifier.svg)
+
+- The **−** input is **inverting**: a rise there makes the output fall.
+- The **+** input is **non-inverting**: a rise there makes the output rise.
+
+- **Feature:** very large gain, very high input resistance, and low output resistance.
+- **Advantage:** one cheap chip can do many jobs; two resistors set the gain exactly.
+- **Disadvantage:** the output cannot go beyond the supply voltage, and the gain falls at high frequency.
+- **Used in:** microphones, sensors, medical machines, filters, comparing two voltages.
+
+**Ideal op-amp:** gain, input resistance and bandwidth are infinite, and output resistance is zero. A real one only comes near this.
+
+| Circuit | Gain | What it does |
+|---|---|---|
+| Inverting | −Rf ÷ Rin | Larger and turned upside down |
+| Non-inverting | 1 + Rf ÷ Rin | Larger, same way up |
+| Voltage follower | 1 | Same voltage, but can drive more current |
+| Comparator | No feedback | Says which input is higher |
+
+**Worked example.** Rf = 100 kΩ and Rin = 10 kΩ. The inverting gain is −10, so 0.2 V in gives **−2 V** out. The non-inverting gain is 1 + 10 = 11, so 0.2 V gives **2.2 V**.
+
+**The 741 (8 pins):** 2 = inverting input, 3 = non-inverting input, 6 = output, 7 = +V, 4 = −V. Pins 1 and 5 correct small errors, and pin 8 is not used.
+
+### Through-hole (THT) and surface-mount (SMD) parts
+
+These are two ways to fix a part to a circuit board. They say how it is **mounted**, not what it does. The same chip is often sold in both forms.
+
+![Through-hole part with legs going through the board and solder below, and a surface-mount part soldered on top](../../assets/diagrams/tht-and-smd.svg)
+
+#### Through-hole technology (THT)
+
+- **Feature:** long metal legs go through drilled holes, and are soldered on the other side.
+- **Advantage:** a strong joint; easy to solder, change and test by hand; fits a breadboard.
+- **Disadvantage:** large; every hole must be drilled; slower to make in a factory.
+- **Used in:** learning kits, trial circuits, power supplies, connectors that are pulled often.
+
+#### Surface-mount device (SMD)
+
+**SMD** is the part. **SMT** (surface-mount technology) is the method.
+
+- **Feature:** very short legs or pads are soldered on the surface, with no holes.
+- **Advantage:** very small and light; both sides of the board can be used; machines place it fast; better at high speed.
+- **Disadvantage:** hard to solder and repair by hand; the joint is weaker under force; tiny parts are hard to read.
+- **Used in:** phones, laptops, watches, almost all modern boards.
+
+| Point | THT | SMD |
+|---|---|---|
+| Holes in the board | Needed | Not needed |
+| Size | Larger | Smaller |
+| Mechanical strength | Higher | Lower |
+| Assembly | By hand or slower machines | Fast machines |
+| Repair by hand | Easy | Hard |
+| Usual cases | DIP | SOIC, QFP, BGA |
+
+Many boards use both: SMD for most parts, and THT for heavy ones such as power sockets.
+
 ### Microprocessor and microcontroller
 
 ![A microprocessor needs memory and input-output chips outside; a microcontroller has them all on one chip](../../assets/diagrams/microprocessor-microcontroller.svg)
@@ -716,6 +818,66 @@ Each bit is a charge on a tiny capacitor. SRAM uses flip-flops and needs no refr
 **(D)** Specification, logic design, fabrication, packaging and testing
 
 First decide what it must do, then design it, make it, and pack and test it.
+
+</details>
+
+**Q11.** *Linear IC.* Which of these is a linear integrated circuit?
+
+- (A) 7400 NAND chip
+- (B) RAM chip
+- (C) 8085
+- (D) 741 op-amp
+
+<details><summary>Show answer</summary>
+
+**(D)** 741 op-amp
+
+Its output is proportional to its input inside its limits. The other three are digital.
+
+</details>
+
+**Q12.** *Op-amp gain.* An inverting amplifier has Rf = 50 kΩ and Rin = 10 kΩ. The input is 0.3 V. What is the output?
+
+- (A) +1.5 V
+- (B) −1.5 V
+- (C) −6 V
+- (D) +1.8 V
+
+<details><summary>Show answer</summary>
+
+**(B)** −1.5 V
+
+Gain = −50 ÷ 10 = −5, and −5 × 0.3 = −1.5 V.
+
+</details>
+
+**Q13.** *Mounting.* Which is an advantage of surface-mount parts over through-hole parts?
+
+- (A) Easier to solder by hand
+- (B) Stronger under force
+- (C) Smaller, with no drilled holes
+- (D) Fit a breadboard directly
+
+<details><summary>Show answer</summary>
+
+**(C)** Smaller, with no drilled holes
+
+The other three are good points of through-hole parts.
+
+</details>
+
+**Q14.** *Noise.* Why do digital chips suffer less from noise than analog chips?
+
+- (A) A small change does not turn a 0 into a 1
+- (B) They use no transistors
+- (C) They have no power supply
+- (D) Their signals can take any value
+
+<details><summary>Show answer</summary>
+
+**(A)** A small change does not turn a 0 into a 1
+
+Only two levels are used, so a small disturbance is ignored.
 
 </details>
 
