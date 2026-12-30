@@ -114,6 +114,383 @@ An arithmetic right shift divides by 2 and keeps the sign.
 
 **Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q7.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 40 examples in 2 sets. They are original, not from past papers.
+
+### 20 examples: Shift micro-operations
+
+Ask one question: which bit enters the empty place?
+
+**1.** R1 = 00111001. Do one arithmetic left shift.
+
+<details><summary>Show the working</summary>
+
+- 0 enters on the right. The number doubles, unless the sign changes.
+- **R1 = 01110010**
+- The sign bit did not change, so there is no overflow.
+
+</details>
+
+**2.** R1 = 01000010. Do one arithmetic right shift.
+
+<details><summary>Show the working</summary>
+
+- The sign bit is copied, so the number is halved (rounded down).
+- **R1 = 00100001**
+
+</details>
+
+**3.** R1 = 01011011. Do one logical right shift.
+
+<details><summary>Show the working</summary>
+
+- 0 enters on the left.
+- **R1 = 00101101**
+
+</details>
+
+**4.** R1 = 01000011. Do one arithmetic left shift.
+
+<details><summary>Show the working</summary>
+
+- 0 enters on the right. The number doubles, unless the sign changes.
+- **R1 = 10000110**
+- The sign bit changed, so there is an **overflow**.
+
+</details>
+
+**5.** R1 = 11101101. Do one circular right shift.
+
+<details><summary>Show the working</summary>
+
+- The bit that falls off the right comes back on the left.
+- **R1 = 11110110**
+
+</details>
+
+**6.** R1 = 01101011. Do one logical right shift.
+
+<details><summary>Show the working</summary>
+
+- 0 enters on the left.
+- **R1 = 00110101**
+
+</details>
+
+**7.** R1 = 01001001. Do one circular right shift.
+
+<details><summary>Show the working</summary>
+
+- The bit that falls off the right comes back on the left.
+- **R1 = 10100100**
+
+</details>
+
+**8.** R1 = 01010011. Do one logical right shift.
+
+<details><summary>Show the working</summary>
+
+- 0 enters on the left.
+- **R1 = 00101001**
+
+</details>
+
+**9.** R1 = 01100000. Do one logical right shift.
+
+<details><summary>Show the working</summary>
+
+- 0 enters on the left.
+- **R1 = 00110000**
+
+</details>
+
+**10.** R1 = 00001110. Do one circular right shift.
+
+<details><summary>Show the working</summary>
+
+- The bit that falls off the right comes back on the left.
+- **R1 = 00000111**
+
+</details>
+
+**11.** R1 = 01111010. Do one logical left shift.
+
+<details><summary>Show the working</summary>
+
+- 0 enters on the right.
+- **R1 = 11110100**
+
+</details>
+
+**12.** R1 = 00110000. Do one circular right shift.
+
+<details><summary>Show the working</summary>
+
+- The bit that falls off the right comes back on the left.
+- **R1 = 00011000**
+
+</details>
+
+**13.** R1 = 10100001. Do one arithmetic left shift.
+
+<details><summary>Show the working</summary>
+
+- 0 enters on the right. The number doubles, unless the sign changes.
+- **R1 = 01000010**
+- The sign bit changed, so there is an **overflow**.
+
+</details>
+
+**14.** R1 = 01000010. Do one logical right shift.
+
+<details><summary>Show the working</summary>
+
+- 0 enters on the left.
+- **R1 = 00100001**
+
+</details>
+
+**15.** R1 = 10001010. Do one arithmetic right shift.
+
+<details><summary>Show the working</summary>
+
+- The sign bit is copied, so the number is halved (rounded down).
+- **R1 = 11000101**
+
+</details>
+
+**16.** R1 = 01110111. Do one arithmetic left shift.
+
+<details><summary>Show the working</summary>
+
+- 0 enters on the right. The number doubles, unless the sign changes.
+- **R1 = 11101110**
+- The sign bit changed, so there is an **overflow**.
+
+</details>
+
+**17.** R1 = 11100101. Do one logical right shift.
+
+<details><summary>Show the working</summary>
+
+- 0 enters on the left.
+- **R1 = 01110010**
+
+</details>
+
+**18.** R1 = 01100110. Do one logical left shift.
+
+<details><summary>Show the working</summary>
+
+- 0 enters on the right.
+- **R1 = 11001100**
+
+</details>
+
+**19.** R1 = 10010001. Do one arithmetic left shift.
+
+<details><summary>Show the working</summary>
+
+- 0 enters on the right. The number doubles, unless the sign changes.
+- **R1 = 00100010**
+- The sign bit changed, so there is an **overflow**.
+
+</details>
+
+**20.** R1 = 10000101. Do one logical left shift.
+
+<details><summary>Show the working</summary>
+
+- 0 enters on the right.
+- **R1 = 00001010**
+
+</details>
+
+### 20 examples: Logic micro-operations
+
+B says which bits to work on.
+
+**1.** A = 00100110 and B = 10110001. Do the selective clear operation on A.
+
+<details><summary>Show the working</summary>
+
+- Selective clear is A ← A ∧ B′. Bits where B is 1 become 0.
+- **A = 00000110**
+
+</details>
+
+**2.** A = 00101100 and B = 10110000. Do the mask operation on A.
+
+<details><summary>Show the working</summary>
+
+- Mask is A ← A ∧ B. Bits where B is 0 become 0.
+- **A = 00100000**
+
+</details>
+
+**3.** A = 11010100 and B = 00001001. Do the selective set operation on A.
+
+<details><summary>Show the working</summary>
+
+- Selective set is A ← A ∨ B. OR sets the bits where B is 1.
+- **A = 11011101**
+
+</details>
+
+**4.** A = 00110101 and B = 11100011. Do the selective complement operation on A.
+
+<details><summary>Show the working</summary>
+
+- Selective complement is A ← A ⊕ B. XOR turns over the bits where B is 1.
+- **A = 11010110**
+
+</details>
+
+**5.** A = 10110010 and B = 00101011. Do the mask operation on A.
+
+<details><summary>Show the working</summary>
+
+- Mask is A ← A ∧ B. Bits where B is 0 become 0.
+- **A = 00100010**
+
+</details>
+
+**6.** A = 10101000 and B = 11010110. Do the selective complement operation on A.
+
+<details><summary>Show the working</summary>
+
+- Selective complement is A ← A ⊕ B. XOR turns over the bits where B is 1.
+- **A = 01111110**
+
+</details>
+
+**7.** A = 11100100 and B = 01010111. Do the selective complement operation on A.
+
+<details><summary>Show the working</summary>
+
+- Selective complement is A ← A ⊕ B. XOR turns over the bits where B is 1.
+- **A = 10110011**
+
+</details>
+
+**8.** A = 11011110 and B = 11010000. Do the selective complement operation on A.
+
+<details><summary>Show the working</summary>
+
+- Selective complement is A ← A ⊕ B. XOR turns over the bits where B is 1.
+- **A = 00001110**
+
+</details>
+
+**9.** A = 11011000 and B = 10011000. Do the selective clear operation on A.
+
+<details><summary>Show the working</summary>
+
+- Selective clear is A ← A ∧ B′. Bits where B is 1 become 0.
+- **A = 01000000**
+
+</details>
+
+**10.** A = 01110000 and B = 11010010. Do the mask operation on A.
+
+<details><summary>Show the working</summary>
+
+- Mask is A ← A ∧ B. Bits where B is 0 become 0.
+- **A = 01010000**
+
+</details>
+
+**11.** A = 01001001 and B = 10011101. Do the selective clear operation on A.
+
+<details><summary>Show the working</summary>
+
+- Selective clear is A ← A ∧ B′. Bits where B is 1 become 0.
+- **A = 01000000**
+
+</details>
+
+**12.** A = 11110001 and B = 11001011. Do the selective set operation on A.
+
+<details><summary>Show the working</summary>
+
+- Selective set is A ← A ∨ B. OR sets the bits where B is 1.
+- **A = 11111011**
+
+</details>
+
+**13.** A = 10111100 and B = 01000111. Do the selective clear operation on A.
+
+<details><summary>Show the working</summary>
+
+- Selective clear is A ← A ∧ B′. Bits where B is 1 become 0.
+- **A = 10111000**
+
+</details>
+
+**14.** A = 01001100 and B = 10101110. Do the selective set operation on A.
+
+<details><summary>Show the working</summary>
+
+- Selective set is A ← A ∨ B. OR sets the bits where B is 1.
+- **A = 11101110**
+
+</details>
+
+**15.** A = 11001011 and B = 01010011. Do the mask operation on A.
+
+<details><summary>Show the working</summary>
+
+- Mask is A ← A ∧ B. Bits where B is 0 become 0.
+- **A = 01000011**
+
+</details>
+
+**16.** A = 11011010 and B = 11101110. Do the selective clear operation on A.
+
+<details><summary>Show the working</summary>
+
+- Selective clear is A ← A ∧ B′. Bits where B is 1 become 0.
+- **A = 00010000**
+
+</details>
+
+**17.** A = 01001111 and B = 10100100. Do the selective complement operation on A.
+
+<details><summary>Show the working</summary>
+
+- Selective complement is A ← A ⊕ B. XOR turns over the bits where B is 1.
+- **A = 11101011**
+
+</details>
+
+**18.** A = 10001110 and B = 00000111. Do the selective set operation on A.
+
+<details><summary>Show the working</summary>
+
+- Selective set is A ← A ∨ B. OR sets the bits where B is 1.
+- **A = 10001111**
+
+</details>
+
+**19.** A = 11001100 and B = 11010100. Do the selective complement operation on A.
+
+<details><summary>Show the working</summary>
+
+- Selective complement is A ← A ⊕ B. XOR turns over the bits where B is 1.
+- **A = 00011000**
+
+</details>
+
+**20.** A = 11011111 and B = 01001101. Do the selective clear operation on A.
+
+<details><summary>Show the working</summary>
+
+- Selective clear is A ← A ∧ B′. Bits where B is 1 become 0.
+- **A = 10010010**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

@@ -196,6 +196,458 @@ If they are used with different chances, sort by length ÷ chance, smallest firs
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q50; [November 2017](../../previous-papers/november-2017-paper-2.md) Q37, Q38.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 40 examples in 2 sets. They are original, not from past papers.
+
+### 20 examples: Disk scheduling: FCFS and SSTF
+
+Head movement is the sum of all the distances.
+
+**1.** The head is at track 97 (tracks 0 to 199). Requests: 151, 113, 118, 11, 188, 198, 133. Find the head movement with SSTF.
+
+<details><summary>Show the working</summary>
+
+- Always go to the nearest track.
+- 97 → 113 → 118 → 133 → 151 → 188 → 198 → 11
+- 16 + 5 + 15 + 18 + 37 + 10 + 187
+- **288 tracks**
+
+</details>
+
+**2.** The head is at track 126 (tracks 0 to 199). Requests: 175, 179, 89, 26, 82, 22, 195. Find the head movement with SSTF.
+
+<details><summary>Show the working</summary>
+
+- Always go to the nearest track.
+- 126 → 89 → 82 → 26 → 22 → 175 → 179 → 195
+- 37 + 7 + 56 + 4 + 153 + 4 + 16
+- **277 tracks**
+
+</details>
+
+**3.** The head is at track 92 (tracks 0 to 199). Requests: 8, 98, 140, 148, 176, 120, 175. Find the head movement with FCFS.
+
+<details><summary>Show the working</summary>
+
+- Go in the order asked.
+- 92 → 8 → 98 → 140 → 148 → 176 → 120 → 175
+- 84 + 90 + 42 + 8 + 28 + 56 + 55
+- **363 tracks**
+
+</details>
+
+**4.** The head is at track 56 (tracks 0 to 199). Requests: 51, 37, 79, 128, 154, 44, 120. Find the head movement with FCFS.
+
+<details><summary>Show the working</summary>
+
+- Go in the order asked.
+- 56 → 51 → 37 → 79 → 128 → 154 → 44 → 120
+- 5 + 14 + 42 + 49 + 26 + 110 + 76
+- **322 tracks**
+
+</details>
+
+**5.** The head is at track 79 (tracks 0 to 199). Requests: 159, 184, 16, 18, 15, 70, 84. Find the head movement with FCFS.
+
+<details><summary>Show the working</summary>
+
+- Go in the order asked.
+- 79 → 159 → 184 → 16 → 18 → 15 → 70 → 84
+- 80 + 25 + 168 + 2 + 3 + 55 + 14
+- **347 tracks**
+
+</details>
+
+**6.** The head is at track 47 (tracks 0 to 199). Requests: 24, 107, 31, 80, 94, 135, 175. Find the head movement with FCFS.
+
+<details><summary>Show the working</summary>
+
+- Go in the order asked.
+- 47 → 24 → 107 → 31 → 80 → 94 → 135 → 175
+- 23 + 83 + 76 + 49 + 14 + 41 + 40
+- **326 tracks**
+
+</details>
+
+**7.** The head is at track 123 (tracks 0 to 199). Requests: 120, 75, 146, 170, 55, 63, 97. Find the head movement with FCFS.
+
+<details><summary>Show the working</summary>
+
+- Go in the order asked.
+- 123 → 120 → 75 → 146 → 170 → 55 → 63 → 97
+- 3 + 45 + 71 + 24 + 115 + 8 + 34
+- **300 tracks**
+
+</details>
+
+**8.** The head is at track 139 (tracks 0 to 199). Requests: 143, 142, 113, 3, 70, 144, 190. Find the head movement with SSTF.
+
+<details><summary>Show the working</summary>
+
+- Always go to the nearest track.
+- 139 → 142 → 143 → 144 → 113 → 70 → 3 → 190
+- 3 + 1 + 1 + 31 + 43 + 67 + 187
+- **333 tracks**
+
+</details>
+
+**9.** The head is at track 90 (tracks 0 to 199). Requests: 67, 95, 133, 120, 91, 25, 73. Find the head movement with SSTF.
+
+<details><summary>Show the working</summary>
+
+- Always go to the nearest track.
+- 90 → 91 → 95 → 73 → 67 → 25 → 120 → 133
+- 1 + 4 + 22 + 6 + 42 + 95 + 13
+- **183 tracks**
+
+</details>
+
+**10.** The head is at track 90 (tracks 0 to 199). Requests: 86, 5, 131, 138, 126, 84, 159. Find the head movement with SSTF.
+
+<details><summary>Show the working</summary>
+
+- Always go to the nearest track.
+- 90 → 86 → 84 → 126 → 131 → 138 → 159 → 5
+- 4 + 2 + 42 + 5 + 7 + 21 + 154
+- **235 tracks**
+
+</details>
+
+**11.** The head is at track 92 (tracks 0 to 199). Requests: 156, 20, 96, 146, 34, 8, 104. Find the head movement with SSTF.
+
+<details><summary>Show the working</summary>
+
+- Always go to the nearest track.
+- 92 → 96 → 104 → 146 → 156 → 34 → 20 → 8
+- 4 + 8 + 42 + 10 + 122 + 14 + 12
+- **212 tracks**
+
+</details>
+
+**12.** The head is at track 142 (tracks 0 to 199). Requests: 50, 91, 115, 49, 37, 136, 192. Find the head movement with FCFS.
+
+<details><summary>Show the working</summary>
+
+- Go in the order asked.
+- 142 → 50 → 91 → 115 → 49 → 37 → 136 → 192
+- 92 + 41 + 24 + 66 + 12 + 99 + 56
+- **390 tracks**
+
+</details>
+
+**13.** The head is at track 102 (tracks 0 to 199). Requests: 111, 129, 142, 48, 99, 38, 105. Find the head movement with FCFS.
+
+<details><summary>Show the working</summary>
+
+- Go in the order asked.
+- 102 → 111 → 129 → 142 → 48 → 99 → 38 → 105
+- 9 + 18 + 13 + 94 + 51 + 61 + 67
+- **313 tracks**
+
+</details>
+
+**14.** The head is at track 84 (tracks 0 to 199). Requests: 64, 56, 161, 4, 138, 94, 174. Find the head movement with SSTF.
+
+<details><summary>Show the working</summary>
+
+- Always go to the nearest track.
+- 84 → 94 → 64 → 56 → 4 → 138 → 161 → 174
+- 10 + 30 + 8 + 52 + 134 + 23 + 13
+- **270 tracks**
+
+</details>
+
+**15.** The head is at track 75 (tracks 0 to 199). Requests: 122, 56, 96, 36, 177, 169, 141. Find the head movement with SSTF.
+
+<details><summary>Show the working</summary>
+
+- Always go to the nearest track.
+- 75 → 56 → 36 → 96 → 122 → 141 → 169 → 177
+- 19 + 20 + 60 + 26 + 19 + 28 + 8
+- **180 tracks**
+
+</details>
+
+**16.** The head is at track 97 (tracks 0 to 199). Requests: 188, 11, 176, 54, 102, 70, 79. Find the head movement with FCFS.
+
+<details><summary>Show the working</summary>
+
+- Go in the order asked.
+- 97 → 188 → 11 → 176 → 54 → 102 → 70 → 79
+- 91 + 177 + 165 + 122 + 48 + 32 + 9
+- **644 tracks**
+
+</details>
+
+**17.** The head is at track 60 (tracks 0 to 199). Requests: 19, 100, 62, 198, 85, 46, 146. Find the head movement with FCFS.
+
+<details><summary>Show the working</summary>
+
+- Go in the order asked.
+- 60 → 19 → 100 → 62 → 198 → 85 → 46 → 146
+- 41 + 81 + 38 + 136 + 113 + 39 + 100
+- **548 tracks**
+
+</details>
+
+**18.** The head is at track 64 (tracks 0 to 199). Requests: 190, 122, 134, 94, 89, 195, 48. Find the head movement with SSTF.
+
+<details><summary>Show the working</summary>
+
+- Always go to the nearest track.
+- 64 → 48 → 89 → 94 → 122 → 134 → 190 → 195
+- 16 + 41 + 5 + 28 + 12 + 56 + 5
+- **163 tracks**
+
+</details>
+
+**19.** The head is at track 119 (tracks 0 to 199). Requests: 135, 40, 14, 15, 192, 96, 50. Find the head movement with SSTF.
+
+<details><summary>Show the working</summary>
+
+- Always go to the nearest track.
+- 119 → 135 → 96 → 50 → 40 → 15 → 14 → 192
+- 16 + 39 + 46 + 10 + 25 + 1 + 178
+- **315 tracks**
+
+</details>
+
+**20.** The head is at track 61 (tracks 0 to 199). Requests: 155, 41, 52, 181, 47, 98, 31. Find the head movement with SSTF.
+
+<details><summary>Show the working</summary>
+
+- Always go to the nearest track.
+- 61 → 52 → 47 → 41 → 31 → 98 → 155 → 181
+- 9 + 5 + 6 + 10 + 67 + 57 + 26
+- **180 tracks**
+
+</details>
+
+### 20 examples: Disk scheduling: SCAN, C-SCAN, LOOK and C-LOOK
+
+SCAN goes to the end of the disk. LOOK stops at the last request. The C types serve only in one direction. We count the jump of C-SCAN and C-LOOK as movement. Some books do not, so read the question.
+
+**1.** The head is at track 87 (tracks 0 to 199). Requests: 120, 101, 52, 77, 14, 109, 61. Find the head movement with LOOK, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the last request, then come back.
+- 87 → 101 → 109 → 120 → 77 → 61 → 52 → 14
+- 14 + 8 + 11 + 43 + 16 + 9 + 38
+- **139 tracks**
+
+</details>
+
+**2.** The head is at track 78 (tracks 0 to 199). Requests: 194, 114, 127, 60, 22, 87, 79. Find the head movement with C-SCAN, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the end (199), jump to 0, then go up again. The jump is counted here.
+- 78 → 79 → 87 → 114 → 127 → 194 → 199 → 0 → 22 → 60
+- 1 + 8 + 27 + 13 + 67 + 5 + 199 + 22 + 38
+- **380 tracks**
+
+</details>
+
+**3.** The head is at track 82 (tracks 0 to 199). Requests: 138, 16, 2, 170, 107, 153, 157. Find the head movement with C-LOOK, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the last request, jump to the lowest request, then go up again.
+- 82 → 107 → 138 → 153 → 157 → 170 → 2 → 16
+- 25 + 31 + 15 + 4 + 13 + 168 + 14
+- **270 tracks**
+
+</details>
+
+**4.** The head is at track 135 (tracks 0 to 199). Requests: 61, 85, 140, 117, 7, 17, 171. Find the head movement with C-LOOK, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the last request, jump to the lowest request, then go up again.
+- 135 → 140 → 171 → 7 → 17 → 61 → 85 → 117
+- 5 + 31 + 164 + 10 + 44 + 24 + 32
+- **310 tracks**
+
+</details>
+
+**5.** The head is at track 59 (tracks 0 to 199). Requests: 26, 64, 164, 197, 167, 23, 191. Find the head movement with LOOK, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the last request, then come back.
+- 59 → 64 → 164 → 167 → 191 → 197 → 26 → 23
+- 5 + 100 + 3 + 24 + 6 + 171 + 3
+- **312 tracks**
+
+</details>
+
+**6.** The head is at track 127 (tracks 0 to 199). Requests: 149, 27, 188, 133, 4, 6, 54. Find the head movement with C-LOOK, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the last request, jump to the lowest request, then go up again.
+- 127 → 133 → 149 → 188 → 4 → 6 → 27 → 54
+- 6 + 16 + 39 + 184 + 2 + 21 + 27
+- **295 tracks**
+
+</details>
+
+**7.** The head is at track 103 (tracks 0 to 199). Requests: 45, 158, 155, 106, 115, 141, 113. Find the head movement with C-SCAN, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the end (199), jump to 0, then go up again. The jump is counted here.
+- 103 → 106 → 113 → 115 → 141 → 155 → 158 → 199 → 0 → 45
+- 3 + 7 + 2 + 26 + 14 + 3 + 41 + 199 + 45
+- **340 tracks**
+
+</details>
+
+**8.** The head is at track 95 (tracks 0 to 199). Requests: 40, 145, 156, 47, 157, 152, 148. Find the head movement with SCAN, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the end of the disk (199), then come back.
+- 95 → 145 → 148 → 152 → 156 → 157 → 199 → 47 → 40
+- 50 + 3 + 4 + 4 + 1 + 42 + 152 + 7
+- **263 tracks**
+
+</details>
+
+**9.** The head is at track 57 (tracks 0 to 199). Requests: 139, 32, 155, 158, 5, 40, 24. Find the head movement with C-LOOK, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the last request, jump to the lowest request, then go up again.
+- 57 → 139 → 155 → 158 → 5 → 24 → 32 → 40
+- 82 + 16 + 3 + 153 + 19 + 8 + 8
+- **289 tracks**
+
+</details>
+
+**10.** The head is at track 88 (tracks 0 to 199). Requests: 98, 189, 31, 180, 39, 12, 144. Find the head movement with SCAN, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the end of the disk (199), then come back.
+- 88 → 98 → 144 → 180 → 189 → 199 → 39 → 31 → 12
+- 10 + 46 + 36 + 9 + 10 + 160 + 8 + 19
+- **298 tracks**
+
+</details>
+
+**11.** The head is at track 102 (tracks 0 to 199). Requests: 17, 187, 57, 11, 184, 171, 160. Find the head movement with LOOK, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the last request, then come back.
+- 102 → 160 → 171 → 184 → 187 → 57 → 17 → 11
+- 58 + 11 + 13 + 3 + 130 + 40 + 6
+- **261 tracks**
+
+</details>
+
+**12.** The head is at track 97 (tracks 0 to 199). Requests: 196, 151, 23, 130, 14, 83, 174. Find the head movement with LOOK, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the last request, then come back.
+- 97 → 130 → 151 → 174 → 196 → 83 → 23 → 14
+- 33 + 21 + 23 + 22 + 113 + 60 + 9
+- **281 tracks**
+
+</details>
+
+**13.** The head is at track 54 (tracks 0 to 199). Requests: 26, 112, 171, 32, 18, 93, 110. Find the head movement with C-LOOK, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the last request, jump to the lowest request, then go up again.
+- 54 → 93 → 110 → 112 → 171 → 18 → 26 → 32
+- 39 + 17 + 2 + 59 + 153 + 8 + 6
+- **284 tracks**
+
+</details>
+
+**14.** The head is at track 103 (tracks 0 to 199). Requests: 116, 87, 159, 96, 13, 74, 100. Find the head movement with SCAN, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the end of the disk (199), then come back.
+- 103 → 116 → 159 → 199 → 100 → 96 → 87 → 74 → 13
+- 13 + 43 + 40 + 99 + 4 + 9 + 13 + 61
+- **282 tracks**
+
+</details>
+
+**15.** The head is at track 69 (tracks 0 to 199). Requests: 82, 31, 190, 60, 126, 50, 107. Find the head movement with LOOK, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the last request, then come back.
+- 69 → 82 → 107 → 126 → 190 → 60 → 50 → 31
+- 13 + 25 + 19 + 64 + 130 + 10 + 19
+- **280 tracks**
+
+</details>
+
+**16.** The head is at track 107 (tracks 0 to 199). Requests: 78, 41, 133, 193, 116, 130, 2. Find the head movement with C-SCAN, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the end (199), jump to 0, then go up again. The jump is counted here.
+- 107 → 116 → 130 → 133 → 193 → 199 → 0 → 2 → 41 → 78
+- 9 + 14 + 3 + 60 + 6 + 199 + 2 + 39 + 37
+- **369 tracks**
+
+</details>
+
+**17.** The head is at track 55 (tracks 0 to 199). Requests: 41, 58, 79, 50, 190, 130, 143. Find the head movement with C-LOOK, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the last request, jump to the lowest request, then go up again.
+- 55 → 58 → 79 → 130 → 143 → 190 → 41 → 50
+- 3 + 21 + 51 + 13 + 47 + 149 + 9
+- **293 tracks**
+
+</details>
+
+**18.** The head is at track 73 (tracks 0 to 199). Requests: 116, 177, 133, 160, 136, 48, 21. Find the head movement with C-LOOK, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the last request, jump to the lowest request, then go up again.
+- 73 → 116 → 133 → 136 → 160 → 177 → 21 → 48
+- 43 + 17 + 3 + 24 + 17 + 156 + 27
+- **287 tracks**
+
+</details>
+
+**19.** The head is at track 73 (tracks 0 to 199). Requests: 42, 116, 122, 184, 83, 166, 62. Find the head movement with C-SCAN, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the end (199), jump to 0, then go up again. The jump is counted here.
+- 73 → 83 → 116 → 122 → 166 → 184 → 199 → 0 → 42 → 62
+- 10 + 33 + 6 + 44 + 18 + 15 + 199 + 42 + 20
+- **387 tracks**
+
+</details>
+
+**20.** The head is at track 41 (tracks 0 to 199). Requests: 27, 127, 171, 24, 111, 197, 80. Find the head movement with SCAN, moving towards larger numbers first.
+
+<details><summary>Show the working</summary>
+
+- Go up to the end of the disk (199), then come back.
+- 41 → 80 → 111 → 127 → 171 → 197 → 199 → 27 → 24
+- 39 + 31 + 16 + 44 + 26 + 2 + 172 + 3
+- **333 tracks**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

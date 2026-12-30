@@ -218,6 +218,562 @@ The scanner is a DFA. Identifier: letter(letter + digit)\*. It takes the **longe
 
 **Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q104.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 60 examples in 3 sets. They are original, not from past papers.
+
+### 20 examples: Writing regular expressions
+
+Here + means "or", * means "zero or more times". Each answer was tested on all strings up to length 7.
+
+**1.** Write a regular expression for strings that start with a over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: a, aa, ab, aaa. Not in it: ε, b, ba.
+- **`a(a+b)*`**
+
+</details>
+
+**2.** Write a regular expression for strings that end with b over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: b, ab, bb, aab. Not in it: ε, a, aa.
+- **`(a+b)*b`**
+
+</details>
+
+**3.** Write a regular expression for strings that contain ab over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: ab, aab, aba, abb. Not in it: ε, a, b.
+- **`(a+b)*ab(a+b)*`**
+
+</details>
+
+**4.** Write a regular expression for strings that start and end with a over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: a, aa, aaa, aba. Not in it: ε, b, ab.
+- **`a + a(a+b)*a`**
+
+</details>
+
+**5.** Write a regular expression for strings of even length over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: ε, aa, ab, ba. Not in it: a, b, aaa.
+- **`((a+b)(a+b))*`**
+
+</details>
+
+**6.** Write a regular expression for strings of odd length over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: a, b, aaa, aab. Not in it: ε, aa, ab.
+- **`(a+b)((a+b)(a+b))*`**
+
+</details>
+
+**7.** Write a regular expression for strings with an even number of a’s over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: ε, b, aa, bb. Not in it: a, ab, ba.
+- **`(b + ab*a)*`**
+
+</details>
+
+**8.** Write a regular expression for strings with exactly one a over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: a, ab, ba, abb. Not in it: ε, b, aa.
+- **`b*ab*`**
+
+</details>
+
+**9.** Write a regular expression for strings with at least two a’s over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: aa, aaa, aab, aba. Not in it: ε, a, b.
+- **`(a+b)*a(a+b)*a(a+b)*`**
+
+</details>
+
+**10.** Write a regular expression for strings with at most one a over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: ε, a, b, ab. Not in it: aa, aaa, aab.
+- **`b* + b*ab*`**
+
+</details>
+
+**11.** Write a regular expression for strings that do not contain ab over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: ε, a, b, aa. Not in it: ab, aab, aba.
+- **`b*a*`**
+
+</details>
+
+**12.** Write a regular expression for strings that do not contain aa over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: ε, a, b, ab. Not in it: aa, aaa, aab.
+- **`(b + ab)*(ε + a)`**
+
+</details>
+
+**13.** Write a regular expression for strings whose second letter is a over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: aa, ba, aaa, aab. Not in it: ε, a, b.
+- **`(a+b)a(a+b)*`**
+
+</details>
+
+**14.** Write a regular expression for strings whose second letter from the end is a over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: aa, ab, aaa, aab. Not in it: ε, a, b.
+- **`(a+b)*a(a+b)`**
+
+</details>
+
+**15.** Write a regular expression for strings whose length is a multiple of 3 over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: ε, aaa, aab, aba. Not in it: a, b, aa.
+- **`((a+b)(a+b)(a+b))*`**
+
+</details>
+
+**16.** Write a regular expression for strings that end with aa or bb over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: aa, bb, aaa, abb. Not in it: ε, a, b.
+- **`(a+b)*(aa + bb)`**
+
+</details>
+
+**17.** Write a regular expression for strings that start and end with different letters over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: ab, ba, aab, abb. Not in it: ε, a, b.
+- **`a(a+b)*b + b(a+b)*a`**
+
+</details>
+
+**18.** Write a regular expression for strings of length at least 2 over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: aa, ab, ba, bb. Not in it: ε, a, b.
+- **`(a+b)(a+b)(a+b)*`**
+
+</details>
+
+**19.** Write a regular expression for strings of length at most 2 over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: ε, a, b, aa. Not in it: aaa, aab, aba.
+- **`(ε + a + b)(ε + a + b)`**
+
+</details>
+
+**20.** Write a regular expression for strings with any a’s first and then at least one b over {a, b}.
+
+<details><summary>Show the working</summary>
+
+- In the language: b, ab, bb, aab. Not in it: ε, a, aa.
+- **`a*bb*`**
+
+</details>
+
+### 20 examples: Running a DFA
+
+Start at the start state and follow one arrow for each letter. Only the last state matters.
+
+**1.** A DFA starts in q0 and accepts in q0. Its moves are: q0 on 0 to q1, on 1 to q0; q1 on 0 to q1, on 1 to q1. Does it accept 10110?
+
+<details><summary>Show the working</summary>
+
+- q0 → q0 → q1 → q1 → q1 → q1
+- It stops in q1. **Rejected**
+
+</details>
+
+**2.** A DFA starts in q0 and accepts in q2. Its moves are: q0 on 0 to q1, on 1 to q2; q1 on 0 to q2, on 1 to q1; q2 on 0 to q2, on 1 to q1. Does it accept 110110?
+
+<details><summary>Show the working</summary>
+
+- q0 → q2 → q1 → q2 → q1 → q1 → q2
+- It stops in q2. **Accepted**
+
+</details>
+
+**3.** A DFA starts in q0 and accepts in q1. Its moves are: q0 on 0 to q0, on 1 to q1; q1 on 0 to q0, on 1 to q1. Does it accept 000100?
+
+<details><summary>Show the working</summary>
+
+- q0 → q0 → q0 → q0 → q1 → q0 → q0
+- It stops in q0. **Rejected**
+
+</details>
+
+**4.** A DFA starts in q0 and accepts in q1. Its moves are: q0 on 0 to q1, on 1 to q1; q1 on 0 to q1, on 1 to q0. Does it accept 10011?
+
+<details><summary>Show the working</summary>
+
+- q0 → q1 → q1 → q1 → q0 → q1
+- It stops in q1. **Accepted**
+
+</details>
+
+**5.** A DFA starts in q0 and accepts in q1. Its moves are: q0 on 0 to q1, on 1 to q0; q1 on 0 to q0, on 1 to q0. Does it accept 011101?
+
+<details><summary>Show the working</summary>
+
+- q0 → q1 → q0 → q0 → q0 → q1 → q0
+- It stops in q0. **Rejected**
+
+</details>
+
+**6.** A DFA starts in q0 and accepts in q1. Its moves are: q0 on 0 to q1, on 1 to q1; q1 on 0 to q0, on 1 to q0. Does it accept 101111?
+
+<details><summary>Show the working</summary>
+
+- q0 → q1 → q0 → q1 → q0 → q1 → q0
+- It stops in q0. **Rejected**
+
+</details>
+
+**7.** A DFA starts in q0 and accepts in q1. Its moves are: q0 on 0 to q0, on 1 to q1; q1 on 0 to q1, on 1 to q1. Does it accept 1011?
+
+<details><summary>Show the working</summary>
+
+- q0 → q1 → q1 → q1 → q1
+- It stops in q1. **Accepted**
+
+</details>
+
+**8.** A DFA starts in q0 and accepts in q1. Its moves are: q0 on 0 to q1, on 1 to q1; q1 on 0 to q1, on 1 to q1. Does it accept 00000?
+
+<details><summary>Show the working</summary>
+
+- q0 → q1 → q1 → q1 → q1 → q1
+- It stops in q1. **Accepted**
+
+</details>
+
+**9.** A DFA starts in q0 and accepts in q1. Its moves are: q0 on 0 to q1, on 1 to q0; q1 on 0 to q0, on 1 to q0. Does it accept 11011?
+
+<details><summary>Show the working</summary>
+
+- q0 → q0 → q0 → q1 → q0 → q0
+- It stops in q0. **Rejected**
+
+</details>
+
+**10.** A DFA starts in q0 and accepts in q1. Its moves are: q0 on 0 to q0, on 1 to q2; q1 on 0 to q1, on 1 to q2; q2 on 0 to q1, on 1 to q1. Does it accept 11101?
+
+<details><summary>Show the working</summary>
+
+- q0 → q2 → q1 → q2 → q1 → q2
+- It stops in q2. **Rejected**
+
+</details>
+
+**11.** A DFA starts in q0 and accepts in q0. Its moves are: q0 on 0 to q0, on 1 to q2; q1 on 0 to q0, on 1 to q1; q2 on 0 to q0, on 1 to q1. Does it accept 110011?
+
+<details><summary>Show the working</summary>
+
+- q0 → q2 → q1 → q0 → q0 → q2 → q1
+- It stops in q1. **Rejected**
+
+</details>
+
+**12.** A DFA starts in q0 and accepts in q0. Its moves are: q0 on 0 to q1, on 1 to q0; q1 on 0 to q0, on 1 to q0. Does it accept 10010?
+
+<details><summary>Show the working</summary>
+
+- q0 → q0 → q1 → q0 → q0 → q1
+- It stops in q1. **Rejected**
+
+</details>
+
+**13.** A DFA starts in q0 and accepts in q1. Its moves are: q0 on 0 to q1, on 1 to q0; q1 on 0 to q0, on 1 to q1. Does it accept 0110?
+
+<details><summary>Show the working</summary>
+
+- q0 → q1 → q1 → q1 → q0
+- It stops in q0. **Rejected**
+
+</details>
+
+**14.** A DFA starts in q0 and accepts in q2. Its moves are: q0 on 0 to q2, on 1 to q1; q1 on 0 to q0, on 1 to q1; q2 on 0 to q0, on 1 to q0. Does it accept 00001?
+
+<details><summary>Show the working</summary>
+
+- q0 → q2 → q0 → q2 → q0 → q1
+- It stops in q1. **Rejected**
+
+</details>
+
+**15.** A DFA starts in q0 and accepts in q1. Its moves are: q0 on 0 to q1, on 1 to q1; q1 on 0 to q1, on 1 to q1. Does it accept 00001?
+
+<details><summary>Show the working</summary>
+
+- q0 → q1 → q1 → q1 → q1 → q1
+- It stops in q1. **Accepted**
+
+</details>
+
+**16.** A DFA starts in q0 and accepts in q0. Its moves are: q0 on 0 to q1, on 1 to q1; q1 on 0 to q2, on 1 to q1; q2 on 0 to q2, on 1 to q0. Does it accept 010011?
+
+<details><summary>Show the working</summary>
+
+- q0 → q1 → q1 → q2 → q2 → q0 → q1
+- It stops in q1. **Rejected**
+
+</details>
+
+**17.** A DFA starts in q0 and accepts in q1. Its moves are: q0 on 0 to q1, on 1 to q0; q1 on 0 to q1, on 1 to q0. Does it accept 1110?
+
+<details><summary>Show the working</summary>
+
+- q0 → q0 → q0 → q0 → q1
+- It stops in q1. **Accepted**
+
+</details>
+
+**18.** A DFA starts in q0 and accepts in q0. Its moves are: q0 on 0 to q1, on 1 to q1; q1 on 0 to q1, on 1 to q0. Does it accept 011111?
+
+<details><summary>Show the working</summary>
+
+- q0 → q1 → q0 → q1 → q0 → q1 → q0
+- It stops in q0. **Accepted**
+
+</details>
+
+**19.** A DFA starts in q0 and accepts in q2. Its moves are: q0 on 0 to q0, on 1 to q1; q1 on 0 to q1, on 1 to q2; q2 on 0 to q1, on 1 to q0. Does it accept 10110?
+
+<details><summary>Show the working</summary>
+
+- q0 → q1 → q1 → q2 → q0 → q0
+- It stops in q0. **Rejected**
+
+</details>
+
+**20.** A DFA starts in q0 and accepts in q1. Its moves are: q0 on 0 to q0, on 1 to q1; q1 on 0 to q0, on 1 to q1. Does it accept 0011?
+
+<details><summary>Show the working</summary>
+
+- q0 → q0 → q0 → q1 → q1
+- It stops in q1. **Accepted**
+
+</details>
+
+### 20 examples: States in the smallest DFA
+
+Ask what the machine must remember after reading some letters. The numbers were worked out in code.
+
+**1.** How many states does the smallest DFA have for strings that start with a over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **3 states**
+
+</details>
+
+**2.** How many states does the smallest DFA have for strings that end with b over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **2 states**
+
+</details>
+
+**3.** How many states does the smallest DFA have for strings that contain ab over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **3 states**
+
+</details>
+
+**4.** How many states does the smallest DFA have for strings that start and end with a over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **4 states**
+
+</details>
+
+**5.** How many states does the smallest DFA have for strings of even length over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **2 states**
+
+</details>
+
+**6.** How many states does the smallest DFA have for strings of odd length over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **2 states**
+
+</details>
+
+**7.** How many states does the smallest DFA have for strings with an even number of a’s over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **2 states**
+
+</details>
+
+**8.** How many states does the smallest DFA have for strings with exactly one a over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **3 states**
+
+</details>
+
+**9.** How many states does the smallest DFA have for strings with at least two a’s over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **3 states**
+
+</details>
+
+**10.** How many states does the smallest DFA have for strings with at most one a over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **3 states**
+
+</details>
+
+**11.** How many states does the smallest DFA have for strings that do not contain ab over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **3 states**
+
+</details>
+
+**12.** How many states does the smallest DFA have for strings that do not contain aa over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **3 states**
+
+</details>
+
+**13.** How many states does the smallest DFA have for strings whose second letter is a over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **4 states**
+
+</details>
+
+**14.** How many states does the smallest DFA have for strings whose second letter from the end is a over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **4 states**
+
+</details>
+
+**15.** How many states does the smallest DFA have for strings whose length is a multiple of 3 over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **3 states**
+
+</details>
+
+**16.** How many states does the smallest DFA have for strings that end with aa or bb over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **5 states**
+
+</details>
+
+**17.** How many states does the smallest DFA have for strings that start and end with different letters over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **5 states**
+
+</details>
+
+**18.** How many states does the smallest DFA have for strings of length at least 2 over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **3 states**
+
+</details>
+
+**19.** How many states does the smallest DFA have for strings of length at most 2 over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **4 states**
+
+</details>
+
+**20.** How many states does the smallest DFA have for strings with any a’s first and then at least one b over {a, b}?
+
+<details><summary>Show the working</summary>
+
+- Count the different things the machine must remember. A dead (trap) state counts too.
+- **3 states**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

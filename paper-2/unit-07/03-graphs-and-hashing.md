@@ -125,6 +125,305 @@ Two tricks make it nearly constant time: **union by rank** (the shorter tree goe
 
 **Bit vector:** a set of small numbers as 0s and 1s; union is OR and intersection is AND.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Hashing and collisions
+
+A collision is when the place is already taken. Each method has its own way to find another place.
+
+**1.** Insert 52, 33, 90, 11, 77 into a hash table of size 13 with h(k) = k mod 13 and linear probing. Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 52 mod 13 = 0
+- 33 mod 13 = 7
+- 90 mod 13 = 12
+- 11 mod 13 = 11
+- 77 mod 13 = 12 is taken, try 0, 1, placed at 1
+- **0: 52, 1: 77, 7: 33, 11: 11, 12: 90**
+- Load factor = 5 ÷ 13 = 0.38
+
+</details>
+
+**2.** Insert 27, 38, 25, 98, 87, 32 into a hash table of size 11 with h(k) = k mod 11 and double hashing, step = 5 − (k mod 5). Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 27 mod 11 = 5
+- 38 mod 11 = 5 is taken, try 7, placed at 7
+- 25 mod 11 = 3
+- 98 mod 11 = 10
+- 87 mod 11 = 10 is taken, try 2, placed at 2
+- 32 mod 11 = 10 is taken, try 2, 5, 8, placed at 8
+- **2: 87, 3: 25, 5: 27, 7: 38, 8: 32, 10: 98**
+- Load factor = 6 ÷ 11 = 0.55
+
+</details>
+
+**3.** Insert 95, 65, 27, 49, 30, 25 into a hash table of size 13 with h(k) = k mod 13 and double hashing, step = 5 − (k mod 5). Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 95 mod 13 = 4
+- 65 mod 13 = 0
+- 27 mod 13 = 1
+- 49 mod 13 = 10
+- 30 mod 13 = 4 is taken, try 9, placed at 9
+- 25 mod 13 = 12
+- **0: 65, 1: 27, 4: 95, 9: 30, 10: 49, 12: 25**
+- Load factor = 6 ÷ 13 = 0.46
+
+</details>
+
+**4.** Insert 49, 92, 12, 27, 23, 80 into a hash table of size 10 with h(k) = k mod 10 and linear probing. Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 49 mod 10 = 9
+- 92 mod 10 = 2
+- 12 mod 10 = 2 is taken, try 3, placed at 3
+- 27 mod 10 = 7
+- 23 mod 10 = 3 is taken, try 4, placed at 4
+- 80 mod 10 = 0
+- **0: 80, 2: 92, 3: 12, 4: 23, 7: 27, 9: 49**
+- Load factor = 6 ÷ 10 = 0.6
+
+</details>
+
+**5.** Insert 53, 37, 65, 56, 75, 13 into a hash table of size 13 with h(k) = k mod 13 and double hashing, step = 5 − (k mod 5). Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 53 mod 13 = 1
+- 37 mod 13 = 11
+- 65 mod 13 = 0
+- 56 mod 13 = 4
+- 75 mod 13 = 10
+- 13 mod 13 = 0 is taken, try 2, placed at 2
+- **0: 65, 1: 53, 2: 13, 4: 56, 10: 75, 11: 37**
+- Load factor = 6 ÷ 13 = 0.46
+
+</details>
+
+**6.** Insert 87, 89, 59, 30, 54, 49 into a hash table of size 11 with h(k) = k mod 11 and double hashing, step = 5 − (k mod 5). Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 87 mod 11 = 10
+- 89 mod 11 = 1
+- 59 mod 11 = 4
+- 30 mod 11 = 8
+- 54 mod 11 = 10 is taken, try 0, placed at 0
+- 49 mod 11 = 5
+- **0: 54, 1: 89, 4: 59, 5: 49, 8: 30, 10: 87**
+- Load factor = 6 ÷ 11 = 0.55
+
+</details>
+
+**7.** Insert 70, 15, 90, 48, 65, 38 into a hash table of size 11 with h(k) = k mod 11 and double hashing, step = 5 − (k mod 5). Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 70 mod 11 = 4
+- 15 mod 11 = 4 is taken, try 9, placed at 9
+- 90 mod 11 = 2
+- 48 mod 11 = 4 is taken, try 6, placed at 6
+- 65 mod 11 = 10
+- 38 mod 11 = 5
+- **2: 90, 4: 70, 5: 38, 6: 48, 9: 15, 10: 65**
+- Load factor = 6 ÷ 11 = 0.55
+
+</details>
+
+**8.** Insert 16, 51, 40, 75, 67 into a hash table of size 11 with h(k) = k mod 11 and chaining. Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 16 mod 11 = 5
+- 51 mod 11 = 7
+- 40 mod 11 = 7, chain 51 → 40
+- 75 mod 11 = 9
+- 67 mod 11 = 1
+- **1: 67, 5: 16, 7: 51 → 40, 9: 75**
+- Load factor = 5 ÷ 11 = 0.45
+
+</details>
+
+**9.** Insert 49, 28, 14, 55, 81 into a hash table of size 7 with h(k) = k mod 7 and quadratic probing, trying h + i². Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 49 mod 7 = 0
+- 28 mod 7 = 0 is taken, try 1, placed at 1
+- 14 mod 7 = 0 is taken, try 1, 4, placed at 4
+- 55 mod 7 = 6
+- 81 mod 7 = 4 is taken, try 5, placed at 5
+- **0: 49, 1: 28, 4: 14, 5: 81, 6: 55**
+- Load factor = 5 ÷ 7 = 0.71
+
+</details>
+
+**10.** Insert 48, 96, 88, 89, 46, 21 into a hash table of size 10 with h(k) = k mod 10 and chaining. Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 48 mod 10 = 8
+- 96 mod 10 = 6
+- 88 mod 10 = 8, chain 48 → 88
+- 89 mod 10 = 9
+- 46 mod 10 = 6, chain 96 → 46
+- 21 mod 10 = 1
+- **1: 21, 6: 96 → 46, 8: 48 → 88, 9: 89**
+- Load factor = 6 ÷ 10 = 0.6
+
+</details>
+
+**11.** Insert 44, 10, 15, 51, 31 into a hash table of size 13 with h(k) = k mod 13 and quadratic probing, trying h + i². Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 44 mod 13 = 5
+- 10 mod 13 = 10
+- 15 mod 13 = 2
+- 51 mod 13 = 12
+- 31 mod 13 = 5 is taken, try 6, placed at 6
+- **2: 15, 5: 44, 6: 31, 10: 10, 12: 51**
+- Load factor = 5 ÷ 13 = 0.38
+
+</details>
+
+**12.** Insert 70, 77, 61, 83, 98 into a hash table of size 13 with h(k) = k mod 13 and double hashing, step = 5 − (k mod 5). Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 70 mod 13 = 5
+- 77 mod 13 = 12
+- 61 mod 13 = 9
+- 83 mod 13 = 5 is taken, try 7, placed at 7
+- 98 mod 13 = 7 is taken, try 9, 11, placed at 11
+- **5: 70, 7: 83, 9: 61, 11: 98, 12: 77**
+- Load factor = 5 ÷ 13 = 0.38
+
+</details>
+
+**13.** Insert 79, 52, 86, 60, 30, 49 into a hash table of size 13 with h(k) = k mod 13 and quadratic probing, trying h + i². Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 79 mod 13 = 1
+- 52 mod 13 = 0
+- 86 mod 13 = 8
+- 60 mod 13 = 8 is taken, try 9, placed at 9
+- 30 mod 13 = 4
+- 49 mod 13 = 10
+- **0: 52, 1: 79, 4: 30, 8: 86, 9: 60, 10: 49**
+- Load factor = 6 ÷ 13 = 0.46
+
+</details>
+
+**14.** Insert 98, 48, 73, 51, 62 into a hash table of size 11 with h(k) = k mod 11 and double hashing, step = 5 − (k mod 5). Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 98 mod 11 = 10
+- 48 mod 11 = 4
+- 73 mod 11 = 7
+- 51 mod 11 = 7 is taken, try 0, placed at 0
+- 62 mod 11 = 7 is taken, try 10, 2, placed at 2
+- **0: 51, 2: 62, 4: 48, 7: 73, 10: 98**
+- Load factor = 5 ÷ 11 = 0.45
+
+</details>
+
+**15.** Insert 31, 19, 38, 53, 82, 80 into a hash table of size 7 with h(k) = k mod 7 and double hashing, step = 5 − (k mod 5). Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 31 mod 7 = 3
+- 19 mod 7 = 5
+- 38 mod 7 = 3 is taken, try 5, 0, placed at 0
+- 53 mod 7 = 4
+- 82 mod 7 = 5 is taken, try 1, placed at 1
+- 80 mod 7 = 3 is taken, try 1, 6, placed at 6
+- **0: 38, 1: 82, 3: 31, 4: 53, 5: 19, 6: 80**
+- Load factor = 6 ÷ 7 = 0.86
+
+</details>
+
+**16.** Insert 60, 16, 94, 18, 28 into a hash table of size 10 with h(k) = k mod 10 and chaining. Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 60 mod 10 = 0
+- 16 mod 10 = 6
+- 94 mod 10 = 4
+- 18 mod 10 = 8
+- 28 mod 10 = 8, chain 18 → 28
+- **0: 60, 4: 94, 6: 16, 8: 18 → 28**
+- Load factor = 5 ÷ 10 = 0.5
+
+</details>
+
+**17.** Insert 74, 50, 63, 67, 96 into a hash table of size 7 with h(k) = k mod 7 and double hashing, step = 5 − (k mod 5). Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 74 mod 7 = 4
+- 50 mod 7 = 1
+- 63 mod 7 = 0
+- 67 mod 7 = 4 is taken, try 0, 3, placed at 3
+- 96 mod 7 = 5
+- **0: 63, 1: 50, 3: 67, 4: 74, 5: 96**
+- Load factor = 5 ÷ 7 = 0.71
+
+</details>
+
+**18.** Insert 38, 25, 63, 49, 99 into a hash table of size 13 with h(k) = k mod 13 and quadratic probing, trying h + i². Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 38 mod 13 = 12
+- 25 mod 13 = 12 is taken, try 0, placed at 0
+- 63 mod 13 = 11
+- 49 mod 13 = 10
+- 99 mod 13 = 8
+- **0: 25, 8: 99, 10: 49, 11: 63, 12: 38**
+- Load factor = 5 ÷ 13 = 0.38
+
+</details>
+
+**19.** Insert 48, 46, 51, 23, 32, 57 into a hash table of size 11 with h(k) = k mod 11 and double hashing, step = 5 − (k mod 5). Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 48 mod 11 = 4
+- 46 mod 11 = 2
+- 51 mod 11 = 7
+- 23 mod 11 = 1
+- 32 mod 11 = 10
+- 57 mod 11 = 2 is taken, try 5, placed at 5
+- **1: 23, 2: 46, 4: 48, 5: 57, 7: 51, 10: 32**
+- Load factor = 6 ÷ 11 = 0.55
+
+</details>
+
+**20.** Insert 49, 20, 57, 98, 37, 77 into a hash table of size 10 with h(k) = k mod 10 and quadratic probing, trying h + i². Where does each key go?
+
+<details><summary>Show the working</summary>
+
+- 49 mod 10 = 9
+- 20 mod 10 = 0
+- 57 mod 10 = 7
+- 98 mod 10 = 8
+- 37 mod 10 = 7 is taken, try 8, 1, placed at 1
+- 77 mod 10 = 7 is taken, try 8, 1, 6, placed at 6
+- **0: 20, 1: 37, 6: 77, 7: 57, 8: 98, 9: 49**
+- Load factor = 6 ÷ 10 = 0.6
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

@@ -141,6 +141,254 @@ Putting data in groups that are alike. Bases:
 
 **Expert note.** *Goodhart's law:* when a measure becomes a target, it stops being a good measure. If schools are judged only by pass rates, weak pupils may be pushed out.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Mean, median, mode and range
+
+Always put the numbers in order before you find the median.
+
+**1.** Find the mean, median, mode and range of 12, 18, 14, 7, 14.
+
+<details><summary>Show the working</summary>
+
+- In order: 7, 12, 14, 14, 18
+- Mean = 65 ÷ 5 = **13**
+- Median = middle value = **14**
+- Mode = most frequent value = **14**
+- Range = 18 − 7 = **11**
+
+</details>
+
+**2.** Find the mean, median, mode and range of 2, 12, 2, 10, 5, 3, 28, 17.
+
+<details><summary>Show the working</summary>
+
+- In order: 2, 2, 3, 5, 10, 12, 17, 28
+- Mean = 79 ÷ 8 = **9.88**
+- Median = middle value = (5 + 10) ÷ 2 = **7.5**
+- Mode = most frequent value = **2**
+- Range = 28 − 2 = **26**
+
+</details>
+
+**3.** Find the mean, median, mode and range of 2, 27, 23, 11, 25, 2, 8.
+
+<details><summary>Show the working</summary>
+
+- In order: 2, 2, 8, 11, 23, 25, 27
+- Mean = 98 ÷ 7 = **14**
+- Median = middle value = **11**
+- Mode = most frequent value = **2**
+- Range = 27 − 2 = **25**
+
+</details>
+
+**4.** Find the mean, median, mode and range of 6, 6, 6, 15, 11, 16.
+
+<details><summary>Show the working</summary>
+
+- In order: 6, 6, 6, 11, 15, 16
+- Mean = 60 ÷ 6 = **10**
+- Median = middle value = (6 + 11) ÷ 2 = **8.5**
+- Mode = most frequent value = **6**
+- Range = 16 − 6 = **10**
+
+</details>
+
+**5.** Find the mean, median, mode and range of 26, 26, 20, 24, 27.
+
+<details><summary>Show the working</summary>
+
+- In order: 20, 24, 26, 26, 27
+- Mean = 123 ÷ 5 = **24.6**
+- Median = middle value = **26**
+- Mode = most frequent value = **26**
+- Range = 27 − 20 = **7**
+
+</details>
+
+**6.** Find the mean, median, mode and range of 11, 21, 19, 18, 29, 18.
+
+<details><summary>Show the working</summary>
+
+- In order: 11, 18, 18, 19, 21, 29
+- Mean = 116 ÷ 6 = **19.33**
+- Median = middle value = (18 + 19) ÷ 2 = **18.5**
+- Mode = most frequent value = **18**
+- Range = 29 − 11 = **18**
+
+</details>
+
+**7.** Find the mean, median, mode and range of 29, 5, 11, 26, 3, 29, 6.
+
+<details><summary>Show the working</summary>
+
+- In order: 3, 5, 6, 11, 26, 29, 29
+- Mean = 109 ÷ 7 = **15.57**
+- Median = middle value = **11**
+- Mode = most frequent value = **29**
+- Range = 29 − 3 = **26**
+
+</details>
+
+**8.** Find the mean, median, mode and range of 16, 28, 5, 29, 28.
+
+<details><summary>Show the working</summary>
+
+- In order: 5, 16, 28, 28, 29
+- Mean = 106 ÷ 5 = **21.2**
+- Median = middle value = **28**
+- Mode = most frequent value = **28**
+- Range = 29 − 5 = **24**
+
+</details>
+
+**9.** Find the mean, median, mode and range of 7, 5, 29, 16, 16.
+
+<details><summary>Show the working</summary>
+
+- In order: 5, 7, 16, 16, 29
+- Mean = 73 ÷ 5 = **14.6**
+- Median = middle value = **16**
+- Mode = most frequent value = **16**
+- Range = 29 − 5 = **24**
+
+</details>
+
+**10.** Find the mean, median, mode and range of 30, 11, 29, 15, 12, 25, 6, 12.
+
+<details><summary>Show the working</summary>
+
+- In order: 6, 11, 12, 12, 15, 25, 29, 30
+- Mean = 140 ÷ 8 = **17.5**
+- Median = middle value = (12 + 15) ÷ 2 = **13.5**
+- Mode = most frequent value = **12**
+- Range = 30 − 6 = **24**
+
+</details>
+
+**11.** Find the mean, median, mode and range of 29, 25, 9, 29, 16, 23, 29.
+
+<details><summary>Show the working</summary>
+
+- In order: 9, 16, 23, 25, 29, 29, 29
+- Mean = 160 ÷ 7 = **22.86**
+- Median = middle value = **25**
+- Mode = most frequent value = **29**
+- Range = 29 − 9 = **20**
+
+</details>
+
+**12.** Find the mean, median, mode and range of 5, 21, 7, 11, 11, 15.
+
+<details><summary>Show the working</summary>
+
+- In order: 5, 7, 11, 11, 15, 21
+- Mean = 70 ÷ 6 = **11.67**
+- Median = middle value = (11 + 11) ÷ 2 = **11**
+- Mode = most frequent value = **11**
+- Range = 21 − 5 = **16**
+
+</details>
+
+**13.** Find the mean, median, mode and range of 19, 14, 6, 17, 22, 19, 26, 24.
+
+<details><summary>Show the working</summary>
+
+- In order: 6, 14, 17, 19, 19, 22, 24, 26
+- Mean = 147 ÷ 8 = **18.38**
+- Median = middle value = (19 + 19) ÷ 2 = **19**
+- Mode = most frequent value = **19**
+- Range = 26 − 6 = **20**
+
+</details>
+
+**14.** Find the mean, median, mode and range of 15, 2, 29, 8, 22, 7, 22, 14.
+
+<details><summary>Show the working</summary>
+
+- In order: 2, 7, 8, 14, 15, 22, 22, 29
+- Mean = 119 ÷ 8 = **14.88**
+- Median = middle value = (14 + 15) ÷ 2 = **14.5**
+- Mode = most frequent value = **22**
+- Range = 29 − 2 = **27**
+
+</details>
+
+**15.** Find the mean, median, mode and range of 26, 23, 23, 3, 14, 2, 28, 23.
+
+<details><summary>Show the working</summary>
+
+- In order: 2, 3, 14, 23, 23, 23, 26, 28
+- Mean = 142 ÷ 8 = **17.75**
+- Median = middle value = (23 + 23) ÷ 2 = **23**
+- Mode = most frequent value = **23**
+- Range = 28 − 2 = **26**
+
+</details>
+
+**16.** Find the mean, median, mode and range of 19, 22, 5, 17, 22, 30.
+
+<details><summary>Show the working</summary>
+
+- In order: 5, 17, 19, 22, 22, 30
+- Mean = 115 ÷ 6 = **19.17**
+- Median = middle value = (19 + 22) ÷ 2 = **20.5**
+- Mode = most frequent value = **22**
+- Range = 30 − 5 = **25**
+
+</details>
+
+**17.** Find the mean, median, mode and range of 19, 13, 5, 29, 29, 21, 28, 15.
+
+<details><summary>Show the working</summary>
+
+- In order: 5, 13, 15, 19, 21, 28, 29, 29
+- Mean = 159 ÷ 8 = **19.88**
+- Median = middle value = (19 + 21) ÷ 2 = **20**
+- Mode = most frequent value = **29**
+- Range = 29 − 5 = **24**
+
+</details>
+
+**18.** Find the mean, median, mode and range of 7, 5, 13, 22, 13, 28, 19.
+
+<details><summary>Show the working</summary>
+
+- In order: 5, 7, 13, 13, 19, 22, 28
+- Mean = 107 ÷ 7 = **15.29**
+- Median = middle value = **13**
+- Mode = most frequent value = **13**
+- Range = 28 − 5 = **23**
+
+</details>
+
+**19.** Find the mean, median, mode and range of 20, 6, 7, 12, 20, 22, 18.
+
+<details><summary>Show the working</summary>
+
+- In order: 6, 7, 12, 18, 20, 20, 22
+- Mean = 105 ÷ 7 = **15**
+- Median = middle value = **18**
+- Mode = most frequent value = **20**
+- Range = 22 − 6 = **16**
+
+</details>
+
+**20.** Find the mean, median, mode and range of 11, 6, 14, 17, 6.
+
+<details><summary>Show the working</summary>
+
+- In order: 6, 6, 11, 14, 17
+- Mean = 54 ÷ 5 = **10.8**
+- Median = middle value = **11**
+- Mode = most frequent value = **6**
+- Range = 17 − 6 = **11**
+
+</details>
+
 ## Practice
 
 ### Quick check

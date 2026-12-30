@@ -165,6 +165,477 @@ A **segment** is a named group of drawing commands. You can move, turn, resize, 
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q14, Q16, Q18.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 40 examples in 2 sets. They are original, not from past papers.
+
+### 20 examples: Frame buffer, colours and pixel time
+
+Memory = width × height × bits for each pixel.
+
+**1.** How many colours can a 640 × 480 screen with 1 bit for each pixel show?
+
+<details><summary>Show the working</summary>
+
+- 2¹ = **2**
+- The number of pixels does not matter here.
+
+</details>
+
+**2.** How much memory does a 1920 × 1080 screen need with 32 bits for each pixel?
+
+<details><summary>Show the working</summary>
+
+- 1920 × 1080 × 32 = 66,355,200 bits
+- ÷ 8 = 8,294,400 bytes
+- ÷ 1024 = **8,100 KB**
+
+</details>
+
+**3.** How much memory does a 640 × 480 screen need with 24 bits for each pixel?
+
+<details><summary>Show the working</summary>
+
+- 640 × 480 × 24 = 7,372,800 bits
+- ÷ 8 = 921,600 bytes
+- ÷ 1024 = **900 KB**
+
+</details>
+
+**4.** How many colours can a 320 × 200 screen with 16 bits for each pixel show?
+
+<details><summary>Show the working</summary>
+
+- 2¹⁶ = **65,536**
+- The number of pixels does not matter here.
+
+</details>
+
+**5.** A 800 × 600 screen is drawn 60 times a second. Ignoring the return time of the beam, how long does one pixel take?
+
+<details><summary>Show the working</summary>
+
+- Pixels in one second = 800 × 600 × 60 = 28,800,000
+- 1 ÷ 28,800,000 s = **34.72 ns**
+
+</details>
+
+**6.** A 320 × 200 screen is drawn 85 times a second. Ignoring the return time of the beam, how long does one pixel take?
+
+<details><summary>Show the working</summary>
+
+- Pixels in one second = 320 × 200 × 85 = 5,440,000
+- 1 ÷ 5,440,000 s = **183.82 ns**
+
+</details>
+
+**7.** A 1024 × 768 screen is drawn 85 times a second. Ignoring the return time of the beam, how long does one pixel take?
+
+<details><summary>Show the working</summary>
+
+- Pixels in one second = 1024 × 768 × 85 = 66,846,720
+- 1 ÷ 66,846,720 s = **14.96 ns**
+
+</details>
+
+**8.** How many colours can a 1280 × 1024 screen with 4 bits for each pixel show?
+
+<details><summary>Show the working</summary>
+
+- 2⁴ = **16**
+- The number of pixels does not matter here.
+
+</details>
+
+**9.** A 320 × 200 screen is drawn 60 times a second. Ignoring the return time of the beam, how long does one pixel take?
+
+<details><summary>Show the working</summary>
+
+- Pixels in one second = 320 × 200 × 60 = 3,840,000
+- 1 ÷ 3,840,000 s = **260.42 ns**
+
+</details>
+
+**10.** A 800 × 600 screen is drawn 85 times a second. Ignoring the return time of the beam, how long does one pixel take?
+
+<details><summary>Show the working</summary>
+
+- Pixels in one second = 800 × 600 × 85 = 40,800,000
+- 1 ÷ 40,800,000 s = **24.51 ns**
+
+</details>
+
+**11.** How much memory does a 320 × 200 screen need with 24 bits for each pixel?
+
+<details><summary>Show the working</summary>
+
+- 320 × 200 × 24 = 1,536,000 bits
+- ÷ 8 = 192,000 bytes
+- ÷ 1024 = **187.5 KB**
+
+</details>
+
+**12.** How many colours can a 320 × 200 screen with 4 bits for each pixel show?
+
+<details><summary>Show the working</summary>
+
+- 2⁴ = **16**
+- The number of pixels does not matter here.
+
+</details>
+
+**13.** A 1920 × 1080 screen is drawn 85 times a second. Ignoring the return time of the beam, how long does one pixel take?
+
+<details><summary>Show the working</summary>
+
+- Pixels in one second = 1920 × 1080 × 85 = 176,256,000
+- 1 ÷ 176,256,000 s = **5.67 ns**
+
+</details>
+
+**14.** How many colours can a 640 × 480 screen with 8 bits for each pixel show?
+
+<details><summary>Show the working</summary>
+
+- 2⁸ = **256**
+- The number of pixels does not matter here.
+
+</details>
+
+**15.** How many colours can a 800 × 600 screen with 4 bits for each pixel show?
+
+<details><summary>Show the working</summary>
+
+- 2⁴ = **16**
+- The number of pixels does not matter here.
+
+</details>
+
+**16.** How many colours can a 1920 × 1080 screen with 32 bits for each pixel show?
+
+<details><summary>Show the working</summary>
+
+- 2³² = **4,294,967,296**
+- The number of pixels does not matter here.
+
+</details>
+
+**17.** A 320 × 200 screen is drawn 75 times a second. Ignoring the return time of the beam, how long does one pixel take?
+
+<details><summary>Show the working</summary>
+
+- Pixels in one second = 320 × 200 × 75 = 4,800,000
+- 1 ÷ 4,800,000 s = **208.33 ns**
+
+</details>
+
+**18.** How much memory does a 1024 × 768 screen need with 16 bits for each pixel?
+
+<details><summary>Show the working</summary>
+
+- 1024 × 768 × 16 = 12,582,912 bits
+- ÷ 8 = 1,572,864 bytes
+- ÷ 1024 = **1,536 KB**
+
+</details>
+
+**19.** How many colours can a 1920 × 1080 screen with 16 bits for each pixel show?
+
+<details><summary>Show the working</summary>
+
+- 2¹⁶ = **65,536**
+- The number of pixels does not matter here.
+
+</details>
+
+**20.** How many colours can a 1920 × 1080 screen with 4 bits for each pixel show?
+
+<details><summary>Show the working</summary>
+
+- 2⁴ = **16**
+- The number of pixels does not matter here.
+
+</details>
+
+### 20 examples: Drawing a line: DDA and Bresenham
+
+DDA adds the slope and rounds. Bresenham uses only whole numbers: if p ≥ 0, go up and add 2dy − 2dx; if not, add 2dy.
+
+**1.** Draw the line from (8, 0) to (16, 7) by Bresenham’s method.
+
+<details><summary>Show the working</summary>
+
+- dx = 8, dy = 7, first p = 2dy − dx = 6
+- p = 6, 0 or more: go up, plot (9, 1)
+- p = 4, 0 or more: go up, plot (10, 2)
+- p = 2, 0 or more: go up, plot (11, 3)
+- p = 0, 0 or more: go up, plot (12, 4)
+- p = −2, negative: stay level, plot (13, 4)
+- p = 12, 0 or more: go up, plot (14, 5)
+- p = 10, 0 or more: go up, plot (15, 6)
+- p = 8, 0 or more: go up, plot (16, 7)
+- **(8, 0) (9, 1) (10, 2) (11, 3) (12, 4) (13, 4) (14, 5) (15, 6) (16, 7)**
+
+</details>
+
+**2.** Draw the line from (9, 7) to (13, 9) by DDA.
+
+<details><summary>Show the working</summary>
+
+- dx = 4, dy = 2, so take 4 steps: x grows by 1 and y by 0.5
+- y before rounding: 7, 7.5, 8, 8.5, 9
+- **(9, 7) (10, 8) (11, 8) (12, 9) (13, 9)**
+- A half is rounded up.
+
+</details>
+
+**3.** Draw the line from (0, 5) to (7, 7) by Bresenham’s method.
+
+<details><summary>Show the working</summary>
+
+- dx = 7, dy = 2, first p = 2dy − dx = −3
+- p = −3, negative: stay level, plot (1, 5)
+- p = 1, 0 or more: go up, plot (2, 6)
+- p = −9, negative: stay level, plot (3, 6)
+- p = −5, negative: stay level, plot (4, 6)
+- p = −1, negative: stay level, plot (5, 6)
+- p = 3, 0 or more: go up, plot (6, 7)
+- p = −7, negative: stay level, plot (7, 7)
+- **(0, 5) (1, 5) (2, 6) (3, 6) (4, 6) (5, 6) (6, 7) (7, 7)**
+
+</details>
+
+**4.** Draw the line from (5, 9) to (12, 14) by Bresenham’s method.
+
+<details><summary>Show the working</summary>
+
+- dx = 7, dy = 5, first p = 2dy − dx = 3
+- p = 3, 0 or more: go up, plot (6, 10)
+- p = −1, negative: stay level, plot (7, 10)
+- p = 9, 0 or more: go up, plot (8, 11)
+- p = 5, 0 or more: go up, plot (9, 12)
+- p = 1, 0 or more: go up, plot (10, 13)
+- p = −3, negative: stay level, plot (11, 13)
+- p = 7, 0 or more: go up, plot (12, 14)
+- **(5, 9) (6, 10) (7, 10) (8, 11) (9, 12) (10, 13) (11, 13) (12, 14)**
+
+</details>
+
+**5.** Draw the line from (5, 5) to (13, 7) by DDA.
+
+<details><summary>Show the working</summary>
+
+- dx = 8, dy = 2, so take 8 steps: x grows by 1 and y by 0.25
+- y before rounding: 5, 5.25, 5.5, 5.75, 6, 6.25, 6.5, 6.75, 7
+- **(5, 5) (6, 5) (7, 6) (8, 6) (9, 6) (10, 6) (11, 7) (12, 7) (13, 7)**
+- A half is rounded up.
+
+</details>
+
+**6.** Draw the line from (8, 4) to (15, 9) by Bresenham’s method.
+
+<details><summary>Show the working</summary>
+
+- dx = 7, dy = 5, first p = 2dy − dx = 3
+- p = 3, 0 or more: go up, plot (9, 5)
+- p = −1, negative: stay level, plot (10, 5)
+- p = 9, 0 or more: go up, plot (11, 6)
+- p = 5, 0 or more: go up, plot (12, 7)
+- p = 1, 0 or more: go up, plot (13, 8)
+- p = −3, negative: stay level, plot (14, 8)
+- p = 7, 0 or more: go up, plot (15, 9)
+- **(8, 4) (9, 5) (10, 5) (11, 6) (12, 7) (13, 8) (14, 8) (15, 9)**
+
+</details>
+
+**7.** Draw the line from (7, 4) to (14, 6) by DDA.
+
+<details><summary>Show the working</summary>
+
+- dx = 7, dy = 2, so take 7 steps: x grows by 1 and y by 0.286
+- y before rounding: 4, 4.29, 4.57, 4.86, 5.14, 5.43, 5.71, 6
+- **(7, 4) (8, 4) (9, 5) (10, 5) (11, 5) (12, 5) (13, 6) (14, 6)**
+- A half is rounded up.
+
+</details>
+
+**8.** Draw the line from (3, 5) to (7, 8) by DDA.
+
+<details><summary>Show the working</summary>
+
+- dx = 4, dy = 3, so take 4 steps: x grows by 1 and y by 0.75
+- y before rounding: 5, 5.75, 6.5, 7.25, 8
+- **(3, 5) (4, 6) (5, 7) (6, 7) (7, 8)**
+- A half is rounded up.
+
+</details>
+
+**9.** Draw the line from (7, 8) to (15, 12) by Bresenham’s method.
+
+<details><summary>Show the working</summary>
+
+- dx = 8, dy = 4, first p = 2dy − dx = 0
+- p = 0, 0 or more: go up, plot (8, 9)
+- p = −8, negative: stay level, plot (9, 9)
+- p = 0, 0 or more: go up, plot (10, 10)
+- p = −8, negative: stay level, plot (11, 10)
+- p = 0, 0 or more: go up, plot (12, 11)
+- p = −8, negative: stay level, plot (13, 11)
+- p = 0, 0 or more: go up, plot (14, 12)
+- p = −8, negative: stay level, plot (15, 12)
+- **(7, 8) (8, 9) (9, 9) (10, 10) (11, 10) (12, 11) (13, 11) (14, 12) (15, 12)**
+
+</details>
+
+**10.** Draw the line from (0, 4) to (4, 6) by DDA.
+
+<details><summary>Show the working</summary>
+
+- dx = 4, dy = 2, so take 4 steps: x grows by 1 and y by 0.5
+- y before rounding: 4, 4.5, 5, 5.5, 6
+- **(0, 4) (1, 5) (2, 5) (3, 6) (4, 6)**
+- A half is rounded up.
+
+</details>
+
+**11.** Draw the line from (8, 9) to (15, 13) by Bresenham’s method.
+
+<details><summary>Show the working</summary>
+
+- dx = 7, dy = 4, first p = 2dy − dx = 1
+- p = 1, 0 or more: go up, plot (9, 10)
+- p = −5, negative: stay level, plot (10, 10)
+- p = 3, 0 or more: go up, plot (11, 11)
+- p = −3, negative: stay level, plot (12, 11)
+- p = 5, 0 or more: go up, plot (13, 12)
+- p = −1, negative: stay level, plot (14, 12)
+- p = 7, 0 or more: go up, plot (15, 13)
+- **(8, 9) (9, 10) (10, 10) (11, 11) (12, 11) (13, 12) (14, 12) (15, 13)**
+
+</details>
+
+**12.** Draw the line from (2, 9) to (9, 15) by Bresenham’s method.
+
+<details><summary>Show the working</summary>
+
+- dx = 7, dy = 6, first p = 2dy − dx = 5
+- p = 5, 0 or more: go up, plot (3, 10)
+- p = 3, 0 or more: go up, plot (4, 11)
+- p = 1, 0 or more: go up, plot (5, 12)
+- p = −1, negative: stay level, plot (6, 12)
+- p = 11, 0 or more: go up, plot (7, 13)
+- p = 9, 0 or more: go up, plot (8, 14)
+- p = 7, 0 or more: go up, plot (9, 15)
+- **(2, 9) (3, 10) (4, 11) (5, 12) (6, 12) (7, 13) (8, 14) (9, 15)**
+
+</details>
+
+**13.** Draw the line from (3, 4) to (7, 6) by Bresenham’s method.
+
+<details><summary>Show the working</summary>
+
+- dx = 4, dy = 2, first p = 2dy − dx = 0
+- p = 0, 0 or more: go up, plot (4, 5)
+- p = −4, negative: stay level, plot (5, 5)
+- p = 0, 0 or more: go up, plot (6, 6)
+- p = −4, negative: stay level, plot (7, 6)
+- **(3, 4) (4, 5) (5, 5) (6, 6) (7, 6)**
+
+</details>
+
+**14.** Draw the line from (5, 1) to (9, 3) by DDA.
+
+<details><summary>Show the working</summary>
+
+- dx = 4, dy = 2, so take 4 steps: x grows by 1 and y by 0.5
+- y before rounding: 1, 1.5, 2, 2.5, 3
+- **(5, 1) (6, 2) (7, 2) (8, 3) (9, 3)**
+- A half is rounded up.
+
+</details>
+
+**15.** Draw the line from (0, 5) to (6, 8) by Bresenham’s method.
+
+<details><summary>Show the working</summary>
+
+- dx = 6, dy = 3, first p = 2dy − dx = 0
+- p = 0, 0 or more: go up, plot (1, 6)
+- p = −6, negative: stay level, plot (2, 6)
+- p = 0, 0 or more: go up, plot (3, 7)
+- p = −6, negative: stay level, plot (4, 7)
+- p = 0, 0 or more: go up, plot (5, 8)
+- p = −6, negative: stay level, plot (6, 8)
+- **(0, 5) (1, 6) (2, 6) (3, 7) (4, 7) (5, 8) (6, 8)**
+
+</details>
+
+**16.** Draw the line from (0, 0) to (4, 3) by DDA.
+
+<details><summary>Show the working</summary>
+
+- dx = 4, dy = 3, so take 4 steps: x grows by 1 and y by 0.75
+- y before rounding: 0, 0.75, 1.5, 2.25, 3
+- **(0, 0) (1, 1) (2, 2) (3, 2) (4, 3)**
+- A half is rounded up.
+
+</details>
+
+**17.** Draw the line from (7, 1) to (14, 6) by DDA.
+
+<details><summary>Show the working</summary>
+
+- dx = 7, dy = 5, so take 7 steps: x grows by 1 and y by 0.714
+- y before rounding: 1, 1.71, 2.43, 3.14, 3.86, 4.57, 5.29, 6
+- **(7, 1) (8, 2) (9, 2) (10, 3) (11, 4) (12, 5) (13, 5) (14, 6)**
+- A half is rounded up.
+
+</details>
+
+**18.** Draw the line from (2, 5) to (10, 11) by Bresenham’s method.
+
+<details><summary>Show the working</summary>
+
+- dx = 8, dy = 6, first p = 2dy − dx = 4
+- p = 4, 0 or more: go up, plot (3, 6)
+- p = 0, 0 or more: go up, plot (4, 7)
+- p = −4, negative: stay level, plot (5, 7)
+- p = 8, 0 or more: go up, plot (6, 8)
+- p = 4, 0 or more: go up, plot (7, 9)
+- p = 0, 0 or more: go up, plot (8, 10)
+- p = −4, negative: stay level, plot (9, 10)
+- p = 8, 0 or more: go up, plot (10, 11)
+- **(2, 5) (3, 6) (4, 7) (5, 7) (6, 8) (7, 9) (8, 10) (9, 10) (10, 11)**
+
+</details>
+
+**19.** Draw the line from (2, 6) to (7, 8) by Bresenham’s method.
+
+<details><summary>Show the working</summary>
+
+- dx = 5, dy = 2, first p = 2dy − dx = −1
+- p = −1, negative: stay level, plot (3, 6)
+- p = 3, 0 or more: go up, plot (4, 7)
+- p = −3, negative: stay level, plot (5, 7)
+- p = 1, 0 or more: go up, plot (6, 8)
+- p = −5, negative: stay level, plot (7, 8)
+- **(2, 6) (3, 6) (4, 7) (5, 7) (6, 8) (7, 8)**
+
+</details>
+
+**20.** Draw the line from (4, 5) to (9, 8) by Bresenham’s method.
+
+<details><summary>Show the working</summary>
+
+- dx = 5, dy = 3, first p = 2dy − dx = 1
+- p = 1, 0 or more: go up, plot (5, 6)
+- p = −3, negative: stay level, plot (6, 6)
+- p = 3, 0 or more: go up, plot (7, 7)
+- p = −1, negative: stay level, plot (8, 7)
+- p = 5, 0 or more: go up, plot (9, 8)
+- **(4, 5) (5, 6) (6, 6) (7, 7) (8, 7) (9, 8)**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

@@ -226,6 +226,300 @@ void s4(int *a, int *b) { int *t = a; a = b; b = t; }    // no: swaps copied poi
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q11, Q12, Q14; [November 2017](../../previous-papers/november-2017-paper-2.md) Q12, Q13, Q14, Q15; [December 2019](../../previous-papers/2019.md?id=december-2019) Q71; [December 2024](../../previous-papers/2024.md?id=december-2024) Q64.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Output of C++
+
+Every program was compiled and run to get its output.
+
+**1.** What does this print?
+
+```cpp
+struct A { A() { cout << "A "; } ~A() { cout << "~A "; } };
+int main() { A x; cout << "main "; }
+```
+
+<details><summary>Show the working</summary>
+
+- The constructor runs when x is made, and the destructor at the closing bracket.
+- **Output:** `A main ~A`
+
+</details>
+
+**2.** What does this print?
+
+```cpp
+struct A { A() { cout << "A "; } };
+struct B : A { B() { cout << "B "; } };
+int main() { B x; }
+```
+
+<details><summary>Show the working</summary>
+
+- The base class is built first.
+- **Output:** `A B`
+
+</details>
+
+**3.** What does this print?
+
+```cpp
+struct A { ~A() { cout << "~A "; } };
+struct B : A { ~B() { cout << "~B "; } };
+int main() { B x; }
+```
+
+<details><summary>Show the working</summary>
+
+- Destructors run in the opposite order: child first.
+- **Output:** `~B ~A`
+
+</details>
+
+**4.** What does this print?
+
+```cpp
+struct A { void f() { cout << "A"; } };
+struct B : A { void f() { cout << "B"; } };
+int main() { B b; A *p = &b; p->f(); }
+```
+
+<details><summary>Show the working</summary>
+
+- f is not virtual, so the type of the pointer decides.
+- **Output:** `A`
+
+</details>
+
+**5.** What does this print?
+
+```cpp
+struct A { virtual void f() { cout << "A"; } };
+struct B : A { void f() { cout << "B"; } };
+int main() { B b; A *p = &b; p->f(); }
+```
+
+<details><summary>Show the working</summary>
+
+- f is virtual, so the real object decides at run time.
+- **Output:** `B`
+
+</details>
+
+**6.** What does this print?
+
+```cpp
+struct A { virtual void f() { cout << "A"; } };
+struct B : A { void f() { cout << "B"; } };
+int main() { B b; A a = b; a.f(); }
+```
+
+<details><summary>Show the working</summary>
+
+- Copying b into an A cuts off the B part (object slicing).
+- **Output:** `A`
+
+</details>
+
+**7.** What does this print?
+
+```cpp
+void f(int) { cout << "int"; }
+void f(double) { cout << "double"; }
+int main() { f(3.5); }
+```
+
+<details><summary>Show the working</summary>
+
+- Overloading: the best matching type is chosen while compiling.
+- **Output:** `double`
+
+</details>
+
+**8.** What does this print?
+
+```cpp
+int f(int a, int b = 10) { return a + b; }
+int main() { cout << f(5) << " " << f(5, 1); }
+```
+
+<details><summary>Show the working</summary>
+
+- If the second value is not given, the default 10 is used.
+- **Output:** `15 6`
+
+</details>
+
+**9.** What does this print?
+
+```cpp
+void f(int &x) { x *= 2; }
+int main() { int a = 7; f(a); cout << a; }
+```
+
+<details><summary>Show the working</summary>
+
+- A reference is another name for the same variable.
+- **Output:** `14`
+
+</details>
+
+**10.** What does this print?
+
+```cpp
+int main() { int a = 5; int &r = a; r++; cout << a; }
+```
+
+<details><summary>Show the working</summary>
+
+- r and a are the same place in memory.
+- **Output:** `6`
+
+</details>
+
+**11.** What does this print?
+
+```cpp
+struct C { static int n; C() { n++; } };
+int C::n = 0;
+int main() { C a, b, c; cout << C::n; }
+```
+
+<details><summary>Show the working</summary>
+
+- All objects share one static member.
+- **Output:** `3`
+
+</details>
+
+**12.** What does this print?
+
+```cpp
+template <class T> T big(T a, T b) { return a > b ? a : b; }
+int main() { cout << big(3, 9) << " " << big('a', 'z'); }
+```
+
+<details><summary>Show the working</summary>
+
+- The compiler makes one version for int and one for char.
+- **Output:** `9 z`
+
+</details>
+
+**13.** What does this print?
+
+```cpp
+int main() { try { throw 5; } catch (int e) { cout << "got " << e; } cout << " end"; }
+```
+
+<details><summary>Show the working</summary>
+
+- throw jumps to the matching catch, and the program goes on after it.
+- **Output:** `got 5 end`
+
+</details>
+
+**14.** What does this print?
+
+```cpp
+int main() { try { throw 'x'; } catch (int) { cout << "int"; } catch (...) { cout << "other"; } }
+```
+
+<details><summary>Show the working</summary>
+
+- A char does not match int in a catch, so catch (...) takes it.
+- **Output:** `other`
+
+</details>
+
+**15.** What does this print?
+
+```cpp
+struct P { int x; P(int a) : x(a) {} P operator+(P o) { return P(x + o.x); } };
+int main() { P a(2), b(3); cout << (a + b).x; }
+```
+
+<details><summary>Show the working</summary>
+
+- operator+ says what + means for P.
+- **Output:** `5`
+
+</details>
+
+**16.** What does this print?
+
+```cpp
+struct A { int x = 1; };
+struct B : A { int x = 2; };
+int main() { B b; cout << b.x << " " << b.A::x; }
+```
+
+<details><summary>Show the working</summary>
+
+- Both exist. The child’s x hides the parent’s x.
+- **Output:** `2 1`
+
+</details>
+
+**17.** What does this print?
+
+```cpp
+struct A { A() { cout << "new "; } A(const A &) { cout << "copy "; } };
+int main() { A a; A b = a; }
+```
+
+<details><summary>Show the working</summary>
+
+- The second object is made from the first, so the copy constructor runs.
+- **Output:** `new copy`
+
+</details>
+
+**18.** What does this print?
+
+```cpp
+int main() { string s = "NET"; s += "2026"; cout << s << " " << s.size(); }
+```
+
+<details><summary>Show the working</summary>
+
+- += joins strings, and size() counts the letters.
+- **Output:** `NET2026 7`
+
+</details>
+
+**19.** What does this print?
+
+```cpp
+struct A { virtual ~A() { cout << "~A "; } };
+struct B : A { ~B() { cout << "~B "; } };
+int main() { A *p = new B; delete p; }
+```
+
+<details><summary>Show the working</summary>
+
+- The destructor is virtual, so the child’s destructor runs too.
+- **Output:** `~B ~A`
+
+</details>
+
+**20.** What does this print?
+
+```cpp
+struct M { M(int i) { cout << i << " "; } };
+struct A { M a, b; A() : b(2), a(1) {} };
+int main() { A x; }
+```
+
+<details><summary>Show the working</summary>
+
+- Members are built in the order they are declared, not in the order of the list.
+- **Output:** `1 2`
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

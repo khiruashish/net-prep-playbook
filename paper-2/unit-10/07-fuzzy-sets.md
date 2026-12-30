@@ -189,6 +189,384 @@ flowchart LR
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q96.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 40 examples in 2 sets. They are original, not from past papers.
+
+### 20 examples: Fuzzy set operations
+
+0.7/a means that a belongs to the set with degree 0.7.
+
+**1.** A = {0.7/a, 0.5/b, 0.7/c, 0.5/d} and B = {0.9/a, 0.5/b, 0.8/c, 0.9/d}. Find A ∪ B.
+
+<details><summary>Show the working</summary>
+
+- For each item take: larger.
+- **{0.9/a, 0.5/b, 0.8/c, 0.9/d}**
+
+</details>
+
+**2.** A = {0.1/a, 0.4/b, 1/c, 0.4/d} and B = {0.4/a, 0.3/b, 0/c, 0.6/d}. Find the bounded sum.
+
+<details><summary>Show the working</summary>
+
+- For each item take: smaller of 1 and a + b.
+- **{0.5/a, 0.7/b, 1/c, 1/d}**
+
+</details>
+
+**3.** A = {0.2/a, 0.1/b, 0.4/c, 0.2/d}. Find A′.
+
+<details><summary>Show the working</summary>
+
+- For each item take: 1 − value.
+- **{0.8/a, 0.9/b, 0.6/c, 0.8/d}**
+
+</details>
+
+**4.** A = {0.4/a, 0.1/b, 0.9/c, 0.2/d} and B = {0.9/a, 0.1/b, 0.5/c, 0.1/d}. Find the algebraic sum.
+
+<details><summary>Show the working</summary>
+
+- For each item take: a + b − ab.
+- **{0.94/a, 0.19/b, 0.95/c, 0.28/d}**
+
+</details>
+
+**5.** A = {0.4/a, 0.7/b, 0.1/c, 0.1/d}. Find A′.
+
+<details><summary>Show the working</summary>
+
+- For each item take: 1 − value.
+- **{0.6/a, 0.3/b, 0.9/c, 0.9/d}**
+
+</details>
+
+**6.** A = {0.4/a, 0.1/b, 0.6/c, 0.7/d} and B = {0.7/a, 0.4/b, 0.6/c, 0.9/d}. Find A ∪ B.
+
+<details><summary>Show the working</summary>
+
+- For each item take: larger.
+- **{0.7/a, 0.4/b, 0.6/c, 0.9/d}**
+
+</details>
+
+**7.** A = {0.9/a, 0.6/b, 0.6/c, 0.6/d} and B = {0.8/a, 0.2/b, 0.7/c, 0.4/d}. Find A ∩ B′.
+
+<details><summary>Show the working</summary>
+
+- For each item take: smaller of A and 1 − B.
+- **{0.2/a, 0.6/b, 0.3/c, 0.6/d}**
+
+</details>
+
+**8.** A = {0.9/a, 0.6/b, 0.6/c, 0.4/d} and B = {0.6/a, 0.7/b, 0.5/c, 0.8/d}. Find A ∪ B.
+
+<details><summary>Show the working</summary>
+
+- For each item take: larger.
+- **{0.9/a, 0.7/b, 0.6/c, 0.8/d}**
+
+</details>
+
+**9.** A = {0.3/a, 0.9/b, 0.3/c, 0.5/d} and B = {0.2/a, 0/b, 0.1/c, 0.2/d}. Find A ∪ B.
+
+<details><summary>Show the working</summary>
+
+- For each item take: larger.
+- **{0.3/a, 0.9/b, 0.3/c, 0.5/d}**
+
+</details>
+
+**10.** A = {0/a, 1/b, 0.1/c, 0.3/d}. Find A′.
+
+<details><summary>Show the working</summary>
+
+- For each item take: 1 − value.
+- **{1/a, 0/b, 0.9/c, 0.7/d}**
+
+</details>
+
+**11.** A = {1/a, 0.4/b, 0.5/c, 0.4/d} and B = {0.1/a, 0.7/b, 1/c, 0.8/d}. Find the bounded sum.
+
+<details><summary>Show the working</summary>
+
+- For each item take: smaller of 1 and a + b.
+- **{1/a, 1/b, 1/c, 1/d}**
+
+</details>
+
+**12.** A = {0.1/a, 1/b, 1/c, 0.2/d} and B = {0.1/a, 0.8/b, 0.1/c, 0/d}. Find the bounded sum.
+
+<details><summary>Show the working</summary>
+
+- For each item take: smaller of 1 and a + b.
+- **{0.2/a, 1/b, 1/c, 0.2/d}**
+
+</details>
+
+**13.** A = {0.4/a, 0/b, 1/c, 0.1/d} and B = {0.2/a, 0.7/b, 0.9/c, 1/d}. Find the bounded sum.
+
+<details><summary>Show the working</summary>
+
+- For each item take: smaller of 1 and a + b.
+- **{0.6/a, 0.7/b, 1/c, 1/d}**
+
+</details>
+
+**14.** A = {0.6/a, 0.9/b, 0.4/c, 1/d} and B = {0.3/a, 0.8/b, 0.2/c, 1/d}. Find A ∩ B.
+
+<details><summary>Show the working</summary>
+
+- For each item take: smaller.
+- **{0.3/a, 0.8/b, 0.2/c, 1/d}**
+
+</details>
+
+**15.** A = {0.7/a, 0.1/b, 0/c, 0.6/d} and B = {0.2/a, 0.8/b, 0.9/c, 0.5/d}. Find A ∪ B.
+
+<details><summary>Show the working</summary>
+
+- For each item take: larger.
+- **{0.7/a, 0.8/b, 0.9/c, 0.6/d}**
+
+</details>
+
+**16.** A = {0.5/a, 0.9/b, 0.4/c, 0.7/d} and B = {0.9/a, 0.2/b, 0.3/c, 0.5/d}. Find the algebraic product AB.
+
+<details><summary>Show the working</summary>
+
+- For each item take: product.
+- **{0.45/a, 0.18/b, 0.12/c, 0.35/d}**
+
+</details>
+
+**17.** A = {0.6/a, 0/b, 0.1/c, 0.2/d} and B = {0.4/a, 0/b, 0.3/c, 0.5/d}. Find A ∩ B′.
+
+<details><summary>Show the working</summary>
+
+- For each item take: smaller of A and 1 − B.
+- **{0.6/a, 0/b, 0.1/c, 0.2/d}**
+
+</details>
+
+**18.** A = {0.9/a, 0.5/b, 0.1/c, 0.9/d} and B = {0.6/a, 0.9/b, 1/c, 0.4/d}. Find the bounded difference.
+
+<details><summary>Show the working</summary>
+
+- For each item take: larger of 0 and a − b.
+- **{0.3/a, 0/b, 0/c, 0.5/d}**
+
+</details>
+
+**19.** A = {0.6/a, 0.2/b, 0.5/c, 0.1/d} and B = {0.6/a, 0/b, 0.6/c, 0.9/d}. Find the algebraic sum.
+
+<details><summary>Show the working</summary>
+
+- For each item take: a + b − ab.
+- **{0.84/a, 0.2/b, 0.8/c, 0.91/d}**
+
+</details>
+
+**20.** A = {0.7/a, 0.9/b, 0.3/c, 0.9/d} and B = {0.2/a, 1/b, 0.8/c, 0.8/d}. Find the bounded sum.
+
+<details><summary>Show the working</summary>
+
+- For each item take: smaller of 1 and a + b.
+- **{0.9/a, 1/b, 1/c, 1/d}**
+
+</details>
+
+### 20 examples: λ-cuts, support and membership
+
+A cut changes a fuzzy set into an ordinary set.
+
+**1.** A triangle membership function has corners 5, 30, 35. Find the degree of 12.
+
+<details><summary>Show the working</summary>
+
+- 12 is on the rising side: (12 − 5) ÷ (30 − 5)
+- **0.28**
+
+</details>
+
+**2.** A = {0.8/a, 0.4/b, 1/c, 0.9/d, 0.8/e}. Find the λ-cut and the strong λ-cut for λ = 0.3.
+
+<details><summary>Show the working</summary>
+
+- λ-cut, degree ≥ 0.3: **{a, b, c, d, e}**
+- Strong cut, degree > 0.3: **{a, b, c, d, e}**
+
+</details>
+
+**3.** A triangle membership function has corners 20, 50, 55. Find the degree of 44.
+
+<details><summary>Show the working</summary>
+
+- 44 is on the rising side: (44 − 20) ÷ (50 − 20)
+- **0.8**
+
+</details>
+
+**4.** A triangle membership function has corners 20, 45, 50. Find the degree of 36.
+
+<details><summary>Show the working</summary>
+
+- 36 is on the rising side: (36 − 20) ÷ (45 − 20)
+- **0.64**
+
+</details>
+
+**5.** A = {0.6/a, 1/b, 0.1/c, 0.2/d, 0.7/e}. Find the λ-cut and the strong λ-cut for λ = 0.4.
+
+<details><summary>Show the working</summary>
+
+- λ-cut, degree ≥ 0.4: **{a, b, e}**
+- Strong cut, degree > 0.4: **{a, b, e}**
+
+</details>
+
+**6.** A triangle membership function has corners 20, 25, 30. Find the degree of 30.
+
+<details><summary>Show the working</summary>
+
+- 30 is on the falling side: (30 − 30) ÷ (30 − 25)
+- **0**
+
+</details>
+
+**7.** A = {0.4/a, 0.5/b, 0.3/c, 0.1/d, 0.7/e}. Find the λ-cut and the strong λ-cut for λ = 0.4.
+
+<details><summary>Show the working</summary>
+
+- λ-cut, degree ≥ 0.4: **{a, b, e}**
+- Strong cut, degree > 0.4: **{b, e}**
+
+</details>
+
+**8.** A = {0.6/a, 1/b, 1/c, 0.2/d, 0.9/e}. Find the λ-cut and the strong λ-cut for λ = 0.7.
+
+<details><summary>Show the working</summary>
+
+- λ-cut, degree ≥ 0.7: **{b, c, e}**
+- Strong cut, degree > 0.7: **{b, c, e}**
+
+</details>
+
+**9.** A = {0.3/a, 1/b, 0.2/c, 0.2/d, 0.7/e}. Find the λ-cut and the strong λ-cut for λ = 0.4.
+
+<details><summary>Show the working</summary>
+
+- λ-cut, degree ≥ 0.4: **{b, e}**
+- Strong cut, degree > 0.4: **{b, e}**
+
+</details>
+
+**10.** A = {0.4/a, 1/b, 0.3/c, 1/d, 0.9/e}. Find the λ-cut and the strong λ-cut for λ = 0.7.
+
+<details><summary>Show the working</summary>
+
+- λ-cut, degree ≥ 0.7: **{b, d, e}**
+- Strong cut, degree > 0.7: **{b, d, e}**
+
+</details>
+
+**11.** A = {1/a, 0.4/b, 0.6/c, 0.6/d, 0.9/e}. Find the λ-cut and the strong λ-cut for λ = 0.6.
+
+<details><summary>Show the working</summary>
+
+- λ-cut, degree ≥ 0.6: **{a, c, d, e}**
+- Strong cut, degree > 0.6: **{a, e}**
+
+</details>
+
+**12.** A triangle membership function has corners 0, 5, 40. Find the degree of 22.
+
+<details><summary>Show the working</summary>
+
+- 22 is on the falling side: (40 − 22) ÷ (40 − 5)
+- **0.51**
+
+</details>
+
+**13.** A triangle membership function has corners 15, 35, 55. Find the degree of 31.
+
+<details><summary>Show the working</summary>
+
+- 31 is on the rising side: (31 − 15) ÷ (35 − 15)
+- **0.8**
+
+</details>
+
+**14.** A triangle membership function has corners 0, 5, 55. Find the degree of 53.
+
+<details><summary>Show the working</summary>
+
+- 53 is on the falling side: (55 − 53) ÷ (55 − 5)
+- **0.04**
+
+</details>
+
+**15.** A = {0.5/a, 0.2/b, 0.9/c, 0.6/d, 0.6/e}. Find the support, core and height, and say if A is normal.
+
+<details><summary>Show the working</summary>
+
+- Support (degree above 0): **{a, b, c, d, e}**
+- Core (degree 1): **∅**
+- Height = largest degree = **0.9**
+- **Not normal**, because the height is below 1
+
+</details>
+
+**16.** A = {0.7/a, 0.7/b, 1/c, 0.5/d, 0.6/e}. Find the support, core and height, and say if A is normal.
+
+<details><summary>Show the working</summary>
+
+- Support (degree above 0): **{a, b, c, d, e}**
+- Core (degree 1): **{c}**
+- Height = largest degree = **1**
+- **Normal**, because the height is 1
+
+</details>
+
+**17.** A = {0.8/a, 1/b, 0.4/c, 0.8/d, 0.8/e}. Find the support, core and height, and say if A is normal.
+
+<details><summary>Show the working</summary>
+
+- Support (degree above 0): **{a, b, c, d, e}**
+- Core (degree 1): **{b}**
+- Height = largest degree = **1**
+- **Normal**, because the height is 1
+
+</details>
+
+**18.** A = {0.2/a, 0.5/b, 0.1/c, 0.7/d, 1/e}. Find the λ-cut and the strong λ-cut for λ = 0.7.
+
+<details><summary>Show the working</summary>
+
+- λ-cut, degree ≥ 0.7: **{d, e}**
+- Strong cut, degree > 0.7: **{e}**
+
+</details>
+
+**19.** A triangle membership function has corners 0, 20, 30. Find the degree of 25.
+
+<details><summary>Show the working</summary>
+
+- 25 is on the falling side: (30 − 25) ÷ (30 − 20)
+- **0.5**
+
+</details>
+
+**20.** A triangle membership function has corners 0, 5, 25. Find the degree of 22.
+
+<details><summary>Show the working</summary>
+
+- 22 is on the falling side: (25 − 22) ÷ (25 − 5)
+- **0.15**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

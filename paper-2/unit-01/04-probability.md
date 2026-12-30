@@ -137,6 +137,398 @@ If p(i) is given by a rule, add p over the values you want. First check that all
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q84.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 40 examples in 2 sets. They are original, not from past papers.
+
+### 20 examples: Dice, coins and balls
+
+Probability = good results ÷ all results, when all results are equally likely.
+
+**1.** Two dice are thrown. What is the probability that the sum is 8?
+
+<details><summary>Show the working</summary>
+
+- Good results: (2, 6), (3, 5), (4, 4), (5, 3), (6, 2)
+- 5 out of 36 = **5/36**
+
+</details>
+
+**2.** Two dice are thrown. What is the probability that the sum is 11?
+
+<details><summary>Show the working</summary>
+
+- Good results: (5, 6), (6, 5)
+- 2 out of 36 = **1/18**
+
+</details>
+
+**3.** A bag has 4 red and 6 blue balls. Two are taken out without putting any back. What is the probability of both red?
+
+<details><summary>Show the working</summary>
+
+- 4/10 × 3/9
+- **2/15**
+
+</details>
+
+**4.** A bag has 7 red and 2 blue balls. Two are taken out without putting any back. What is the probability of both red?
+
+<details><summary>Show the working</summary>
+
+- 7/9 × 6/8
+- **7/12**
+
+</details>
+
+**5.** Two dice are thrown. What is the probability that the sum is 7?
+
+<details><summary>Show the working</summary>
+
+- Good results: (1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)
+- 6 out of 36 = **1/6**
+
+</details>
+
+**6.** Two dice are thrown. What is the probability that the sum is 2?
+
+<details><summary>Show the working</summary>
+
+- Good results: (1, 1)
+- 1 out of 36 = **1/36**
+
+</details>
+
+**7.** Two dice are thrown. What is the probability that the sum is at least 10?
+
+<details><summary>Show the working</summary>
+
+- Sums 10 to 12 can happen in 3 + 2 + 1 = 6 ways.
+- 6 out of 36 = **1/6**
+
+</details>
+
+**8.** A bag has 5 red and 2 blue balls. Two are taken out without putting any back. What is the probability of one of each colour?
+
+<details><summary>Show the working</summary>
+
+- Red then blue, or blue then red: 2 × 5/7 × 2/6
+- **10/21**
+
+</details>
+
+**9.** A fair coin is thrown 5 times. What is the probability of at least one head?
+
+<details><summary>Show the working</summary>
+
+- The opposite is "no head": 1/32
+- 1 − 1/32 = **31/32**
+
+</details>
+
+**10.** Two dice are thrown. What is the probability that the sum is at least 11?
+
+<details><summary>Show the working</summary>
+
+- Sums 11 to 12 can happen in 2 + 1 = 3 ways.
+- 3 out of 36 = **1/12**
+
+</details>
+
+**11.** A fair coin is thrown 3 times. What is the probability of at least one head?
+
+<details><summary>Show the working</summary>
+
+- The opposite is "no head": 1/8
+- 1 − 1/8 = **7/8**
+
+</details>
+
+**12.** A fair coin is thrown 4 times. What is the probability of at least one head?
+
+<details><summary>Show the working</summary>
+
+- The opposite is "no head": 1/16
+- 1 − 1/16 = **15/16**
+
+</details>
+
+**13.** A fair coin is thrown 6 times. What is the probability of exactly 3 heads?
+
+<details><summary>Show the working</summary>
+
+- C(6, 3) = 20 good results out of 2⁶ = 64
+- **5/16**
+
+</details>
+
+**14.** Two dice are thrown. What is the probability that the sum is at least 8?
+
+<details><summary>Show the working</summary>
+
+- Sums 8 to 12 can happen in 5 + 4 + 3 + 2 + 1 = 15 ways.
+- 15 out of 36 = **5/12**
+
+</details>
+
+**15.** A fair coin is thrown 6 times. What is the probability of at least one head?
+
+<details><summary>Show the working</summary>
+
+- The opposite is "no head": 1/64
+- 1 − 1/64 = **63/64**
+
+</details>
+
+**16.** A fair coin is thrown 5 times. What is the probability of exactly 2 heads?
+
+<details><summary>Show the working</summary>
+
+- C(5, 2) = 10 good results out of 2⁵ = 32
+- **5/16**
+
+</details>
+
+**17.** Two dice are thrown. What is the probability that the sum is 6?
+
+<details><summary>Show the working</summary>
+
+- Good results: (1, 5), (2, 4), (3, 3), (4, 2), (5, 1)
+- 5 out of 36 = **5/36**
+
+</details>
+
+**18.** A bag has 4 red and 4 blue balls. Two are taken out without putting any back. What is the probability of both red?
+
+<details><summary>Show the working</summary>
+
+- 4/8 × 3/7
+- **3/14**
+
+</details>
+
+**19.** A bag has 4 red and 2 blue balls. Two are taken out without putting any back. What is the probability of one of each colour?
+
+<details><summary>Show the working</summary>
+
+- Red then blue, or blue then red: 2 × 4/6 × 2/5
+- **8/15**
+
+</details>
+
+**20.** A bag has 3 red and 3 blue balls. Two are taken out without putting any back. What is the probability of both red?
+
+<details><summary>Show the working</summary>
+
+- 3/6 × 2/5
+- **1/5**
+
+</details>
+
+### 20 examples: Bayes’ theorem with counting
+
+Imagine 10,000 things and count. It is the same as the formula and much easier.
+
+**1.** 5% of notes are fake. A checker flags 80% of the fake ones, and also flags 20% of the good ones by mistake. A note is flagged. What is the probability that it is really fake?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 notes: 500 fake, 9,500 good.
+- Flagged: 400 fake and 1,900 good.
+- 400 ÷ (400 + 1,900) = **0.174**
+
+</details>
+
+**2.** 10% of notes are fake. A checker flags 95% of the fake ones, and also flags 10% of the good ones by mistake. A note is flagged. What is the probability that it is really fake?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 notes: 1,000 fake, 9,000 good.
+- Flagged: 950 fake and 900 good.
+- 950 ÷ (950 + 900) = **0.514**
+
+</details>
+
+**3.** 10% of emails are spam. A checker flags 98% of the spam ones, and also flags 2% of the good ones by mistake. An email is flagged. What is the probability that it is really spam?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 emails: 1,000 spam, 9,000 good.
+- Flagged: 980 spam and 180 good.
+- 980 ÷ (980 + 180) = **0.845**
+
+</details>
+
+**4.** 30% of parts are faulty. A checker flags 80% of the faulty ones, and also flags 2% of the good ones by mistake. A part is flagged. What is the probability that it is really faulty?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 parts: 3,000 faulty, 7,000 good.
+- Flagged: 2,400 faulty and 140 good.
+- 2,400 ÷ (2,400 + 140) = **0.945**
+
+</details>
+
+**5.** 5% of emails are spam. A checker flags 98% of the spam ones, and also flags 2% of the good ones by mistake. An email is flagged. What is the probability that it is really spam?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 emails: 500 spam, 9,500 good.
+- Flagged: 490 spam and 190 good.
+- 490 ÷ (490 + 190) = **0.721**
+
+</details>
+
+**6.** 20% of parts are faulty. A checker flags 98% of the faulty ones, and also flags 5% of the good ones by mistake. A part is flagged. What is the probability that it is really faulty?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 parts: 2,000 faulty, 8,000 good.
+- Flagged: 1,960 faulty and 400 good.
+- 1,960 ÷ (1,960 + 400) = **0.831**
+
+</details>
+
+**7.** 20% of parts are faulty. A checker flags 95% of the faulty ones, and also flags 20% of the good ones by mistake. A part is flagged. What is the probability that it is really faulty?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 parts: 2,000 faulty, 8,000 good.
+- Flagged: 1,900 faulty and 1,600 good.
+- 1,900 ÷ (1,900 + 1,600) = **0.543**
+
+</details>
+
+**8.** 1% of notes are fake. A checker flags 95% of the fake ones, and also flags 10% of the good ones by mistake. A note is flagged. What is the probability that it is really fake?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 notes: 100 fake, 9,900 good.
+- Flagged: 95 fake and 990 good.
+- 95 ÷ (95 + 990) = **0.088**
+
+</details>
+
+**9.** 5% of notes are fake. A checker flags 90% of the fake ones, and also flags 5% of the good ones by mistake. A note is flagged. What is the probability that it is really fake?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 notes: 500 fake, 9,500 good.
+- Flagged: 450 fake and 475 good.
+- 450 ÷ (450 + 475) = **0.486**
+
+</details>
+
+**10.** 1% of parts are faulty. A checker flags 90% of the faulty ones, and also flags 10% of the good ones by mistake. A part is flagged. What is the probability that it is really faulty?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 parts: 100 faulty, 9,900 good.
+- Flagged: 90 faulty and 990 good.
+- 90 ÷ (90 + 990) = **0.083**
+
+</details>
+
+**11.** 5% of parts are faulty. A checker flags 98% of the faulty ones, and also flags 10% of the good ones by mistake. A part is flagged. What is the probability that it is really faulty?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 parts: 500 faulty, 9,500 good.
+- Flagged: 490 faulty and 950 good.
+- 490 ÷ (490 + 950) = **0.34**
+
+</details>
+
+**12.** 30% of parts are faulty. A checker flags 90% of the faulty ones, and also flags 10% of the good ones by mistake. A part is flagged. What is the probability that it is really faulty?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 parts: 3,000 faulty, 7,000 good.
+- Flagged: 2,700 faulty and 700 good.
+- 2,700 ÷ (2,700 + 700) = **0.794**
+
+</details>
+
+**13.** 10% of notes are fake. A checker flags 80% of the fake ones, and also flags 20% of the good ones by mistake. A note is flagged. What is the probability that it is really fake?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 notes: 1,000 fake, 9,000 good.
+- Flagged: 800 fake and 1,800 good.
+- 800 ÷ (800 + 1,800) = **0.308**
+
+</details>
+
+**14.** 5% of notes are fake. A checker flags 95% of the fake ones, and also flags 5% of the good ones by mistake. A note is flagged. What is the probability that it is really fake?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 notes: 500 fake, 9,500 good.
+- Flagged: 475 fake and 475 good.
+- 475 ÷ (475 + 475) = **0.5**
+
+</details>
+
+**15.** 5% of emails are spam. A checker flags 95% of the spam ones, and also flags 2% of the good ones by mistake. An email is flagged. What is the probability that it is really spam?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 emails: 500 spam, 9,500 good.
+- Flagged: 475 spam and 190 good.
+- 475 ÷ (475 + 190) = **0.714**
+
+</details>
+
+**16.** 5% of notes are fake. A checker flags 98% of the fake ones, and also flags 10% of the good ones by mistake. A note is flagged. What is the probability that it is really fake?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 notes: 500 fake, 9,500 good.
+- Flagged: 490 fake and 950 good.
+- 490 ÷ (490 + 950) = **0.34**
+
+</details>
+
+**17.** 20% of notes are fake. A checker flags 90% of the fake ones, and also flags 2% of the good ones by mistake. A note is flagged. What is the probability that it is really fake?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 notes: 2,000 fake, 8,000 good.
+- Flagged: 1,800 fake and 160 good.
+- 1,800 ÷ (1,800 + 160) = **0.918**
+
+</details>
+
+**18.** 40% of emails are spam. A checker flags 90% of the spam ones, and also flags 20% of the good ones by mistake. An email is flagged. What is the probability that it is really spam?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 emails: 4,000 spam, 6,000 good.
+- Flagged: 3,600 spam and 1,200 good.
+- 3,600 ÷ (3,600 + 1,200) = **0.75**
+
+</details>
+
+**19.** 5% of parts are faulty. A checker flags 90% of the faulty ones, and also flags 20% of the good ones by mistake. A part is flagged. What is the probability that it is really faulty?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 parts: 500 faulty, 9,500 good.
+- Flagged: 450 faulty and 1,900 good.
+- 450 ÷ (450 + 1,900) = **0.191**
+
+</details>
+
+**20.** 2% of emails are spam. A checker flags 80% of the spam ones, and also flags 2% of the good ones by mistake. An email is flagged. What is the probability that it is really spam?
+
+<details><summary>Show the working</summary>
+
+- Imagine 10,000 emails: 200 spam, 9,800 good.
+- Flagged: 160 spam and 196 good.
+- 160 ÷ (160 + 196) = **0.449**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

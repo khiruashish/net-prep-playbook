@@ -226,6 +226,1803 @@ Detect d − 1; correct ⌊(d − 1)/2⌋. So to correct t errors you need d ≥
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q64, Q65; [July 2018](../../previous-papers/july-2018-paper-2.md) Q49.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 160 examples in 8 sets. They are original, not from past papers.
+
+### 20 examples: Decimal to binary
+
+Divide by 2 again and again. Read the remainders from bottom to top.
+
+**1.** Change 241 to binary.
+
+<details><summary>Show the working</summary>
+
+- 241 ÷ 2 = 120, remainder 1
+- 120 ÷ 2 = 60, remainder 0
+- 60 ÷ 2 = 30, remainder 0
+- 30 ÷ 2 = 15, remainder 0
+- 15 ÷ 2 = 7, remainder 1
+- 7 ÷ 2 = 3, remainder 1
+- 3 ÷ 2 = 1, remainder 1
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **11110001**
+
+</details>
+
+**2.** Change 195 to binary.
+
+<details><summary>Show the working</summary>
+
+- 195 ÷ 2 = 97, remainder 1
+- 97 ÷ 2 = 48, remainder 1
+- 48 ÷ 2 = 24, remainder 0
+- 24 ÷ 2 = 12, remainder 0
+- 12 ÷ 2 = 6, remainder 0
+- 6 ÷ 2 = 3, remainder 0
+- 3 ÷ 2 = 1, remainder 1
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **11000011**
+
+</details>
+
+**3.** Change 185 to binary.
+
+<details><summary>Show the working</summary>
+
+- 185 ÷ 2 = 92, remainder 1
+- 92 ÷ 2 = 46, remainder 0
+- 46 ÷ 2 = 23, remainder 0
+- 23 ÷ 2 = 11, remainder 1
+- 11 ÷ 2 = 5, remainder 1
+- 5 ÷ 2 = 2, remainder 1
+- 2 ÷ 2 = 1, remainder 0
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **10111001**
+
+</details>
+
+**4.** Change 211 to binary.
+
+<details><summary>Show the working</summary>
+
+- 211 ÷ 2 = 105, remainder 1
+- 105 ÷ 2 = 52, remainder 1
+- 52 ÷ 2 = 26, remainder 0
+- 26 ÷ 2 = 13, remainder 0
+- 13 ÷ 2 = 6, remainder 1
+- 6 ÷ 2 = 3, remainder 0
+- 3 ÷ 2 = 1, remainder 1
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **11010011**
+
+</details>
+
+**5.** Change 206 to binary.
+
+<details><summary>Show the working</summary>
+
+- 206 ÷ 2 = 103, remainder 0
+- 103 ÷ 2 = 51, remainder 1
+- 51 ÷ 2 = 25, remainder 1
+- 25 ÷ 2 = 12, remainder 1
+- 12 ÷ 2 = 6, remainder 0
+- 6 ÷ 2 = 3, remainder 0
+- 3 ÷ 2 = 1, remainder 1
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **11001110**
+
+</details>
+
+**6.** Change 235 to binary.
+
+<details><summary>Show the working</summary>
+
+- 235 ÷ 2 = 117, remainder 1
+- 117 ÷ 2 = 58, remainder 1
+- 58 ÷ 2 = 29, remainder 0
+- 29 ÷ 2 = 14, remainder 1
+- 14 ÷ 2 = 7, remainder 0
+- 7 ÷ 2 = 3, remainder 1
+- 3 ÷ 2 = 1, remainder 1
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **11101011**
+
+</details>
+
+**7.** Change 48 to binary.
+
+<details><summary>Show the working</summary>
+
+- 48 ÷ 2 = 24, remainder 0
+- 24 ÷ 2 = 12, remainder 0
+- 12 ÷ 2 = 6, remainder 0
+- 6 ÷ 2 = 3, remainder 0
+- 3 ÷ 2 = 1, remainder 1
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **110000**
+
+</details>
+
+**8.** Change 76 to binary.
+
+<details><summary>Show the working</summary>
+
+- 76 ÷ 2 = 38, remainder 0
+- 38 ÷ 2 = 19, remainder 0
+- 19 ÷ 2 = 9, remainder 1
+- 9 ÷ 2 = 4, remainder 1
+- 4 ÷ 2 = 2, remainder 0
+- 2 ÷ 2 = 1, remainder 0
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **1001100**
+
+</details>
+
+**9.** Change 182 to binary.
+
+<details><summary>Show the working</summary>
+
+- 182 ÷ 2 = 91, remainder 0
+- 91 ÷ 2 = 45, remainder 1
+- 45 ÷ 2 = 22, remainder 1
+- 22 ÷ 2 = 11, remainder 0
+- 11 ÷ 2 = 5, remainder 1
+- 5 ÷ 2 = 2, remainder 1
+- 2 ÷ 2 = 1, remainder 0
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **10110110**
+
+</details>
+
+**10.** Change 172 to binary.
+
+<details><summary>Show the working</summary>
+
+- 172 ÷ 2 = 86, remainder 0
+- 86 ÷ 2 = 43, remainder 0
+- 43 ÷ 2 = 21, remainder 1
+- 21 ÷ 2 = 10, remainder 1
+- 10 ÷ 2 = 5, remainder 0
+- 5 ÷ 2 = 2, remainder 1
+- 2 ÷ 2 = 1, remainder 0
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **10101100**
+
+</details>
+
+**11.** Change 227 to binary.
+
+<details><summary>Show the working</summary>
+
+- 227 ÷ 2 = 113, remainder 1
+- 113 ÷ 2 = 56, remainder 1
+- 56 ÷ 2 = 28, remainder 0
+- 28 ÷ 2 = 14, remainder 0
+- 14 ÷ 2 = 7, remainder 0
+- 7 ÷ 2 = 3, remainder 1
+- 3 ÷ 2 = 1, remainder 1
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **11100011**
+
+</details>
+
+**12.** Change 35 to binary.
+
+<details><summary>Show the working</summary>
+
+- 35 ÷ 2 = 17, remainder 1
+- 17 ÷ 2 = 8, remainder 1
+- 8 ÷ 2 = 4, remainder 0
+- 4 ÷ 2 = 2, remainder 0
+- 2 ÷ 2 = 1, remainder 0
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **100011**
+
+</details>
+
+**13.** Change 233 to binary.
+
+<details><summary>Show the working</summary>
+
+- 233 ÷ 2 = 116, remainder 1
+- 116 ÷ 2 = 58, remainder 0
+- 58 ÷ 2 = 29, remainder 0
+- 29 ÷ 2 = 14, remainder 1
+- 14 ÷ 2 = 7, remainder 0
+- 7 ÷ 2 = 3, remainder 1
+- 3 ÷ 2 = 1, remainder 1
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **11101001**
+
+</details>
+
+**14.** Change 93 to binary.
+
+<details><summary>Show the working</summary>
+
+- 93 ÷ 2 = 46, remainder 1
+- 46 ÷ 2 = 23, remainder 0
+- 23 ÷ 2 = 11, remainder 1
+- 11 ÷ 2 = 5, remainder 1
+- 5 ÷ 2 = 2, remainder 1
+- 2 ÷ 2 = 1, remainder 0
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **1011101**
+
+</details>
+
+**15.** Change 156 to binary.
+
+<details><summary>Show the working</summary>
+
+- 156 ÷ 2 = 78, remainder 0
+- 78 ÷ 2 = 39, remainder 0
+- 39 ÷ 2 = 19, remainder 1
+- 19 ÷ 2 = 9, remainder 1
+- 9 ÷ 2 = 4, remainder 1
+- 4 ÷ 2 = 2, remainder 0
+- 2 ÷ 2 = 1, remainder 0
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **10011100**
+
+</details>
+
+**16.** Change 53 to binary.
+
+<details><summary>Show the working</summary>
+
+- 53 ÷ 2 = 26, remainder 1
+- 26 ÷ 2 = 13, remainder 0
+- 13 ÷ 2 = 6, remainder 1
+- 6 ÷ 2 = 3, remainder 0
+- 3 ÷ 2 = 1, remainder 1
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **110101**
+
+</details>
+
+**17.** Change 16 to binary.
+
+<details><summary>Show the working</summary>
+
+- 16 ÷ 2 = 8, remainder 0
+- 8 ÷ 2 = 4, remainder 0
+- 4 ÷ 2 = 2, remainder 0
+- 2 ÷ 2 = 1, remainder 0
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **10000**
+
+</details>
+
+**18.** Change 115 to binary.
+
+<details><summary>Show the working</summary>
+
+- 115 ÷ 2 = 57, remainder 1
+- 57 ÷ 2 = 28, remainder 1
+- 28 ÷ 2 = 14, remainder 0
+- 14 ÷ 2 = 7, remainder 0
+- 7 ÷ 2 = 3, remainder 1
+- 3 ÷ 2 = 1, remainder 1
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **1110011**
+
+</details>
+
+**19.** Change 114 to binary.
+
+<details><summary>Show the working</summary>
+
+- 114 ÷ 2 = 57, remainder 0
+- 57 ÷ 2 = 28, remainder 1
+- 28 ÷ 2 = 14, remainder 0
+- 14 ÷ 2 = 7, remainder 0
+- 7 ÷ 2 = 3, remainder 1
+- 3 ÷ 2 = 1, remainder 1
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **1110010**
+
+</details>
+
+**20.** Change 29 to binary.
+
+<details><summary>Show the working</summary>
+
+- 29 ÷ 2 = 14, remainder 1
+- 14 ÷ 2 = 7, remainder 0
+- 7 ÷ 2 = 3, remainder 1
+- 3 ÷ 2 = 1, remainder 1
+- 1 ÷ 2 = 0, remainder 1
+- Read the remainders from bottom to top: **11101**
+
+</details>
+
+### 20 examples: Binary to decimal
+
+The places are 1, 2, 4, 8, 16, 32, 64, 128 from the right.
+
+**1.** Change binary 110011 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 32 + 16 + 2 + 1
+- **51**
+
+</details>
+
+**2.** Change binary 1110100 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 64 + 32 + 16 + 4
+- **116**
+
+</details>
+
+**3.** Change binary 10111001 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 128 + 32 + 16 + 8 + 1
+- **185**
+
+</details>
+
+**4.** Change binary 10101011 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 128 + 32 + 8 + 2 + 1
+- **171**
+
+</details>
+
+**5.** Change binary 1010001 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 64 + 16 + 1
+- **81**
+
+</details>
+
+**6.** Change binary 10000011 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 128 + 2 + 1
+- **131**
+
+</details>
+
+**7.** Change binary 11100000 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 128 + 64 + 32
+- **224**
+
+</details>
+
+**8.** Change binary 1000000 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 64
+- **64**
+
+</details>
+
+**9.** Change binary 11010011 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 128 + 64 + 16 + 2 + 1
+- **211**
+
+</details>
+
+**10.** Change binary 10000010 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 128 + 2
+- **130**
+
+</details>
+
+**11.** Change binary 11010111 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 128 + 64 + 16 + 4 + 2 + 1
+- **215**
+
+</details>
+
+**12.** Change binary 11111111 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1
+- **255**
+
+</details>
+
+**13.** Change binary 10001100 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 128 + 8 + 4
+- **140**
+
+</details>
+
+**14.** Change binary 110111 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 32 + 16 + 4 + 2 + 1
+- **55**
+
+</details>
+
+**15.** Change binary 10001010 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 128 + 8 + 2
+- **138**
+
+</details>
+
+**16.** Change binary 10010000 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 128 + 16
+- **144**
+
+</details>
+
+**17.** Change binary 1000101 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 64 + 4 + 1
+- **69**
+
+</details>
+
+**18.** Change binary 11010010 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 128 + 64 + 16 + 2
+- **210**
+
+</details>
+
+**19.** Change binary 1001 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 8 + 1
+- **9**
+
+</details>
+
+**20.** Change binary 1100 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Add the place values that have a 1: 8 + 4
+- **12**
+
+</details>
+
+### 20 examples: Octal and hexadecimal
+
+One octal digit is 3 bits. One hexadecimal digit is 4 bits. A = 10, B = 11, C = 12, D = 13, E = 14, F = 15.
+
+**1.** Change octal 7574 to decimal.
+
+<details><summary>Show the working</summary>
+
+- 7×8³ + 5×8² + 7×8¹ + 4×8⁰
+- 3584 + 320 + 56 + 4
+- **3964**
+
+</details>
+
+**2.** Change decimal 136 to hexadecimal.
+
+<details><summary>Show the working</summary>
+
+- 136 ÷ 16 = 8, remainder 8
+- 8 ÷ 16 = 0, remainder 8
+- Read the remainders from bottom to top.
+- **88**
+
+</details>
+
+**3.** Change decimal 794 to octal.
+
+<details><summary>Show the working</summary>
+
+- 794 ÷ 8 = 99, remainder 2
+- 99 ÷ 8 = 12, remainder 3
+- 12 ÷ 8 = 1, remainder 4
+- 1 ÷ 8 = 0, remainder 1
+- Read the remainders from bottom to top.
+- **1432**
+
+</details>
+
+**4.** Change decimal 3069 to hexadecimal.
+
+<details><summary>Show the working</summary>
+
+- 3069 ÷ 16 = 191, remainder 13 = D
+- 191 ÷ 16 = 11, remainder 15 = F
+- 11 ÷ 16 = 0, remainder 11 = B
+- Read the remainders from bottom to top.
+- **BFD**
+
+</details>
+
+**5.** Change octal 6326 to decimal.
+
+<details><summary>Show the working</summary>
+
+- 6×8³ + 3×8² + 2×8¹ + 6×8⁰
+- 3072 + 192 + 16 + 6
+- **3286**
+
+</details>
+
+**6.** Change octal 2166 to hexadecimal.
+
+<details><summary>Show the working</summary>
+
+- Write 3 bits for each digit: 010 001 110 110
+- Group again in 4s from the right: 0100 0111 0110
+- **476**
+
+</details>
+
+**7.** Change octal 4706 to hexadecimal.
+
+<details><summary>Show the working</summary>
+
+- Write 3 bits for each digit: 100 111 000 110
+- Group again in 4s from the right: 1001 1100 0110
+- **9C6**
+
+</details>
+
+**8.** Change octal 5574 to decimal.
+
+<details><summary>Show the working</summary>
+
+- 5×8³ + 5×8² + 7×8¹ + 4×8⁰
+- 2560 + 320 + 56 + 4
+- **2940**
+
+</details>
+
+**9.** Change hexadecimal 996 to decimal.
+
+<details><summary>Show the working</summary>
+
+- 9×16² + 9×16¹ + 6×16⁰
+- 2304 + 144 + 6
+- **2454**
+
+</details>
+
+**10.** Change octal 3346 to decimal.
+
+<details><summary>Show the working</summary>
+
+- 3×8³ + 3×8² + 4×8¹ + 6×8⁰
+- 1536 + 192 + 32 + 6
+- **1766**
+
+</details>
+
+**11.** Change octal 6700 to decimal.
+
+<details><summary>Show the working</summary>
+
+- 6×8³ + 7×8² + 0×8¹ + 0×8⁰
+- 3072 + 448 + 0 + 0
+- **3520**
+
+</details>
+
+**12.** Change hexadecimal B54 to decimal.
+
+<details><summary>Show the working</summary>
+
+- 11×16² + 5×16¹ + 4×16⁰
+- 2816 + 80 + 4
+- **2900**
+
+</details>
+
+**13.** Change octal 2112 to hexadecimal.
+
+<details><summary>Show the working</summary>
+
+- Write 3 bits for each digit: 010 001 001 010
+- Group again in 4s from the right: 0100 0100 1010
+- **44A**
+
+</details>
+
+**14.** Change decimal 1319 to octal.
+
+<details><summary>Show the working</summary>
+
+- 1319 ÷ 8 = 164, remainder 7
+- 164 ÷ 8 = 20, remainder 4
+- 20 ÷ 8 = 2, remainder 4
+- 2 ÷ 8 = 0, remainder 2
+- Read the remainders from bottom to top.
+- **2447**
+
+</details>
+
+**15.** Change hexadecimal 4A0 to octal.
+
+<details><summary>Show the working</summary>
+
+- Write 4 bits for each digit: 0100 1010 0000
+- Group again in 3s from the right: 010 010 100 000
+- **2240**
+
+</details>
+
+**16.** Change octal 3421 to hexadecimal.
+
+<details><summary>Show the working</summary>
+
+- Write 3 bits for each digit: 011 100 010 001
+- Group again in 4s from the right: 0111 0001 0001
+- **711**
+
+</details>
+
+**17.** Change octal 4252 to hexadecimal.
+
+<details><summary>Show the working</summary>
+
+- Write 3 bits for each digit: 100 010 101 010
+- Group again in 4s from the right: 1000 1010 1010
+- **8AA**
+
+</details>
+
+**18.** Change hexadecimal EF5 to decimal.
+
+<details><summary>Show the working</summary>
+
+- 14×16² + 15×16¹ + 5×16⁰
+- 3584 + 240 + 5
+- **3829**
+
+</details>
+
+**19.** Change hexadecimal 86E to decimal.
+
+<details><summary>Show the working</summary>
+
+- 8×16² + 6×16¹ + 14×16⁰
+- 2048 + 96 + 14
+- **2158**
+
+</details>
+
+**20.** Change octal 5273 to hexadecimal.
+
+<details><summary>Show the working</summary>
+
+- Write 3 bits for each digit: 101 010 111 011
+- Group again in 4s from the right: 1010 1011 1011
+- **ABB**
+
+</details>
+
+### 20 examples: Binary fractions
+
+After the point the places are 1/2, 1/4, 1/8, 1/16 and 1/32.
+
+**1.** Change binary 0.0011 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 0
+- Fraction part: 1/8 + 1/16 = 0.1875
+- **0.1875**
+
+</details>
+
+**2.** Change 11.78125 to binary.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 11 = 1011
+- 0.78125 × 2 = 1.5625, take 1
+- 0.5625 × 2 = 1.125, take 1
+- 0.125 × 2 = 0.25, take 0
+- 0.25 × 2 = 0.5, take 0
+- 0.5 × 2 = 1, take 1
+- **1011.11001**
+
+</details>
+
+**3.** Change 14.625 to binary.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 14 = 1110
+- 0.625 × 2 = 1.25, take 1
+- 0.25 × 2 = 0.5, take 0
+- 0.5 × 2 = 1, take 1
+- **1110.101**
+
+</details>
+
+**4.** Change 3.03125 to binary.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 3 = 11
+- 0.03125 × 2 = 0.0625, take 0
+- 0.0625 × 2 = 0.125, take 0
+- 0.125 × 2 = 0.25, take 0
+- 0.25 × 2 = 0.5, take 0
+- 0.5 × 2 = 1, take 1
+- **11.00001**
+
+</details>
+
+**5.** Change binary 0.11011 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 0
+- Fraction part: 1/2 + 1/4 + 1/16 + 1/32 = 0.84375
+- **0.84375**
+
+</details>
+
+**6.** Change 1.71875 to binary.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 1 = 1
+- 0.71875 × 2 = 1.4375, take 1
+- 0.4375 × 2 = 0.875, take 0
+- 0.875 × 2 = 1.75, take 1
+- 0.75 × 2 = 1.5, take 1
+- 0.5 × 2 = 1, take 1
+- **1.10111**
+
+</details>
+
+**7.** Change binary 101.11 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 5
+- Fraction part: 1/2 + 1/4 = 0.75
+- **5.75**
+
+</details>
+
+**8.** Change binary 1001.1011 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 9
+- Fraction part: 1/2 + 1/8 + 1/16 = 0.6875
+- **9.6875**
+
+</details>
+
+**9.** Change 15.1875 to binary.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 15 = 1111
+- 0.1875 × 2 = 0.375, take 0
+- 0.375 × 2 = 0.75, take 0
+- 0.75 × 2 = 1.5, take 1
+- 0.5 × 2 = 1, take 1
+- **1111.0011**
+
+</details>
+
+**10.** Change 5.90625 to binary.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 5 = 101
+- 0.90625 × 2 = 1.8125, take 1
+- 0.8125 × 2 = 1.625, take 1
+- 0.625 × 2 = 1.25, take 1
+- 0.25 × 2 = 0.5, take 0
+- 0.5 × 2 = 1, take 1
+- **101.11101**
+
+</details>
+
+**11.** Change binary 110.101 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 6
+- Fraction part: 1/2 + 1/8 = 0.625
+- **6.625**
+
+</details>
+
+**12.** Change 13.25 to binary.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 13 = 1101
+- 0.25 × 2 = 0.5, take 0
+- 0.5 × 2 = 1, take 1
+- **1101.01**
+
+</details>
+
+**13.** Change 10.5625 to binary.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 10 = 1010
+- 0.5625 × 2 = 1.125, take 1
+- 0.125 × 2 = 0.25, take 0
+- 0.25 × 2 = 0.5, take 0
+- 0.5 × 2 = 1, take 1
+- **1010.1001**
+
+</details>
+
+**14.** Change binary 1110.1001 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 14
+- Fraction part: 1/2 + 1/16 = 0.5625
+- **14.5625**
+
+</details>
+
+**15.** Change binary 11.0101 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 3
+- Fraction part: 1/4 + 1/16 = 0.3125
+- **3.3125**
+
+</details>
+
+**16.** Change 7.75 to binary.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 7 = 111
+- 0.75 × 2 = 1.5, take 1
+- 0.5 × 2 = 1, take 1
+- **111.11**
+
+</details>
+
+**17.** Change 12.125 to binary.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 12 = 1100
+- 0.125 × 2 = 0.25, take 0
+- 0.25 × 2 = 0.5, take 0
+- 0.5 × 2 = 1, take 1
+- **1100.001**
+
+</details>
+
+**18.** Change binary 0.011 to decimal.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 0
+- Fraction part: 1/4 + 1/8 = 0.375
+- **0.375**
+
+</details>
+
+**19.** Change 2.75 to binary.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 2 = 10
+- 0.75 × 2 = 1.5, take 1
+- 0.5 × 2 = 1, take 1
+- **10.11**
+
+</details>
+
+**20.** Change 6.96875 to binary.
+
+<details><summary>Show the working</summary>
+
+- Whole part: 6 = 110
+- 0.96875 × 2 = 1.9375, take 1
+- 0.9375 × 2 = 1.875, take 1
+- 0.875 × 2 = 1.75, take 1
+- 0.75 × 2 = 1.5, take 1
+- 0.5 × 2 = 1, take 1
+- **110.11111**
+
+</details>
+
+### 20 examples: Negative numbers
+
+For 2’s complement: turn over every bit, then add 1. The same steps bring you back.
+
+**1.** Write −92 in 8-bit sign-magnitude, 1’s complement and 2’s complement.
+
+<details><summary>Show the working</summary>
+
+- +92 = 01011100
+- Sign-magnitude, change the first bit: **11011100**
+- 1’s complement, turn over every bit: **10100011**
+- 2’s complement, add 1: **10100100**
+
+</details>
+
+**2.** Write −75 in 8-bit sign-magnitude, 1’s complement and 2’s complement.
+
+<details><summary>Show the working</summary>
+
+- +75 = 01001011
+- Sign-magnitude, change the first bit: **11001011**
+- 1’s complement, turn over every bit: **10110100**
+- 2’s complement, add 1: **10110101**
+
+</details>
+
+**3.** Write −22 in 8-bit sign-magnitude, 1’s complement and 2’s complement.
+
+<details><summary>Show the working</summary>
+
+- +22 = 00010110
+- Sign-magnitude, change the first bit: **10010110**
+- 1’s complement, turn over every bit: **11101001**
+- 2’s complement, add 1: **11101010**
+
+</details>
+
+**4.** What number is 10101010 in 8-bit 2’s complement?
+
+<details><summary>Show the working</summary>
+
+- The first bit is 1, so the number is negative.
+- Turn over: 01010101, add 1: 01010110 = 86
+- **−86**
+
+</details>
+
+**5.** What number is 10100101 in 8-bit 2’s complement?
+
+<details><summary>Show the working</summary>
+
+- The first bit is 1, so the number is negative.
+- Turn over: 01011010, add 1: 01011011 = 91
+- **−91**
+
+</details>
+
+**6.** What number is 11101100 in 8-bit 2’s complement?
+
+<details><summary>Show the working</summary>
+
+- The first bit is 1, so the number is negative.
+- Turn over: 00010011, add 1: 00010100 = 20
+- **−20**
+
+</details>
+
+**7.** What number is 11011011 in 8-bit 2’s complement?
+
+<details><summary>Show the working</summary>
+
+- The first bit is 1, so the number is negative.
+- Turn over: 00100100, add 1: 00100101 = 37
+- **−37**
+
+</details>
+
+**8.** Write −99 in 8-bit sign-magnitude, 1’s complement and 2’s complement.
+
+<details><summary>Show the working</summary>
+
+- +99 = 01100011
+- Sign-magnitude, change the first bit: **11100011**
+- 1’s complement, turn over every bit: **10011100**
+- 2’s complement, add 1: **10011101**
+
+</details>
+
+**9.** What number is 11000100 in 8-bit 2’s complement?
+
+<details><summary>Show the working</summary>
+
+- The first bit is 1, so the number is negative.
+- Turn over: 00111011, add 1: 00111100 = 60
+- **−60**
+
+</details>
+
+**10.** What number is 10000001 in 8-bit 2’s complement?
+
+<details><summary>Show the working</summary>
+
+- The first bit is 1, so the number is negative.
+- Turn over: 01111110, add 1: 01111111 = 127
+- **−127**
+
+</details>
+
+**11.** Write −4 in 8-bit sign-magnitude, 1’s complement and 2’s complement.
+
+<details><summary>Show the working</summary>
+
+- +4 = 00000100
+- Sign-magnitude, change the first bit: **10000100**
+- 1’s complement, turn over every bit: **11111011**
+- 2’s complement, add 1: **11111100**
+
+</details>
+
+**12.** Write −123 in 8-bit sign-magnitude, 1’s complement and 2’s complement.
+
+<details><summary>Show the working</summary>
+
+- +123 = 01111011
+- Sign-magnitude, change the first bit: **11111011**
+- 1’s complement, turn over every bit: **10000100**
+- 2’s complement, add 1: **10000101**
+
+</details>
+
+**13.** Write −109 in 8-bit sign-magnitude, 1’s complement and 2’s complement.
+
+<details><summary>Show the working</summary>
+
+- +109 = 01101101
+- Sign-magnitude, change the first bit: **11101101**
+- 1’s complement, turn over every bit: **10010010**
+- 2’s complement, add 1: **10010011**
+
+</details>
+
+**14.** Write −39 in 8-bit sign-magnitude, 1’s complement and 2’s complement.
+
+<details><summary>Show the working</summary>
+
+- +39 = 00100111
+- Sign-magnitude, change the first bit: **10100111**
+- 1’s complement, turn over every bit: **11011000**
+- 2’s complement, add 1: **11011001**
+
+</details>
+
+**15.** What number is 11110101 in 8-bit 2’s complement?
+
+<details><summary>Show the working</summary>
+
+- The first bit is 1, so the number is negative.
+- Turn over: 00001010, add 1: 00001011 = 11
+- **−11**
+
+</details>
+
+**16.** What number is 11011111 in 8-bit 2’s complement?
+
+<details><summary>Show the working</summary>
+
+- The first bit is 1, so the number is negative.
+- Turn over: 00100000, add 1: 00100001 = 33
+- **−33**
+
+</details>
+
+**17.** What number is 11101011 in 8-bit 2’s complement?
+
+<details><summary>Show the working</summary>
+
+- The first bit is 1, so the number is negative.
+- Turn over: 00010100, add 1: 00010101 = 21
+- **−21**
+
+</details>
+
+**18.** What number is 10111010 in 8-bit 2’s complement?
+
+<details><summary>Show the working</summary>
+
+- The first bit is 1, so the number is negative.
+- Turn over: 01000101, add 1: 01000110 = 70
+- **−70**
+
+</details>
+
+**19.** What number is 10101011 in 8-bit 2’s complement?
+
+<details><summary>Show the working</summary>
+
+- The first bit is 1, so the number is negative.
+- Turn over: 01010100, add 1: 01010101 = 85
+- **−85**
+
+</details>
+
+**20.** Write −119 in 8-bit sign-magnitude, 1’s complement and 2’s complement.
+
+<details><summary>Show the working</summary>
+
+- +119 = 01110111
+- Sign-magnitude, change the first bit: **11110111**
+- 1’s complement, turn over every bit: **10001000**
+- 2’s complement, add 1: **10001001**
+
+</details>
+
+### 20 examples: Adding signed numbers and spotting overflow
+
+Overflow happens only when both numbers have the same sign and the result has the other sign.
+
+**1.** Add 01000001 and 10000111 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: 65 + (−121) = −56
+- 8-bit result: 11001000, which means −56
+- **No overflow**: the result is right
+
+</details>
+
+**2.** Add 11101101 and 00011100 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: −19 + 28 = 9
+- 8-bit result: 00001001, which means 9, and the carry out of the last bit is dropped
+- **No overflow**: the result is right
+
+</details>
+
+**3.** Add 01110010 and 10010101 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: 114 + (−107) = 7
+- 8-bit result: 00000111, which means 7, and the carry out of the last bit is dropped
+- **No overflow**: the result is right
+
+</details>
+
+**4.** Add 00000010 and 10010001 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: 2 + (−111) = −109
+- 8-bit result: 10010011, which means −109
+- **No overflow**: the result is right
+
+</details>
+
+**5.** Add 00011100 and 01011001 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: 28 + 89 = 117
+- 8-bit result: 01110101, which means 117
+- **No overflow**: the result is right
+
+</details>
+
+**6.** Add 10110001 and 10111111 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: −79 + (−65) = −144
+- 8-bit result: 01110000, which means 112, and the carry out of the last bit is dropped
+- **Overflow**: the true answer does not fit in −128 to 127
+
+</details>
+
+**7.** Add 11100100 and 00100001 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: −28 + 33 = 5
+- 8-bit result: 00000101, which means 5, and the carry out of the last bit is dropped
+- **No overflow**: the result is right
+
+</details>
+
+**8.** Add 11011100 and 00110111 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: −36 + 55 = 19
+- 8-bit result: 00010011, which means 19, and the carry out of the last bit is dropped
+- **No overflow**: the result is right
+
+</details>
+
+**9.** Add 01110000 and 10110101 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: 112 + (−75) = 37
+- 8-bit result: 00100101, which means 37, and the carry out of the last bit is dropped
+- **No overflow**: the result is right
+
+</details>
+
+**10.** Add 10110010 and 00110110 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: −78 + 54 = −24
+- 8-bit result: 11101000, which means −24
+- **No overflow**: the result is right
+
+</details>
+
+**11.** Add 01010100 and 00110100 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: 84 + 52 = 136
+- 8-bit result: 10001000, which means −120
+- **Overflow**: the true answer does not fit in −128 to 127
+
+</details>
+
+**12.** Add 11100000 and 11010010 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: −32 + (−46) = −78
+- 8-bit result: 10110010, which means −78, and the carry out of the last bit is dropped
+- **No overflow**: the result is right
+
+</details>
+
+**13.** Add 01101011 and 10100101 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: 107 + (−91) = 16
+- 8-bit result: 00010000, which means 16, and the carry out of the last bit is dropped
+- **No overflow**: the result is right
+
+</details>
+
+**14.** Add 10100100 and 01001110 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: −92 + 78 = −14
+- 8-bit result: 11110010, which means −14
+- **No overflow**: the result is right
+
+</details>
+
+**15.** Add 10100011 and 11000001 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: −93 + (−63) = −156
+- 8-bit result: 01100100, which means 100, and the carry out of the last bit is dropped
+- **Overflow**: the true answer does not fit in −128 to 127
+
+</details>
+
+**16.** Add 10010100 and 11011000 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: −108 + (−40) = −148
+- 8-bit result: 01101100, which means 108, and the carry out of the last bit is dropped
+- **Overflow**: the true answer does not fit in −128 to 127
+
+</details>
+
+**17.** Add 10100111 and 11110001 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: −89 + (−15) = −104
+- 8-bit result: 10011000, which means −104, and the carry out of the last bit is dropped
+- **No overflow**: the result is right
+
+</details>
+
+**18.** Add 01011001 and 01100100 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: 89 + 100 = 189
+- 8-bit result: 10111101, which means −67
+- **Overflow**: the true answer does not fit in −128 to 127
+
+</details>
+
+**19.** Add 01011111 and 01111100 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: 95 + 124 = 219
+- 8-bit result: 11011011, which means −37
+- **Overflow**: the true answer does not fit in −128 to 127
+
+</details>
+
+**20.** Add 01110111 and 01100010 as 8-bit 2’s complement numbers. Is there an overflow?
+
+<details><summary>Show the working</summary>
+
+- As decimal: 119 + 98 = 217
+- 8-bit result: 11011001, which means −39
+- **Overflow**: the true answer does not fit in −128 to 127
+
+</details>
+
+### 20 examples: BCD, excess-3 and Gray code
+
+BCD and excess-3 work digit by digit. Gray code changes only one bit from each number to the next.
+
+**1.** Write decimal 775 in excess-3 code.
+
+<details><summary>Show the working</summary>
+
+- Add 3 to each digit, then write 4 bits: 10, 10, 8
+- **1010 1010 1000**
+
+</details>
+
+**2.** Write decimal 685 in excess-3 code.
+
+<details><summary>Show the working</summary>
+
+- Add 3 to each digit, then write 4 bits: 9, 11, 8
+- **1001 1011 1000**
+
+</details>
+
+**3.** Write decimal 452 in BCD.
+
+<details><summary>Show the working</summary>
+
+- Write 4 bits for each decimal digit.
+- **0100 0101 0010**
+- Pure binary would be 111000100, which is different.
+
+</details>
+
+**4.** Change Gray code 11110 to binary.
+
+<details><summary>Show the working</summary>
+
+- Copy the first bit. After that, XOR each Gray bit with the binary bit just found.
+- **10100**
+
+</details>
+
+**5.** Write decimal 52 in excess-3 code.
+
+<details><summary>Show the working</summary>
+
+- Add 3 to each digit, then write 4 bits: 8, 5
+- **1000 0101**
+
+</details>
+
+**6.** Change Gray code 10010 to binary.
+
+<details><summary>Show the working</summary>
+
+- Copy the first bit. After that, XOR each Gray bit with the binary bit just found.
+- **11100**
+
+</details>
+
+**7.** Write decimal 986 in excess-3 code.
+
+<details><summary>Show the working</summary>
+
+- Add 3 to each digit, then write 4 bits: 12, 11, 9
+- **1100 1011 1001**
+
+</details>
+
+**8.** Change Gray code 1000 to binary.
+
+<details><summary>Show the working</summary>
+
+- Copy the first bit. After that, XOR each Gray bit with the binary bit just found.
+- **1111**
+
+</details>
+
+**9.** Write decimal 744 in excess-3 code.
+
+<details><summary>Show the working</summary>
+
+- Add 3 to each digit, then write 4 bits: 10, 7, 7
+- **1010 0111 0111**
+
+</details>
+
+**10.** Write decimal 815 in BCD.
+
+<details><summary>Show the working</summary>
+
+- Write 4 bits for each decimal digit.
+- **1000 0001 0101**
+- Pure binary would be 1100101111, which is different.
+
+</details>
+
+**11.** Write decimal 692 in excess-3 code.
+
+<details><summary>Show the working</summary>
+
+- Add 3 to each digit, then write 4 bits: 9, 12, 5
+- **1001 1100 0101**
+
+</details>
+
+**12.** Write decimal 157 in excess-3 code.
+
+<details><summary>Show the working</summary>
+
+- Add 3 to each digit, then write 4 bits: 4, 8, 10
+- **0100 1000 1010**
+
+</details>
+
+**13.** Change Gray code 1011000 to binary.
+
+<details><summary>Show the working</summary>
+
+- Copy the first bit. After that, XOR each Gray bit with the binary bit just found.
+- **1101111**
+
+</details>
+
+**14.** Change Gray code 1011010 to binary.
+
+<details><summary>Show the working</summary>
+
+- Copy the first bit. After that, XOR each Gray bit with the binary bit just found.
+- **1101100**
+
+</details>
+
+**15.** Write decimal 383 in excess-3 code.
+
+<details><summary>Show the working</summary>
+
+- Add 3 to each digit, then write 4 bits: 6, 11, 6
+- **0110 1011 0110**
+
+</details>
+
+**16.** Write decimal 857 in BCD.
+
+<details><summary>Show the working</summary>
+
+- Write 4 bits for each decimal digit.
+- **1000 0101 0111**
+- Pure binary would be 1101011001, which is different.
+
+</details>
+
+**17.** Change binary 110001 to Gray code.
+
+<details><summary>Show the working</summary>
+
+- Copy the first bit. After that, XOR each bit with the bit on its left.
+- **101001**
+
+</details>
+
+**18.** Write decimal 874 in BCD.
+
+<details><summary>Show the working</summary>
+
+- Write 4 bits for each decimal digit.
+- **1000 0111 0100**
+- Pure binary would be 1101101010, which is different.
+
+</details>
+
+**19.** Write decimal 531 in BCD.
+
+<details><summary>Show the working</summary>
+
+- Write 4 bits for each decimal digit.
+- **0101 0011 0001**
+- Pure binary would be 1000010011, which is different.
+
+</details>
+
+**20.** Write decimal 669 in BCD.
+
+<details><summary>Show the working</summary>
+
+- Write 4 bits for each decimal digit.
+- **0110 0110 1001**
+- Pure binary would be 1010011101, which is different.
+
+</details>
+
+### 20 examples: IEEE 754 single precision
+
+1 sign bit, 8 exponent bits (bias 127), 23 fraction bits. The 1 before the point is not stored.
+
+**1.** Write −20.875 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 1
+- Normal form: 1.0100111 × 2⁴
+- Stored exponent: 4 + 127 = 131 = 10000011
+- Fraction: 0100111, then zeros up to 23 bits
+- **1 10000011 0100111…** = C1A70000 in hexadecimal
+
+</details>
+
+**2.** Write 61.5 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 0
+- Normal form: 1.111011 × 2⁵
+- Stored exponent: 5 + 127 = 132 = 10000100
+- Fraction: 111011, then zeros up to 23 bits
+- **0 10000100 111011…** = 42760000 in hexadecimal
+
+</details>
+
+**3.** Write −19 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 1
+- Normal form: 1.0011 × 2⁴
+- Stored exponent: 4 + 127 = 131 = 10000011
+- Fraction: 0011, then zeros up to 23 bits
+- **1 10000011 0011…** = C1980000 in hexadecimal
+
+</details>
+
+**4.** Write −13.25 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 1
+- Normal form: 1.10101 × 2³
+- Stored exponent: 3 + 127 = 130 = 10000010
+- Fraction: 10101, then zeros up to 23 bits
+- **1 10000010 10101…** = C1540000 in hexadecimal
+
+</details>
+
+**5.** Write −16.25 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 1
+- Normal form: 1.000001 × 2⁴
+- Stored exponent: 4 + 127 = 131 = 10000011
+- Fraction: 000001, then zeros up to 23 bits
+- **1 10000011 000001…** = C1820000 in hexadecimal
+
+</details>
+
+**6.** Write 23.5 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 0
+- Normal form: 1.01111 × 2⁴
+- Stored exponent: 4 + 127 = 131 = 10000011
+- Fraction: 01111, then zeros up to 23 bits
+- **0 10000011 01111…** = 41BC0000 in hexadecimal
+
+</details>
+
+**7.** Write 126 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 0
+- Normal form: 1.11111 × 2⁶
+- Stored exponent: 6 + 127 = 133 = 10000101
+- Fraction: 11111, then zeros up to 23 bits
+- **0 10000101 11111…** = 42FC0000 in hexadecimal
+
+</details>
+
+**8.** Write −19.625 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 1
+- Normal form: 1.0011101 × 2⁴
+- Stored exponent: 4 + 127 = 131 = 10000011
+- Fraction: 0011101, then zeros up to 23 bits
+- **1 10000011 0011101…** = C19D0000 in hexadecimal
+
+</details>
+
+**9.** Write −190 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 1
+- Normal form: 1.011111 × 2⁷
+- Stored exponent: 7 + 127 = 134 = 10000110
+- Fraction: 011111, then zeros up to 23 bits
+- **1 10000110 011111…** = C33E0000 in hexadecimal
+
+</details>
+
+**10.** Write 63.75 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 0
+- Normal form: 1.1111111 × 2⁵
+- Stored exponent: 5 + 127 = 132 = 10000100
+- Fraction: 1111111, then zeros up to 23 bits
+- **0 10000100 1111111…** = 427F0000 in hexadecimal
+
+</details>
+
+**11.** Write −6.78125 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 1
+- Normal form: 1.1011001 × 2²
+- Stored exponent: 2 + 127 = 129 = 10000001
+- Fraction: 1011001, then zeros up to 23 bits
+- **1 10000001 1011001…** = C0D90000 in hexadecimal
+
+</details>
+
+**12.** Write −32.5 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 1
+- Normal form: 1.000001 × 2⁵
+- Stored exponent: 5 + 127 = 132 = 10000100
+- Fraction: 000001, then zeros up to 23 bits
+- **1 10000100 000001…** = C2020000 in hexadecimal
+
+</details>
+
+**13.** Write 4.90625 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 0
+- Normal form: 1.0011101 × 2²
+- Stored exponent: 2 + 127 = 129 = 10000001
+- Fraction: 0011101, then zeros up to 23 bits
+- **0 10000001 0011101…** = 409D0000 in hexadecimal
+
+</details>
+
+**14.** Write 11.3125 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 0
+- Normal form: 1.0110101 × 2³
+- Stored exponent: 3 + 127 = 130 = 10000010
+- Fraction: 0110101, then zeros up to 23 bits
+- **0 10000010 0110101…** = 41350000 in hexadecimal
+
+</details>
+
+**15.** Write −3.25 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 1
+- Normal form: 1.101 × 2¹
+- Stored exponent: 1 + 127 = 128 = 10000000
+- Fraction: 101, then zeros up to 23 bits
+- **1 10000000 101…** = C0500000 in hexadecimal
+
+</details>
+
+**16.** Write 7.3125 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 0
+- Normal form: 1.110101 × 2²
+- Stored exponent: 2 + 127 = 129 = 10000001
+- Fraction: 110101, then zeros up to 23 bits
+- **0 10000001 110101…** = 40EA0000 in hexadecimal
+
+</details>
+
+**17.** Write 6.21875 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 0
+- Normal form: 1.1000111 × 2²
+- Stored exponent: 2 + 127 = 129 = 10000001
+- Fraction: 1000111, then zeros up to 23 bits
+- **0 10000001 1000111…** = 40C70000 in hexadecimal
+
+</details>
+
+**18.** Write 5.5 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 0
+- Normal form: 1.011 × 2²
+- Stored exponent: 2 + 127 = 129 = 10000001
+- Fraction: 011, then zeros up to 23 bits
+- **0 10000001 011…** = 40B00000 in hexadecimal
+
+</details>
+
+**19.** Write 4.25 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 0
+- Normal form: 1.0001 × 2²
+- Stored exponent: 2 + 127 = 129 = 10000001
+- Fraction: 0001, then zeros up to 23 bits
+- **0 10000001 0001…** = 40880000 in hexadecimal
+
+</details>
+
+**20.** Write 1.40625 in IEEE 754 single precision.
+
+<details><summary>Show the working</summary>
+
+- Sign bit: 0
+- Normal form: 1.01101 × 2⁰
+- Stored exponent: 0 + 127 = 127 = 01111111
+- Fraction: 01101, then zeros up to 23 bits
+- **0 01111111 01101…** = 3FB40000 in hexadecimal
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

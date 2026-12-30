@@ -127,6 +127,582 @@ Draw every move. Right turns go north, east, south, west. Left turns go the othe
 
 Total = rank from the left + rank from the right − 1. If Ravi is 9th from the left and 14th from the right, there are 9 + 14 − 1 = **22** people.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 60 examples in 3 sets. They are original, not from past papers.
+
+### 20 examples: Number series
+
+Look at the differences first, then at ratios, then at squares and cubes, then try two mixed series.
+
+**1.** What comes next? 26, 63, 124, 215, 342, ?
+
+<details><summary>Show the working</summary>
+
+- Cubes of 3, 4, 5, 6, 7, 8, then take away 1.
+- **511**
+
+</details>
+
+**2.** What comes next? 3, 6, 12, 24, 48, ?
+
+<details><summary>Show the working</summary>
+
+- Multiply by 2 each time.
+- **96**
+
+</details>
+
+**3.** What comes next? 2, 9, 28, 65, 126, ?
+
+<details><summary>Show the working</summary>
+
+- Cubes of 1, 2, 3, 4, 5, 6, then add 1.
+- **217**
+
+</details>
+
+**4.** What comes next? 7, 26, 11, 24, 15, ?
+
+<details><summary>Show the working</summary>
+
+- Two series are mixed. Places 1, 3, 5 add 4. Places 2, 4, 6 take away 2.
+- **22**
+
+</details>
+
+**5.** What comes next? 5, 15, 45, 135, 405, ?
+
+<details><summary>Show the working</summary>
+
+- Multiply by 3 each time.
+- **1215**
+
+</details>
+
+**6.** What comes next? 9, 34, 11, 30, 13, ?
+
+<details><summary>Show the working</summary>
+
+- Two series are mixed. Places 1, 3, 5 add 2. Places 2, 4, 6 take away 4.
+- **26**
+
+</details>
+
+**7.** What comes next? 14, 20, 26, 32, 38, ?
+
+<details><summary>Show the working</summary>
+
+- Add 6 each time.
+- **44**
+
+</details>
+
+**8.** What comes next? 1, 8, 22, 50, 106, ?
+
+<details><summary>Show the working</summary>
+
+- Multiply by 2 and add 6.
+- **218**
+
+</details>
+
+**9.** What comes next? 4, 9, 16, 25, 36, ?
+
+<details><summary>Show the working</summary>
+
+- Squares: 2², 3², 4², 5², 6², 7².
+- **49**
+
+</details>
+
+**10.** What comes next? 3, 10, 20, 33, 49, ?
+
+<details><summary>Show the working</summary>
+
+- The differences are 7, 10, 13, 16, 19. They grow by 3.
+- **68**
+
+</details>
+
+**11.** What comes next? 1, 2, 4, 8, 16, ?
+
+<details><summary>Show the working</summary>
+
+- Multiply by 2 each time.
+- **32**
+
+</details>
+
+**12.** What comes next? 4, 10, 19, 31, 46, ?
+
+<details><summary>Show the working</summary>
+
+- The differences are 6, 9, 12, 15, 18. They grow by 3.
+- **64**
+
+</details>
+
+**13.** What comes next? 8, 15, 23, 38, 61, ?
+
+<details><summary>Show the working</summary>
+
+- Each number is the sum of the two before it.
+- **99**
+
+</details>
+
+**14.** What comes next? 4, 10, 22, 46, 94, ?
+
+<details><summary>Show the working</summary>
+
+- Multiply by 2 and add 2.
+- **190**
+
+</details>
+
+**15.** What comes next? 9, 17, 25, 33, 41, ?
+
+<details><summary>Show the working</summary>
+
+- Add 8 each time.
+- **49**
+
+</details>
+
+**16.** What comes next? 16, 25, 36, 49, 64, ?
+
+<details><summary>Show the working</summary>
+
+- Squares: 4², 5², 6², 7², 8², 9².
+- **81**
+
+</details>
+
+**17.** What comes next? 5, 19, 47, 103, 215, ?
+
+<details><summary>Show the working</summary>
+
+- Multiply by 2 and add 9.
+- **439**
+
+</details>
+
+**18.** What comes next? 2, 10, 26, 58, 122, ?
+
+<details><summary>Show the working</summary>
+
+- Multiply by 2 and add 6.
+- **250**
+
+</details>
+
+**19.** What comes next? 11, 13, 15, 17, 19, ?
+
+<details><summary>Show the working</summary>
+
+- Add 2 each time.
+- **21**
+
+</details>
+
+**20.** What comes next? 9, 12, 15, 18, 21, ?
+
+<details><summary>Show the working</summary>
+
+- Add 3 each time.
+- **24**
+
+</details>
+
+### 20 examples: Letter series
+
+Change letters to numbers: A = 1, E = 5, J = 10, O = 15, T = 20, Z = 26.
+
+**1.** What comes next? D6, G9, J12, M15, P18, ?
+
+<details><summary>Show the working</summary>
+
+- The letter goes 3 on and the number grows by 3.
+- **S21**
+
+</details>
+
+**2.** What comes next? H, M, R, W, B, ?
+
+<details><summary>Show the working</summary>
+
+- Places in the alphabet: 8, 13, 18, 23, 2, 7. Go 5 places on each time.
+- **G**
+
+</details>
+
+**3.** What comes next? H, J, L, N, P, ?
+
+<details><summary>Show the working</summary>
+
+- Places in the alphabet: 8, 10, 12, 14, 16, 18. Go 2 places on each time.
+- **R**
+
+</details>
+
+**4.** What comes next? E9, G12, I15, K18, M21, ?
+
+<details><summary>Show the working</summary>
+
+- The letter goes 2 on and the number grows by 3.
+- **O24**
+
+</details>
+
+**5.** What comes next? C, F, I, L, O, ?
+
+<details><summary>Show the working</summary>
+
+- Places in the alphabet: 3, 6, 9, 12, 15, 18. Go 3 places on each time.
+- **R**
+
+</details>
+
+**6.** What comes next? C, D, F, I, M, ?
+
+<details><summary>Show the working</summary>
+
+- The steps are 1, 2, 3, 4, 5.
+- **R**
+
+</details>
+
+**7.** What comes next? CX, EV, GT, IR, KP, ?
+
+<details><summary>Show the working</summary>
+
+- The first letter goes 2 forward and the second goes 2 back.
+- **MN**
+
+</details>
+
+**8.** What comes next? A2, D6, G10, J14, M18, ?
+
+<details><summary>Show the working</summary>
+
+- The letter goes 3 on and the number grows by 4.
+- **P22**
+
+</details>
+
+**9.** What comes next? E, F, H, K, O, ?
+
+<details><summary>Show the working</summary>
+
+- The steps are 1, 2, 3, 4, 5.
+- **T**
+
+</details>
+
+**10.** What comes next? IR, LO, OL, RI, UF, ?
+
+<details><summary>Show the working</summary>
+
+- The first letter goes 3 forward and the second goes 3 back.
+- **XC**
+
+</details>
+
+**11.** What comes next? D6, F7, H8, J9, L10, ?
+
+<details><summary>Show the working</summary>
+
+- The letter goes 2 on and the number grows by 1.
+- **N11**
+
+</details>
+
+**12.** What comes next? B4, F8, J12, N16, R20, ?
+
+<details><summary>Show the working</summary>
+
+- The letter goes 4 on and the number grows by 4.
+- **V24**
+
+</details>
+
+**13.** What comes next? J8, L9, N10, P11, R12, ?
+
+<details><summary>Show the working</summary>
+
+- The letter goes 2 on and the number grows by 1.
+- **T13**
+
+</details>
+
+**14.** What comes next? E, J, O, T, Y, ?
+
+<details><summary>Show the working</summary>
+
+- Places in the alphabet: 5, 10, 15, 20, 25, 4. Go 5 places on each time.
+- **D**
+
+</details>
+
+**15.** What comes next? DW, EV, FU, GT, HS, ?
+
+<details><summary>Show the working</summary>
+
+- The first letter goes 1 forward and the second goes 1 back.
+- **IR**
+
+</details>
+
+**16.** What comes next? G, I, K, M, O, ?
+
+<details><summary>Show the working</summary>
+
+- Places in the alphabet: 7, 9, 11, 13, 15, 17. Go 2 places on each time.
+- **Q**
+
+</details>
+
+**17.** What comes next? B5, F8, J11, N14, R17, ?
+
+<details><summary>Show the working</summary>
+
+- The letter goes 4 on and the number grows by 3.
+- **V20**
+
+</details>
+
+**18.** What comes next? BY, EV, HS, KP, NM, ?
+
+<details><summary>Show the working</summary>
+
+- The first letter goes 3 forward and the second goes 3 back.
+- **QJ**
+
+</details>
+
+**19.** What comes next? J2, M3, P4, S5, V6, ?
+
+<details><summary>Show the working</summary>
+
+- The letter goes 3 on and the number grows by 1.
+- **Y7**
+
+</details>
+
+**20.** What comes next? J, O, T, Y, D, ?
+
+<details><summary>Show the working</summary>
+
+- Places in the alphabet: 10, 15, 20, 25, 4, 9. Go 5 places on each time.
+- **I**
+
+</details>
+
+### 20 examples: Coding and decoding
+
+Compare the word with its code letter by letter and find the rule. Then use it.
+
+**1.** If TABLE is written as GZYOV, how is MANGO written?
+
+<details><summary>Show the working</summary>
+
+- Each letter is changed for its opposite: A for Z, B for Y and so on. The places add up to 27.
+- M → N; A → Z; N → M; G → T; O → L
+- **NZMTL**
+
+</details>
+
+**2.** If TRAIN is written as USBJO, how is TABLE written?
+
+<details><summary>Show the working</summary>
+
+- Each letter goes 1 place on.
+- T → U; A → B; B → C; L → M; E → F
+- **UBCMF**
+
+</details>
+
+**3.** If BOOK is written as CPPL, how is MUSIC written?
+
+<details><summary>Show the working</summary>
+
+- Each letter goes 1 place on.
+- M → N; U → V; S → T; I → J; C → D
+- **NVTJD**
+
+</details>
+
+**4.** If PAPER is written as QCSIW, how is TABLE written?
+
+<details><summary>Show the working</summary>
+
+- The first letter goes 1 place on, the second 2 places, the third 3 places and so on.
+- T → U; A → C; B → E; L → P; E → J
+- **UCEPJ**
+
+</details>
+
+**5.** If CLASS is written as XOZHH, how is CHAIR written?
+
+<details><summary>Show the working</summary>
+
+- Each letter is changed for its opposite: A for Z, B for Y and so on. The places add up to 27.
+- C → X; H → S; A → Z; I → R; R → I
+- **XSZRI**
+
+</details>
+
+**6.** If RIVER is written as REVIR, how is BOOK written?
+
+<details><summary>Show the working</summary>
+
+- The word is written backwards.
+- Read BOOK from the end.
+- **KOOB**
+
+</details>
+
+**7.** If GREEN is written as NEERG, how is WATER written?
+
+<details><summary>Show the working</summary>
+
+- The word is written backwards.
+- Read WATER from the end.
+- **RETAW**
+
+</details>
+
+**8.** If PAPER is written as KZKVI, how is WATER written?
+
+<details><summary>Show the working</summary>
+
+- Each letter is changed for its opposite: A for Z, B for Y and so on. The places add up to 27.
+- W → D; A → Z; T → G; E → V; R → I
+- **DZGVI**
+
+</details>
+
+**9.** If TEACH is written as UFBDI, how is BOOK written?
+
+<details><summary>Show the working</summary>
+
+- Each letter goes 1 place on.
+- B → C; O → P; O → P; K → L
+- **CPPL**
+
+</details>
+
+**10.** If BOOK is written as DQQM, how is TABLE written?
+
+<details><summary>Show the working</summary>
+
+- Each letter goes 2 places on.
+- T → V; A → C; B → D; L → N; E → G
+- **VCDNG**
+
+</details>
+
+**11.** If MANGO is written as PDQJR, how is CLASS written?
+
+<details><summary>Show the working</summary>
+
+- Each letter goes 3 places on.
+- C → F; L → O; A → D; S → V; S → V
+- **FODVV**
+
+</details>
+
+**12.** If MANGO is written as OCPIQ, how is TRAIN written?
+
+<details><summary>Show the working</summary>
+
+- Each letter goes 2 places on.
+- T → V; R → T; A → C; I → K; N → P
+- **VTCKP**
+
+</details>
+
+**13.** If TABLE is written as ELBAT, how is TRAIN written?
+
+<details><summary>Show the working</summary>
+
+- The word is written backwards.
+- Read TRAIN from the end.
+- **NIART**
+
+</details>
+
+**14.** If MUSIC is written as PXVLF, how is TEACH written?
+
+<details><summary>Show the working</summary>
+
+- Each letter goes 3 places on.
+- T → W; E → H; A → D; C → F; H → K
+- **WHDFK**
+
+</details>
+
+**15.** If PAPER is written as REPAP, how is MUSIC written?
+
+<details><summary>Show the working</summary>
+
+- The word is written backwards.
+- Read MUSIC from the end.
+- **CISUM**
+
+</details>
+
+**16.** If PAPER is written as SDSHU, how is MUSIC written?
+
+<details><summary>Show the working</summary>
+
+- Each letter goes 3 places on.
+- M → P; U → X; S → V; I → L; C → F
+- **PXVLF**
+
+</details>
+
+**17.** If CLASS is written as XOZHH, how is PAPER written?
+
+<details><summary>Show the working</summary>
+
+- Each letter is changed for its opposite: A for Z, B for Y and so on. The places add up to 27.
+- P → K; A → Z; P → K; E → V; R → I
+- **KZKVI**
+
+</details>
+
+**18.** If GREEN is written as NEERG, how is MANGO written?
+
+<details><summary>Show the working</summary>
+
+- The word is written backwards.
+- Read MANGO from the end.
+- **OGNAM**
+
+</details>
+
+**19.** If WATER is written as XCWIW, how is BOOK written?
+
+<details><summary>Show the working</summary>
+
+- The first letter goes 1 place on, the second 2 places, the third 3 places and so on.
+- B → C; O → Q; O → R; K → O
+- **CQRO**
+
+</details>
+
+**20.** If TRAIN is written as GIZRM, how is MANGO written?
+
+<details><summary>Show the working</summary>
+
+- Each letter is changed for its opposite: A for Z, B for Y and so on. The places add up to 27.
+- M → N; A → Z; N → M; G → T; O → L
+- **NZMTL**
+
+</details>
+
 ## Practice
 
 ### Quick check

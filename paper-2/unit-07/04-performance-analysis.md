@@ -160,6 +160,398 @@ T(n) = 2T(n/2) + n/log n. Each level costs n/log(n/2ⁱ). The sum over the level
 
 A list doubles its space when full. Most insertions cost 1, but some cost n for copying. For n insertions the copying costs 1 + 2 + 4 + … &lt; 2n, so the total is below 3n and the **average is O(1)**. Methods: **aggregate**, **accounting** (save a little each time) and **potential**.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 40 examples in 2 sets. They are original, not from past papers.
+
+### 20 examples: Time of a loop
+
+Count how many times the inside runs. Loops inside each other multiply. Loops one after another add.
+
+**1.** What is the time of this code? `for (i = 0; i < n; i++) x++;`
+
+<details><summary>Show the working</summary>
+
+- It runs n times.
+- **Θ(n)**
+
+</details>
+
+**2.** What is the time of this code? `for (i = 0; i < n; i += 2) x++;`
+
+<details><summary>Show the working</summary>
+
+- It runs n/2 times; a constant does not matter.
+- **Θ(n)**
+
+</details>
+
+**3.** What is the time of this code? `for (i = 1; i < n; i *= 2) x++;`
+
+<details><summary>Show the working</summary>
+
+- Count: i = 1, 2, 4, 8, ….
+- **Θ(log n)**
+
+</details>
+
+**4.** What is the time of this code? `for (i = n; i > 0; i /= 3) x++;`
+
+<details><summary>Show the working</summary>
+
+- Count: n is divided by 3 each time.
+- **Θ(log n)**
+
+</details>
+
+**5.** What is the time of this code? `for (i = 0; i < n; i++) for (j = 0; j < n; j++) x++;`
+
+<details><summary>Show the working</summary>
+
+- Count: n × n.
+- **Θ(n²)**
+
+</details>
+
+**6.** What is the time of this code? `for (i = 0; i < n; i++) for (j = 0; j < i; j++) x++;`
+
+<details><summary>Show the working</summary>
+
+- Count: 0 + 1 + … + (n − 1) = n(n − 1)/2.
+- **Θ(n²)**
+
+</details>
+
+**7.** What is the time of this code? `for (i = 0; i < n; i++) for (j = 1; j < n; j *= 2) x++;`
+
+<details><summary>Show the working</summary>
+
+- It runs n times log n.
+- **Θ(n log n)**
+
+</details>
+
+**8.** What is the time of this code? `for (i = 1; i < n; i *= 2) for (j = 0; j < i; j++) x++;`
+
+<details><summary>Show the working</summary>
+
+- Count: 1 + 2 + 4 + … is less than 2n.
+- **Θ(n)**
+
+</details>
+
+**9.** What is the time of this code? `for (i = 1; i * i <= n; i++) x++;`
+
+<details><summary>Show the working</summary>
+
+- Count: stops when i passes √n.
+- **Θ(√n)**
+
+</details>
+
+**10.** What is the time of this code? `for (i = 0; i < n; i++) x++; for (j = 0; j < n; j++) x++;`
+
+<details><summary>Show the working</summary>
+
+- Count: n + n = 2n; loops one after another are added.
+- **Θ(n)**
+
+</details>
+
+**11.** What is the time of this code? `for (i = 0; i < 100; i++) x++;`
+
+<details><summary>Show the working</summary>
+
+- Count: always 100, whatever n is.
+- **Θ(1)**
+
+</details>
+
+**12.** What is the time of this code? `for (i = 0; i < n; i++) for (j = 0; j < 100; j++) x++;`
+
+<details><summary>Show the working</summary>
+
+- Count: 100n.
+- **Θ(n)**
+
+</details>
+
+**13.** What is the time of this code? `for (i = 0; i < n; i++) for (j = i; j < n; j++) for (k = 0; k < n; k++) x++;`
+
+<details><summary>Show the working</summary>
+
+- Count: about n²/2 pairs, each with n steps.
+- **Θ(n³)**
+
+</details>
+
+**14.** What is the time of this code? `for (i = 2; i < n; i = i * i) x++;`
+
+<details><summary>Show the working</summary>
+
+- Count: i = 2, 4, 16, 256, …; the power doubles.
+- **Θ(log log n)**
+
+</details>
+
+**15.** What is the time of this code? `for (i = 1; i <= n; i++) for (j = 1; j <= n; j += i) x++;`
+
+<details><summary>Show the working</summary>
+
+- Count: n/1 + n/2 + n/3 + … = n × (1 + 1/2 + 1/3 + …).
+- **Θ(n log n)**
+
+</details>
+
+**16.** What is the time of this code? `for (i = 0; i < n; i++) for (j = 0; j < i * i; j++) x++;`
+
+<details><summary>Show the working</summary>
+
+- Count: 0² + 1² + 2² + … is about n³/3.
+- **Θ(n³)**
+
+</details>
+
+**17.** What is the time of this code? `for (i = 1; i < n; i *= 2) for (j = 1; j < n; j *= 2) x++;`
+
+<details><summary>Show the working</summary>
+
+- Count: log n × log n.
+- **Θ((log n)²)**
+
+</details>
+
+**18.** What is the time of this code? `for (i = n; i > 1; i /= 2) for (j = 0; j < n; j++) x++;`
+
+<details><summary>Show the working</summary>
+
+- Count: log n rounds of n steps.
+- **Θ(n log n)**
+
+</details>
+
+**19.** What is the time of this code? `for (i = 0; i * i < n; i++) for (j = 0; j < n; j++) x++;`
+
+<details><summary>Show the working</summary>
+
+- Count: √n rounds of n steps.
+- **Θ(n√n)**
+
+</details>
+
+**20.** What is the time of this code? `for (i = n; i > 0; i /= 2) for (j = 0; j < i; j++) x++;`
+
+<details><summary>Show the working</summary>
+
+- Count: n + n/2 + n/4 + … is less than 2n.
+- **Θ(n)**
+
+</details>
+
+### 20 examples: Master theorem
+
+Compare f(n) with n raised to the power log a to the base b. The one that grows faster wins. If they are equal, multiply by log n.
+
+**1.** Solve T(n) = 5T(n/2) + n.
+
+<details><summary>Show the working</summary>
+
+- a = 5, b = 2, so log₂ 5 = 2.32
+- n to the power log₂ 5 ≈ 2.32 grows faster than n (case 1).
+- **Θ(n^(log₂ 5))**
+
+</details>
+
+**2.** Solve T(n) = 2T(n/3) + n.
+
+<details><summary>Show the working</summary>
+
+- a = 2, b = 3, so log₃ 2 = 0.63
+- n grows faster (case 3). The extra condition also holds: a ÷ b¹ is less than 1.
+- **Θ(n)**
+
+</details>
+
+**3.** Solve T(n) = 7T(n/4) + n.
+
+<details><summary>Show the working</summary>
+
+- a = 7, b = 4, so log₄ 7 = 1.40
+- n to the power log₄ 7 ≈ 1.40 grows faster than n (case 1).
+- **Θ(n^(log₄ 7))**
+
+</details>
+
+**4.** Solve T(n) = 7T(n/3) + 1.
+
+<details><summary>Show the working</summary>
+
+- a = 7, b = 3, so log₃ 7 = 1.77
+- n to the power log₃ 7 ≈ 1.77 grows faster than 1 (case 1).
+- **Θ(n^(log₃ 7))**
+
+</details>
+
+**5.** Solve T(n) = 9T(n/2) + 1.
+
+<details><summary>Show the working</summary>
+
+- a = 9, b = 2, so log₂ 9 = 3.17
+- n to the power log₂ 9 ≈ 3.17 grows faster than 1 (case 1).
+- **Θ(n^(log₂ 9))**
+
+</details>
+
+**6.** Solve T(n) = 3T(n/2) + n³.
+
+<details><summary>Show the working</summary>
+
+- a = 3, b = 2, so log₂ 3 = 1.58
+- n³ grows faster (case 3). The extra condition also holds: a ÷ b³ is less than 1.
+- **Θ(n³)**
+
+</details>
+
+**7.** Solve T(n) = 16T(n/2) + n².
+
+<details><summary>Show the working</summary>
+
+- a = 16, b = 2, so log₂ 16 = 4
+- n to the power 4 grows faster than n² (case 1).
+- **Θ(n⁴)**
+
+</details>
+
+**8.** Solve T(n) = 2T(n/2) + n³.
+
+<details><summary>Show the working</summary>
+
+- a = 2, b = 2, so log₂ 2 = 1
+- n³ grows faster (case 3). The extra condition also holds: a ÷ b³ is less than 1.
+- **Θ(n³)**
+
+</details>
+
+**9.** Solve T(n) = 2T(n/4) + n³.
+
+<details><summary>Show the working</summary>
+
+- a = 2, b = 4, so log₄ 2 = 0.50
+- n³ grows faster (case 3). The extra condition also holds: a ÷ b³ is less than 1.
+- **Θ(n³)**
+
+</details>
+
+**10.** Solve T(n) = 7T(n/3) + n.
+
+<details><summary>Show the working</summary>
+
+- a = 7, b = 3, so log₃ 7 = 1.77
+- n to the power log₃ 7 ≈ 1.77 grows faster than n (case 1).
+- **Θ(n^(log₃ 7))**
+
+</details>
+
+**11.** Solve T(n) = T(n/2) + n.
+
+<details><summary>Show the working</summary>
+
+- a = 1, b = 2, so log₂ 1 = 0
+- n grows faster (case 3). The extra condition also holds: a ÷ b¹ is less than 1.
+- **Θ(n)**
+
+</details>
+
+**12.** Solve T(n) = 2T(n/2) + n.
+
+<details><summary>Show the working</summary>
+
+- a = 2, b = 2, so log₂ 2 = 1
+- They are equal, so multiply by log n (case 2).
+- **Θ(n log n)**
+
+</details>
+
+**13.** Solve T(n) = T(n/3) + n².
+
+<details><summary>Show the working</summary>
+
+- a = 1, b = 3, so log₃ 1 = 0
+- n² grows faster (case 3). The extra condition also holds: a ÷ b² is less than 1.
+- **Θ(n²)**
+
+</details>
+
+**14.** Solve T(n) = 8T(n/4) + n³.
+
+<details><summary>Show the working</summary>
+
+- a = 8, b = 4, so log₄ 8 = 1.50
+- n³ grows faster (case 3). The extra condition also holds: a ÷ b³ is less than 1.
+- **Θ(n³)**
+
+</details>
+
+**15.** Solve T(n) = 16T(n/3) + n².
+
+<details><summary>Show the working</summary>
+
+- a = 16, b = 3, so log₃ 16 = 2.52
+- n to the power log₃ 16 ≈ 2.52 grows faster than n² (case 1).
+- **Θ(n^(log₃ 16))**
+
+</details>
+
+**16.** Solve T(n) = 7T(n/2) + n³.
+
+<details><summary>Show the working</summary>
+
+- a = 7, b = 2, so log₂ 7 = 2.81
+- n³ grows faster (case 3). The extra condition also holds: a ÷ b³ is less than 1.
+- **Θ(n³)**
+
+</details>
+
+**17.** Solve T(n) = 3T(n/3) + n².
+
+<details><summary>Show the working</summary>
+
+- a = 3, b = 3, so log₃ 3 = 1
+- n² grows faster (case 3). The extra condition also holds: a ÷ b² is less than 1.
+- **Θ(n²)**
+
+</details>
+
+**18.** Solve T(n) = 7T(n/2) + 1.
+
+<details><summary>Show the working</summary>
+
+- a = 7, b = 2, so log₂ 7 = 2.81
+- n to the power log₂ 7 ≈ 2.81 grows faster than 1 (case 1).
+- **Θ(n^(log₂ 7))**
+
+</details>
+
+**19.** Solve T(n) = 3T(n/4) + n².
+
+<details><summary>Show the working</summary>
+
+- a = 3, b = 4, so log₄ 3 = 0.79
+- n² grows faster (case 3). The extra condition also holds: a ÷ b² is less than 1.
+- **Θ(n²)**
+
+</details>
+
+**20.** Solve T(n) = 5T(n/3) + 1.
+
+<details><summary>Show the working</summary>
+
+- a = 5, b = 3, so log₃ 5 = 1.46
+- n to the power log₃ 5 ≈ 1.46 grows faster than 1 (case 1).
+- **Θ(n^(log₃ 5))**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

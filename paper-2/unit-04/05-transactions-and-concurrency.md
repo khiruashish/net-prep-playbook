@@ -202,6 +202,212 @@ flowchart TD
 
 **Security:** **discretionary** control uses GRANT and REVOKE. **Mandatory** control gives labels such as secret and top secret: no read up, no write down (**Bell-LaPadula**). **Role-based** control gives rights to jobs, not people. **Statistical database security** stops people from working out one person's data from totals.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Conflict serialisability
+
+Two steps conflict when they are from different transactions, on the same item, and at least one is a write. Draw an arrow from the earlier to the later.
+
+**1.** Is this schedule conflict serialisable? R₁(X), W₁(X), R₃(Y), W₂(X), R₃(X)
+
+<details><summary>Show the working</summary>
+
+- T₁ → T₂, because of R₁(X) before W₂(X)
+- T₁ → T₃, because of W₁(X) before R₃(X)
+- T₂ → T₃, because of W₂(X) before R₃(X)
+- There is no cycle. **Yes**, same as T₁ then T₂ then T₃
+
+</details>
+
+**2.** Is this schedule conflict serialisable? W₃(Y), R₃(Y), W₁(X), W₂(Y), W₃(Y)
+
+<details><summary>Show the working</summary>
+
+- T₃ → T₂, because of W₃(Y) before W₂(Y)
+- T₂ → T₃, because of W₂(Y) before W₃(Y)
+- The arrows make a cycle. **No**
+
+</details>
+
+**3.** Is this schedule conflict serialisable? W₁(Y), R₂(X), R₃(X), W₁(Y), W₂(X), R₁(Y)
+
+<details><summary>Show the working</summary>
+
+- T₃ → T₂, because of R₃(X) before W₂(X)
+- There is no cycle. **Yes**, same as T₁ then T₃ then T₂ or T₃ then T₁ then T₂ or T₃ then T₂ then T₁
+
+</details>
+
+**4.** Is this schedule conflict serialisable? W₁(X), R₁(Y), W₂(X), R₂(X), R₁(Y), W₂(Y), R₁(X)
+
+<details><summary>Show the working</summary>
+
+- T₁ → T₂, because of W₁(X) before W₂(X)
+- T₂ → T₁, because of W₂(X) before R₁(X)
+- The arrows make a cycle. **No**
+
+</details>
+
+**5.** Is this schedule conflict serialisable? R₁(X), W₂(X), R₁(X), W₂(X), R₃(Y)
+
+<details><summary>Show the working</summary>
+
+- T₁ → T₂, because of R₁(X) before W₂(X)
+- T₂ → T₁, because of W₂(X) before R₁(X)
+- The arrows make a cycle. **No**
+
+</details>
+
+**6.** Is this schedule conflict serialisable? R₁(X), W₁(Y), R₁(X), W₂(X), W₂(Y)
+
+<details><summary>Show the working</summary>
+
+- T₁ → T₂, because of R₁(X) before W₂(X)
+- There is no cycle. **Yes**, same as T₁ then T₂
+
+</details>
+
+**7.** Is this schedule conflict serialisable? R₂(Y), W₂(Y), R₁(X), W₂(Y), R₁(Y), W₂(X), W₁(Y)
+
+<details><summary>Show the working</summary>
+
+- T₂ → T₁, because of R₂(Y) before W₁(Y)
+- T₁ → T₂, because of R₁(X) before W₂(X)
+- The arrows make a cycle. **No**
+
+</details>
+
+**8.** Is this schedule conflict serialisable? W₁(Y), R₂(X), W₁(X), W₂(X), R₁(X), R₂(Y), R₁(X)
+
+<details><summary>Show the working</summary>
+
+- T₁ → T₂, because of W₁(Y) before R₂(Y)
+- T₂ → T₁, because of R₂(X) before W₁(X)
+- The arrows make a cycle. **No**
+
+</details>
+
+**9.** Is this schedule conflict serialisable? W₂(X), W₁(X), W₂(X), W₂(Y), W₁(X), R₂(Y)
+
+<details><summary>Show the working</summary>
+
+- T₂ → T₁, because of W₂(X) before W₁(X)
+- T₁ → T₂, because of W₁(X) before W₂(X)
+- The arrows make a cycle. **No**
+
+</details>
+
+**10.** Is this schedule conflict serialisable? R₁(Y), R₃(Y), W₂(X), W₃(Y), R₂(Y), W₁(X), W₃(Y)
+
+<details><summary>Show the working</summary>
+
+- T₁ → T₃, because of R₁(Y) before W₃(Y)
+- T₂ → T₁, because of W₂(X) before W₁(X)
+- T₃ → T₂, because of W₃(Y) before R₂(Y)
+- T₂ → T₃, because of R₂(Y) before W₃(Y)
+- The arrows make a cycle. **No**
+
+</details>
+
+**11.** Is this schedule conflict serialisable? R₁(Y), R₃(Y), R₂(Y), R₂(X), W₂(Y)
+
+<details><summary>Show the working</summary>
+
+- T₁ → T₂, because of R₁(Y) before W₂(Y)
+- T₃ → T₂, because of R₃(Y) before W₂(Y)
+- There is no cycle. **Yes**, same as T₁ then T₃ then T₂ or T₃ then T₁ then T₂
+
+</details>
+
+**12.** Is this schedule conflict serialisable? W₁(Y), W₁(X), R₁(Y), R₁(X), R₁(Y), W₂(X), W₁(Y)
+
+<details><summary>Show the working</summary>
+
+- T₁ → T₂, because of W₁(X) before W₂(X)
+- There is no cycle. **Yes**, same as T₁ then T₂
+
+</details>
+
+**13.** Is this schedule conflict serialisable? W₂(X), R₁(X), R₂(Y), W₂(X), W₁(X)
+
+<details><summary>Show the working</summary>
+
+- T₂ → T₁, because of W₂(X) before R₁(X)
+- T₁ → T₂, because of R₁(X) before W₂(X)
+- The arrows make a cycle. **No**
+
+</details>
+
+**14.** Is this schedule conflict serialisable? R₁(X), W₁(Y), R₁(Y), W₂(Y), W₁(Y), R₂(X)
+
+<details><summary>Show the working</summary>
+
+- T₁ → T₂, because of W₁(Y) before W₂(Y)
+- T₂ → T₁, because of W₂(Y) before W₁(Y)
+- The arrows make a cycle. **No**
+
+</details>
+
+**15.** Is this schedule conflict serialisable? R₂(X), W₁(Y), W₂(X), R₂(Y), R₁(X)
+
+<details><summary>Show the working</summary>
+
+- T₁ → T₂, because of W₁(Y) before R₂(Y)
+- T₂ → T₁, because of W₂(X) before R₁(X)
+- The arrows make a cycle. **No**
+
+</details>
+
+**16.** Is this schedule conflict serialisable? R₂(X), W₁(Y), R₃(X), R₂(Y), R₁(X)
+
+<details><summary>Show the working</summary>
+
+- T₁ → T₂, because of W₁(Y) before R₂(Y)
+- There is no cycle. **Yes**, same as T₁ then T₂ then T₃ or T₁ then T₃ then T₂ or T₃ then T₁ then T₂
+
+</details>
+
+**17.** Is this schedule conflict serialisable? R₂(X), W₂(X), R₁(X), W₃(Y), R₂(X)
+
+<details><summary>Show the working</summary>
+
+- T₂ → T₁, because of W₂(X) before R₁(X)
+- There is no cycle. **Yes**, same as T₂ then T₁ then T₃ or T₂ then T₃ then T₁ or T₃ then T₂ then T₁
+
+</details>
+
+**18.** Is this schedule conflict serialisable? W₂(Y), W₁(X), R₂(X), R₁(X), W₁(Y), R₂(Y)
+
+<details><summary>Show the working</summary>
+
+- T₂ → T₁, because of W₂(Y) before W₁(Y)
+- T₁ → T₂, because of W₁(X) before R₂(X)
+- The arrows make a cycle. **No**
+
+</details>
+
+**19.** Is this schedule conflict serialisable? W₁(Y), W₁(X), R₁(Y), R₁(X), W₂(X), R₂(X), W₁(X)
+
+<details><summary>Show the working</summary>
+
+- T₁ → T₂, because of W₁(X) before W₂(X)
+- T₂ → T₁, because of W₂(X) before W₁(X)
+- The arrows make a cycle. **No**
+
+</details>
+
+**20.** Is this schedule conflict serialisable? R₁(X), W₂(X), R₁(X), R₂(Y), R₁(X)
+
+<details><summary>Show the working</summary>
+
+- T₁ → T₂, because of R₁(X) before W₂(X)
+- T₂ → T₁, because of W₂(X) before R₁(X)
+- The arrows make a cycle. **No**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

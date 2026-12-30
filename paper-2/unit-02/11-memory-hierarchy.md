@@ -368,6 +368,846 @@ flowchart TD
 
 Protection bits in each entry say read, write or execute, so one program cannot spoil another.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 80 examples in 4 sets. They are original, not from past papers.
+
+### 20 examples: Splitting an address for the cache
+
+Offset from the block size, set or index from the number of sets, and the rest is the tag.
+
+**1.** A 2-way set associative cache holds 4 KB in blocks of 32 bytes. Addresses have 24 bits. Find the tag, set and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 32 = 5 bits
+- Lines = 4 KB ÷ 32 = 128
+- Sets = 128 ÷ 2 = 64, so set = 6 bits
+- Tag = 24 − 6 − 5 = 13 bits
+- **Tag 13, set 6, offset 5**
+
+</details>
+
+**2.** A fully associative cache holds 64 KB in blocks of 32 bytes. Addresses have 24 bits. Find the tag, set and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 32 = 5 bits
+- Lines = 64 KB ÷ 32 = 2,048
+- There is only one set, so there are 0 set bits
+- Tag = 24 − 0 − 5 = 19 bits
+- **Tag 19, set 0, offset 5**
+
+</details>
+
+**3.** A 4-way set associative cache holds 2 KB in blocks of 64 bytes. Addresses have 16 bits. Find the tag, set and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 64 = 6 bits
+- Lines = 2 KB ÷ 64 = 32
+- Sets = 32 ÷ 4 = 8, so set = 3 bits
+- Tag = 16 − 3 − 6 = 7 bits
+- **Tag 7, set 3, offset 6**
+
+</details>
+
+**4.** A direct mapped cache holds 8 KB in blocks of 32 bytes. Addresses have 16 bits. Find the tag, index and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 32 = 5 bits
+- Lines = 8 KB ÷ 32 = 256
+- Lines = 2⁸, so index = 8 bits
+- Tag = 16 − 8 − 5 = 3 bits
+- **Tag 3, index 8, offset 5**
+
+</details>
+
+**5.** A fully associative cache holds 32 KB in blocks of 16 bytes. Addresses have 20 bits. Find the tag, set and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 16 = 4 bits
+- Lines = 32 KB ÷ 16 = 2,048
+- There is only one set, so there are 0 set bits
+- Tag = 20 − 0 − 4 = 16 bits
+- **Tag 16, set 0, offset 4**
+
+</details>
+
+**6.** A direct mapped cache holds 4 KB in blocks of 128 bytes. Addresses have 24 bits. Find the tag, index and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 128 = 7 bits
+- Lines = 4 KB ÷ 128 = 32
+- Lines = 2⁵, so index = 5 bits
+- Tag = 24 − 5 − 7 = 12 bits
+- **Tag 12, index 5, offset 7**
+
+</details>
+
+**7.** An 8-way set associative cache holds 256 KB in blocks of 64 bytes. Addresses have 20 bits. Find the tag, set and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 64 = 6 bits
+- Lines = 256 KB ÷ 64 = 4,096
+- Sets = 4,096 ÷ 8 = 512, so set = 9 bits
+- Tag = 20 − 9 − 6 = 5 bits
+- **Tag 5, set 9, offset 6**
+
+</details>
+
+**8.** An 8-way set associative cache holds 64 KB in blocks of 128 bytes. Addresses have 24 bits. Find the tag, set and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 128 = 7 bits
+- Lines = 64 KB ÷ 128 = 512
+- Sets = 512 ÷ 8 = 64, so set = 6 bits
+- Tag = 24 − 6 − 7 = 11 bits
+- **Tag 11, set 6, offset 7**
+
+</details>
+
+**9.** An 8-way set associative cache holds 16 KB in blocks of 128 bytes. Addresses have 16 bits. Find the tag, set and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 128 = 7 bits
+- Lines = 16 KB ÷ 128 = 128
+- Sets = 128 ÷ 8 = 16, so set = 4 bits
+- Tag = 16 − 4 − 7 = 5 bits
+- **Tag 5, set 4, offset 7**
+
+</details>
+
+**10.** A fully associative cache holds 2 KB in blocks of 32 bytes. Addresses have 16 bits. Find the tag, set and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 32 = 5 bits
+- Lines = 2 KB ÷ 32 = 64
+- There is only one set, so there are 0 set bits
+- Tag = 16 − 0 − 5 = 11 bits
+- **Tag 11, set 0, offset 5**
+
+</details>
+
+**11.** An 8-way set associative cache holds 2 KB in blocks of 8 bytes. Addresses have 32 bits. Find the tag, set and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 8 = 3 bits
+- Lines = 2 KB ÷ 8 = 256
+- Sets = 256 ÷ 8 = 32, so set = 5 bits
+- Tag = 32 − 5 − 3 = 24 bits
+- **Tag 24, set 5, offset 3**
+
+</details>
+
+**12.** An 8-way set associative cache holds 8 KB in blocks of 64 bytes. Addresses have 32 bits. Find the tag, set and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 64 = 6 bits
+- Lines = 8 KB ÷ 64 = 128
+- Sets = 128 ÷ 8 = 16, so set = 4 bits
+- Tag = 32 − 4 − 6 = 22 bits
+- **Tag 22, set 4, offset 6**
+
+</details>
+
+**13.** A 2-way set associative cache holds 16 KB in blocks of 128 bytes. Addresses have 16 bits. Find the tag, set and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 128 = 7 bits
+- Lines = 16 KB ÷ 128 = 128
+- Sets = 128 ÷ 2 = 64, so set = 6 bits
+- Tag = 16 − 6 − 7 = 3 bits
+- **Tag 3, set 6, offset 7**
+
+</details>
+
+**14.** A direct mapped cache holds 4 KB in blocks of 8 bytes. Addresses have 20 bits. Find the tag, index and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 8 = 3 bits
+- Lines = 4 KB ÷ 8 = 512
+- Lines = 2⁹, so index = 9 bits
+- Tag = 20 − 9 − 3 = 8 bits
+- **Tag 8, index 9, offset 3**
+
+</details>
+
+**15.** A direct mapped cache holds 2 KB in blocks of 16 bytes. Addresses have 16 bits. Find the tag, index and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 16 = 4 bits
+- Lines = 2 KB ÷ 16 = 128
+- Lines = 2⁷, so index = 7 bits
+- Tag = 16 − 7 − 4 = 5 bits
+- **Tag 5, index 7, offset 4**
+
+</details>
+
+**16.** A fully associative cache holds 128 KB in blocks of 128 bytes. Addresses have 20 bits. Find the tag, set and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 128 = 7 bits
+- Lines = 128 KB ÷ 128 = 1,024
+- There is only one set, so there are 0 set bits
+- Tag = 20 − 0 − 7 = 13 bits
+- **Tag 13, set 0, offset 7**
+
+</details>
+
+**17.** An 8-way set associative cache holds 256 KB in blocks of 64 bytes. Addresses have 24 bits. Find the tag, set and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 64 = 6 bits
+- Lines = 256 KB ÷ 64 = 4,096
+- Sets = 4,096 ÷ 8 = 512, so set = 9 bits
+- Tag = 24 − 9 − 6 = 9 bits
+- **Tag 9, set 9, offset 6**
+
+</details>
+
+**18.** A 2-way set associative cache holds 256 KB in blocks of 128 bytes. Addresses have 24 bits. Find the tag, set and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 128 = 7 bits
+- Lines = 256 KB ÷ 128 = 2,048
+- Sets = 2,048 ÷ 2 = 1,024, so set = 10 bits
+- Tag = 24 − 10 − 7 = 7 bits
+- **Tag 7, set 10, offset 7**
+
+</details>
+
+**19.** An 8-way set associative cache holds 128 KB in blocks of 32 bytes. Addresses have 24 bits. Find the tag, set and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 32 = 5 bits
+- Lines = 128 KB ÷ 32 = 4,096
+- Sets = 4,096 ÷ 8 = 512, so set = 9 bits
+- Tag = 24 − 9 − 5 = 10 bits
+- **Tag 10, set 9, offset 5**
+
+</details>
+
+**20.** A direct mapped cache holds 128 KB in blocks of 64 bytes. Addresses have 24 bits. Find the tag, index and offset bits.
+
+<details><summary>Show the working</summary>
+
+- Offset = log₂ 64 = 6 bits
+- Lines = 128 KB ÷ 64 = 2,048
+- Lines = 2¹¹, so index = 11 bits
+- Tag = 24 − 11 − 6 = 7 bits
+- **Tag 7, index 11, offset 6**
+
+</details>
+
+### 20 examples: Average memory access time
+
+Read the question for the order: one after the other (hierarchical), or both together (simultaneous).
+
+**1.** Cache time is 1 ns, main memory time is 50 ns, and the hit ratio is 0.96. Find the average access time when memory is tried at the same time as the cache.
+
+<details><summary>Show the working</summary>
+
+- A hit costs 1 ns and a miss costs 50 ns.
+- 0.96 × 1 + 0.04 × 50
+- **2.96 ns**
+
+</details>
+
+**2.** Cache time is 1 ns, main memory time is 50 ns, and the hit ratio is 0.95. Find the average access time when memory is tried at the same time as the cache.
+
+<details><summary>Show the working</summary>
+
+- A hit costs 1 ns and a miss costs 50 ns.
+- 0.95 × 1 + 0.05 × 50
+- **3.45 ns**
+
+</details>
+
+**3.** Cache time is 2 ns, main memory time is 100 ns, and the hit ratio is 0.9. Find the average access time when memory is tried at the same time as the cache.
+
+<details><summary>Show the working</summary>
+
+- A hit costs 2 ns and a miss costs 100 ns.
+- 0.9 × 2 + 0.1 × 100
+- **11.8 ns**
+
+</details>
+
+**4.** Cache time is 5 ns, main memory time is 200 ns, and the hit ratio is 0.98. Find the average access time when memory is tried only after the cache misses.
+
+<details><summary>Show the working</summary>
+
+- Every access pays for the cache. Misses also pay for memory.
+- 5 + 0.02 × 200
+- **9 ns**
+
+</details>
+
+**5.** Cache time is 15 ns, main memory time is 150 ns, and the hit ratio is 0.85. Find the average access time when memory is tried at the same time as the cache.
+
+<details><summary>Show the working</summary>
+
+- A hit costs 15 ns and a miss costs 150 ns.
+- 0.85 × 15 + 0.15 × 150
+- **35.25 ns**
+
+</details>
+
+**6.** Cache time is 5 ns, main memory time is 150 ns, and the hit ratio is 0.98. Find the average access time when memory is tried at the same time as the cache.
+
+<details><summary>Show the working</summary>
+
+- A hit costs 5 ns and a miss costs 150 ns.
+- 0.98 × 5 + 0.02 × 150
+- **7.9 ns**
+
+</details>
+
+**7.** Cache time is 2 ns, main memory time is 50 ns, and the hit ratio is 0.98. Find the average access time when memory is tried at the same time as the cache.
+
+<details><summary>Show the working</summary>
+
+- A hit costs 2 ns and a miss costs 50 ns.
+- 0.98 × 2 + 0.02 × 50
+- **2.96 ns**
+
+</details>
+
+**8.** Cache time is 15 ns, main memory time is 100 ns, and the hit ratio is 0.92. Find the average access time when memory is tried only after the cache misses.
+
+<details><summary>Show the working</summary>
+
+- Every access pays for the cache. Misses also pay for memory.
+- 15 + 0.08 × 100
+- **23 ns**
+
+</details>
+
+**9.** Cache time is 20 ns, main memory time is 200 ns, and the hit ratio is 0.96. Find the average access time when memory is tried only after the cache misses.
+
+<details><summary>Show the working</summary>
+
+- Every access pays for the cache. Misses also pay for memory.
+- 20 + 0.04 × 200
+- **28 ns**
+
+</details>
+
+**10.** Cache time is 10 ns, main memory time is 80 ns, and the hit ratio is 0.98. Find the average access time when memory is tried at the same time as the cache.
+
+<details><summary>Show the working</summary>
+
+- A hit costs 10 ns and a miss costs 80 ns.
+- 0.98 × 10 + 0.02 × 80
+- **11.4 ns**
+
+</details>
+
+**11.** Cache time is 10 ns, main memory time is 100 ns, and the hit ratio is 0.92. Find the average access time when memory is tried at the same time as the cache.
+
+<details><summary>Show the working</summary>
+
+- A hit costs 10 ns and a miss costs 100 ns.
+- 0.92 × 10 + 0.08 × 100
+- **17.2 ns**
+
+</details>
+
+**12.** Cache time is 20 ns, main memory time is 100 ns, and the hit ratio is 0.99. Find the average access time when memory is tried at the same time as the cache.
+
+<details><summary>Show the working</summary>
+
+- A hit costs 20 ns and a miss costs 100 ns.
+- 0.99 × 20 + 0.01 × 100
+- **20.8 ns**
+
+</details>
+
+**13.** Cache time is 20 ns, main memory time is 200 ns, and the hit ratio is 0.92. Find the average access time when memory is tried only after the cache misses.
+
+<details><summary>Show the working</summary>
+
+- Every access pays for the cache. Misses also pay for memory.
+- 20 + 0.08 × 200
+- **36 ns**
+
+</details>
+
+**14.** Cache time is 10 ns, main memory time is 50 ns, and the hit ratio is 0.95. Find the average access time when memory is tried at the same time as the cache.
+
+<details><summary>Show the working</summary>
+
+- A hit costs 10 ns and a miss costs 50 ns.
+- 0.95 × 10 + 0.05 × 50
+- **12 ns**
+
+</details>
+
+**15.** Cache time is 2 ns, main memory time is 200 ns, and the hit ratio is 0.95. Find the average access time when memory is tried only after the cache misses.
+
+<details><summary>Show the working</summary>
+
+- Every access pays for the cache. Misses also pay for memory.
+- 2 + 0.05 × 200
+- **12 ns**
+
+</details>
+
+**16.** Cache time is 20 ns, main memory time is 80 ns, and the hit ratio is 0.85. Find the average access time when memory is tried at the same time as the cache.
+
+<details><summary>Show the working</summary>
+
+- A hit costs 20 ns and a miss costs 80 ns.
+- 0.85 × 20 + 0.15 × 80
+- **29 ns**
+
+</details>
+
+**17.** Cache time is 20 ns, main memory time is 200 ns, and the hit ratio is 0.98. Find the average access time when memory is tried only after the cache misses.
+
+<details><summary>Show the working</summary>
+
+- Every access pays for the cache. Misses also pay for memory.
+- 20 + 0.02 × 200
+- **24 ns**
+
+</details>
+
+**18.** Cache time is 5 ns, main memory time is 150 ns, and the hit ratio is 0.98. Find the average access time when memory is tried only after the cache misses.
+
+<details><summary>Show the working</summary>
+
+- Every access pays for the cache. Misses also pay for memory.
+- 5 + 0.02 × 150
+- **8 ns**
+
+</details>
+
+**19.** Cache time is 2 ns, main memory time is 100 ns, and the hit ratio is 0.92. Find the average access time when memory is tried at the same time as the cache.
+
+<details><summary>Show the working</summary>
+
+- A hit costs 2 ns and a miss costs 100 ns.
+- 0.92 × 2 + 0.08 × 100
+- **9.84 ns**
+
+</details>
+
+**20.** Cache time is 2 ns, main memory time is 200 ns, and the hit ratio is 0.9. Find the average access time when memory is tried at the same time as the cache.
+
+<details><summary>Show the working</summary>
+
+- A hit costs 2 ns and a miss costs 200 ns.
+- 0.9 × 2 + 0.1 × 200
+- **21.8 ns**
+
+</details>
+
+### 20 examples: Disk capacity and time
+
+Capacity = surfaces × tracks × sectors × bytes. Average rotation wait = half a turn.
+
+**1.** A disk turns at 12,000 rpm with 256 sectors on each track. How long does it take to read one sector that is already under the head?
+
+<details><summary>Show the working</summary>
+
+- One turn = 5 ms
+- 5 ÷ 256 sectors
+- **0.02 ms**
+
+</details>
+
+**2.** A disk has 3 platters used on both sides, 2048 tracks on each surface, 256 sectors on each track and 512 bytes in each sector. Find its capacity.
+
+<details><summary>Show the working</summary>
+
+- Surfaces = 3 × 2 = 6
+- 6 × 2048 × 256 × 512 = 1,610,612,736 bytes
+- **1,536 MB** (1 MB = 2²⁰ bytes)
+
+</details>
+
+**3.** A disk turns at 7,200 rpm with 64 sectors on each track. How long does it take to read one sector that is already under the head?
+
+<details><summary>Show the working</summary>
+
+- One turn = 8.33 ms
+- 8.33 ÷ 64 sectors
+- **0.13 ms**
+
+</details>
+
+**4.** A disk turns at 7,200 rpm and its average seek time is 3 ms. Find the average time to reach a sector.
+
+<details><summary>Show the working</summary>
+
+- One turn = 60,000 ÷ 7,200 = 8.33 ms
+- Average wait = half a turn = 4.17 ms
+- 3 + 4.17 = **7.17 ms**
+
+</details>
+
+**5.** A disk turns at 15,000 rpm with 128 sectors on each track. How long does it take to read one sector that is already under the head?
+
+<details><summary>Show the working</summary>
+
+- One turn = 4 ms
+- 4 ÷ 128 sectors
+- **0.031 ms**
+
+</details>
+
+**6.** A disk turns at 15,000 rpm with 32 sectors on each track. How long does it take to read one sector that is already under the head?
+
+<details><summary>Show the working</summary>
+
+- One turn = 4 ms
+- 4 ÷ 32 sectors
+- **0.125 ms**
+
+</details>
+
+**7.** A disk turns at 3,600 rpm with 128 sectors on each track. How long does it take to read one sector that is already under the head?
+
+<details><summary>Show the working</summary>
+
+- One turn = 16.67 ms
+- 16.67 ÷ 128 sectors
+- **0.13 ms**
+
+</details>
+
+**8.** A disk has 5 platters used on both sides, 1024 tracks on each surface, 32 sectors on each track and 512 bytes in each sector. Find its capacity.
+
+<details><summary>Show the working</summary>
+
+- Surfaces = 5 × 2 = 10
+- 10 × 1024 × 32 × 512 = 167,772,160 bytes
+- **160 MB** (1 MB = 2²⁰ bytes)
+
+</details>
+
+**9.** A disk has 1 platter used on both sides, 1024 tracks on each surface, 64 sectors on each track and 512 bytes in each sector. Find its capacity.
+
+<details><summary>Show the working</summary>
+
+- Surfaces = 1 × 2 = 2
+- 2 × 1024 × 64 × 512 = 67,108,864 bytes
+- **64 MB** (1 MB = 2²⁰ bytes)
+
+</details>
+
+**10.** A disk has 1 platter used on both sides, 512 tracks on each surface, 64 sectors on each track and 512 bytes in each sector. Find its capacity.
+
+<details><summary>Show the working</summary>
+
+- Surfaces = 1 × 2 = 2
+- 2 × 512 × 64 × 512 = 33,554,432 bytes
+- **32 MB** (1 MB = 2²⁰ bytes)
+
+</details>
+
+**11.** A disk turns at 6,000 rpm with 32 sectors on each track. How long does it take to read one sector that is already under the head?
+
+<details><summary>Show the working</summary>
+
+- One turn = 10 ms
+- 10 ÷ 32 sectors
+- **0.312 ms**
+
+</details>
+
+**12.** A disk turns at 5,400 rpm with 63 sectors on each track. How long does it take to read one sector that is already under the head?
+
+<details><summary>Show the working</summary>
+
+- One turn = 11.11 ms
+- 11.11 ÷ 63 sectors
+- **0.176 ms**
+
+</details>
+
+**13.** A disk turns at 3,600 rpm with 63 sectors on each track. How long does it take to read one sector that is already under the head?
+
+<details><summary>Show the working</summary>
+
+- One turn = 16.67 ms
+- 16.67 ÷ 63 sectors
+- **0.265 ms**
+
+</details>
+
+**14.** A disk turns at 3,600 rpm with 64 sectors on each track. How long does it take to read one sector that is already under the head?
+
+<details><summary>Show the working</summary>
+
+- One turn = 16.67 ms
+- 16.67 ÷ 64 sectors
+- **0.26 ms**
+
+</details>
+
+**15.** A disk has 1 platter used on both sides, 4096 tracks on each surface, 63 sectors on each track and 512 bytes in each sector. Find its capacity.
+
+<details><summary>Show the working</summary>
+
+- Surfaces = 1 × 2 = 2
+- 2 × 4096 × 63 × 512 = 264,241,152 bytes
+- **252 MB** (1 MB = 2²⁰ bytes)
+
+</details>
+
+**16.** A disk turns at 5,400 rpm with 64 sectors on each track. How long does it take to read one sector that is already under the head?
+
+<details><summary>Show the working</summary>
+
+- One turn = 11.11 ms
+- 11.11 ÷ 64 sectors
+- **0.174 ms**
+
+</details>
+
+**17.** A disk has 2 platters used on both sides, 2048 tracks on each surface, 256 sectors on each track and 512 bytes in each sector. Find its capacity.
+
+<details><summary>Show the working</summary>
+
+- Surfaces = 2 × 2 = 4
+- 4 × 2048 × 256 × 512 = 1,073,741,824 bytes
+- **1,024 MB** (1 MB = 2²⁰ bytes)
+
+</details>
+
+**18.** A disk has 2 platters used on both sides, 512 tracks on each surface, 128 sectors on each track and 512 bytes in each sector. Find its capacity.
+
+<details><summary>Show the working</summary>
+
+- Surfaces = 2 × 2 = 4
+- 4 × 512 × 128 × 512 = 134,217,728 bytes
+- **128 MB** (1 MB = 2²⁰ bytes)
+
+</details>
+
+**19.** A disk has 2 platters used on both sides, 256 tracks on each surface, 64 sectors on each track and 512 bytes in each sector. Find its capacity.
+
+<details><summary>Show the working</summary>
+
+- Surfaces = 2 × 2 = 4
+- 4 × 256 × 64 × 512 = 33,554,432 bytes
+- **32 MB** (1 MB = 2²⁰ bytes)
+
+</details>
+
+**20.** A disk has 4 platters used on both sides, 4096 tracks on each surface, 128 sectors on each track and 512 bytes in each sector. Find its capacity.
+
+<details><summary>Show the working</summary>
+
+- Surfaces = 4 × 2 = 8
+- 8 × 4096 × 128 × 512 = 2,147,483,648 bytes
+- **2,048 MB** (1 MB = 2²⁰ bytes)
+
+</details>
+
+### 20 examples: Cache hits with LRU and FIFO
+
+LRU throws out the block not used for the longest time. FIFO throws out the block that came first.
+
+**1.** A fully associative cache has 4 empty lines and uses FIFO. Blocks are asked for in this order: 7, 6, 1, 1, 3, 6, 4, 3, 1. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 7 miss; 6 miss; 1 miss; 1 hit; 3 miss; 6 hit; 4 miss, 7 leaves; 3 hit; 1 hit
+- **4 hits, 5 misses**, hit ratio 0.44
+
+</details>
+
+**2.** A fully associative cache has 3 empty lines and uses FIFO. Blocks are asked for in this order: 3, 3, 6, 3, 5, 6, 3, 4, 7. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 3 miss; 3 hit; 6 miss; 3 hit; 5 miss; 6 hit; 3 hit; 4 miss, 3 leaves; 7 miss, 6 leaves
+- **4 hits, 5 misses**, hit ratio 0.44
+
+</details>
+
+**3.** A fully associative cache has 4 empty lines and uses LRU. Blocks are asked for in this order: 5, 1, 5, 4, 2, 4, 5, 2, 1. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 5 miss; 1 miss; 5 hit; 4 miss; 2 miss; 4 hit; 5 hit; 2 hit; 1 hit
+- **5 hits, 4 misses**, hit ratio 0.56
+
+</details>
+
+**4.** A fully associative cache has 4 empty lines and uses FIFO. Blocks are asked for in this order: 6, 5, 6, 7, 5, 5, 1, 2, 4. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 6 miss; 5 miss; 6 hit; 7 miss; 5 hit; 5 hit; 1 miss; 2 miss, 6 leaves; 4 miss, 5 leaves
+- **3 hits, 6 misses**, hit ratio 0.33
+
+</details>
+
+**5.** A fully associative cache has 3 empty lines and uses FIFO. Blocks are asked for in this order: 1, 6, 2, 4, 1, 1, 7, 4, 3. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 1 miss; 6 miss; 2 miss; 4 miss, 1 leaves; 1 miss, 6 leaves; 1 hit; 7 miss, 2 leaves; 4 hit; 3 miss, 4 leaves
+- **2 hits, 7 misses**, hit ratio 0.22
+
+</details>
+
+**6.** A fully associative cache has 3 empty lines and uses FIFO. Blocks are asked for in this order: 4, 4, 4, 3, 6, 3, 2, 4, 3. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 4 miss; 4 hit; 4 hit; 3 miss; 6 miss; 3 hit; 2 miss, 4 leaves; 4 miss, 3 leaves; 3 miss, 6 leaves
+- **3 hits, 6 misses**, hit ratio 0.33
+
+</details>
+
+**7.** A fully associative cache has 3 empty lines and uses FIFO. Blocks are asked for in this order: 1, 2, 5, 6, 5, 2, 3, 6, 1. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 1 miss; 2 miss; 5 miss; 6 miss, 1 leaves; 5 hit; 2 hit; 3 miss, 2 leaves; 6 hit; 1 miss, 5 leaves
+- **3 hits, 6 misses**, hit ratio 0.33
+
+</details>
+
+**8.** A fully associative cache has 3 empty lines and uses FIFO. Blocks are asked for in this order: 2, 7, 3, 7, 1, 1, 6, 5, 7. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 2 miss; 7 miss; 3 miss; 7 hit; 1 miss, 2 leaves; 1 hit; 6 miss, 7 leaves; 5 miss, 3 leaves; 7 miss, 1 leaves
+- **2 hits, 7 misses**, hit ratio 0.22
+
+</details>
+
+**9.** A fully associative cache has 4 empty lines and uses LRU. Blocks are asked for in this order: 2, 4, 2, 6, 4, 6, 1, 2, 5. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 2 miss; 4 miss; 2 hit; 6 miss; 4 hit; 6 hit; 1 miss; 2 hit; 5 miss, 4 leaves
+- **4 hits, 5 misses**, hit ratio 0.44
+
+</details>
+
+**10.** A fully associative cache has 3 empty lines and uses FIFO. Blocks are asked for in this order: 7, 1, 2, 4, 2, 5, 7, 7, 7. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 7 miss; 1 miss; 2 miss; 4 miss, 7 leaves; 2 hit; 5 miss, 1 leaves; 7 miss, 2 leaves; 7 hit; 7 hit
+- **3 hits, 6 misses**, hit ratio 0.33
+
+</details>
+
+**11.** A fully associative cache has 4 empty lines and uses LRU. Blocks are asked for in this order: 1, 3, 6, 3, 6, 6, 1, 7, 1. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 1 miss; 3 miss; 6 miss; 3 hit; 6 hit; 6 hit; 1 hit; 7 miss; 1 hit
+- **5 hits, 4 misses**, hit ratio 0.56
+
+</details>
+
+**12.** A fully associative cache has 4 empty lines and uses LRU. Blocks are asked for in this order: 3, 3, 2, 4, 2, 1, 5, 3, 6. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 3 miss; 3 hit; 2 miss; 4 miss; 2 hit; 1 miss; 5 miss, 3 leaves; 3 miss, 4 leaves; 6 miss, 2 leaves
+- **2 hits, 7 misses**, hit ratio 0.22
+
+</details>
+
+**13.** A fully associative cache has 3 empty lines and uses FIFO. Blocks are asked for in this order: 1, 1, 5, 5, 1, 5, 6, 4, 5. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 1 miss; 1 hit; 5 miss; 5 hit; 1 hit; 5 hit; 6 miss; 4 miss, 1 leaves; 5 hit
+- **5 hits, 4 misses**, hit ratio 0.56
+
+</details>
+
+**14.** A fully associative cache has 4 empty lines and uses FIFO. Blocks are asked for in this order: 6, 6, 1, 7, 4, 3, 4, 6, 4. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 6 miss; 6 hit; 1 miss; 7 miss; 4 miss; 3 miss, 6 leaves; 4 hit; 6 miss, 1 leaves; 4 hit
+- **3 hits, 6 misses**, hit ratio 0.33
+
+</details>
+
+**15.** A fully associative cache has 4 empty lines and uses FIFO. Blocks are asked for in this order: 2, 2, 4, 5, 6, 1, 5, 6, 3. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 2 miss; 2 hit; 4 miss; 5 miss; 6 miss; 1 miss, 2 leaves; 5 hit; 6 hit; 3 miss, 4 leaves
+- **3 hits, 6 misses**, hit ratio 0.33
+
+</details>
+
+**16.** A fully associative cache has 4 empty lines and uses LRU. Blocks are asked for in this order: 1, 6, 5, 7, 2, 2, 5, 3, 1. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 1 miss; 6 miss; 5 miss; 7 miss; 2 miss, 1 leaves; 2 hit; 5 hit; 3 miss, 6 leaves; 1 miss, 7 leaves
+- **2 hits, 7 misses**, hit ratio 0.22
+
+</details>
+
+**17.** A fully associative cache has 3 empty lines and uses LRU. Blocks are asked for in this order: 3, 1, 4, 4, 1, 5, 4, 4, 6. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 3 miss; 1 miss; 4 miss; 4 hit; 1 hit; 5 miss, 3 leaves; 4 hit; 4 hit; 6 miss, 1 leaves
+- **4 hits, 5 misses**, hit ratio 0.44
+
+</details>
+
+**18.** A fully associative cache has 3 empty lines and uses LRU. Blocks are asked for in this order: 2, 5, 3, 3, 1, 2, 7, 5, 5. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 2 miss; 5 miss; 3 miss; 3 hit; 1 miss, 2 leaves; 2 miss, 5 leaves; 7 miss, 3 leaves; 5 miss, 1 leaves; 5 hit
+- **2 hits, 7 misses**, hit ratio 0.22
+
+</details>
+
+**19.** A fully associative cache has 4 empty lines and uses FIFO. Blocks are asked for in this order: 7, 7, 1, 6, 1, 1, 6, 5, 4. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 7 miss; 7 hit; 1 miss; 6 miss; 1 hit; 1 hit; 6 hit; 5 miss; 4 miss, 7 leaves
+- **4 hits, 5 misses**, hit ratio 0.44
+
+</details>
+
+**20.** A fully associative cache has 4 empty lines and uses FIFO. Blocks are asked for in this order: 3, 3, 6, 7, 4, 1, 4, 4, 4. How many hits are there?
+
+<details><summary>Show the working</summary>
+
+- 3 miss; 3 hit; 6 miss; 7 miss; 4 miss; 1 miss, 3 leaves; 4 hit; 4 hit; 4 hit
+- **4 hits, 5 misses**, hit ratio 0.44
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

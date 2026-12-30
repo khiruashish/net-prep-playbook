@@ -82,7 +82,7 @@ sections = [
         ['Practice papers', group(*drills)],
         ['Explained answers', group(*official)]]},
     {'t': 'Revise', 'g': [['', group(('revision/formula-sheet.md', 'Formula sheet'), ('revision/important-facts.md', 'Important facts'))]]},
-    {'t': 'Plan', 'g': [['', group(('exam-guide.md', 'Exam guide'), ('study-plan.md', 'Study plan'), ('syllabus/README.md', 'Syllabus'), ('progress-tracker.md', 'Tracker to print'))]]},
+    {'t': 'Plan', 'g': [['', group(('examples.md', 'Worked examples'), ('exam-guide.md', 'Exam guide'), ('study-plan.md', 'Study plan'), ('syllabus/README.md', 'Syllabus'), ('progress-tracker.md', 'Tracker to print'))]]},
 ]
 with open('assets/nav.js', 'w', encoding='utf-8') as f:
     f.write('// Made by tools/build_site.py. Do not edit by hand.\nwindow.NAV = ' + json.dumps({'papers': papers, 'sections': sections}, ensure_ascii=False, separators=(',', ':')) + ';\n')
@@ -120,6 +120,7 @@ for page in pages:
             continue
         if cur:
             cur[4] = plain('\n'.join(cur[4]))
+            if cur[3] == 'Examples': cur[4] = cur[4][:220]  # keeps the search file small
             if cur[4] or not cur[1]: entries.append(cur)
         lv, h = len(m[1]), m[2]
         if lv == 2: part = plain(h)

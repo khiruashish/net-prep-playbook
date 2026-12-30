@@ -237,6 +237,930 @@ A **2-3-4 tree** (B-tree of order 4) and a **red-black tree** are two pictures o
 
 **Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q43; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q27, Q42; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q25; [December 2023](../../previous-papers/2023.md?id=december-2023) Q28.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 80 examples in 4 sets. They are original, not from past papers.
+
+### 20 examples: Building a binary search tree
+
+Smaller goes left, larger goes right. Inorder must come out sorted.
+
+**1.** Insert 5, 63, 1, 67, 85, 41, 26, 59 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 5. Children are 5: left 1, right 63; 63: left 41, right 67; 41: left 26, right 59; 67: right 85
+- Preorder: 5, 1, 63, 41, 26, 59, 67, 85
+- Inorder: 1, 5, 26, 41, 59, 63, 67, 85 (always sorted)
+- Postorder: 1, 26, 59, 41, 85, 67, 63, 5
+- **Height = 3** (counted in edges)
+
+</details>
+
+**2.** Insert 71, 97, 95, 47, 78, 20, 70, 92, 34 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 71. Children are 71: left 47, right 97; 47: left 20, right 70; 20: right 34; 97: left 95; 95: left 78; 78: right 92
+- Preorder: 71, 47, 20, 34, 70, 97, 95, 78, 92
+- Inorder: 20, 34, 47, 70, 71, 78, 92, 95, 97 (always sorted)
+- Postorder: 34, 20, 70, 47, 92, 78, 95, 97, 71
+- **Height = 4** (counted in edges)
+
+</details>
+
+**3.** Insert 52, 93, 43, 78, 29, 17, 85, 61, 6 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 52. Children are 52: left 43, right 93; 43: left 29; 29: left 17; 17: left 6; 93: left 78; 78: left 61, right 85
+- Preorder: 52, 43, 29, 17, 6, 93, 78, 61, 85
+- Inorder: 6, 17, 29, 43, 52, 61, 78, 85, 93 (always sorted)
+- Postorder: 6, 17, 29, 43, 61, 85, 78, 93, 52
+- **Height = 4** (counted in edges)
+
+</details>
+
+**4.** Insert 20, 6, 64, 68, 88, 38 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 20. Children are 20: left 6, right 64; 64: left 38, right 68; 68: right 88
+- Preorder: 20, 6, 64, 38, 68, 88
+- Inorder: 6, 20, 38, 64, 68, 88 (always sorted)
+- Postorder: 6, 38, 88, 68, 64, 20
+- **Height = 3** (counted in edges)
+
+</details>
+
+**5.** Insert 2, 31, 26, 55, 18, 38 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 2. Children are 2: right 31; 31: left 26, right 55; 26: left 18; 55: left 38
+- Preorder: 2, 31, 26, 18, 55, 38
+- Inorder: 2, 18, 26, 31, 38, 55 (always sorted)
+- Postorder: 18, 26, 38, 55, 31, 2
+- **Height = 3** (counted in edges)
+
+</details>
+
+**6.** Insert 35, 16, 94, 14, 70, 10 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 35. Children are 35: left 16, right 94; 16: left 14; 14: left 10; 94: left 70
+- Preorder: 35, 16, 14, 10, 94, 70
+- Inorder: 10, 14, 16, 35, 70, 94 (always sorted)
+- Postorder: 10, 14, 16, 70, 94, 35
+- **Height = 3** (counted in edges)
+
+</details>
+
+**7.** Insert 71, 4, 19, 98, 94, 91, 62, 92, 78 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 71. Children are 71: left 4, right 98; 4: right 19; 19: right 62; 98: left 94; 94: left 91; 91: left 78, right 92
+- Preorder: 71, 4, 19, 62, 98, 94, 91, 78, 92
+- Inorder: 4, 19, 62, 71, 78, 91, 92, 94, 98 (always sorted)
+- Postorder: 62, 19, 4, 78, 92, 91, 94, 98, 71
+- **Height = 4** (counted in edges)
+
+</details>
+
+**8.** Insert 71, 77, 79, 25, 21, 34, 24 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 71. Children are 71: left 25, right 77; 25: left 21, right 34; 21: right 24; 77: right 79
+- Preorder: 71, 25, 21, 24, 34, 77, 79
+- Inorder: 21, 24, 25, 34, 71, 77, 79 (always sorted)
+- Postorder: 24, 21, 34, 25, 79, 77, 71
+- **Height = 3** (counted in edges)
+
+</details>
+
+**9.** Insert 48, 69, 40, 20, 63, 55, 23, 72 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 48. Children are 48: left 40, right 69; 40: left 20; 20: right 23; 69: left 63, right 72; 63: left 55
+- Preorder: 48, 40, 20, 23, 69, 63, 55, 72
+- Inorder: 20, 23, 40, 48, 55, 63, 69, 72 (always sorted)
+- Postorder: 23, 20, 40, 55, 63, 72, 69, 48
+- **Height = 3** (counted in edges)
+
+</details>
+
+**10.** Insert 10, 2, 61, 29, 77, 33 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 10. Children are 10: left 2, right 61; 61: left 29, right 77; 29: right 33
+- Preorder: 10, 2, 61, 29, 33, 77
+- Inorder: 2, 10, 29, 33, 61, 77 (always sorted)
+- Postorder: 2, 33, 29, 77, 61, 10
+- **Height = 3** (counted in edges)
+
+</details>
+
+**11.** Insert 82, 19, 56, 68, 83, 50 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 82. Children are 82: left 19, right 83; 19: right 56; 56: left 50, right 68
+- Preorder: 82, 19, 56, 50, 68, 83
+- Inorder: 19, 50, 56, 68, 82, 83 (always sorted)
+- Postorder: 50, 68, 56, 19, 83, 82
+- **Height = 3** (counted in edges)
+
+</details>
+
+**12.** Insert 84, 80, 35, 46, 86, 45, 14, 1, 37 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 84. Children are 84: left 80, right 86; 80: left 35; 35: left 14, right 46; 14: left 1; 46: left 45; 45: left 37
+- Preorder: 84, 80, 35, 14, 1, 46, 45, 37, 86
+- Inorder: 1, 14, 35, 37, 45, 46, 80, 84, 86 (always sorted)
+- Postorder: 1, 14, 37, 45, 46, 35, 80, 86, 84
+- **Height = 5** (counted in edges)
+
+</details>
+
+**13.** Insert 89, 71, 40, 76, 10, 73, 29, 92 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 89. Children are 89: left 71, right 92; 71: left 40, right 76; 40: left 10; 10: right 29; 76: left 73
+- Preorder: 89, 71, 40, 10, 29, 76, 73, 92
+- Inorder: 10, 29, 40, 71, 73, 76, 89, 92 (always sorted)
+- Postorder: 29, 10, 40, 73, 76, 71, 92, 89
+- **Height = 4** (counted in edges)
+
+</details>
+
+**14.** Insert 74, 76, 35, 97, 98, 42, 88, 34, 66 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 74. Children are 74: left 35, right 76; 35: left 34, right 42; 42: right 66; 76: right 97; 97: left 88, right 98
+- Preorder: 74, 35, 34, 42, 66, 76, 97, 88, 98
+- Inorder: 34, 35, 42, 66, 74, 76, 88, 97, 98 (always sorted)
+- Postorder: 34, 66, 42, 35, 88, 98, 97, 76, 74
+- **Height = 3** (counted in edges)
+
+</details>
+
+**15.** Insert 64, 1, 52, 2, 36, 14, 18, 29 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 64. Children are 64: left 1; 1: right 52; 52: left 2; 2: right 36; 36: left 14; 14: right 18; 18: right 29
+- Preorder: 64, 1, 52, 2, 36, 14, 18, 29
+- Inorder: 1, 2, 14, 18, 29, 36, 52, 64 (always sorted)
+- Postorder: 29, 18, 14, 36, 2, 52, 1, 64
+- **Height = 7** (counted in edges)
+
+</details>
+
+**16.** Insert 93, 59, 23, 62, 31, 57, 80, 34 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 93. Children are 93: left 59; 59: left 23, right 62; 23: right 31; 31: right 57; 57: left 34; 62: right 80
+- Preorder: 93, 59, 23, 31, 57, 34, 62, 80
+- Inorder: 23, 31, 34, 57, 59, 62, 80, 93 (always sorted)
+- Postorder: 34, 57, 31, 23, 80, 62, 59, 93
+- **Height = 5** (counted in edges)
+
+</details>
+
+**17.** Insert 12, 10, 71, 23, 17, 31 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 12. Children are 12: left 10, right 71; 71: left 23; 23: left 17, right 31
+- Preorder: 12, 10, 71, 23, 17, 31
+- Inorder: 10, 12, 17, 23, 31, 71 (always sorted)
+- Postorder: 10, 17, 31, 23, 71, 12
+- **Height = 3** (counted in edges)
+
+</details>
+
+**18.** Insert 55, 23, 44, 79, 6, 84, 4, 73 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 55. Children are 55: left 23, right 79; 23: left 6, right 44; 6: left 4; 79: left 73, right 84
+- Preorder: 55, 23, 6, 4, 44, 79, 73, 84
+- Inorder: 4, 6, 23, 44, 55, 73, 79, 84 (always sorted)
+- Postorder: 4, 6, 44, 23, 73, 84, 79, 55
+- **Height = 3** (counted in edges)
+
+</details>
+
+**19.** Insert 15, 55, 47, 28, 86, 25, 46, 45, 3 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 15. Children are 15: left 3, right 55; 55: left 47, right 86; 47: left 28; 28: left 25, right 46; 46: left 45
+- Preorder: 15, 3, 55, 47, 28, 25, 46, 45, 86
+- Inorder: 3, 15, 25, 28, 45, 46, 47, 55, 86 (always sorted)
+- Postorder: 3, 25, 45, 46, 28, 47, 86, 55, 15
+- **Height = 5** (counted in edges)
+
+</details>
+
+**20.** Insert 71, 1, 36, 95, 16, 44, 13, 87, 77 into an empty binary search tree. Give the three traversals and the height.
+
+<details><summary>Show the working</summary>
+
+- Root 71. Children are 71: left 1, right 95; 1: right 36; 36: left 16, right 44; 16: left 13; 95: left 87; 87: left 77
+- Preorder: 71, 1, 36, 16, 13, 44, 95, 87, 77
+- Inorder: 1, 13, 16, 36, 44, 71, 77, 87, 95 (always sorted)
+- Postorder: 13, 16, 44, 36, 1, 77, 87, 95, 71
+- **Height = 4** (counted in edges)
+
+</details>
+
+### 20 examples: Rebuilding a tree from two traversals
+
+Inorder plus one of the other two fixes the tree.
+
+**1.** Inorder is C D B A E F. Postorder is C A B F E D. Find the preorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the last of the postorder: D
+- In the inorder, left of D: C. Right of it: B A E F.
+- Do the same for each side. Children are D: left C, right E; E: left B, right F; B: right A
+- **D C E B A F**
+
+</details>
+
+**2.** Inorder is D C H G E F A B. Preorder is B A G H D C E F. Find the postorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the first of the preorder: B
+- In the inorder, left of B: D C H G E F A. Right of it: nothing.
+- Do the same for each side. Children are B: left A; A: left G; G: left H, right E; H: left D; D: right C; E: right F
+- **C D H F E G A B**
+
+</details>
+
+**3.** Inorder is E F C G D A B. Preorder is E D G C F A B. Find the postorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the first of the preorder: E
+- In the inorder, left of E: nothing. Right of it: F C G D A B.
+- Do the same for each side. Children are E: right D; D: left G, right A; G: left C; C: left F; A: right B
+- **F C G B A D E**
+
+</details>
+
+**4.** Inorder is F A E D H B G C. Preorder is D F E A G H B C. Find the postorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the first of the preorder: D
+- In the inorder, left of D: F A E. Right of it: H B G C.
+- Do the same for each side. Children are D: left F, right G; F: right E; E: left A; G: left H, right C; H: right B
+- **A E F B H C G D**
+
+</details>
+
+**5.** Inorder is B D F E C A. Preorder is A B E F D C. Find the postorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the first of the preorder: A
+- In the inorder, left of A: B D F E C. Right of it: nothing.
+- Do the same for each side. Children are A: left B; B: right E; E: left F, right C; F: left D
+- **D F C E B A**
+
+</details>
+
+**6.** Inorder is D A B F C E. Postorder is A D F B E C. Find the preorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the last of the postorder: C
+- In the inorder, left of C: D A B F. Right of it: E.
+- Do the same for each side. Children are C: left B, right E; B: left D, right F; D: right A
+- **C B D A F E**
+
+</details>
+
+**7.** Inorder is C A B F D E. Postorder is C B D F E A. Find the preorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the last of the postorder: A
+- In the inorder, left of A: C. Right of it: B F D E.
+- Do the same for each side. Children are A: left C, right E; E: left F; F: left B, right D
+- **A C E F B D**
+
+</details>
+
+**8.** Inorder is A G C F B D E. Postorder is C G A B E D F. Find the preorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the last of the postorder: F
+- In the inorder, left of F: A G C. Right of it: B D E.
+- Do the same for each side. Children are F: left A, right D; A: right G; G: right C; D: left B, right E
+- **F A G C D B E**
+
+</details>
+
+**9.** Inorder is A D C E B. Postorder is E C B D A. Find the preorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the last of the postorder: A
+- In the inorder, left of A: nothing. Right of it: D C E B.
+- Do the same for each side. Children are A: right D; D: right B; B: left C; C: right E
+- **A D B C E**
+
+</details>
+
+**10.** Inorder is C B D E A. Preorder is D B C E A. Find the postorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the first of the preorder: D
+- In the inorder, left of D: C B. Right of it: E A.
+- Do the same for each side. Children are D: left B, right E; B: left C; E: right A
+- **C B A E D**
+
+</details>
+
+**11.** Inorder is D E A B C. Preorder is E D A B C. Find the postorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the first of the preorder: E
+- In the inorder, left of E: D. Right of it: A B C.
+- Do the same for each side. Children are E: left D, right A; A: right B; B: right C
+- **D C B A E**
+
+</details>
+
+**12.** Inorder is E D B G C F A. Postorder is G B A F C D E. Find the preorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the last of the postorder: E
+- In the inorder, left of E: nothing. Right of it: D B G C F A.
+- Do the same for each side. Children are E: right D; D: right C; C: left B, right F; B: right G; F: right A
+- **E D C B G F A**
+
+</details>
+
+**13.** Inorder is C E D G B F A. Postorder is E C D B G F A. Find the preorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the last of the postorder: A
+- In the inorder, left of A: C E D G B F. Right of it: nothing.
+- Do the same for each side. Children are A: left F; F: left G; G: left D, right B; D: left C; C: right E
+- **A F G D C E B**
+
+</details>
+
+**14.** Inorder is D G C E A H B F. Postorder is G C D H A E F B. Find the preorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the last of the postorder: B
+- In the inorder, left of B: D G C E A H. Right of it: F.
+- Do the same for each side. Children are B: left E, right F; E: left D, right A; D: right C; C: left G; A: right H
+- **B E D C G A H F**
+
+</details>
+
+**15.** Inorder is D E A F B C. Preorder is A E D B F C. Find the postorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the first of the preorder: A
+- In the inorder, left of A: D E. Right of it: F B C.
+- Do the same for each side. Children are A: left E, right B; E: left D; B: left F, right C
+- **D E F C B A**
+
+</details>
+
+**16.** Inorder is G D A C F B E. Preorder is G B F D C A E. Find the postorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the first of the preorder: G
+- In the inorder, left of G: nothing. Right of it: D A C F B E.
+- Do the same for each side. Children are G: right B; B: left F, right E; F: left D; D: right C; C: left A
+- **A C D F E B G**
+
+</details>
+
+**17.** Inorder is C D A E B. Preorder is D C E A B. Find the postorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the first of the preorder: D
+- In the inorder, left of D: C. Right of it: A E B.
+- Do the same for each side. Children are D: left C, right E; E: left A, right B
+- **C A B E D**
+
+</details>
+
+**18.** Inorder is G D B A F C E. Postorder is D G B C F A E. Find the preorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the last of the postorder: E
+- In the inorder, left of E: G D B A F C. Right of it: nothing.
+- Do the same for each side. Children are E: left A; A: left B, right F; B: left G; G: right D; F: right C
+- **E A B G D F C**
+
+</details>
+
+**19.** Inorder is A B F C D E. Postorder is A B D C E F. Find the preorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the last of the postorder: F
+- In the inorder, left of F: A B. Right of it: C D E.
+- Do the same for each side. Children are F: left B, right E; B: left A; E: left C; C: right D
+- **F B A E C D**
+
+</details>
+
+**20.** Inorder is D B A C F E. Preorder is B D C A F E. Find the postorder.
+
+<details><summary>Show the working</summary>
+
+- The root is the first of the preorder: B
+- In the inorder, left of B: D. Right of it: A C F E.
+- Do the same for each side. Children are B: left D, right C; C: left A, right F; F: right E
+- **D A E F C B**
+
+</details>
+
+### 20 examples: Building a heap
+
+Places start at 0. The children of place i are 2i + 1 and 2i + 2. One-by-one insertion and build-heap can give different heaps.
+
+**1.** Turn the array 72, 41, 96, 2, 9, 91 into a min-heap by build-heap (from the last parent to the root).
+
+<details><summary>Show the working</summary>
+
+- Fix from place 2: 72, 41, 91, 2, 9, 96
+- Fix from place 1: 72, 2, 91, 41, 9, 96
+- Fix from place 0: 2, 9, 91, 41, 72, 96
+- **2, 9, 91, 41, 72, 96**
+
+</details>
+
+**2.** Insert 14, 65, 13, 53, 59, 1, 75 one by one into an empty max-heap. Write the final array.
+
+<details><summary>Show the working</summary>
+
+- Insert 14: 14
+- Insert 65: 65, 14
+- Insert 13: 65, 14, 13
+- Insert 53: 65, 53, 13, 14
+- Insert 59: 65, 59, 13, 14, 53
+- Insert 1: 65, 59, 13, 14, 53, 1
+- Insert 75: 75, 59, 65, 14, 53, 1, 13
+- **75, 59, 65, 14, 53, 1, 13**
+
+</details>
+
+**3.** Turn the array 23, 51, 37, 11, 61, 12 into a min-heap by build-heap (from the last parent to the root).
+
+<details><summary>Show the working</summary>
+
+- Fix from place 2: 23, 51, 12, 11, 61, 37
+- Fix from place 1: 23, 11, 12, 51, 61, 37
+- Fix from place 0: 11, 23, 12, 51, 61, 37
+- **11, 23, 12, 51, 61, 37**
+
+</details>
+
+**4.** Insert 64, 48, 55, 98, 49, 89 one by one into an empty max-heap. Write the final array.
+
+<details><summary>Show the working</summary>
+
+- Insert 64: 64
+- Insert 48: 64, 48
+- Insert 55: 64, 48, 55
+- Insert 98: 98, 64, 55, 48
+- Insert 49: 98, 64, 55, 48, 49
+- Insert 89: 98, 64, 89, 48, 49, 55
+- **98, 64, 89, 48, 49, 55**
+
+</details>
+
+**5.** Insert 51, 33, 41, 68, 95, 83 one by one into an empty min-heap. Write the final array.
+
+<details><summary>Show the working</summary>
+
+- Insert 51: 51
+- Insert 33: 33, 51
+- Insert 41: 33, 51, 41
+- Insert 68: 33, 51, 41, 68
+- Insert 95: 33, 51, 41, 68, 95
+- Insert 83: 33, 51, 41, 68, 95, 83
+- **33, 51, 41, 68, 95, 83**
+
+</details>
+
+**6.** Turn the array 50, 79, 53, 56, 76, 33, 22, 78 into a min-heap by build-heap (from the last parent to the root).
+
+<details><summary>Show the working</summary>
+
+- Fix from place 3: 50, 79, 53, 56, 76, 33, 22, 78
+- Fix from place 2: 50, 79, 22, 56, 76, 33, 53, 78
+- Fix from place 1: 50, 56, 22, 78, 76, 33, 53, 79
+- Fix from place 0: 22, 56, 33, 78, 76, 50, 53, 79
+- **22, 56, 33, 78, 76, 50, 53, 79**
+
+</details>
+
+**7.** Turn the array 58, 54, 8, 14, 95, 2, 23, 13 into a min-heap by build-heap (from the last parent to the root).
+
+<details><summary>Show the working</summary>
+
+- Fix from place 3: 58, 54, 8, 13, 95, 2, 23, 14
+- Fix from place 2: 58, 54, 2, 13, 95, 8, 23, 14
+- Fix from place 1: 58, 13, 2, 14, 95, 8, 23, 54
+- Fix from place 0: 2, 13, 8, 14, 95, 58, 23, 54
+- **2, 13, 8, 14, 95, 58, 23, 54**
+
+</details>
+
+**8.** Turn the array 69, 92, 97, 83, 2, 70 into a max-heap by build-heap (from the last parent to the root).
+
+<details><summary>Show the working</summary>
+
+- Fix from place 2: 69, 92, 97, 83, 2, 70
+- Fix from place 1: 69, 92, 97, 83, 2, 70
+- Fix from place 0: 97, 92, 70, 83, 2, 69
+- **97, 92, 70, 83, 2, 69**
+
+</details>
+
+**9.** Turn the array 43, 59, 31, 57, 7, 66 into a min-heap by build-heap (from the last parent to the root).
+
+<details><summary>Show the working</summary>
+
+- Fix from place 2: 43, 59, 31, 57, 7, 66
+- Fix from place 1: 43, 7, 31, 57, 59, 66
+- Fix from place 0: 7, 43, 31, 57, 59, 66
+- **7, 43, 31, 57, 59, 66**
+
+</details>
+
+**10.** Turn the array 94, 49, 62, 92, 87, 29, 67 into a min-heap by build-heap (from the last parent to the root).
+
+<details><summary>Show the working</summary>
+
+- Fix from place 2: 94, 49, 29, 92, 87, 62, 67
+- Fix from place 1: 94, 49, 29, 92, 87, 62, 67
+- Fix from place 0: 29, 49, 62, 92, 87, 94, 67
+- **29, 49, 62, 92, 87, 94, 67**
+
+</details>
+
+**11.** Insert 24, 44, 5, 92, 93, 39, 75, 12 one by one into an empty min-heap. Write the final array.
+
+<details><summary>Show the working</summary>
+
+- Insert 24: 24
+- Insert 44: 24, 44
+- Insert 5: 5, 44, 24
+- Insert 92: 5, 44, 24, 92
+- Insert 93: 5, 44, 24, 92, 93
+- Insert 39: 5, 44, 24, 92, 93, 39
+- Insert 75: 5, 44, 24, 92, 93, 39, 75
+- Insert 12: 5, 12, 24, 44, 93, 39, 75, 92
+- **5, 12, 24, 44, 93, 39, 75, 92**
+
+</details>
+
+**12.** Turn the array 33, 47, 29, 60, 38, 75 into a min-heap by build-heap (from the last parent to the root).
+
+<details><summary>Show the working</summary>
+
+- Fix from place 2: 33, 47, 29, 60, 38, 75
+- Fix from place 1: 33, 38, 29, 60, 47, 75
+- Fix from place 0: 29, 38, 33, 60, 47, 75
+- **29, 38, 33, 60, 47, 75**
+
+</details>
+
+**13.** Insert 43, 55, 6, 9, 25, 24, 10 one by one into an empty min-heap. Write the final array.
+
+<details><summary>Show the working</summary>
+
+- Insert 43: 43
+- Insert 55: 43, 55
+- Insert 6: 6, 55, 43
+- Insert 9: 6, 9, 43, 55
+- Insert 25: 6, 9, 43, 55, 25
+- Insert 24: 6, 9, 24, 55, 25, 43
+- Insert 10: 6, 9, 10, 55, 25, 43, 24
+- **6, 9, 10, 55, 25, 43, 24**
+
+</details>
+
+**14.** Turn the array 96, 7, 53, 82, 54, 33, 74 into a max-heap by build-heap (from the last parent to the root).
+
+<details><summary>Show the working</summary>
+
+- Fix from place 2: 96, 7, 74, 82, 54, 33, 53
+- Fix from place 1: 96, 82, 74, 7, 54, 33, 53
+- Fix from place 0: 96, 82, 74, 7, 54, 33, 53
+- **96, 82, 74, 7, 54, 33, 53**
+
+</details>
+
+**15.** Insert 88, 18, 63, 7, 68, 71, 37 one by one into an empty min-heap. Write the final array.
+
+<details><summary>Show the working</summary>
+
+- Insert 88: 88
+- Insert 18: 18, 88
+- Insert 63: 18, 88, 63
+- Insert 7: 7, 18, 63, 88
+- Insert 68: 7, 18, 63, 88, 68
+- Insert 71: 7, 18, 63, 88, 68, 71
+- Insert 37: 7, 18, 37, 88, 68, 71, 63
+- **7, 18, 37, 88, 68, 71, 63**
+
+</details>
+
+**16.** Insert 74, 48, 98, 21, 97, 47 one by one into an empty max-heap. Write the final array.
+
+<details><summary>Show the working</summary>
+
+- Insert 74: 74
+- Insert 48: 74, 48
+- Insert 98: 98, 48, 74
+- Insert 21: 98, 48, 74, 21
+- Insert 97: 98, 97, 74, 21, 48
+- Insert 47: 98, 97, 74, 21, 48, 47
+- **98, 97, 74, 21, 48, 47**
+
+</details>
+
+**17.** Insert 6, 4, 14, 11, 57, 96, 34, 67 one by one into an empty min-heap. Write the final array.
+
+<details><summary>Show the working</summary>
+
+- Insert 6: 6
+- Insert 4: 4, 6
+- Insert 14: 4, 6, 14
+- Insert 11: 4, 6, 14, 11
+- Insert 57: 4, 6, 14, 11, 57
+- Insert 96: 4, 6, 14, 11, 57, 96
+- Insert 34: 4, 6, 14, 11, 57, 96, 34
+- Insert 67: 4, 6, 14, 11, 57, 96, 34, 67
+- **4, 6, 14, 11, 57, 96, 34, 67**
+
+</details>
+
+**18.** Insert 22, 43, 32, 14, 88, 10 one by one into an empty max-heap. Write the final array.
+
+<details><summary>Show the working</summary>
+
+- Insert 22: 22
+- Insert 43: 43, 22
+- Insert 32: 43, 22, 32
+- Insert 14: 43, 22, 32, 14
+- Insert 88: 88, 43, 32, 14, 22
+- Insert 10: 88, 43, 32, 14, 22, 10
+- **88, 43, 32, 14, 22, 10**
+
+</details>
+
+**19.** Turn the array 73, 19, 30, 37, 67, 77, 41, 71 into a max-heap by build-heap (from the last parent to the root).
+
+<details><summary>Show the working</summary>
+
+- Fix from place 3: 73, 19, 30, 71, 67, 77, 41, 37
+- Fix from place 2: 73, 19, 77, 71, 67, 30, 41, 37
+- Fix from place 1: 73, 71, 77, 37, 67, 30, 41, 19
+- Fix from place 0: 77, 71, 73, 37, 67, 30, 41, 19
+- **77, 71, 73, 37, 67, 30, 41, 19**
+
+</details>
+
+**20.** Insert 64, 20, 72, 95, 16, 32 one by one into an empty max-heap. Write the final array.
+
+<details><summary>Show the working</summary>
+
+- Insert 64: 64
+- Insert 20: 64, 20
+- Insert 72: 72, 20, 64
+- Insert 95: 95, 72, 64, 20
+- Insert 16: 95, 72, 64, 20, 16
+- Insert 32: 95, 72, 64, 20, 16, 32
+- **95, 72, 64, 20, 16, 32**
+
+</details>
+
+### 20 examples: Counting nodes, leaves and height
+
+Height here is counted in edges. Some books count levels, so check the question.
+
+**1.** A binary tree has 59 leaves. How many nodes have two children?
+
+<details><summary>Show the working</summary>
+
+- Nodes with two children = leaves − 1, in every binary tree.
+- **58**
+
+</details>
+
+**2.** A full binary tree has 44 internal nodes (each with two children). How many nodes does it have in all?
+
+<details><summary>Show the working</summary>
+
+- Leaves = 44 + 1 = 45
+- 2 × 44 + 1 = **89**
+
+</details>
+
+**3.** A complete 4-ary tree has 60 internal nodes, each with 4 children. How many leaves does it have?
+
+<details><summary>Show the working</summary>
+
+- All nodes = 4 × 60 + 1 = 241
+- Leaves = 241 − 60 = **181**
+
+</details>
+
+**4.** What are the largest and smallest numbers of nodes in a binary tree of height 6 (in edges)?
+
+<details><summary>Show the working</summary>
+
+- Largest: 2⁷ − 1 = **127**
+- Smallest: a single chain, **7**
+
+</details>
+
+**5.** What is the smallest number of nodes in an AVL tree of height 4 (in edges)?
+
+<details><summary>Show the working</summary>
+
+- N(h) = N(h − 1) + N(h − 2) + 1, with N(0) = 1 and N(1) = 2
+- 1, 2, 4, 7, 12
+- **12**
+
+</details>
+
+**6.** A full binary tree has 47 internal nodes (each with two children). How many nodes does it have in all?
+
+<details><summary>Show the working</summary>
+
+- Leaves = 47 + 1 = 48
+- 2 × 47 + 1 = **95**
+
+</details>
+
+**7.** How many different binary search trees can hold 3 different keys?
+
+<details><summary>Show the working</summary>
+
+- Catalan number: C(6, 3) ÷ (3 + 1) = 20 ÷ 4
+- **5**
+
+</details>
+
+**8.** A complete 3-ary tree has 56 internal nodes, each with 3 children. How many leaves does it have?
+
+<details><summary>Show the working</summary>
+
+- All nodes = 3 × 56 + 1 = 169
+- Leaves = 169 − 56 = **113**
+
+</details>
+
+**9.** What is the smallest number of nodes in an AVL tree of height 1 (in edges)?
+
+<details><summary>Show the working</summary>
+
+- N(h) = N(h − 1) + N(h − 2) + 1, with N(0) = 1 and N(1) = 2
+- 1, 2
+- **2**
+
+</details>
+
+**10.** A full binary tree has 21 internal nodes (each with two children). How many nodes does it have in all?
+
+<details><summary>Show the working</summary>
+
+- Leaves = 21 + 1 = 22
+- 2 × 21 + 1 = **43**
+
+</details>
+
+**11.** What is the smallest number of nodes in an AVL tree of height 8 (in edges)?
+
+<details><summary>Show the working</summary>
+
+- N(h) = N(h − 1) + N(h − 2) + 1, with N(0) = 1 and N(1) = 2
+- 1, 2, 4, 7, 12, 20, 33, 54, 88
+- **88**
+
+</details>
+
+**12.** What is the smallest height (in edges) of a binary tree with 6 nodes?
+
+<details><summary>Show the working</summary>
+
+- ⌊log₂ 6⌋
+- **2**
+
+</details>
+
+**13.** A complete 2-ary tree has 20 internal nodes, each with 2 children. How many leaves does it have?
+
+<details><summary>Show the working</summary>
+
+- All nodes = 2 × 20 + 1 = 41
+- Leaves = 41 − 20 = **21**
+
+</details>
+
+**14.** What is the smallest number of nodes in an AVL tree of height 7 (in edges)?
+
+<details><summary>Show the working</summary>
+
+- N(h) = N(h − 1) + N(h − 2) + 1, with N(0) = 1 and N(1) = 2
+- 1, 2, 4, 7, 12, 20, 33, 54
+- **54**
+
+</details>
+
+**15.** A full binary tree has 27 internal nodes (each with two children). How many nodes does it have in all?
+
+<details><summary>Show the working</summary>
+
+- Leaves = 27 + 1 = 28
+- 2 × 27 + 1 = **55**
+
+</details>
+
+**16.** What is the smallest height (in edges) of a binary tree with 57 nodes?
+
+<details><summary>Show the working</summary>
+
+- ⌊log₂ 57⌋
+- **5**
+
+</details>
+
+**17.** A binary tree has 15 leaves. How many nodes have two children?
+
+<details><summary>Show the working</summary>
+
+- Nodes with two children = leaves − 1, in every binary tree.
+- **14**
+
+</details>
+
+**18.** A binary tree has 37 leaves. How many nodes have two children?
+
+<details><summary>Show the working</summary>
+
+- Nodes with two children = leaves − 1, in every binary tree.
+- **36**
+
+</details>
+
+**19.** What is the smallest height (in edges) of a binary tree with 5 nodes?
+
+<details><summary>Show the working</summary>
+
+- ⌊log₂ 5⌋
+- **2**
+
+</details>
+
+**20.** A full binary tree has 4 internal nodes (each with two children). How many nodes does it have in all?
+
+<details><summary>Show the working</summary>
+
+- Leaves = 4 + 1 = 5
+- 2 × 4 + 1 = **9**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

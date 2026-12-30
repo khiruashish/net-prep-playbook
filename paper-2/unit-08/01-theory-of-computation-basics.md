@@ -96,6 +96,198 @@ Take the diagonal 0, 1, 1, 0 and flip each: 1, 0, 0, 1, … This string differs 
 
 In sets: let R be the set of all sets that do not contain themselves. Is R in R? Either answer contradicts itself. The lesson is that something that talks about itself can break the rules. That is also the heart of the halting proof.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Strings and languages
+
+ε is the empty string. Its length is 0.
+
+**1.** How many strings of length at most 3 are there over 2 letters? Count the empty string too.
+
+<details><summary>Show the working</summary>
+
+- 1 + 2 + 4 + 8
+- **15**
+
+</details>
+
+**2.** How many strings of length at most 5 are there over 2 letters? Count the empty string too.
+
+<details><summary>Show the working</summary>
+
+- 1 + 2 + 4 + 8 + 16 + 32
+- **63**
+
+</details>
+
+**3.** L₁ = {aa, b} and L₂ = {b, ba}. Find L₁L₂.
+
+<details><summary>Show the working</summary>
+
+- Join each string of L₁ to each string of L₂. ε adds nothing.
+- **{bb, aab, bba, aaba}**, 4 strings
+
+</details>
+
+**4.** How many strings of length 3 are there over an alphabet of 3 letters?
+
+<details><summary>Show the working</summary>
+
+- Each place has 3 choices.
+- 3³ = **27**
+
+</details>
+
+**5.** List all prefixes of abca, and say how many are proper.
+
+<details><summary>Show the working</summary>
+
+- ε, a, ab, abc, abca
+- **5 prefixes**. All except abca itself are proper: **4**
+
+</details>
+
+**6.** How many strings of length at most 6 are there over 2 letters? Count the empty string too.
+
+<details><summary>Show the working</summary>
+
+- 1 + 2 + 4 + 8 + 16 + 32 + 64
+- **127**
+
+</details>
+
+**7.** How many strings of length at most 3 are there over 3 letters? Count the empty string too.
+
+<details><summary>Show the working</summary>
+
+- 1 + 3 + 9 + 27
+- **40**
+
+</details>
+
+**8.** How many strings of length 6 are there over an alphabet of 2 letters?
+
+<details><summary>Show the working</summary>
+
+- Each place has 2 choices.
+- 2⁶ = **64**
+
+</details>
+
+**9.** L₁ = {ab, b} and L₂ = {b, ba}. Find L₁L₂.
+
+<details><summary>Show the working</summary>
+
+- Join each string of L₁ to each string of L₂. ε adds nothing.
+- **{bb, abb, bba, abba}**, 4 strings
+
+</details>
+
+**10.** How many different non-empty substrings does abca have?
+
+<details><summary>Show the working</summary>
+
+- With all letters different there would be n(n + 1)/2 = 10.
+- They are: a, b, c, ab, bc, ca, abc, bca, abca
+- **9**
+
+</details>
+
+**11.** L₁ = {b, a} and L₂ = {b, ε}. Find L₁L₂.
+
+<details><summary>Show the working</summary>
+
+- Join each string of L₁ to each string of L₂. ε adds nothing.
+- **{a, b, ab, bb}**, 4 strings
+
+</details>
+
+**12.** L₁ = {a, b} and L₂ = {ba, a}. Find L₁L₂.
+
+<details><summary>Show the working</summary>
+
+- Join each string of L₁ to each string of L₂. ε adds nothing.
+- **{aa, ba, aba, bba}**, 4 strings
+
+</details>
+
+**13.** List all prefixes of abc, and say how many are proper.
+
+<details><summary>Show the working</summary>
+
+- ε, a, ab, abc
+- **4 prefixes**. All except abc itself are proper: **3**
+
+</details>
+
+**14.** List all prefixes of abcd, and say how many are proper.
+
+<details><summary>Show the working</summary>
+
+- ε, a, ab, abc, abcd
+- **5 prefixes**. All except abcd itself are proper: **4**
+
+</details>
+
+**15.** L₁ = {a, b} and L₂ = {ab, aa}. Find L₁L₂.
+
+<details><summary>Show the working</summary>
+
+- Join each string of L₁ to each string of L₂. ε adds nothing.
+- **{aaa, aab, baa, bab}**, 4 strings
+
+</details>
+
+**16.** List all prefixes of aabb, and say how many are proper.
+
+<details><summary>Show the working</summary>
+
+- ε, a, aa, aab, aabb
+- **5 prefixes**. All except aabb itself are proper: **4**
+
+</details>
+
+**17.** How many different non-empty substrings does abab have?
+
+<details><summary>Show the working</summary>
+
+- With all letters different there would be n(n + 1)/2 = 10.
+- They are: a, b, ab, ba, aba, bab, abab
+- **7**
+
+</details>
+
+**18.** How many different non-empty substrings does aabb have?
+
+<details><summary>Show the working</summary>
+
+- With all letters different there would be n(n + 1)/2 = 10.
+- They are: a, b, aa, ab, bb, aab, abb, aabb
+- **8**
+
+</details>
+
+**19.** L₁ = {b, aa} and L₂ = {ab, a}. Find L₁L₂.
+
+<details><summary>Show the working</summary>
+
+- Join each string of L₁ to each string of L₂. ε adds nothing.
+- **{ba, aaa, bab, aaab}**, 4 strings
+
+</details>
+
+**20.** How many different non-empty substrings does aab have?
+
+<details><summary>Show the working</summary>
+
+- With all letters different there would be n(n + 1)/2 = 6.
+- They are: a, b, aa, ab, aab
+- **5**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

@@ -102,6 +102,190 @@ Parts: number, title, *stub* (row names), *caption* (column names), body, head n
 
 *Example.* Values 50 and 52 with an axis from 48: the bars look like 2 and 4, twice as high. The real difference is **4%**.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Reading a pie chart
+
+100% = 360°. So 1% = 3.6°.
+
+**1.** A pie chart shows: Rent 30%, Food 15%, Travel 30%, Fees 15%, Savings 10%. Rent is what percentage of Fees?
+
+<details><summary>Show the working</summary>
+
+- 30 ÷ 15 × 100 = **200%**
+- The total is not needed.
+
+</details>
+
+**2.** A pie chart shows the spending of ₹40,000: Rent 25%, Food 10%, Travel 25%, Fees 10%, Savings 30%. How much goes to Savings?
+
+<details><summary>Show the working</summary>
+
+- 40,000 × 30 ÷ 100 = **₹12,000**
+
+</details>
+
+**3.** A pie chart shows: Rent 10%, Food 10%, Travel 20%, Fees 30%, Savings 30%. Fees is what percentage of Food?
+
+<details><summary>Show the working</summary>
+
+- 30 ÷ 10 × 100 = **300%**
+- The total is not needed.
+
+</details>
+
+**4.** A pie chart shows: Rent 20%, Food 25%, Travel 30%, Fees 20%, Savings 5%. What is the angle of Fees?
+
+<details><summary>Show the working</summary>
+
+- 100% is 360°, so 1% is 3.6°
+- 20 × 3.6 = **72°**
+
+</details>
+
+**5.** A pie chart shows: Rent 25%, Food 15%, Travel 15%, Fees 25%, Savings 20%. Rent is what percentage of Savings?
+
+<details><summary>Show the working</summary>
+
+- 25 ÷ 20 × 100 = **125%**
+- The total is not needed.
+
+</details>
+
+**6.** A pie chart shows: Rent 20%, Food 30%, Travel 10%, Fees 30%, Savings 10%. What is the angle of Savings?
+
+<details><summary>Show the working</summary>
+
+- 100% is 360°, so 1% is 3.6°
+- 10 × 3.6 = **36°**
+
+</details>
+
+**7.** A pie chart shows the spending of ₹24,000: Rent 15%, Food 15%, Travel 25%, Fees 30%, Savings 15%. How much goes to Savings?
+
+<details><summary>Show the working</summary>
+
+- 24,000 × 15 ÷ 100 = **₹3,600**
+
+</details>
+
+**8.** A pie chart shows the spending of ₹24,000: Rent 30%, Food 30%, Travel 10%, Fees 15%, Savings 15%. How much more or less is Savings than Rent?
+
+<details><summary>Show the working</summary>
+
+- 15% − 30% = −15%
+- **₹3,600 less**
+
+</details>
+
+**9.** A pie chart shows: Rent 30%, Food 10%, Travel 25%, Fees 15%, Savings 20%. What is the angle of Fees?
+
+<details><summary>Show the working</summary>
+
+- 100% is 360°, so 1% is 3.6°
+- 15 × 3.6 = **54°**
+
+</details>
+
+**10.** A pie chart shows: Rent 20%, Food 30%, Travel 15%, Fees 25%, Savings 10%. What is the angle of Rent?
+
+<details><summary>Show the working</summary>
+
+- 100% is 360°, so 1% is 3.6°
+- 20 × 3.6 = **72°**
+
+</details>
+
+**11.** A pie chart shows: Rent 15%, Food 25%, Travel 25%, Fees 15%, Savings 20%. Rent is what percentage of Travel?
+
+<details><summary>Show the working</summary>
+
+- 15 ÷ 25 × 100 = **60%**
+- The total is not needed.
+
+</details>
+
+**12.** A pie chart shows: Rent 10%, Food 10%, Travel 25%, Fees 10%, Savings 45%. Rent is what percentage of Fees?
+
+<details><summary>Show the working</summary>
+
+- 10 ÷ 10 × 100 = **100%**
+- The total is not needed.
+
+</details>
+
+**13.** A pie chart shows: Rent 25%, Food 10%, Travel 25%, Fees 30%, Savings 10%. Travel is what percentage of Fees?
+
+<details><summary>Show the working</summary>
+
+- 25 ÷ 30 × 100 = **83.33%**
+- The total is not needed.
+
+</details>
+
+**14.** A pie chart shows the spending of ₹36,000: Rent 15%, Food 30%, Travel 15%, Fees 10%, Savings 30%. How much more or less is Fees than Savings?
+
+<details><summary>Show the working</summary>
+
+- 10% − 30% = −20%
+- **₹7,200 less**
+
+</details>
+
+**15.** A pie chart shows: Rent 25%, Food 15%, Travel 15%, Fees 15%, Savings 30%. What is the angle of Fees?
+
+<details><summary>Show the working</summary>
+
+- 100% is 360°, so 1% is 3.6°
+- 15 × 3.6 = **54°**
+
+</details>
+
+**16.** A pie chart shows: Rent 25%, Food 15%, Travel 10%, Fees 25%, Savings 25%. Food is what percentage of Fees?
+
+<details><summary>Show the working</summary>
+
+- 15 ÷ 25 × 100 = **60%**
+- The total is not needed.
+
+</details>
+
+**17.** A pie chart shows: Rent 10%, Food 20%, Travel 30%, Fees 15%, Savings 25%. Travel is what percentage of Savings?
+
+<details><summary>Show the working</summary>
+
+- 30 ÷ 25 × 100 = **120%**
+- The total is not needed.
+
+</details>
+
+**18.** A pie chart shows the spending of ₹60,000: Rent 20%, Food 25%, Travel 25%, Fees 15%, Savings 15%. How much goes to Savings?
+
+<details><summary>Show the working</summary>
+
+- 60,000 × 15 ÷ 100 = **₹9,000**
+
+</details>
+
+**19.** A pie chart shows: Rent 30%, Food 15%, Travel 10%, Fees 30%, Savings 15%. Food is what percentage of Fees?
+
+<details><summary>Show the working</summary>
+
+- 15 ÷ 30 × 100 = **50%**
+- The total is not needed.
+
+</details>
+
+**20.** A pie chart shows the spending of ₹36,000: Rent 30%, Food 25%, Travel 30%, Fees 10%, Savings 5%. How much goes to Fees?
+
+<details><summary>Show the working</summary>
+
+- 36,000 × 10 ÷ 100 = **₹3,600**
+
+</details>
+
 ## Practice
 
 ### Quick check

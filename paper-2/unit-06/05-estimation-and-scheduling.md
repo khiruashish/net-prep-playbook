@@ -163,6 +163,662 @@ This is a **timeline (Gantt) chart**: easy to read, but it does not clearly show
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q6.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 60 examples in 3 sets. They are original, not from past papers.
+
+### 20 examples: Function points
+
+Multiply the counts by the weights, add them, then multiply by the adjustment.
+
+**1.** A project has 13 inputs, 13 outputs, 22 inquiries, 7 internal files and 2 external interfaces, all of average weight. The 14 factors add up to 30. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 13×4 + 13×5 + 22×4 + 7×10 + 2×7 = 289
+- Adjustment = 0.65 + 0.01 × 30 = 0.95
+- 289 × 0.95 = **274.55**
+
+</details>
+
+**2.** A project has 23 inputs, 10 outputs, 14 inquiries, 2 internal files and 4 external interfaces, all of average weight. The 14 factors add up to 46. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 23×4 + 10×5 + 14×4 + 2×10 + 4×7 = 246
+- Adjustment = 0.65 + 0.01 × 46 = 1.11
+- 246 × 1.11 = **273.06**
+
+</details>
+
+**3.** A project has 24 inputs, 39 outputs, 25 inquiries, 8 internal files and 3 external interfaces, all of average weight. The 14 factors add up to 38. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 24×4 + 39×5 + 25×4 + 8×10 + 3×7 = 492
+- Adjustment = 0.65 + 0.01 × 38 = 1.03
+- 492 × 1.03 = **506.76**
+
+</details>
+
+**4.** A project has 26 inputs, 9 outputs, 4 inquiries, 2 internal files and 8 external interfaces, all of average weight. The 14 factors add up to 22. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 26×4 + 9×5 + 4×4 + 2×10 + 8×7 = 241
+- Adjustment = 0.65 + 0.01 × 22 = 0.87
+- 241 × 0.87 = **209.67**
+
+</details>
+
+**5.** A project has 30 inputs, 13 outputs, 17 inquiries, 11 internal files and 4 external interfaces, all of average weight. The 14 factors add up to 49. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 30×4 + 13×5 + 17×4 + 11×10 + 4×7 = 391
+- Adjustment = 0.65 + 0.01 × 49 = 1.14
+- 391 × 1.14 = **445.74**
+
+</details>
+
+**6.** A project has 19 inputs, 29 outputs, 15 inquiries, 12 internal files and 6 external interfaces, all of average weight. The 14 factors add up to 48. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 19×4 + 29×5 + 15×4 + 12×10 + 6×7 = 443
+- Adjustment = 0.65 + 0.01 × 48 = 1.13
+- 443 × 1.13 = **500.59**
+
+</details>
+
+**7.** A project has 33 inputs, 35 outputs, 14 inquiries, 9 internal files and 3 external interfaces, all of average weight. The 14 factors add up to 41. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 33×4 + 35×5 + 14×4 + 9×10 + 3×7 = 474
+- Adjustment = 0.65 + 0.01 × 41 = 1.06
+- 474 × 1.06 = **502.44**
+
+</details>
+
+**8.** A project has 11 inputs, 20 outputs, 8 inquiries, 2 internal files and 3 external interfaces, all of average weight. The 14 factors add up to 41. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 11×4 + 20×5 + 8×4 + 2×10 + 3×7 = 217
+- Adjustment = 0.65 + 0.01 × 41 = 1.06
+- 217 × 1.06 = **230.02**
+
+</details>
+
+**9.** A project has 33 inputs, 28 outputs, 18 inquiries, 4 internal files and 7 external interfaces, all of average weight. The 14 factors add up to 40. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 33×4 + 28×5 + 18×4 + 4×10 + 7×7 = 433
+- Adjustment = 0.65 + 0.01 × 40 = 1.05
+- 433 × 1.05 = **454.65**
+
+</details>
+
+**10.** A project has 6 inputs, 13 outputs, 14 inquiries, 8 internal files and 5 external interfaces, all of average weight. The 14 factors add up to 24. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 6×4 + 13×5 + 14×4 + 8×10 + 5×7 = 260
+- Adjustment = 0.65 + 0.01 × 24 = 0.89
+- 260 × 0.89 = **231.4**
+
+</details>
+
+**11.** A project has 9 inputs, 13 outputs, 17 inquiries, 12 internal files and 5 external interfaces, all of average weight. The 14 factors add up to 49. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 9×4 + 13×5 + 17×4 + 12×10 + 5×7 = 324
+- Adjustment = 0.65 + 0.01 × 49 = 1.14
+- 324 × 1.14 = **369.36**
+
+</details>
+
+**12.** A project has 26 inputs, 39 outputs, 18 inquiries, 3 internal files and 2 external interfaces, all of average weight. The 14 factors add up to 39. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 26×4 + 39×5 + 18×4 + 3×10 + 2×7 = 415
+- Adjustment = 0.65 + 0.01 × 39 = 1.04
+- 415 × 1.04 = **431.6**
+
+</details>
+
+**13.** A project has 10 inputs, 36 outputs, 16 inquiries, 9 internal files and 3 external interfaces, all of average weight. The 14 factors add up to 51. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 10×4 + 36×5 + 16×4 + 9×10 + 3×7 = 395
+- Adjustment = 0.65 + 0.01 × 51 = 1.16
+- 395 × 1.16 = **458.2**
+
+</details>
+
+**14.** A project has 37 inputs, 38 outputs, 17 inquiries, 2 internal files and 5 external interfaces, all of average weight. The 14 factors add up to 35. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 37×4 + 38×5 + 17×4 + 2×10 + 5×7 = 461
+- Adjustment = 0.65 + 0.01 × 35 = 1
+- 461 × 1 = **461**
+
+</details>
+
+**15.** A project has 13 inputs, 32 outputs, 6 inquiries, 7 internal files and 5 external interfaces, all of average weight. The 14 factors add up to 58. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 13×4 + 32×5 + 6×4 + 7×10 + 5×7 = 341
+- Adjustment = 0.65 + 0.01 × 58 = 1.23
+- 341 × 1.23 = **419.43**
+
+</details>
+
+**16.** A project has 40 inputs, 17 outputs, 19 inquiries, 5 internal files and 8 external interfaces, all of average weight. The 14 factors add up to 43. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 40×4 + 17×5 + 19×4 + 5×10 + 8×7 = 427
+- Adjustment = 0.65 + 0.01 × 43 = 1.08
+- 427 × 1.08 = **461.16**
+
+</details>
+
+**17.** A project has 37 inputs, 20 outputs, 16 inquiries, 11 internal files and 5 external interfaces, all of average weight. The 14 factors add up to 22. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 37×4 + 20×5 + 16×4 + 11×10 + 5×7 = 457
+- Adjustment = 0.65 + 0.01 × 22 = 0.87
+- 457 × 0.87 = **397.59**
+
+</details>
+
+**18.** A project has 18 inputs, 36 outputs, 15 inquiries, 8 internal files and 4 external interfaces, all of average weight. The 14 factors add up to 27. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 18×4 + 36×5 + 15×4 + 8×10 + 4×7 = 420
+- Adjustment = 0.65 + 0.01 × 27 = 0.92
+- 420 × 0.92 = **386.4**
+
+</details>
+
+**19.** A project has 14 inputs, 13 outputs, 4 inquiries, 2 internal files and 1 external interfaces, all of average weight. The 14 factors add up to 20. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 14×4 + 13×5 + 4×4 + 2×10 + 1×7 = 164
+- Adjustment = 0.65 + 0.01 × 20 = 0.85
+- 164 × 0.85 = **139.4**
+
+</details>
+
+**20.** A project has 37 inputs, 36 outputs, 17 inquiries, 2 internal files and 3 external interfaces, all of average weight. The 14 factors add up to 53. Find the function points.
+
+<details><summary>Show the working</summary>
+
+- Average weights: 4, 5, 4, 10, 7
+- 37×4 + 36×5 + 17×4 + 2×10 + 3×7 = 437
+- Adjustment = 0.65 + 0.01 × 53 = 1.18
+- 437 × 1.18 = **515.66**
+
+</details>
+
+### 20 examples: Basic COCOMO
+
+Constants (a, b, d): organic 2.4, 1.05, 0.38; semi-detached 3.0, 1.12, 0.35; embedded 3.6, 1.20, 0.32.
+
+**1.** Use basic COCOMO for a semi-detached project of 25 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 3.0 × 25 to the power 1.12 = **110.4 person-months**
+- Time = 2.5 × 110.4 to the power 0.35 = **13 months**
+- People = 110.4 ÷ 13 = about 8.5
+
+</details>
+
+**2.** Use basic COCOMO for an embedded project of 250 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 3.6 × 250 to the power 1.2 = **2,715.4 person-months**
+- Time = 2.5 × 2,715.4 to the power 0.32 = **31.4 months**
+- People = 2,715.4 ÷ 31.4 = about 86.5
+
+</details>
+
+**3.** Use basic COCOMO for an organic project of 250 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 2.4 × 250 to the power 1.05 = **790.8 person-months**
+- Time = 2.5 × 790.8 to the power 0.38 = **31.6 months**
+- People = 790.8 ÷ 31.6 = about 25.1
+
+</details>
+
+**4.** Use basic COCOMO for a semi-detached project of 80 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 3.0 × 80 to the power 1.12 = **406.1 person-months**
+- Time = 2.5 × 406.1 to the power 0.35 = **20.5 months**
+- People = 406.1 ÷ 20.5 = about 19.8
+
+</details>
+
+**5.** Use basic COCOMO for a semi-detached project of 20 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 3.0 × 20 to the power 1.12 = **86 person-months**
+- Time = 2.5 × 86 to the power 0.35 = **11.9 months**
+- People = 86 ÷ 11.9 = about 7.2
+
+</details>
+
+**6.** Use basic COCOMO for an organic project of 120 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 2.4 × 120 to the power 1.05 = **365.9 person-months**
+- Time = 2.5 × 365.9 to the power 0.38 = **23.6 months**
+- People = 365.9 ÷ 23.6 = about 15.5
+
+</details>
+
+**7.** Use basic COCOMO for a semi-detached project of 200 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 3.0 × 200 to the power 1.12 = **1,133.1 person-months**
+- Time = 2.5 × 1,133.1 to the power 0.35 = **29.3 months**
+- People = 1,133.1 ÷ 29.3 = about 38.7
+
+</details>
+
+**8.** Use basic COCOMO for a semi-detached project of 120 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 3.0 × 120 to the power 1.12 = **639.4 person-months**
+- Time = 2.5 × 639.4 to the power 0.35 = **24 months**
+- People = 639.4 ÷ 24 = about 26.7
+
+</details>
+
+**9.** Use basic COCOMO for an organic project of 40 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 2.4 × 40 to the power 1.05 = **115.4 person-months**
+- Time = 2.5 × 115.4 to the power 0.38 = **15.2 months**
+- People = 115.4 ÷ 15.2 = about 7.6
+
+</details>
+
+**10.** Use basic COCOMO for an organic project of 400 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 2.4 × 400 to the power 1.05 = **1,295.3 person-months**
+- Time = 2.5 × 1,295.3 to the power 0.38 = **38.1 months**
+- People = 1,295.3 ÷ 38.1 = about 34
+
+</details>
+
+**11.** Use basic COCOMO for an embedded project of 80 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 3.6 × 80 to the power 1.2 = **691.8 person-months**
+- Time = 2.5 × 691.8 to the power 0.32 = **20.3 months**
+- People = 691.8 ÷ 20.3 = about 34.1
+
+</details>
+
+**12.** Use basic COCOMO for an organic project of 50 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 2.4 × 50 to the power 1.05 = **145.9 person-months**
+- Time = 2.5 × 145.9 to the power 0.38 = **16.6 months**
+- People = 145.9 ÷ 16.6 = about 8.8
+
+</details>
+
+**13.** Use basic COCOMO for an organic project of 5 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 2.4 × 5 to the power 1.05 = **13 person-months**
+- Time = 2.5 × 13 to the power 0.38 = **6.6 months**
+- People = 13 ÷ 6.6 = about 2
+
+</details>
+
+**14.** Use basic COCOMO for a semi-detached project of 150 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 3.0 × 150 to the power 1.12 = **821 person-months**
+- Time = 2.5 × 821 to the power 0.35 = **26.2 months**
+- People = 821 ÷ 26.2 = about 31.4
+
+</details>
+
+**15.** Use basic COCOMO for an embedded project of 40 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 3.6 × 40 to the power 1.2 = **301.1 person-months**
+- Time = 2.5 × 301.1 to the power 0.32 = **15.5 months**
+- People = 301.1 ÷ 15.5 = about 19.4
+
+</details>
+
+**16.** Use basic COCOMO for an organic project of 10 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 2.4 × 10 to the power 1.05 = **26.9 person-months**
+- Time = 2.5 × 26.9 to the power 0.38 = **8.7 months**
+- People = 26.9 ÷ 8.7 = about 3.1
+
+</details>
+
+**17.** Use basic COCOMO for an embedded project of 200 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 3.6 × 200 to the power 1.2 = **2,077.5 person-months**
+- Time = 2.5 × 2,077.5 to the power 0.32 = **28.8 months**
+- People = 2,077.5 ÷ 28.8 = about 72.1
+
+</details>
+
+**18.** Use basic COCOMO for an organic project of 80 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 2.4 × 80 to the power 1.05 = **239 person-months**
+- Time = 2.5 × 239 to the power 0.38 = **20 months**
+- People = 239 ÷ 20 = about 11.9
+
+</details>
+
+**19.** Use basic COCOMO for an embedded project of 150 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 3.6 × 150 to the power 1.2 = **1,471 person-months**
+- Time = 2.5 × 1,471 to the power 0.32 = **25.8 months**
+- People = 1,471 ÷ 25.8 = about 57
+
+</details>
+
+**20.** Use basic COCOMO for a semi-detached project of 40 KLOC.
+
+<details><summary>Show the working</summary>
+
+- Effort = 3.0 × 40 to the power 1.12 = **186.8 person-months**
+- Time = 2.5 × 186.8 to the power 0.35 = **15.6 months**
+- People = 186.8 ÷ 15.6 = about 12
+
+</details>
+
+### 20 examples: Critical path
+
+Forward: take the largest finish before you. Backward: take the smallest start after you. Slack 0 means critical.
+
+**1.** Tasks and days: A 5; B 1; C 5 (after B); D 1 (after B); E 6 (after B); F 3 (after E); G 9 (after E). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 5, B 1, C 6, D 2, E 7, F 10, G 16
+- Latest finish: A 16, B 1, C 16, D 16, E 7, F 16, G 16
+- Slack: A 11, B 0, C 10, D 14, E 0, F 6, G 0
+- **B → E → G, 16 days**
+
+</details>
+
+**2.** Tasks and days: A 8; B 5 (after A); C 8 (after A and B); D 4 (after A and B); E 7 (after A and D); F 5 (after B and C). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 8, B 13, C 21, D 17, E 24, F 26
+- Latest finish: A 8, B 13, C 21, D 19, E 26, F 26
+- Slack: A 0, B 0, C 0, D 2, E 2, F 0
+- **A → B → C → F, 26 days**
+
+</details>
+
+**3.** Tasks and days: A 1; B 6 (after A); C 1 (after A); D 6 (after A); E 7 (after D); F 8 (after D); G 9 (after D). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 1, B 7, C 2, D 7, E 14, F 15, G 16
+- Latest finish: A 1, B 16, C 16, D 7, E 16, F 16, G 16
+- Slack: A 0, B 9, C 14, D 0, E 2, F 1, G 0
+- **A → D → G, 16 days**
+
+</details>
+
+**4.** Tasks and days: A 9; B 8 (after A); C 8 (after B); D 2 (after A); E 7 (after B and C); F 8 (after D); G 8 (after C and D). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 9, B 17, C 25, D 11, E 32, F 19, G 33
+- Latest finish: A 9, B 17, C 25, D 25, E 33, F 33, G 33
+- Slack: A 0, B 0, C 0, D 14, E 1, F 14, G 0
+- **A → B → C → G, 33 days**
+
+</details>
+
+**5.** Tasks and days: A 7; B 1 (after A); C 8 (after A and B); D 9 (after A); E 5 (after B); F 7 (after C). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 7, B 8, C 16, D 16, E 13, F 23
+- Latest finish: A 7, B 8, C 16, D 23, E 23, F 23
+- Slack: A 0, B 0, C 0, D 7, E 10, F 0
+- **A → B → C → F, 23 days**
+
+</details>
+
+**6.** Tasks and days: A 9; B 8 (after A); C 8 (after A and B); D 3 (after A and C); E 2 (after A); F 9 (after C and E). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 9, B 17, C 25, D 28, E 11, F 34
+- Latest finish: A 9, B 17, C 25, D 34, E 25, F 34
+- Slack: A 0, B 0, C 0, D 6, E 14, F 0
+- **A → B → C → F, 34 days**
+
+</details>
+
+**7.** Tasks and days: A 6; B 4; C 4 (after A); D 6 (after B and C); E 3 (after B and C); F 2 (after D). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 6, B 4, C 10, D 16, E 13, F 18
+- Latest finish: A 6, B 10, C 10, D 16, E 18, F 18
+- Slack: A 0, B 6, C 0, D 0, E 5, F 0
+- **A → C → D → F, 18 days**
+
+</details>
+
+**8.** Tasks and days: A 1; B 5 (after A); C 5 (after B); D 4 (after A); E 3 (after D); F 1 (after D and E). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 1, B 6, C 11, D 5, E 8, F 9
+- Latest finish: A 1, B 6, C 11, D 7, E 10, F 11
+- Slack: A 0, B 0, C 0, D 2, E 2, F 2
+- **A → B → C, 11 days**
+
+</details>
+
+**9.** Tasks and days: A 6; B 7 (after A); C 7 (after A and B); D 5 (after C); E 3 (after A and C); F 3 (after C and D). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 6, B 13, C 20, D 25, E 23, F 28
+- Latest finish: A 6, B 13, C 20, D 25, E 28, F 28
+- Slack: A 0, B 0, C 0, D 0, E 5, F 0
+- **A → B → C → D → F, 28 days**
+
+</details>
+
+**10.** Tasks and days: A 2; B 2 (after A); C 2 (after B); D 3 (after B and C); E 2 (after D); F 9 (after E); G 1 (after C and D). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 2, B 4, C 6, D 9, E 11, F 20, G 10
+- Latest finish: A 2, B 4, C 6, D 9, E 11, F 20, G 20
+- Slack: A 0, B 0, C 0, D 0, E 0, F 0, G 10
+- **A → B → C → D → E → F, 20 days**
+
+</details>
+
+**11.** Tasks and days: A 7; B 7; C 4 (after A); D 9 (after C); E 7 (after B and C); F 3 (after D). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 7, B 7, C 11, D 20, E 18, F 23
+- Latest finish: A 7, B 16, C 11, D 20, E 23, F 23
+- Slack: A 0, B 9, C 0, D 0, E 5, F 0
+- **A → C → D → F, 23 days**
+
+</details>
+
+**12.** Tasks and days: A 2; B 3 (after A); C 7 (after B); D 7 (after B); E 8 (after B); F 3 (after E); G 7 (after E). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 2, B 5, C 12, D 12, E 13, F 16, G 20
+- Latest finish: A 2, B 5, C 20, D 20, E 13, F 20, G 20
+- Slack: A 0, B 0, C 8, D 8, E 0, F 4, G 0
+- **A → B → E → G, 20 days**
+
+</details>
+
+**13.** Tasks and days: A 1; B 4 (after A); C 9 (after A and B); D 2 (after A and B); E 2 (after C); F 4 (after D); G 2 (after D and E). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 1, B 5, C 14, D 7, E 16, F 11, G 18
+- Latest finish: A 1, B 5, C 14, D 14, E 16, F 18, G 18
+- Slack: A 0, B 0, C 0, D 7, E 0, F 7, G 0
+- **A → B → C → E → G, 18 days**
+
+</details>
+
+**14.** Tasks and days: A 1; B 7; C 2 (after A); D 8 (after A and C); E 7 (after C); F 8 (after D and E). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 1, B 7, C 3, D 11, E 10, F 19
+- Latest finish: A 1, B 19, C 3, D 11, E 11, F 19
+- Slack: A 0, B 12, C 0, D 0, E 1, F 0
+- **A → C → D → F, 19 days**
+
+</details>
+
+**15.** Tasks and days: A 5; B 6 (after A); C 3 (after A); D 7 (after A and B); E 7 (after B and D); F 9 (after D and E); G 2 (after D). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 5, B 11, C 8, D 18, E 25, F 34, G 20
+- Latest finish: A 5, B 11, C 34, D 18, E 25, F 34, G 34
+- Slack: A 0, B 0, C 26, D 0, E 0, F 0, G 14
+- **A → B → D → E → F, 34 days**
+
+</details>
+
+**16.** Tasks and days: A 8; B 9 (after A); C 1 (after A and B); D 5 (after B and C); E 4 (after D); F 8 (after D). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 8, B 17, C 18, D 23, E 27, F 31
+- Latest finish: A 8, B 17, C 18, D 23, E 31, F 31
+- Slack: A 0, B 0, C 0, D 0, E 4, F 0
+- **A → B → C → D → F, 31 days**
+
+</details>
+
+**17.** Tasks and days: A 1; B 6 (after A); C 9 (after A and B); D 4 (after A and C); E 9 (after A and B); F 8 (after D); G 3 (after C). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 1, B 7, C 16, D 20, E 16, F 28, G 19
+- Latest finish: A 1, B 7, C 16, D 20, E 28, F 28, G 28
+- Slack: A 0, B 0, C 0, D 0, E 12, F 0, G 9
+- **A → B → C → D → F, 28 days**
+
+</details>
+
+**18.** Tasks and days: A 8; B 8; C 2 (after B); D 1 (after A and C); E 7 (after C and D); F 8 (after C and D); G 1 (after F). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 8, B 8, C 10, D 11, E 18, F 19, G 20
+- Latest finish: A 10, B 8, C 10, D 11, E 20, F 19, G 20
+- Slack: A 2, B 0, C 0, D 0, E 2, F 0, G 0
+- **B → C → D → F → G, 20 days**
+
+</details>
+
+**19.** Tasks and days: A 6; B 2; C 9 (after A); D 5 (after B); E 1 (after A and C); F 3 (after E). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 6, B 2, C 15, D 7, E 16, F 19
+- Latest finish: A 6, B 14, C 15, D 19, E 16, F 19
+- Slack: A 0, B 12, C 0, D 12, E 0, F 0
+- **A → C → E → F, 19 days**
+
+</details>
+
+**20.** Tasks and days: A 5; B 1; C 4 (after A); D 3 (after B); E 4 (after C); F 4 (after D). Find the critical path and the project time.
+
+<details><summary>Show the working</summary>
+
+- Earliest finish: A 5, B 1, C 9, D 4, E 13, F 8
+- Latest finish: A 5, B 6, C 9, D 9, E 13, F 13
+- Slack: A 0, B 5, C 0, D 5, E 0, F 5
+- **A → C → E, 13 days**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

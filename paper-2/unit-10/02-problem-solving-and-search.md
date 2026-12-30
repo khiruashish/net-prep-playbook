@@ -172,6 +172,244 @@ Max chooses **3**. Two leaves were never looked at.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q97; [June 2019](../../previous-papers/2019.md?id=june-2019) Q91; [December 2019](../../previous-papers/2019.md?id=december-2019) Q60; [November 2020](../../previous-papers/2020.md?id=november-2020) Q63; [November 2021](../../previous-papers/2021.md?id=november-2021) Q53; [September 2022](../../previous-papers/2022.md?id=september-2022) Q70; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q39; [December 2023](../../previous-papers/2023.md?id=december-2023) Q65.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Minimax and alpha–beta
+
+Work upwards from the leaves. MAX takes the largest child and MIN the smallest.
+
+**1.** A game tree has 3 branches at each node, and the root is MIN. The leaves from left to right are 13, 1, 5, 1, 9, 3, 17, 0, 7. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MAX level: 13, 9, 17
+- MIN level: 9
+- **Value = 9**
+- Alpha–beta, left to right, skips 2 leaves: 0, 7
+
+</details>
+
+**2.** A game tree has 3 branches at each node, and the root is MIN. The leaves from left to right are 14, 5, 18, 12, 7, 15, 19, 17, 19. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MAX level: 18, 15, 19
+- MIN level: 15
+- **Value = 15**
+- Alpha–beta, left to right, skips 2 leaves: 17, 19
+
+</details>
+
+**3.** A game tree has 3 branches at each node, and the root is MAX. The leaves from left to right are 6, 2, 17, 1, 19, 11, 16, 2, 18. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MIN level: 2, 1, 2
+- MAX level: 2
+- **Value = 2**
+- Alpha–beta, left to right, skips 3 leaves: 19, 11, 18
+
+</details>
+
+**4.** A game tree has 3 branches at each node, and the root is MIN. The leaves from left to right are 9, 8, 11, 4, 20, 1, 15, 7, 3. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MAX level: 11, 20, 15
+- MIN level: 11
+- **Value = 11**
+- Alpha–beta, left to right, skips 3 leaves: 1, 7, 3
+
+</details>
+
+**5.** A game tree has 2 branches at each node, and the root is MIN. The leaves from left to right are 18, 18, 1, 10, 11, 12, 2, 2. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MIN level: 18, 1, 11, 2
+- MAX level: 18, 11
+- MIN level: 11
+- **Value = 11**
+- Alpha–beta, left to right, skips 2 leaves: 10, 2
+
+</details>
+
+**6.** A game tree has 2 branches at each node, and the root is MAX. The leaves from left to right are 15, 4, 12, 20, 20, 4, 6, 4. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MAX level: 15, 20, 20, 6
+- MIN level: 15, 6
+- MAX level: 15
+- **Value = 15**
+- Alpha–beta skips nothing here.
+
+</details>
+
+**7.** A game tree has 2 branches at each node, and the root is MIN. The leaves from left to right are 19, 7, 0, 15, 20, 17, 12, 5. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MIN level: 7, 0, 17, 5
+- MAX level: 7, 17
+- MIN level: 7
+- **Value = 7**
+- Alpha–beta, left to right, skips 3 leaves: 15, 12, 5
+
+</details>
+
+**8.** A game tree has 3 branches at each node, and the root is MAX. The leaves from left to right are 4, 0, 7, 3, 0, 15, 12, 18, 12. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MIN level: 0, 0, 12
+- MAX level: 12
+- **Value = 12**
+- Alpha–beta, left to right, skips 1 leaf: 15
+
+</details>
+
+**9.** A game tree has 3 branches at each node, and the root is MAX. The leaves from left to right are 6, 16, 14, 3, 11, 5, 5, 4, 9. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MIN level: 6, 3, 4
+- MAX level: 6
+- **Value = 6**
+- Alpha–beta, left to right, skips 4 leaves: 11, 5, 4, 9
+
+</details>
+
+**10.** A game tree has 2 branches at each node, and the root is MIN. The leaves from left to right are 15, 10, 16, 2, 19, 1, 3, 16. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MIN level: 10, 2, 1, 3
+- MAX level: 10, 3
+- MIN level: 3
+- **Value = 3**
+- Alpha–beta skips nothing here.
+
+</details>
+
+**11.** A game tree has 2 branches at each node, and the root is MIN. The leaves from left to right are 12, 16, 16, 16, 15, 6, 11, 3. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MIN level: 12, 16, 6, 3
+- MAX level: 16, 6
+- MIN level: 6
+- **Value = 6**
+- Alpha–beta skips nothing here.
+
+</details>
+
+**12.** A game tree has 3 branches at each node, and the root is MIN. The leaves from left to right are 10, 5, 3, 15, 6, 3, 3, 14, 17. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MAX level: 10, 15, 17
+- MIN level: 10
+- **Value = 10**
+- Alpha–beta, left to right, skips 3 leaves: 6, 3, 17
+
+</details>
+
+**13.** A game tree has 3 branches at each node, and the root is MAX. The leaves from left to right are 2, 14, 2, 9, 3, 19, 10, 7, 20. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MIN level: 2, 3, 7
+- MAX level: 7
+- **Value = 7**
+- Alpha–beta skips nothing here.
+
+</details>
+
+**14.** A game tree has 3 branches at each node, and the root is MIN. The leaves from left to right are 1, 2, 5, 3, 1, 6, 1, 15, 1. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MAX level: 5, 6, 15
+- MIN level: 5
+- **Value = 5**
+- Alpha–beta, left to right, skips 1 leaf: 1
+
+</details>
+
+**15.** A game tree has 2 branches at each node, and the root is MIN. The leaves from left to right are 0, 10, 12, 8, 0, 8, 19, 16. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MIN level: 0, 8, 0, 16
+- MAX level: 8, 16
+- MIN level: 8
+- **Value = 8**
+- Alpha–beta skips nothing here.
+
+</details>
+
+**16.** A game tree has 2 branches at each node, and the root is MIN. The leaves from left to right are 4, 14, 14, 1, 11, 17, 7, 16. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MIN level: 4, 1, 11, 7
+- MAX level: 4, 11
+- MIN level: 4
+- **Value = 4**
+- Alpha–beta, left to right, skips 2 leaves: 7, 16
+
+</details>
+
+**17.** A game tree has 2 branches at each node, and the root is MAX. The leaves from left to right are 2, 8, 19, 11, 14, 20, 12, 11. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MAX level: 8, 19, 20, 12
+- MIN level: 8, 12
+- MAX level: 12
+- **Value = 12**
+- Alpha–beta, left to right, skips 1 leaf: 11
+
+</details>
+
+**18.** A game tree has 2 branches at each node, and the root is MAX. The leaves from left to right are 16, 3, 4, 7, 4, 9, 2, 17. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MAX level: 16, 7, 9, 17
+- MIN level: 7, 9
+- MAX level: 9
+- **Value = 9**
+- Alpha–beta skips nothing here.
+
+</details>
+
+**19.** A game tree has 3 branches at each node, and the root is MAX. The leaves from left to right are 9, 3, 3, 18, 19, 4, 1, 2, 20. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MIN level: 3, 4, 1
+- MAX level: 4
+- **Value = 4**
+- Alpha–beta, left to right, skips 2 leaves: 2, 20
+
+</details>
+
+**20.** A game tree has 2 branches at each node, and the root is MIN. The leaves from left to right are 8, 18, 12, 7, 0, 5, 6, 5. Find the value of the root, and the leaves that alpha–beta skips.
+
+<details><summary>Show the working</summary>
+
+- MIN level: 8, 7, 0, 5
+- MAX level: 8, 5
+- MIN level: 5
+- **Value = 5**
+- Alpha–beta skips nothing here.
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

@@ -112,6 +112,294 @@ A **distributed operating system** makes many computers look like **one**, with 
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q40; [November 2017](../../previous-papers/november-2017-paper-2.md) Q36.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Lamport logical clocks
+
+Add 1 for each event. When a message comes, take the larger of the two clocks, then add 1.
+
+**1.** Lamport clocks of A, B and C start at 0. In order: C sends m1 to A; A receives m1; B sends m2 to A; B sends m3 to A; A receives m2; B sends m4 to C. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- C sends m1: 1
+- A receives m1: max(0, 1) + 1 = 2
+- B sends m2: 1
+- B sends m3: 2
+- A receives m2: max(2, 1) + 1 = 3
+- B sends m4: 3
+- **A = 3, B = 3, C = 1**
+
+</details>
+
+**2.** Lamport clocks of A, B and C start at 0. In order: A sends m1 to C; C receives m1; B does a local step; A sends m2 to B; B receives m2; B sends m3 to A. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- A sends m1: 1
+- C receives m1: max(0, 1) + 1 = 2
+- B local step: 1
+- A sends m2: 2
+- B receives m2: max(1, 2) + 1 = 3
+- B sends m3: 4
+- **A = 2, B = 4, C = 2**
+
+</details>
+
+**3.** Lamport clocks of A, B and C start at 0. In order: C sends m1 to A; B sends m2 to C; A receives m1; B sends m3 to A; C receives m2; B does a local step. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- C sends m1: 1
+- B sends m2: 1
+- A receives m1: max(0, 1) + 1 = 2
+- B sends m3: 2
+- C receives m2: max(1, 1) + 1 = 2
+- B local step: 3
+- **A = 2, B = 3, C = 2**
+
+</details>
+
+**4.** Lamport clocks of A, B and C start at 0. In order: B sends m1 to C; B sends m2 to A; B sends m3 to C; A receives m2; C receives m1; B sends m4 to C. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- B sends m1: 1
+- B sends m2: 2
+- B sends m3: 3
+- A receives m2: max(0, 2) + 1 = 3
+- C receives m1: max(0, 1) + 1 = 2
+- B sends m4: 4
+- **A = 3, B = 4, C = 2**
+
+</details>
+
+**5.** Lamport clocks of A, B and C start at 0. In order: C sends m1 to B; A sends m2 to C; C receives m2; A does a local step; B receives m1; A sends m3 to C. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- C sends m1: 1
+- A sends m2: 1
+- C receives m2: max(1, 1) + 1 = 2
+- A local step: 2
+- B receives m1: max(0, 1) + 1 = 2
+- A sends m3: 3
+- **A = 3, B = 2, C = 2**
+
+</details>
+
+**6.** Lamport clocks of A, B and C start at 0. In order: B sends m1 to C; B sends m2 to A; C receives m1; A receives m2; A sends m3 to C; A sends m4 to B. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- B sends m1: 1
+- B sends m2: 2
+- C receives m1: max(0, 1) + 1 = 2
+- A receives m2: max(0, 2) + 1 = 3
+- A sends m3: 4
+- A sends m4: 5
+- **A = 5, B = 2, C = 2**
+
+</details>
+
+**7.** Lamport clocks of A, B and C start at 0. In order: C sends m1 to B; A sends m2 to C; B receives m1; C receives m2; A sends m3 to C; C receives m3. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- C sends m1: 1
+- A sends m2: 1
+- B receives m1: max(0, 1) + 1 = 2
+- C receives m2: max(1, 1) + 1 = 2
+- A sends m3: 2
+- C receives m3: max(2, 2) + 1 = 3
+- **A = 2, B = 2, C = 3**
+
+</details>
+
+**8.** Lamport clocks of A, B and C start at 0. In order: A sends m1 to C; C receives m1; A sends m2 to C; A sends m3 to B; B receives m3; C receives m2. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- A sends m1: 1
+- C receives m1: max(0, 1) + 1 = 2
+- A sends m2: 2
+- A sends m3: 3
+- B receives m3: max(0, 3) + 1 = 4
+- C receives m2: max(2, 2) + 1 = 3
+- **A = 3, B = 4, C = 3**
+
+</details>
+
+**9.** Lamport clocks of A, B and C start at 0. In order: C sends m1 to B; B sends m2 to A; C does a local step; A receives m2; C sends m3 to B; B receives m1. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- C sends m1: 1
+- B sends m2: 1
+- C local step: 2
+- A receives m2: max(0, 1) + 1 = 2
+- C sends m3: 3
+- B receives m1: max(1, 1) + 1 = 2
+- **A = 2, B = 2, C = 3**
+
+</details>
+
+**10.** Lamport clocks of A, B and C start at 0. In order: B does a local step; B sends m1 to C; B sends m2 to C; C receives m1; C sends m3 to B; C receives m2. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- B local step: 1
+- B sends m1: 2
+- B sends m2: 3
+- C receives m1: max(0, 2) + 1 = 3
+- C sends m3: 4
+- C receives m2: max(4, 3) + 1 = 5
+- **A = 0, B = 3, C = 5**
+
+</details>
+
+**11.** Lamport clocks of A, B and C start at 0. In order: A sends m1 to B; B sends m2 to C; C sends m3 to B; C receives m2; B receives m1; A sends m4 to C. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- A sends m1: 1
+- B sends m2: 1
+- C sends m3: 1
+- C receives m2: max(1, 1) + 1 = 2
+- B receives m1: max(1, 1) + 1 = 2
+- A sends m4: 2
+- **A = 2, B = 2, C = 2**
+
+</details>
+
+**12.** Lamport clocks of A, B and C start at 0. In order: C sends m1 to B; B receives m1; B sends m2 to C; B sends m3 to A; C receives m2; C sends m4 to A. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- C sends m1: 1
+- B receives m1: max(0, 1) + 1 = 2
+- B sends m2: 3
+- B sends m3: 4
+- C receives m2: max(1, 3) + 1 = 4
+- C sends m4: 5
+- **A = 0, B = 4, C = 5**
+
+</details>
+
+**13.** Lamport clocks of A, B and C start at 0. In order: B does a local step; A sends m1 to B; B receives m1; B sends m2 to A; A sends m3 to C; C receives m3. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- B local step: 1
+- A sends m1: 1
+- B receives m1: max(1, 1) + 1 = 2
+- B sends m2: 3
+- A sends m3: 2
+- C receives m3: max(0, 2) + 1 = 3
+- **A = 2, B = 3, C = 3**
+
+</details>
+
+**14.** Lamport clocks of A, B and C start at 0. In order: B sends m1 to A; C does a local step; B does a local step; A receives m1; A sends m2 to C; C receives m2. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- B sends m1: 1
+- C local step: 1
+- B local step: 2
+- A receives m1: max(0, 1) + 1 = 2
+- A sends m2: 3
+- C receives m2: max(1, 3) + 1 = 4
+- **A = 3, B = 2, C = 4**
+
+</details>
+
+**15.** Lamport clocks of A, B and C start at 0. In order: B does a local step; C sends m1 to A; B sends m2 to A; A receives m1; B sends m3 to C; C receives m3. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- B local step: 1
+- C sends m1: 1
+- B sends m2: 2
+- A receives m1: max(0, 1) + 1 = 2
+- B sends m3: 3
+- C receives m3: max(1, 3) + 1 = 4
+- **A = 2, B = 3, C = 4**
+
+</details>
+
+**16.** Lamport clocks of A, B and C start at 0. In order: B sends m1 to C; C sends m2 to A; A receives m2; C sends m3 to B; C receives m1; C does a local step. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- B sends m1: 1
+- C sends m2: 1
+- A receives m2: max(0, 1) + 1 = 2
+- C sends m3: 2
+- C receives m1: max(2, 1) + 1 = 3
+- C local step: 4
+- **A = 2, B = 1, C = 4**
+
+</details>
+
+**17.** Lamport clocks of A, B and C start at 0. In order: A sends m1 to B; A does a local step; C sends m2 to B; B receives m1; A sends m3 to C; C receives m3. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- A sends m1: 1
+- A local step: 2
+- C sends m2: 1
+- B receives m1: max(0, 1) + 1 = 2
+- A sends m3: 3
+- C receives m3: max(1, 3) + 1 = 4
+- **A = 3, B = 2, C = 4**
+
+</details>
+
+**18.** Lamport clocks of A, B and C start at 0. In order: A sends m1 to C; B sends m2 to A; C receives m1; A receives m2; C sends m3 to A; A receives m3. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- A sends m1: 1
+- B sends m2: 1
+- C receives m1: max(0, 1) + 1 = 2
+- A receives m2: max(1, 1) + 1 = 2
+- C sends m3: 3
+- A receives m3: max(2, 3) + 1 = 4
+- **A = 4, B = 1, C = 3**
+
+</details>
+
+**19.** Lamport clocks of A, B and C start at 0. In order: B sends m1 to C; C receives m1; C sends m2 to B; B receives m2; A sends m3 to B; A does a local step. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- B sends m1: 1
+- C receives m1: max(0, 1) + 1 = 2
+- C sends m2: 3
+- B receives m2: max(1, 3) + 1 = 4
+- A sends m3: 1
+- A local step: 2
+- **A = 2, B = 4, C = 3**
+
+</details>
+
+**20.** Lamport clocks of A, B and C start at 0. In order: C sends m1 to A; B sends m2 to C; C receives m2; C does a local step; A receives m1; C sends m3 to B. Find the final clocks.
+
+<details><summary>Show the working</summary>
+
+- C sends m1: 1
+- B sends m2: 1
+- C receives m2: max(1, 1) + 1 = 2
+- C local step: 3
+- A receives m1: max(0, 1) + 1 = 2
+- C sends m3: 4
+- **A = 2, B = 1, C = 4**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

@@ -171,6 +171,190 @@ flowchart TD
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q42; [July 2018](../../previous-papers/july-2018-paper-2.md) Q14, Q15; [November 2020](../../previous-papers/2020.md?id=november-2020) Q68; [November 2021](../../previous-papers/2021.md?id=november-2021) Q18; [December 2024](../../previous-papers/2024.md?id=december-2024) Q87.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Quality numbers
+
+MTBF = MTTF + MTTR. Availability = MTTF ÷ MTBF.
+
+**1.** A program of 2 KLOC has 287 defects. What is its defect density?
+
+<details><summary>Show the working</summary>
+
+- 287 ÷ 2 = **143.5 defects for each KLOC**
+
+</details>
+
+**2.** A program of 20 KLOC has 32 defects. What is its defect density?
+
+<details><summary>Show the working</summary>
+
+- 32 ÷ 20 = **1.6 defects for each KLOC**
+
+</details>
+
+**3.** A program of 12 KLOC has 281 defects. What is its defect density?
+
+<details><summary>Show the working</summary>
+
+- 281 ÷ 12 = **23.42 defects for each KLOC**
+
+</details>
+
+**4.** The mean time to failure is 120 hours and the mean time to repair is 2 hours. Find the MTBF and the availability.
+
+<details><summary>Show the working</summary>
+
+- MTBF = 120 + 2 = **122 hours**
+- Availability = 120 ÷ 122 = **98.36%**
+
+</details>
+
+**5.** The mean time to failure is 190 hours and the mean time to repair is 20 hours. Find the MTBF and the availability.
+
+<details><summary>Show the working</summary>
+
+- MTBF = 190 + 20 = **210 hours**
+- Availability = 190 ÷ 210 = **90.48%**
+
+</details>
+
+**6.** A program of 12 KLOC has 43 defects. What is its defect density?
+
+<details><summary>Show the working</summary>
+
+- 43 ÷ 12 = **3.58 defects for each KLOC**
+
+</details>
+
+**7.** A program has 9 different operators, 10 different operands, 28 operators in all and 37 operands in all. Find Halstead’s vocabulary, length and volume.
+
+<details><summary>Show the working</summary>
+
+- Vocabulary n = 9 + 10 = **19**
+- Length N = 28 + 37 = **65**
+- Volume = N × log₂ n = 65 × 4.248 = **276.1 bits**
+
+</details>
+
+**8.** The mean time to failure is 500 hours and the mean time to repair is 5 hours. Find the MTBF and the availability.
+
+<details><summary>Show the working</summary>
+
+- MTBF = 500 + 5 = **505 hours**
+- Availability = 500 ÷ 505 = **99.01%**
+
+</details>
+
+**9.** The mean time to failure is 95 hours and the mean time to repair is 1 hours. Find the MTBF and the availability.
+
+<details><summary>Show the working</summary>
+
+- MTBF = 95 + 1 = **96 hours**
+- Availability = 95 ÷ 96 = **98.96%**
+
+</details>
+
+**10.** 31 errors were found before delivery and 15 defects after it. Find the defect removal efficiency.
+
+<details><summary>Show the working</summary>
+
+- E ÷ (E + D) = 31 ÷ 46
+- **0.674**, or 67.4%
+
+</details>
+
+**11.** A program of 12 KLOC has 254 defects. What is its defect density?
+
+<details><summary>Show the working</summary>
+
+- 254 ÷ 12 = **21.17 defects for each KLOC**
+
+</details>
+
+**12.** A program of 25 KLOC has 196 defects. What is its defect density?
+
+<details><summary>Show the working</summary>
+
+- 196 ÷ 25 = **7.84 defects for each KLOC**
+
+</details>
+
+**13.** The mean time to failure is 95 hours and the mean time to repair is 5 hours. Find the MTBF and the availability.
+
+<details><summary>Show the working</summary>
+
+- MTBF = 95 + 5 = **100 hours**
+- Availability = 95 ÷ 100 = **95%**
+
+</details>
+
+**14.** A program has 11 different operators, 7 different operands, 36 operators in all and 31 operands in all. Find Halstead’s vocabulary, length and volume.
+
+<details><summary>Show the working</summary>
+
+- Vocabulary n = 11 + 7 = **18**
+- Length N = 36 + 31 = **67**
+- Volume = N × log₂ n = 67 × 4.170 = **279.4 bits**
+
+</details>
+
+**15.** A program has 14 different operators, 13 different operands, 50 operators in all and 19 operands in all. Find Halstead’s vocabulary, length and volume.
+
+<details><summary>Show the working</summary>
+
+- Vocabulary n = 14 + 13 = **27**
+- Length N = 50 + 19 = **69**
+- Volume = N × log₂ n = 69 × 4.755 = **328.1 bits**
+
+</details>
+
+**16.** A program of 10 KLOC has 222 defects. What is its defect density?
+
+<details><summary>Show the working</summary>
+
+- 222 ÷ 10 = **22.2 defects for each KLOC**
+
+</details>
+
+**17.** The mean time to failure is 100 hours and the mean time to repair is 10 hours. Find the MTBF and the availability.
+
+<details><summary>Show the working</summary>
+
+- MTBF = 100 + 10 = **110 hours**
+- Availability = 100 ÷ 110 = **90.91%**
+
+</details>
+
+**18.** A program of 25 KLOC has 252 defects. What is its defect density?
+
+<details><summary>Show the working</summary>
+
+- 252 ÷ 25 = **10.08 defects for each KLOC**
+
+</details>
+
+**19.** A program has 15 different operators, 4 different operands, 28 operators in all and 47 operands in all. Find Halstead’s vocabulary, length and volume.
+
+<details><summary>Show the working</summary>
+
+- Vocabulary n = 15 + 4 = **19**
+- Length N = 28 + 47 = **75**
+- Volume = N × log₂ n = 75 × 4.248 = **318.6 bits**
+
+</details>
+
+**20.** 183 errors were found before delivery and 11 defects after it. Find the defect removal efficiency.
+
+<details><summary>Show the working</summary>
+
+- E ÷ (E + D) = 183 ÷ 194
+- **0.943**, or 94.3%
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

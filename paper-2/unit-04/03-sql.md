@@ -215,6 +215,234 @@ ps.setString(1, userInput);
 
 Also check the input, give the program only the permissions it needs, and do not show raw database errors.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Writing SQL queries
+
+All queries use these two tables, and each one was run to get its result.
+
+**Emp**
+
+| id | name | dept | pay | boss |
+|---|---|---|---|---|
+| 1 | Asha | IT | 50 | NULL |
+| 2 | Bala | HR | 30 | 1 |
+| 3 | Chitra | IT | 70 | 1 |
+| 4 | Dev | Sales | 40 | 3 |
+| 5 | Esha | HR | 45 | 3 |
+| 6 | Farid | NULL | 35 | 4 |
+
+**Dept**
+
+| dept | city |
+|---|---|
+| IT | Pune |
+| HR | Delhi |
+| Sales | Mumbai |
+| Legal | Delhi |
+
+**1.** Names of people in IT. Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT name FROM Emp WHERE dept = 'IT';`
+- WHERE keeps only the matching rows.
+- **Result:** Asha, Chitra
+
+</details>
+
+**2.** Names of people who earn between 35 and 50. Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT name FROM Emp WHERE pay BETWEEN 35 AND 50;`
+- BETWEEN includes both ends.
+- **Result:** Asha, Dev, Esha, Farid
+
+</details>
+
+**3.** All different departments in Emp. Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT DISTINCT dept FROM Emp WHERE dept IS NOT NULL;`
+- DISTINCT removes repeats.
+- **Result:** IT, HR, Sales
+
+</details>
+
+**4.** Names in order of pay, highest first. Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT name FROM Emp ORDER BY pay DESC;`
+- DESC means from high to low.
+- **Result:** Chitra, Asha, Esha, Dev, Farid, Bala
+
+</details>
+
+**5.** Names that start with a letter after C. Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT name FROM Emp WHERE name >= 'D';`
+- Text is compared in alphabetical order.
+- **Result:** Dev, Esha, Farid
+
+</details>
+
+**6.** Names that contain "sh". Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT name FROM Emp WHERE name LIKE '%sh%';`
+- % stands for any letters, or none.
+- **Result:** Asha, Esha
+
+</details>
+
+**7.** Who has no department? Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT name FROM Emp WHERE dept IS NULL;`
+- Use IS NULL. "= NULL" never matches.
+- **Result:** Farid
+
+</details>
+
+**8.** How many people are there, and how many have a department? Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT COUNT(*), COUNT(dept) FROM Emp;`
+- COUNT(&#42;) counts rows. COUNT(dept) leaves out NULL.
+- **Result:** (6, 5)
+
+</details>
+
+**9.** The highest, lowest and average pay. Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT MAX(pay), MIN(pay), AVG(pay) FROM Emp;`
+- These functions turn many rows into one.
+- **Result:** (70, 30, 45)
+
+</details>
+
+**10.** The number of people in each department. Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT dept, COUNT(*) FROM Emp WHERE dept IS NOT NULL GROUP BY dept ORDER BY dept;`
+- GROUP BY makes one row for each department.
+- **Result:** (HR, 2); (IT, 2); (Sales, 1)
+
+</details>
+
+**11.** Departments with more than one person. Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT dept FROM Emp WHERE dept IS NOT NULL GROUP BY dept HAVING COUNT(*) > 1 ORDER BY dept;`
+- WHERE filters rows. HAVING filters groups.
+- **Result:** HR, IT
+
+</details>
+
+**12.** Average pay in each department, only if it is above 40. Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT dept, AVG(pay) FROM Emp WHERE dept IS NOT NULL GROUP BY dept HAVING AVG(pay) > 40;`
+- The average of HR is 37.5 and of Sales is 40, so both drop out.
+- **Result:** (IT, 60)
+
+</details>
+
+**13.** Each person with the city of the department. Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT name, city FROM Emp JOIN Dept ON Emp.dept = Dept.dept ORDER BY name;`
+- Farid is missing, because an inner join needs a match.
+- **Result:** (Asha, Pune); (Bala, Delhi); (Chitra, Pune); (Dev, Mumbai); (Esha, Delhi)
+
+</details>
+
+**14.** Everybody with a city, even without a department. Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT name, city FROM Emp LEFT JOIN Dept ON Emp.dept = Dept.dept ORDER BY name;`
+- LEFT JOIN keeps every row of the left table. Farid gets NULL.
+- **Result:** (Asha, Pune); (Bala, Delhi); (Chitra, Pune); (Dev, Mumbai); (Esha, Delhi); (Farid, NULL)
+
+</details>
+
+**15.** Departments with nobody in them. Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT dept FROM Dept WHERE dept NOT IN (SELECT dept FROM Emp WHERE dept IS NOT NULL);`
+- Take NULL out of the inner list, or NOT IN gives no rows at all.
+- **Result:** Legal
+
+</details>
+
+**16.** Who earns more than the average? Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT name FROM Emp WHERE pay > (SELECT AVG(pay) FROM Emp);`
+- The inner query gives 45 first.
+- **Result:** Asha, Chitra
+
+</details>
+
+**17.** Who has the second highest pay? Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT name FROM Emp WHERE pay = (SELECT MAX(pay) FROM Emp WHERE pay < (SELECT MAX(pay) FROM Emp));`
+- Find the highest among those below the top.
+- **Result:** Asha
+
+</details>
+
+**18.** Each person with the name of the boss. Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT e.name, b.name FROM Emp e JOIN Emp b ON e.boss = b.id ORDER BY e.name;`
+- A self join uses the same table twice, with two short names.
+- **Result:** (Bala, Asha); (Chitra, Asha); (Dev, Chitra); (Esha, Chitra); (Farid, Dev)
+
+</details>
+
+**19.** Who earns the most in each department? Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT name FROM Emp e WHERE pay = (SELECT MAX(pay) FROM Emp x WHERE x.dept = e.dept) ORDER BY name;`
+- The inner query runs again for each row (correlated subquery).
+- **Result:** Chitra, Dev, Esha
+
+</details>
+
+**20.** Cities that have an employee. Write the SQL.
+
+<details><summary>Show the working</summary>
+
+- `SELECT DISTINCT city FROM Dept d WHERE EXISTS (SELECT * FROM Emp e WHERE e.dept = d.dept) ORDER BY city;`
+- EXISTS is true when the inner query finds at least one row.
+- **Result:** Delhi, Mumbai, Pune
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

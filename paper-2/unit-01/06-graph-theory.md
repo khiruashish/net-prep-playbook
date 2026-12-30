@@ -208,6 +208,400 @@ Euler's formula V − E + F = 2 works for connected planar graphs. From it come 
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q4; [November 2020](../../previous-papers/2020.md?id=november-2020) Q53; [November 2021](../../previous-papers/2021.md?id=november-2021) Q27; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q66; [December 2024](../../previous-papers/2024.md?id=december-2024) Q69; [June 2026](../../previous-papers/2026.md?id=june-2026) Q59.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 40 examples in 2 sets. They are original, not from past papers.
+
+### 20 examples: Is this degree list possible?
+
+Havel–Hakimi: remove the largest degree k, take 1 away from the next k numbers, sort, repeat.
+
+**1.** Can a simple graph have the degrees 5, 5, 4, 4, 3, 3?
+
+<details><summary>Show the working</summary>
+
+- The sum is 24, which is even, so go on (Havel–Hakimi).
+- Remove 5, take 1 from the next 5: 4, 3, 3, 2, 2
+- Remove 4, take 1 from the next 4: 2, 2, 1, 1
+- Remove 2, take 1 from the next 2: 1, 0, 1
+- Sort again: 1, 1, 0
+- Remove 1, take 1 from the next 1: 0, 0
+- **Yes**, we reached all zeros
+
+</details>
+
+**2.** Can a simple graph have the degrees 2, 0, 0, 0?
+
+<details><summary>Show the working</summary>
+
+- The sum is 2, which is even, so go on (Havel–Hakimi).
+- Remove 2, take 1 from the next 2: −1, −1, 0
+- **No**
+
+</details>
+
+**3.** Can a simple graph have the degrees 6, 5, 4, 2, 2, 2, 1?
+
+<details><summary>Show the working</summary>
+
+- The sum is 22, which is even, so go on (Havel–Hakimi).
+- Remove 6, take 1 from the next 6: 4, 3, 1, 1, 1, 0
+- Remove 4, take 1 from the next 4: 2, 0, 0, 0, 0
+- Remove 2, take 1 from the next 2: −1, −1, 0, 0
+- **No**
+
+</details>
+
+**4.** Can a simple graph have the degrees 6, 6, 6, 6, 6, 5, 1?
+
+<details><summary>Show the working</summary>
+
+- The sum is 36, which is even, so go on (Havel–Hakimi).
+- Remove 6, take 1 from the next 6: 5, 5, 5, 5, 4, 0
+- Remove 5, take 1 from the next 5: 4, 4, 4, 3, −1
+- **No**
+
+</details>
+
+**5.** Can a simple graph have the degrees 3, 1, 0, 0?
+
+<details><summary>Show the working</summary>
+
+- The sum is 4, which is even, so go on (Havel–Hakimi).
+- Remove 3, take 1 from the next 3: 0, −1, −1
+- **No**
+
+</details>
+
+**6.** Can a simple graph have the degrees 6, 4, 3, 3, 2, 1, 0?
+
+<details><summary>Show the working</summary>
+
+- The sum is 19, which is odd.
+- **No.** The sum of degrees is always 2 × edges.
+
+</details>
+
+**7.** Can a simple graph have the degrees 5, 4, 3, 3, 3, 0?
+
+<details><summary>Show the working</summary>
+
+- The sum is 18, which is even, so go on (Havel–Hakimi).
+- Remove 5, take 1 from the next 5: 3, 2, 2, 2, −1
+- **No**
+
+</details>
+
+**8.** Can a simple graph have the degrees 3, 3, 0, 0?
+
+<details><summary>Show the working</summary>
+
+- The sum is 6, which is even, so go on (Havel–Hakimi).
+- Remove 3, take 1 from the next 3: 2, −1, −1
+- **No**
+
+</details>
+
+**9.** Can a simple graph have the degrees 3, 3, 2, 2?
+
+<details><summary>Show the working</summary>
+
+- The sum is 10, which is even, so go on (Havel–Hakimi).
+- Remove 3, take 1 from the next 3: 2, 1, 1
+- Remove 2, take 1 from the next 2: 0, 0
+- **Yes**, we reached all zeros
+
+</details>
+
+**10.** Can a simple graph have the degrees 5, 5, 5, 4, 4, 3?
+
+<details><summary>Show the working</summary>
+
+- The sum is 26, which is even, so go on (Havel–Hakimi).
+- Remove 5, take 1 from the next 5: 4, 4, 3, 3, 2
+- Remove 4, take 1 from the next 4: 3, 2, 2, 1
+- Remove 3, take 1 from the next 3: 1, 1, 0
+- Remove 1, take 1 from the next 1: 0, 0
+- **Yes**, we reached all zeros
+
+</details>
+
+**11.** Can a simple graph have the degrees 6, 5, 5, 3, 3, 2, 0?
+
+<details><summary>Show the working</summary>
+
+- The sum is 24, which is even, so go on (Havel–Hakimi).
+- Remove 6, take 1 from the next 6: 4, 4, 2, 2, 1, −1
+- **No**
+
+</details>
+
+**12.** Can a simple graph have the degrees 4, 4, 3, 2, 0, 0?
+
+<details><summary>Show the working</summary>
+
+- The sum is 13, which is odd.
+- **No.** The sum of degrees is always 2 × edges.
+
+</details>
+
+**13.** Can a simple graph have the degrees 4, 3, 3, 2, 0, 0?
+
+<details><summary>Show the working</summary>
+
+- The sum is 12, which is even, so go on (Havel–Hakimi).
+- Remove 4, take 1 from the next 4: 2, 2, 1, −1, 0
+- **No**
+
+</details>
+
+**14.** Can a simple graph have the degrees 3, 1, 1, 1?
+
+<details><summary>Show the working</summary>
+
+- The sum is 6, which is even, so go on (Havel–Hakimi).
+- Remove 3, take 1 from the next 3: 0, 0, 0
+- **Yes**, we reached all zeros
+
+</details>
+
+**15.** Can a simple graph have the degrees 5, 4, 3, 1, 1, 0, 0?
+
+<details><summary>Show the working</summary>
+
+- The sum is 14, which is even, so go on (Havel–Hakimi).
+- Remove 5, take 1 from the next 5: 3, 2, 0, 0, −1, 0
+- **No**
+
+</details>
+
+**16.** Can a simple graph have the degrees 4, 3, 1, 1, 0?
+
+<details><summary>Show the working</summary>
+
+- The sum is 9, which is odd.
+- **No.** The sum of degrees is always 2 × edges.
+
+</details>
+
+**17.** Can a simple graph have the degrees 2, 2, 2, 0, 0?
+
+<details><summary>Show the working</summary>
+
+- The sum is 6, which is even, so go on (Havel–Hakimi).
+- Remove 2, take 1 from the next 2: 1, 1, 0, 0
+- Remove 1, take 1 from the next 1: 0, 0, 0
+- **Yes**, we reached all zeros
+
+</details>
+
+**18.** Can a simple graph have the degrees 4, 2, 1, 0, 0?
+
+<details><summary>Show the working</summary>
+
+- The sum is 7, which is odd.
+- **No.** The sum of degrees is always 2 × edges.
+
+</details>
+
+**19.** Can a simple graph have the degrees 6, 5, 4, 3, 2, 2, 0?
+
+<details><summary>Show the working</summary>
+
+- The sum is 22, which is even, so go on (Havel–Hakimi).
+- Remove 6, take 1 from the next 6: 4, 3, 2, 1, 1, −1
+- **No**
+
+</details>
+
+**20.** Can a simple graph have the degrees 5, 4, 3, 2, 0, 0?
+
+<details><summary>Show the working</summary>
+
+- The sum is 14, which is even, so go on (Havel–Hakimi).
+- Remove 5, take 1 from the next 5: 3, 2, 1, −1, −1
+- **No**
+
+</details>
+
+### 20 examples: Counting edges, regions and colours
+
+Most of these need one formula. The first step is to choose the right one.
+
+**1.** Does K₃ have an Euler circuit?
+
+<details><summary>Show the working</summary>
+
+- Every vertex has degree 2.
+- **Yes**, all degrees are even
+
+</details>
+
+**2.** How many edges does a forest with 11 vertices and 2 trees have?
+
+<details><summary>Show the working</summary>
+
+- Each tree has one edge less than its vertices.
+- 11 − 2 = **9**
+
+</details>
+
+**3.** A graph has 10 vertices, each of degree 3. How many edges does it have?
+
+<details><summary>Show the working</summary>
+
+- Sum of degrees = 10 × 3 = 30
+- Half of it: **15**
+
+</details>
+
+**4.** A graph has 16 vertices, each of degree 3. How many edges does it have?
+
+<details><summary>Show the working</summary>
+
+- Sum of degrees = 16 × 3 = 48
+- Half of it: **24**
+
+</details>
+
+**5.** How many edges are there in the complete graph K₃?
+
+<details><summary>Show the working</summary>
+
+- 3 × 2 ÷ 2 = **3**
+
+</details>
+
+**6.** What is the largest number of edges in a simple planar graph with 3 vertices?
+
+<details><summary>Show the working</summary>
+
+- 3V − 6 = 3 × 3 − 6 = **3**
+
+</details>
+
+**7.** How many edges and vertices does K₄,₅ have?
+
+<details><summary>Show the working</summary>
+
+- Each of the 4 joins each of the 5.
+- **20 edges, 9 vertices**
+
+</details>
+
+**8.** What is the largest number of edges in a simple planar graph with 6 vertices?
+
+<details><summary>Show the working</summary>
+
+- 3V − 6 = 3 × 6 − 6 = **12**
+
+</details>
+
+**9.** What is the largest number of edges in a simple planar graph with 10 vertices?
+
+<details><summary>Show the working</summary>
+
+- 3V − 6 = 3 × 10 − 6 = **24**
+
+</details>
+
+**10.** How many edges and vertices does K₈,₃ have?
+
+<details><summary>Show the working</summary>
+
+- Each of the 8 joins each of the 3.
+- **24 edges, 11 vertices**
+
+</details>
+
+**11.** How many edges and vertices does K₈,₁₂ have?
+
+<details><summary>Show the working</summary>
+
+- Each of the 8 joins each of the 12.
+- **96 edges, 20 vertices**
+
+</details>
+
+**12.** How many edges does a forest with 15 vertices and 4 trees have?
+
+<details><summary>Show the working</summary>
+
+- Each tree has one edge less than its vertices.
+- 15 − 4 = **11**
+
+</details>
+
+**13.** A graph has 18 vertices, each of degree 3. How many edges does it have?
+
+<details><summary>Show the working</summary>
+
+- Sum of degrees = 18 × 3 = 54
+- Half of it: **27**
+
+</details>
+
+**14.** Does K₄ have an Euler circuit?
+
+<details><summary>Show the working</summary>
+
+- Every vertex has degree 3.
+- **No**, the degrees are odd
+
+</details>
+
+**15.** How many edges are there in the complete graph K₆?
+
+<details><summary>Show the working</summary>
+
+- 6 × 5 ÷ 2 = **15**
+
+</details>
+
+**16.** A connected planar graph has 11 vertices and 18 edges. How many regions does it have?
+
+<details><summary>Show the working</summary>
+
+- Euler’s formula: V − E + R = 2
+- R = 2 − 11 + 18 = **9** (the outside counts too)
+
+</details>
+
+**17.** What is the largest number of edges in a simple planar graph with 5 vertices?
+
+<details><summary>Show the working</summary>
+
+- 3V − 6 = 3 × 5 − 6 = **9**
+
+</details>
+
+**18.** How many edges and vertices does K₃,₅ have?
+
+<details><summary>Show the working</summary>
+
+- Each of the 3 joins each of the 5.
+- **15 edges, 8 vertices**
+
+</details>
+
+**19.** A graph has 24 vertices, each of degree 3. How many edges does it have?
+
+<details><summary>Show the working</summary>
+
+- Sum of degrees = 24 × 3 = 72
+- Half of it: **36**
+
+</details>
+
+**20.** Does K₆ have an Euler circuit?
+
+<details><summary>Show the working</summary>
+
+- Every vertex has degree 5.
+- **No**, the degrees are odd
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

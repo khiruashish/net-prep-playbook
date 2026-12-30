@@ -168,6 +168,629 @@ An automorphism of (ℤ, +) must send the generator 1 to a generator: 1 or −1.
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q4, Q67; [June 2026](../../previous-papers/2026.md?id=june-2026) Q63.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 60 examples in 3 sets. They are original, not from past papers.
+
+### 20 examples: Orders and generators in Zₙ
+
+Keep adding the element until you get 0. The number of steps is its order.
+
+**1.** What is the order of 19 in Z₂₃ (addition mod 23)?
+
+<details><summary>Show the working</summary>
+
+- Order = n ÷ gcd(a, n) = 23 ÷ gcd(19, 23) = 23 ÷ 1
+- **23**
+
+</details>
+
+**2.** What is the order of 27 in Z₂₈ (addition mod 28)?
+
+<details><summary>Show the working</summary>
+
+- Order = n ÷ gcd(a, n) = 28 ÷ gcd(27, 28) = 28 ÷ 1
+- **28**
+
+</details>
+
+**3.** What is the order of 15 in Z₂₂ (addition mod 22)?
+
+<details><summary>Show the working</summary>
+
+- Order = n ÷ gcd(a, n) = 22 ÷ gcd(15, 22) = 22 ÷ 1
+- **22**
+
+</details>
+
+**4.** What is the order of 3 in Z₁₁ (addition mod 11)?
+
+<details><summary>Show the working</summary>
+
+- Order = n ÷ gcd(a, n) = 11 ÷ gcd(3, 11) = 11 ÷ 1
+- **11**
+- Check: 3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0
+
+</details>
+
+**5.** Which elements generate Z₂₁, and how many are there?
+
+<details><summary>Show the working</summary>
+
+- a is a generator when gcd(a, 21) = 1.
+- **1, 2, 4, 5, 8, 10, 11, 13, 16, 17, 19, 20**: 12 generators
+
+</details>
+
+**6.** Which elements generate Z₁₂, and how many are there?
+
+<details><summary>Show the working</summary>
+
+- a is a generator when gcd(a, 12) = 1.
+- **1, 5, 7, 11**: 4 generators
+
+</details>
+
+**7.** Which elements generate Z₂₃, and how many are there?
+
+<details><summary>Show the working</summary>
+
+- a is a generator when gcd(a, 23) = 1.
+- **1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22**: 22 generators
+
+</details>
+
+**8.** What is the order of 2 in Z₁₀ (addition mod 10)?
+
+<details><summary>Show the working</summary>
+
+- Order = n ÷ gcd(a, n) = 10 ÷ gcd(2, 10) = 10 ÷ 2
+- **5**
+- Check: 2, 4, 6, 8, 0
+
+</details>
+
+**9.** What is the order of 3 in Z₈ (addition mod 8)?
+
+<details><summary>Show the working</summary>
+
+- Order = n ÷ gcd(a, n) = 8 ÷ gcd(3, 8) = 8 ÷ 1
+- **8**
+- Check: 3, 6, 1, 4, 7, 2, 5, 0
+
+</details>
+
+**10.** What is the order of 6 in Z₁₀ (addition mod 10)?
+
+<details><summary>Show the working</summary>
+
+- Order = n ÷ gcd(a, n) = 10 ÷ gcd(6, 10) = 10 ÷ 2
+- **5**
+- Check: 6, 2, 8, 4, 0
+
+</details>
+
+**11.** Which elements generate Z₁₆, and how many are there?
+
+<details><summary>Show the working</summary>
+
+- a is a generator when gcd(a, 16) = 1.
+- **1, 3, 5, 7, 9, 11, 13, 15**: 8 generators
+
+</details>
+
+**12.** Which elements generate Z₉, and how many are there?
+
+<details><summary>Show the working</summary>
+
+- a is a generator when gcd(a, 9) = 1.
+- **1, 2, 4, 5, 7, 8**: 6 generators
+
+</details>
+
+**13.** What is the order of 2 in Z₁₄ (addition mod 14)?
+
+<details><summary>Show the working</summary>
+
+- Order = n ÷ gcd(a, n) = 14 ÷ gcd(2, 14) = 14 ÷ 2
+- **7**
+- Check: 2, 4, 6, 8, 10, 12, 0
+
+</details>
+
+**14.** Which elements generate Z₂₄, and how many are there?
+
+<details><summary>Show the working</summary>
+
+- a is a generator when gcd(a, 24) = 1.
+- **1, 5, 7, 11, 13, 17, 19, 23**: 8 generators
+
+</details>
+
+**15.** What is the order of 22 in Z₂₆ (addition mod 26)?
+
+<details><summary>Show the working</summary>
+
+- Order = n ÷ gcd(a, n) = 26 ÷ gcd(22, 26) = 26 ÷ 2
+- **13**
+
+</details>
+
+**16.** What is the order of 14 in Z₁₉ (addition mod 19)?
+
+<details><summary>Show the working</summary>
+
+- Order = n ÷ gcd(a, n) = 19 ÷ gcd(14, 19) = 19 ÷ 1
+- **19**
+
+</details>
+
+**17.** What is the order of 13 in Z₂₅ (addition mod 25)?
+
+<details><summary>Show the working</summary>
+
+- Order = n ÷ gcd(a, n) = 25 ÷ gcd(13, 25) = 25 ÷ 1
+- **25**
+
+</details>
+
+**18.** What is the order of 4 in Z₉ (addition mod 9)?
+
+<details><summary>Show the working</summary>
+
+- Order = n ÷ gcd(a, n) = 9 ÷ gcd(4, 9) = 9 ÷ 1
+- **9**
+- Check: 4, 8, 3, 7, 2, 6, 1, 5, 0
+
+</details>
+
+**19.** What is the order of 5 in Z₂₄ (addition mod 24)?
+
+<details><summary>Show the working</summary>
+
+- Order = n ÷ gcd(a, n) = 24 ÷ gcd(5, 24) = 24 ÷ 1
+- **24**
+
+</details>
+
+**20.** What is the order of 6 in Z₃₀ (addition mod 30)?
+
+<details><summary>Show the working</summary>
+
+- Order = n ÷ gcd(a, n) = 30 ÷ gcd(6, 30) = 30 ÷ 6
+- **5**
+- Check: 6, 12, 18, 24, 0
+
+</details>
+
+### 20 examples: Multiplication mod n: order and inverse
+
+The units are the numbers with no common factor with n.
+
+**1.** In the group of units mod 7 (multiplication), find the order and the inverse of 4.
+
+<details><summary>Show the working</summary>
+
+- Powers of 4: 4, 2, 1
+- It reaches 1 after 3 steps, so the **order is 3**
+- 4 × 2 = 8 = 1 mod 7, so the **inverse is 2**
+
+</details>
+
+**2.** In the group of units mod 12 (multiplication), find the order and the inverse of 5.
+
+<details><summary>Show the working</summary>
+
+- Powers of 5: 5, 1
+- It reaches 1 after 2 steps, so the **order is 2**
+- 5 × 5 = 25 = 1 mod 12, so the **inverse is 5**
+
+</details>
+
+**3.** In the group of units mod 11 (multiplication), find the order and the inverse of 10.
+
+<details><summary>Show the working</summary>
+
+- Powers of 10: 10, 1
+- It reaches 1 after 2 steps, so the **order is 2**
+- 10 × 10 = 100 = 1 mod 11, so the **inverse is 10**
+
+</details>
+
+**4.** In the group of units mod 14 (multiplication), find the order and the inverse of 3.
+
+<details><summary>Show the working</summary>
+
+- Powers of 3: 3, 9, 13, 11, 5, 1
+- It reaches 1 after 6 steps, so the **order is 6**
+- 3 × 5 = 15 = 1 mod 14, so the **inverse is 5**
+
+</details>
+
+**5.** In the group of units mod 16 (multiplication), find the order and the inverse of 3.
+
+<details><summary>Show the working</summary>
+
+- Powers of 3: 3, 9, 11, 1
+- It reaches 1 after 4 steps, so the **order is 4**
+- 3 × 11 = 33 = 1 mod 16, so the **inverse is 11**
+
+</details>
+
+**6.** In the group of units mod 10 (multiplication), find the order and the inverse of 3.
+
+<details><summary>Show the working</summary>
+
+- Powers of 3: 3, 9, 7, 1
+- It reaches 1 after 4 steps, so the **order is 4**
+- 3 × 7 = 21 = 1 mod 10, so the **inverse is 7**
+
+</details>
+
+**7.** In the group of units mod 13 (multiplication), find the order and the inverse of 2.
+
+<details><summary>Show the working</summary>
+
+- Powers of 2: 2, 4, 8, 3, 6, 12, 11, 9, 5, 10, 7, 1
+- It reaches 1 after 12 steps, so the **order is 12**
+- 2 × 7 = 14 = 1 mod 13, so the **inverse is 7**
+
+</details>
+
+**8.** In the group of units mod 16 (multiplication), find the order and the inverse of 11.
+
+<details><summary>Show the working</summary>
+
+- Powers of 11: 11, 9, 3, 1
+- It reaches 1 after 4 steps, so the **order is 4**
+- 11 × 3 = 33 = 1 mod 16, so the **inverse is 3**
+
+</details>
+
+**9.** In the group of units mod 14 (multiplication), find the order and the inverse of 5.
+
+<details><summary>Show the working</summary>
+
+- Powers of 5: 5, 11, 13, 9, 3, 1
+- It reaches 1 after 6 steps, so the **order is 6**
+- 5 × 3 = 15 = 1 mod 14, so the **inverse is 3**
+
+</details>
+
+**10.** In the group of units mod 15 (multiplication), find the order and the inverse of 7.
+
+<details><summary>Show the working</summary>
+
+- Powers of 7: 7, 4, 13, 1
+- It reaches 1 after 4 steps, so the **order is 4**
+- 7 × 13 = 91 = 1 mod 15, so the **inverse is 13**
+
+</details>
+
+**11.** In the group of units mod 9 (multiplication), find the order and the inverse of 4.
+
+<details><summary>Show the working</summary>
+
+- Powers of 4: 4, 7, 1
+- It reaches 1 after 3 steps, so the **order is 3**
+- 4 × 7 = 28 = 1 mod 9, so the **inverse is 7**
+
+</details>
+
+**12.** In the group of units mod 7 (multiplication), find the order and the inverse of 5.
+
+<details><summary>Show the working</summary>
+
+- Powers of 5: 5, 4, 6, 2, 3, 1
+- It reaches 1 after 6 steps, so the **order is 6**
+- 5 × 3 = 15 = 1 mod 7, so the **inverse is 3**
+
+</details>
+
+**13.** In the group of units mod 12 (multiplication), find the order and the inverse of 7.
+
+<details><summary>Show the working</summary>
+
+- Powers of 7: 7, 1
+- It reaches 1 after 2 steps, so the **order is 2**
+- 7 × 7 = 49 = 1 mod 12, so the **inverse is 7**
+
+</details>
+
+**14.** In the group of units mod 11 (multiplication), find the order and the inverse of 6.
+
+<details><summary>Show the working</summary>
+
+- Powers of 6: 6, 3, 7, 9, 10, 5, 8, 4, 2, 1
+- It reaches 1 after 10 steps, so the **order is 10**
+- 6 × 2 = 12 = 1 mod 11, so the **inverse is 2**
+
+</details>
+
+**15.** In the group of units mod 16 (multiplication), find the order and the inverse of 9.
+
+<details><summary>Show the working</summary>
+
+- Powers of 9: 9, 1
+- It reaches 1 after 2 steps, so the **order is 2**
+- 9 × 9 = 81 = 1 mod 16, so the **inverse is 9**
+
+</details>
+
+**16.** In the group of units mod 15 (multiplication), find the order and the inverse of 11.
+
+<details><summary>Show the working</summary>
+
+- Powers of 11: 11, 1
+- It reaches 1 after 2 steps, so the **order is 2**
+- 11 × 11 = 121 = 1 mod 15, so the **inverse is 11**
+
+</details>
+
+**17.** In the group of units mod 5 (multiplication), find the order and the inverse of 4.
+
+<details><summary>Show the working</summary>
+
+- Powers of 4: 4, 1
+- It reaches 1 after 2 steps, so the **order is 2**
+- 4 × 4 = 16 = 1 mod 5, so the **inverse is 4**
+
+</details>
+
+**18.** In the group of units mod 12 (multiplication), find the order and the inverse of 11.
+
+<details><summary>Show the working</summary>
+
+- Powers of 11: 11, 1
+- It reaches 1 after 2 steps, so the **order is 2**
+- 11 × 11 = 121 = 1 mod 12, so the **inverse is 11**
+
+</details>
+
+**19.** In the group of units mod 14 (multiplication), find the order and the inverse of 13.
+
+<details><summary>Show the working</summary>
+
+- Powers of 13: 13, 1
+- It reaches 1 after 2 steps, so the **order is 2**
+- 13 × 13 = 169 = 1 mod 14, so the **inverse is 13**
+
+</details>
+
+**20.** In the group of units mod 9 (multiplication), find the order and the inverse of 2.
+
+<details><summary>Show the working</summary>
+
+- Powers of 2: 2, 4, 8, 7, 5, 1
+- It reaches 1 after 6 steps, so the **order is 6**
+- 2 × 5 = 10 = 1 mod 9, so the **inverse is 5**
+
+</details>
+
+### 20 examples: Permutations and cycles
+
+A cycle of length k is k − 1 swaps.
+
+**1.** A permutation sends 1, 2, 3, 4, 5, 6, 7 to 1, 4, 5, 2, 6, 3, 7. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(2 4)(3 5 6)**
+- Order = LCM of the lengths 2, 3 = **6**
+- Swaps needed = 3, so it is **odd**
+
+</details>
+
+**2.** A permutation sends 1, 2, 3, 4, 5, 6 to 2, 4, 6, 3, 5, 1. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(1 2 4 3 6)**
+- Order = LCM of the lengths 5 = **5**
+- Swaps needed = 4, so it is **even**
+
+</details>
+
+**3.** A permutation sends 1, 2, 3, 4, 5 to 4, 5, 2, 1, 3. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(1 4)(2 5 3)**
+- Order = LCM of the lengths 2, 3 = **6**
+- Swaps needed = 3, so it is **odd**
+
+</details>
+
+**4.** A permutation sends 1, 2, 3, 4, 5 to 4, 3, 5, 1, 2. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(1 4)(2 3 5)**
+- Order = LCM of the lengths 2, 3 = **6**
+- Swaps needed = 3, so it is **odd**
+
+</details>
+
+**5.** A permutation sends 1, 2, 3, 4 to 4, 2, 3, 1. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(1 4)**
+- Order = LCM of the lengths 2 = **2**
+- Swaps needed = 1, so it is **odd**
+
+</details>
+
+**6.** A permutation sends 1, 2, 3, 4, 5, 6, 7 to 4, 7, 6, 5, 3, 2, 1. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(1 4 5 3 6 2 7)**
+- Order = LCM of the lengths 7 = **7**
+- Swaps needed = 6, so it is **even**
+
+</details>
+
+**7.** A permutation sends 1, 2, 3, 4, 5 to 1, 2, 5, 3, 4. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(3 5 4)**
+- Order = LCM of the lengths 3 = **3**
+- Swaps needed = 2, so it is **even**
+
+</details>
+
+**8.** A permutation sends 1, 2, 3, 4, 5 to 4, 1, 5, 2, 3. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(1 4 2)(3 5)**
+- Order = LCM of the lengths 3, 2 = **6**
+- Swaps needed = 3, so it is **odd**
+
+</details>
+
+**9.** A permutation sends 1, 2, 3, 4, 5, 6, 7 to 3, 7, 2, 4, 1, 5, 6. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(1 3 2 7 6 5)**
+- Order = LCM of the lengths 6 = **6**
+- Swaps needed = 5, so it is **odd**
+
+</details>
+
+**10.** A permutation sends 1, 2, 3, 4, 5, 6, 7 to 6, 4, 2, 1, 3, 7, 5. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(1 6 7 5 3 2 4)**
+- Order = LCM of the lengths 7 = **7**
+- Swaps needed = 6, so it is **even**
+
+</details>
+
+**11.** A permutation sends 1, 2, 3, 4 to 4, 2, 1, 3. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(1 4 3)**
+- Order = LCM of the lengths 3 = **3**
+- Swaps needed = 2, so it is **even**
+
+</details>
+
+**12.** A permutation sends 1, 2, 3, 4, 5, 6, 7 to 4, 3, 1, 2, 5, 6, 7. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(1 4 2 3)**
+- Order = LCM of the lengths 4 = **4**
+- Swaps needed = 3, so it is **odd**
+
+</details>
+
+**13.** A permutation sends 1, 2, 3, 4, 5 to 5, 2, 1, 4, 3. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(1 5 3)**
+- Order = LCM of the lengths 3 = **3**
+- Swaps needed = 2, so it is **even**
+
+</details>
+
+**14.** A permutation sends 1, 2, 3, 4 to 2, 3, 4, 1. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(1 2 3 4)**
+- Order = LCM of the lengths 4 = **4**
+- Swaps needed = 3, so it is **odd**
+
+</details>
+
+**15.** A permutation sends 1, 2, 3, 4, 5, 6 to 1, 2, 3, 6, 4, 5. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(4 6 5)**
+- Order = LCM of the lengths 3 = **3**
+- Swaps needed = 2, so it is **even**
+
+</details>
+
+**16.** A permutation sends 1, 2, 3, 4, 5, 6, 7 to 3, 5, 2, 6, 7, 1, 4. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(1 3 2 5 7 4 6)**
+- Order = LCM of the lengths 7 = **7**
+- Swaps needed = 6, so it is **even**
+
+</details>
+
+**17.** A permutation sends 1, 2, 3, 4 to 3, 4, 2, 1. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(1 3 2 4)**
+- Order = LCM of the lengths 4 = **4**
+- Swaps needed = 3, so it is **odd**
+
+</details>
+
+**18.** A permutation sends 1, 2, 3, 4, 5, 6 to 5, 2, 1, 4, 6, 3. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(1 5 6 3)**
+- Order = LCM of the lengths 4 = **4**
+- Swaps needed = 3, so it is **odd**
+
+</details>
+
+**19.** A permutation sends 1, 2, 3, 4, 5 to 5, 3, 1, 2, 4. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(1 5 4 2 3)**
+- Order = LCM of the lengths 5 = **5**
+- Swaps needed = 4, so it is **even**
+
+</details>
+
+**20.** A permutation sends 1, 2, 3, 4 to 4, 3, 1, 2. Write its cycles, its order, and say if it is even or odd.
+
+<details><summary>Show the working</summary>
+
+- Start at 1 and follow the arrows until you return.
+- Cycles: **(1 4 2 3)**
+- Order = LCM of the lengths 4 = **4**
+- Swaps needed = 3, so it is **odd**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

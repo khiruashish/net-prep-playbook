@@ -324,6 +324,702 @@ Memory is a long row of numbered boxes. With k **address lines** you can name 2�
 
 **Asynchronous circuits** are used for handshakes between devices of different speeds, and for removing the bounce of a push button.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 60 examples in 3 sets. They are original, not from past papers.
+
+### 20 examples: Following a flip-flop
+
+Use the characteristic table: hold, reset, set, toggle. In JK, 11 toggles. In SR, 11 is not allowed.
+
+**1.** A D flip-flop starts at Q = 1. The inputs D at four clock pulses are 0, 0, 0, 0. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: D = 0, copies D, Q goes 1 → 0
+- Pulse 2: D = 0, copies D, Q goes 0 → 0
+- Pulse 3: D = 0, copies D, Q goes 0 → 0
+- Pulse 4: D = 0, copies D, Q goes 0 → 0
+- **Q ends at 0**
+
+</details>
+
+**2.** A JK flip-flop starts at Q = 0. The inputs JK at four clock pulses are 00, 10, 10, 01. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: JK = 00, holds, Q goes 0 → 0
+- Pulse 2: JK = 10, sets, Q goes 0 → 1
+- Pulse 3: JK = 10, sets, Q goes 1 → 1
+- Pulse 4: JK = 01, resets, Q goes 1 → 0
+- **Q ends at 0**
+
+</details>
+
+**3.** A JK flip-flop starts at Q = 0. The inputs JK at four clock pulses are 11, 10, 11, 01. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: JK = 11, toggles, Q goes 0 → 1
+- Pulse 2: JK = 10, sets, Q goes 1 → 1
+- Pulse 3: JK = 11, toggles, Q goes 1 → 0
+- Pulse 4: JK = 01, resets, Q goes 0 → 0
+- **Q ends at 0**
+
+</details>
+
+**4.** A T flip-flop starts at Q = 1. The inputs T at four clock pulses are 1, 1, 0, 1. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: T = 1, toggles, Q goes 1 → 0
+- Pulse 2: T = 1, toggles, Q goes 0 → 1
+- Pulse 3: T = 0, holds, Q goes 1 → 1
+- Pulse 4: T = 1, toggles, Q goes 1 → 0
+- **Q ends at 0**
+
+</details>
+
+**5.** A D flip-flop starts at Q = 1. The inputs D at four clock pulses are 0, 1, 1, 0. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: D = 0, copies D, Q goes 1 → 0
+- Pulse 2: D = 1, copies D, Q goes 0 → 1
+- Pulse 3: D = 1, copies D, Q goes 1 → 1
+- Pulse 4: D = 0, copies D, Q goes 1 → 0
+- **Q ends at 0**
+
+</details>
+
+**6.** A D flip-flop starts at Q = 0. The inputs D at four clock pulses are 0, 1, 1, 1. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: D = 0, copies D, Q goes 0 → 0
+- Pulse 2: D = 1, copies D, Q goes 0 → 1
+- Pulse 3: D = 1, copies D, Q goes 1 → 1
+- Pulse 4: D = 1, copies D, Q goes 1 → 1
+- **Q ends at 1**
+
+</details>
+
+**7.** A JK flip-flop starts at Q = 0. The inputs JK at four clock pulses are 01, 00, 11, 10. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: JK = 01, resets, Q goes 0 → 0
+- Pulse 2: JK = 00, holds, Q goes 0 → 0
+- Pulse 3: JK = 11, toggles, Q goes 0 → 1
+- Pulse 4: JK = 10, sets, Q goes 1 → 1
+- **Q ends at 1**
+
+</details>
+
+**8.** A T flip-flop starts at Q = 0. The inputs T at four clock pulses are 0, 0, 1, 1. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: T = 0, holds, Q goes 0 → 0
+- Pulse 2: T = 0, holds, Q goes 0 → 0
+- Pulse 3: T = 1, toggles, Q goes 0 → 1
+- Pulse 4: T = 1, toggles, Q goes 1 → 0
+- **Q ends at 0**
+
+</details>
+
+**9.** A D flip-flop starts at Q = 0. The inputs D at four clock pulses are 1, 1, 1, 0. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: D = 1, copies D, Q goes 0 → 1
+- Pulse 2: D = 1, copies D, Q goes 1 → 1
+- Pulse 3: D = 1, copies D, Q goes 1 → 1
+- Pulse 4: D = 0, copies D, Q goes 1 → 0
+- **Q ends at 0**
+
+</details>
+
+**10.** A D flip-flop starts at Q = 0. The inputs D at four clock pulses are 0, 1, 0, 0. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: D = 0, copies D, Q goes 0 → 0
+- Pulse 2: D = 1, copies D, Q goes 0 → 1
+- Pulse 3: D = 0, copies D, Q goes 1 → 0
+- Pulse 4: D = 0, copies D, Q goes 0 → 0
+- **Q ends at 0**
+
+</details>
+
+**11.** An SR flip-flop starts at Q = 1. The inputs SR at four clock pulses are 10, 10, 00, 00. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: SR = 10, sets, Q goes 1 → 1
+- Pulse 2: SR = 10, sets, Q goes 1 → 1
+- Pulse 3: SR = 00, holds, Q goes 1 → 1
+- Pulse 4: SR = 00, holds, Q goes 1 → 1
+- **Q ends at 1**
+
+</details>
+
+**12.** An SR flip-flop starts at Q = 1. The inputs SR at four clock pulses are 01, 10, 00, 10. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: SR = 01, resets, Q goes 1 → 0
+- Pulse 2: SR = 10, sets, Q goes 0 → 1
+- Pulse 3: SR = 00, holds, Q goes 1 → 1
+- Pulse 4: SR = 10, sets, Q goes 1 → 1
+- **Q ends at 1**
+
+</details>
+
+**13.** A T flip-flop starts at Q = 1. The inputs T at four clock pulses are 1, 0, 1, 1. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: T = 1, toggles, Q goes 1 → 0
+- Pulse 2: T = 0, holds, Q goes 0 → 0
+- Pulse 3: T = 1, toggles, Q goes 0 → 1
+- Pulse 4: T = 1, toggles, Q goes 1 → 0
+- **Q ends at 0**
+
+</details>
+
+**14.** An SR flip-flop starts at Q = 0. The inputs SR at four clock pulses are 00, 01, 10, 01. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: SR = 00, holds, Q goes 0 → 0
+- Pulse 2: SR = 01, resets, Q goes 0 → 0
+- Pulse 3: SR = 10, sets, Q goes 0 → 1
+- Pulse 4: SR = 01, resets, Q goes 1 → 0
+- **Q ends at 0**
+
+</details>
+
+**15.** An SR flip-flop starts at Q = 1. The inputs SR at four clock pulses are 00, 00, 01, 10. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: SR = 00, holds, Q goes 1 → 1
+- Pulse 2: SR = 00, holds, Q goes 1 → 1
+- Pulse 3: SR = 01, resets, Q goes 1 → 0
+- Pulse 4: SR = 10, sets, Q goes 0 → 1
+- **Q ends at 1**
+
+</details>
+
+**16.** A D flip-flop starts at Q = 0. The inputs D at four clock pulses are 1, 1, 0, 1. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: D = 1, copies D, Q goes 0 → 1
+- Pulse 2: D = 1, copies D, Q goes 1 → 1
+- Pulse 3: D = 0, copies D, Q goes 1 → 0
+- Pulse 4: D = 1, copies D, Q goes 0 → 1
+- **Q ends at 1**
+
+</details>
+
+**17.** A T flip-flop starts at Q = 0. The inputs T at four clock pulses are 1, 1, 1, 0. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: T = 1, toggles, Q goes 0 → 1
+- Pulse 2: T = 1, toggles, Q goes 1 → 0
+- Pulse 3: T = 1, toggles, Q goes 0 → 1
+- Pulse 4: T = 0, holds, Q goes 1 → 1
+- **Q ends at 1**
+
+</details>
+
+**18.** An SR flip-flop starts at Q = 0. The inputs SR at four clock pulses are 01, 01, 00, 10. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: SR = 01, resets, Q goes 0 → 0
+- Pulse 2: SR = 01, resets, Q goes 0 → 0
+- Pulse 3: SR = 00, holds, Q goes 0 → 0
+- Pulse 4: SR = 10, sets, Q goes 0 → 1
+- **Q ends at 1**
+
+</details>
+
+**19.** A D flip-flop starts at Q = 0. The inputs D at four clock pulses are 1, 0, 0, 1. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: D = 1, copies D, Q goes 0 → 1
+- Pulse 2: D = 0, copies D, Q goes 1 → 0
+- Pulse 3: D = 0, copies D, Q goes 0 → 0
+- Pulse 4: D = 1, copies D, Q goes 0 → 1
+- **Q ends at 1**
+
+</details>
+
+**20.** A JK flip-flop starts at Q = 0. The inputs JK at four clock pulses are 10, 00, 00, 01. Find Q after each pulse.
+
+<details><summary>Show the working</summary>
+
+- Pulse 1: JK = 10, sets, Q goes 0 → 1
+- Pulse 2: JK = 00, holds, Q goes 1 → 1
+- Pulse 3: JK = 00, holds, Q goes 1 → 1
+- Pulse 4: JK = 01, resets, Q goes 1 → 0
+- **Q ends at 0**
+
+</details>
+
+### 20 examples: Counters
+
+n flip-flops give 2ⁿ states. After the last state the counter goes back to 0.
+
+**1.** An 8-bit up counter shows 126. What does it show after 143 pulses?
+
+<details><summary>Show the working</summary>
+
+- It counts from 0 to 255 and starts again, so work mod 256.
+- (126 + 143) mod 256 = 269 mod 256
+- **13**
+
+</details>
+
+**2.** A 5-bit ripple counter gets a 16,000 kHz clock. What is the frequency at its last output?
+
+<details><summary>Show the working</summary>
+
+- Every flip-flop divides the frequency by 2.
+- 16,000 ÷ 2⁵ = 16,000 ÷ 32
+- **500 kHz**
+
+</details>
+
+**3.** A 6-bit up counter shows 59. What does it show after 355 pulses?
+
+<details><summary>Show the working</summary>
+
+- It counts from 0 to 63 and starts again, so work mod 64.
+- (59 + 355) mod 64 = 414 mod 64
+- **30**
+
+</details>
+
+**4.** A 3-bit ripple counter gets a 4,000 kHz clock. What is the frequency at its last output?
+
+<details><summary>Show the working</summary>
+
+- Every flip-flop divides the frequency by 2.
+- 4,000 ÷ 2³ = 4,000 ÷ 8
+- **500 kHz**
+
+</details>
+
+**5.** A 5-bit ripple counter gets a 4,000 kHz clock. What is the frequency at its last output?
+
+<details><summary>Show the working</summary>
+
+- Every flip-flop divides the frequency by 2.
+- 4,000 ÷ 2⁵ = 4,000 ÷ 32
+- **125 kHz**
+
+</details>
+
+**6.** An 8-bit up counter shows 76. What does it show after 87 pulses?
+
+<details><summary>Show the working</summary>
+
+- It counts from 0 to 255 and starts again, so work mod 256.
+- (76 + 87) mod 256 = 163 mod 256
+- **163**
+
+</details>
+
+**7.** An 8-bit up counter shows 84. What does it show after 10 pulses?
+
+<details><summary>Show the working</summary>
+
+- It counts from 0 to 255 and starts again, so work mod 256.
+- (84 + 10) mod 256 = 94 mod 256
+- **94**
+
+</details>
+
+**8.** How many flip-flops does a mod-169 binary counter need, and how many states are left unused?
+
+<details><summary>Show the working</summary>
+
+- We need 2ⁿ ≥ 169.
+- 2⁷ = 128 is too small. 2⁸ = 256 is enough.
+- **8 flip-flops**, and 256 − 169 = **87 unused states**
+
+</details>
+
+**9.** A 5-bit up counter shows 5. What does it show after 145 pulses?
+
+<details><summary>Show the working</summary>
+
+- It counts from 0 to 31 and starts again, so work mod 32.
+- (5 + 145) mod 32 = 150 mod 32
+- **22**
+
+</details>
+
+**10.** A 6-bit ripple counter gets a 12,000 kHz clock. What is the frequency at its last output?
+
+<details><summary>Show the working</summary>
+
+- Every flip-flop divides the frequency by 2.
+- 12,000 ÷ 2⁶ = 12,000 ÷ 64
+- **187.5 kHz**
+
+</details>
+
+**11.** A 3-bit up counter shows 1. What does it show after 301 pulses?
+
+<details><summary>Show the working</summary>
+
+- It counts from 0 to 7 and starts again, so work mod 8.
+- (1 + 301) mod 8 = 302 mod 8
+- **6**
+
+</details>
+
+**12.** An 8-bit up counter shows 92. What does it show after 53 pulses?
+
+<details><summary>Show the working</summary>
+
+- It counts from 0 to 255 and starts again, so work mod 256.
+- (92 + 53) mod 256 = 145 mod 256
+- **145**
+
+</details>
+
+**13.** A 7-bit ripple counter gets a 16,000 kHz clock. What is the frequency at its last output?
+
+<details><summary>Show the working</summary>
+
+- Every flip-flop divides the frequency by 2.
+- 16,000 ÷ 2⁷ = 16,000 ÷ 128
+- **125 kHz**
+
+</details>
+
+**14.** A 5-bit ripple counter gets a 12,000 kHz clock. What is the frequency at its last output?
+
+<details><summary>Show the working</summary>
+
+- Every flip-flop divides the frequency by 2.
+- 12,000 ÷ 2⁵ = 12,000 ÷ 32
+- **375 kHz**
+
+</details>
+
+**15.** How many flip-flops does a mod-68 binary counter need, and how many states are left unused?
+
+<details><summary>Show the working</summary>
+
+- We need 2ⁿ ≥ 68.
+- 2⁶ = 64 is too small. 2⁷ = 128 is enough.
+- **7 flip-flops**, and 128 − 68 = **60 unused states**
+
+</details>
+
+**16.** How many flip-flops does a mod-34 binary counter need, and how many states are left unused?
+
+<details><summary>Show the working</summary>
+
+- We need 2ⁿ ≥ 34.
+- 2⁵ = 32 is too small. 2⁶ = 64 is enough.
+- **6 flip-flops**, and 64 − 34 = **30 unused states**
+
+</details>
+
+**17.** A 3-bit ripple counter gets a 1,000 kHz clock. What is the frequency at its last output?
+
+<details><summary>Show the working</summary>
+
+- Every flip-flop divides the frequency by 2.
+- 1,000 ÷ 2³ = 1,000 ÷ 8
+- **125 kHz**
+
+</details>
+
+**18.** A 6-bit up counter shows 11. What does it show after 222 pulses?
+
+<details><summary>Show the working</summary>
+
+- It counts from 0 to 63 and starts again, so work mod 64.
+- (11 + 222) mod 64 = 233 mod 64
+- **41**
+
+</details>
+
+**19.** A 4-bit up counter shows 12. What does it show after 238 pulses?
+
+<details><summary>Show the working</summary>
+
+- It counts from 0 to 15 and starts again, so work mod 16.
+- (12 + 238) mod 16 = 250 mod 16
+- **10**
+
+</details>
+
+**20.** A 6-bit ripple counter gets a 8,000 kHz clock. What is the frequency at its last output?
+
+<details><summary>Show the working</summary>
+
+- Every flip-flop divides the frequency by 2.
+- 8,000 ÷ 2⁶ = 8,000 ÷ 64
+- **125 kHz**
+
+</details>
+
+### 20 examples: Shift registers, ring and Johnson counters
+
+Write the four bits again after each pulse. Do not try it in your head.
+
+**1.** A 4-bit shift register holds 0001 and shifts left. The serial input bits are 0, 0, 0. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The new bit enters on the right.
+- Pulse 1: 0001 → 0010
+- Pulse 2: 0010 → 0100
+- Pulse 3: 0100 → 1000
+- **1000**
+
+</details>
+
+**2.** A 4-bit shift register holds 0100 and shifts left. The serial input bits are 0, 0, 0. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The new bit enters on the right.
+- Pulse 1: 0100 → 1000
+- Pulse 2: 1000 → 0000
+- Pulse 3: 0000 → 0000
+- **0000**
+
+</details>
+
+**3.** A 4-bit shift register holds 1101 and shifts right. The serial input bits are 0, 1, 0. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The new bit enters on the left.
+- Pulse 1: 1101 → 0110
+- Pulse 2: 0110 → 1011
+- Pulse 3: 1011 → 0101
+- **0101**
+
+</details>
+
+**4.** A 4-bit ring counter holds 0100 and shifts right. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The last bit goes back to the front.
+- Pulse 1: 0100 → 0010
+- Pulse 2: 0010 → 0001
+- Pulse 3: 0001 → 1000
+- **1000**
+
+</details>
+
+**5.** A 4-bit ring counter holds 1000 and shifts right. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The last bit goes back to the front.
+- Pulse 1: 1000 → 0100
+- Pulse 2: 0100 → 0010
+- Pulse 3: 0010 → 0001
+- **0001**
+
+</details>
+
+**6.** A 4-bit ring counter holds 0111 and shifts right. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The last bit goes back to the front.
+- Pulse 1: 0111 → 1011
+- Pulse 2: 1011 → 1101
+- Pulse 3: 1101 → 1110
+- **1110**
+
+</details>
+
+**7.** A 4-bit ring counter holds 1101 and shifts right. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The last bit goes back to the front.
+- Pulse 1: 1101 → 1110
+- Pulse 2: 1110 → 0111
+- Pulse 3: 0111 → 1011
+- **1011**
+
+</details>
+
+**8.** A 4-bit shift register holds 0101 and shifts left. The serial input bits are 1, 1, 0. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The new bit enters on the right.
+- Pulse 1: 0101 → 1011
+- Pulse 2: 1011 → 0111
+- Pulse 3: 0111 → 1110
+- **1110**
+
+</details>
+
+**9.** A 4-bit shift register holds 1010 and shifts left. The serial input bits are 1, 1, 1. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The new bit enters on the right.
+- Pulse 1: 1010 → 0101
+- Pulse 2: 0101 → 1011
+- Pulse 3: 1011 → 0111
+- **0111**
+
+</details>
+
+**10.** A 4-bit Johnson counter holds 1000 and shifts right. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The last bit is turned over, then goes to the front.
+- Pulse 1: 1000 → 1100
+- Pulse 2: 1100 → 1110
+- Pulse 3: 1110 → 1111
+- **1111**
+
+</details>
+
+**11.** A 4-bit Johnson counter holds 1010 and shifts right. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The last bit is turned over, then goes to the front.
+- Pulse 1: 1010 → 1101
+- Pulse 2: 1101 → 0110
+- Pulse 3: 0110 → 1011
+- **1011**
+
+</details>
+
+**12.** A 4-bit Johnson counter holds 0111 and shifts right. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The last bit is turned over, then goes to the front.
+- Pulse 1: 0111 → 0011
+- Pulse 2: 0011 → 0001
+- Pulse 3: 0001 → 0000
+- **0000**
+
+</details>
+
+**13.** A 4-bit Johnson counter holds 1110 and shifts right. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The last bit is turned over, then goes to the front.
+- Pulse 1: 1110 → 1111
+- Pulse 2: 1111 → 0111
+- Pulse 3: 0111 → 0011
+- **0011**
+
+</details>
+
+**14.** A 4-bit shift register holds 0011 and shifts left. The serial input bits are 0, 1, 0. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The new bit enters on the right.
+- Pulse 1: 0011 → 0110
+- Pulse 2: 0110 → 1101
+- Pulse 3: 1101 → 1010
+- **1010**
+
+</details>
+
+**15.** A 4-bit shift register holds 0101 and shifts right. The serial input bits are 1, 1, 1. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The new bit enters on the left.
+- Pulse 1: 0101 → 1010
+- Pulse 2: 1010 → 1101
+- Pulse 3: 1101 → 1110
+- **1110**
+
+</details>
+
+**16.** A 4-bit shift register holds 1110 and shifts left. The serial input bits are 0, 0, 1. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The new bit enters on the right.
+- Pulse 1: 1110 → 1100
+- Pulse 2: 1100 → 1000
+- Pulse 3: 1000 → 0001
+- **0001**
+
+</details>
+
+**17.** A 4-bit shift register holds 0111 and shifts right. The serial input bits are 0, 0, 0. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The new bit enters on the left.
+- Pulse 1: 0111 → 0011
+- Pulse 2: 0011 → 0001
+- Pulse 3: 0001 → 0000
+- **0000**
+
+</details>
+
+**18.** A 4-bit shift register holds 1000 and shifts right. The serial input bits are 1, 0, 0. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The new bit enters on the left.
+- Pulse 1: 1000 → 1100
+- Pulse 2: 1100 → 0110
+- Pulse 3: 0110 → 0011
+- **0011**
+
+</details>
+
+**19.** A 4-bit Johnson counter holds 1001 and shifts right. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The last bit is turned over, then goes to the front.
+- Pulse 1: 1001 → 0100
+- Pulse 2: 0100 → 1010
+- Pulse 3: 1010 → 1101
+- **1101**
+
+</details>
+
+**20.** A 4-bit shift register holds 1001 and shifts left. The serial input bits are 1, 0, 1. What does it hold after 3 pulses?
+
+<details><summary>Show the working</summary>
+
+- The new bit enters on the right.
+- Pulse 1: 1001 → 0011
+- Pulse 2: 0011 → 0110
+- Pulse 3: 0110 → 1101
+- **1101**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

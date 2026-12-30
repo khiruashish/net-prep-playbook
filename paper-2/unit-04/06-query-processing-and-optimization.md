@@ -143,6 +143,233 @@ flowchart TD
 
 **Worked example.** 108 blocks with 5 buffers. Pass 0: ⌈108/5⌉ = 22 runs. Then merge 4 at a time: 6, then 2, then 1. In total 4 passes, and 2 × 108 × 4 = **864** block transfers.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: B⁺ tree order and index size
+
+Always find first how many entries fit in one block.
+
+**1.** A disk block has 512 bytes. A key takes 8 bytes and a block pointer 8 bytes. What is the largest order (number of children) of a B⁺ tree internal node?
+
+<details><summary>Show the working</summary>
+
+- n pointers and n − 1 keys must fit.
+- 8n + 8(n − 1) ≤ 512
+- n ≤ 520 ÷ 16 = 32.5
+- **n = 32**
+
+</details>
+
+**2.** A disk block has 512 bytes. A key takes 6 bytes and a block pointer 8 bytes. What is the largest order (number of children) of a B⁺ tree internal node?
+
+<details><summary>Show the working</summary>
+
+- n pointers and n − 1 keys must fit.
+- 8n + 6(n − 1) ≤ 512
+- n ≤ 518 ÷ 14 = 37
+- **n = 37**
+
+</details>
+
+**3.** A sorted file has 625 blocks. Each index entry takes 15 bytes and a block has 2048 bytes. How many levels does a multilevel sparse index need, and how many block reads find a record?
+
+<details><summary>Show the working</summary>
+
+- Entries in a block = 136
+- Level 1: ⌈625 ÷ 136⌉ = 5 blocks
+- Level 2: ⌈5 ÷ 136⌉ = 1 block
+- **2 levels**, and 2 + 1 = **3 reads**
+
+</details>
+
+**4.** A sorted file has 5,000 blocks. Each index entry takes 16 bytes and a block has 512 bytes. How many levels does a multilevel sparse index need, and how many block reads find a record?
+
+<details><summary>Show the working</summary>
+
+- Entries in a block = 32
+- Level 1: ⌈5,000 ÷ 32⌉ = 157 blocks
+- Level 2: ⌈157 ÷ 32⌉ = 5 blocks
+- Level 3: ⌈5 ÷ 32⌉ = 1 block
+- **3 levels**, and 3 + 1 = **4 reads**
+
+</details>
+
+**5.** A disk block has 2048 bytes. A key takes 8 bytes and a block pointer 8 bytes. What is the largest order (number of children) of a B⁺ tree internal node?
+
+<details><summary>Show the working</summary>
+
+- n pointers and n − 1 keys must fit.
+- 8n + 8(n − 1) ≤ 2048
+- n ≤ 2056 ÷ 16 = 128.5
+- **n = 128**
+
+</details>
+
+**6.** A sorted file has 2,500 blocks. Each index entry takes 16 bytes and a block has 4096 bytes. How many levels does a multilevel sparse index need, and how many block reads find a record?
+
+<details><summary>Show the working</summary>
+
+- Entries in a block = 256
+- Level 1: ⌈2,500 ÷ 256⌉ = 10 blocks
+- Level 2: ⌈10 ÷ 256⌉ = 1 block
+- **2 levels**, and 2 + 1 = **3 reads**
+
+</details>
+
+**7.** A sorted file has 6,250 blocks. Each index entry takes 10 bytes and a block has 1024 bytes. How many levels does a multilevel sparse index need, and how many block reads find a record?
+
+<details><summary>Show the working</summary>
+
+- Entries in a block = 102
+- Level 1: ⌈6,250 ÷ 102⌉ = 62 blocks
+- Level 2: ⌈62 ÷ 102⌉ = 1 block
+- **2 levels**, and 2 + 1 = **3 reads**
+
+</details>
+
+**8.** A disk block has 1024 bytes. A key takes 10 bytes and a block pointer 8 bytes. What is the largest order (number of children) of a B⁺ tree internal node?
+
+<details><summary>Show the working</summary>
+
+- n pointers and n − 1 keys must fit.
+- 8n + 10(n − 1) ≤ 1024
+- n ≤ 1034 ÷ 18 = 57.44
+- **n = 57**
+
+</details>
+
+**9.** A sorted file has 2,500 blocks. Each index entry takes 20 bytes and a block has 2048 bytes. How many levels does a multilevel sparse index need, and how many block reads find a record?
+
+<details><summary>Show the working</summary>
+
+- Entries in a block = 102
+- Level 1: ⌈2,500 ÷ 102⌉ = 25 blocks
+- Level 2: ⌈25 ÷ 102⌉ = 1 block
+- **2 levels**, and 2 + 1 = **3 reads**
+
+</details>
+
+**10.** A disk block has 4096 bytes. A key takes 8 bytes and a block pointer 4 bytes. What is the largest order (number of children) of a B⁺ tree internal node?
+
+<details><summary>Show the working</summary>
+
+- n pointers and n − 1 keys must fit.
+- 4n + 8(n − 1) ≤ 4096
+- n ≤ 4104 ÷ 12 = 342
+- **n = 342**
+
+</details>
+
+**11.** A sorted file has 1,250 blocks. Each index entry takes 15 bytes and a block has 1024 bytes. How many levels does a multilevel sparse index need, and how many block reads find a record?
+
+<details><summary>Show the working</summary>
+
+- Entries in a block = 68
+- Level 1: ⌈1,250 ÷ 68⌉ = 19 blocks
+- Level 2: ⌈19 ÷ 68⌉ = 1 block
+- **2 levels**, and 2 + 1 = **3 reads**
+
+</details>
+
+**12.** A disk block has 1024 bytes. A key takes 9 bytes and a block pointer 4 bytes. What is the largest order (number of children) of a B⁺ tree internal node?
+
+<details><summary>Show the working</summary>
+
+- n pointers and n − 1 keys must fit.
+- 4n + 9(n − 1) ≤ 1024
+- n ≤ 1033 ÷ 13 = 79.46
+- **n = 79**
+
+</details>
+
+**13.** A file has 10,000 records of 100 bytes in blocks of 2048 bytes. Records are not split. How many blocks does it need, and how many block reads does a binary search need?
+
+<details><summary>Show the working</summary>
+
+- Records in a block = ⌊2048 ÷ 100⌋ = 20
+- Blocks = ⌈10,000 ÷ 20⌉ = **500**
+- ⌈log₂ 500⌉ = **9 reads**
+
+</details>
+
+**14.** A disk block has 4096 bytes. A key takes 9 bytes and a block pointer 6 bytes. What is the largest order (number of children) of a B⁺ tree internal node?
+
+<details><summary>Show the working</summary>
+
+- n pointers and n − 1 keys must fit.
+- 6n + 9(n − 1) ≤ 4096
+- n ≤ 4105 ÷ 15 = 273.67
+- **n = 273**
+
+</details>
+
+**15.** A file has 50,000 records of 200 bytes in blocks of 512 bytes. Records are not split. How many blocks does it need, and how many block reads does a binary search need?
+
+<details><summary>Show the working</summary>
+
+- Records in a block = ⌊512 ÷ 200⌋ = 2
+- Blocks = ⌈50,000 ÷ 2⌉ = **25,000**
+- ⌈log₂ 25,000⌉ = **15 reads**
+
+</details>
+
+**16.** A sorted file has 2,000 blocks. Each index entry takes 15 bytes and a block has 512 bytes. How many levels does a multilevel sparse index need, and how many block reads find a record?
+
+<details><summary>Show the working</summary>
+
+- Entries in a block = 34
+- Level 1: ⌈2,000 ÷ 34⌉ = 59 blocks
+- Level 2: ⌈59 ÷ 34⌉ = 2 blocks
+- Level 3: ⌈2 ÷ 34⌉ = 1 block
+- **3 levels**, and 3 + 1 = **4 reads**
+
+</details>
+
+**17.** A sorted file has 10,000 blocks. Each index entry takes 10 bytes and a block has 512 bytes. How many levels does a multilevel sparse index need, and how many block reads find a record?
+
+<details><summary>Show the working</summary>
+
+- Entries in a block = 51
+- Level 1: ⌈10,000 ÷ 51⌉ = 197 blocks
+- Level 2: ⌈197 ÷ 51⌉ = 4 blocks
+- Level 3: ⌈4 ÷ 51⌉ = 1 block
+- **3 levels**, and 3 + 1 = **4 reads**
+
+</details>
+
+**18.** A file has 50,000 records of 50 bytes in blocks of 2048 bytes. Records are not split. How many blocks does it need, and how many block reads does a binary search need?
+
+<details><summary>Show the working</summary>
+
+- Records in a block = ⌊2048 ÷ 50⌋ = 40
+- Blocks = ⌈50,000 ÷ 40⌉ = **1,250**
+- ⌈log₂ 1,250⌉ = **11 reads**
+
+</details>
+
+**19.** A file has 50,000 records of 128 bytes in blocks of 1024 bytes. Records are not split. How many blocks does it need, and how many block reads does a binary search need?
+
+<details><summary>Show the working</summary>
+
+- Records in a block = ⌊1024 ÷ 128⌋ = 8
+- Blocks = ⌈50,000 ÷ 8⌉ = **6,250**
+- ⌈log₂ 6,250⌉ = **13 reads**
+
+</details>
+
+**20.** A sorted file has 3,125 blocks. Each index entry takes 15 bytes and a block has 4096 bytes. How many levels does a multilevel sparse index need, and how many block reads find a record?
+
+<details><summary>Show the working</summary>
+
+- Entries in a block = 273
+- Level 1: ⌈3,125 ÷ 273⌉ = 12 blocks
+- Level 2: ⌈12 ÷ 273⌉ = 1 block
+- **2 levels**, and 2 + 1 = **3 reads**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

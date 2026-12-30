@@ -212,6 +212,391 @@ Every whole number above 1 is a product of primes in only one way.
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q27; [June 2025](../../previous-papers/2025.md?id=june-2025) Q87; [June 2026](../../previous-papers/2026.md?id=june-2026) Q53.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 40 examples in 2 sets. They are original, not from past papers.
+
+### 20 examples: Permutations and combinations
+
+First ask: does the order matter? Then ask: can things repeat?
+
+**1.** In how many ways can 9 same sweets be given to 4 children?
+
+<details><summary>Show the working</summary>
+
+- Stars and bars: C(9 + 4 − 1, 4 − 1) = C(12, 3)
+- **220**
+
+</details>
+
+**2.** In how many ways can the letters of INDIA be arranged?
+
+<details><summary>Show the working</summary>
+
+- 5 letters. Repeated: I 2 times
+- 5! ÷ (2!) = **60**
+
+</details>
+
+**3.** In how many ways can a team of 2 be chosen from 7 people?
+
+<details><summary>Show the working</summary>
+
+- Order does not matter, so use C(n, r).
+- 42 ÷ 2 = **21**
+
+</details>
+
+**4.** In how many ways can a team of 4 be chosen from 5 people?
+
+<details><summary>Show the working</summary>
+
+- Order does not matter, so use C(n, r).
+- 120 ÷ 24 = **5**
+
+</details>
+
+**5.** In how many ways can 2 people out of 5 stand in a row?
+
+<details><summary>Show the working</summary>
+
+- Order matters, so use P(n, r).
+- 5 × 4 = **20**
+
+</details>
+
+**6.** In how many ways can 3 boys and 2 girls be chosen from 6 boys and 6 girls?
+
+<details><summary>Show the working</summary>
+
+- C(6, 3) = 20 and C(6, 2) = 15
+- Both must happen, so multiply: **300**
+
+</details>
+
+**7.** In how many ways can 1 boy and 2 girls be chosen from 6 boys and 5 girls?
+
+<details><summary>Show the working</summary>
+
+- C(6, 1) = 6 and C(5, 2) = 10
+- Both must happen, so multiply: **60**
+
+</details>
+
+**8.** In how many ways can 3 boys and 1 girl be chosen from 5 boys and 3 girls?
+
+<details><summary>Show the working</summary>
+
+- C(5, 3) = 10 and C(3, 1) = 3
+- Both must happen, so multiply: **30**
+
+</details>
+
+**9.** In how many ways can 5 same sweets be given to 3 children so that each gets at least one?
+
+<details><summary>Show the working</summary>
+
+- Give one to each first. 2 are left.
+- C(5 − 1, 3 − 1) = C(4, 2) = **6**
+
+</details>
+
+**10.** In how many ways can 5 people sit at a round table?
+
+<details><summary>Show the working</summary>
+
+- Turning the table changes nothing, so fix one person.
+- (5 − 1)! = **24**
+
+</details>
+
+**11.** In how many ways can 1 boy and 2 girls be chosen from 6 boys and 6 girls?
+
+<details><summary>Show the working</summary>
+
+- C(6, 1) = 6 and C(6, 2) = 15
+- Both must happen, so multiply: **90**
+
+</details>
+
+**12.** In how many ways can 6 same sweets be given to 2 children?
+
+<details><summary>Show the working</summary>
+
+- Stars and bars: C(6 + 2 − 1, 2 − 1) = C(7, 1)
+- **7**
+
+</details>
+
+**13.** In how many ways can a team of 4 be chosen from 7 people?
+
+<details><summary>Show the working</summary>
+
+- Order does not matter, so use C(n, r).
+- 840 ÷ 24 = **35**
+
+</details>
+
+**14.** In how many ways can a team of 2 be chosen from 5 people?
+
+<details><summary>Show the working</summary>
+
+- Order does not matter, so use C(n, r).
+- 20 ÷ 2 = **10**
+
+</details>
+
+**15.** In how many ways can the letters of BANANA be arranged?
+
+<details><summary>Show the working</summary>
+
+- 6 letters. Repeated: A 3 times, N 2 times
+- 6! ÷ (3! × 2!) = **60**
+
+</details>
+
+**16.** In how many ways can the letters of COMMITTEE be arranged?
+
+<details><summary>Show the working</summary>
+
+- 9 letters. Repeated: M 2 times, T 2 times, E 2 times
+- 9! ÷ (2! × 2! × 2!) = **45,360**
+
+</details>
+
+**17.** In how many ways can 8 people sit at a round table?
+
+<details><summary>Show the working</summary>
+
+- Turning the table changes nothing, so fix one person.
+- (8 − 1)! = **5,040**
+
+</details>
+
+**18.** In how many ways can a team of 3 be chosen from 6 people?
+
+<details><summary>Show the working</summary>
+
+- Order does not matter, so use C(n, r).
+- 120 ÷ 6 = **20**
+
+</details>
+
+**19.** In how many ways can 10 same sweets be given to 4 children?
+
+<details><summary>Show the working</summary>
+
+- Stars and bars: C(10 + 4 − 1, 4 − 1) = C(13, 3)
+- **286**
+
+</details>
+
+**20.** In how many ways can 9 people sit at a round table?
+
+<details><summary>Show the working</summary>
+
+- Turning the table changes nothing, so fix one person.
+- (9 − 1)! = **40,320**
+
+</details>
+
+### 20 examples: Inclusion–exclusion and pigeonhole
+
+Take away what was counted twice. For pigeonhole, fill every box as much as allowed, then add one.
+
+**1.** How many numbers from 1 to 500 are divisible by neither 6 nor 2?
+
+<details><summary>Show the working</summary>
+
+- By 6: 83. By 2: 250. By both (LCM 6): 83.
+- 83 + 250 − 83 = 250
+- 500 − 250 = **250**
+
+</details>
+
+**2.** How many numbers from 1 to 500 are divisible by neither 2 nor 10?
+
+<details><summary>Show the working</summary>
+
+- By 2: 250. By 10: 50. By both (LCM 10): 50.
+- 250 + 50 − 50 = 250
+- 500 − 250 = **250**
+
+</details>
+
+**3.** How many numbers from 1 to 300 are divisible by neither 2 nor 6?
+
+<details><summary>Show the working</summary>
+
+- By 2: 150. By 6: 50. By both (LCM 6): 50.
+- 150 + 50 − 50 = 150
+- 300 − 150 = **150**
+
+</details>
+
+**4.** How many numbers from 1 to 200 are divisible by 5 or 9?
+
+<details><summary>Show the working</summary>
+
+- By 5: 40. By 9: 22. By both (LCM 45): 4.
+- 40 + 22 − 4 = 58
+- **58**
+
+</details>
+
+**5.** How many numbers from 1 to 1000 are divisible by 9 or 3?
+
+<details><summary>Show the working</summary>
+
+- By 9: 111. By 3: 333. By both (LCM 9): 111.
+- 111 + 333 − 111 = 333
+- **333**
+
+</details>
+
+**6.** How many people are needed to be sure that at least 4 share one of the 12 months?
+
+<details><summary>Show the working</summary>
+
+- Worst case: 3 in each of the 12 boxes, which is 36. One more forces a match.
+- 12 × 3 + 1 = **37**
+
+</details>
+
+**7.** How many numbers from 1 to 300 are divisible by neither 3 nor 5?
+
+<details><summary>Show the working</summary>
+
+- By 3: 100. By 5: 60. By both (LCM 15): 20.
+- 100 + 60 − 20 = 140
+- 300 − 140 = **160**
+
+</details>
+
+**8.** How many people are needed to be sure that at least 5 share one of the 26 first letters?
+
+<details><summary>Show the working</summary>
+
+- Worst case: 4 in each of the 26 boxes, which is 104. One more forces a match.
+- 26 × 4 + 1 = **105**
+
+</details>
+
+**9.** How many cards are needed to be sure that at least 4 share one of the 4 suits of cards?
+
+<details><summary>Show the working</summary>
+
+- Worst case: 3 in each of the 4 boxes, which is 12. One more forces a match.
+- 4 × 3 + 1 = **13**
+
+</details>
+
+**10.** How many people are needed to be sure that at least 5 share one of the 7 days of the week?
+
+<details><summary>Show the working</summary>
+
+- Worst case: 4 in each of the 7 boxes, which is 28. One more forces a match.
+- 7 × 4 + 1 = **29**
+
+</details>
+
+**11.** How many numbers from 1 to 100 are divisible by 5 or 10?
+
+<details><summary>Show the working</summary>
+
+- By 5: 20. By 10: 10. By both (LCM 10): 10.
+- 20 + 10 − 10 = 20
+- **20**
+
+</details>
+
+**12.** How many numbers from 1 to 200 are divisible by 9 or 5?
+
+<details><summary>Show the working</summary>
+
+- By 9: 22. By 5: 40. By both (LCM 45): 4.
+- 22 + 40 − 4 = 58
+- **58**
+
+</details>
+
+**13.** How many numbers from 1 to 500 are divisible by neither 3 nor 6?
+
+<details><summary>Show the working</summary>
+
+- By 3: 166. By 6: 83. By both (LCM 6): 83.
+- 166 + 83 − 83 = 166
+- 500 − 166 = **334**
+
+</details>
+
+**14.** How many cards are needed to be sure that at least 2 share one of the 4 suits of cards?
+
+<details><summary>Show the working</summary>
+
+- Worst case: 1 in each of the 4 boxes, which is 4. One more forces a match.
+- 4 × 1 + 1 = **5**
+
+</details>
+
+**15.** How many numbers from 1 to 200 are divisible by 4 or 2?
+
+<details><summary>Show the working</summary>
+
+- By 4: 50. By 2: 100. By both (LCM 4): 50.
+- 50 + 100 − 50 = 100
+- **100**
+
+</details>
+
+**16.** How many numbers from 1 to 100 are divisible by 2 or 6?
+
+<details><summary>Show the working</summary>
+
+- By 2: 50. By 6: 16. By both (LCM 6): 16.
+- 50 + 16 − 16 = 50
+- **50**
+
+</details>
+
+**17.** How many numbers from 1 to 200 are divisible by 7 or 4?
+
+<details><summary>Show the working</summary>
+
+- By 7: 28. By 4: 50. By both (LCM 28): 7.
+- 28 + 50 − 7 = 71
+- **71**
+
+</details>
+
+**18.** How many cards are needed to be sure that at least 3 share one of the 4 suits of cards?
+
+<details><summary>Show the working</summary>
+
+- Worst case: 2 in each of the 4 boxes, which is 8. One more forces a match.
+- 4 × 2 + 1 = **9**
+
+</details>
+
+**19.** How many numbers from 1 to 200 are divisible by 2 or 6?
+
+<details><summary>Show the working</summary>
+
+- By 2: 100. By 6: 33. By both (LCM 6): 33.
+- 100 + 33 − 33 = 100
+- **100**
+
+</details>
+
+**20.** How many people are needed to be sure that at least 3 share one of the 7 days of the week?
+
+<details><summary>Show the working</summary>
+
+- Worst case: 2 in each of the 7 boxes, which is 14. One more forces a match.
+- 7 × 2 + 1 = **15**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

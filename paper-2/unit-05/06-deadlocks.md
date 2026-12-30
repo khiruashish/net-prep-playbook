@@ -125,6 +125,461 @@ With one copy of each resource, draw a **wait-for graph** (only processes) and l
 - **Stop processes:** all of them, or one at a time until the loop breaks. Choose by priority, time already spent and resources held.
 - **Take resources:** choose a victim, return it to a safe earlier point (**rollback**), and do not choose the same victim for ever (**starvation**).
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 40 examples in 2 sets. They are original, not from past papers.
+
+### 20 examples: How many units avoid a deadlock?
+
+Imagine the worst case: everyone holds one unit less than needed.
+
+**1.** 3 processes each need at most 5 units of one resource. What is the smallest number of units that makes deadlock impossible?
+
+<details><summary>Show the working</summary>
+
+- Worst case: each holds 4 and waits for one more: 3 × 4 = 12
+- One extra unit lets somebody finish: **13**
+
+</details>
+
+**2.** There are 17 units of one resource, and each process needs at most 4. What is the largest number of processes that can never deadlock?
+
+<details><summary>Show the working</summary>
+
+- We need n × (4 − 1) + 1 ≤ 17
+- n ≤ 16 ÷ 3, so **n = 5**
+
+</details>
+
+**3.** 4 processes need at most 4, 5, 3, 2 units of one resource. There are 5 units. Can a deadlock happen?
+
+<details><summary>Show the working</summary>
+
+- Units that can be held while everyone still waits: 3 + 4 + 2 + 1 = 10
+- There are 5 units.
+- **Yes**, all units can be held while everyone waits
+
+</details>
+
+**4.** 3 processes need at most 3, 1, 2 units of one resource. There are 6 units. Can a deadlock happen?
+
+<details><summary>Show the working</summary>
+
+- Units that can be held while everyone still waits: 2 + 0 + 1 = 3
+- There are 6 units.
+- **No**, at least one unit is left, so somebody can finish
+
+</details>
+
+**5.** 3 processes each need at most 2 units of one resource. What is the smallest number of units that makes deadlock impossible?
+
+<details><summary>Show the working</summary>
+
+- Worst case: each holds 1 and waits for one more: 3 × 1 = 3
+- One extra unit lets somebody finish: **4**
+
+</details>
+
+**6.** There are 13 units of one resource, and each process needs at most 3. What is the largest number of processes that can never deadlock?
+
+<details><summary>Show the working</summary>
+
+- We need n × (3 − 1) + 1 ≤ 13
+- n ≤ 12 ÷ 2, so **n = 6**
+
+</details>
+
+**7.** There are 4 units of one resource, and each process needs at most 5. What is the largest number of processes that can never deadlock?
+
+<details><summary>Show the working</summary>
+
+- We need n × (5 − 1) + 1 ≤ 4
+- n ≤ 3 ÷ 4, so **n = 0**
+
+</details>
+
+**8.** 3 processes need at most 2, 3, 5 units of one resource. There are 5 units. Can a deadlock happen?
+
+<details><summary>Show the working</summary>
+
+- Units that can be held while everyone still waits: 1 + 2 + 4 = 7
+- There are 5 units.
+- **Yes**, all units can be held while everyone waits
+
+</details>
+
+**9.** 4 processes need at most 6, 2, 6, 6 units of one resource. There are 16 units. Can a deadlock happen?
+
+<details><summary>Show the working</summary>
+
+- Units that can be held while everyone still waits: 5 + 1 + 5 + 5 = 16
+- There are 16 units.
+- **Yes**, all units can be held while everyone waits
+
+</details>
+
+**10.** There are 5 units of one resource, and each process needs at most 4. What is the largest number of processes that can never deadlock?
+
+<details><summary>Show the working</summary>
+
+- We need n × (4 − 1) + 1 ≤ 5
+- n ≤ 4 ÷ 3, so **n = 1**
+
+</details>
+
+**11.** 8 processes each need at most 6 units of one resource. What is the smallest number of units that makes deadlock impossible?
+
+<details><summary>Show the working</summary>
+
+- Worst case: each holds 5 and waits for one more: 8 × 5 = 40
+- One extra unit lets somebody finish: **41**
+
+</details>
+
+**12.** 9 processes each need at most 4 units of one resource. What is the smallest number of units that makes deadlock impossible?
+
+<details><summary>Show the working</summary>
+
+- Worst case: each holds 3 and waits for one more: 9 × 3 = 27
+- One extra unit lets somebody finish: **28**
+
+</details>
+
+**13.** 2 processes each need at most 3 units of one resource. What is the smallest number of units that makes deadlock impossible?
+
+<details><summary>Show the working</summary>
+
+- Worst case: each holds 2 and waits for one more: 2 × 2 = 4
+- One extra unit lets somebody finish: **5**
+
+</details>
+
+**14.** 3 processes need at most 2, 5, 2 units of one resource. There are 8 units. Can a deadlock happen?
+
+<details><summary>Show the working</summary>
+
+- Units that can be held while everyone still waits: 1 + 4 + 1 = 6
+- There are 8 units.
+- **No**, at least one unit is left, so somebody can finish
+
+</details>
+
+**15.** 8 processes each need at most 2 units of one resource. What is the smallest number of units that makes deadlock impossible?
+
+<details><summary>Show the working</summary>
+
+- Worst case: each holds 1 and waits for one more: 8 × 1 = 8
+- One extra unit lets somebody finish: **9**
+
+</details>
+
+**16.** There are 19 units of one resource, and each process needs at most 3. What is the largest number of processes that can never deadlock?
+
+<details><summary>Show the working</summary>
+
+- We need n × (3 − 1) + 1 ≤ 19
+- n ≤ 18 ÷ 2, so **n = 9**
+
+</details>
+
+**17.** 3 processes need at most 5, 5, 1 units of one resource. There are 10 units. Can a deadlock happen?
+
+<details><summary>Show the working</summary>
+
+- Units that can be held while everyone still waits: 4 + 4 + 0 = 8
+- There are 10 units.
+- **No**, at least one unit is left, so somebody can finish
+
+</details>
+
+**18.** 4 processes need at most 3, 5, 1, 6 units of one resource. There are 12 units. Can a deadlock happen?
+
+<details><summary>Show the working</summary>
+
+- Units that can be held while everyone still waits: 2 + 4 + 0 + 5 = 11
+- There are 12 units.
+- **No**, at least one unit is left, so somebody can finish
+
+</details>
+
+**19.** 6 processes each need at most 5 units of one resource. What is the smallest number of units that makes deadlock impossible?
+
+<details><summary>Show the working</summary>
+
+- Worst case: each holds 4 and waits for one more: 6 × 4 = 24
+- One extra unit lets somebody finish: **25**
+
+</details>
+
+**20.** There are 11 units of one resource, and each process needs at most 2. What is the largest number of processes that can never deadlock?
+
+<details><summary>Show the working</summary>
+
+- We need n × (2 − 1) + 1 ≤ 11
+- n ≤ 10 ÷ 1, so **n = 10**
+
+</details>
+
+### 20 examples: Banker’s algorithm
+
+Find the need. Then finish any process whose need fits, and take its units back. We check P0 to P3 in turn. Another safe order may also be correct.
+
+**1.** Allocation: P0 = 3, 0, 1; P1 = 3, 3, 2; P2 = 2, 3, 2; P3 = 1, 0, 0. Maximum: P0 = 7, 5, 4; P1 = 3, 5, 2; P2 = 2, 7, 3; P3 = 2, 1, 0. Available = 3, 3, 3. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 4, 5, 3; P1 = 0, 2, 0; P2 = 0, 4, 1; P3 = 1, 1, 0
+- P1 can finish. Free is now 6, 6, 5
+- P2 can finish. Free is now 8, 9, 7
+- P3 can finish. Free is now 9, 9, 7
+- P0 can finish. Free is now 12, 9, 8
+- **Safe**, order P1 → P2 → P3 → P0
+
+</details>
+
+**2.** Allocation: P0 = 1, 0, 1; P1 = 2, 1, 0; P2 = 0, 3, 3; P3 = 2, 0, 1. Maximum: P0 = 4, 3, 4; P1 = 5, 1, 5; P2 = 2, 6, 4; P3 = 7, 0, 1. Available = 3, 3, 1. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 3, 3, 3; P1 = 3, 0, 5; P2 = 2, 3, 1; P3 = 5, 0, 0
+- P2 can finish. Free is now 3, 6, 4
+- P0 can finish. Free is now 4, 6, 5
+- P1 can finish. Free is now 6, 7, 5
+- P3 can finish. Free is now 8, 7, 6
+- **Safe**, order P2 → P0 → P1 → P3
+
+</details>
+
+**3.** Allocation: P0 = 0, 0, 3; P1 = 2, 2, 2; P2 = 2, 0, 1; P3 = 1, 3, 3. Maximum: P0 = 2, 0, 4; P1 = 2, 2, 6; P2 = 3, 1, 1; P3 = 3, 5, 8. Available = 2, 1, 0. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 2, 0, 1; P1 = 0, 0, 4; P2 = 1, 1, 0; P3 = 2, 2, 5
+- P2 can finish. Free is now 4, 1, 1
+- P0 can finish. Free is now 4, 1, 4
+- P1 can finish. Free is now 6, 3, 6
+- P3 can finish. Free is now 7, 6, 9
+- **Safe**, order P2 → P0 → P1 → P3
+
+</details>
+
+**4.** Allocation: P0 = 0, 0, 2; P1 = 0, 0, 1; P2 = 3, 1, 3; P3 = 3, 2, 1. Maximum: P0 = 1, 0, 2; P1 = 3, 2, 1; P2 = 4, 1, 7; P3 = 7, 4, 1. Available = 3, 2, 3. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 1, 0, 0; P1 = 3, 2, 0; P2 = 1, 0, 4; P3 = 4, 2, 0
+- P0 can finish. Free is now 3, 2, 5
+- P1 can finish. Free is now 3, 2, 6
+- P2 can finish. Free is now 6, 3, 9
+- P3 can finish. Free is now 9, 5, 10
+- **Safe**, order P0 → P1 → P2 → P3
+
+</details>
+
+**5.** Allocation: P0 = 1, 0, 0; P1 = 1, 2, 1; P2 = 0, 1, 1; P3 = 0, 1, 3. Maximum: P0 = 1, 1, 2; P1 = 3, 6, 3; P2 = 2, 2, 2; P3 = 1, 3, 3. Available = 3, 1, 3. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 0, 1, 2; P1 = 2, 4, 2; P2 = 2, 1, 1; P3 = 1, 2, 0
+- P0 can finish. Free is now 4, 1, 3
+- P2 can finish. Free is now 4, 2, 4
+- P3 can finish. Free is now 4, 3, 7
+- Now P1 cannot get what it needs.
+- **Not safe**
+
+</details>
+
+**6.** Allocation: P0 = 1, 1, 3; P1 = 2, 1, 3; P2 = 3, 1, 2; P3 = 3, 0, 3. Maximum: P0 = 2, 2, 3; P1 = 7, 4, 8; P2 = 4, 1, 4; P3 = 5, 3, 8. Available = 3, 1, 0. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 1, 1, 0; P1 = 5, 3, 5; P2 = 1, 0, 2; P3 = 2, 3, 5
+- P0 can finish. Free is now 4, 2, 3
+- P2 can finish. Free is now 7, 3, 5
+- P3 can finish. Free is now 10, 3, 8
+- P1 can finish. Free is now 12, 4, 11
+- **Safe**, order P0 → P2 → P3 → P1
+
+</details>
+
+**7.** Allocation: P0 = 3, 3, 2; P1 = 3, 2, 3; P2 = 1, 1, 0; P3 = 3, 3, 2. Maximum: P0 = 3, 7, 3; P1 = 3, 4, 4; P2 = 5, 6, 0; P3 = 3, 7, 2. Available = 3, 3, 1. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 0, 4, 1; P1 = 0, 2, 1; P2 = 4, 5, 0; P3 = 0, 4, 0
+- P1 can finish. Free is now 6, 5, 4
+- P2 can finish. Free is now 7, 6, 4
+- P3 can finish. Free is now 10, 9, 6
+- P0 can finish. Free is now 13, 12, 8
+- **Safe**, order P1 → P2 → P3 → P0
+
+</details>
+
+**8.** Allocation: P0 = 0, 1, 3; P1 = 2, 1, 0; P2 = 2, 1, 0; P3 = 0, 3, 0. Maximum: P0 = 2, 3, 3; P1 = 6, 1, 1; P2 = 3, 1, 1; P3 = 2, 6, 1. Available = 3, 3, 3. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 2, 2, 0; P1 = 4, 0, 1; P2 = 1, 0, 1; P3 = 2, 3, 1
+- P0 can finish. Free is now 3, 4, 6
+- P2 can finish. Free is now 5, 5, 6
+- P3 can finish. Free is now 5, 8, 6
+- P1 can finish. Free is now 7, 9, 6
+- **Safe**, order P0 → P2 → P3 → P1
+
+</details>
+
+**9.** Allocation: P0 = 0, 1, 2; P1 = 0, 2, 1; P2 = 3, 1, 1; P3 = 2, 1, 0. Maximum: P0 = 5, 4, 4; P1 = 2, 2, 1; P2 = 7, 6, 5; P3 = 3, 2, 5. Available = 3, 1, 1. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 5, 3, 2; P1 = 2, 0, 0; P2 = 4, 5, 4; P3 = 1, 1, 5
+- P1 can finish. Free is now 3, 3, 2
+- Now P0 and P2 and P3 cannot get what they need.
+- **Not safe**
+
+</details>
+
+**10.** Allocation: P0 = 2, 2, 3; P1 = 1, 3, 2; P2 = 3, 3, 1; P3 = 0, 1, 3. Maximum: P0 = 5, 4, 8; P1 = 1, 4, 4; P2 = 7, 6, 6; P3 = 1, 4, 8. Available = 1, 3, 2. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 3, 2, 5; P1 = 0, 1, 2; P2 = 4, 3, 5; P3 = 1, 3, 5
+- P1 can finish. Free is now 2, 6, 4
+- Now P0 and P2 and P3 cannot get what they need.
+- **Not safe**
+
+</details>
+
+**11.** Allocation: P0 = 0, 0, 3; P1 = 2, 0, 2; P2 = 2, 2, 0; P3 = 2, 2, 3. Maximum: P0 = 3, 2, 8; P1 = 2, 0, 3; P2 = 6, 6, 4; P3 = 2, 2, 3. Available = 3, 1, 0. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 3, 2, 5; P1 = 0, 0, 1; P2 = 4, 4, 4; P3 = 0, 0, 0
+- P3 can finish. Free is now 5, 3, 3
+- P1 can finish. Free is now 7, 3, 5
+- P0 can finish. Free is now 7, 3, 8
+- Now P2 cannot get what it needs.
+- **Not safe**
+
+</details>
+
+**12.** Allocation: P0 = 3, 0, 0; P1 = 2, 2, 3; P2 = 0, 1, 1; P3 = 3, 3, 0. Maximum: P0 = 4, 0, 1; P1 = 7, 2, 4; P2 = 2, 3, 5; P3 = 6, 4, 4. Available = 3, 0, 1. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 1, 0, 1; P1 = 5, 0, 1; P2 = 2, 2, 4; P3 = 3, 1, 4
+- P0 can finish. Free is now 6, 0, 1
+- P1 can finish. Free is now 8, 2, 4
+- P2 can finish. Free is now 8, 3, 5
+- P3 can finish. Free is now 11, 6, 5
+- **Safe**, order P0 → P1 → P2 → P3
+
+</details>
+
+**13.** Allocation: P0 = 0, 0, 1; P1 = 3, 0, 2; P2 = 3, 3, 3; P3 = 2, 2, 1. Maximum: P0 = 5, 5, 1; P1 = 5, 1, 4; P2 = 8, 5, 8; P3 = 6, 4, 1. Available = 3, 3, 2. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 5, 5, 0; P1 = 2, 1, 2; P2 = 5, 2, 5; P3 = 4, 2, 0
+- P1 can finish. Free is now 6, 3, 4
+- P3 can finish. Free is now 8, 5, 5
+- P0 can finish. Free is now 8, 5, 6
+- P2 can finish. Free is now 11, 8, 9
+- **Safe**, order P1 → P3 → P0 → P2
+
+</details>
+
+**14.** Allocation: P0 = 1, 1, 2; P1 = 1, 2, 3; P2 = 3, 0, 3; P3 = 3, 1, 1. Maximum: P0 = 3, 3, 5; P1 = 3, 7, 4; P2 = 5, 0, 3; P3 = 5, 5, 3. Available = 3, 3, 3. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 2, 2, 3; P1 = 2, 5, 1; P2 = 2, 0, 0; P3 = 2, 4, 2
+- P0 can finish. Free is now 4, 4, 5
+- P2 can finish. Free is now 7, 4, 8
+- P3 can finish. Free is now 10, 5, 9
+- P1 can finish. Free is now 11, 7, 12
+- **Safe**, order P0 → P2 → P3 → P1
+
+</details>
+
+**15.** Allocation: P0 = 3, 2, 0; P1 = 1, 3, 3; P2 = 0, 3, 1; P3 = 0, 1, 3. Maximum: P0 = 4, 5, 4; P1 = 1, 3, 3; P2 = 2, 5, 5; P3 = 0, 3, 4. Available = 0, 0, 2. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 1, 3, 4; P1 = 0, 0, 0; P2 = 2, 2, 4; P3 = 0, 2, 1
+- P1 can finish. Free is now 1, 3, 5
+- P3 can finish. Free is now 1, 4, 8
+- P0 can finish. Free is now 4, 6, 8
+- P2 can finish. Free is now 4, 9, 9
+- **Safe**, order P1 → P3 → P0 → P2
+
+</details>
+
+**16.** Allocation: P0 = 2, 0, 2; P1 = 3, 0, 0; P2 = 3, 3, 0; P3 = 1, 3, 2. Maximum: P0 = 2, 1, 3; P1 = 6, 0, 2; P2 = 7, 3, 5; P3 = 6, 3, 6. Available = 2, 3, 2. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 0, 1, 1; P1 = 3, 0, 2; P2 = 4, 0, 5; P3 = 5, 0, 4
+- P0 can finish. Free is now 4, 3, 4
+- P1 can finish. Free is now 7, 3, 4
+- P3 can finish. Free is now 8, 6, 6
+- P2 can finish. Free is now 11, 9, 6
+- **Safe**, order P0 → P1 → P3 → P2
+
+</details>
+
+**17.** Allocation: P0 = 0, 3, 1; P1 = 3, 1, 1; P2 = 3, 2, 2; P3 = 3, 2, 2. Maximum: P0 = 1, 7, 4; P1 = 7, 4, 5; P2 = 5, 6, 5; P3 = 5, 2, 3. Available = 2, 2, 2. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 1, 4, 3; P1 = 4, 3, 4; P2 = 2, 4, 3; P3 = 2, 0, 1
+- P3 can finish. Free is now 5, 4, 4
+- P0 can finish. Free is now 5, 7, 5
+- P1 can finish. Free is now 8, 8, 6
+- P2 can finish. Free is now 11, 10, 8
+- **Safe**, order P3 → P0 → P1 → P2
+
+</details>
+
+**18.** Allocation: P0 = 1, 1, 3; P1 = 3, 0, 3; P2 = 1, 3, 1; P3 = 3, 3, 3. Maximum: P0 = 2, 6, 7; P1 = 4, 0, 5; P2 = 5, 8, 3; P3 = 5, 5, 6. Available = 1, 3, 2. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 1, 5, 4; P1 = 1, 0, 2; P2 = 4, 5, 2; P3 = 2, 2, 3
+- P1 can finish. Free is now 4, 3, 5
+- P3 can finish. Free is now 7, 6, 8
+- P0 can finish. Free is now 8, 7, 11
+- P2 can finish. Free is now 9, 10, 12
+- **Safe**, order P1 → P3 → P0 → P2
+
+</details>
+
+**19.** Allocation: P0 = 2, 2, 3; P1 = 1, 1, 1; P2 = 1, 3, 0; P3 = 0, 2, 0. Maximum: P0 = 4, 6, 3; P1 = 3, 2, 1; P2 = 5, 5, 3; P3 = 5, 7, 1. Available = 3, 3, 0. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 2, 4, 0; P1 = 2, 1, 0; P2 = 4, 2, 3; P3 = 5, 5, 1
+- P1 can finish. Free is now 4, 4, 1
+- P0 can finish. Free is now 6, 6, 4
+- P2 can finish. Free is now 7, 9, 4
+- P3 can finish. Free is now 7, 11, 4
+- **Safe**, order P1 → P0 → P2 → P3
+
+</details>
+
+**20.** Allocation: P0 = 1, 1, 3; P1 = 0, 1, 3; P2 = 3, 2, 3; P3 = 2, 3, 0. Maximum: P0 = 1, 1, 3; P1 = 0, 6, 4; P2 = 6, 3, 7; P3 = 5, 5, 2. Available = 2, 2, 0. Is the state safe?
+
+<details><summary>Show the working</summary>
+
+- Need = maximum − allocation: P0 = 0, 0, 0; P1 = 0, 5, 1; P2 = 3, 1, 4; P3 = 3, 2, 2
+- P0 can finish. Free is now 3, 3, 3
+- P3 can finish. Free is now 5, 6, 3
+- P1 can finish. Free is now 5, 7, 6
+- P2 can finish. Free is now 8, 9, 9
+- **Safe**, order P0 → P3 → P1 → P2
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

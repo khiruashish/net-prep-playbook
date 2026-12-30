@@ -164,6 +164,218 @@ Find each square in your head. Aim for all 20 in 5 minutes, then open the answer
 
 </details>
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Squares in your head
+
+Choose the nearest easy number: 50, 100 or a multiple of 10.
+
+**1.** Find 61² quickly.
+
+<details><summary>Show the working</summary>
+
+- 61 = 50 + 11
+- Left part: 25 + 11 = 36. Right part: 11² = 121
+- Carry the 1
+- **3,721**
+
+</details>
+
+**2.** Find 32² quickly.
+
+<details><summary>Show the working</summary>
+
+- 32 = 50 − 18
+- Left part: 25 − 18 = 7. Right part: 18² = 324
+- Carry the 3
+- **1,024**
+
+</details>
+
+**3.** Find 97² quickly.
+
+<details><summary>Show the working</summary>
+
+- 97 = 100 − 3
+- Left part: 97 − 3 = 94. Right part: 3² = 9
+- **9,409**
+
+</details>
+
+**4.** Find 68² quickly.
+
+<details><summary>Show the working</summary>
+
+- 68 = 50 + 18
+- Left part: 25 + 18 = 43. Right part: 18² = 324
+- Carry the 3
+- **4,624**
+
+</details>
+
+**5.** Find 42² quickly.
+
+<details><summary>Show the working</summary>
+
+- 42 = 50 − 8
+- Left part: 25 − 8 = 17. Right part: 8² = 64
+- **1,764**
+
+</details>
+
+**6.** Find 77² quickly.
+
+<details><summary>Show the working</summary>
+
+- (80 − 3)² = 80² − 2 × 80 × 3 + 3²
+- 6400 − 480 + 9
+- **5,929**
+
+</details>
+
+**7.** Find 118² quickly.
+
+<details><summary>Show the working</summary>
+
+- 118 = 100 + 18
+- Left part: 118 + 18 = 136. Right part: 18² = 324
+- Carry the 3
+- **13,924**
+
+</details>
+
+**8.** Find 36² quickly.
+
+<details><summary>Show the working</summary>
+
+- 36 = 50 − 14
+- Left part: 25 − 14 = 11. Right part: 14² = 196
+- Carry the 1
+- **1,296**
+
+</details>
+
+**9.** Find 35² quickly.
+
+<details><summary>Show the working</summary>
+
+- It ends in 5, so 3 × 4 = 12, then write 25
+- **1,225**
+
+</details>
+
+**10.** Find 13² quickly.
+
+<details><summary>Show the working</summary>
+
+- (10 + 3)² = 10² + 2 × 10 × 3 + 3²
+- 100 + 60 + 9
+- **169**
+
+</details>
+
+**11.** Find 107² quickly.
+
+<details><summary>Show the working</summary>
+
+- 107 = 100 + 7
+- Left part: 107 + 7 = 114. Right part: 7² = 49
+- **11,449**
+
+</details>
+
+**12.** Find 102² quickly.
+
+<details><summary>Show the working</summary>
+
+- 102 = 100 + 2
+- Left part: 102 + 2 = 104. Right part: 2² = 4
+- **10,404**
+
+</details>
+
+**13.** Find 73² quickly.
+
+<details><summary>Show the working</summary>
+
+- (70 + 3)² = 70² + 2 × 70 × 3 + 3²
+- 4900 + 420 + 9
+- **5,329**
+
+</details>
+
+**14.** Find 59² quickly.
+
+<details><summary>Show the working</summary>
+
+- 59 = 50 + 9
+- Left part: 25 + 9 = 34. Right part: 9² = 81
+- **3,481**
+
+</details>
+
+**15.** Find 15² quickly.
+
+<details><summary>Show the working</summary>
+
+- It ends in 5, so 1 × 2 = 2, then write 25
+- **225**
+
+</details>
+
+**16.** Find 45² quickly.
+
+<details><summary>Show the working</summary>
+
+- It ends in 5, so 4 × 5 = 20, then write 25
+- **2,025**
+
+</details>
+
+**17.** Find 96² quickly.
+
+<details><summary>Show the working</summary>
+
+- 96 = 100 − 4
+- Left part: 96 − 4 = 92. Right part: 4² = 16
+- **9,216**
+
+</details>
+
+**18.** Find 39² quickly.
+
+<details><summary>Show the working</summary>
+
+- 39 = 50 − 11
+- Left part: 25 − 11 = 14. Right part: 11² = 121
+- Carry the 1
+- **1,521**
+
+</details>
+
+**19.** Find 71² quickly.
+
+<details><summary>Show the working</summary>
+
+- (70 + 1)² = 70² + 2 × 70 × 1 + 1²
+- 4900 + 140 + 1
+- **5,041**
+
+</details>
+
+**20.** Find 63² quickly.
+
+<details><summary>Show the working</summary>
+
+- 63 = 50 + 13
+- Left part: 25 + 13 = 38. Right part: 13² = 169
+- Carry the 1
+- **3,969**
+
+</details>
+
 ## Practice
 
 ### Questions

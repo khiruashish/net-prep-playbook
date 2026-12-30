@@ -180,6 +180,288 @@ flowchart TD
 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q32, Q85; [November 2020](../../previous-papers/2020.md?id=november-2020) Q10; [November 2021](../../previous-papers/2021.md?id=november-2021) Q1, Q4; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q12, Q47.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Output of JavaScript
+
+Every program was run in Node.js. console.log prints a line.
+
+**1.** What does this print?
+
+```js
+console.log(1 + "2");
+```
+
+<details><summary>Show the working</summary>
+
+- With a string, + joins. The 1 becomes "1".
+- **Output:** `12`
+
+</details>
+
+**2.** What does this print?
+
+```js
+console.log("5" - 2);
+```
+
+<details><summary>Show the working</summary>
+
+- − works only on numbers, so "5" becomes 5.
+- **Output:** `3`
+
+</details>
+
+**3.** What does this print?
+
+```js
+console.log(1 + 2 + "3");
+```
+
+<details><summary>Show the working</summary>
+
+- Left to right: 3 first, then "3" is joined.
+- **Output:** `33`
+
+</details>
+
+**4.** What does this print?
+
+```js
+console.log(5 == "5", 5 === "5");
+```
+
+<details><summary>Show the working</summary>
+
+- == changes the type before it compares. === does not.
+- **Output:** `true false`
+
+</details>
+
+**5.** What does this print?
+
+```js
+console.log(typeof [], typeof null);
+```
+
+<details><summary>Show the working</summary>
+
+- Both say object. For null this is an old mistake in the language.
+- **Output:** `object object`
+
+</details>
+
+**6.** What does this print?
+
+```js
+let x;
+console.log(x);
+```
+
+<details><summary>Show the working</summary>
+
+- A variable without a value is undefined.
+- **Output:** `undefined`
+
+</details>
+
+**7.** What does this print?
+
+```js
+console.log(y);
+var y = 5;
+```
+
+<details><summary>Show the working</summary>
+
+- var is lifted to the top without its value (hoisting).
+- **Output:** `undefined`
+
+</details>
+
+**8.** What does this print?
+
+```js
+const a = [1, 2, 3];
+a.push(4);
+console.log(a.length);
+```
+
+<details><summary>Show the working</summary>
+
+- const stops a new assignment, but the array can still change.
+- **Output:** `4`
+
+</details>
+
+**9.** What does this print?
+
+```js
+const a = [1, 2, 3];
+const b = a;
+b[0] = 9;
+console.log(a[0]);
+```
+
+<details><summary>Show the working</summary>
+
+- a and b are the same array.
+- **Output:** `9`
+
+</details>
+
+**10.** What does this print?
+
+```js
+console.log([1, 2, 3].map(x => x * 2));
+```
+
+<details><summary>Show the working</summary>
+
+- map makes a new array by changing each item.
+- **Output:** `[ 2, 4, 6 ]`
+
+</details>
+
+**11.** What does this print?
+
+```js
+console.log([5, 8, 2, 9].filter(x => x > 4).length);
+```
+
+<details><summary>Show the working</summary>
+
+- 5, 8 and 9 pass the test.
+- **Output:** `3`
+
+</details>
+
+**12.** What does this print?
+
+```js
+console.log([10, 9, 1].sort());
+```
+
+<details><summary>Show the working</summary>
+
+- Without a compare function, sort compares as text, and "10" comes before "9".
+- **Output:** `[ 1, 10, 9 ]`
+
+</details>
+
+**13.** What does this print?
+
+```js
+console.log("exam".toUpperCase(), "exam".indexOf("a"));
+```
+
+<details><summary>Show the working</summary>
+
+- Places start at 0.
+- **Output:** `EXAM 2`
+
+</details>
+
+**14.** What does this print?
+
+```js
+console.log(0.1 + 0.2 === 0.3);
+```
+
+<details><summary>Show the working</summary>
+
+- 0.1 and 0.2 cannot be stored exactly in binary.
+- **Output:** `false`
+
+</details>
+
+**15.** What does this print?
+
+```js
+console.log(isNaN("abc"), Number("12"));
+```
+
+<details><summary>Show the working</summary>
+
+- "abc" cannot become a number.
+- **Output:** `true 12`
+
+</details>
+
+**16.** What does this print?
+
+```js
+function f() { return; }
+console.log(f());
+```
+
+<details><summary>Show the working</summary>
+
+- A function that returns nothing gives undefined.
+- **Output:** `undefined`
+
+</details>
+
+**17.** What does this print?
+
+```js
+function add() { let c = 0; return () => ++c; }
+const g = add();
+g(); g();
+console.log(g());
+```
+
+<details><summary>Show the working</summary>
+
+- The inner function remembers c. This is a closure.
+- **Output:** `3`
+
+</details>
+
+**18.** What does this print?
+
+```js
+setTimeout(() => console.log("B"), 0);
+console.log("A");
+```
+
+<details><summary>Show the working</summary>
+
+- The timer waits until the running code is finished.
+- **Output:** `A` / `B` (a slash here means a new line)
+
+</details>
+
+**19.** What does this print?
+
+```js
+const p = { name: "Asha", age: 20 };
+const { age } = p;
+console.log(age, "name" in p);
+```
+
+<details><summary>Show the working</summary>
+
+- Destructuring takes age out of the object.
+- **Output:** `20 true`
+
+</details>
+
+**20.** What does this print?
+
+```js
+console.log(Boolean(""), Boolean("0"), Boolean([]));
+```
+
+<details><summary>Show the working</summary>
+
+- An empty string is false. A string with any letter, and any array, is true.
+- **Output:** `false true true`
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
