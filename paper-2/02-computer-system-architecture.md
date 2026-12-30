@@ -16,7 +16,7 @@
 | [8. Central processing unit](unit-02/08-central-processing-unit.md) | 4 | 10 |
 | [9. Pipelining and vector processing](unit-02/09-pipelining-and-vector-processing.md) | 6 | 13 |
 | [10. Input-output organization](unit-02/10-input-output-organization.md) | 6 | 19 |
-| [11. Memory hierarchy](unit-02/11-memory-hierarchy.md) | 9 | 26 |
+| [11. Memory hierarchy](unit-02/11-memory-hierarchy.md) | 17 | 26 |
 | [12. Multiprocessors](unit-02/12-multiprocessors.md) | 4 | 12 |
 
 **Order:** go from 1 to 12. This is the order of the official syllabus. If binary numbers are new to you, first read "The basics" and "Changing between number systems" in [topic 4](unit-02/04-data-representation.md), then start with topic 1.

@@ -43,6 +43,109 @@ A **hit** means the data was found in the cache. A **miss** means we must go to 
 
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q45; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q45; [December 2023](../../previous-papers/2023.md?id=december-2023) Q45.
 
+### Types of memory: volatile and non-volatile
+
+**Memory** is where a computer keeps data and programs. The first question is what happens when the power goes off.
+
+| Point | Volatile | Non-volatile |
+|---|---|---|
+| Without power | Data is lost | Data stays |
+| Used for | Work in progress | Files, start-up program |
+| Speed | Usually faster | Usually slower |
+| Examples | Registers, cache, RAM | ROM, hard disk, SSD, CD, tape |
+
+![Types of memory as a tree: volatile RAM and registers in blue, non-volatile ROM and secondary memory in pink](../../assets/diagrams/memory-types-tree.svg)
+
+| Point | Primary memory | Secondary memory |
+|---|---|---|
+| The CPU | Reaches it directly | Must first copy the data to RAM |
+| Size | Smaller | Larger |
+| Cost for each bit | Higher | Lower |
+| Other names | Main memory, internal memory | **Auxiliary memory, backing store**, external memory |
+| Examples | RAM, ROM | Hard disk, SSD, CD, tape |
+
+**Exam trap.** Primary does not always mean volatile. **ROM is primary and non-volatile.**
+
+### Memory hierarchy diagram
+
+![Memory hierarchy as a pyramid: registers, cache, main memory, SSD, hard disk, and optical disc and tape](../../assets/diagrams/memory-pyramid.svg)
+
+**Going down the pyramid:** size grows, speed falls, and cost for each bit falls. The CPU also visits the lower levels less often.
+
+**How the CPU looks for data**
+
+```mermaid
+flowchart TD
+  C["CPU needs a word"] --> R["Register?"]
+  R -->|No| L1["L1 cache?"]
+  L1 -->|No| L2["L2 cache?"]
+  L2 -->|No| L3["L3 cache?"]
+  L3 -->|No| M["Main memory?"]
+  M -->|No| D["SSD or hard disk"]
+```
+
+It stops at the first place that has the data. The block is then usually copied to the levels above, so the next use is quick.
+
+**Registers are at the top.** The three asked most often are the **accumulator** (the number being worked on), the **program counter** (address of the next instruction) and the **instruction register** (the present instruction). Each one has a picture in [CPU registers](06-basic-computer-organization.md?id=every-register-explained).
+
+### SRAM and DRAM
+
+**RAM** (random access memory) can be read and written, and every box takes the same time to reach. It is volatile. There are two kinds.
+
+![An SRAM cell stores a bit in two inverters that hold each other; a DRAM cell stores it as charge on a capacitor](../../assets/diagrams/sram-and-dram-cell.svg)
+
+| Point | SRAM (static) | DRAM (dynamic) |
+|---|---|---|
+| A bit is kept in | A flip-flop, about 6 transistors | 1 transistor and 1 capacitor |
+| Refresh | Not needed | Needed, every few milliseconds |
+| Speed | Faster | Slower |
+| Bits on one chip | Fewer | Many more |
+| Cost for each bit | Higher | Lower |
+| Used as | Cache | Main memory |
+
+**SDRAM** works in step with the clock. **DDR** SDRAM moves data twice in each clock cycle.
+
+### ROM, PROM, EPROM, EEPROM and flash
+
+**ROM** (read only memory) keeps its data without power. It holds the **start-up program** (BIOS or firmware) of computers, washing machines and toys.
+
+| Type | Full name | Who writes it | How it is erased |
+|---|---|---|---|
+| **Mask ROM** | Read only memory | The factory | Never |
+| **PROM** | Programmable ROM | The user, **once**, by burning tiny fuses | Never |
+| **EPROM** | Erasable PROM | The user, many times | **Ultraviolet light** through a window, the whole chip |
+| **EEPROM** | Electrically erasable PROM | The user, many times | **Electricity**, one byte at a time |
+| **Flash** | A kind of EEPROM | The user, many times | Electricity, one **block** at a time |
+
+- **Advantages of ROM:** keeps data without power, and cannot be changed by accident.
+- **Disadvantages:** slow or impossible to rewrite, and EPROM must be taken out to be erased.
+- **Remember:** PROM once, EPROM by light, EEPROM by electricity.
+
+### Cache levels: L1, L2 and L3
+
+**Cache** is a small, fast SRAM between the CPU and main memory. It keeps copies of what was used lately.
+
+![Cache levels in a two-core processor: each core has registers, L1 for instructions and data, and L2; L3 is shared; main memory is outside](../../assets/diagrams/cache-levels.svg)
+
+| Level | Place | Typical size | Typical time | Shared? |
+|---|---|---|---|---|
+| **L1** | Inside each core | 32 to 64 KB each for instructions and data | About 1 ns | No |
+| **L2** | Inside or beside each core | 256 KB to 2 MB | About 4 ns | Usually no |
+| **L3** | On the same chip | Several MB and more | About 10 to 20 ns | Yes, by all cores |
+
+L1 is often split in two: **L1 I** for instructions and **L1 D** for data, so both can be read at the same moment.
+
+- **Advantages:** the CPU waits less, and there is less traffic to main memory.
+- **Disadvantages:** costly, small, and copies in different cores must be kept the same (**cache coherence**).
+
+**Worked example.** L1: 1 ns, 90% hits. L2: 4 ns, 80% of the rest. L3: 12 ns, 75% of what is left. Memory: 100 ns.
+
+1. L3 and below: 12 + 0.25 × 100 = 37 ns
+2. L2 and below: 4 + 0.2 × 37 = 11.4 ns
+3. Average: 1 + 0.1 × 11.4 = **2.14 ns**
+
+Without a cache it would be 100 ns.
+
 ### Ordering the storage hierarchy
 
 | | Quickest and smallest → slowest and largest |
@@ -65,9 +168,112 @@ Access time, size and cheapness all **grow** downwards.
 
 **Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q3; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q44; [June 2026](../../previous-papers/2026.md?id=june-2026) Q71.
 
-### Auxiliary memory
+### Secondary memory: auxiliary memory and backing store
 
-Disks and SSDs keep data without power. **Magnetic disk:** direct access. **Magnetic tape:** sequential access, still used for backup. **Optical disc** and **flash (SSD)** are others. The time for a disk = seek + rotation + transfer.
+**Secondary memory**, **auxiliary memory** and **backing store** are names for the storage that keeps programs and files when the power is off. Data must be copied to RAM before the CPU can use it.
+
+| Group | How a bit is kept | Examples |
+|---|---|---|
+| Magnetic | Direction of tiny magnets | Hard disk, tape, floppy, Zip |
+| Optical | Pits read by a laser | CD, DVD, Blu-ray |
+| Flash | Charge trapped in a transistor | SSD, pen drive, memory card |
+
+**Three ways to reach data**
+
+- **Sequential:** pass everything before it. Example: tape.
+- **Direct:** jump near it, then wait a little. Example: disk.
+- **Random:** every place takes the same time. Example: RAM.
+
+### Hard disk: platters, tracks and sectors
+
+![Hard disk: top view with a track and a sector, and side view with three platters, six heads and a cylinder](../../assets/diagrams/hard-disk-parts.svg)
+
+- **Platter:** a round plate with a magnetic coat. A disk has one or more. Each platter usually has **2 surfaces**.
+- **Head:** reads and writes one surface.
+- **Track:** one ring on a surface.
+- **Sector:** a small piece of a track, usually 512 bytes or 4 KB. It is the smallest unit read or written.
+- **Cylinder:** the same track on all surfaces. The heads read a whole cylinder without moving.
+
+**Capacity = surfaces × tracks × sectors in a track × bytes in a sector**
+
+**Worked example.** 4 platters, 1024 tracks on each surface, 64 sectors in a track, 512 bytes in a sector.
+
+1. Surfaces = 4 × 2 = 8
+2. 8 × 1024 × 64 × 512 = 268,435,456 bytes = **256 MB**
+
+**Exam trap.** The question may give platters or surfaces. Multiply by 2 only for **platters**, unless it says that the two outer surfaces are not used.
+
+**Time to read = seek time + rotational delay + transfer time.** Average rotational delay is half a turn. Worked sums are in [Storage and files](../unit-05/08-storage-and-files.md?id=disk-capacity-and-transfer-time).
+
+### Hard disk and SSD compared
+
+![Hard disk has moving parts: spinning platter and arm. SSD has a controller and flash chips with no moving parts](../../assets/diagrams/hdd-and-ssd.svg)
+
+| Point | Hard disk | SSD |
+|---|---|---|
+| Inside | Spinning platters, moving heads | Flash chips, no moving parts |
+| Speed | Slower, milliseconds | Much faster |
+| If dropped | Can be damaged | Safer |
+| Noise and power | More | Less |
+| Cost for each GB | Lower | Higher |
+| Limit | Parts wear out | Each cell can be written only a limited number of times |
+| Good for | Large files, backup | Operating system, programs, laptops |
+
+### Magnetic tape, floppy disk and Zip disk
+
+#### Magnetic tape
+
+- **Feature:** a long plastic ribbon with a magnetic coat; **sequential** access.
+- **Advantage:** very cheap for each bit, holds many terabytes, and lasts for years.
+- **Disadvantage:** slow to find one item, because the tape must be wound to it.
+- **Used in:** backup and archives of banks and data centres.
+
+#### Floppy disk
+
+- **Feature:** one thin, bendable disk in a case. The 3.5-inch size holds **1.44 MB**.
+- **Advantage:** was cheap and easy to carry.
+- **Disadvantage:** very small, slow and easily damaged. It is out of use now.
+- **Used in:** old PCs.
+
+**Worked example.** 2 sides × 80 tracks × 18 sectors × 512 bytes = 1,474,560 bytes, which is sold as 1.44 MB.
+
+#### Zip disk
+
+- **Feature:** a removable disk like a thick floppy, of 100, 250 or 750 MB.
+- **Advantage:** held far more than a floppy.
+- **Disadvantage:** needed its own drive, and was replaced by CDs and pen drives.
+- **Used in:** backup in the 1990s.
+
+### Optical discs: CD, DVD, Blu-ray and HVD
+
+An **optical disc** is read with a **laser**. The surface has tiny **pits** and flat **lands** along one long spiral track.
+
+![Reading an optical disc: a laser shines on pits and lands; a change between them is read as 1, no change as 0](../../assets/diagrams/optical-disc-reading.svg)
+
+*From the laser's side, a pit looks like a small bump, as drawn here.*
+
+| Disc | Full name | Laser | Usual size |
+|---|---|---|---|
+| **CD** | Compact disc | Infrared, 780 nm | 700 MB |
+| **DVD** | Digital versatile disc | Red, 650 nm | 4.7 GB (one layer), 8.5 GB (two) |
+| **BD** | Blu-ray disc | Blue-violet, 405 nm | 25 GB (one layer), 50 GB (two) |
+| **HVD** | Holographic versatile disc | Green and red together | Planned for terabytes; never sold widely |
+
+**Why does Blu-ray hold more?** Its laser has a **shorter wavelength**, so it can read smaller pits that are closer together.
+
+**The letters after the name**
+
+| Ending | Meaning | Examples |
+|---|---|---|
+| **-ROM** | Written in the factory; you can only read it | CD-ROM, DVD-ROM, BD-ROM |
+| **-R** | **Recordable:** you can write it **once** | CD-R, DVD-R, BD-R |
+| **-RW** or **-RE** | **Rewritable:** you can erase and write it many times | CD-RW, DVD-RW, BD-RE |
+
+- **CD-R** uses a dye that the laser darkens for ever.
+- **CD-RW** uses a metal layer that the laser can change between two states.
+- **Advantages:** cheap, light, not harmed by magnets.
+- **Disadvantages:** easily scratched, slower than a hard disk, small compared with an SSD.
+- **Used in:** music, films, software, long-term copies.
 
 ### Associative memory
 
@@ -400,6 +606,126 @@ Both are true. The reason for A is locality: programs use the same and neighbour
 <details><summary>Show answer</summary>
 
 **(B)** Low-order interleaving uses address mod 8, and 45 mod 8 = 5. Neighbouring addresses go to different modules, which suits vector processing.
+
+</details>
+
+**Q10.** *Volatile.* Which memory is primary **and** non-volatile?
+
+- (A) DRAM
+- (B) Cache
+- (C) Hard disk
+- (D) ROM
+
+<details><summary>Show answer</summary>
+
+**(D)** ROM
+
+The CPU reaches ROM directly, and it keeps its data without power. A hard disk is secondary.
+
+</details>
+
+**Q11.** *Erasing.* Which chip is erased with ultraviolet light?
+
+- (A) PROM
+- (B) EPROM
+- (C) EEPROM
+- (D) Flash
+
+<details><summary>Show answer</summary>
+
+**(B)** EPROM
+
+PROM cannot be erased. EEPROM and flash are erased with electricity.
+
+</details>
+
+**Q12.** *Cache levels.* In a usual multicore processor, which cache is shared by all the cores?
+
+- (A) L1 I
+- (B) L1 D
+- (C) L3
+- (D) None of them
+
+<details><summary>Show answer</summary>
+
+**(C)** L3
+
+Each core has its own L1, and usually its own L2.
+
+</details>
+
+**Q13.** *Capacity.* A hard disk has 2 platters with both sides used, 500 tracks on each surface, 100 sectors in a track and 512 bytes in a sector. What is its capacity?
+
+- (A) 102,400,000 bytes
+- (B) 51,200,000 bytes
+- (C) 25,600,000 bytes
+- (D) 204,800,000 bytes
+
+<details><summary>Show answer</summary>
+
+**(A)** 102,400,000 bytes
+
+4 surfaces × 500 × 100 × 512 = 102,400,000. Using 2 instead of 4 gives the common wrong answer.
+
+</details>
+
+**Q14.** *Cylinder.* What is a cylinder in a hard disk?
+
+- (A) One ring on one surface
+- (B) The same track on all surfaces
+- (C) A group of sectors in one track
+- (D) The motor that turns the platters
+
+<details><summary>Show answer</summary>
+
+**(B)** The same track on all surfaces
+
+All its tracks can be read without moving the arm.
+
+</details>
+
+**Q15.** *Optical.* Which disc can be written only once by the user?
+
+- (A) CD-ROM
+- (B) CD-RW
+- (C) DVD-RW
+- (D) CD-R
+
+<details><summary>Show answer</summary>
+
+**(D)** CD-R
+
+R means recordable once, RW means rewritable, and ROM is written in the factory.
+
+</details>
+
+**Q16.** *Blu-ray.* Why does a Blu-ray disc hold more than a DVD of the same size?
+
+- (A) Its laser has a shorter wavelength
+- (B) It spins without a motor
+- (C) It uses magnets
+- (D) It has no pits
+
+<details><summary>Show answer</summary>
+
+**(A)** Its laser has a shorter wavelength
+
+405 nm against 650 nm: smaller pits, closer together.
+
+</details>
+
+**Q17.** *Access.* Which storage has sequential access?
+
+- (A) Hard disk
+- (B) RAM
+- (C) Magnetic tape
+- (D) ROM
+
+<details><summary>Show answer</summary>
+
+**(C)** Magnetic tape
+
+To reach an item, the tape must pass all the items before it.
 
 </details>
 
