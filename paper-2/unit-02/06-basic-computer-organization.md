@@ -62,6 +62,37 @@ Its instruction has 1 bit I (direct or indirect), 3 bits of opcode and a 12-bit 
 
 **Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q82.
 
+### Why a CPU needs registers
+
+**Purpose.** The ALU works very fast, but main memory is slow. Registers keep the few numbers that are needed right now next to the ALU.
+
+It is like cooking. Memory is the store room, and registers are the small bowls beside the stove.
+
+**Features**
+
+- They are built from flip-flops, inside the CPU.
+- They are the **fastest** and **smallest** memory in the computer.
+- They have names or short numbers (R1, PC), not memory addresses.
+- They are **volatile**: they lose their contents when the power goes off.
+- Their size is fixed, such as 8, 16, 32 or 64 bits.
+
+| Advantages | Disadvantages |
+|---|---|
+| Very fast: usually ready within one clock cycle | Very few of them |
+| Fewer trips to memory, so programs run faster | Cost more for each bit than main memory |
+| Short names make instructions shorter | Lose the data without power |
+| Hold the state of the CPU, so a program can be stopped and started again | Must be saved and restored at every interrupt and process switch, which takes time |
+
+**Applications**
+
+- **Arithmetic:** hold the two numbers and the answer.
+- **Loops and arrays:** hold the counter and the index.
+- **Function calls:** pass values, and find the stack.
+- **Decisions:** flags tell a jump what to do.
+- **Process switching:** the operating system saves the registers of one process and loads those of the next.
+
+![Registers of a CPU in two groups: general-purpose, and special-purpose for memory, control, status, stack and index, and devices](../../assets/diagrams/register-map.svg)
+
 ### CPU registers, one by one
 
 A **register** is a tiny, very fast store inside the CPU. Each special register has one job.
@@ -87,6 +118,203 @@ A **register** is a tiny, very fast store inside the CPU. Each special register 
 **Exam trap.** Some slides expand IR as "index register". In most textbooks and exam questions **IR is the instruction register**, and the index register is XR or IX. Read the options carefully.
 
 **Size rule.** The size of AR and PC decides how many boxes can be named: 12 bits give 2¹² = 4096. The size of DR and AC is the word size.
+
+### General-purpose and special-purpose registers
+
+A CPU has two groups of registers.
+
+- **General-purpose registers (GPR):** R0, R1, R2, … The program may keep any number in them: data, an address or a count. On the 8086 they are AX, BX, CX and DX.
+- **Special-purpose registers:** each has one fixed job, such as PC, IR or the flag register.
+
+| Register | Kind | Its job |
+|---|---|---|
+| **R0, R1, …** | General | Operands and results, so that memory is read less often |
+| **MAR** | Special | Address of the memory box in use |
+| **MDR = MBR** | Special | Word going to memory or coming from it |
+| **PC** | Special | Address of the next instruction |
+| **IR** | Special | The present instruction |
+| **Temporary register (TR)** | Special | Holds a number for a moment, in the middle of an instruction. The programmer usually cannot use it |
+| **Input register (INPR)** | Special | A character that came from a device, such as the keyboard |
+| **Output register (OUTR)** | Special | A character that is waiting to go to a device, such as a printer |
+| **Index register** | Special | Added to an address, to walk through an array |
+| **Stack control register (SP)** | Special | Address of the top of the stack. The usual name is stack pointer |
+| **Condition code register** | Special | The flags. It is also called the **flag register** or **status register** |
+
+**Worked example.** ADD R1, R2, R3 means R1 ← R2 + R3. With R2 = 6 and R3 = 9, R1 becomes 15. Memory is not needed for the data, so it is quick.
+
+**Exam trap: is BX an index register?** Some notes say so, because it can hold an address. On the 8086, **BX is the base register**, and **SI and DI are the index registers**. In MOV AL, [BX + SI] the address is base + index.
+
+### Every register explained
+
+Each one is given in the same way: purpose, feature, good point, limit and use.
+
+#### MAR: memory address register
+
+- **Purpose:** holds the address of the memory box that the CPU wants to read or write.
+- **Feature:** joined to the **address bus**. Addresses only go out through it.
+- **Good point:** the address stays steady while slow memory works.
+- **Limit:** its size limits the memory: n bits can name only 2ⁿ boxes.
+- **Used in:** every fetch, every load and every store.
+
+#### MDR or MBR: memory data (buffer) register
+
+- **Purpose:** holds the word that has just come from memory, or is about to go there.
+- **Feature:** joined to the **data bus**. Data moves **both ways**.
+- **Good point:** works as a waiting room between the fast CPU and slow memory.
+- **Limit:** every word must pass through it, so it can become a narrow gate.
+- **Used in:** every fetch, every load and every store.
+
+#### PC: program counter
+
+- **Purpose:** holds the address of the **next** instruction.
+- **Feature:** goes up by itself at each fetch. A jump, a call or an interrupt loads a new address into it.
+- **Good point:** the program runs in order without storing "what is next" in every instruction.
+- **Limit:** it knows only one next address, so a jump upsets a pipeline that has already fetched the wrong instructions.
+- **Used in:** running programs in order, jumps, function calls.
+
+![Program counter: it goes up by one at each fetch, and a jump instruction loads a new address](../../assets/diagrams/program-counter-steps.svg)
+
+#### IR: instruction register
+
+- **Purpose:** holds the instruction that is being carried out **now**.
+- **Feature:** has two main parts: the opcode goes to the control unit, and the address goes to MAR.
+- **Good point:** keeps the instruction steady while it is decoded and executed.
+- **Limit:** the simplest design holds one instruction at a time. A pipeline needs more registers like it.
+- **Used in:** the decode step.
+
+#### AC: accumulator
+
+- **Purpose:** holds one number for the ALU, and then receives the answer.
+- **Feature:** instructions do not name it, because it is understood.
+- **Good point:** instructions are short: ADD 500 gives only one address.
+- **Limit:** there is only one, so answers must often be saved to memory. Machines with many general registers avoid this.
+- **Used in:** early computers, the 8085 (register A), simple controllers.
+
+#### General-purpose registers: R0, R1, R2 and others
+
+- **Purpose:** hold any data, address or count that the program chooses.
+- **Feature:** the instruction picks one by a short number: 3 bits can choose from 8 registers.
+- **Good point:** fewer visits to memory, and the compiler can keep busy variables in them.
+- **Limit:** more registers need more bits in each instruction, and more work when processes are switched.
+- **Used in:** almost every calculation. RISC machines have many, often 32.
+
+#### TR: temporary register
+
+- **Purpose:** keeps a number for a moment, between two steps of one instruction.
+- **Feature:** the control unit uses it. The programmer usually cannot see it.
+- **Good point:** an instruction can have several steps without spoiling the other registers.
+- **Limit:** it cannot be used to store program data.
+- **Used in:** the interrupt cycle, where the value of PC is kept for a moment before it goes to memory.
+
+#### INPR: input register
+
+- **Purpose:** receives one character from an input device.
+- **Feature:** 8 bits in the basic computer, with a flag **FGI** that says "a character has arrived".
+- **Good point:** the slow keyboard and the fast CPU do not need to work at the same speed.
+- **Limit:** holds only one character. If it is not read in time, it may be lost or the device must wait.
+- **Used in:** keyboard and serial input. INP copies it to AC.
+
+#### OUTR: output register
+
+- **Purpose:** holds one character for an output device.
+- **Feature:** 8 bits, with a flag **FGO** that says "the device is free".
+- **Good point:** the CPU can go on while the printer works.
+- **Limit:** one character at a time, and the CPU must check FGO first.
+- **Used in:** printer and serial output. OUT copies AC to it.
+
+#### Index register: XR, or SI and DI on the 8086
+
+- **Purpose:** holds a number that is **added** to the address in the instruction.
+- **Feature:** can be made larger or smaller by 1 in a loop.
+- **Good point:** one instruction can walk through a whole array.
+- **Limit:** an addition is needed to find each address.
+- **Used in:** arrays, strings and tables.
+
+![An index register walking through an array that starts at address 500](../../assets/diagrams/index-register-walk.svg)
+
+#### Base register: BX on the 8086
+
+- **Purpose:** holds the **starting address** of a block of data.
+- **Feature:** the instruction adds a small distance to it.
+- **Good point:** a program or a table can be moved in memory by changing only this register.
+- **Limit:** as with an index, an addition is needed for each address.
+- **Used in:** records, tables and moving programs in memory (relocation).
+
+**Base or index?** The base stays still and the distance is in the instruction. The index changes and the start is in the instruction.
+
+#### SP: stack pointer, or stack control register
+
+- **Purpose:** holds the address of the top of the stack.
+- **Feature:** changes by itself at every PUSH, POP, call and return.
+- **Good point:** functions can call other functions, and each return finds its way back.
+- **Limit:** too many pushes cause **stack overflow**. One wrong change to SP can crash the program.
+- **Used in:** function calls, interrupts, expression evaluation.
+
+#### Condition code or flag register
+
+- **Purpose:** keeps facts about the last result: zero, carry, sign, parity, overflow.
+- **Feature:** each **bit** has its own meaning. The register is not one number.
+- **Good point:** the program can make decisions: if, while, compare.
+- **Limit:** the next arithmetic instruction overwrites the flags, so they must be tested at once or saved.
+- **Used in:** conditional jumps, adding very long numbers with carry, finding overflow.
+
+**One line to remember them.** PC finds it, MAR points to it, MDR carries it, IR understands it, the ALU does it, AC keeps it, and the flags describe it.
+
+### Flag register: zero, carry, parity, sign and overflow
+
+The **flag register** (condition code register) is a set of single bits. After most arithmetic and logic operations, the ALU sets them to describe the result. A conditional jump then reads them.
+
+| Flag | It is 1 when |
+|---|---|
+| **Zero (Z)** | The result is 0 |
+| **Carry (C)** | A carry leaves the top bit (or a borrow is needed in subtraction): the **unsigned** answer did not fit |
+| **Sign (S)** | The top bit of the result is 1, so it is negative as a signed number |
+| **Parity (P)** | The number of 1s in the result is **even** (Intel rule) |
+| **Overflow (V or O)** | The **signed** answer did not fit |
+| **Auxiliary carry (AC)** | A carry goes from bit 3 to bit 4; used for BCD |
+
+**Worked examples with 8 bits**
+
+| Sum | Result | Z | C | S | P | V |
+|---|---|---|---|---|---|---|
+| 3 + 4 | 0000 0111 | 0 | 0 | 0 | 0 | 0 |
+| 255 + 1 | 0000 0000 | 1 | 1 | 0 | 1 | 0 |
+| 127 + 1 | 1000 0000 | 0 | 0 | 1 | 0 | 1 |
+| 200 + 100 | 0010 1100 | 0 | 1 | 0 | 0 | 0 |
+| 128 + 128 | 0000 0000 | 1 | 1 | 0 | 1 | 1 |
+
+Look at 127 + 1. As an unsigned sum, 128 is right, so C = 0. As a signed sum, the biggest number is 127, so the answer turns into −128 and V = 1.
+
+**Quick rule for overflow:** it happens only when two numbers of the **same** sign give a result of the **other** sign. In gates: V = carry into the top bit ⊕ carry out of it.
+
+**How a program uses them.** To test A = B, the CPU works out A − B and looks at Z. If Z = 1, they are equal.
+
+![Flag register of the 8085: bit 7 sign, bit 6 zero, bit 4 auxiliary carry, bit 2 parity, bit 0 carry](../../assets/diagrams/flag-register-8085.svg)
+
+*The 8085 has 5 flags in an 8-bit register. The 8086 has 9 flags in a 16-bit register: these five, overflow, and three control flags (trap, interrupt, direction).*
+
+### Size of a register: 8, 16, 32 and 64 bits
+
+A register of n bits is n flip-flops that share one clock. An **8-bit register** has 8 flip-flops and holds one byte.
+
+![8-bit register: eight D flip-flops with one shared clock, holding 10110101](../../assets/diagrams/register-8-bit.svg)
+
+| Size | Different values | Unsigned range | Signed range (2's complement) | Example CPU |
+|---|---|---|---|---|
+| 8 bits | 2⁸ = 256 | 0 to 255 | −128 to 127 | 8085 |
+| 16 bits | 2¹⁶ = 65,536 | 0 to 65,535 | −32,768 to 32,767 | 8086 |
+| 32 bits | 2³² | 0 to about 4.29 billion | About ±2.15 billion | 80386 |
+| 64 bits | 2⁶⁴ | 0 to about 1.8 × 10¹⁹ | About ±9.2 × 10¹⁸ | Today's PCs and phones |
+
+When people say "a 64-bit processor", they usually mean that its general registers hold 64 bits.
+
+![One register seen at four sizes: RAX 64 bits, EAX 32, AX 16, AH and AL 8 bits each](../../assets/diagrams/register-sizes-x86.svg)
+
+*Intel kept the old names inside the new register: AL and AH are parts of AX, AX is part of EAX, and EAX is part of RAX.*
+
+**The address and data sizes can differ.** The 8085 works on 8-bit data, but its PC and SP have **16 bits**, so it can name 2¹⁶ = 65,536 boxes (64 KB).
+
+**Worked example.** MAR has 20 bits and MDR has 16 bits. Memory has 2²⁰ boxes of 2 bytes each: 2 MB.
 
 ### Fetch, decode and execute, step by step
 
@@ -402,6 +630,126 @@ The fetch adds 1 to PC. The execute step puts the contents of box 600 in AC.
 **(D)** The control unit works out which operation the opcode asks for
 
 Copying to IR is the fetch. The ALU works in the execute step.
+
+</details>
+
+**Q9.** *Flags.* An 8-bit ALU adds 127 and 1. Which flags are set?
+
+- (A) Carry and zero
+- (B) Zero and overflow
+- (C) Carry only
+- (D) Sign and overflow
+
+<details><summary>Show answer</summary>
+
+**(D)** Sign and overflow
+
+The result is 1000 0000. The top bit is 1, and 128 does not fit in signed 8 bits. No carry leaves the top bit.
+
+</details>
+
+**Q10.** *Carry or overflow.* An 8-bit ALU adds 200 and 100 as unsigned numbers. Which flag shows that the answer did not fit?
+
+- (A) Overflow
+- (B) Carry
+- (C) Sign
+- (D) Parity
+
+<details><summary>Show answer</summary>
+
+**(B)** Carry
+
+300 is more than 255. Carry is for unsigned numbers and overflow is for signed ones.
+
+</details>
+
+**Q11.** *Comparing.* To find out if two registers hold equal numbers, the CPU subtracts them and tests the
+
+- (A) zero flag
+- (B) parity flag
+- (C) auxiliary carry flag
+- (D) overflow flag
+
+<details><summary>Show answer</summary>
+
+**(A)** zero flag
+
+Equal numbers give the result 0, so Z = 1.
+
+</details>
+
+**Q12.** *Size.* MAR has 16 bits and MDR has 8 bits. How large is the memory that the CPU can address?
+
+- (A) 8 KB
+- (B) 16 KB
+- (C) 64 KB
+- (D) 128 KB
+
+<details><summary>Show answer</summary>
+
+**(C)** 64 KB
+
+2¹⁶ = 65,536 boxes of 1 byte each.
+
+</details>
+
+**Q13.** *Special registers.* Which register does **not** have one fixed job?
+
+- (A) Program counter
+- (B) Instruction register
+- (C) Stack pointer
+- (D) R1
+
+<details><summary>Show answer</summary>
+
+**(D)** R1
+
+R1 is a general-purpose register: the program chooses what to keep in it.
+
+</details>
+
+**Q14.** *Why registers.* What is the main reason for having registers in a CPU?
+
+- (A) They keep data when the power is off
+- (B) They hold more data than main memory
+- (C) They keep the data in use next to the ALU, so it is quick to reach
+- (D) They cost less for each bit than main memory
+
+<details><summary>Show answer</summary>
+
+**(C)** They keep the data in use next to the ALU, so it is quick to reach
+
+Registers are small, costly and volatile, but they are the fastest memory.
+
+</details>
+
+**Q15.** *Base and index.* A loop reads a[0], a[1], a[2], … with the same instruction. Which register changes at each step?
+
+- (A) Index register
+- (B) Instruction register
+- (C) Base register
+- (D) Output register
+
+<details><summary>Show answer</summary>
+
+**(A)** Index register
+
+The start of the array stays the same. The index grows by 1 each time.
+
+</details>
+
+**Q16.** *Buses.* Which statement is correct?
+
+- (A) MAR is joined to the data bus
+- (B) MDR is joined to the data bus
+- (C) IR is joined to the address bus of memory
+- (D) The flag register carries addresses
+
+<details><summary>Show answer</summary>
+
+**(B)** MDR is joined to the data bus
+
+MAR sends the address on the address bus. MDR carries the word on the data bus.
 
 </details>
 

@@ -2,7 +2,7 @@
 
 [All question pages](README.md)
 
-86 original practice questions, topic by topic in syllabus order. They are not previous-year questions. Then take the [25-question unit test](../paper-2/02-computer-system-architecture.md?id=unit-test).
+94 original practice questions, topic by topic in syllabus order. They are not previous-year questions. Then take the [25-question unit test](../paper-2/02-computer-system-architecture.md?id=unit-test).
 
 ## 1. Logic gates and Boolean algebra
 
@@ -728,7 +728,7 @@ B′ = 1001 and 1011 ∧ 1001 = 1001.
 
 ## 6. Basic computer organization
 
-[Read this topic](../paper-2/unit-02/06-basic-computer-organization.md) before you try questions 45 to 52.
+[Read this topic](../paper-2/unit-02/06-basic-computer-organization.md) before you try questions 45 to 60.
 
 **Q45.** *Registers.* Match each register with its content.
 
@@ -872,11 +872,131 @@ Copying to IR is the fetch. The ALU works in the execute step.
 
 </details>
 
+**Q53.** *Flags.* An 8-bit ALU adds 127 and 1. Which flags are set?
+
+- (A) Carry and zero
+- (B) Zero and overflow
+- (C) Carry only
+- (D) Sign and overflow
+
+<details><summary>Show answer</summary>
+
+**(D)** Sign and overflow
+
+The result is 1000 0000. The top bit is 1, and 128 does not fit in signed 8 bits. No carry leaves the top bit.
+
+</details>
+
+**Q54.** *Carry or overflow.* An 8-bit ALU adds 200 and 100 as unsigned numbers. Which flag shows that the answer did not fit?
+
+- (A) Overflow
+- (B) Carry
+- (C) Sign
+- (D) Parity
+
+<details><summary>Show answer</summary>
+
+**(B)** Carry
+
+300 is more than 255. Carry is for unsigned numbers and overflow is for signed ones.
+
+</details>
+
+**Q55.** *Comparing.* To find out if two registers hold equal numbers, the CPU subtracts them and tests the
+
+- (A) zero flag
+- (B) parity flag
+- (C) auxiliary carry flag
+- (D) overflow flag
+
+<details><summary>Show answer</summary>
+
+**(A)** zero flag
+
+Equal numbers give the result 0, so Z = 1.
+
+</details>
+
+**Q56.** *Size.* MAR has 16 bits and MDR has 8 bits. How large is the memory that the CPU can address?
+
+- (A) 8 KB
+- (B) 16 KB
+- (C) 64 KB
+- (D) 128 KB
+
+<details><summary>Show answer</summary>
+
+**(C)** 64 KB
+
+2¹⁶ = 65,536 boxes of 1 byte each.
+
+</details>
+
+**Q57.** *Special registers.* Which register does **not** have one fixed job?
+
+- (A) Program counter
+- (B) Instruction register
+- (C) Stack pointer
+- (D) R1
+
+<details><summary>Show answer</summary>
+
+**(D)** R1
+
+R1 is a general-purpose register: the program chooses what to keep in it.
+
+</details>
+
+**Q58.** *Why registers.* What is the main reason for having registers in a CPU?
+
+- (A) They keep data when the power is off
+- (B) They hold more data than main memory
+- (C) They keep the data in use next to the ALU, so it is quick to reach
+- (D) They cost less for each bit than main memory
+
+<details><summary>Show answer</summary>
+
+**(C)** They keep the data in use next to the ALU, so it is quick to reach
+
+Registers are small, costly and volatile, but they are the fastest memory.
+
+</details>
+
+**Q59.** *Base and index.* A loop reads a[0], a[1], a[2], … with the same instruction. Which register changes at each step?
+
+- (A) Index register
+- (B) Instruction register
+- (C) Base register
+- (D) Output register
+
+<details><summary>Show answer</summary>
+
+**(A)** Index register
+
+The start of the array stays the same. The index grows by 1 each time.
+
+</details>
+
+**Q60.** *Buses.* Which statement is correct?
+
+- (A) MAR is joined to the data bus
+- (B) MDR is joined to the data bus
+- (C) IR is joined to the address bus of memory
+- (D) The flag register carries addresses
+
+<details><summary>Show answer</summary>
+
+**(B)** MDR is joined to the data bus
+
+MAR sends the address on the address bus. MDR carries the word on the data bus.
+
+</details>
+
 ## 7. Assembly and microprogrammed control
 
-[Read this topic](../paper-2/unit-02/07-assembly-and-microprogrammed-control.md) before you try questions 53 to 57.
+[Read this topic](../paper-2/unit-02/07-assembly-and-microprogrammed-control.md) before you try questions 61 to 65.
 
-**Q53.** *Assembler directives.* Which one is a pseudo-instruction, which gives no machine code?
+**Q61.** *Assembler directives.* Which one is a pseudo-instruction, which gives no machine code?
 
 - (A) HLT
 - (B) END
@@ -891,7 +1011,7 @@ END and ORG only tell the assembler something.
 
 </details>
 
-**Q54.** *Subroutines.* Which are true?
+**Q62.** *Subroutines.* Which are true?
 
 - **A.** The return address must be saved at the call
 - **B.** A stack allows a subroutine to call itself
@@ -913,7 +1033,7 @@ Copying the text at each use is what a **macro** does.
 
 </details>
 
-**Q55.** *Microinstruction.* A control memory has 512 words. How many bits has the address of the next microinstruction?
+**Q63.** *Microinstruction.* A control memory has 512 words. How many bits has the address of the next microinstruction?
 
 - (A) 10
 - (B) 8
@@ -928,7 +1048,7 @@ Copying the text at each use is what a **macro** does.
 
 </details>
 
-**Q56.** *Two kinds of microcode.* Match each with its property.
+**Q64.** *Two kinds of microcode.* Match each with its property.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -952,7 +1072,7 @@ Horizontal microcode is quicker, vertical microcode saves memory.
 
 </details>
 
-**Q57.** *Programming the basic computer.* In Mano's basic computer, a loop that runs a fixed number of times usually stores a negative count and tests it with
+**Q65.** *Programming the basic computer.* In Mano's basic computer, a loop that runs a fixed number of times usually stores a negative count and tests it with
 
 - (A) BSA
 - (B) CLA
@@ -967,9 +1087,9 @@ Horizontal microcode is quicker, vertical microcode saves memory.
 
 ## 8. Central processing unit
 
-[Read this topic](../paper-2/unit-02/08-central-processing-unit.md) before you try questions 58 to 61.
+[Read this topic](../paper-2/unit-02/08-central-processing-unit.md) before you try questions 66 to 69.
 
-**Q58.** *Stack machine.* How does a zero-address machine work out (A + B) × C?
+**Q66.** *Stack machine.* How does a zero-address machine work out (A + B) × C?
 
 - (A) PUSH A, PUSH B, ADD, PUSH C, MUL
 - (B) PUSH A, PUSH B, PUSH C, ADD, MUL
@@ -984,7 +1104,7 @@ It is the postfix form A B + C ×.
 
 </details>
 
-**Q59.** *Effective address.* The program counter (already moved on) is 804 and the relative address is −12. Which address is used?
+**Q67.** *Effective address.* The program counter (already moved on) is 804 and the relative address is −12. Which address is used?
 
 - (A) 816
 - (B) 804
@@ -999,7 +1119,7 @@ It is the postfix form A B + C ×.
 
 </details>
 
-**Q60.** *RISC.* Which fit a RISC processor?
+**Q68.** *RISC.* Which fit a RISC processor?
 
 - **A.** Only load and store use the memory
 - **B.** Many registers
@@ -1021,7 +1141,7 @@ Different lengths and many addressing modes are typical of CISC.
 
 </details>
 
-**Q61.** *Flags.* Match each status flag with its meaning.
+**Q69.** *Flags.* Match each status flag with its meaning.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -1047,9 +1167,9 @@ Conditional jumps test these flags.
 
 ## 9. Pipelining and vector processing
 
-[Read this topic](../paper-2/unit-02/09-pipelining-and-vector-processing.md) before you try questions 62 to 67.
+[Read this topic](../paper-2/unit-02/09-pipelining-and-vector-processing.md) before you try questions 70 to 75.
 
-**Q62.** *Pipeline time.* A pipeline has 6 stages of 5 ns each. How long do 95 instructions take without stalls?
+**Q70.** *Pipeline time.* A pipeline has 6 stages of 5 ns each. How long do 95 instructions take without stalls?
 
 - (A) 500 ns
 - (B) 505 ns
@@ -1064,7 +1184,7 @@ Conditional jumps test these flags.
 
 </details>
 
-**Q63.** *Hazards.* Match each hazard with its cause.
+**Q71.** *Hazards.* Match each hazard with its cause.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -1088,7 +1208,7 @@ Branch prediction helps against control hazards.
 
 </details>
 
-**Q64.** *Stalls.* The ideal CPI is 1. 25% of the instructions are loads, and 40% of the loads cause 1 stall. What is the real CPI?
+**Q72.** *Stalls.* The ideal CPI is 1. 25% of the instructions are loads, and 40% of the loads cause 1 stall. What is the real CPI?
 
 - (A) 1.65
 - (B) 1.10
@@ -1103,7 +1223,7 @@ Branch prediction helps against control hazards.
 
 </details>
 
-**Q65.** *Flynn's classes.* Match each class with an example.
+**Q73.** *Flynn's classes.* Match each class with an example.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -1127,7 +1247,7 @@ S is single and M is multiple; I is instruction and D is data.
 
 </details>
 
-**Q66.** *Array processor.* An SIMD array processor has
+**Q74.** *Array processor.* An SIMD array processor has
 
 - (A) Many control units and one processing element
 - (B) One control unit and many processing elements
@@ -1140,7 +1260,7 @@ S is single and M is multiple; I is instruction and D is data.
 
 </details>
 
-**Q67.** *Arithmetic pipeline.* What is the correct order of stages in a floating-point addition pipeline?
+**Q75.** *Arithmetic pipeline.* What is the correct order of stages in a floating-point addition pipeline?
 
 - (A) Normalise, add mantissas, align mantissas, compare exponents
 - (B) Add mantissas, compare exponents, align mantissas, normalise
@@ -1155,9 +1275,9 @@ S is single and M is multiple; I is instruction and D is data.
 
 ## 10. Input-output organization
 
-[Read this topic](../paper-2/unit-02/10-input-output-organization.md) before you try questions 68 to 73.
+[Read this topic](../paper-2/unit-02/10-input-output-organization.md) before you try questions 76 to 81.
 
-**Q68.** *Modes of transfer.* Match each mode with its behaviour.
+**Q76.** *Modes of transfer.* Match each mode with its behaviour.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -1181,7 +1301,7 @@ The last one is a way of addressing, not of moving data.
 
 </details>
 
-**Q69.** *Cycle stealing.* In cycle stealing the DMA controller
+**Q77.** *Cycle stealing.* In cycle stealing the DMA controller
 
 - (A) reads the registers of the CPU
 - (B) changes the clock speed
@@ -1196,7 +1316,7 @@ Taking the bus for a whole block is called **burst mode**.
 
 </details>
 
-**Q70.** *Serial line.* A line runs at 9600 baud. Each character uses 1 start bit, 8 data bits and 1 stop bit. How many characters pass in a second?
+**Q78.** *Serial line.* A line runs at 9600 baud. Each character uses 1 start bit, 8 data bits and 1 stop bit. How many characters pass in a second?
 
 - (A) 1200
 - (B) 1066
@@ -1211,7 +1331,7 @@ Taking the bus for a whole block is called **burst mode**.
 
 </details>
 
-**Q71.** *Interrupts.* Which are true?
+**Q79.** *Interrupts.* Which are true?
 
 - **A.** In daisy chaining the device nearest to the CPU has the highest priority
 - **B.** A non-maskable interrupt cannot be switched off
@@ -1233,7 +1353,7 @@ In **polling**, software asks the devices one after another.
 
 </details>
 
-**Q72.** *Serial communication.* An asynchronous line runs at 19,200 baud with 1 start bit, 7 data bits, 1 parity bit and 1 stop bit. The maximum rate in characters per second is
+**Q80.** *Serial communication.* An asynchronous line runs at 19,200 baud with 1 start bit, 7 data bits, 1 parity bit and 1 stop bit. The maximum rate in characters per second is
 
 - (A) 19200
 - (B) 2400
@@ -1246,7 +1366,7 @@ In **polling**, software asks the devices one after another.
 
 </details>
 
-**Q73.** *Priority interrupt.* In a daisy-chain priority interrupt, the highest priority belongs to the device
+**Q81.** *Priority interrupt.* In a daisy-chain priority interrupt, the highest priority belongs to the device
 
 - (A) Nearest to the CPU on the acknowledge line
 - (B) That asked for service first
@@ -1261,9 +1381,9 @@ In **polling**, software asks the devices one after another.
 
 ## 11. Memory hierarchy
 
-[Read this topic](../paper-2/unit-02/11-memory-hierarchy.md) before you try questions 74 to 82.
+[Read this topic](../paper-2/unit-02/11-memory-hierarchy.md) before you try questions 82 to 90.
 
-**Q74.** *Average time.* A cache answers in 4 ns with a hit rate of 95%. A miss costs 60 ns more. What is the average time?
+**Q82.** *Average time.* A cache answers in 4 ns with a hit rate of 95%. A miss costs 60 ns more. What is the average time?
 
 - (A) 5 ns
 - (B) 7 ns
@@ -1278,7 +1398,7 @@ In **polling**, software asks the devices one after another.
 
 </details>
 
-**Q75.** *Address bits.* How many address and data lines has a 64K × 8 memory?
+**Q83.** *Address bits.* How many address and data lines has a 64K × 8 memory?
 
 - (A) 6 and 8
 - (B) 16 and 3
@@ -1293,7 +1413,7 @@ In **polling**, software asks the devices one after another.
 
 </details>
 
-**Q76.** *Chips.* How many 4K × 4 chips make a 32K × 8 memory?
+**Q84.** *Chips.* How many 4K × 4 chips make a 32K × 8 memory?
 
 - (A) 8
 - (B) 4
@@ -1308,7 +1428,7 @@ In **polling**, software asks the devices one after another.
 
 </details>
 
-**Q77.** *Set-associative.* A 4-way cache has 256 blocks of 16 bytes. Addresses have 24 bits. How many tag bits are there?
+**Q85.** *Set-associative.* A 4-way cache has 256 blocks of 16 bytes. Addresses have 24 bits. How many tag bits are there?
 
 - (A) 16
 - (B) 14
@@ -1323,7 +1443,7 @@ In **polling**, software asks the devices one after another.
 
 </details>
 
-**Q78.** *Mapping.* Match each way of placing blocks with its fact.
+**Q86.** *Mapping.* Match each way of placing blocks with its fact.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -1347,7 +1467,7 @@ The last one is a way of writing, not of placing.
 
 </details>
 
-**Q79.** *Speed.* Order these from quickest to slowest.
+**Q87.** *Speed.* Order these from quickest to slowest.
 
 - **A.** Magnetic disk
 - **B.** L1 cache
@@ -1369,7 +1489,7 @@ The quicker a memory is, the smaller and dearer it is.
 
 </details>
 
-**Q80.** *RAM and ROM.* Which statements are true?
+**Q88.** *RAM and ROM.* Which statements are true?
 
 - **A.** DRAM must be refreshed
 - **B.** SRAM is quicker than DRAM
@@ -1391,7 +1511,7 @@ A DRAM bit needs one transistor and a capacitor. An SRAM bit needs about six tra
 
 </details>
 
-**Q81.** *Locality.* Read the assertion and the reason, then choose.
+**Q89.** *Locality.* Read the assertion and the reason, then choose.
 
 - **Assertion A:** A small cache can answer most memory requests.
 - **Reason R:** Cache memory is usually built from SRAM.
@@ -1411,7 +1531,7 @@ Both are true. The reason for A is locality: programs use the same and neighbour
 
 </details>
 
-**Q82.** *Memory interleaving.* A memory has 8 modules with low-order interleaving. Address 45 (decimal) lies in module
+**Q90.** *Memory interleaving.* A memory has 8 modules with low-order interleaving. Address 45 (decimal) lies in module
 
 - (A) 6
 - (B) 5
@@ -1426,9 +1546,9 @@ Both are true. The reason for A is locality: programs use the same and neighbour
 
 ## 12. Multiprocessors
 
-[Read this topic](../paper-2/unit-02/12-multiprocessors.md) before you try questions 83 to 86.
+[Read this topic](../paper-2/unit-02/12-multiprocessors.md) before you try questions 91 to 94.
 
-**Q83.** *Connections.* Match each network with its property.
+**Q91.** *Connections.* Match each network with its property.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -1452,7 +1572,7 @@ The Omega network is a multistage network.
 
 </details>
 
-**Q84.** *Amdahl.* 90% of a program can run in parallel. What is the speed-up with 9 processors?
+**Q92.** *Amdahl.* 90% of a program can run in parallel. What is the speed-up with 9 processors?
 
 - (A) 10
 - (B) 8.1
@@ -1467,7 +1587,7 @@ The Omega network is a multistage network.
 
 </details>
 
-**Q85.** *Memory of multiprocessors.* Which are true?
+**Q93.** *Memory of multiprocessors.* Which are true?
 
 - **A.** In UMA, all memory is equally far from every processor
 - **B.** In NUMA, the own memory is quicker
@@ -1489,7 +1609,7 @@ Loosely coupled processors have their own memory and send messages.
 
 </details>
 
-**Q86.** *Test and set.* Why must "test and set" be one step that cannot be divided?
+**Q94.** *Test and set.* Why must "test and set" be one step that cannot be divided?
 
 - (A) So that the clock can be slower
 - (B) So that the program becomes shorter

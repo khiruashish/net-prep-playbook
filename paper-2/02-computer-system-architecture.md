@@ -11,7 +11,7 @@
 | [3. Flip-flops and sequential circuits](unit-02/03-flip-flops-and-sequential-circuits.md) | 12 | 11 |
 | [4. Data representation](unit-02/04-data-representation.md) | 11 | 27 |
 | [5. Register transfer and microoperations](unit-02/05-register-transfer-and-microoperations.md) | 5 | 2 |
-| [6. Basic computer organization](unit-02/06-basic-computer-organization.md) | 8 | 14 |
+| [6. Basic computer organization](unit-02/06-basic-computer-organization.md) | 16 | 14 |
 | [7. Assembly and microprogrammed control](unit-02/07-assembly-and-microprogrammed-control.md) | 5 | 22 |
 | [8. Central processing unit](unit-02/08-central-processing-unit.md) | 4 | 10 |
 | [9. Pipelining and vector processing](unit-02/09-pipelining-and-vector-processing.md) | 6 | 13 |
