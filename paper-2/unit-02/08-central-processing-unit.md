@@ -120,6 +120,22 @@ flowchart TD
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q13; [June 2019](../../previous-papers/2019.md?id=june-2019) Q11; [December 2019](../../previous-papers/2019.md?id=december-2019) Q86.
 
+### Matching addressing modes to uses
+
+| Mode | Typical use |
+|---|---|
+| Immediate | Constants |
+| Direct | Global variables |
+| Indirect | Pointers |
+| Register indirect | Walking through memory |
+| Indexed | Arrays |
+| Base register | Moving programs in memory (relocation) |
+| Relative | Short jumps; code that can run anywhere |
+| Auto-increment and decrement | Loops, stacks |
+| Implied | CMA, PUSH: the operand is understood |
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q4.
+
 ### Status flags and program control
 
 After each calculation the ALU sets **flags**: **Z** (zero), **S** (negative), **C** (carry), **V** (overflow). A conditional jump looks at them. "Jump if equal" is really "subtract and jump if Z = 1".
@@ -144,22 +160,6 @@ All the flags, with 8-bit examples: [flag register](06-basic-computer-organizati
 Some RISC chips use **register windows**: a call uses the next set of registers instead of saving to memory.
 
 **Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q89.
-
-### Matching addressing modes to uses
-
-| Mode | Typical use |
-|---|---|
-| Immediate | Constants |
-| Direct | Global variables |
-| Indirect | Pointers |
-| Register indirect | Walking through memory |
-| Indexed | Arrays |
-| Base register | Moving programs in memory (relocation) |
-| Relative | Short jumps; code that can run anywhere |
-| Auto-increment and decrement | Loops, stacks |
-| Implied | CMA, PUSH: the operand is understood |
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q4.
 
 ### Special registers and RISC, in exam words
 

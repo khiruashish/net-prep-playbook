@@ -70,6 +70,24 @@ Here A ∪ A′ is not everything: 0.7 OR 0.3 is 0.7, not 1. The "in or out" law
 
 **Trapezium (a, b, c, d):** flat top from b to c. **Gaussian** and **bell:** smooth curves.
 
+### Crossover point, λ-cuts and more pairs
+
+- **Core:** membership 1. **Support:** more than 0. **Crossover point:** exactly **0.5**.
+- **λ-cut of a relation:** put 1 where the value is at least λ, otherwise 0. The cut of a union is the union of the cuts; the same for intersection. For the **complement** it fails, except at λ = 0.5.
+
+| Operation | Formula |
+|---|---|
+| Bounded sum | min(1, a + b) |
+| Bounded difference | max(0, a − b) |
+| Algebraic sum | a + b − ab |
+| Algebraic product | ab |
+
+**A less common dual pair:** AND = ab/(a + b − ab), OR = (a + b − 2ab)/(1 − ab).
+
+**Rule models:** Mamdani (the answer is a fuzzy set), Takagi-Sugeno-Kang (a formula), Kosko's standard additive model. The last two are called **additive** rule models, because they add up the results of the rules.
+
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q61, Q62; [December 2023](../../previous-papers/2023.md?id=december-2023) Q38; [June 2025](../../previous-papers/2025.md?id=june-2025) Q60, Q74.
+
 ### More operations
 
 A(x) = 0.6, B(x) = 0.3.
@@ -85,6 +103,22 @@ A(x) = 0.6, B(x) = 0.3.
 An AND rule is a **t-norm** (min, product). An OR rule is a **t-conorm** (max, algebraic sum).
 
 **Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q60.
+
+### Pairs of fuzzy operations
+
+A t-norm (AND) and a t-conorm (OR, also called s-norm) form a **dual pair** if De Morgan links them: S(a, b) = 1 − T(1 − a, 1 − b).
+
+| AND | OR |
+|---|---|
+| min(a, b) | max(a, b) |
+| ab | a + b − ab |
+| max(0, a + b − 1) | min(1, a + b) |
+
+**α-cuts shrink:** if α₁ &lt; α₂, the α₂-cut lies inside the α₁-cut.
+
+**Parts of a fuzzy system:** fuzzifier, rule base, inference engine, defuzzifier.
+
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q94, Q95; [June 2023](../../previous-papers/2023.md?id=june-2023) Q28.
 
 ### Linguistic variables and hedges
 
@@ -115,6 +149,17 @@ A fuzzy relation can be reflexive (diagonal all 1), symmetric and max-min transi
 
 **Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q74.
 
+### Composition with larger relations, worked
+
+R (2 × 2) has rows (0.6, 0.3) and (0.2, 0.9). S (2 × 3) has rows (1, 0.5, 0.3) and (0.8, 0.4, 0.7).
+
+- Row 1: max(min(0.6, 1), min(0.3, 0.8)) = 0.6; max(0.5, 0.3) = 0.5; max(0.3, 0.3) = 0.3
+- Row 2: max(0.2, 0.8) = 0.8; max(0.2, 0.4) = 0.4; max(0.2, 0.7) = 0.7
+
+Result: (0.6, 0.5, 0.3) and (0.8, 0.4, 0.7).
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q71.
+
 ### Fuzzy control: a fan, worked
 
 Temperature 28. "Warm" = 0.4 and "hot" = triangle (25, 35, 45) gives 0.3.
@@ -143,51 +188,6 @@ flowchart LR
 **Worked example.** Outputs 10, 20, 30 with memberships 0.2, 0.8, 0.5. Centroid = (2 + 16 + 15)/1.5 = **22**. Max-membership = 20.
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q96.
-
-### Composition with larger relations, worked
-
-R (2 × 2) has rows (0.6, 0.3) and (0.2, 0.9). S (2 × 3) has rows (1, 0.5, 0.3) and (0.8, 0.4, 0.7).
-
-- Row 1: max(min(0.6, 1), min(0.3, 0.8)) = 0.6; max(0.5, 0.3) = 0.5; max(0.3, 0.3) = 0.3
-- Row 2: max(0.2, 0.8) = 0.8; max(0.2, 0.4) = 0.4; max(0.2, 0.7) = 0.7
-
-Result: (0.6, 0.5, 0.3) and (0.8, 0.4, 0.7).
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q71.
-
-### Pairs of fuzzy operations
-
-A t-norm (AND) and a t-conorm (OR, also called s-norm) form a **dual pair** if De Morgan links them: S(a, b) = 1 − T(1 − a, 1 − b).
-
-| AND | OR |
-|---|---|
-| min(a, b) | max(a, b) |
-| ab | a + b − ab |
-| max(0, a + b − 1) | min(1, a + b) |
-
-**α-cuts shrink:** if α₁ &lt; α₂, the α₂-cut lies inside the α₁-cut.
-
-**Parts of a fuzzy system:** fuzzifier, rule base, inference engine, defuzzifier.
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q94, Q95; [June 2023](../../previous-papers/2023.md?id=june-2023) Q28.
-
-### Crossover point, λ-cuts and more pairs
-
-- **Core:** membership 1. **Support:** more than 0. **Crossover point:** exactly **0.5**.
-- **λ-cut of a relation:** put 1 where the value is at least λ, otherwise 0. The cut of a union is the union of the cuts; the same for intersection. For the **complement** it fails, except at λ = 0.5.
-
-| Operation | Formula |
-|---|---|
-| Bounded sum | min(1, a + b) |
-| Bounded difference | max(0, a − b) |
-| Algebraic sum | a + b − ab |
-| Algebraic product | ab |
-
-**A less common dual pair:** AND = ab/(a + b − ab), OR = (a + b − 2ab)/(1 − ab).
-
-**Rule models:** Mamdani (the answer is a fuzzy set), Takagi-Sugeno-Kang (a formula), Kosko's standard additive model. The last two are called **additive** rule models, because they add up the results of the rules.
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q61, Q62; [December 2023](../../previous-papers/2023.md?id=december-2023) Q38; [June 2025](../../previous-papers/2025.md?id=june-2025) Q60, Q74.
 
 ## Exam notes
 

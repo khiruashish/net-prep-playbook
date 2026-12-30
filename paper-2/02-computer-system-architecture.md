@@ -19,6 +19,8 @@
 | [11. Memory hierarchy](unit-02/11-memory-hierarchy.md) | 9 | 26 |
 | [12. Multiprocessors](unit-02/12-multiprocessors.md) | 4 | 12 |
 
+**Order:** go from 1 to 12. This is the order of the official syllabus. If binary numbers are new to you, first read "The basics" and "Changing between number systems" in [topic 4](unit-02/04-data-representation.md), then start with topic 1.
+
 The last column counts questions in 19 papers, December 2016 to June 2026.
 
 ## Revision notes

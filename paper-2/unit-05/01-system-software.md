@@ -77,15 +77,6 @@ flowchart TD
 
 A **just-in-time (JIT)** compiler translates the busy parts while running, as in Java. A **cross compiler** runs on one machine and makes code for another. A compiler written in its own language is built by **bootstrapping**.
 
-### Linking and relocation, worked
-
-File A is placed at address 0 and calls function f, which is in file B. The linker puts B after A, at address 200. If f is at place 30 in B, its final address is 230, and the call in A is corrected to 230.
-
-- **External reference:** a name used here and defined elsewhere.
-- **Relocation:** adjusting addresses because the program was moved.
-- **Static linking:** library code is copied in. Large file, no surprises.
-- **Dynamic linking:** joined while loading or running. Small file, shared copy (.dll, .so).
-
 ### Macros in detail
 
 ```text
@@ -99,6 +90,15 @@ INCR  TOTAL      / becomes three lines with TOTAL
 ```
 
 &X is a **parameter**. **Conditional macros** (AIF, AGO) keep or skip lines. **Nested macros** use one macro inside another. Expansion happens before assembly, so it adds no delay when running.
+
+### Linking and relocation, worked
+
+File A is placed at address 0 and calls function f, which is in file B. The linker puts B after A, at address 200. If f is at place 30 in B, its final address is 230, and the call in A is corrected to 230.
+
+- **External reference:** a name used here and defined elsewhere.
+- **Relocation:** adjusting addresses because the program was moved.
+- **Static linking:** library code is copied in. Large file, no surprises.
+- **Dynamic linking:** joined while loading or running. Small file, shared copy (.dll, .so).
 
 ### Loaders and debuggers
 
@@ -119,6 +119,12 @@ flowchart TD
 | Dynamic | Loads a part only when needed |
 
 A **debugger** lets you stop at a breakpoint, run one step, look at variables and see which function called which (**stack trace**).
+
+### Load-and-go assembler
+
+It writes the machine code **straight into memory** and starts it. No object file is made, so it is quick for small student programs, but the program must be assembled again every time.
+
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q97.
 
 ### Lex, YACC and what the linker does
 
@@ -142,12 +148,6 @@ A **debugger** lets you stop at a breakpoint, run one step, look at variables an
 | Cross compiler | Runs on machine A, makes code for machine B |
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q90; [June 2026](../../previous-papers/2026.md?id=june-2026) Q96.
-
-### Load-and-go assembler
-
-It writes the machine code **straight into memory** and starts it. No object file is made, so it is quick for small student programs, but the program must be assembled again every time.
-
-**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q97.
 
 ## Exam notes
 

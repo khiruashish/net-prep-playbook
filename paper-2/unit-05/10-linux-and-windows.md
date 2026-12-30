@@ -77,29 +77,20 @@ For normal jobs Linux long used the **completely fair scheduler (CFS)**: the job
 
 **Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q23.
 
-### Windows design and components
+### The four objects of Linux VFS
 
-Goals: security, reliability, running old programs, speed, portability and many languages.
+| Object | Stands for |
+|---|---|
+| **Superblock** | A whole mounted file system |
+| **Inode** | One file |
+| **Dentry** | One part of a path, such as "home" |
+| **File** | One **open** file |
 
-```mermaid
-flowchart TD
-  A[Apps and subsystems, user mode] --> E[Executive: processes, memory, I/O, security]
-  E --> K[Kernel: threads, interrupts] --> H[HAL] --> W[Hardware]
-```
+**Shell patterns:** \* any letters, ? one letter, [abc] one of these. Example: ls ?a\*.c lists bat.c and max.c, not a.c.
 
-The **HAL** hides differences between machines. The **executive** includes the object manager, memory manager, process manager, I/O manager and security monitor.
+**Pipes:** ls ∣ wc -l counts files.
 
-### Terminal services and fast user switching
-
-**Terminal services (remote desktop)** let you use a Windows computer from another place: only the screen, keyboard and mouse travel. **Fast user switching** lets a second person log in while the first person's programs stay open.
-
-### NTFS and Windows networking
-
-In **NTFS** everything is a file, described in the **master file table (MFT)**. Very small files are kept inside the MFT itself. It has a log for recovery, compression, encryption (EFS) and access lists.
-
-**Networking:** **SMB** for shared folders and printers, **domains** and **Active Directory** for managing many computers together.
-
-**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q67.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q50; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q80.
 
 ### The UNIX file system on disk
 
@@ -139,21 +130,6 @@ A file **name** is in the directory, not in the inode.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q74, Q75; [July 2018](../../previous-papers/july-2018-paper-2.md) Q55.
 
-### The four objects of Linux VFS
-
-| Object | Stands for |
-|---|---|
-| **Superblock** | A whole mounted file system |
-| **Inode** | One file |
-| **Dentry** | One part of a path, such as "home" |
-| **File** | One **open** file |
-
-**Shell patterns:** \* any letters, ? one letter, [abc] one of these. Example: ls ?a\*.c lists bat.c and max.c, not a.c.
-
-**Pipes:** ls ∣ wc -l counts files.
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q50; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q80.
-
 ### Interrupt levels and small facts about Linux
 
 **Priority, low to high:** user programs → kernel system service routines → **bottom half** handlers → **top half** handlers.
@@ -165,6 +141,30 @@ The **top half** answers the device quickly. The **bottom half** does the slow r
 **lpr** prints a file. **kill** sends a signal. **exec** loads a new program into the present process.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q68; [November 2021](../../previous-papers/2021.md?id=november-2021) Q74; [December 2023](../../previous-papers/2023.md?id=december-2023) Q19, Q80; [June 2025](../../previous-papers/2025.md?id=june-2025) Q30.
+
+### Windows design and components
+
+Goals: security, reliability, running old programs, speed, portability and many languages.
+
+```mermaid
+flowchart TD
+  A[Apps and subsystems, user mode] --> E[Executive: processes, memory, I/O, security]
+  E --> K[Kernel: threads, interrupts] --> H[HAL] --> W[Hardware]
+```
+
+The **HAL** hides differences between machines. The **executive** includes the object manager, memory manager, process manager, I/O manager and security monitor.
+
+### Terminal services and fast user switching
+
+**Terminal services (remote desktop)** let you use a Windows computer from another place: only the screen, keyboard and mouse travel. **Fast user switching** lets a second person log in while the first person's programs stay open.
+
+### NTFS and Windows networking
+
+In **NTFS** everything is a file, described in the **master file table (MFT)**. Very small files are kept inside the MFT itself. It has a log for recovery, compression, encryption (EFS) and access lists.
+
+**Networking:** **SMB** for shared folders and printers, **domains** and **Active Directory** for managing many computers together.
+
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q67.
 
 ## Exam notes
 

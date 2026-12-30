@@ -68,6 +68,37 @@ CRC with a good generator of degree r finds all bursts of length up to r.
 
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q34; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q36.
 
+### What a CRC can catch
+
+- **All single-bit errors**, if the generator has more than one term.
+- **All odd numbers of errors**, if **(x + 1)** is a factor of the generator.
+- **All double errors**, if the generator does not divide xᵏ + 1 for the lengths used.
+- **All bursts** of length up to r (the degree).
+
+**Worked example.** Window needed: 100-byte packets, 64 kbps, 100 ms round trip. Pipe = 64,000 × 0.1 = 6400 bits = 800 bytes = 8 packets. With the sending time of the packet itself, 9.
+
+**Routing words:** **static (non-adaptive)** ignores present traffic; **adaptive** reacts. **Distance vector** tables are exchanged with neighbours; **link state** routers know the whole map and run Dijkstra.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q26, Q27, Q30; [December 2016](../../previous-papers/december-2016-paper-2.md) Q29, Q30; [November 2017](../../previous-papers/november-2017-paper-2.md) Q27.
+
+### Choke packets, code distance and CRC facts
+
+**Choke packet:** a crowded router sends a message **back to the source**: slow down. **Backpressure:** each router slows the one before it. **Explicit signal:** a bit set in ordinary packets.
+
+**Distance:** to **detect** s errors you need distance s + 1; to **correct** t errors, 2t + 1.
+
+**Worked example.** Allowed words 000000, 000111, 111000, 111111: distance 3. If 000110 arrives, the nearest is **000111**.
+
+**CRC:** if x + 1 divides the generator, every odd number of wrong bits is found.
+
+**Controlled access:** reservation, polling, token passing. **Channelisation:** FDMA, TDMA, CDMA. **Random:** ALOHA, CSMA.
+
+CDMA uses **Walsh codes**.
+
+**Bandwidth-delay product** = bits that fit in the pipe. Example: 2 Mbps × 20 ms = 40,000 bits.
+
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q31; [November 2021](../../previous-papers/2021.md?id=november-2021) Q100; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q36; [December 2024](../../previous-papers/2024.md?id=december-2024) Q3, Q17; [June 2025](../../previous-papers/2025.md?id=june-2025) Q24, Q38, Q39; [June 2026](../../previous-papers/2026.md?id=june-2026) Q123.
+
 ### Flow and error control: three ARQ methods
 
 | | Stop-and-wait | Go-back-N | Selective repeat |
@@ -142,6 +173,37 @@ flowchart TD
 
 **Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q59; [December 2024](../../previous-papers/2024.md?id=december-2024) Q29; [June 2026](../../previous-papers/2026.md?id=june-2026) Q132.
 
+### How many stations succeed? ALOHA, worked
+
+If each of n stations sends with chance p in a slot, exactly **one** sends with chance **n p (1 − p)ⁿ⁻¹**. It is best when p = 1/n, and tends to 1/e ≈ 0.368 for many stations.
+
+**Worked example.** n = 3, p = 1/3: 3 × 1/3 × (2/3)² = 4/9 ≈ 0.444.
+
+**Throughput:** slotted S = G e^(−G), pure S = G e^(−2G), where G = average frames tried in one frame time.
+
+**Worked example.** Slotted ALOHA, 100-bit frames, 100 kbps: a frame takes 1 ms. If all stations together make 500 frames a second, G = 0.5. S = 0.5 × e^(−0.5) = **0.303**, so about 152 frames a second succeed.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q25; [July 2018](../../previous-papers/july-2018-paper-2.md) Q41.
+
+### Wi-Fi waiting times and hidden nodes
+
+Wi-Fi gives priority by **how long you wait** after the channel is free. A shorter wait goes first.
+
+| Gap | Length | Used for |
+|---|---|---|
+| **SIFS** | Shortest | ACK, CTS |
+| **PIFS** | SIFS + 1 slot | The access point |
+| **DIFS** | SIFS + 2 slots | Ordinary data |
+| **EIFS** | Longest | After a damaged frame |
+
+**1-persistent CSMA** sends at once when free: small delay under light load, many clashes under heavy load.
+
+**Link state:** every router makes a packet about its own links, **floods** it, holds the same map and runs **Dijkstra**. Count to infinity is a problem of **distance vector**.
+
+**Frame size from cable:** = 2 km, 2 × 10⁸ m/s, 10 Mbps: round trip 20 µs → 200 bits.
+
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q17; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q111, Q114, Q117.
+
 ### Controlled access and channelisation
 
 **Reservation:** book a slot first. **Polling:** a main station asks each in turn. **Token passing:** whoever holds the token may send. There are no clashes, but the token must not be lost.
@@ -149,6 +211,24 @@ flowchart TD
 **FDMA:** own frequency. **TDMA:** own time. **CDMA:** own code. Codes are **orthogonal**: multiply and add gives 0.
 
 **Worked example.** Codes A = (+1, +1), B = (+1, −1). A sends +1 and B sends −1: line = (1 − 1, 1 + 1) = (0, 2). To hear A: (0 × 1 + 2 × 1)/2 = **+1**. To hear B: (0 − 2)/2 = **−1**. Both are read correctly.
+
+### CDMA with Walsh codes
+
+**Walsh codes** come from a small pattern repeated:
+
+```text
+W1 = [+1]
+W2 = [+1 +1]        W4 = [+1 +1 +1 +1]
+     [+1 -1]             [+1 -1 +1 -1]
+                         [+1 +1 -1 -1]
+                         [+1 -1 -1 +1]
+```
+
+Any two rows multiply and add up to 0: they are **orthogonal**. So 4 stations can talk together, each with one row. The size is always a power of 2.
+
+**Worked example.** 13 stations need codes of length 16.
+
+**Asked in:** December 2024 Q16 (from an unofficial copy).
 
 ### Routing algorithms, worked
 
@@ -191,86 +271,6 @@ flowchart LR
 **Worked example.** Token bucket: capacity C = 1 Mb, token rate r = 2 Mbps, output M = 10 Mbps. Longest burst = C/(M − r) = 1/8 = **0.125 s**.
 
 **Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q34.
-
-### How many stations succeed? ALOHA, worked
-
-If each of n stations sends with chance p in a slot, exactly **one** sends with chance **n p (1 − p)ⁿ⁻¹**. It is best when p = 1/n, and tends to 1/e ≈ 0.368 for many stations.
-
-**Worked example.** n = 3, p = 1/3: 3 × 1/3 × (2/3)² = 4/9 ≈ 0.444.
-
-**Throughput:** slotted S = G e^(−G), pure S = G e^(−2G), where G = average frames tried in one frame time.
-
-**Worked example.** Slotted ALOHA, 100-bit frames, 100 kbps: a frame takes 1 ms. If all stations together make 500 frames a second, G = 0.5. S = 0.5 × e^(−0.5) = **0.303**, so about 152 frames a second succeed.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q25; [July 2018](../../previous-papers/july-2018-paper-2.md) Q41.
-
-### What a CRC can catch
-
-- **All single-bit errors**, if the generator has more than one term.
-- **All odd numbers of errors**, if **(x + 1)** is a factor of the generator.
-- **All double errors**, if the generator does not divide xᵏ + 1 for the lengths used.
-- **All bursts** of length up to r (the degree).
-
-**Worked example.** Window needed: 100-byte packets, 64 kbps, 100 ms round trip. Pipe = 64,000 × 0.1 = 6400 bits = 800 bytes = 8 packets. With the sending time of the packet itself, 9.
-
-**Routing words:** **static (non-adaptive)** ignores present traffic; **adaptive** reacts. **Distance vector** tables are exchanged with neighbours; **link state** routers know the whole map and run Dijkstra.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q26, Q27, Q30; [December 2016](../../previous-papers/december-2016-paper-2.md) Q29, Q30; [November 2017](../../previous-papers/november-2017-paper-2.md) Q27.
-
-### CDMA with Walsh codes
-
-**Walsh codes** come from a small pattern repeated:
-
-```text
-W1 = [+1]
-W2 = [+1 +1]        W4 = [+1 +1 +1 +1]
-     [+1 -1]             [+1 -1 +1 -1]
-                         [+1 +1 -1 -1]
-                         [+1 -1 -1 +1]
-```
-
-Any two rows multiply and add up to 0: they are **orthogonal**. So 4 stations can talk together, each with one row. The size is always a power of 2.
-
-**Worked example.** 13 stations need codes of length 16.
-
-**Asked in:** December 2024 Q16 (from an unofficial copy).
-
-### Wi-Fi waiting times and hidden nodes
-
-Wi-Fi gives priority by **how long you wait** after the channel is free. A shorter wait goes first.
-
-| Gap | Length | Used for |
-|---|---|---|
-| **SIFS** | Shortest | ACK, CTS |
-| **PIFS** | SIFS + 1 slot | The access point |
-| **DIFS** | SIFS + 2 slots | Ordinary data |
-| **EIFS** | Longest | After a damaged frame |
-
-**1-persistent CSMA** sends at once when free: small delay under light load, many clashes under heavy load.
-
-**Link state:** every router makes a packet about its own links, **floods** it, holds the same map and runs **Dijkstra**. Count to infinity is a problem of **distance vector**.
-
-**Frame size from cable:** = 2 km, 2 × 10⁸ m/s, 10 Mbps: round trip 20 µs → 200 bits.
-
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q17; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q111, Q114, Q117.
-
-### Choke packets, code distance and CRC facts
-
-**Choke packet:** a crowded router sends a message **back to the source**: slow down. **Backpressure:** each router slows the one before it. **Explicit signal:** a bit set in ordinary packets.
-
-**Distance:** to **detect** s errors you need distance s + 1; to **correct** t errors, 2t + 1.
-
-**Worked example.** Allowed words 000000, 000111, 111000, 111111: distance 3. If 000110 arrives, the nearest is **000111**.
-
-**CRC:** if x + 1 divides the generator, every odd number of wrong bits is found.
-
-**Controlled access:** reservation, polling, token passing. **Channelisation:** FDMA, TDMA, CDMA. **Random:** ALOHA, CSMA.
-
-CDMA uses **Walsh codes**.
-
-**Bandwidth-delay product** = bits that fit in the pipe. Example: 2 Mbps × 20 ms = 40,000 bits.
-
-**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q31; [November 2021](../../previous-papers/2021.md?id=november-2021) Q100; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q36; [December 2024](../../previous-papers/2024.md?id=december-2024) Q3, Q17; [June 2025](../../previous-papers/2025.md?id=june-2025) Q24, Q38, Q39; [June 2026](../../previous-papers/2026.md?id=june-2026) Q123.
 
 ## Exam notes
 

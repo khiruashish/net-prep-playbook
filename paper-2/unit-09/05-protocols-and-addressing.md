@@ -60,6 +60,65 @@
 
 The header has 20 to 60 bytes. The TTL stops packets from travelling for ever.
 
+### Reading IPv4 header numbers, worked
+
+Header begins 45 00 02 58 … 40 06 …
+
+- 4 = IPv4. 5 = header of 5 × 4 = **20 bytes**.
+- 0258 in hex = **600** bytes in all, so 580 bytes of data. Efficiency = 580/600 = 96.7%.
+- 40 in hex = 64: it may pass at most **64** more routers.
+- 06 = **TCP** (17 = UDP, 1 = ICMP, 2 = IGMP).
+
+**MTU:** the largest packet a link carries. If the **DF** ("do not fragment") bit is 1 and the packet is too large, the router drops it and sends an ICMP message.
+
+**What may change on the way?** TTL, checksum (because the TTL changed), fragment fields. The source and destination stay, without NAT.
+
+**Special addresses:** 127.x.x.x is the **loopback**: your own machine. **IGMP** manages multicast groups. ICMP reports to the **sender**, not the receiver. IP itself is **unreliable** and connectionless.
+
+**Class B with mask 255.255.240.0:** 12 host bits, so 4094 hosts.
+
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q85; [June 2023](../../previous-papers/2023.md?id=june-2023) Q96, Q97, Q98, Q99, Q100; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q19; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q115; [June 2026](../../previous-papers/2026.md?id=june-2026) Q125.
+
+### Fragmentation, worked
+
+A packet of 4000 bytes (20 header + 3980 data) must cross a link that allows 1500.
+
+| Piece | Data | Offset (÷ 8) | More pieces? |
+|---|---|---|---|
+| 1 | 1480 | 0 | Yes |
+| 2 | 1480 | 185 | Yes |
+| 3 | 1020 | 370 | No |
+
+The data of each piece except the last must be a multiple of 8. In IPv4 only the final receiver joins them.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q63; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q61; [June 2023](../../previous-papers/2023.md?id=june-2023) Q55.
+
+### Binary addresses and largest sizes
+
+**Worked example.** 11000000 10101000 00000101 00001010 = 192.168.5.10. Turn each group of 8 separately.
+
+**MAC address:** 48 bits in every kind of Ethernet, Gigabit too.
+
+An IP packet holds at most 65,535 bytes. Minus 20 (IP) and 20 (TCP) leaves **65,495** bytes of TCP data in one segment. The application itself may hand TCP any amount; TCP cuts it into segments.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q27; [November 2017](../../previous-papers/november-2017-paper-2.md) Q28; [July 2018](../../previous-papers/july-2018-paper-2.md) Q43.
+
+### How much of IPv4 has each class?
+
+| Class | First bits | Share of all addresses |
+|---|---|---|
+| A | 0 | 50% |
+| B | 10 | 25% |
+| C | 110 | 12.5% |
+| D | 1110 | 6.25% |
+| E | 1111 | 6.25% |
+
+Each further fixed bit halves the share. Class A has few networks, but they are huge.
+
+**Kinds of delivery:** **unicast** (one receiver), **multicast** (a group), **broadcast** (all in the network), **anycast** (the nearest of a group).
+
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q88.
+
 ### Subnetting, worked
 
 **Worked example.** Divide 200.10.20.0/24 into 4 equal subnets. 4 = 2², so borrow 2 bits: /26. Mask 255.255.255.192. Each has 64 addresses and 62 usable.
@@ -77,19 +136,17 @@ The header has 20 to 60 bytes. The TTL stops packets from travelling for ever.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q87; [November 2021](../../previous-papers/2021.md?id=november-2021) Q95; [September 2022](../../previous-papers/2022.md?id=september-2022) Q48; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q91, Q93, Q94, Q95.
 
-### Fragmentation, worked
+### Longest prefix match
 
-A packet of 4000 bytes (20 header + 3980 data) must cross a link that allows 1500.
+A router chooses the matching line with the **longest** mask.
 
-| Piece | Data | Offset (÷ 8) | More pieces? |
-|---|---|---|---|
-| 1 | 1480 | 0 | Yes |
-| 2 | 1480 | 185 | Yes |
-| 3 | 1020 | 370 | No |
+**Worked example.** Lines: 10.1.0.0/16 → R1, 10.1.8.0/21 → R2, otherwise R3. Packet to 10.1.9.5: it fits /16, and also /21 (10.1.8.0 to 10.1.15.255). It goes to **R2**.
 
-The data of each piece except the last must be a multiple of 8. In IPv4 only the final receiver joins them.
+**Which subnet mask?** = Need 200 subnets from a class B: 8 bits (256): mask 255.255.255.0.
 
-**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q63; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q61; [June 2023](../../previous-papers/2023.md?id=june-2023) Q55.
+**Two hosts, each with its own mask,** may disagree about being in the same network. Test with **each** mask.
+
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q87; [June 2019](../../previous-papers/2019.md?id=june-2019) Q84; [December 2019](../../previous-papers/2019.md?id=december-2019) Q53; [November 2021](../../previous-papers/2021.md?id=november-2021) Q95; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q62; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q92; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q58, Q69, Q80.
 
 ### IPv6
 
@@ -164,6 +221,17 @@ Doubling up to 8, then +1. **If a timer ends** at window 10: threshold = 5 and t
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q88; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q62; [December 2023](../../previous-papers/2023.md?id=december-2023) Q61.
 
+### When a TCP partner disappears
+
+The server crashes and starts again. It knows nothing about the old connection.
+
+- **The client sends something:** the server answers with **RST**, and the client learns that the connection is gone.
+- **The client only waits:** nothing arrives, so it may wait for ever.
+
+The **keepalive timer** solves the second case: after a long silence TCP sends a small test message. With no answer after several tries, the connection is closed.
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q90; [June 2023](../../previous-papers/2023.md?id=june-2023) Q8.
+
 ### SCTP
 
 **Stream Control Transmission Protocol** takes good points of both: reliable like TCP, keeps message borders like UDP.
@@ -178,13 +246,19 @@ Doubling up to 8, then +1. **If a timer ends** at window 10: threshold = 5 and t
 
 A loss in one stream does not hold up the others. It is used in telephone signalling.
 
-### WWW: URL and HTTP
+### DHCP step by step, and booting
 
-**URL parts:** https://www.example.com:443/shop/item?id=5#price: protocol, host, port, path, query, fragment.
+```mermaid
+sequenceDiagram
+  New PC->>Everyone: DISCOVER (from 0.0.0.0)
+  DHCP server->>New PC: OFFER 192.168.1.20
+  New PC->>Everyone: REQUEST that one
+  DHCP server->>New PC: ACK, yours for 24 hours
+```
 
-HTTP is **stateless**: it forgets you after each request, so cookies help. **Methods:** GET, POST, PUT, DELETE. **Codes:** 200 OK, 301 moved, 404 not found, 500 server error. **Persistent** connections (HTTP/1.1) reuse one TCP connection for many files.
+Remember **DORA**. A computer with no address yet writes **0.0.0.0** ("this host"). **255.255.255.255** means everyone on this network. Older helpers: **RARP** (MAC to IP) and **BOOTP** (fixed list).
 
-**Worked example.** A page with 10 pictures and a round trip of 100 ms, ignoring sending time. Without reuse: 11 files × 2 round trips = 2.2 s. With one reused connection: 1 + 11 = 12 round trips = 1.2 s.
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q30.
 
 ### DNS
 
@@ -206,6 +280,14 @@ sequenceDiagram
 
 **Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q56.
 
+### WWW: URL and HTTP
+
+**URL parts:** https://www.example.com:443/shop/item?id=5#price: protocol, host, port, path, query, fragment.
+
+HTTP is **stateless**: it forgets you after each request, so cookies help. **Methods:** GET, POST, PUT, DELETE. **Codes:** 200 OK, 301 moved, 404 not found, 500 server error. **Persistent** connections (HTTP/1.1) reuse one TCP connection for many files.
+
+**Worked example.** A page with 10 pictures and a round trip of 100 ms, ignoring sending time. Without reuse: 11 files × 2 round trips = 2.2 s. With one reused connection: 1 + 11 = 12 round trips = 1.2 s.
+
 ### E-mail, TELNET and FTP
 
 ```mermaid
@@ -223,49 +305,6 @@ flowchart LR
 **TELNET** (port 23) logs in to a far computer but sends everything openly. Use **SSH** (22). **FTP** uses two connections: 21 for commands and 20 for data (active mode). It also sends passwords openly; SFTP is safe.
 
 **Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q23.
-
-### DHCP step by step, and booting
-
-```mermaid
-sequenceDiagram
-  New PC->>Everyone: DISCOVER (from 0.0.0.0)
-  DHCP server->>New PC: OFFER 192.168.1.20
-  New PC->>Everyone: REQUEST that one
-  DHCP server->>New PC: ACK, yours for 24 hours
-```
-
-Remember **DORA**. A computer with no address yet writes **0.0.0.0** ("this host"). **255.255.255.255** means everyone on this network. Older helpers: **RARP** (MAC to IP) and **BOOTP** (fixed list).
-
-**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q30.
-
-### Binary addresses and largest sizes
-
-**Worked example.** 11000000 10101000 00000101 00001010 = 192.168.5.10. Turn each group of 8 separately.
-
-**MAC address:** 48 bits in every kind of Ethernet, Gigabit too.
-
-An IP packet holds at most 65,535 bytes. Minus 20 (IP) and 20 (TCP) leaves **65,495** bytes of TCP data in one segment. The application itself may hand TCP any amount; TCP cuts it into segments.
-
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q27; [November 2017](../../previous-papers/november-2017-paper-2.md) Q28; [July 2018](../../previous-papers/july-2018-paper-2.md) Q43.
-
-### Reading IPv4 header numbers, worked
-
-Header begins 45 00 02 58 … 40 06 …
-
-- 4 = IPv4. 5 = header of 5 × 4 = **20 bytes**.
-- 0258 in hex = **600** bytes in all, so 580 bytes of data. Efficiency = 580/600 = 96.7%.
-- 40 in hex = 64: it may pass at most **64** more routers.
-- 06 = **TCP** (17 = UDP, 1 = ICMP, 2 = IGMP).
-
-**MTU:** the largest packet a link carries. If the **DF** ("do not fragment") bit is 1 and the packet is too large, the router drops it and sends an ICMP message.
-
-**What may change on the way?** TTL, checksum (because the TTL changed), fragment fields. The source and destination stay, without NAT.
-
-**Special addresses:** 127.x.x.x is the **loopback**: your own machine. **IGMP** manages multicast groups. ICMP reports to the **sender**, not the receiver. IP itself is **unreliable** and connectionless.
-
-**Class B with mask 255.255.240.0:** 12 host bits, so 4094 hosts.
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q85; [June 2023](../../previous-papers/2023.md?id=june-2023) Q96, Q97, Q98, Q99, Q100; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q19; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q115; [June 2026](../../previous-papers/2026.md?id=june-2026) Q125.
 
 ### SMTP reply codes, and a DNS question in order
 
@@ -292,18 +331,6 @@ flowchart TD
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q89; [June 2025](../../previous-papers/2025.md?id=june-2025) Q55; [June 2026](../../previous-papers/2026.md?id=june-2026) Q124.
 
-### Longest prefix match
-
-A router chooses the matching line with the **longest** mask.
-
-**Worked example.** Lines: 10.1.0.0/16 → R1, 10.1.8.0/21 → R2, otherwise R3. Packet to 10.1.9.5: it fits /16, and also /21 (10.1.8.0 to 10.1.15.255). It goes to **R2**.
-
-**Which subnet mask?** = Need 200 subnets from a class B: 8 bits (256): mask 255.255.255.0.
-
-**Two hosts, each with its own mask,** may disagree about being in the same network. Test with **each** mask.
-
-**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q87; [June 2019](../../previous-papers/2019.md?id=june-2019) Q84; [December 2019](../../previous-papers/2019.md?id=december-2019) Q53; [November 2021](../../previous-papers/2021.md?id=november-2021) Q95; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q62; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q92; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q58, Q69, Q80.
-
 ### DHCP, mail access, sockets and names
 
 **DHCP, new address:** Discover → Offer → Request → Acknowledge (DORA). **Renewal:** at half of the lease time the client sends a Request; the server acknowledges.
@@ -325,33 +352,6 @@ A router chooses the matching line with the **longest** mask.
 **UDP header in hex:** source port, destination port, length, checksum: 4 hex digits each. Example: 0035…: port 53.
 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q57; [November 2020](../../previous-papers/2020.md?id=november-2020) Q59; [November 2021](../../previous-papers/2021.md?id=november-2021) Q96; [September 2022](../../previous-papers/2022.md?id=september-2022) Q51, Q83; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q33; [December 2023](../../previous-papers/2023.md?id=december-2023) Q84; [December 2024](../../previous-papers/2024.md?id=december-2024) Q88; [June 2025](../../previous-papers/2025.md?id=june-2025) Q15.
-
-### How much of IPv4 has each class?
-
-| Class | First bits | Share of all addresses |
-|---|---|---|
-| A | 0 | 50% |
-| B | 10 | 25% |
-| C | 110 | 12.5% |
-| D | 1110 | 6.25% |
-| E | 1111 | 6.25% |
-
-Each further fixed bit halves the share. Class A has few networks, but they are huge.
-
-**Kinds of delivery:** **unicast** (one receiver), **multicast** (a group), **broadcast** (all in the network), **anycast** (the nearest of a group).
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q88.
-
-### When a TCP partner disappears
-
-The server crashes and starts again. It knows nothing about the old connection.
-
-- **The client sends something:** the server answers with **RST**, and the client learns that the connection is gone.
-- **The client only waits:** nothing arrives, so it may wait for ever.
-
-The **keepalive timer** solves the second case: after a long silence TCP sends a small test message. With no answer after several tries, the connection is closed.
-
-**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q90; [June 2023](../../previous-papers/2023.md?id=june-2023) Q8.
 
 ## Exam notes
 

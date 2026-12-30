@@ -84,49 +84,6 @@ flowchart TD
 | Network layer | Both kinds of service | Connectionless only |
 | Transport layer | Connection-oriented | Both |
 
-### Four kinds of addresses
-
-| Address | Layer | Size | Example |
-|---|---|---|---|
-| Physical (MAC) | Data link | 48 bits | 00:1A:2B:3C:4D:5E |
-| Logical (IP) | Network | 32 or 128 bits | 192.168.1.5 |
-| Port | Transport | 16 bits | 80 |
-| Specific | Application | Varies | asha@example.com |
-
-On the way, the **MAC address changes at every hop**, but the source and destination IP addresses stay the same (without NAT).
-
-**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q86; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q14.
-
-### Switching techniques, worked
-
-```mermaid
-flowchart LR
-  R["Switching"] --> N0["Circuit: a fixed path is kept"]
-  R --> N1["Packet, datagram: each packet finds its way"]
-  R --> N2["Packet, virtual circuit: same path, shared"]
-  R --> N3["Message: store all, then forward"]
-```
-
-| | Circuit | Datagram packet | Virtual circuit |
-|---|---|---|---|
-| Set-up | Yes | No | Yes |
-| Path | Fixed, reserved | May differ | Fixed, shared |
-| Order kept | Yes | Not surely | Yes |
-| Example | Old phone | Internet | ATM, Frame Relay |
-
-**Worked example.** Send 8000 bits through 3 links of 1 Mbps, ignoring travel time. **Message switching:** 3 × 8 = 24 ms. **Packets of 1000 bits:** 8 packets: (3 + 8 − 1) × 1 = **10 ms**. Pieces overlap, as in a pipeline.
-
-**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q93; [December 2024](../../previous-papers/2024.md?id=december-2024) Q70; [June 2025](../../previous-papers/2025.md?id=june-2025) Q61.
-
-### Connecting devices by layer
-
-| Device | Layer | Decides by |
-|---|---|---|
-| Hub, repeater | 1 | Nothing; repeats to all |
-| Bridge, switch | 2 | MAC address |
-| Router, layer-3 switch | 3 | IP address |
-| Gateway | Up to 7 | Changes between protocols |
-
 ### Header overhead and which layer does what
 
 **Worked example.** Send a 60-byte message through 3 layers, each adding a 20-byte header: 120 bytes in all. Overhead 50%.
@@ -164,6 +121,49 @@ A packet for another network goes to the **default gateway** (a router). A **vir
 **Units:** segment (transport), datagram or packet (internet), frame (data link).
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q63; [June 2019](../../previous-papers/2019.md?id=june-2019) Q87; [December 2019](../../previous-papers/2019.md?id=december-2019) Q82; [November 2020](../../previous-papers/2020.md?id=november-2020) Q72; [November 2021](../../previous-papers/2021.md?id=november-2021) Q91; [September 2022](../../previous-papers/2022.md?id=september-2022) Q49; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q74; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q84; [June 2023](../../previous-papers/2023.md?id=june-2023) Q22; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q109, Q116; [June 2026](../../previous-papers/2026.md?id=june-2026) Q122, Q126, Q127, Q134.
+
+### Four kinds of addresses
+
+| Address | Layer | Size | Example |
+|---|---|---|---|
+| Physical (MAC) | Data link | 48 bits | 00:1A:2B:3C:4D:5E |
+| Logical (IP) | Network | 32 or 128 bits | 192.168.1.5 |
+| Port | Transport | 16 bits | 80 |
+| Specific | Application | Varies | asha@example.com |
+
+On the way, the **MAC address changes at every hop**, but the source and destination IP addresses stay the same (without NAT).
+
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q86; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q14.
+
+### Connecting devices by layer
+
+| Device | Layer | Decides by |
+|---|---|---|
+| Hub, repeater | 1 | Nothing; repeats to all |
+| Bridge, switch | 2 | MAC address |
+| Router, layer-3 switch | 3 | IP address |
+| Gateway | Up to 7 | Changes between protocols |
+
+### Switching techniques, worked
+
+```mermaid
+flowchart LR
+  R["Switching"] --> N0["Circuit: a fixed path is kept"]
+  R --> N1["Packet, datagram: each packet finds its way"]
+  R --> N2["Packet, virtual circuit: same path, shared"]
+  R --> N3["Message: store all, then forward"]
+```
+
+| | Circuit | Datagram packet | Virtual circuit |
+|---|---|---|---|
+| Set-up | Yes | No | Yes |
+| Path | Fixed, reserved | May differ | Fixed, shared |
+| Order kept | Yes | Not surely | Yes |
+| Example | Old phone | Internet | ATM, Frame Relay |
+
+**Worked example.** Send 8000 bits through 3 links of 1 Mbps, ignoring travel time. **Message switching:** 3 × 8 = 24 ms. **Packets of 1000 bits:** 8 packets: (3 + 8 − 1) × 1 = **10 ms**. Pieces overlap, as in a pipeline.
+
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q93; [December 2024](../../previous-papers/2024.md?id=december-2024) Q70; [June 2025](../../previous-papers/2025.md?id=june-2025) Q61.
 
 ## Exam notes
 

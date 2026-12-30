@@ -95,6 +95,26 @@ Two hidden units draw two lines, and the output takes the area between them.
 
 **Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q65; [December 2024](../../previous-papers/2024.md?id=december-2024) Q85.
 
+### What networks can learn; learning from rewards
+
+**Universal approximation theorem:** a network with one hidden layer and enough neurons can come as close as you like to any **continuous** function on a closed range.
+
+**Learning from rewards:**
+
+| Method | Needs a model? | Idea |
+|---|---|---|
+| Adaptive dynamic programming | Learns one | Then solves the Markov decision process |
+| Temporal difference | No | Corrects values after each step |
+| Q-learning | No | Learns the value of each action |
+
+**Gradient descent:** new weight = old weight − rate × slope of the error. The minus sign walks **downhill**.
+
+**Worked example.** A linear neuron with factor 2, inputs 1, 3, weights 4, 5: 2 × (4 + 15) = 38.
+
+**Expert systems:** diagnosis. **NLP:** text summaries. **Computer vision:** images.
+
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q63; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q40; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q124, Q128, Q130.
+
 ### Backpropagation, one step worked
 
 One neuron, sigmoid. Input x = 1, weight w = 0.5, bias 0, target 1, rate η = 1.
@@ -108,6 +128,20 @@ For a hidden unit, δ = y(1 − y) × the sum of (δ of the next layer × weight
 **Learning rate:** too large jumps about; too small is slow. **Momentum** adds part of the last step. **Vanishing gradient:** in deep sigmoid networks the error fades; ReLU helps.
 
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q90; [December 2023](../../previous-papers/2023.md?id=december-2023) Q40; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q91.
+
+### Training in order, sigmoid slope and rewards
+
+**One training round:** set weights (once) → forward pass → measure the loss → backpropagate → update weights.
+
+**Sigmoid:** if y = 1/(1 + e⁻ˣ), its slope is **y(1 − y)**. Example: y = 0.5: 0.25, the largest possible.
+
+**Threshold unit:** = inputs 1, 0.5, weights 0.6, 0.8, bias 0.2: net = 0.6 + 0.4 + 0.2 = 1.2. With threshold 1 the output is 1.
+
+**Reinforcement learning** is usually described as a **Markov decision process**: states, actions, chances of moving, rewards. The next state depends only on the present one.
+
+**Supervised** learning uses labelled data; **unsupervised** needs **no** labels and is used for exploring and summarising data.
+
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q99, Q100; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q39; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q123, Q129; [June 2026](../../previous-papers/2026.md?id=june-2026) Q136.
 
 ### Supervised, unsupervised and reinforcement learning
 
@@ -123,6 +157,21 @@ For a hidden unit, δ = y(1 − y) × the sum of (δ of the next layer × weight
 **Explore or exploit?** Try something new, or use what works? ε-greedy does a random action with a small chance ε.
 
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q64, Q75; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q73; [December 2024](../../previous-papers/2024.md?id=december-2024) Q15; [June 2026](../../previous-papers/2026.md?id=june-2026) Q140.
+
+### Net input and networks by learning type
+
+**Worked example.** Inputs 0.5, 0.2, 0.8, weights 0.4, −0.5, 0.1, bias 0.3: net = 0.20 − 0.10 + 0.08 + 0.3 = **0.48**.
+
+| Network | Learning |
+|---|---|
+| Perceptron, Adaline, backpropagation | Supervised |
+| Radial basis function (RBF) | Mostly supervised; centres may be found by clustering |
+| Kohonen map, ART | Unsupervised |
+| Hopfield, associative memory | Weights fixed by the stored patterns |
+
+**RBF units** answer strongly near their centre and weakly far away: e^(−distance²/2σ²).
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q72, Q73.
 
 ### Learning rules
 
@@ -162,55 +211,6 @@ Each change lowers the **energy**, so with one-at-a-time updates it always settl
 **Overfitting cures:** more data, **dropout**, early stopping, smaller weights (**regularisation**). Keep three data sets: training, validation, test.
 
 **Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q93.
-
-### Net input and networks by learning type
-
-**Worked example.** Inputs 0.5, 0.2, 0.8, weights 0.4, −0.5, 0.1, bias 0.3: net = 0.20 − 0.10 + 0.08 + 0.3 = **0.48**.
-
-| Network | Learning |
-|---|---|
-| Perceptron, Adaline, backpropagation | Supervised |
-| Radial basis function (RBF) | Mostly supervised; centres may be found by clustering |
-| Kohonen map, ART | Unsupervised |
-| Hopfield, associative memory | Weights fixed by the stored patterns |
-
-**RBF units** answer strongly near their centre and weakly far away: e^(−distance²/2σ²).
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q72, Q73.
-
-### Training in order, sigmoid slope and rewards
-
-**One training round:** set weights (once) → forward pass → measure the loss → backpropagate → update weights.
-
-**Sigmoid:** if y = 1/(1 + e⁻ˣ), its slope is **y(1 − y)**. Example: y = 0.5: 0.25, the largest possible.
-
-**Threshold unit:** = inputs 1, 0.5, weights 0.6, 0.8, bias 0.2: net = 0.6 + 0.4 + 0.2 = 1.2. With threshold 1 the output is 1.
-
-**Reinforcement learning** is usually described as a **Markov decision process**: states, actions, chances of moving, rewards. The next state depends only on the present one.
-
-**Supervised** learning uses labelled data; **unsupervised** needs **no** labels and is used for exploring and summarising data.
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q99, Q100; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q39; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q123, Q129; [June 2026](../../previous-papers/2026.md?id=june-2026) Q136.
-
-### What networks can learn; learning from rewards
-
-**Universal approximation theorem:** a network with one hidden layer and enough neurons can come as close as you like to any **continuous** function on a closed range.
-
-**Learning from rewards:**
-
-| Method | Needs a model? | Idea |
-|---|---|---|
-| Adaptive dynamic programming | Learns one | Then solves the Markov decision process |
-| Temporal difference | No | Corrects values after each step |
-| Q-learning | No | Learns the value of each action |
-
-**Gradient descent:** new weight = old weight − rate × slope of the error. The minus sign walks **downhill**.
-
-**Worked example.** A linear neuron with factor 2, inputs 1, 3, weights 4, 5: 2 × (4 + 15) = 38.
-
-**Expert systems:** diagnosis. **NLP:** text summaries. **Computer vision:** images.
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q63; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q40; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q124, Q128, Q130.
 
 ## Exam notes
 

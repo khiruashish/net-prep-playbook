@@ -65,6 +65,34 @@ It uses only whole-number addition, so it is faster and has no rounding error bu
 
 **Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q87.
 
+### Refresh rate, aspect ratio and memory
+
+**Worked example.** 800 × 600 pixels with 100 ns for each pixel. One picture: 480,000 × 100 ns = 48 ms, so about **20.8** pictures a second.
+
+**Persistence:** how long the phosphor glows. **Flicker** is seen below about 50 to 60 pictures a second.
+
+**Parts of a CRT:** electron gun, control grid (brightness), focusing system, deflection plates or coils, phosphor screen.
+
+**Layers of an LCD:** polarising film, glass, transparent conductor, liquid crystal, and the same again. The crystal turns the light; the film lets only one direction through.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q13, Q15; [July 2018](../../previous-papers/july-2018-paper-2.md) Q8.
+
+### Aspect ratio, bitmap and pixmap
+
+**Aspect ratio** = pixel columns ÷ scan lines, such as 1920/1080 = 16:9. **Bitmap:** 1 bit for each pixel (black and white). **Pixmap:** several bits for each pixel. **Depth:** bits for each pixel.
+
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q19; [June 2026](../../previous-papers/2026.md?id=june-2026) Q83.
+
+### Colour and screen words
+
+- **Hue:** the colour itself (its main **wavelength**). **Saturation:** how pure. **Brightness:** how strong.
+- **Fluorescence:** light while the beam hits the phosphor. **Phosphorescence:** light afterwards. **Persistence:** how long it glows.
+- **Side effects of drawing with dots:** staircase lines (jaggies), slanted lines that look fainter, uneven gaps (picket fence). **Anti-aliasing** softens them.
+
+**Worked example.** A 12-megapixel picture with 24-bit colour needs 12 × 3 = 36 MB; black and white at 1 bit needs 1.5 MB.
+
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q6; [December 2023](../../previous-papers/2023.md?id=december-2023) Q12; [December 2024](../../previous-papers/2024.md?id=december-2024) Q51, Q80.
+
 ### Input devices
 
 Keyboard, mouse, trackball, joystick, touch panel, **light pen** (senses the glow on a CRT), **digitiser tablet** (traces drawings) and scanner. Graphics software groups them by what they give: **locator** (a position), **stroke** (many positions), **valuator** (a number), **choice**, **pick** (an object) and **string**.
@@ -93,6 +121,17 @@ Both choose the same dots, but Bresenham used only whole numbers.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q43; [November 2021](../../previous-papers/2021.md?id=november-2021) Q7.
 
+### Side effects of scan conversion
+
+- **Staircase (jaggies):** a slanting line looks like steps.
+- **Unequal intensity:** a diagonal line has the same number of dots over a longer length, so it looks fainter: by a factor of √2 at 45°.
+- **Overstrike:** a dot drawn twice looks brighter.
+- **Picket fence problem:** evenly spaced bars do not fall on whole pixels. **Global aliasing** moves the bars unevenly; **local aliasing** keeps the distance but changes the total length.
+
+**Anti-aliasing:** **supersampling** (work at a higher resolution, then average) and **area sampling** (brightness = part of the pixel covered).
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q17; [December 2024](../../previous-papers/2024.md?id=december-2024) Q51.
+
 ### Midpoint circle, step by step
 
 Radius 5, centre at the origin. Start at (0, 5) with p = 1 − 5 = −4. If p &lt; 0: x increases, y stays, and p increases by 2x + 1 (new x). Otherwise y also decreases, and p increases by 2x + 1 − 2y (new values).
@@ -118,29 +157,6 @@ Mirror each dot 8 ways: (2, 5) also gives (5, 2), (−2, 5) and so on. The **mid
 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q70.
 
-### Refresh rate, aspect ratio and memory
-
-**Worked example.** 800 × 600 pixels with 100 ns for each pixel. One picture: 480,000 × 100 ns = 48 ms, so about **20.8** pictures a second.
-
-**Persistence:** how long the phosphor glows. **Flicker** is seen below about 50 to 60 pictures a second.
-
-**Parts of a CRT:** electron gun, control grid (brightness), focusing system, deflection plates or coils, phosphor screen.
-
-**Layers of an LCD:** polarising film, glass, transparent conductor, liquid crystal, and the same again. The crystal turns the light; the film lets only one direction through.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q13, Q15; [July 2018](../../previous-papers/july-2018-paper-2.md) Q8.
-
-### Side effects of scan conversion
-
-- **Staircase (jaggies):** a slanting line looks like steps.
-- **Unequal intensity:** a diagonal line has the same number of dots over a longer length, so it looks fainter: by a factor of √2 at 45°.
-- **Overstrike:** a dot drawn twice looks brighter.
-- **Picket fence problem:** evenly spaced bars do not fall on whole pixels. **Global aliasing** moves the bars unevenly; **local aliasing** keeps the distance but changes the total length.
-
-**Anti-aliasing:** **supersampling** (work at a higher resolution, then average) and **area sampling** (brightness = part of the pixel covered).
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q17; [December 2024](../../previous-papers/2024.md?id=december-2024) Q51.
-
 ### Segments and GKS
 
 A **segment** is a named group of drawing commands. You can move, turn, resize, hide, highlight or delete it as a unit. **GKS** was the first international graphics standard; **PHIGS** added 3-D and nested structures.
@@ -148,22 +164,6 @@ A **segment** is a named group of drawing commands. You can move, turn, resize, 
 **DDA, worked:** from (0, 0) to (10, 5): slope 0.5, so (0, 0), (1, 0.5), (2, 1), (3, 1.5) before rounding.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q14, Q16, Q18.
-
-### Aspect ratio, bitmap and pixmap
-
-**Aspect ratio** = pixel columns ÷ scan lines, such as 1920/1080 = 16:9. **Bitmap:** 1 bit for each pixel (black and white). **Pixmap:** several bits for each pixel. **Depth:** bits for each pixel.
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q19; [June 2026](../../previous-papers/2026.md?id=june-2026) Q83.
-
-### Colour and screen words
-
-- **Hue:** the colour itself (its main **wavelength**). **Saturation:** how pure. **Brightness:** how strong.
-- **Fluorescence:** light while the beam hits the phosphor. **Phosphorescence:** light afterwards. **Persistence:** how long it glows.
-- **Side effects of drawing with dots:** staircase lines (jaggies), slanted lines that look fainter, uneven gaps (picket fence). **Anti-aliasing** softens them.
-
-**Worked example.** A 12-megapixel picture with 24-bit colour needs 12 × 3 = 36 MB; black and white at 1 bit needs 1.5 MB.
-
-**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q6; [December 2023](../../previous-papers/2023.md?id=december-2023) Q12; [December 2024](../../previous-papers/2024.md?id=december-2024) Q51, Q80.
 
 ## Exam notes
 

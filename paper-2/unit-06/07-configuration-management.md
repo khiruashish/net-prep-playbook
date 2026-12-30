@@ -77,11 +77,19 @@ A **conflict** appears when two people change the same line; a person must choos
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q55.
 
-### Software reuse
+### Version, release and variant
 
-Reuse code, designs, tests and even documents. **Benefits:** quicker, cheaper, already tested. **Difficulties:** finding the right part, understanding it, trusting it, and small mismatches. **Levels:** functions, classes, components, frameworks, whole products (**COTS**, commercial off-the-shelf).
+| Word | Meaning |
+|---|---|
+| Version | Differs from others in some way |
+| Release | A version given to customers |
+| Variant | Same work on another platform or setting |
 
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q54; [June 2023](../../previous-papers/2023.md?id=june-2023) Q19.
+**Source code management** gives history, branches, merging and copies (forks). It does not give syntax highlighting; the editor does that.
+
+**Refactoring** changes the structure, not the behaviour. It improves design and helps to find bugs. **Re-engineering** makes an old system easier to maintain.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q45; [November 2017](../../previous-papers/november-2017-paper-2.md) Q42; [July 2018](../../previous-papers/july-2018-paper-2.md) Q13, Q18, Q20.
 
 ### Maintenance and Lehman's laws
 
@@ -90,6 +98,16 @@ Of all maintenance work, perfective is usually said to be about half, and correc
 **Lehman's laws:** a program in use must keep changing or it becomes less useful. As it changes, it becomes more complex, unless someone works to tidy it.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q53; [June 2019](../../previous-papers/2019.md?id=june-2019) Q58; [November 2020](../../previous-papers/2020.md?id=november-2020) Q20; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q23.
+
+### Software maturity index
+
+SMI = (M − (added + changed + deleted))/M, where M is the number of modules in the **present** release.
+
+**Worked example.** Present release 500 modules: 20 added, 40 changed, 10 deleted: (500 − 70)/500 = **0.86**. When it comes near 1, the product is becoming stable.
+
+**What belongs in version control?** Source, documents, build files, tests. **Not** output files that can be made again.
+
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q57; [November 2021](../../previous-papers/2021.md?id=november-2021) Q16.
 
 ### Re-engineering and reverse engineering
 
@@ -115,29 +133,11 @@ Choose it when the software still matters to the business but is hard to change.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q58; [June 2025](../../previous-papers/2025.md?id=june-2025) Q18.
 
-### Version, release and variant
+### Software reuse
 
-| Word | Meaning |
-|---|---|
-| Version | Differs from others in some way |
-| Release | A version given to customers |
-| Variant | Same work on another platform or setting |
+Reuse code, designs, tests and even documents. **Benefits:** quicker, cheaper, already tested. **Difficulties:** finding the right part, understanding it, trusting it, and small mismatches. **Levels:** functions, classes, components, frameworks, whole products (**COTS**, commercial off-the-shelf).
 
-**Source code management** gives history, branches, merging and copies (forks). It does not give syntax highlighting; the editor does that.
-
-**Refactoring** changes the structure, not the behaviour. It improves design and helps to find bugs. **Re-engineering** makes an old system easier to maintain.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q45; [November 2017](../../previous-papers/november-2017-paper-2.md) Q42; [July 2018](../../previous-papers/july-2018-paper-2.md) Q13, Q18, Q20.
-
-### Software maturity index
-
-SMI = (M − (added + changed + deleted))/M, where M is the number of modules in the **present** release.
-
-**Worked example.** Present release 500 modules: 20 added, 40 changed, 10 deleted: (500 − 70)/500 = **0.86**. When it comes near 1, the product is becoming stable.
-
-**What belongs in version control?** Source, documents, build files, tests. **Not** output files that can be made again.
-
-**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q57; [November 2021](../../previous-papers/2021.md?id=november-2021) Q16.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q54; [June 2023](../../previous-papers/2023.md?id=june-2023) Q19.
 
 ### What "open source" means
 

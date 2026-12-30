@@ -66,34 +66,6 @@ Question: names of students in CS who take course C1.
 
 Same answer, a thousand times less work.
 
-### Cost of selections and joins
-
-| Method | Blocks read |
-|---|---|
-| Linear search of b blocks | b (b/2 on average for a key) |
-| Binary search on a sorted file | ⌈log₂ b⌉ |
-| B+ tree of height h on a key | h + 1 |
-| Block nested loop, 3 buffers | bR + bR × bS |
-| Sorted merge join (already sorted) | bR + bS |
-| Hash join | 3(bR + bS) |
-
-**Worked example.** bR = 100, bS = 400: hash join 1500, against 40,100 for the nested loop.
-
-### External sorting
-
-A file larger than memory is sorted in parts. **Pass 0:** fill memory, sort, write a **run**. **Next passes:** merge several runs at a time.
-
-```mermaid
-flowchart TD
-  N0["Read as much as fits in memory"] --> N1
-  N1["Sort it and write a run"] --> N2
-  N2["Repeat for all data"] --> N3
-  N3["Merge the runs"] --> N4
-  N4["One sorted file"]
-```
-
-**Worked example.** 108 blocks with 5 buffers. Pass 0: ⌈108/5⌉ = 22 runs. Then merge 4 at a time: 6, then 2, then 1. In total 4 passes, and 2 × 108 × 4 = **864** block transfers.
-
 ### Indexes: dense, sparse and multilevel
 
 **Worked example.** A file has 30,000 records of 100 bytes and blocks of 1024 bytes. Records per block = 10, so 3000 blocks. An index entry is 15 bytes, so 68 fit in a block. A **sparse** primary index has 3000 entries = 45 blocks. Binary search: ⌈log₂ 45⌉ = 6, plus 1 for the data = **7** reads, against 12 without an index.
@@ -142,6 +114,34 @@ Plain hashing uses a fixed number of buckets. When the file grows, chains of ove
 **Linear hashing** needs no directory: it splits the buckets one after another, in a fixed order.
 
 **Hashing or B+ tree?** Hashing is good for "key = 25". Only a tree helps with "key between 20 and 30".
+
+### Cost of selections and joins
+
+| Method | Blocks read |
+|---|---|
+| Linear search of b blocks | b (b/2 on average for a key) |
+| Binary search on a sorted file | ⌈log₂ b⌉ |
+| B+ tree of height h on a key | h + 1 |
+| Block nested loop, 3 buffers | bR + bR × bS |
+| Sorted merge join (already sorted) | bR + bS |
+| Hash join | 3(bR + bS) |
+
+**Worked example.** bR = 100, bS = 400: hash join 1500, against 40,100 for the nested loop.
+
+### External sorting
+
+A file larger than memory is sorted in parts. **Pass 0:** fill memory, sort, write a **run**. **Next passes:** merge several runs at a time.
+
+```mermaid
+flowchart TD
+  N0["Read as much as fits in memory"] --> N1
+  N1["Sort it and write a run"] --> N2
+  N2["Repeat for all data"] --> N3
+  N3["Merge the runs"] --> N4
+  N4["One sorted file"]
+```
+
+**Worked example.** 108 blocks with 5 buffers. Pass 0: ⌈108/5⌉ = 22 runs. Then merge 4 at a time: 6, then 2, then 1. In total 4 passes, and 2 × 108 × 4 = **864** block transfers.
 
 ## Exam notes
 

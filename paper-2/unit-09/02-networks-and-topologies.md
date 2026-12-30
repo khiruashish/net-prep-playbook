@@ -48,6 +48,26 @@ A **network** is computers joined to share data.
 
 </details>
 
+### LAN, MAN, WAN and the Internet
+
+```mermaid
+flowchart TD
+  N0["PAN: around you"] --> N1
+  N1["LAN: a building"] --> N2
+  N2["MAN: a city"] --> N3
+  N3["WAN: countries"] --> N4
+  N4["Internet: the world"]
+```
+
+| | LAN | MAN | WAN |
+|---|---|---|---|
+| Area | Building | City | Country, world |
+| Speed | Very high | High | Lower |
+| Owner | One | One or few | Many |
+| Example | Office Ethernet | City cable | Internet |
+
+An **intranet** is a private internet for one organisation. An **extranet** opens part of it to partners. The Internet is a network of networks, joined through **ISPs** and exchange points.
+
 ### Topologies, with pictures
 
 ```mermaid
@@ -71,26 +91,6 @@ flowchart TD
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q81.
 
-### LAN, MAN, WAN and the Internet
-
-```mermaid
-flowchart TD
-  N0["PAN: around you"] --> N1
-  N1["LAN: a building"] --> N2
-  N2["MAN: a city"] --> N3
-  N3["WAN: countries"] --> N4
-  N4["Internet: the world"]
-```
-
-| | LAN | MAN | WAN |
-|---|---|---|---|
-| Area | Building | City | Country, world |
-| Speed | Very high | High | Lower |
-| Owner | One | One or few | Many |
-| Example | Office Ethernet | City cable | Internet |
-
-An **intranet** is a private internet for one organisation. An **extranet** opens part of it to partners. The Internet is a network of networks, joined through **ISPs** and exchange points.
-
 ### Ethernet and its frame
 
 | Part | Bytes |
@@ -106,17 +106,23 @@ Without the preamble the frame has 64 to 1518 bytes. **10Base-T:** 10 Mbps, base
 
 **Worked example.** Why at least 64 bytes? The sender must still be sending when a clash returns. At 10 Mbps, 512 bits take 51.2 µs, the longest round trip allowed.
 
+### Token ring and bit length
+
+**1-bit delay in metres** = speed ÷ bit rate. Example: 2 × 10⁸ m/s and 4 Mbps: 50 m. So one bit covers 50 m of cable.
+
+**Propagation delay:** distance ÷ speed. Example: 6000 km at 2 × 10⁸ m/s: 30 ms.
+
+**Star** needs a central device. **Mesh** needs the most cable.
+
+**CSMA/CD order:** listen → send if free → notice a clash → wait a random time → try again.
+
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q4; [June 2026](../../previous-papers/2026.md?id=june-2026) Q128, Q132, Q133.
+
 ### Wireless LANs
 
 **IEEE 802.11 (Wi-Fi):** with an **access point** (infrastructure) or directly between devices (ad hoc). **Bluetooth:** a **piconet** has 1 master and up to 7 active slaves. Several piconets joined make a **scatternet**.
 
 Wireless cannot detect clashes well while sending, so it avoids them: wait, listen, **RTS/CTS**, send, get an acknowledgement.
-
-### Backbone networks and virtual LANs
-
-A **backbone** joins several LANs. **Bus backbone:** LANs hang on one line through bridges. **Star backbone:** one central switch, the usual form today.
-
-A **VLAN** groups computers by software, not by cable. Accounts staff on three floors can be one LAN. Only a router lets one VLAN talk to another. The **802.1Q** tag marks which VLAN a frame belongs to. Benefits: security, less broadcast traffic, easy moves.
 
 ### Bridges, switches and loops
 
@@ -130,17 +136,11 @@ flowchart TD
 
 A switch **learns**: it notes which address came from which port. If it does not know the destination, it sends to all ports (**flooding**). Two switches joined twice would send frames round for ever, so the **spanning tree protocol** switches off extra links.
 
-### Token ring and bit length
+### Backbone networks and virtual LANs
 
-**1-bit delay in metres** = speed ÷ bit rate. Example: 2 × 10⁸ m/s and 4 Mbps: 50 m. So one bit covers 50 m of cable.
+A **backbone** joins several LANs. **Bus backbone:** LANs hang on one line through bridges. **Star backbone:** one central switch, the usual form today.
 
-**Propagation delay:** distance ÷ speed. Example: 6000 km at 2 × 10⁸ m/s: 30 ms.
-
-**Star** needs a central device. **Mesh** needs the most cable.
-
-**CSMA/CD order:** listen → send if free → notice a clash → wait a random time → try again.
-
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q4; [June 2026](../../previous-papers/2026.md?id=june-2026) Q128, Q132, Q133.
+A **VLAN** groups computers by software, not by cable. Accounts staff on three floors can be one LAN. Only a router lets one VLAN talk to another. The **802.1Q** tag marks which VLAN a frame belongs to. Benefits: security, less broadcast traffic, easy moves.
 
 ### X.25, frame relay and ATM
 

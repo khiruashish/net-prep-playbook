@@ -59,6 +59,20 @@ flowchart LR
 
 **Compaction** pushes programs together to join the holes, but it costs time. A **base register** and **limit register** keep each program inside its area.
 
+### Swap time and page table entries
+
+**Worked example.** Swap out and in a 100 MB process. Transfer 50 MB a second, plus 8 ms delay each way. One way: 2 s + 0.008 s. Both: **4.016 s**. So systems swap pages, not whole processes.
+
+**Which part must a page table entry contain?** The **frame number**. The page number is not stored: it is the position in the table.
+
+**Worked example.** 64 pages of 512 bytes and 32 frames. Logical address: 6 + 9 = 15 bits. Physical: 5 + 9 = 14 bits.
+
+**Worked example.** LRU with 3 frames: 1, 2, 3, 2, 4, 2, 5, 2, 3, 4. Faults: 1, 2, 3, 4 (removes 1), 5 (removes 3), 3 (removes 4), 4 (removes 5): **7**.
+
+**Internal** fragmentation: fixed blocks and paging. **External:** variable blocks and segmentation.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q49; [December 2016](../../previous-papers/december-2016-paper-2.md) Q37; [July 2018](../../previous-papers/july-2018-paper-2.md) Q56, Q57, Q58; [November 2021](../../previous-papers/2021.md?id=november-2021) Q71, Q79; [December 2023](../../previous-papers/2023.md?id=december-2023) Q18; [June 2025](../../previous-papers/2025.md?id=june-2025) Q62.
+
 ### Paging: address arithmetic
 
 **Worked example.** Logical address 16 bits, page 1 KB. Offset 10 bits, page number 6 bits, so at most 64 pages.
@@ -76,6 +90,23 @@ flowchart LR
 **Worked example.** Two-level paging without a TLB needs 3 memory visits for each data access: 2 tables + the data.
 
 **Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q76, Q77, Q78; [December 2024](../../previous-papers/2024.md?id=december-2024) Q47.
+
+### Page tables for very large memories
+
+| Kind | Idea |
+|---|---|
+| Hierarchical | A page table of page tables. Too many levels for 64 bits |
+| Hashed | The page number is hashed to find its entry |
+| Clustered | Each hashed entry covers several pages; good for **sparse** addresses |
+| Inverted | One entry for each real **frame**, for all processes together |
+
+**Worked example.** 32-bit addresses, 4 KB pages, 4-byte entries: 2²⁰ pages, so the table takes **4 MB**.
+
+**Swap time:** = 20 MB at 40 MB/s with 10 ms delay: 510 ms one way, 1020 ms out and in.
+
+**With page faults:** average = (1 − p) × memory time + p × fault time. Example: 100 ns, 10 ms, p = 1 in 10,000: about 1100 ns.
+
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q71, Q77, Q79; [December 2024](../../previous-papers/2024.md?id=december-2024) Q47; [June 2025](../../previous-papers/2025.md?id=june-2025) Q56, Q62.
 
 ### Segmentation, worked
 
@@ -109,52 +140,6 @@ flowchart TD
 
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q53.
 
-### Page replacement, worked three ways
-
-Pages 7, 0, 1, 2, 0, 3, 0, 4, 2, 3 with 3 frames.
-
-| | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | Faults |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| FIFO | F | F | F | F | | F | F | F | F | F | 9 |
-| LRU | F | F | F | F | | F | | F | F | F | 8 |
-| Optimal | F | F | F | F | | F | | F | | | 6 |
-
-LRU is a good, practical guess at Optimal. True LRU is costly, so systems use the **clock (second chance)** method: a page used recently gets one more chance.
-
-**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q72; [June 2019](../../previous-papers/2019.md?id=june-2019) Q44; [November 2020](../../previous-papers/2020.md?id=november-2020) Q15; [September 2022](../../previous-papers/2022.md?id=september-2022) Q63; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q19; [June 2023](../../previous-papers/2023.md?id=june-2023) Q13, Q38; [June 2026](../../previous-papers/2026.md?id=june-2026) Q94.
-
-### Frame allocation, thrashing and memory-mapped files
-
-**Equal** allocation gives everyone the same. **Proportional** gives by size: 62 free frames for processes of 10 and 127 pages gives about 4 and 57. **Global** replacement may take a frame from others; **local** may not.
-
-```mermaid
-flowchart TD
-  N0["Too few frames"] --> N1
-  N1["More page faults"] --> N2
-  N2["CPU waits for the disk"] --> N3
-  N3["OS adds more processes"] --> N0
-```
-
-**Working set:** the pages used in the last Δ steps. If the working sets of all processes together exceed the memory, pause one.
-
-**Memory-mapped file:** a file appears as part of memory, so reading a variable reads the file. Two processes can share it.
-
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q82.
-
-### Swap time and page table entries
-
-**Worked example.** Swap out and in a 100 MB process. Transfer 50 MB a second, plus 8 ms delay each way. One way: 2 s + 0.008 s. Both: **4.016 s**. So systems swap pages, not whole processes.
-
-**Which part must a page table entry contain?** The **frame number**. The page number is not stored: it is the position in the table.
-
-**Worked example.** 64 pages of 512 bytes and 32 frames. Logical address: 6 + 9 = 15 bits. Physical: 5 + 9 = 14 bits.
-
-**Worked example.** LRU with 3 frames: 1, 2, 3, 2, 4, 2, 5, 2, 3, 4. Faults: 1, 2, 3, 4 (removes 1), 5 (removes 3), 3 (removes 4), 4 (removes 5): **7**.
-
-**Internal** fragmentation: fixed blocks and paging. **External:** variable blocks and segmentation.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q49; [December 2016](../../previous-papers/december-2016-paper-2.md) Q37; [July 2018](../../previous-papers/july-2018-paper-2.md) Q56, Q57, Q58; [November 2021](../../previous-papers/2021.md?id=november-2021) Q71, Q79; [December 2023](../../previous-papers/2023.md?id=december-2023) Q18; [June 2025](../../previous-papers/2025.md?id=june-2025) Q62.
-
 ### Rows or columns first? Page faults, worked
 
 ```c
@@ -176,22 +161,19 @@ The same work, 64 times more faults. Go through arrays in the order in which the
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q47; [June 2023](../../previous-papers/2023.md?id=june-2023) Q91, Q92, Q93, Q94, Q95; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q82.
 
-### Page tables for very large memories
+### Page replacement, worked three ways
 
-| Kind | Idea |
-|---|---|
-| Hierarchical | A page table of page tables. Too many levels for 64 bits |
-| Hashed | The page number is hashed to find its entry |
-| Clustered | Each hashed entry covers several pages; good for **sparse** addresses |
-| Inverted | One entry for each real **frame**, for all processes together |
+Pages 7, 0, 1, 2, 0, 3, 0, 4, 2, 3 with 3 frames.
 
-**Worked example.** 32-bit addresses, 4 KB pages, 4-byte entries: 2²⁰ pages, so the table takes **4 MB**.
+| | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | Faults |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| FIFO | F | F | F | F | | F | F | F | F | F | 9 |
+| LRU | F | F | F | F | | F | | F | F | F | 8 |
+| Optimal | F | F | F | F | | F | | F | | | 6 |
 
-**Swap time:** = 20 MB at 40 MB/s with 10 ms delay: 510 ms one way, 1020 ms out and in.
+LRU is a good, practical guess at Optimal. True LRU is costly, so systems use the **clock (second chance)** method: a page used recently gets one more chance.
 
-**With page faults:** average = (1 − p) × memory time + p × fault time. Example: 100 ns, 10 ms, p = 1 in 10,000: about 1100 ns.
-
-**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q71, Q77, Q79; [December 2024](../../previous-papers/2024.md?id=december-2024) Q47; [June 2025](../../previous-papers/2025.md?id=june-2025) Q56, Q62.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q72; [June 2019](../../previous-papers/2019.md?id=june-2019) Q44; [November 2020](../../previous-papers/2020.md?id=november-2020) Q15; [September 2022](../../previous-papers/2022.md?id=september-2022) Q63; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q19; [June 2023](../../previous-papers/2023.md?id=june-2023) Q13, Q38; [June 2026](../../previous-papers/2026.md?id=june-2026) Q94.
 
 ### Which page is best to throw out?
 
@@ -207,6 +189,24 @@ The same work, 64 times more faults. Go through arrays in the order in which the
 **Internal gap:** = a 37 KB process with 4 KB pages needs 10 pages, so 3 KB is wasted.
 
 **Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q80; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q70; [December 2023](../../previous-papers/2023.md?id=december-2023) Q70.
+
+### Frame allocation, thrashing and memory-mapped files
+
+**Equal** allocation gives everyone the same. **Proportional** gives by size: 62 free frames for processes of 10 and 127 pages gives about 4 and 57. **Global** replacement may take a frame from others; **local** may not.
+
+```mermaid
+flowchart TD
+  N0["Too few frames"] --> N1
+  N1["More page faults"] --> N2
+  N2["CPU waits for the disk"] --> N3
+  N3["OS adds more processes"] --> N0
+```
+
+**Working set:** the pages used in the last Δ steps. If the working sets of all processes together exceed the memory, pause one.
+
+**Memory-mapped file:** a file appears as part of memory, so reading a variable reads the file. Two processes can share it.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q82.
 
 ## Exam notes
 

@@ -133,6 +133,23 @@ A **pattern** is a proven answer to a common design problem ("Gang of Four", 23 
 
 **Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q68.
 
+### More design patterns
+
+| Pattern | Does |
+|---|---|
+| Decorator | Adds behaviour to one object while running, like toppings on a pizza |
+| Proxy | Stands in for an object and controls access to it |
+| Composite | Treats one item and a group alike (files and folders) |
+| Iterator | Walks through items without showing the inside |
+| Template method | Fixed steps; children fill in some |
+| Command | Turns a request into an object, so undo is possible |
+| Builder | Makes a complicated object step by step |
+| Prototype | Copies an existing object |
+
+**Symbolic execution** runs a program with symbols in place of values, to check its paths.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q43, Q45; [July 2018](../../previous-papers/july-2018-paper-2.md) Q12, Q16, Q17.
+
 ### Data design, transform and transaction mapping
 
 **Data design** chooses tables, files and structures; poor data makes good code useless.
@@ -155,33 +172,6 @@ In **structured design** a DFD becomes a **structure chart**. **Transform mappin
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q54; [December 2019](../../previous-papers/2019.md?id=december-2019) Q33, Q89; [November 2020](../../previous-papers/2020.md?id=november-2020) Q19, Q50.
 
-### User interface and component design
-
-**Golden rules:** put the user in control, reduce the load on memory, be consistent. Always give undo, clear error messages and shortcuts for experts.
-
-Test it with real users: can they do the task without help?
-
-**Component design** fills in the inside with flowcharts, pseudocode or **decision tables**, which list every mix of conditions with its action.
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q52; [November 2021](../../previous-papers/2021.md?id=november-2021) Q12.
-
-### More design patterns
-
-| Pattern | Does |
-|---|---|
-| Decorator | Adds behaviour to one object while running, like toppings on a pizza |
-| Proxy | Stands in for an object and controls access to it |
-| Composite | Treats one item and a group alike (files and folders) |
-| Iterator | Walks through items without showing the inside |
-| Template method | Fixed steps; children fill in some |
-| Command | Turns a request into an object, so undo is possible |
-| Builder | Makes a complicated object step by step |
-| Prototype | Copies an existing object |
-
-**Symbolic execution** runs a program with symbols in place of values, to check its paths.
-
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q43, Q45; [July 2018](../../previous-papers/july-2018-paper-2.md) Q12, Q16, Q17.
-
 ### UML packages and components
 
 | Diagram | Shows |
@@ -197,6 +187,16 @@ A dashed arrow means "depends on". A **subsystem** groups parts with a clear int
 **Coupling by key phrase:** changes another's internal data = **content**; passes a flag = **control**; passes a whole structure = **stamp**; passes simple values = **data**.
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q88; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q79, Q139.
+
+### User interface and component design
+
+**Golden rules:** put the user in control, reduce the load on memory, be consistent. Always give undo, clear error messages and shortcuts for experts.
+
+Test it with real users: can they do the task without help?
+
+**Component design** fills in the inside with flowcharts, pseudocode or **decision tables**, which list every mix of conditions with its action.
+
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q52; [November 2021](../../previous-papers/2021.md?id=november-2021) Q12.
 
 ### Web design layers and object-oriented steps
 

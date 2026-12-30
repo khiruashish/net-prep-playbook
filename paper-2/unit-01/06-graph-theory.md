@@ -62,6 +62,27 @@ A simple graph on n labelled dots can be made in 2^(n(n−1)/2) ways, since each
 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q36.
 
+### Edges from degrees, and crossing numbers
+
+If n dots each have degree d, the number of lines is **nd/2**. Example: 8 dots of degree 5: 20 lines.
+
+**Crossing number:** the fewest crossings when a graph is drawn on paper. Planar graphs have 0.
+
+| Graph | Crossings |
+|---|---|
+| K₅ | 1 |
+| K₆ | 3 |
+| K₇ | 9 |
+| K₃,₃ | 1 |
+| K₄,₄ | 4 |
+| K₅,₅ | 16 |
+
+For Kₘ,ₙ (small cases) it is ⌊m/2⌋⌊(m−1)/2⌋⌊n/2⌋⌊(n−1)/2⌋.
+
+**Ways to describe a tree:** connected with no loop; connected with n − 1 lines; no loop and n − 1 lines; connected, but any removal breaks it. All mean the same.
+
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q58; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q78; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q57; [June 2026](../../previous-papers/2026.md?id=june-2026) Q58, Q105.
+
 ### Euler and Hamilton, side by side
 
 ```mermaid
@@ -82,6 +103,20 @@ flowchart TD
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q5.
 
+### Sufficient conditions for a Hamilton circuit
+
+| Name | Condition for a simple graph with n ≥ 3 dots |
+|---|---|
+| Dirac | Every degree ≥ n/2 |
+| Ore | deg(u) + deg(v) ≥ n for every pair not joined |
+| Edge count | At least (n − 1)(n − 2)/2 + 2 edges |
+
+Each one guarantees a circuit, but none is **necessary**: a ring of 5 dots has a Hamilton circuit and fails all three.
+
+**Number of Hamilton circuits in Kₙ:** (n − 1)!/2. For K₅ it is 12. **Perfect matching:** pairs that use every dot. K₂ₙ has (2n)!/(2ⁿ n!). For 4 dots: 3.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q5; [December 2018](../../previous-papers/2018.md?id=december-2018) Q20; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q34.
+
 ### Trees, rooted trees and traversals
 
 A **rooted tree** has a starting dot. The **level** of a dot is its distance from the root. In a **full binary tree** every inner dot has exactly two children; with i inner dots there are i + 1 leaves.
@@ -99,6 +134,40 @@ flowchart TD
 - Postorder (root last): D E B C A
 
 **Cayley's formula:** n labelled dots can form nⁿ⁻² different trees. For 4 dots: 4² = 16.
+
+### Leaves from degrees, and ordering famous graphs
+
+In a tree the degrees add up to 2(V − 1).
+
+**Worked example.** 3 dots of degree 3, 2 dots of degree 2, L leaves: 9 + 4 + L = 2(5 + L − 1), so L = **5**.
+
+| Graph | Lines | For n = 4 |
+|---|---|---|
+| Cycle Cₙ | n | 4 |
+| Complete Kₙ | n(n − 1)/2 | 6 |
+| Wheel Wₙ | 2n | 8 |
+| Complete bipartite Kₙ,ₙ | n² | 16 |
+| Cube Qₙ | n × 2ⁿ⁻¹ | 32 |
+
+The order of Kₙ and Wₙ changes with n: they are equal at n = 5. A wheel is regular only when n = 3 (it is K₄).
+
+**With k separate parts,** a simple graph has at least n − k lines and at most (n − k)(n − k + 1)/2.
+
+**The handshake puzzle:** 3 couples meet, nobody greets their own partner, and one man hears 5 different answers from the others. The answers must be 0, 1, 2, 3, 4. The person with 4 is married to the one with 0, 3 goes with 1, so his partner shook **2** hands.
+
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q7; [November 2021](../../previous-papers/2021.md?id=november-2021) Q26; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q76; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q3; [December 2024](../../previous-papers/2024.md?id=december-2024) Q58.
+
+### Edge counts for forests and connected graphs
+
+- A connected graph with n dots has at least **n − 1** edges.
+- A forest with n dots and k separate trees has **n − k** edges.
+- A simple graph with n dots and k parts has at most (n − k)(n − k + 1)/2 edges.
+- If a simple graph has more than (n − 1)(n − 2)/2 edges, it must be connected.
+- A tree with at least 2 dots has at least 2 leaves.
+
+**Worked example.** 10 dots and 3 trees: 7 edges.
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q41.
 
 ### Prefix codes and Huffman trees
 
@@ -138,75 +207,6 @@ Euler's formula V − E + F = 2 works for connected planar graphs. From it come 
 **Colouring uses:** exam timetables. Subjects sharing a student get different slots. A ring with an even number of dots needs 2 colours, and with an odd number it needs 3.
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q4; [November 2020](../../previous-papers/2020.md?id=november-2020) Q53; [November 2021](../../previous-papers/2021.md?id=november-2021) Q27; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q66; [December 2024](../../previous-papers/2024.md?id=december-2024) Q69; [June 2026](../../previous-papers/2026.md?id=june-2026) Q59.
-
-### Edge counts for forests and connected graphs
-
-- A connected graph with n dots has at least **n − 1** edges.
-- A forest with n dots and k separate trees has **n − k** edges.
-- A simple graph with n dots and k parts has at most (n − k)(n − k + 1)/2 edges.
-- If a simple graph has more than (n − 1)(n − 2)/2 edges, it must be connected.
-- A tree with at least 2 dots has at least 2 leaves.
-
-**Worked example.** 10 dots and 3 trees: 7 edges.
-
-**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q41.
-
-### Sufficient conditions for a Hamilton circuit
-
-| Name | Condition for a simple graph with n ≥ 3 dots |
-|---|---|
-| Dirac | Every degree ≥ n/2 |
-| Ore | deg(u) + deg(v) ≥ n for every pair not joined |
-| Edge count | At least (n − 1)(n − 2)/2 + 2 edges |
-
-Each one guarantees a circuit, but none is **necessary**: a ring of 5 dots has a Hamilton circuit and fails all three.
-
-**Number of Hamilton circuits in Kₙ:** (n − 1)!/2. For K₅ it is 12. **Perfect matching:** pairs that use every dot. K₂ₙ has (2n)!/(2ⁿ n!). For 4 dots: 3.
-
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q5; [December 2018](../../previous-papers/2018.md?id=december-2018) Q20; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q34.
-
-### Edges from degrees, and crossing numbers
-
-If n dots each have degree d, the number of lines is **nd/2**. Example: 8 dots of degree 5: 20 lines.
-
-**Crossing number:** the fewest crossings when a graph is drawn on paper. Planar graphs have 0.
-
-| Graph | Crossings |
-|---|---|
-| K₅ | 1 |
-| K₆ | 3 |
-| K₇ | 9 |
-| K₃,₃ | 1 |
-| K₄,₄ | 4 |
-| K₅,₅ | 16 |
-
-For Kₘ,ₙ (small cases) it is ⌊m/2⌋⌊(m−1)/2⌋⌊n/2⌋⌊(n−1)/2⌋.
-
-**Ways to describe a tree:** connected with no loop; connected with n − 1 lines; no loop and n − 1 lines; connected, but any removal breaks it. All mean the same.
-
-**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q58; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q78; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q57; [June 2026](../../previous-papers/2026.md?id=june-2026) Q58, Q105.
-
-### Leaves from degrees, and ordering famous graphs
-
-In a tree the degrees add up to 2(V − 1).
-
-**Worked example.** 3 dots of degree 3, 2 dots of degree 2, L leaves: 9 + 4 + L = 2(5 + L − 1), so L = **5**.
-
-| Graph | Lines | For n = 4 |
-|---|---|---|
-| Cycle Cₙ | n | 4 |
-| Complete Kₙ | n(n − 1)/2 | 6 |
-| Wheel Wₙ | 2n | 8 |
-| Complete bipartite Kₙ,ₙ | n² | 16 |
-| Cube Qₙ | n × 2ⁿ⁻¹ | 32 |
-
-The order of Kₙ and Wₙ changes with n: they are equal at n = 5. A wheel is regular only when n = 3 (it is K₄).
-
-**With k separate parts,** a simple graph has at least n − k lines and at most (n − k)(n − k + 1)/2.
-
-**The handshake puzzle:** 3 couples meet, nobody greets their own partner, and one man hears 5 different answers from the others. The answers must be 0, 1, 2, 3, 4. The person with 4 is married to the one with 0, 3 goes with 1, so his partner shook **2** hands.
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q7; [November 2021](../../previous-papers/2021.md?id=november-2021) Q26; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q76; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q3; [December 2024](../../previous-papers/2024.md?id=december-2024) Q58.
 
 ## Exam notes
 

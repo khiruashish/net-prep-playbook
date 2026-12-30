@@ -138,30 +138,6 @@ A form accepts marks from 0 to 100.
 
 **Mutation testing:** put small faults in on purpose. If the tests do not notice, the tests are weak.
 
-### Debugging
-
-```mermaid
-flowchart TD
-  N0["See the symptom"] --> N1
-  N1["Find the cause"] --> N2
-  N2["Fix it"] --> N3
-  N3["Test again"] --> N4
-  N4["Look for the same mistake elsewhere"]
-```
-
-Testing shows that something is wrong. Debugging finds why. **Brute force:** print everything. **Backtracking:** go backwards from the failure. **Cause elimination:** guess causes and rule them out one by one; **binary search** through versions finds the change that broke it.
-
-### More words about tests
-
-- **Component test:** one part through its interface. **Scenario test:** a realistic story from start to end.
-- **Release test:** a separate team tests the version meant for customers.
-- **Coverage, weakest to strongest:** statement, branch, condition, path.
-- **Validation:** the right product (ask the user). **Verification:** built right (check against the design).
-
-**Order:** unit → integration → system → acceptance. A higher **cyclomatic complexity** means more independent paths, so more tests.
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q60; [June 2023](../../previous-papers/2023.md?id=june-2023) Q7, Q15; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q137.
-
 ### Volume test and testability
 
 | Test | Asks |
@@ -177,6 +153,30 @@ Testing shows that something is wrong. Debugging finds why. **Brute force:** pri
 **Boundary value cases for n inputs:** 4n + 1. Example: 3 inputs: 13. Robust testing: 6n + 1 = 19.
 
 **Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q27; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q71; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q24; [December 2024](../../previous-papers/2024.md?id=december-2024) Q28.
+
+### More words about tests
+
+- **Component test:** one part through its interface. **Scenario test:** a realistic story from start to end.
+- **Release test:** a separate team tests the version meant for customers.
+- **Coverage, weakest to strongest:** statement, branch, condition, path.
+- **Validation:** the right product (ask the user). **Verification:** built right (check against the design).
+
+**Order:** unit → integration → system → acceptance. A higher **cyclomatic complexity** means more independent paths, so more tests.
+
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q60; [June 2023](../../previous-papers/2023.md?id=june-2023) Q7, Q15; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q137.
+
+### Debugging
+
+```mermaid
+flowchart TD
+  N0["See the symptom"] --> N1
+  N1["Find the cause"] --> N2
+  N2["Fix it"] --> N3
+  N3["Test again"] --> N4
+  N4["Look for the same mistake elsewhere"]
+```
+
+Testing shows that something is wrong. Debugging finds why. **Brute force:** print everything. **Backtracking:** go backwards from the failure. **Cause elimination:** guess causes and rule them out one by one; **binary search** through versions finds the change that broke it.
 
 ## Exam notes
 

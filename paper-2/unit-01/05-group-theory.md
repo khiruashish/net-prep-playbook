@@ -78,6 +78,20 @@ Every item appears once in each row and column. The row that copies the heading 
 
 The **order of an element** is how many times you combine it to reach the identity. Here 1 + 1 + 1 = 0, so 1 has order 3.
 
+### Inverses, identity and orders
+
+- The identity is unique, and each item has exactly one inverse.
+- **Inverse of a product:** (ab)⁻¹ = b⁻¹a⁻¹. The order turns round, like taking off shoes before socks.
+- **Cancellation:** ab = ac gives b = c.
+- a and a⁻¹ have the same order. The order of a divides the size of the group.
+- If a² = e for every a, the group is abelian.
+
+**Worked example.** Operation a ∗ b = a + b − 3 on integers. Identity: a + e − 3 = a, so e = 3. Inverse of a: a + x − 3 = 3, so x = 6 − a.
+
+**Permutation group Sₙ** has n! members; it is not abelian for n ≥ 3. A **cycle** (1 2 3) sends 1 → 2 → 3 → 1. A permutation is **even** or **odd** by its number of swaps; a cycle of length k needs k − 1.
+
+**Asked in:** December 2024 Q2 (from an unofficial copy); June 2025 Q6 (from an unofficial copy).
+
 ### Subgroups, cosets and Lagrange's theorem
 
 In integers mod 6, H = {0, 2, 4} is a **subgroup**: it is closed and has an identity and inverses. Shift it by 1: 1 + H = {1, 3, 5}. This is a **coset**. The two cosets have the same size and cover the whole group: 6 = 3 × 2.
@@ -104,6 +118,17 @@ A **direct product** G × H uses pairs and works on each part separately. Its si
 
 **Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q51.
 
+### Quick facts about groups
+
+- The inverse of xy is y⁻¹x⁻¹: the order turns round. = If x⁵ = e and y³ = e, the inverse of x²y is y²x³.
+- If (xy)² = x²y² for all x and y, the group is **commutative**.
+- A non-empty **finite** set inside a group that is closed under the operation is already a subgroup.
+- The size of a subgroup divides the size of the group. So does the order of every element.
+- A group with an even number of elements has an element a ≠ e with a ∗ a = e.
+- The only idempotent (a ∗ a = a) in a group is e. In a semigroup there can be many.
+
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q66; [November 2021](../../previous-papers/2021.md?id=november-2021) Q29; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q41; [December 2023](../../previous-papers/2023.md?id=december-2023) Q86; [December 2024](../../previous-papers/2024.md?id=december-2024) Q40; [June 2025](../../previous-papers/2025.md?id=june-2025) Q53; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q53.
+
 ### Rings, integral domains and fields
 
 ```mermaid
@@ -122,41 +147,6 @@ flowchart TD
 
 Finite fields have pⁿ elements, with p prime. They are used in codes and in encryption such as AES.
 
-### Inverses, identity and orders
-
-- The identity is unique, and each item has exactly one inverse.
-- **Inverse of a product:** (ab)⁻¹ = b⁻¹a⁻¹. The order turns round, like taking off shoes before socks.
-- **Cancellation:** ab = ac gives b = c.
-- a and a⁻¹ have the same order. The order of a divides the size of the group.
-- If a² = e for every a, the group is abelian.
-
-**Worked example.** Operation a ∗ b = a + b − 3 on integers. Identity: a + e − 3 = a, so e = 3. Inverse of a: a + x − 3 = 3, so x = 6 − a.
-
-**Permutation group Sₙ** has n! members; it is not abelian for n ≥ 3. A **cycle** (1 2 3) sends 1 → 2 → 3 → 1. A permutation is **even** or **odd** by its number of swaps; a cycle of length k needs k − 1.
-
-**Asked in:** December 2024 Q2 (from an unofficial copy); June 2025 Q6 (from an unofficial copy).
-
-### Automorphisms of the integers, and quasigroups
-
-An automorphism of (ℤ, +) must send the generator 1 to a generator: 1 or −1. So there are only **two**: x → x and x → −x. For ℤₙ there are φ(n). Example: ℤ₈ has 4.
-
-**Quasigroup:** every equation a ∗ x = b has exactly one answer, but it need not be associative. A quasigroup with an identity is a **loop**. An associative loop is a group.
-
-**The sign map** sends each non-zero real number to +1 or −1. It is a homomorphism, because sign(ab) = sign(a) × sign(b). Its kernel is the positive numbers.
-
-**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q4, Q67; [June 2026](../../previous-papers/2026.md?id=june-2026) Q63.
-
-### Quick facts about groups
-
-- The inverse of xy is y⁻¹x⁻¹: the order turns round. = If x⁵ = e and y³ = e, the inverse of x²y is y²x³.
-- If (xy)² = x²y² for all x and y, the group is **commutative**.
-- A non-empty **finite** set inside a group that is closed under the operation is already a subgroup.
-- The size of a subgroup divides the size of the group. So does the order of every element.
-- A group with an even number of elements has an element a ≠ e with a ∗ a = e.
-- The only idempotent (a ∗ a = a) in a group is e. In a semigroup there can be many.
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q66; [November 2021](../../previous-papers/2021.md?id=november-2021) Q29; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q41; [December 2023](../../previous-papers/2023.md?id=december-2023) Q86; [December 2024](../../previous-papers/2024.md?id=december-2024) Q40; [June 2025](../../previous-papers/2025.md?id=june-2025) Q53; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q53.
-
 ### Subrings, ideals, integral domains and fields
 
 - **Subring:** a smaller ring inside a ring. Check that subtraction and multiplication stay inside.
@@ -167,6 +157,16 @@ An automorphism of (ℤ, +) must send the generator 1 to a generator: 1 or −1.
 Every field is an integral domain. The integers are an integral domain but **not** a field. A **finite** integral domain is always a field. ℤₙ is a field exactly when n is prime.
 
 **Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q51, Q52, Q53.
+
+### Automorphisms of the integers, and quasigroups
+
+An automorphism of (ℤ, +) must send the generator 1 to a generator: 1 or −1. So there are only **two**: x → x and x → −x. For ℤₙ there are φ(n). Example: ℤ₈ has 4.
+
+**Quasigroup:** every equation a ∗ x = b has exactly one answer, but it need not be associative. A quasigroup with an identity is a **loop**. An associative loop is a group.
+
+**The sign map** sends each non-zero real number to +1 or −1. It is a homomorphism, because sign(ab) = sign(a) × sign(b). Its kernel is the positive numbers.
+
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q4, Q67; [June 2026](../../previous-papers/2026.md?id=june-2026) Q63.
 
 ## Exam notes
 

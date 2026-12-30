@@ -43,6 +43,20 @@ A **hit** means the data was found in the cache. A **miss** means we must go to 
 
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q45; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q45; [December 2023](../../previous-papers/2023.md?id=december-2023) Q45.
 
+### Ordering the storage hierarchy
+
+| | Quickest and smallest → slowest and largest |
+|---|---|
+| Order | Registers, L1, L2, L3, main memory, SSD, magnetic disk, optical disc, tape |
+
+Access time, size and cheapness all **grow** downwards.
+
+**DRAM refresh overhead, worked:** 4096 rows are refreshed every 64 ms and each row takes 50 ns. 4096 × 50 ns = 0.2048 ms. Overhead = 0.2048/64 = **0.32%**.
+
+**Two ways to read a hit-ratio question:** if the memory time is given as the time for a **miss in total**, average = h × Tc + (1 − h) × Tmiss.
+
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q5; [June 2023](../../previous-papers/2023.md?id=june-2023) Q87; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q33; [December 2024](../../previous-papers/2024.md?id=december-2024) Q18; [June 2026](../../previous-papers/2026.md?id=june-2026) Q66, Q74.
+
 ### Main memory and memory chips
 
 **SRAM** keeps a bit in about 6 transistors: fast, costly, used in cache. **DRAM** keeps it as a charge that leaks, so it must be **refreshed**: slower, cheap, used as main memory.
@@ -81,6 +95,18 @@ Offset = log₂ 16 = 4. For 4-way, 1024/4 = 256 sets = 2⁸. The tag is what is 
 
 **Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q11.
 
+### Tag, line and word bits, worked
+
+**Worked example.** Byte-addressed memory of 2¹⁵ bytes, blocks of 16 bytes, direct-mapped cache with 64 lines.
+
+1. Word: 16 = 2⁴: **4** bits.
+2. Line: 64 = 2⁶: **6** bits.
+3. Tag: 15 − 6 − 4 = **5** bits.
+
+**Dirty bit:** the page or block was changed after loading, so it must be written back. **Mapping:** the way main memory blocks are placed in the cache.
+
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q71; [November 2020](../../previous-papers/2020.md?id=november-2020) Q5; [September 2022](../../previous-papers/2022.md?id=september-2022) Q9; [June 2025](../../previous-papers/2025.md?id=june-2025) Q6.
+
 ### Misses, replacement and writing
 
 **Three kinds of miss:** **compulsory** (first time), **capacity** (cache too small), **conflict** (too many blocks want the same place).
@@ -98,23 +124,6 @@ flowchart TD
 **Worked example.** Two cache levels: L1 hit 90% at 1 ns; L2 catches 80% of the rest at 10 ns; memory 100 ns. Average = 1 + 0.1 × (10 + 0.2 × 100) = 1 + 0.1 × 30 = **4 ns**.
 
 **Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q79.
-
-### Virtual memory and memory management hardware
-
-The program uses **virtual addresses**. The **MMU** changes them to real ones with a **page table**, and the **TLB** remembers recent answers.
-
-```mermaid
-flowchart TD
-  N0["Virtual address"] --> N1
-  N1["In the TLB? Use it"] --> N2
-  N2["Else look in the page table"] --> N3
-  N3["In RAM? Get the frame"] --> N4
-  N4["Else page fault: load from disk"]
-```
-
-**Worked example.** Virtual address 32 bits, page 4 KB = 2¹². Pages = 2²⁰. With 4-byte entries the page table is 4 MB for each process. This is why **multilevel** page tables are used.
-
-Protection bits in each entry say read, write or execute, so one program cannot spoil another.
 
 ### Ways to state memory performance
 
@@ -136,31 +145,22 @@ The **CMOS** chip on a motherboard is a small RAM kept alive by a battery; it ho
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q52, Q91, Q98; [December 2018](../../previous-papers/2018.md?id=december-2018) Q19; [December 2023](../../previous-papers/2023.md?id=december-2023) Q29; [December 2024](../../previous-papers/2024.md?id=december-2024) Q12; [June 2026](../../previous-papers/2026.md?id=june-2026) Q66.
 
-### Ordering the storage hierarchy
+### Virtual memory and memory management hardware
 
-| | Quickest and smallest → slowest and largest |
-|---|---|
-| Order | Registers, L1, L2, L3, main memory, SSD, magnetic disk, optical disc, tape |
+The program uses **virtual addresses**. The **MMU** changes them to real ones with a **page table**, and the **TLB** remembers recent answers.
 
-Access time, size and cheapness all **grow** downwards.
+```mermaid
+flowchart TD
+  N0["Virtual address"] --> N1
+  N1["In the TLB? Use it"] --> N2
+  N2["Else look in the page table"] --> N3
+  N3["In RAM? Get the frame"] --> N4
+  N4["Else page fault: load from disk"]
+```
 
-**DRAM refresh overhead, worked:** 4096 rows are refreshed every 64 ms and each row takes 50 ns. 4096 × 50 ns = 0.2048 ms. Overhead = 0.2048/64 = **0.32%**.
+**Worked example.** Virtual address 32 bits, page 4 KB = 2¹². Pages = 2²⁰. With 4-byte entries the page table is 4 MB for each process. This is why **multilevel** page tables are used.
 
-**Two ways to read a hit-ratio question:** if the memory time is given as the time for a **miss in total**, average = h × Tc + (1 − h) × Tmiss.
-
-**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q5; [June 2023](../../previous-papers/2023.md?id=june-2023) Q87; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q33; [December 2024](../../previous-papers/2024.md?id=december-2024) Q18; [June 2026](../../previous-papers/2026.md?id=june-2026) Q66, Q74.
-
-### Tag, line and word bits, worked
-
-**Worked example.** Byte-addressed memory of 2¹⁵ bytes, blocks of 16 bytes, direct-mapped cache with 64 lines.
-
-1. Word: 16 = 2⁴: **4** bits.
-2. Line: 64 = 2⁶: **6** bits.
-3. Tag: 15 − 6 − 4 = **5** bits.
-
-**Dirty bit:** the page or block was changed after loading, so it must be written back. **Mapping:** the way main memory blocks are placed in the cache.
-
-**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q71; [November 2020](../../previous-papers/2020.md?id=november-2020) Q5; [September 2022](../../previous-papers/2022.md?id=september-2022) Q9; [June 2025](../../previous-papers/2025.md?id=june-2025) Q6.
+Protection bits in each entry say read, write or execute, so one program cannot spoil another.
 
 ## Exam notes
 

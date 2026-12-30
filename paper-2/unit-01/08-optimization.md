@@ -50,6 +50,29 @@ Turning words into maths is half the work.
 
 **Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q91, Q92, Q93, Q95.
 
+### Convex sets and functions
+
+A set is **convex** if the straight line between any two of its points stays inside. A circle is convex; a crescent is not. The feasible region of an LPP is always convex.
+
+A **convex function** curves up like a bowl. Every local minimum is then a **global** minimum, and the set of minima is convex. If it is strictly convex there is at most one.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q82.
+
+### Standard form and basic feasible solutions
+
+**Standard form:** all limits are equations, all variables ≥ 0, all right sides ≥ 0.
+
+- x + y ≤ 4 becomes x + y + s = 4 (slack).
+- x + y ≥ 2 becomes x + y − s = 2 (surplus).
+- A variable that may be negative becomes x = x′ − x″.
+- Minimise z is the same as maximise −z.
+
+With m equations and n variables, set n − m of them to 0 and solve. That is a **basic solution**. If nothing is negative it is **feasible**, and it is a corner of the region. There are at most nCm of them.
+
+**Worked example.** 2 equations and 4 variables: at most 4C2 = 6 basic solutions.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q70; [July 2018](../../previous-papers/july-2018-paper-2.md) Q83.
+
 ### The simplex method in plain steps
 
 ```mermaid
@@ -126,6 +149,14 @@ Two factories have supplies 20 and 30. Two shops need 25 and 25. Costs per unit:
 
 Check for the best answer with the **MODI (u-v)** or **stepping-stone** method. If supply and demand differ, add a **dummy** row or column with cost 0.
 
+### Transportation: loops and degeneracy
+
+A plan with m factories and n shops should use **m + n − 1** independent cells. With fewer it is **degenerate**: put a tiny amount ε in an empty cell to go on.
+
+A **loop** joins used cells with right-angle turns and returns to the start. It has an **even** number of cells, at least 4, with at most two in any row or column.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q68, Q69; [December 2019](../../previous-papers/2019.md?id=december-2019) Q1.
+
 ### Assignment problem: the Hungarian method
 
 ```mermaid
@@ -172,36 +203,21 @@ Paths: A-B-D = 12 and A-C-D = 10. The **critical path** is A-B-D, so the project
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q5.
 
-### Standard form and basic feasible solutions
+### Merge and burst events, and basic solutions
 
-**Standard form:** all limits are equations, all variables ≥ 0, all right sides ≥ 0.
+**Merge event:** several activities **end** there. **Burst event:** several activities **start** there. PERT mainly looks at time, with three guesses for each activity.
 
-- x + y ≤ 4 becomes x + y + s = 4 (slack).
-- x + y ≥ 2 becomes x + y − s = 2 (surplus).
-- A variable that may be negative becomes x = x′ − x″.
-- Minimise z is the same as maximise −z.
+**Basic solution:** with m equations and n unknowns, set n − m unknowns to 0 and solve the rest. An answer with more non-zero unknowns than equations is not basic.
 
-With m equations and n variables, set n − m of them to 0 and solve. That is a **basic solution**. If nothing is negative it is **feasible**, and it is a corner of the region. There are at most nCm of them.
+**Worked example.** x + y + z = 6, x − y = 2: with z = 0: x = 4, y = 2 (basic). x = 3, y = 1, z = 2 also solves it, but three non-zero values for two equations: not basic.
 
-**Worked example.** 2 equations and 4 variables: at most 4C2 = 6 basic solutions.
+**Transportation, m sources and n places:** a non-degenerate basic answer fills exactly **m + n − 1** boxes, in independent positions.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q70; [July 2018](../../previous-papers/july-2018-paper-2.md) Q83.
+**Diet problem:** make the cost small, with "at least" limits. Its dual makes a profit large, with "at most" limits.
 
-### Transportation: loops and degeneracy
+**Integer linear programming** has no known quick method; ordinary linear programming has.
 
-A plan with m factories and n shops should use **m + n − 1** independent cells. With fewer it is **degenerate**: put a tiny amount ε in an empty cell to go on.
-
-A **loop** joins used cells with right-angle turns and returns to the start. It has an **even** number of cells, at least 4, with at most two in any row or column.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q68, Q69; [December 2019](../../previous-papers/2019.md?id=december-2019) Q1.
-
-### Convex sets and functions
-
-A set is **convex** if the straight line between any two of its points stays inside. A circle is convex; a crescent is not. The feasible region of an LPP is always convex.
-
-A **convex function** curves up like a bowl. Every local minimum is then a **global** minimum, and the set of minima is convex. If it is strictly convex there is at most one.
-
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q82.
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q8; [December 2019](../../previous-papers/2019.md?id=december-2019) Q1; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q76; [December 2023](../../previous-papers/2023.md?id=december-2023) Q91, Q94; [December 2024](../../previous-papers/2024.md?id=december-2024) Q7.
 
 ### Which method for which problem?
 
@@ -220,22 +236,6 @@ A **convex function** curves up like a bowl. Every local minimum is then a **glo
 **Dual when variables have no sign limit:** for max cx with Ax ≤ b and x free, the dual is min by with Aᵀy **= c**, y ≥ 0. If x ≥ 0 is given, it is Aᵀy **≥ c**.
 
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q66; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q60; [June 2026](../../previous-papers/2026.md?id=june-2026) Q65.
-
-### Merge and burst events, and basic solutions
-
-**Merge event:** several activities **end** there. **Burst event:** several activities **start** there. PERT mainly looks at time, with three guesses for each activity.
-
-**Basic solution:** with m equations and n unknowns, set n − m unknowns to 0 and solve the rest. An answer with more non-zero unknowns than equations is not basic.
-
-**Worked example.** x + y + z = 6, x − y = 2: with z = 0: x = 4, y = 2 (basic). x = 3, y = 1, z = 2 also solves it, but three non-zero values for two equations: not basic.
-
-**Transportation, m sources and n places:** a non-degenerate basic answer fills exactly **m + n − 1** boxes, in independent positions.
-
-**Diet problem:** make the cost small, with "at least" limits. Its dual makes a profit large, with "at most" limits.
-
-**Integer linear programming** has no known quick method; ordinary linear programming has.
-
-**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q8; [December 2019](../../previous-papers/2019.md?id=december-2019) Q1; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q76; [December 2023](../../previous-papers/2023.md?id=december-2023) Q91, Q94; [December 2024](../../previous-papers/2024.md?id=december-2024) Q7.
 
 ## Exam notes
 

@@ -45,9 +45,38 @@ Simple reflex.
 
 </details>
 
+### Four ways to define AI; kinds of environment
+
+| | Like a human | Rational |
+|---|---|---|
+| **Thinking** | Thinking humanly | Thinking rationally |
+| **Acting** | Acting humanly (Turing test) | Acting rationally |
+
+**Semi-dynamic:** the world stands still while the agent thinks, but its **score** falls. Example: Chess with a clock.
+
+**A learning agent** improves with experience. **A utility-based agent** measures how happy it is with a state.
+
+**4 Ws problem canvas:** who, what, where, why. It belongs to **problem scoping**, the first step of an AI project.
+
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q91, Q92; [November 2021](../../previous-papers/2021.md?id=november-2021) Q51; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q40; [December 2024](../../previous-papers/2024.md?id=december-2024) Q75.
+
 ### A short history
 
 1950 Turing's test. 1956 the name "artificial intelligence" at the Dartmouth meeting. 1970s and 1980s expert systems. Two "**AI winters**" when hopes and money fell. 1997 Deep Blue beat the chess champion Kasparov. 2012 onwards deep learning. 2016 AlphaGo beat Lee Sedol.
+
+### Names from the history of AI
+
+| Name | Known for |
+|---|---|
+| ELIZA (1966) | Simple chat program that acted as a therapist |
+| DENDRAL | Finds the structure of molecules |
+| MYCIN | Advice on blood infections |
+| LISP | Language for symbols and lists |
+| PROLOG | Language of facts and rules |
+
+**NLP** is the field about computers and human language.
+
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q47, Q56; [June 2026](../../previous-papers/2026.md?id=june-2026) Q139.
 
 ### The Turing test in detail
 
@@ -107,35 +136,6 @@ flowchart TD
 It is **uncertain** if it is **not fully observable** or **not deterministic**. A simple reflex agent uses only the **present** percept: IF condition THEN action, with no memory of the past.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q71, Q72.
-
-### Names from the history of AI
-
-| Name | Known for |
-|---|---|
-| ELIZA (1966) | Simple chat program that acted as a therapist |
-| DENDRAL | Finds the structure of molecules |
-| MYCIN | Advice on blood infections |
-| LISP | Language for symbols and lists |
-| PROLOG | Language of facts and rules |
-
-**NLP** is the field about computers and human language.
-
-**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q47, Q56; [June 2026](../../previous-papers/2026.md?id=june-2026) Q139.
-
-### Four ways to define AI; kinds of environment
-
-| | Like a human | Rational |
-|---|---|---|
-| **Thinking** | Thinking humanly | Thinking rationally |
-| **Acting** | Acting humanly (Turing test) | Acting rationally |
-
-**Semi-dynamic:** the world stands still while the agent thinks, but its **score** falls. Example: Chess with a clock.
-
-**A learning agent** improves with experience. **A utility-based agent** measures how happy it is with a state.
-
-**4 Ws problem canvas:** who, what, where, why. It belongs to **problem scoping**, the first step of an AI project.
-
-**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q91, Q92; [November 2021](../../previous-papers/2021.md?id=november-2021) Q51; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q40; [December 2024](../../previous-papers/2024.md?id=december-2024) Q75.
 
 ### What AI problems look like, and the limits of rules
 

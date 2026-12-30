@@ -125,12 +125,6 @@ flowchart TD
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q2.
 
-### Which sort should I choose?
-
-Nearly sorted or very small: insertion. Must be stable: merge. Little memory and a guaranteed time: heap. General use: quick. Small whole numbers: counting or radix.
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q62; [December 2024](../../previous-papers/2024.md?id=december-2024) Q86.
-
 ### Sorting strings, and passes of radix sort
 
 Comparing two strings of length n takes up to n steps. So merge sort of n strings of length n costs n log n comparisons × n = **O(n² log n)**.
@@ -140,6 +134,12 @@ Comparing two strings of length n takes up to n steps. So merge sort of n string
 **In a sorted array** the smallest, largest and median are found at once, in O(1); inserting takes O(n).
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q21; [November 2017](../../previous-papers/november-2017-paper-2.md) Q24; [July 2018](../../previous-papers/july-2018-paper-2.md) Q28.
+
+### Which sort should I choose?
+
+Nearly sorted or very small: insertion. Must be stable: merge. Little memory and a guaranteed time: heap. General use: quick. Small whole numbers: counting or radix.
+
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q62; [December 2024](../../previous-papers/2024.md?id=december-2024) Q86.
 
 ### The second smallest, and small facts
 

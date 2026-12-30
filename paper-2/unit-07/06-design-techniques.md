@@ -67,6 +67,22 @@ flowchart TD
 
 **When is greedy right?** When a best first choice is always part of some best answer (**greedy choice property**).
 
+### Memoisation, and four ways to Fibonacci
+
+**Memoisation:** work from the top, but write each answer in a table and look there first. **Tabulation:** fill the table from the bottom. Both are dynamic programming and need **overlapping** smaller problems.
+
+| Fibonacci number n | Steps |
+|---|---|
+| Plain recursion | Θ(φⁿ), φ ≈ 1.618 |
+| Memoisation or tabulation | Θ(n) |
+| Powers of the matrix (1 1; 1 0) by squaring | Θ(log n) |
+
+**Worked example.** Plain recursion for f(5) calls f(2) three times. With a table each value is worked out only once.
+
+Merge sort gains nothing from a table, because its smaller problems are all different.
+
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q76; [June 2023](../../previous-papers/2023.md?id=june-2023) Q85.
+
 ### Dynamic programming: LCS, worked
 
 Longest common subsequence of ABCB and BDCB. If the letters match: diagonal + 1. Otherwise: the larger of up and left.
@@ -167,22 +183,6 @@ It works like backtracking for "best" problems. For each branch, work out a **bo
 **Bitonic tour:** a round trip that goes only left to right and then only right to left; dynamic programming solves it in O(n²), although the general travelling salesman problem is hard.
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q68; [June 2025](../../previous-papers/2025.md?id=june-2025) Q83; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q96, Q97.
-
-### Memoisation, and four ways to Fibonacci
-
-**Memoisation:** work from the top, but write each answer in a table and look there first. **Tabulation:** fill the table from the bottom. Both are dynamic programming and need **overlapping** smaller problems.
-
-| Fibonacci number n | Steps |
-|---|---|
-| Plain recursion | Θ(φⁿ), φ ≈ 1.618 |
-| Memoisation or tabulation | Θ(n) |
-| Powers of the matrix (1 1; 1 0) by squaring | Θ(log n) |
-
-**Worked example.** Plain recursion for f(5) calls f(2) three times. With a table each value is worked out only once.
-
-Merge sort gains nothing from a table, because its smaller problems are all different.
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q76; [June 2023](../../previous-papers/2023.md?id=june-2023) Q85.
 
 ## Exam notes
 

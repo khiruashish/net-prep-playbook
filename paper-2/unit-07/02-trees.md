@@ -51,6 +51,18 @@ If you insert sorted data, a BST becomes a straight line and slows to O(n). **Ba
 
 **Worked example.** Shapes of binary trees with n nodes: Catalan number. For n = 4 it is 14. With labels, multiply by n!.
 
+### Counting nodes and leaves
+
+- **Strictly (full) binary tree** with L leaves: 2L − 1 nodes. = 12 leaves: 23 nodes.
+- **Full m-ary tree** with i inner nodes: mi + 1 nodes and (m − 1)i + 1 leaves. = m = 3, i = 5: 16 nodes, 11 leaves.
+- **Heap stored from place 1:** parent of i is ⌊i/2⌋. **From place 0:** ⌊(i − 1)/2⌋.
+
+**Worked example.** Height of a BST from 8, 3, 10, 1, 6, 14, 4: 8 → 3 → 6 → 4 gives height **3** (counting edges).
+
+**A BST from its postorder alone:** sort it to get the inorder. The two together fix the tree. So the inorder of any BST is simply the sorted list.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q23; [November 2017](../../previous-papers/november-2017-paper-2.md) Q21, Q22, Q25; [July 2018](../../previous-papers/july-2018-paper-2.md) Q22, Q26, Q29; [December 2018](../../previous-papers/2018.md?id=december-2018) Q26; [November 2020](../../previous-papers/2020.md?id=november-2020) Q23.
+
 ### Rebuilding a tree, worked
 
 Inorder: D B E A C. Preorder: A B D E C.
@@ -122,6 +134,21 @@ flowchart TD
 
 **Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q59; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q25, Q56.
 
+### Red-black trees and other balanced trees
+
+A **red-black tree** is a BST with colours:
+
+1. Every node is red or black; the root is black.
+2. Empty leaves count as black.
+3. A red node has black children (no two reds in a row).
+4. Every path from a node down to a leaf has the same number of black nodes.
+
+So the longest path is at most twice the shortest, and height ≤ 2 log₂(n + 1). Search, insert and delete take O(log n). It is less strictly balanced than AVL, so it needs fewer rotations when changing; AVL is quicker for searching.
+
+**Splay tree:** moves the last used item to the root; O(log n) on average over many steps. **2-3 tree:** a B tree of order 3. **Treap:** BST with random priorities.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q33; [November 2021](../../previous-papers/2021.md?id=november-2021) Q44; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q60; [December 2024](../../previous-papers/2024.md?id=december-2024) Q81; [June 2025](../../previous-papers/2025.md?id=june-2025) Q23.
+
 ### B tree, B+ tree and B\* tree
 
 Made for disks, where one node = one block. A **B tree of order m**: at most m children, at least ⌈m/2⌉ (except the root), and all leaves on one level.
@@ -141,6 +168,20 @@ Made for disks, where one node = one block. A **B tree of order m**: at most m c
 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q38; [September 2022](../../previous-papers/2022.md?id=september-2022) Q55; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q89.
 
+### B+ tree by insertion, worked
+
+Order: at most 3 pointers, so at most 2 keys in a node. Insert 10, 20, 30, 40.
+
+1. [10 20].
+2. Insert 30: split into [10] and [20 30]; copy 20 up.
+3. Insert 40: [20 30 40] is too full: [20] and [30 40]; copy 30 up. Root [20 30], leaves [10] [20] [30 40].
+
+In a B+ tree a leaf split **copies** the key up. In a B tree the key **moves** up.
+
+**Worked example.** Leaf order: block 512 bytes, key 9, data pointer 7, next-leaf pointer 6. 16p + 6 ≤ 512, so p = **31**.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q12; [December 2016](../../previous-papers/december-2016-paper-2.md) Q20; [June 2023](../../previous-papers/2023.md?id=june-2023) Q17.
+
 ### Heaps, worked
 
 Build a max-heap from 4, 10, 3, 5, 1. Children of place i are 2i and 2i + 1.
@@ -155,46 +196,20 @@ Result: **10, 5, 3, 4, 1**.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q22; [November 2020](../../previous-papers/2020.md?id=november-2020) Q24.
 
-### Counting nodes and leaves
+### How many nodes can have height h in a heap?
 
-- **Strictly (full) binary tree** with L leaves: 2L − 1 nodes. = 12 leaves: 23 nodes.
-- **Full m-ary tree** with i inner nodes: mi + 1 nodes and (m − 1)i + 1 leaves. = m = 3, i = 5: 16 nodes, 11 leaves.
-- **Heap stored from place 1:** parent of i is ⌊i/2⌋. **From place 0:** ⌊(i − 1)/2⌋.
+The height of a leaf is 0. In a heap with n items, at most **⌈n/2^(h + 1)⌉** nodes have height h.
 
-**Worked example.** Height of a BST from 8, 3, 10, 1, 6, 14, 4: 8 → 3 → 6 → 4 gives height **3** (counting edges).
+| n = 10 | Limit | Really |
+|---|---|---|
+| Height 0 | ⌈10/2⌉ = 5 | 5 |
+| Height 1 | ⌈10/4⌉ = 3 | 3 |
+| Height 2 | ⌈10/8⌉ = 2 | 1 |
+| Height 3 | ⌈10/16⌉ = 1 | 1 |
 
-**A BST from its postorder alone:** sort it to get the inorder. The two together fix the tree. So the inorder of any BST is simply the sorted list.
+Most nodes are low and have little work, which is why **building a heap** takes only O(n) time, not O(n log n).
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q23; [November 2017](../../previous-papers/november-2017-paper-2.md) Q21, Q22, Q25; [July 2018](../../previous-papers/july-2018-paper-2.md) Q22, Q26, Q29; [December 2018](../../previous-papers/2018.md?id=december-2018) Q26; [November 2020](../../previous-papers/2020.md?id=november-2020) Q23.
-
-### Red-black trees and other balanced trees
-
-A **red-black tree** is a BST with colours:
-
-1. Every node is red or black; the root is black.
-2. Empty leaves count as black.
-3. A red node has black children (no two reds in a row).
-4. Every path from a node down to a leaf has the same number of black nodes.
-
-So the longest path is at most twice the shortest, and height ≤ 2 log₂(n + 1). Search, insert and delete take O(log n). It is less strictly balanced than AVL, so it needs fewer rotations when changing; AVL is quicker for searching.
-
-**Splay tree:** moves the last used item to the root; O(log n) on average over many steps. **2-3 tree:** a B tree of order 3. **Treap:** BST with random priorities.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q33; [November 2021](../../previous-papers/2021.md?id=november-2021) Q44; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q60; [December 2024](../../previous-papers/2024.md?id=december-2024) Q81; [June 2025](../../previous-papers/2025.md?id=june-2025) Q23.
-
-### B+ tree by insertion, worked
-
-Order: at most 3 pointers, so at most 2 keys in a node. Insert 10, 20, 30, 40.
-
-1. [10 20].
-2. Insert 30: split into [10] and [20 30]; copy 20 up.
-3. Insert 40: [20 30 40] is too full: [20] and [30 40]; copy 30 up. Root [20 30], leaves [10] [20] [30 40].
-
-In a B+ tree a leaf split **copies** the key up. In a B tree the key **moves** up.
-
-**Worked example.** Leaf order: block 512 bytes, key 9, data pointer 7, next-leaf pointer 6. 16p + 6 ≤ 512, so p = **31**.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q12; [December 2016](../../previous-papers/december-2016-paper-2.md) Q20; [June 2023](../../previous-papers/2023.md?id=june-2023) Q17.
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q54.
 
 ### AVL limits, word trees and heap insert
 
@@ -221,21 +236,6 @@ A **2-3-4 tree** (B-tree of order 4) and a **red-black tree** are two pictures o
 **Join two balanced search trees** with m and n items: write both in order, merge, build again: O(m + n).
 
 **Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q43; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q27, Q42; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q25; [December 2023](../../previous-papers/2023.md?id=december-2023) Q28.
-
-### How many nodes can have height h in a heap?
-
-The height of a leaf is 0. In a heap with n items, at most **⌈n/2^(h + 1)⌉** nodes have height h.
-
-| n = 10 | Limit | Really |
-|---|---|---|
-| Height 0 | ⌈10/2⌉ = 5 | 5 |
-| Height 1 | ⌈10/4⌉ = 3 | 3 |
-| Height 2 | ⌈10/8⌉ = 2 | 1 |
-| Height 3 | ⌈10/16⌉ = 1 | 1 |
-
-Most nodes are low and have little work, which is why **building a heap** takes only O(n) time, not O(n log n).
-
-**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q54.
 
 ## Exam notes
 

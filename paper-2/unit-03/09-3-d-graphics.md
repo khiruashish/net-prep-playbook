@@ -52,6 +52,25 @@ Most 3-D objects are stored as a **mesh** of small triangles. We keep a **vertex
 
 **Quadric surfaces** have a second-degree equation: a sphere is x² + y² + z² = r². Ellipsoids and doughnuts (**torus**) are others.
 
+### Quadric surface equations
+
+| Surface | Equation | Looks like |
+|---|---|---|
+| Ellipsoid | x²/a² + y²/b² + z²/c² = 1 | Egg |
+| One-sheet hyperboloid | x²/a² + y²/b² − z²/c² = 1 | Cooling tower |
+| Two-sheet hyperboloid | z²/c² − x²/a² − y²/b² = 1 | Two bowls facing away |
+| Elliptic cone | x²/a² + y²/b² − z²/c² = 0 | Two cones, tip to tip |
+| Elliptic paraboloid | x²/a² + y²/b² = cz | Satellite dish |
+| Hyperbolic paraboloid | x²/a² − y²/b² = cz | Saddle, potato crisp |
+
+**Quick way:** one minus sign with = 1 is one sheet; two minus signs are two sheets.
+
+**Other ways to make shapes:** **sweep** (move or turn a flat shape), **CSG** (join, cut and intersect solids), **octree** (small cubes), **fractals** (self-similar shapes for mountains and clouds).
+
+**Shading:** Gouraud **interpolates** colours. **Painter's** is also called **depth sort**. A Z-buffer keeps the **nearest** depth.
+
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q11; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q63, Q68, Q69.
+
 ### 3-D transformations
 
 | Turn about | What stays the same |
@@ -71,6 +90,24 @@ A curve with points P₀…Pₙ is the sum of each point × C(n, i) uⁱ (1 − 
 The weights always add up to 1, which is why the curve stays inside the shape made by its points. A **Bézier surface** uses a grid of points.
 
 **Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q82; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q12; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q63.
+
+### The middle of a Bézier curve; what projections keep
+
+For four control points, at t = ½: P = (P₀ + 3P₁ + 3P₂ + P₃)/8.
+
+**Worked example.** (0, 0), (0, 4), (4, 4), (4, 0): x = (0 + 0 + 12 + 4)/8 = 2, y = (0 + 12 + 12 + 0)/8 = 3. The point is **(2, 3)**.
+
+The curve touches only the **first and last** control points, and stays inside the shape around all four.
+
+| Property | Perspective | Orthographic |
+|---|---|---|
+| Straight lines stay straight | Yes | Yes |
+| Parallel lines stay parallel | No, unless parallel to the screen | Yes |
+| Far things look smaller | Yes | No |
+
+**Back-face culling** works on the object (object precision). **Z-buffer** works on pixels (image precision).
+
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q44, Q45; [June 2019](../../previous-papers/2019.md?id=june-2019) Q29; [November 2020](../../previous-papers/2020.md?id=november-2020) Q46, Q76; [November 2021](../../previous-papers/2021.md?id=november-2021) Q9; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q12.
 
 ### B-spline curves and continuity
 
@@ -109,6 +146,28 @@ flowchart LR
 
 **Back-face test:** if the viewer's direction and the face normal point the same way (V · N ≥ 0), the face looks away and is skipped. It removes about half the faces.
 
+### Painter's algorithm and back faces
+
+**Painter's algorithm:** sort faces by depth and paint from far to near, as an artist paints the sky first. It fails when faces overlap in a ring (A over B, B over C, C over A) or pass through each other; then a face must be cut.
+
+**Back-face culling** alone is enough only for a single convex solid. For other scenes it just reduces the work.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q9; [September 2022](../../previous-papers/2022.md?id=september-2022) Q17; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q68.
+
+### Which point hides another?
+
+You stand at C and look at points P and Q. P hides Q when both lie on the **same ray** from C and P is nearer.
+
+**Worked example.** C = (0, 0, −10), P = (1, 1, 0), Q = (2, 2, 10), R = (2, 1, 10).
+
+1. Subtract C: P gives (1, 1, 10), Q gives (2, 2, 20), R gives (2, 1, 20).
+2. Q's direction is exactly 2 × P's direction: the same ray. P is nearer, so **P hides Q**.
+3. R's direction is not a multiple of P's, so P does not hide R.
+
+**Foreshortening:** in an oblique projection, lines that go away from you can be drawn shorter. **Cavalier** keeps their full length. **Cabinet** draws them at **half** length, which looks more natural.
+
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q47.
+
 ### Illumination and shading
 
 ```mermaid
@@ -131,65 +190,6 @@ Light on a surface has three parts:
 | Phong | Blends normals, light at every pixel | Best, slowest |
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q30; [November 2020](../../previous-papers/2020.md?id=november-2020) Q47.
-
-### Painter's algorithm and back faces
-
-**Painter's algorithm:** sort faces by depth and paint from far to near, as an artist paints the sky first. It fails when faces overlap in a ring (A over B, B over C, C over A) or pass through each other; then a face must be cut.
-
-**Back-face culling** alone is enough only for a single convex solid. For other scenes it just reduces the work.
-
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q9; [September 2022](../../previous-papers/2022.md?id=september-2022) Q17; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q68.
-
-### Quadric surface equations
-
-| Surface | Equation | Looks like |
-|---|---|---|
-| Ellipsoid | x²/a² + y²/b² + z²/c² = 1 | Egg |
-| One-sheet hyperboloid | x²/a² + y²/b² − z²/c² = 1 | Cooling tower |
-| Two-sheet hyperboloid | z²/c² − x²/a² − y²/b² = 1 | Two bowls facing away |
-| Elliptic cone | x²/a² + y²/b² − z²/c² = 0 | Two cones, tip to tip |
-| Elliptic paraboloid | x²/a² + y²/b² = cz | Satellite dish |
-| Hyperbolic paraboloid | x²/a² − y²/b² = cz | Saddle, potato crisp |
-
-**Quick way:** one minus sign with = 1 is one sheet; two minus signs are two sheets.
-
-**Other ways to make shapes:** **sweep** (move or turn a flat shape), **CSG** (join, cut and intersect solids), **octree** (small cubes), **fractals** (self-similar shapes for mountains and clouds).
-
-**Shading:** Gouraud **interpolates** colours. **Painter's** is also called **depth sort**. A Z-buffer keeps the **nearest** depth.
-
-**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q11; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q63, Q68, Q69.
-
-### The middle of a Bézier curve; what projections keep
-
-For four control points, at t = ½: P = (P₀ + 3P₁ + 3P₂ + P₃)/8.
-
-**Worked example.** (0, 0), (0, 4), (4, 4), (4, 0): x = (0 + 0 + 12 + 4)/8 = 2, y = (0 + 12 + 12 + 0)/8 = 3. The point is **(2, 3)**.
-
-The curve touches only the **first and last** control points, and stays inside the shape around all four.
-
-| Property | Perspective | Orthographic |
-|---|---|---|
-| Straight lines stay straight | Yes | Yes |
-| Parallel lines stay parallel | No, unless parallel to the screen | Yes |
-| Far things look smaller | Yes | No |
-
-**Back-face culling** works on the object (object precision). **Z-buffer** works on pixels (image precision).
-
-**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q44, Q45; [June 2019](../../previous-papers/2019.md?id=june-2019) Q29; [November 2020](../../previous-papers/2020.md?id=november-2020) Q46, Q76; [November 2021](../../previous-papers/2021.md?id=november-2021) Q9; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q12.
-
-### Which point hides another?
-
-You stand at C and look at points P and Q. P hides Q when both lie on the **same ray** from C and P is nearer.
-
-**Worked example.** C = (0, 0, −10), P = (1, 1, 0), Q = (2, 2, 10), R = (2, 1, 10).
-
-1. Subtract C: P gives (1, 1, 10), Q gives (2, 2, 20), R gives (2, 1, 20).
-2. Q's direction is exactly 2 × P's direction: the same ray. P is nearer, so **P hides Q**.
-3. R's direction is not a multiple of P's, so P does not hide R.
-
-**Foreshortening:** in an oblique projection, lines that go away from you can be drawn shorter. **Cavalier** keeps their full length. **Cabinet** draws them at **half** length, which looks more natural.
-
-**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q47.
 
 ## Exam notes
 

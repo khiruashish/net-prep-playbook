@@ -60,6 +60,46 @@ A process cannot go straight from waiting to running, or from ready to waiting.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q75; [June 2025](../../previous-papers/2025.md?id=june-2025) Q2.
 
+### What a PCB holds, and the four schedulers
+
+**In the PCB:** process ID, state, program counter, CPU registers, scheduling facts, memory facts (page tables), open files, accounting. **Not** in it: the program's code and data themselves.
+
+```mermaid
+flowchart TD
+  J["New jobs"] -->|"long-term scheduler"| R["Ready queue"]
+  R -->|"short-term scheduler"| C["CPU"]
+  R -->|"medium-term: swap out"| D["Disk"]
+  D -->|"swap in"| R
+```
+
+| Scheduler | Does |
+|---|---|
+| Long-term (job) | Lets jobs into the ready queue; controls how many are in memory |
+| Medium-term | Swaps processes out and in |
+| Short-term (CPU) | Chooses the next to run |
+| I/O | Orders the device requests |
+
+**Monitor:** a module in which only one process can be active at a time. **Critical region:** a language form of the same idea.
+
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q75; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q85.
+
+### Parts of a process; when a parent ends
+
+| Part | Holds |
+|---|---|
+| Text | Program code |
+| Data | Global variables |
+| Heap | Memory asked for while running (malloc, new) |
+| Stack | Function calls, local variables |
+
+**Cascading termination:** some systems end all children when the parent ends. In Linux an orphan is given to another process instead.
+
+**clone()** in Linux makes a task and lets you choose what is shared: memory, files, signals. **fork()** shares the least.
+
+**n forks in a row** make 2ⁿ processes. Example: Three forks and then one print: 8 lines.
+
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q84; [September 2022](../../previous-papers/2022.md?id=september-2022) Q22; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q18; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q17.
+
 ### Creating processes
 
 ```c
@@ -155,46 +195,6 @@ Value after = start − (number of P) + (number of V). A negative value −k mea
 P and V must be **atomic**. The **dispatcher** hands the CPU to the process that the short-term scheduler has chosen; the time it takes is the **dispatch latency**.
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q36; [November 2017](../../previous-papers/november-2017-paper-2.md) Q39, Q40; [July 2018](../../previous-papers/july-2018-paper-2.md) Q51, Q60; [June 2019](../../previous-papers/2019.md?id=june-2019) Q46; [December 2019](../../previous-papers/2019.md?id=december-2019) Q24; [June 2023](../../previous-papers/2023.md?id=june-2023) Q58.
-
-### What a PCB holds, and the four schedulers
-
-**In the PCB:** process ID, state, program counter, CPU registers, scheduling facts, memory facts (page tables), open files, accounting. **Not** in it: the program's code and data themselves.
-
-```mermaid
-flowchart TD
-  J["New jobs"] -->|"long-term scheduler"| R["Ready queue"]
-  R -->|"short-term scheduler"| C["CPU"]
-  R -->|"medium-term: swap out"| D["Disk"]
-  D -->|"swap in"| R
-```
-
-| Scheduler | Does |
-|---|---|
-| Long-term (job) | Lets jobs into the ready queue; controls how many are in memory |
-| Medium-term | Swaps processes out and in |
-| Short-term (CPU) | Chooses the next to run |
-| I/O | Orders the device requests |
-
-**Monitor:** a module in which only one process can be active at a time. **Critical region:** a language form of the same idea.
-
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q75; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q85.
-
-### Parts of a process; when a parent ends
-
-| Part | Holds |
-|---|---|
-| Text | Program code |
-| Data | Global variables |
-| Heap | Memory asked for while running (malloc, new) |
-| Stack | Function calls, local variables |
-
-**Cascading termination:** some systems end all children when the parent ends. In Linux an orphan is given to another process instead.
-
-**clone()** in Linux makes a task and lets you choose what is shared: memory, files, signals. **fork()** shares the least.
-
-**n forks in a row** make 2ⁿ processes. Example: Three forks and then one print: 8 lines.
-
-**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q84; [September 2022](../../previous-papers/2022.md?id=september-2022) Q22; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q18; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q17.
 
 ## Exam notes
 

@@ -67,6 +67,12 @@ flowchart LR
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q43.
 
+### Order of the language pipeline
+
+Morphology (word parts) → syntax (structure) → semantics (meaning) → pragmatics (intention). **CYK** parses with a table for every part of the sentence.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q127.
+
 ### Grammar and parse tree, worked
 
 ```text
@@ -121,12 +127,6 @@ P(like given I) = 2/3. P(tea given like) = 1/2. So P("I like tea" after I) = 2/3
 If a pair never appeared, its chance would be 0 and spoil everything. **Laplace smoothing** adds 1 to each count.
 
 **Perplexity:** lower is better; how surprised the model is. Modern systems use **transformers** with **attention**, which look at all words together.
-
-### Order of the language pipeline
-
-Morphology (word parts) → syntax (structure) → semantics (meaning) → pragmatics (intention). **CYK** parses with a table for every part of the sentence.
-
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q127.
 
 ### FASTUS: pulling facts out of text
 

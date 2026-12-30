@@ -37,6 +37,36 @@ A **Boolean function** of n inputs has a truth table with 2ⁿ rows. Each row ca
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q13.
 
+### The laws in one place, with names
+
+These are the axioms and theorems that define a Boolean algebra. Proofs and pictures are in [logic gates and Boolean algebra](../unit-02/01-logic-gates-and-boolean-algebra.md).
+
+| Name | + form | · form |
+|---|---|---|
+| Closure | A + B is 0 or 1 | A·B is 0 or 1 |
+| Commutative | A + B = B + A | AB = BA |
+| Associative | A + (B + C) = (A + B) + C | A(BC) = (AB)C |
+| Distributive | A + BC = (A + B)(A + C) | A(B + C) = AB + AC |
+| Identity | A + 0 = A | A·1 = A |
+| Complement | A + A′ = 1 | A·A′ = 0 |
+| Idempotent | A + A = A | AA = A |
+| Domination | A + 1 = 1 | A·0 = 0 |
+| Absorption | A + AB = A | A(A + B) = A |
+| De Morgan | (A + B)′ = A′B′ | (AB)′ = A′ + B′ |
+
+**Huntington's postulates** take only closure, commutative, distributive, identity and complement as starting points. All the others can be proved from them, even the associative law.
+
+**The same laws appear three times in this course:** for switches (here), for statements ([logic](01-mathematical-logic.md)) and for sets ([sets](02-sets-and-relations.md)). Learn them once.
+
+| Switches | Statements | Sets |
+|---|---|---|
+| + | ∨ | ∪ |
+| · | ∧ | ∩ |
+| ′ | ¬ | Complement |
+| 0 and 1 | False and true | ∅ and U |
+
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q28; [December 2024](../../previous-papers/2024.md?id=december-2024) Q79.
+
 ### Building a function from a truth table
 
 Suppose a lamp must light when at least two of three switches are on.
@@ -86,36 +116,6 @@ A function is **self-dual** if it equals its dual. The "at least two of three" f
 ### Functionally complete sets
 
 A set of gates is **functionally complete** if it can build every Boolean function. {AND, OR, NOT}, {AND, NOT}, {OR, NOT}, {NAND} and {NOR} are complete. {AND, OR} is not, because it can never turn all-1 inputs into 0.
-
-### The laws in one place, with names
-
-These are the axioms and theorems that define a Boolean algebra. Proofs and pictures are in [logic gates and Boolean algebra](../unit-02/01-logic-gates-and-boolean-algebra.md).
-
-| Name | + form | · form |
-|---|---|---|
-| Closure | A + B is 0 or 1 | A·B is 0 or 1 |
-| Commutative | A + B = B + A | AB = BA |
-| Associative | A + (B + C) = (A + B) + C | A(BC) = (AB)C |
-| Distributive | A + BC = (A + B)(A + C) | A(B + C) = AB + AC |
-| Identity | A + 0 = A | A·1 = A |
-| Complement | A + A′ = 1 | A·A′ = 0 |
-| Idempotent | A + A = A | AA = A |
-| Domination | A + 1 = 1 | A·0 = 0 |
-| Absorption | A + AB = A | A(A + B) = A |
-| De Morgan | (A + B)′ = A′B′ | (AB)′ = A′ + B′ |
-
-**Huntington's postulates** take only closure, commutative, distributive, identity and complement as starting points. All the others can be proved from them, even the associative law.
-
-**The same laws appear three times in this course:** for switches (here), for statements ([logic](01-mathematical-logic.md)) and for sets ([sets](02-sets-and-relations.md)). Learn them once.
-
-| Switches | Statements | Sets |
-|---|---|---|
-| + | ∨ | ∪ |
-| · | ∧ | ∩ |
-| ′ | ¬ | Complement |
-| 0 and 1 | False and true | ∅ and U |
-
-**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q28; [December 2024](../../previous-papers/2024.md?id=december-2024) Q79.
 
 ### Which lattices are Boolean algebras?
 

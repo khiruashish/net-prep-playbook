@@ -157,9 +157,23 @@ A digit 0 to 9 needs 4 bits, but 4 bits can also make 10 to 15. Those six never 
 
 **Worked example.** F is 1 for digits 8 and 9, with don't cares 10 to 15. Without them F = AB′C′. Using the X squares we get a group of 8 and F = **A**. One wire is enough.
 
+### Reading a map with don't cares, worked
+
+**Worked example.** F(A, B, C, D) = Σ(0, 1, 4, 5, 10, 11) with don't cares (14, 15).
+
+1. 0, 1, 4, 5 have A = 0 and C = 0: the term **A′C′**.
+2. 10, 11 with the X squares 14, 15 have A = 1 and C = 1: the term **AC**.
+3. F = A′C′ + AC = A XNOR C.
+
+Without the don't cares the second term would be AB′C, which needs one more letter.
+
+**Circuit from a formula:** three OR gates feeding one AND gate is a **product of sums**, (A + B)(C + D)(E + F). Three ANDs feeding an OR is a sum of products.
+
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q6, Q10; [July 2018](../../previous-papers/july-2018-paper-2.md) Q99.
+
 ### Product of sums from a map
 
-Group the **0s** instead of the 1s. A letter that is 0 across the group is written plain, and a letter that is 1 is written with a bar. In the map above, the zeros form two groups of four. Where B = 0 and D = 1 we get (B + D′). Where B = 1 and D = 0 we get (B′ + D). So F = (B + D′)(B′ + D).
+Group the **0s** instead of the 1s. A letter that is 0 across the group is written plain, and a letter that is 1 is written with a bar. In the four-variable map, F = Σ(0, 2, 5, 7, 8, 10, 13, 15), the zeros form two groups of four. Where B = 0 and D = 1 we get (B + D′). Where B = 1 and D = 0 we get (B′ + D). So F = (B + D′)(B′ + D).
 
 ### Quine-McCluskey method
 
@@ -203,6 +217,45 @@ Join 4 full adders in a row to add 4-bit numbers. This **ripple-carry adder** is
 A **subtractor** uses the same adder: A − B = A + B′ + 1.
 
 **Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q38.
+
+### Half subtractor and full subtractor
+
+A **half subtractor** finds A − B for two bits. It gives a difference D and a **borrow**.
+
+![Half subtractor: an XOR gate gives D, a NOT and an AND gate give the borrow](../../assets/diagrams/half-subtractor.svg)
+
+*Half subtractor: the half adder with one extra NOT gate.*
+
+![4-bit adder-subtractor: four full adders, with an XOR gate on each B input and a control line M](../../assets/diagrams/adder-subtractor.svg)
+
+*M = 0 adds and M = 1 subtracts. FA is a full adder.*
+
+| A | B | D | Borrow |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 1 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 0 |
+
+- D = A ⊕ B, the same as the sum of a half adder.
+- Borrow = A′B. A half adder has AB here, so the only extra part is a NOT gate.
+
+A **full subtractor** also takes the borrow from the column before, called Z:
+
+- D = A ⊕ B ⊕ Z
+- Next borrow = A′B + A′Z + BZ
+
+**One circuit for both jobs.** Computers rarely build a separate subtractor. They pass each bit of B through an XOR gate with a control line M, and also send M into the first carry. M = 0 gives A + B. M = 1 gives A + B′ + 1, which is A − B in 2's complement.
+
+### BCD adder
+
+In **BCD**, each decimal digit has its own 4 bits, so only 0000 to 1001 are allowed. A normal 4-bit adder can give 1010 or more, which is not a BCD digit. The cure is to **add 6 (0110)** when the sum is more than 9.
+
+![BCD adder: a 4-bit adder, a check for more than 9, and a second 4-bit adder that adds 6](../../assets/diagrams/bcd-adder.svg)
+
+**Worked example.** 7 + 5: 0111 + 0101 = 1100, which is 12 and too big. Add 0110: 1100 + 0110 = 1 0010. Read it as 1 and 2, so the answer is **12**.
+
+The test for "more than 9" is C = K + Z₈Z₄ + Z₈Z₂, where K is the carry and Z₈, Z₄, Z₂ are sum bits. One BCD digit needs two 4-bit adders and a few gates.
 
 ### Decoder and multiplexer, worked
 
@@ -329,19 +382,34 @@ Small ones choose first, and another one chooses among the winners, like a knock
 
 **Exam trap.** An **encoder** also has 2ⁿ inputs, but it has n outputs and no selection lines. It gives the **number** of the active input. A multiplexer gives the **data** on the chosen input.
 
-### Reading a map with don't cares, worked
+### Selection lines from a number
 
-**Worked example.** F(A, B, C, D) = Σ(0, 1, 4, 5, 10, 11) with don't cares (14, 15).
+To send input number k of a multiplexer to the output, write k in binary on the select lines, highest bit first.
 
-1. 0, 1, 4, 5 have A = 0 and C = 0: the term **A′C′**.
-2. 10, 11 with the X squares 14, 15 have A = 1 and C = 1: the term **AC**.
-3. F = A′C′ + AC = A XNOR C.
+**Worked example.** A 32-to-1 MUX has 5 lines. For input 19: 10011.
 
-Without the don't cares the second term would be AB′C, which needs one more letter.
+**Steps of a K-map:** draw the map → fill in the truth table → circle the largest groups → write the expression.
 
-**Circuit from a formula:** three OR gates feeding one AND gate is a **product of sums**, (A + B)(C + D)(E + F). Three ANDs feeding an OR is a sum of products.
+**Two variables** give 4 minterms; n variables give 2ⁿ.
 
-**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q6, Q10; [July 2018](../../previous-papers/july-2018-paper-2.md) Q99.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q46; [June 2026](../../previous-papers/2026.md?id=june-2026) Q68, Q69, Q72.
+
+### Making any function with a multiplexer
+
+A multiplexer can replace a whole group of gates. For 3 letters, use a **4-to-1** multiplexer: put A and B on the selection lines, and give each data input 0, 1, C or C′.
+
+![F = Σ(1, 2, 6, 7) made with a 4-to-1 multiplexer: inputs C, C′, 0 and 1, selection lines A and B](../../assets/diagrams/mux-function.svg)
+
+**Worked example.** F(A, B, C) = Σ(1, 2, 6, 7)
+
+| A B | Rows | F when C = 0, 1 | Data input |
+|---|---|---|---|
+| 0 0 | 0, 1 | 0, 1 | I₀ = C |
+| 0 1 | 2, 3 | 1, 0 | I₁ = C′ |
+| 1 0 | 4, 5 | 0, 0 | I₂ = 0 |
+| 1 1 | 6, 7 | 1, 1 | I₃ = 1 |
+
+**Rule.** A function of n letters needs a multiplexer with n − 1 selection lines, plus perhaps one NOT gate.
 
 ### Demultiplexer, decoder and multiplexer in one line each
 
@@ -361,74 +429,6 @@ A decoder with an **enable** input works as a demultiplexer: send the data to th
 **ROM as logic:** a ROM with n address lines and m outputs can store any m functions of n inputs. **PLA:** AND and OR parts both programmable. **PAL:** only the AND part.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q93; [September 2022](../../previous-papers/2022.md?id=september-2022) Q7.
-
-### Selection lines from a number
-
-To send input number k of a multiplexer to the output, write k in binary on the select lines, highest bit first.
-
-**Worked example.** A 32-to-1 MUX has 5 lines. For input 19: 10011.
-
-**Steps of a K-map:** draw the map → fill in the truth table → circle the largest groups → write the expression.
-
-**Two variables** give 4 minterms; n variables give 2ⁿ.
-
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q46; [June 2026](../../previous-papers/2026.md?id=june-2026) Q68, Q69, Q72.
-
-### Half subtractor and full subtractor
-
-A **half subtractor** finds A − B for two bits. It gives a difference D and a **borrow**.
-
-![Half subtractor: an XOR gate gives D, a NOT and an AND gate give the borrow](../../assets/diagrams/half-subtractor.svg)
-
-*Half subtractor: the half adder with one extra NOT gate.*
-
-![4-bit adder-subtractor: four full adders, with an XOR gate on each B input and a control line M](../../assets/diagrams/adder-subtractor.svg)
-
-*M = 0 adds and M = 1 subtracts. FA is a full adder.*
-
-| A | B | D | Borrow |
-|---|---|---|---|
-| 0 | 0 | 0 | 0 |
-| 0 | 1 | 1 | 1 |
-| 1 | 0 | 1 | 0 |
-| 1 | 1 | 0 | 0 |
-
-- D = A ⊕ B, the same as the sum of a half adder.
-- Borrow = A′B. A half adder has AB here, so the only extra part is a NOT gate.
-
-A **full subtractor** also takes the borrow from the column before, called Z:
-
-- D = A ⊕ B ⊕ Z
-- Next borrow = A′B + A′Z + BZ
-
-**One circuit for both jobs.** Computers rarely build a separate subtractor. They pass each bit of B through an XOR gate with a control line M, and also send M into the first carry. M = 0 gives A + B. M = 1 gives A + B′ + 1, which is A − B in 2's complement.
-
-### BCD adder
-
-In **BCD**, each decimal digit has its own 4 bits, so only 0000 to 1001 are allowed. A normal 4-bit adder can give 1010 or more, which is not a BCD digit. The cure is to **add 6 (0110)** when the sum is more than 9.
-
-![BCD adder: a 4-bit adder, a check for more than 9, and a second 4-bit adder that adds 6](../../assets/diagrams/bcd-adder.svg)
-
-**Worked example.** 7 + 5: 0111 + 0101 = 1100, which is 12 and too big. Add 0110: 1100 + 0110 = 1 0010. Read it as 1 and 2, so the answer is **12**.
-
-The test for "more than 9" is C = K + Z₈Z₄ + Z₈Z₂, where K is the carry and Z₈, Z₄, Z₂ are sum bits. One BCD digit needs two 4-bit adders and a few gates.
-
-### Making any function with a multiplexer
-
-A multiplexer can replace a whole group of gates. For 3 letters, use a **4-to-1** multiplexer: put A and B on the selection lines, and give each data input 0, 1, C or C′.
-
-![F = Σ(1, 2, 6, 7) made with a 4-to-1 multiplexer: inputs C, C′, 0 and 1, selection lines A and B](../../assets/diagrams/mux-function.svg)
-
-**Worked example.** F(A, B, C) = Σ(1, 2, 6, 7)
-
-| A B | Rows | F when C = 0, 1 | Data input |
-|---|---|---|---|
-| 0 0 | 0, 1 | 0, 1 | I₀ = C |
-| 0 1 | 2, 3 | 1, 0 | I₁ = C′ |
-| 1 0 | 4, 5 | 0, 0 | I₂ = 0 |
-| 1 1 | 6, 7 | 1, 1 | I₃ = 1 |
-
-**Rule.** A function of n letters needs a multiplexer with n − 1 selection lines, plus perhaps one NOT gate.
 
 ## Exam notes
 

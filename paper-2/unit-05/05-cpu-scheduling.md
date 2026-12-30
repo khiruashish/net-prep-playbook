@@ -74,6 +74,22 @@ SJF needs the length of the next burst, so we estimate it: next = α × last rea
 
 **Worked example.** α = 0.5, last guess 10, real 6: next guess = 3 + 5 = 8.
 
+### HRRN, weighted turnaround and Little's rule
+
+**Highest response ratio next:** choose the largest (waiting + burst)/burst. Long waiting raises the ratio, so nobody starves.
+
+**Worked example.** A waited 9 ms, burst 3: 12/3 = 4. B waited 4 ms, burst 1: 5/1 = 5. **B** runs first.
+
+**Weighted turnaround** = turnaround ÷ burst. Example: Turnaround 12, burst 4: 3.
+
+**Little's rule:** jobs in the queue = arrivals per second × waiting time. Example: 12 waiting, 4 arrive each second: 3 seconds.
+
+**Aging** also cures starvation: the priority of a waiting process slowly rises.
+
+**Rate monotonic, worked:** period 50 ms, work 20 ms: use 20/50 = 0.4, rate 1/0.05 = 20 Hz.
+
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q97, Q100; [June 2025](../../previous-papers/2025.md?id=june-2025) Q4; [June 2026](../../previous-papers/2026.md?id=june-2026) Q92.
+
 ### Priority scheduling, worked
 
 Smaller number = more important. P1 (burst 10, priority 3), P2 (1, 1), P3 (2, 4), P4 (1, 5), P5 (5, 2), all at time 0.
@@ -88,6 +104,18 @@ flowchart TD
 Order: P2, P5, P1, P3, P4. Waits: P2 0, P5 1, P1 6, P3 16, P4 18. Average = 41/5 = **8.2**.
 
 **Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q77, Q96; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q81.
+
+### Fair-share scheduling and starvation
+
+**Fair share:** the CPU is divided among **groups** first, then among the group's processes. If user A runs 9 programs and user B runs 1, plain round robin gives A 90%. Fair share gives each 50%.
+
+**Can starve:** SJF, SRTF, priority without ageing, multilevel queues. **Cannot starve:** FCFS, round robin.
+
+**Lottery scheduling:** give tickets and draw one; more tickets, more CPU.
+
+**Worked example.** SRTF: A (arrives 0, burst 5), B (1, 2), C (3, 1). A 0–1, B 1–3, C 3–4, A 4–8. Waits: A 3, B 0, C 0. Average 1.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q52; [December 2016](../../previous-papers/december-2016-paper-2.md) Q39; [July 2018](../../previous-papers/july-2018-paper-2.md) Q59.
 
 ### Thread and multiprocessor scheduling
 
@@ -115,34 +143,6 @@ flowchart LR
 **Worked example.** Jobs (25, 50) and (35, 80): use = 0.5 + 0.4375 = 0.94. Above 0.83, so rate monotonic is not guaranteed (here it fails), but EDF works.
 
 **Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q92.
-
-### Fair-share scheduling and starvation
-
-**Fair share:** the CPU is divided among **groups** first, then among the group's processes. If user A runs 9 programs and user B runs 1, plain round robin gives A 90%. Fair share gives each 50%.
-
-**Can starve:** SJF, SRTF, priority without ageing, multilevel queues. **Cannot starve:** FCFS, round robin.
-
-**Lottery scheduling:** give tickets and draw one; more tickets, more CPU.
-
-**Worked example.** SRTF: A (arrives 0, burst 5), B (1, 2), C (3, 1). A 0–1, B 1–3, C 3–4, A 4–8. Waits: A 3, B 0, C 0. Average 1.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q52; [December 2016](../../previous-papers/december-2016-paper-2.md) Q39; [July 2018](../../previous-papers/july-2018-paper-2.md) Q59.
-
-### HRRN, weighted turnaround and Little's rule
-
-**Highest response ratio next:** choose the largest (waiting + burst)/burst. Long waiting raises the ratio, so nobody starves.
-
-**Worked example.** A waited 9 ms, burst 3: 12/3 = 4. B waited 4 ms, burst 1: 5/1 = 5. **B** runs first.
-
-**Weighted turnaround** = turnaround ÷ burst. Example: Turnaround 12, burst 4: 3.
-
-**Little's rule:** jobs in the queue = arrivals per second × waiting time. Example: 12 waiting, 4 arrive each second: 3 seconds.
-
-**Aging** also cures starvation: the priority of a waiting process slowly rises.
-
-**Rate monotonic, worked:** period 50 ms, work 20 ms: use 20/50 = 0.4, rate 1/0.05 = 20 Hz.
-
-**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q97, Q100; [June 2025](../../previous-papers/2025.md?id=june-2025) Q4; [June 2026](../../previous-papers/2026.md?id=june-2026) Q92.
 
 ## Exam notes
 

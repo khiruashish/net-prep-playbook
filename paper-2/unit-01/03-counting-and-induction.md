@@ -65,76 +65,6 @@ flowchart TD
 
 **Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q1.
 
-### Pigeonhole principle in detail
-
-If n items go into k boxes, some box holds at least ⌈n/k⌉ items. (⌈ ⌉ means round up.)
-
-**Worked example.** 100 people: at least ⌈100/12⌉ = 9 share a birth month.
-
-**Worked example.** How many people are needed so that surely 3 share a birth month? In the worst case each month has 2: 24 people. One more makes **25**.
-
-**Formula:** to force r items into one of k boxes you need k(r − 1) + 1.
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q7; [November 2021](../../previous-papers/2021.md?id=november-2021) Q24; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q4.
-
-### Inclusion-exclusion for three sets
-
-Add the singles, subtract the pairs, add back the triple:
-
-|A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| + |A ∩ B ∩ C|
-
-**Worked example.** Numbers from 1 to 100 divisible by 2, 3 or 5. Singles: 50 + 33 + 20 = 103. Pairs (by 6, 10, 15): 16 + 10 + 6 = 32. Triple (by 30): 3. Total 103 − 32 + 3 = **74**.
-
-**Derangement:** nobody gets their own item. For 1, 2, 3, 4, 5 items the counts are 0, 1, 2, 9, 44.
-
-**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q4; [June 2019](../../previous-papers/2019.md?id=june-2019) Q3; [November 2020](../../previous-papers/2020.md?id=november-2020) Q1; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q79; [June 2025](../../previous-papers/2025.md?id=june-2025) Q35; [June 2026](../../previous-papers/2026.md?id=june-2026) Q56.
-
-### Mathematical induction, a full proof
-
-Show that 1 + 2 + … + n = n(n + 1)/2.
-
-```mermaid
-flowchart TD
-  N0["Base: true for n = 1"] --> N1
-  N1["Assume it is true for k"] --> N2
-  N2["Prove it for k + 1"] --> N3
-  N3["So it is true for every n"]
-```
-
-1. **Base step.** n = 1: left side 1, right side 1 × 2/2 = 1. True.
-2. **Assume** it is true for n = k: the sum to k is k(k + 1)/2.
-3. **Show** it for k + 1: k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2. This is the formula with n = k + 1. Done.
-
-**Strong induction** assumes it is true for all numbers up to k, not only k. Use it when the next case depends on several earlier ones.
-
-### Binomial theorem and recurrence
-
-(a + b)ⁿ is the sum of C(n, r) aⁿ⁻ʳ bʳ. So (a + b)³ = a³ + 3a²b + 3ab² + b³. Putting a = b = 1 shows that all the C(n, r) add up to 2ⁿ.
-
-A **recurrence** defines a term from earlier terms, such as Fibonacci: F(n) = F(n−1) + F(n−2).
-
-**Worked example.** Solve a(n) = 5a(n−1) − 6a(n−2). Write r² − 5r + 6 = 0, so r = 2 or 3. The answer has the form a(n) = A·2ⁿ + B·3ⁿ. Find A and B from the first two terms.
-
-### Clock (modular) arithmetic
-
-a mod n is the remainder. a ≡ b (mod n) means that n divides a − b.
-
-**Worked example.** It is 4 o'clock on a 12-hour clock. After 101 hours: 101 mod 12 = 5, so it is **9 o'clock**.
-
-You may take remainders at any step: (a + b) mod n = ((a mod n) + (b mod n)) mod n. The same goes for ×. **Do not** do this with division.
-
-**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q1.
-
-### Counting multiples in a range
-
-Multiples of k from 1 to N: ⌊N/k⌋. Include 0 and negative numbers if the range has them.
-
-**Worked example.** Multiples of 6 from 0 to 100: 0, 6, …, 96: 17 of them.
-
-**Worked example.** Multiples of 6 from −6 to 34: −6, 0, 6, 12, 18, 24, 30: 7.
-
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q4; [June 2023](../../previous-papers/2023.md?id=june-2023) Q23.
-
 ### Arrangements with repeated letters, and poker hands
 
 **Worked example.** BANANA has 6 letters: A three times, N twice. 6!/(3! 2!) = 720/12 = **60**.
@@ -144,16 +74,6 @@ Multiples of k from 1 to N: ⌊N/k⌋. Include 0 and negative numbers if the ran
 **Circular arrangements:** (n − 1)!, because turning the table changes nothing. Six people round a table: 120. For a necklace that can be turned over: (n − 1)!/2.
 
 **Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q4; [July 2018](../../previous-papers/july-2018-paper-2.md) Q80.
-
-### Working out a recurrence forwards and backwards
-
-**Worked example.** F(0) = 1, F(1) = 2, F(n) = F(n−1) + 2F(n−2). F(2) = 4, F(3) = 8, F(4) = 16. The pattern is 2ⁿ.
-
-**Backwards:** if h(n) = 2h(n−1) + 4 and h(4) = 92, then h(3) = (92 − 4)/2 = 44, h(2) = 20, h(1) = 8, h(0) = 2.
-
-**Catalan numbers** 1, 1, 2, 5, 14, 42 count brackets, binary trees and stack orders: C(2n, n)/(n + 1).
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q24; [December 2016](../../previous-papers/december-2016-paper-2.md) Q1.
 
 ### Stars and bars, worked
 
@@ -168,18 +88,6 @@ How many ways can x + y + z = 7 with whole numbers from 0? Draw 7 stars and 2 ba
 The same formula counts 7 equal balls in 3 different boxes.
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q2; [June 2023](../../previous-papers/2023.md?id=june-2023) Q50; [June 2026](../../previous-papers/2026.md?id=june-2026) Q52.
-
-### Prime factors and divisors
-
-Every whole number above 1 is a product of primes in only one way.
-
-**Worked example.** 360 = 2³ × 3² × 5. It has 3 **distinct** primes. Number of divisors: (3 + 1)(2 + 1)(1 + 1) = **24**.
-
-**GCD × LCM** = product of the two numbers. Example: 12 and 18: 6 × 36 = 216 = 12 × 18.
-
-**Triangles from dots:** choose 3 dots, then subtract those on one line. Example: 10 dots with 4 on a line: C(10,3) − C(4,3) = 120 − 4 = 116.
-
-**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q27; [June 2025](../../previous-papers/2025.md?id=june-2025) Q87; [June 2026](../../previous-papers/2026.md?id=june-2026) Q53.
 
 ### Onto functions, equal boxes and climbing stairs
 
@@ -211,6 +119,98 @@ Check: 135 + 153 + 315 + 351 + 513 + 531 = 1998.
 **General:** (n − 1)! × (sum of the digits) × 11…1 (n ones), for n different digits.
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q70.
+
+### Pigeonhole principle in detail
+
+If n items go into k boxes, some box holds at least ⌈n/k⌉ items. (⌈ ⌉ means round up.)
+
+**Worked example.** 100 people: at least ⌈100/12⌉ = 9 share a birth month.
+
+**Worked example.** How many people are needed so that surely 3 share a birth month? In the worst case each month has 2: 24 people. One more makes **25**.
+
+**Formula:** to force r items into one of k boxes you need k(r − 1) + 1.
+
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q7; [November 2021](../../previous-papers/2021.md?id=november-2021) Q24; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q4.
+
+### Inclusion-exclusion for three sets
+
+Add the singles, subtract the pairs, add back the triple:
+
+|A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| + |A ∩ B ∩ C|
+
+**Worked example.** Numbers from 1 to 100 divisible by 2, 3 or 5. Singles: 50 + 33 + 20 = 103. Pairs (by 6, 10, 15): 16 + 10 + 6 = 32. Triple (by 30): 3. Total 103 − 32 + 3 = **74**.
+
+**Derangement:** nobody gets their own item. For 1, 2, 3, 4, 5 items the counts are 0, 1, 2, 9, 44.
+
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q4; [June 2019](../../previous-papers/2019.md?id=june-2019) Q3; [November 2020](../../previous-papers/2020.md?id=november-2020) Q1; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q79; [June 2025](../../previous-papers/2025.md?id=june-2025) Q35; [June 2026](../../previous-papers/2026.md?id=june-2026) Q56.
+
+### Counting multiples in a range
+
+Multiples of k from 1 to N: ⌊N/k⌋. Include 0 and negative numbers if the range has them.
+
+**Worked example.** Multiples of 6 from 0 to 100: 0, 6, …, 96: 17 of them.
+
+**Worked example.** Multiples of 6 from −6 to 34: −6, 0, 6, 12, 18, 24, 30: 7.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q4; [June 2023](../../previous-papers/2023.md?id=june-2023) Q23.
+
+### Mathematical induction, a full proof
+
+Show that 1 + 2 + … + n = n(n + 1)/2.
+
+```mermaid
+flowchart TD
+  N0["Base: true for n = 1"] --> N1
+  N1["Assume it is true for k"] --> N2
+  N2["Prove it for k + 1"] --> N3
+  N3["So it is true for every n"]
+```
+
+1. **Base step.** n = 1: left side 1, right side 1 × 2/2 = 1. True.
+2. **Assume** it is true for n = k: the sum to k is k(k + 1)/2.
+3. **Show** it for k + 1: k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2. This is the formula with n = k + 1. Done.
+
+**Strong induction** assumes it is true for all numbers up to k, not only k. Use it when the next case depends on several earlier ones.
+
+### Binomial theorem and recurrence
+
+(a + b)ⁿ is the sum of C(n, r) aⁿ⁻ʳ bʳ. So (a + b)³ = a³ + 3a²b + 3ab² + b³. Putting a = b = 1 shows that all the C(n, r) add up to 2ⁿ.
+
+A **recurrence** defines a term from earlier terms, such as Fibonacci: F(n) = F(n−1) + F(n−2).
+
+**Worked example.** Solve a(n) = 5a(n−1) − 6a(n−2). Write r² − 5r + 6 = 0, so r = 2 or 3. The answer has the form a(n) = A·2ⁿ + B·3ⁿ. Find A and B from the first two terms.
+
+### Working out a recurrence forwards and backwards
+
+**Worked example.** F(0) = 1, F(1) = 2, F(n) = F(n−1) + 2F(n−2). F(2) = 4, F(3) = 8, F(4) = 16. The pattern is 2ⁿ.
+
+**Backwards:** if h(n) = 2h(n−1) + 4 and h(4) = 92, then h(3) = (92 − 4)/2 = 44, h(2) = 20, h(1) = 8, h(0) = 2.
+
+**Catalan numbers** 1, 1, 2, 5, 14, 42 count brackets, binary trees and stack orders: C(2n, n)/(n + 1).
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q24; [December 2016](../../previous-papers/december-2016-paper-2.md) Q1.
+
+### Clock (modular) arithmetic
+
+a mod n is the remainder. a ≡ b (mod n) means that n divides a − b.
+
+**Worked example.** It is 4 o'clock on a 12-hour clock. After 101 hours: 101 mod 12 = 5, so it is **9 o'clock**.
+
+You may take remainders at any step: (a + b) mod n = ((a mod n) + (b mod n)) mod n. The same goes for ×. **Do not** do this with division.
+
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q1.
+
+### Prime factors and divisors
+
+Every whole number above 1 is a product of primes in only one way.
+
+**Worked example.** 360 = 2³ × 3² × 5. It has 3 **distinct** primes. Number of divisors: (3 + 1)(2 + 1)(1 + 1) = **24**.
+
+**GCD × LCM** = product of the two numbers. Example: 12 and 18: 6 × 36 = 216 = 12 × 18.
+
+**Triangles from dots:** choose 3 dots, then subtract those on one line. Example: 10 dots with 4 on a line: C(10,3) − C(4,3) = 120 − 4 = 116.
+
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q27; [June 2025](../../previous-papers/2025.md?id=june-2025) Q87; [June 2026](../../previous-papers/2026.md?id=june-2026) Q53.
 
 ## Exam notes
 

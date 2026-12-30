@@ -79,6 +79,23 @@ int main(){ B x; }                  // prints ABba
 
 The parent is built first and removed last, like putting on socks before shoes.
 
+### Constructor facts, and copy constructors
+
+- Same name as the class; no return type, not even void.
+- Called by itself when an object is made.
+- Can be overloaded; **cannot** be virtual; not inherited in the ordinary way, but the child calls the parent's.
+- It need not be public: a private one is used for the Singleton pattern.
+
+**The copy constructor** runs when a new object is made from another: Box b = a; when an object is passed by value; and often when it is returned.
+
+**Abstract class:** class A { public: virtual void show() = 0; }; You need both **virtual** and **= 0**.
+
+**Static data member:** one copy shared by all objects. **sizeof an object:** its data members (plus padding and a hidden vtable pointer), not its functions.
+
+**With a virtual destructor,** deleting a child through a parent pointer prints: parent constructor, child constructor, child destructor, parent destructor.
+
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q48; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q23; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q62, Q64, Q67; [June 2026](../../previous-papers/2026.md?id=june-2026) Q80.
+
 ### Virtual functions and abstract classes
 
 ```cpp
@@ -92,6 +109,33 @@ delete p;                           // correct only with a virtual destructor
 Each class with virtual functions has a table of addresses, the **vtable**. Each object keeps a hidden pointer to it. Constructors cannot be virtual; destructors can.
 
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q11; [December 2023](../../previous-papers/2023.md?id=december-2023) Q10; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q29, Q48.
+
+### File modes, protected inheritance and explicit
+
+| Mode | Meaning |
+|---|---|
+| ios::in, ios::out | Read, write |
+| ios::app | Always write at the end |
+| ios::ate | Go to the end on opening |
+| ios::trunc | Empty the file first |
+| ios::binary | Raw bytes |
+| ios::nocreate (old) | Fail if the file is missing |
+
+**Inheritance and access:**
+
+| In the base | public | protected | private inheritance |
+|---|---|---|---|
+| public | public | protected | private |
+| protected | protected | protected | private |
+| private | Hidden | Hidden | Hidden |
+
+So with protected inheritance, an **object** of the child cannot use the base class's public parts from outside.
+
+**explicit** before a constructor stops silent conversion. Write it only inside the class, not again at the outside definition.
+
+A **friend** can use private data, but is not a member.
+
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q15; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q11; [December 2023](../../previous-papers/2023.md?id=december-2023) Q87; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q70.
 
 ### Overloading rules
 
@@ -138,77 +182,6 @@ cin, cout and cerr are **streams**. For files use ifstream (read), ofstream (wri
 
 A large program has a **header file** (.h) with declarations and **source files** (.cpp) with code. **Include guards** (#ifndef … #endif) stop a header being read twice. A **namespace** keeps names from clashing.
 
-### Facts about C++ often asked
-
-- **Operators that cannot be overloaded:** :: . .\* ?: sizeof typeid.
-- **Static member function:** has no **this** pointer, so it can use only static members directly.
-- **Friend function:** not a member; may use private data. Friendship is not inherited and not mutual.
-- A **member function** can use all members of its class, private ones too.
-- **virtual** functions: must be members, cannot be static, are chosen by the real object. A constructor cannot be virtual.
-- **Virtual base class:** one shared copy of a grandparent.
-- **Templates:** the compiler makes a separate version for each type used.
-- You can pass variables, constants, functions (as pointers) and structures to a function, but not a header file.
-- Overloaded functions become separate functions with changed names (**name mangling**).
-
-**Right to left:** unary operators, ?:, assignment. **Left to right:** most others, including [ ] and ->.
-
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q11, Q12, Q14; [November 2017](../../previous-papers/november-2017-paper-2.md) Q12, Q13, Q14, Q15; [December 2019](../../previous-papers/2019.md?id=december-2019) Q71; [December 2024](../../previous-papers/2024.md?id=december-2024) Q64.
-
-### Which swap works?
-
-```cpp
-void s1(int a, int b)   { int t = a; a = b; b = t; }     // no: copies
-void s2(int *a, int *b) { int t = *a; *a = *b; *b = t; } // yes: s2(&x, &y)
-void s3(int &a, int &b) { int t = a; a = b; b = t; }     // yes: s3(x, y)
-void s4(int *a, int *b) { int *t = a; a = b; b = t; }    // no: swaps copied pointers
-```
-
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q5; [December 2018](../../previous-papers/2018.md?id=december-2018) Q47; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q42.
-
-### Constructor facts, and copy constructors
-
-- Same name as the class; no return type, not even void.
-- Called by itself when an object is made.
-- Can be overloaded; **cannot** be virtual; not inherited in the ordinary way, but the child calls the parent's.
-- It need not be public: a private one is used for the Singleton pattern.
-
-**The copy constructor** runs when a new object is made from another: Box b = a; when an object is passed by value; and often when it is returned.
-
-**Abstract class:** class A { public: virtual void show() = 0; }; You need both **virtual** and **= 0**.
-
-**Static data member:** one copy shared by all objects. **sizeof an object:** its data members (plus padding and a hidden vtable pointer), not its functions.
-
-**With a virtual destructor,** deleting a child through a parent pointer prints: parent constructor, child constructor, child destructor, parent destructor.
-
-**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q48; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q23; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q62, Q64, Q67; [June 2026](../../previous-papers/2026.md?id=june-2026) Q80.
-
-### File modes, protected inheritance and explicit
-
-| Mode | Meaning |
-|---|---|
-| ios::in, ios::out | Read, write |
-| ios::app | Always write at the end |
-| ios::ate | Go to the end on opening |
-| ios::trunc | Empty the file first |
-| ios::binary | Raw bytes |
-| ios::nocreate (old) | Fail if the file is missing |
-
-**Inheritance and access:**
-
-| In the base | public | protected | private inheritance |
-|---|---|---|---|
-| public | public | protected | private |
-| protected | protected | protected | private |
-| private | Hidden | Hidden | Hidden |
-
-So with protected inheritance, an **object** of the child cannot use the base class's public parts from outside.
-
-**explicit** before a constructor stops silent conversion. Write it only inside the class, not again at the outside definition.
-
-A **friend** can use private data, but is not a member.
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q15; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q11; [December 2023](../../previous-papers/2023.md?id=december-2023) Q87; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q70.
-
 ### Ways to make a string in C++
 
 | Code | Result |
@@ -225,6 +198,33 @@ A **friend** can use private data, but is not a member.
 Some books call string s{7} an error, because 7 is not a letter. Compilers of today accept it and use the character with the code 7. In an exam, follow the book's rule.
 
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q47.
+
+### Which swap works?
+
+```cpp
+void s1(int a, int b)   { int t = a; a = b; b = t; }     // no: copies
+void s2(int *a, int *b) { int t = *a; *a = *b; *b = t; } // yes: s2(&x, &y)
+void s3(int &a, int &b) { int t = a; a = b; b = t; }     // yes: s3(x, y)
+void s4(int *a, int *b) { int *t = a; a = b; b = t; }    // no: swaps copied pointers
+```
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q5; [December 2018](../../previous-papers/2018.md?id=december-2018) Q47; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q42.
+
+### Facts about C++ often asked
+
+- **Operators that cannot be overloaded:** :: . .\* ?: sizeof typeid.
+- **Static member function:** has no **this** pointer, so it can use only static members directly.
+- **Friend function:** not a member; may use private data. Friendship is not inherited and not mutual.
+- A **member function** can use all members of its class, private ones too.
+- **virtual** functions: must be members, cannot be static, are chosen by the real object. A constructor cannot be virtual.
+- **Virtual base class:** one shared copy of a grandparent.
+- **Templates:** the compiler makes a separate version for each type used.
+- You can pass variables, constants, functions (as pointers) and structures to a function, but not a header file.
+- Overloaded functions become separate functions with changed names (**name mangling**).
+
+**Right to left:** unary operators, ?:, assignment. **Left to right:** most others, including [ ] and ->.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q11, Q12, Q14; [November 2017](../../previous-papers/november-2017-paper-2.md) Q12, Q13, Q14, Q15; [December 2019](../../previous-papers/2019.md?id=december-2019) Q71; [December 2024](../../previous-papers/2024.md?id=december-2024) Q64.
 
 ## Exam notes
 

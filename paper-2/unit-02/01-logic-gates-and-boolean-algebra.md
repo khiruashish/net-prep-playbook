@@ -158,6 +158,14 @@ XOR.
 
 **Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q51.
 
+### Gates with more than two inputs
+
+AND, OR, NAND and NOR extend easily: a 3-input AND gives 1 only when all three are 1. A 3-input **XOR** gives 1 when the number of 1s is **odd**. This is why XOR is used for parity checks.
+
+**Worked example.** A = 1, B = 1, C = 1. XOR: there are three 1s, an odd number, so the output is 1.
+
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q6.
+
 ### All the laws of Boolean algebra, one by one
 
 Think of A and B as switches. "+" means OR and "·" means AND. Every law has two forms.
@@ -181,26 +189,6 @@ Think of A and B as switches. "+" means OR and "·" means AND. Every law has two
 **Duality:** change + to ·, · to +, 0 to 1 and 1 to 0, and one form becomes the other.
 
 **Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q6, Q10; [July 2018](../../previous-papers/july-2018-paper-2.md) Q93, Q99; [December 2018](../../previous-papers/2018.md?id=december-2018) Q11.
-
-### Naming the laws: a favourite question
-
-Recent papers give a list of laws and a list of formulas to match. Look for the **shape**:
-
-| You see | It is |
-|---|---|
-| The same letters in another order | Commutative |
-| Only the brackets move | Associative |
-| One letter spread over a bracket | Distributive |
-| A letter with 1 or 0, answer A | Identity |
-| A letter with 1 or 0, answer 1 or 0 | Domination |
-| A letter alone and again inside | Absorption |
-| A bar over a whole bracket is broken | De Morgan |
-| A letter with itself | Idempotent |
-| A letter with its opposite | Complement |
-
-**Trap:** x + y·z = (x + y)·(x + z) is **distributive**, although it looks strange.
-
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q59; [June 2026](../../previous-papers/2026.md?id=june-2026) Q138.
 
 ### Commutative, associative and distributive laws, explained
 
@@ -289,13 +277,25 @@ AND distributes over XOR: A·(B ⊕ C) = A·B ⊕ A·C. OR does not.
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q35.
 
-### Gates with more than two inputs
+### Naming the laws: a favourite question
 
-AND, OR, NAND and NOR extend easily: a 3-input AND gives 1 only when all three are 1. A 3-input **XOR** gives 1 when the number of 1s is **odd**. This is why XOR is used for parity checks.
+Recent papers give a list of laws and a list of formulas to match. Look for the **shape**:
 
-**Worked example.** A = 1, B = 1, C = 1. XOR: there are three 1s, an odd number, so the output is 1.
+| You see | It is |
+|---|---|
+| The same letters in another order | Commutative |
+| Only the brackets move | Associative |
+| One letter spread over a bracket | Distributive |
+| A letter with 1 or 0, answer A | Identity |
+| A letter with 1 or 0, answer 1 or 0 | Domination |
+| A letter alone and again inside | Absorption |
+| A bar over a whole bracket is broken | De Morgan |
+| A letter with itself | Idempotent |
+| A letter with its opposite | Complement |
 
-**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q6.
+**Trap:** x + y·z = (x + y)·(x + z) is **distributive**, although it looks strange.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q59; [June 2026](../../previous-papers/2026.md?id=june-2026) Q138.
 
 ### Building other gates from NAND
 
@@ -339,25 +339,6 @@ flowchart LR
 | Reliable: no hand-made joints inside | Large capacitors and coils are hard to put inside |
 
 **Applications:** computers, phones, TVs, cars, medical machines, bank cards.
-
-### 8-pin and 16-pin chips
-
-A common case is the **DIP** (dual in-line package): two rows of pins. A small **notch** or dot shows where pin 1 is. Look from above with the notch at the top. Pin 1 is at the top left. Count **down the left side and up the right side**.
-
-![Pin numbers of an 8-pin chip (555 timer) and a 16-pin chip (74138 decoder), counted from the notch](../../assets/diagrams/dip-8-and-16.svg)
-
-| Point | 8-pin | 16-pin |
-|---|---|---|
-| Pins on each side | 4 | 8 |
-| Pins left for signals, after power and ground | 6 | 14 |
-| Good for | One small job | Several inputs and outputs |
-| Examples | 555 timer, 741 amplifier | 74138 decoder, 74151 multiplexer |
-| Advantage | Small, cheap, easy to wire | More functions in one chip |
-| Disadvantage | Few signals | Takes more space and more wires |
-
-- **More pins do not mean a faster or better chip.** They mean more connections.
-- In many 16-pin logic chips pin 8 is ground and pin 16 is the supply. This is common but not a law, so always read the **datasheet**.
-- Simple gate chips such as the 7400 (four NAND gates) have **14** pins: 4 gates × 3 pins + supply + ground = 14.
 
 ### Parts inside a chip: transistor, diode, capacitor, resistor
 
@@ -403,64 +384,78 @@ A common case is the **DIP** (dual in-line package): two rows of pins. A small *
 
 **DRAM link.** One bit of DRAM is one transistor and one capacitor. The charge leaks, so the memory must be **refreshed**. SRAM uses flip-flops, usually 6 transistors, and needs no refresh.
 
-### Common chips: amplifier, oscillator, timer, counter and others
+### Integrated circuits and logic families
 
-![An amplifier makes a small signal larger; an oscillator makes a repeating signal from a steady supply](../../assets/diagrams/amplifier-and-oscillator.svg)
+An **integrated circuit (IC)** is a small chip holding many gates. Chips are grouped by size: SSI (under about 10 gates), MSI, LSI and VLSI (many thousands or more).
 
-![A timer gives one pulse of a fixed length after a trigger; a counter counts the pulses that arrive](../../assets/diagrams/timer-and-counter.svg)
+```mermaid
+flowchart TD
+  N0["SSI: up to about 10 gates"] --> N1
+  N1["MSI: tens to hundreds"] --> N2
+  N2["LSI: thousands"] --> N3
+  N3["VLSI: very many, as in a processor"]
+```
 
-#### Amplifier (741)
+- **TTL:** older standard. **ECL:** very fast, uses much power. **CMOS:** uses very little power when idle, so it is used in phones and computers.
+- **Fan-out:** how many gate inputs one output can drive.
+- **Propagation delay:** the time a gate takes to react.
+- **Noise margin:** how much disturbance is allowed before 0 and 1 are confused.
 
-- **Feature:** makes a weak signal larger.
-- **Advantage:** useful with tiny signals.
-- **Disadvantage:** also makes noise larger.
-- **Used in:** microphones, sensors.
+**Positive logic** treats the high voltage as 1. **Negative logic** treats the low voltage as 1. A positive AND gate is a negative OR gate.
 
-#### Oscillator
+**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q67.
 
-- **Feature:** makes a repeating wave with no input signal.
-- **Advantage:** a steady clock, very exact with a quartz crystal.
-- **Disadvantage:** the speed can move a little with heat.
-- **Used in:** the clock of a computer, radio, watches.
+### 8-pin and 16-pin chips
 
-#### Timer (555)
+A common case is the **DIP** (dual in-line package): two rows of pins. A small **notch** or dot shows where pin 1 is. Look from above with the notch at the top. Pin 1 is at the top left. Count **down the left side and up the right side**.
 
-- **Feature:** gives a delay or regular pulses.
-- **Advantage:** cheap, few parts needed.
-- **Disadvantage:** less exact than a crystal.
-- **Used in:** delay lamps, flashing lights.
+![Pin numbers of an 8-pin chip (555 timer) and a 16-pin chip (74138 decoder), counted from the notch](../../assets/diagrams/dip-8-and-16.svg)
 
-#### Counter (7490)
+| Point | 8-pin | 16-pin |
+|---|---|---|
+| Pins on each side | 4 | 8 |
+| Pins left for signals, after power and ground | 6 | 14 |
+| Good for | One small job | Several inputs and outputs |
+| Examples | 555 timer, 741 amplifier | 74138 decoder, 74151 multiplexer |
+| Advantage | Small, cheap, easy to wire | More functions in one chip |
+| Disadvantage | Few signals | Takes more space and more wires |
 
-- **Feature:** counts pulses.
-- **Advantage:** simple and reliable.
-- **Disadvantage:** has a largest count, then starts again.
-- **Used in:** clocks, visitor counters.
+- **More pins do not mean a faster or better chip.** They mean more connections.
+- In many 16-pin logic chips pin 8 is ground and pin 16 is the supply. This is common but not a law, so always read the **datasheet**.
+- Simple gate chips such as the 7400 (four NAND gates) have **14** pins: 4 gates × 3 pins + supply + ground = 14.
 
-#### Voltage regulator (7805)
+### Through-hole (THT) and surface-mount (SMD) parts
 
-- **Feature:** gives a steady 5 V.
-- **Advantage:** protects other chips.
-- **Disadvantage:** wastes extra voltage as heat.
-- **Used in:** power supplies.
+These are two ways to fix a part to a circuit board. They say how it is **mounted**, not what it does. The same chip is often sold in both forms.
 
-#### ADC and DAC
+![Through-hole part with legs going through the board and solder below, and a surface-mount part soldered on top](../../assets/diagrams/tht-and-smd.svg)
 
-- **Feature:** change analog to digital, and back.
-- **Advantage:** let a computer hear and speak.
-- **Disadvantage:** small rounding errors.
-- **Used in:** sound cards, sensors.
+#### Through-hole technology (THT)
 
-#### Memory chip
+- **Feature:** long metal legs go through drilled holes, and are soldered on the other side.
+- **Advantage:** a strong joint; easy to solder, change and test by hand; fits a breadboard.
+- **Disadvantage:** large; every hole must be drilled; slower to make in a factory.
+- **Used in:** learning kits, trial circuits, power supplies, connectors that are pulled often.
 
-- **Feature:** stores bits.
-- **Advantage:** large storage in a small space.
-- **Disadvantage:** rAM forgets without power.
-- **Used in:** RAM, pen drives.
+#### Surface-mount device (SMD)
 
-**Worked example.** A 555 timer gives one pulse of t = 1.1 × R × C. With R = 100 kΩ and C = 10 µF: 1.1 × 100,000 × 0.00001 = **1.1 seconds**.
+**SMD** is the part. **SMT** (surface-mount technology) is the method.
 
-**Timer or counter?** Both count pulses. A **timer** counts pulses of a known clock, so it measures time. A **counter** counts outside events, which may come at any moment.
+- **Feature:** very short legs or pads are soldered on the surface, with no holes.
+- **Advantage:** very small and light; both sides of the board can be used; machines place it fast; better at high speed.
+- **Disadvantage:** hard to solder and repair by hand; the joint is weaker under force; tiny parts are hard to read.
+- **Used in:** phones, laptops, watches, almost all modern boards.
+
+| Point | THT | SMD |
+|---|---|---|
+| Holes in the board | Needed | Not needed |
+| Size | Larger | Smaller |
+| Mechanical strength | Higher | Lower |
+| Assembly | By hand or slower machines | Fast machines |
+| Repair by hand | Easy | Hard |
+| Usual cases | DIP | SOIC, QFP, BGA |
+
+Many boards use both: SMD for most parts, and THT for heavy ones such as power sockets.
 
 ### Analog, linear and digital integrated circuits
 
@@ -531,38 +526,64 @@ An **op-amp** is a linear chip that makes the **difference** between its two inp
 
 **The 741 (8 pins):** 2 = inverting input, 3 = non-inverting input, 6 = output, 7 = +V, 4 = −V. Pins 1 and 5 correct small errors, and pin 8 is not used.
 
-### Through-hole (THT) and surface-mount (SMD) parts
+### Common chips: amplifier, oscillator, timer, counter and others
 
-These are two ways to fix a part to a circuit board. They say how it is **mounted**, not what it does. The same chip is often sold in both forms.
+![An amplifier makes a small signal larger; an oscillator makes a repeating signal from a steady supply](../../assets/diagrams/amplifier-and-oscillator.svg)
 
-![Through-hole part with legs going through the board and solder below, and a surface-mount part soldered on top](../../assets/diagrams/tht-and-smd.svg)
+![A timer gives one pulse of a fixed length after a trigger; a counter counts the pulses that arrive](../../assets/diagrams/timer-and-counter.svg)
 
-#### Through-hole technology (THT)
+#### Amplifier (741)
 
-- **Feature:** long metal legs go through drilled holes, and are soldered on the other side.
-- **Advantage:** a strong joint; easy to solder, change and test by hand; fits a breadboard.
-- **Disadvantage:** large; every hole must be drilled; slower to make in a factory.
-- **Used in:** learning kits, trial circuits, power supplies, connectors that are pulled often.
+- **Feature:** makes a weak signal larger.
+- **Advantage:** useful with tiny signals.
+- **Disadvantage:** also makes noise larger.
+- **Used in:** microphones, sensors.
 
-#### Surface-mount device (SMD)
+#### Oscillator
 
-**SMD** is the part. **SMT** (surface-mount technology) is the method.
+- **Feature:** makes a repeating wave with no input signal.
+- **Advantage:** a steady clock, very exact with a quartz crystal.
+- **Disadvantage:** the speed can move a little with heat.
+- **Used in:** the clock of a computer, radio, watches.
 
-- **Feature:** very short legs or pads are soldered on the surface, with no holes.
-- **Advantage:** very small and light; both sides of the board can be used; machines place it fast; better at high speed.
-- **Disadvantage:** hard to solder and repair by hand; the joint is weaker under force; tiny parts are hard to read.
-- **Used in:** phones, laptops, watches, almost all modern boards.
+#### Timer (555)
 
-| Point | THT | SMD |
-|---|---|---|
-| Holes in the board | Needed | Not needed |
-| Size | Larger | Smaller |
-| Mechanical strength | Higher | Lower |
-| Assembly | By hand or slower machines | Fast machines |
-| Repair by hand | Easy | Hard |
-| Usual cases | DIP | SOIC, QFP, BGA |
+- **Feature:** gives a delay or regular pulses.
+- **Advantage:** cheap, few parts needed.
+- **Disadvantage:** less exact than a crystal.
+- **Used in:** delay lamps, flashing lights.
 
-Many boards use both: SMD for most parts, and THT for heavy ones such as power sockets.
+#### Counter (7490)
+
+- **Feature:** counts pulses.
+- **Advantage:** simple and reliable.
+- **Disadvantage:** has a largest count, then starts again.
+- **Used in:** clocks, visitor counters.
+
+#### Voltage regulator (7805)
+
+- **Feature:** gives a steady 5 V.
+- **Advantage:** protects other chips.
+- **Disadvantage:** wastes extra voltage as heat.
+- **Used in:** power supplies.
+
+#### ADC and DAC
+
+- **Feature:** change analog to digital, and back.
+- **Advantage:** let a computer hear and speak.
+- **Disadvantage:** small rounding errors.
+- **Used in:** sound cards, sensors.
+
+#### Memory chip
+
+- **Feature:** stores bits.
+- **Advantage:** large storage in a small space.
+- **Disadvantage:** rAM forgets without power.
+- **Used in:** RAM, pen drives.
+
+**Worked example.** A 555 timer gives one pulse of t = 1.1 × R × C. With R = 100 kΩ and C = 10 µF: 1.1 × 100,000 × 0.00001 = **1.1 seconds**.
+
+**Timer or counter?** Both count pulses. A **timer** counts pulses of a known clock, so it measures time. A **counter** counts outside events, which may come at any moment.
 
 ### Microprocessor and microcontroller
 
@@ -603,27 +624,6 @@ The three checks in step 6:
 - **ERC** (electrical rule check): are there short circuits or loose wires?
 
 A mistake found on paper is cheap. A mistake found after fabrication costs a lot, so most of the time goes into checking.
-
-### Integrated circuits and logic families
-
-An **integrated circuit (IC)** is a small chip holding many gates. Chips are grouped by size: SSI (under about 10 gates), MSI, LSI and VLSI (many thousands or more).
-
-```mermaid
-flowchart TD
-  N0["SSI: up to about 10 gates"] --> N1
-  N1["MSI: tens to hundreds"] --> N2
-  N2["LSI: thousands"] --> N3
-  N3["VLSI: very many, as in a processor"]
-```
-
-- **TTL:** older standard. **ECL:** very fast, uses much power. **CMOS:** uses very little power when idle, so it is used in phones and computers.
-- **Fan-out:** how many gate inputs one output can drive.
-- **Propagation delay:** the time a gate takes to react.
-- **Noise margin:** how much disturbance is allowed before 0 and 1 are confused.
-
-**Positive logic** treats the high voltage as 1. **Negative logic** treats the low voltage as 1. A positive AND gate is a negative OR gate.
-
-**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q67.
 
 ## Exam notes
 

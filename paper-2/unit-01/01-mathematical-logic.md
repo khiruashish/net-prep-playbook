@@ -63,6 +63,25 @@ Two statements are **equivalent** if their columns match in every row.
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q3.
 
+### Spotting tautologies quickly
+
+To test an "if … then" formula, try to make the left side true and the right side false. If that is impossible, it is a **tautology**.
+
+**Worked example.** [p ∧ (p → q)] → q. Left side true needs p = T and q = T. Then the right side is true. So it is a tautology (modus ponens).
+
+**Worked example.** ¬(p → q) → q. The left side is true when p = T, q = F. The right side q is then false. **Not** a tautology.
+
+**Useful pairs:**
+
+- p → (q ∨ r) ≡ (p → q) ∨ (p → r)
+- p → (q ∧ r) ≡ (p → q) ∧ (p → r)
+- (p → r) ∧ (q → r) ≡ (p ∨ q) → r
+- p → (q → p) is always true.
+
+**PCNF** (principal conjunctive normal form) uses one full OR group for each F row.
+
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q46; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q56; [June 2026](../../previous-papers/2026.md?id=june-2026) Q54.
+
 ### Propositional equivalences
 
 These are "same meaning" rules. They let you simplify without a table.
@@ -80,6 +99,31 @@ These are "same meaning" rules. They let you simplify without a table.
 **Worked example.** Negate "If it rains, I stay home". ¬(p → q) ≡ ¬(¬p ∨ q) ≡ p ∧ ¬q. In words: "It rains and I do not stay home."
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q2; [June 2019](../../previous-papers/2019.md?id=june-2019) Q8; [November 2020](../../previous-papers/2020.md?id=november-2020) Q3; [November 2021](../../previous-papers/2021.md?id=november-2021) Q21; [September 2022](../../previous-papers/2022.md?id=september-2022) Q11; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q1; [December 2024](../../previous-papers/2024.md?id=december-2024) Q14; [June 2025](../../previous-papers/2025.md?id=june-2025) Q28, Q34; [June 2026](../../previous-papers/2026.md?id=june-2026) Q54.
+
+### Every law of logic, with names
+
+| Law | ∧ form | ∨ form |
+|---|---|---|
+| Commutative | p ∧ q ≡ q ∧ p | p ∨ q ≡ q ∨ p |
+| Associative | (p ∧ q) ∧ r ≡ p ∧ (q ∧ r) | (p ∨ q) ∨ r ≡ p ∨ (q ∨ r) |
+| Distributive | p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r) | p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r) |
+| Identity | p ∧ T ≡ p | p ∨ F ≡ p |
+| Domination | p ∧ F ≡ F | p ∨ T ≡ T |
+| Idempotent | p ∧ p ≡ p | p ∨ p ≡ p |
+| Negation | p ∧ ¬p ≡ F | p ∨ ¬p ≡ T |
+| Absorption | p ∧ (p ∨ q) ≡ p | p ∨ (p ∧ q) ≡ p |
+| De Morgan | ¬(p ∧ q) ≡ ¬p ∨ ¬q | ¬(p ∨ q) ≡ ¬p ∧ ¬q |
+
+**For arrows:**
+
+- **Exportation:** (p ∧ q) → r ≡ p → (q → r)
+- **Biconditional:** p ↔ q ≡ (p → q) ∧ (q → p) ≡ (p ∧ q) ∨ (¬p ∧ ¬q)
+- **Its negation:** ¬(p ↔ q) ≡ p ↔ ¬q ≡ p ⊕ q
+- → is **not** commutative and **not** associative.
+
+**Worked example.** Simplify (r ∨ q) ∧ (p ∨ ¬q). Distribute: (r ∧ p) ∨ (r ∧ ¬q) ∨ (q ∧ p) ∨ (q ∧ ¬q). The last is F and the first is extra (consensus). Result: **(p ∧ q) ∨ (r ∧ ¬q)**.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q60; [November 2017](../../previous-papers/november-2017-paper-2.md) Q8; [September 2022](../../previous-papers/2022.md?id=september-2022) Q71; [December 2023](../../previous-papers/2023.md?id=december-2023) Q72; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q47; [June 2026](../../previous-papers/2026.md?id=june-2026) Q138.
 
 ### Normal forms: CNF, DNF, PCNF and PDNF
 
@@ -149,48 +193,6 @@ flowchart TD
 
 **Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q95.
 
-### Every law of logic, with names
-
-| Law | ∧ form | ∨ form |
-|---|---|---|
-| Commutative | p ∧ q ≡ q ∧ p | p ∨ q ≡ q ∨ p |
-| Associative | (p ∧ q) ∧ r ≡ p ∧ (q ∧ r) | (p ∨ q) ∨ r ≡ p ∨ (q ∨ r) |
-| Distributive | p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r) | p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r) |
-| Identity | p ∧ T ≡ p | p ∨ F ≡ p |
-| Domination | p ∧ F ≡ F | p ∨ T ≡ T |
-| Idempotent | p ∧ p ≡ p | p ∨ p ≡ p |
-| Negation | p ∧ ¬p ≡ F | p ∨ ¬p ≡ T |
-| Absorption | p ∧ (p ∨ q) ≡ p | p ∨ (p ∧ q) ≡ p |
-| De Morgan | ¬(p ∧ q) ≡ ¬p ∨ ¬q | ¬(p ∨ q) ≡ ¬p ∧ ¬q |
-
-**For arrows:**
-
-- **Exportation:** (p ∧ q) → r ≡ p → (q → r)
-- **Biconditional:** p ↔ q ≡ (p → q) ∧ (q → p) ≡ (p ∧ q) ∨ (¬p ∧ ¬q)
-- **Its negation:** ¬(p ↔ q) ≡ p ↔ ¬q ≡ p ⊕ q
-- → is **not** commutative and **not** associative.
-
-**Worked example.** Simplify (r ∨ q) ∧ (p ∨ ¬q). Distribute: (r ∧ p) ∨ (r ∧ ¬q) ∨ (q ∧ p) ∨ (q ∧ ¬q). The last is F and the first is extra (consensus). Result: **(p ∧ q) ∨ (r ∧ ¬q)**.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q60; [November 2017](../../previous-papers/november-2017-paper-2.md) Q8; [September 2022](../../previous-papers/2022.md?id=september-2022) Q71; [December 2023](../../previous-papers/2023.md?id=december-2023) Q72; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q47; [June 2026](../../previous-papers/2026.md?id=june-2026) Q138.
-
-### Axiom, conjecture, theorem and similar words
-
-| Word | Meaning |
-|---|---|
-| Axiom | Accepted as true without proof |
-| Theorem | Proved from axioms and earlier results |
-| Lemma | A small helper theorem |
-| Corollary | Follows at once from a theorem |
-| Conjecture | Believed but not yet proved |
-| Contradiction (absurd) | Can never be true |
-| Contingency | True in some rows, false in others |
-| Ambiguous | Has more than one meaning |
-| Satisfiable | True in at least one row |
-| Valid | True in every row |
-
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q2.
-
 ### Constructive dilemma and quantifier rules
 
 **Constructive dilemma:** from (p → q) ∧ (r → s) and p ∨ r, get q ∨ s. **Destructive dilemma:** from the same rules and ¬q ∨ ¬s, get ¬p ∨ ¬r.
@@ -207,25 +209,6 @@ The new name matters: "someone is as tall as Everest" does not let you say it is
 **Negation:** ¬∃x P(x) ≡ ∀x ¬P(x), and ¬∀x P(x) ≡ ∃x ¬P(x).
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q6; [November 2017](../../previous-papers/november-2017-paper-2.md) Q9; [July 2018](../../previous-papers/july-2018-paper-2.md) Q79, Q85; [December 2019](../../previous-papers/2019.md?id=december-2019) Q59; [November 2020](../../previous-papers/2020.md?id=november-2020) Q40.
-
-### Spotting tautologies quickly
-
-To test an "if … then" formula, try to make the left side true and the right side false. If that is impossible, it is a **tautology**.
-
-**Worked example.** [p ∧ (p → q)] → q. Left side true needs p = T and q = T. Then the right side is true. So it is a tautology (modus ponens).
-
-**Worked example.** ¬(p → q) → q. The left side is true when p = T, q = F. The right side q is then false. **Not** a tautology.
-
-**Useful pairs:**
-
-- p → (q ∨ r) ≡ (p → q) ∨ (p → r)
-- p → (q ∧ r) ≡ (p → q) ∧ (p → r)
-- (p → r) ∧ (q → r) ≡ (p ∨ q) → r
-- p → (q → p) is always true.
-
-**PCNF** (principal conjunctive normal form) uses one full OR group for each F row.
-
-**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q46; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q56; [June 2026](../../previous-papers/2026.md?id=june-2026) Q54.
 
 ### True or false over the integers
 
@@ -258,6 +241,23 @@ A **model** is one choice of true or false for every letter that makes the formu
 **Who tells the truth?** Try each person as the guilty one and count the true statements. Example: Ravi says "Sita did it". Sita says "I did not". Exactly one of them speaks the truth, whoever did it, so this alone cannot find the guilty one. You need one more statement.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q98; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q1, Q86.
+
+### Axiom, conjecture, theorem and similar words
+
+| Word | Meaning |
+|---|---|
+| Axiom | Accepted as true without proof |
+| Theorem | Proved from axioms and earlier results |
+| Lemma | A small helper theorem |
+| Corollary | Follows at once from a theorem |
+| Conjecture | Believed but not yet proved |
+| Contradiction (absurd) | Can never be true |
+| Contingency | True in some rows, false in others |
+| Ambiguous | Has more than one meaning |
+| Satisfiable | True in at least one row |
+| Valid | True in every row |
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q2.
 
 ## Exam notes
 

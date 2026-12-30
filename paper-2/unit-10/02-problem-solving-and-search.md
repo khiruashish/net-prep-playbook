@@ -103,6 +103,27 @@ Best path **S-A-B-G**, cost 8.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q94; [November 2020](../../previous-papers/2020.md?id=november-2020) Q73; [November 2021](../../previous-papers/2021.md?id=november-2021) Q54; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q37; [December 2023](../../previous-papers/2023.md?id=december-2023) Q73.
 
+### Joining heuristics, and what A\* expands
+
+If you have several admissible heuristics and none is always best, use **h(n) = max(h₁(n), h₂(n), …)**. It never guesses too high and is at least as good as each. (Adding them may guess too high.)
+
+Let C\* be the best cost. A\* expands **all** nodes with f &lt; C\*, **some** with f = C\*, and **none** with f > C\*.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q73, Q74; [December 2018](../../previous-papers/2018.md?id=december-2018) Q95; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q37.
+
+### AND-OR graphs, worked
+
+Node A can be solved by B **alone**, or by C **and** D **together**. Costs to finish: B 12, C 4, D 5. Each arrow costs 1.
+
+- Through B: 12 + 1 = 13.
+- Through C and D: (4 + 1) + (5 + 1) = 11.
+
+Choose C and D: **11**. **AO\*** repeats this, updating costs upwards whenever a node is opened.
+
+**For game playing** use min-max with alpha-beta; not hill climbing or plain best-first search.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q56, Q58; [December 2018](../../previous-papers/2018.md?id=december-2018) Q96; [November 2020](../../previous-papers/2020.md?id=november-2020) Q90.
+
 ### Local search and its traps
 
 ```mermaid
@@ -150,27 +171,6 @@ Max chooses **3**. Two leaves were never looked at.
 **Alpha:** best so far for Max. **Beta:** best so far for Min. Cut when alpha ≥ beta. Real games stop at some depth and use an **evaluation function**.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q97; [June 2019](../../previous-papers/2019.md?id=june-2019) Q91; [December 2019](../../previous-papers/2019.md?id=december-2019) Q60; [November 2020](../../previous-papers/2020.md?id=november-2020) Q63; [November 2021](../../previous-papers/2021.md?id=november-2021) Q53; [September 2022](../../previous-papers/2022.md?id=september-2022) Q70; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q39; [December 2023](../../previous-papers/2023.md?id=december-2023) Q65.
-
-### Joining heuristics, and what A\* expands
-
-If you have several admissible heuristics and none is always best, use **h(n) = max(h₁(n), h₂(n), …)**. It never guesses too high and is at least as good as each. (Adding them may guess too high.)
-
-Let C\* be the best cost. A\* expands **all** nodes with f &lt; C\*, **some** with f = C\*, and **none** with f > C\*.
-
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q73, Q74; [December 2018](../../previous-papers/2018.md?id=december-2018) Q95; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q37.
-
-### AND-OR graphs, worked
-
-Node A can be solved by B **alone**, or by C **and** D **together**. Costs to finish: B 12, C 4, D 5. Each arrow costs 1.
-
-- Through B: 12 + 1 = 13.
-- Through C and D: (4 + 1) + (5 + 1) = 11.
-
-Choose C and D: **11**. **AO\*** repeats this, updating costs upwards whenever a node is opened.
-
-**For game playing** use min-max with alpha-beta; not hill climbing or plain best-first search.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q56, Q58; [December 2018](../../previous-papers/2018.md?id=december-2018) Q96; [November 2020](../../previous-papers/2020.md?id=november-2020) Q90.
 
 ## Exam notes
 

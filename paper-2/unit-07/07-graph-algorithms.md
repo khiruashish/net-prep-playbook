@@ -65,6 +65,17 @@ Taking neighbours in alphabetical order from A:
 
 **Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q26; [November 2021](../../previous-papers/2021.md?id=november-2021) Q45; [September 2022](../../previous-papers/2022.md?id=september-2022) Q73; [December 2024](../../previous-papers/2024.md?id=december-2024) Q71.
 
+### What DFS and BFS trees look like
+
+In an **undirected** graph:
+
+- A DFS tree leaves only **back** edges. There are no cross edges.
+- In a BFS tree, the ends of any edge are on the same level or on neighbouring levels: the difference is 0 or 1.
+
+**Best-first search** always opens the node that looks nearest to the goal. **Prim's order:** always add the cheapest line that leaves the tree so far.
+
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q78, Q86; [November 2021](../../previous-papers/2021.md?id=november-2021) Q45; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q82.
+
 ### Topological sort
 
 Order tasks so that each comes after those it needs. It is possible only without loops (**DAG**).
@@ -124,18 +135,6 @@ flowchart TD
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q12; [December 2019](../../previous-papers/2019.md?id=december-2019) Q6; [November 2020](../../previous-papers/2020.md?id=november-2020) Q78; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q82.
 
-### Maximum flow, worked
-
-Edges with limits: S→A 10, S→B 5, A→B 4, A→T 6, B→T 9.
-
-1. S→A→T: 6.
-2. S→B→T: 5.
-3. S→A→B→T: 4 (A has 4 left, A→B 4, B→T 4 left).
-
-Total **15**. The cut {A→T, B→T} has limit 6 + 9 = 15, equal to the flow, so it is the maximum.
-
-**Edmonds-Karp** finds the path by BFS: O(VE²). **Use:** matching workers to jobs in a bipartite graph.
-
 ### True or false facts about spanning trees
 
 With all weights different:
@@ -150,6 +149,18 @@ With all weights different:
 **Flow facts:** if all capacities are whole numbers, Ford-Fulkerson stops and gives a whole-number flow, in at most E × f steps. With irrational capacities it may never stop.
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q25; [November 2017](../../previous-papers/november-2017-paper-2.md) Q5, Q23; [July 2018](../../previous-papers/july-2018-paper-2.md) Q24, Q81.
+
+### Maximum flow, worked
+
+Edges with limits: S→A 10, S→B 5, A→B 4, A→T 6, B→T 9.
+
+1. S→A→T: 6.
+2. S→B→T: 5.
+3. S→A→B→T: 4 (A has 4 left, A→B 4, B→T 4 left).
+
+Total **15**. The cut {A→T, B→T} has limit 6 + 9 = 15, equal to the flow, so it is the maximum.
+
+**Edmonds-Karp** finds the path by BFS: O(VE²). **Use:** matching workers to jobs in a bipartite graph.
 
 ### Graph methods by speed and use
 
@@ -167,17 +178,6 @@ With all weights different:
 **Rules of a flow network:** **capacity** (flow ≤ limit), **conservation** (in = out, except at the source and sink), **skew symmetry** (f(u, v) = −f(v, u)).
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q61, Q69; [November 2020](../../previous-papers/2020.md?id=november-2020) Q70; [November 2021](../../previous-papers/2021.md?id=november-2021) Q50; [September 2022](../../previous-papers/2022.md?id=september-2022) Q85; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q92, Q93, Q94, Q95, Q98.
-
-### What DFS and BFS trees look like
-
-In an **undirected** graph:
-
-- A DFS tree leaves only **back** edges. There are no cross edges.
-- In a BFS tree, the ends of any edge are on the same level or on neighbouring levels: the difference is 0 or 1.
-
-**Best-first search** always opens the node that looks nearest to the goal. **Prim's order:** always add the cheapest line that leaves the tree so far.
-
-**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q78, Q86; [November 2021](../../previous-papers/2021.md?id=november-2021) Q45; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q82.
 
 ## Exam notes
 

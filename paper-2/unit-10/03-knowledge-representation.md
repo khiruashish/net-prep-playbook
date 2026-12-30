@@ -64,6 +64,21 @@ Backward.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q99; [November 2020](../../previous-papers/2020.md?id=november-2020) Q37, Q61; [November 2021](../../previous-papers/2021.md?id=november-2021) Q55; [September 2022](../../previous-papers/2022.md?id=september-2022) Q99.
 
+### Models, entailment and logical consequence
+
+A **model** is a row of the truth table where the sentence is true. **KB ⊨ α** (KB entails α) means: α is true in **every** model of KB.
+
+- False ⊨ anything (there are no models to check). Anything ⊨ True.
+- α ⊨ β exactly when α → β is valid, and exactly when α ∧ ¬β can never be true.
+
+**Worked example.** With 4 propositions A, B, C, D, how many models has B ∨ C? 16 rows; it is false when B = C = F (4 rows). So **12**.
+
+**Worked example.** "Asha and Ravi are both here" is Here(Asha) ∧ Here(Ravi). Writing ∨ is a common mistake.
+
+**Sound:** proves only true things. **Complete:** can prove every true thing. Resolution is sound and refutation-complete.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q59; [July 2018](../../previous-papers/july-2018-paper-2.md) Q75, Q76, Q77; [November 2020](../../previous-papers/2020.md?id=november-2020) Q62; [December 2024](../../previous-papers/2024.md?id=december-2024) Q45.
+
 ### Resolution with clauses, worked
 
 Facts: every student reads. Asha is a student. Show that Asha reads.
@@ -75,6 +90,59 @@ Facts: every student reads. Asha is a student. Show that Asha reads.
 5. From 4 and 2: nothing left. Proved.
 
 **To make clauses:** remove →, push ¬ inside, rename variables, replace ∃ (**Skolemisation**), drop ∀, get CNF. ∃y inside ∀x becomes a function: Mother(f(x), x).
+
+### Horn clauses
+
+A **literal** is a statement or its opposite. A **clause** is literals joined by OR.
+
+| Name | Positive literals | Example |
+|---|---|---|
+| **Horn clause** | At most one | Any below |
+| **Definite clause** | Exactly one | ¬A ∨ ¬B ∨ C, meaning A ∧ B → C |
+| **Fact** | Exactly one, nothing else | C |
+| **Goal clause** | None | ¬A ∨ ¬B |
+
+With Horn clauses, **forward** and **backward chaining** work in linear time. PROLOG uses definite clauses.
+
+**Worked example.** Facts A, B. Rules A ∧ B → C, C → D. Forward chaining adds C, then D.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q131.
+
+### Generalised modus ponens
+
+Ordinary modus ponens needs exactly the same sentence. The generalised form first finds a fitting **substitution** and then does everything in one step.
+
+**Worked example.** Rule: King(x) ∧ Greedy(x) → Evil(x). Facts: King(John), Greedy(y) (everyone is greedy). With x = John and y = John both conditions fit, so **Evil(John)** follows.
+
+It works with definite clauses, and it is the heart of forward and backward chaining.
+
+**Sound:** derives only sentences that really follow. **Complete:** derives **every** sentence that follows.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q38.
+
+### Modal logic and referential opacity
+
+Ordinary logic lets you replace a name by another name for the same thing. This fails with "knows" and "believes". Superman is Clark Kent, and Lois **knows** that Superman can fly. It does not follow that she knows that Clark can fly. This is **referential opacity**.
+
+**Modal logic** adds signs for "knows", "necessarily" (□) and "possibly" (◇), so it can handle this.
+
+**Good knowledge representation has:** representational adequacy (can say it), inferential adequacy (can conclude from it), inferential efficiency (quickly) and acquisitional efficiency (easy to add to).
+
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q30; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q120.
+
+### Building a knowledge base
+
+1. Choose the task and what is inside the domain.
+2. Collect the knowledge.
+3. Choose the names: constants, functions, predicates (the **vocabulary**).
+4. Decide what each symbol means (**intended interpretation**).
+5. Write the general rules (**axiomatise** the domain).
+6. Add the facts of the present problem.
+7. Ask questions and correct mistakes.
+
+**First-order logic symbols:** **constants** (Asha), **variables** (x), **functions** (motherOf(Asha), gives an object), **predicates** (Tall(Asha), gives true or false), connectives, quantifiers.
+
+**Asked in:** December 2024 Q7, Q23 (from an unofficial copy).
 
 ### Semantic networks and frames
 
@@ -152,62 +220,6 @@ flowchart LR
 
 **Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q1.
 
-### Models, entailment and logical consequence
-
-A **model** is a row of the truth table where the sentence is true. **KB ⊨ α** (KB entails α) means: α is true in **every** model of KB.
-
-- False ⊨ anything (there are no models to check). Anything ⊨ True.
-- α ⊨ β exactly when α → β is valid, and exactly when α ∧ ¬β can never be true.
-
-**Worked example.** With 4 propositions A, B, C, D, how many models has B ∨ C? 16 rows; it is false when B = C = F (4 rows). So **12**.
-
-**Worked example.** "Asha and Ravi are both here" is Here(Asha) ∧ Here(Ravi). Writing ∨ is a common mistake.
-
-**Sound:** proves only true things. **Complete:** can prove every true thing. Resolution is sound and refutation-complete.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q59; [July 2018](../../previous-papers/july-2018-paper-2.md) Q75, Q76, Q77; [November 2020](../../previous-papers/2020.md?id=november-2020) Q62; [December 2024](../../previous-papers/2024.md?id=december-2024) Q45.
-
-### Building a knowledge base
-
-1. Choose the task and what is inside the domain.
-2. Collect the knowledge.
-3. Choose the names: constants, functions, predicates (the **vocabulary**).
-4. Decide what each symbol means (**intended interpretation**).
-5. Write the general rules (**axiomatise** the domain).
-6. Add the facts of the present problem.
-7. Ask questions and correct mistakes.
-
-**First-order logic symbols:** **constants** (Asha), **variables** (x), **functions** (motherOf(Asha), gives an object), **predicates** (Tall(Asha), gives true or false), connectives, quantifiers.
-
-**Asked in:** December 2024 Q7, Q23 (from an unofficial copy).
-
-### Horn clauses
-
-A **literal** is a statement or its opposite. A **clause** is literals joined by OR.
-
-| Name | Positive literals | Example |
-|---|---|---|
-| **Horn clause** | At most one | Any below |
-| **Definite clause** | Exactly one | ¬A ∨ ¬B ∨ C, meaning A ∧ B → C |
-| **Fact** | Exactly one, nothing else | C |
-| **Goal clause** | None | ¬A ∨ ¬B |
-
-With Horn clauses, **forward** and **backward chaining** work in linear time. PROLOG uses definite clauses.
-
-**Worked example.** Facts A, B. Rules A ∧ B → C, C → D. Forward chaining adds C, then D.
-
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q131.
-
-### Modal logic and referential opacity
-
-Ordinary logic lets you replace a name by another name for the same thing. This fails with "knows" and "believes". Superman is Clark Kent, and Lois **knows** that Superman can fly. It does not follow that she knows that Clark can fly. This is **referential opacity**.
-
-**Modal logic** adds signs for "knows", "necessarily" (□) and "possibly" (◇), so it can handle this.
-
-**Good knowledge representation has:** representational adequacy (can say it), inferential adequacy (can conclude from it), inferential efficiency (quickly) and acquisitional efficiency (easy to add to).
-
-**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q30; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q120.
-
 ### Reading a joint table; building a knowledge base
 
 | | Late | Not late |
@@ -226,18 +238,6 @@ Ordinary logic lets you replace a name by another name for the same thing. This 
 **Dempster-Shafer:** belief in A and belief in not A need not add to 1: Bel(A) + Bel(¬A) **≤ 1**. The rest is "we do not know".
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q100; [December 2019](../../previous-papers/2019.md?id=december-2019) Q58; [November 2021](../../previous-papers/2021.md?id=november-2021) Q56, Q57, Q58, Q59, Q60; [December 2024](../../previous-papers/2024.md?id=december-2024) Q44, Q45; [June 2025](../../previous-papers/2025.md?id=june-2025) Q7.
-
-### Generalised modus ponens
-
-Ordinary modus ponens needs exactly the same sentence. The generalised form first finds a fitting **substitution** and then does everything in one step.
-
-**Worked example.** Rule: King(x) ∧ Greedy(x) → Evil(x). Facts: King(John), Greedy(y) (everyone is greedy). With x = John and y = John both conditions fit, so **Evil(John)** follows.
-
-It works with definite clauses, and it is the heart of forward and backward chaining.
-
-**Sound:** derives only sentences that really follow. **Complete:** derives **every** sentence that follows.
-
-**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q38.
 
 ## Exam notes
 

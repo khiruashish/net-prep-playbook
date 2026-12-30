@@ -100,6 +100,16 @@ Three states: the same DFA as above. With ε moves, first add every state reacha
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q75; [November 2021](../../previous-papers/2021.md?id=november-2021) Q35; [June 2026](../../previous-papers/2026.md?id=june-2026) Q119.
 
+### When are two machines equivalent?
+
+Two finite machines are **equivalent** if they accept exactly the same strings (for machines with output: the same output for every input). The number of states need not match. **Test:** minimise both; they must be equal except for names.
+
+**Regular languages** are closed under union, intersection, complement and difference. **They need not be closed under infinite union:** {ab} ∪ {aabb} ∪ {aaabbb} ∪ … is not regular.
+
+**Worked example.** aⁿbⁿ with n ≤ 100 is finite, so it is regular.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q19, Q21; [July 2018](../../previous-papers/july-2018-paper-2.md) Q31, Q32.
+
 ### Regular expressions
 
 | Expression | Means |
@@ -115,43 +125,6 @@ Three states: the same DFA as above. With ε moves, first add every state reacha
 **Arden's rule:** if R = Q + RP and P does not contain ε, then R = QP\*. It finds the expression of a DFA.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q31; [November 2020](../../previous-papers/2020.md?id=november-2020) Q28, Q79; [November 2021](../../previous-papers/2021.md?id=november-2021) Q36; [September 2022](../../previous-papers/2022.md?id=september-2022) Q14; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q60; [December 2023](../../previous-papers/2023.md?id=december-2023) Q21; [December 2024](../../previous-papers/2024.md?id=december-2024) Q95; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q99, Q105.
-
-### Regular grammars
-
-Rules have at most one variable, at one end. **Right linear:** S → aS ∣ b. **Left linear:** S → Sa ∣ b. Both give regular languages, but do not mix the two kinds in one grammar.
-
-**Worked example.** S → aS ∣ b gives a\*b.
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q45; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q20; [December 2024](../../previous-papers/2024.md?id=december-2024) Q92.
-
-### Pumping lemma, worked
-
-**Claim:** L = {aⁿbⁿ} is not regular.
-
-```mermaid
-flowchart TD
-  N0["Suppose L is regular"] --> N1
-  N1["Take a long string w in L"] --> N2
-  N2["Cut it: w = xyz"] --> N3
-  N3["Repeat y"] --> N4
-  N4["The new string is not in L"] --> N5
-  N5["So L is not regular"]
-```
-
-1. Suppose it is, with pumping length p.
-2. Take w = aᵖbᵖ.
-3. Split w = xyz with |xy| ≤ p and y not empty. So y holds only a's.
-4. Repeat y: xy²z has more a's than b's, so it is not in L. A contradiction.
-
-**Not regular:** aⁿbⁿ, equal numbers of a and b, palindromes, ww, aⁿ with n prime or n a square. **Regular:** aⁿbᵐ, any finite language, "length divisible by 3".
-
-**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q31; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q30; [December 2024](../../previous-papers/2024.md?id=december-2024) Q19; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q103.
-
-### Lexical analysis as an application
-
-The scanner is a DFA. Identifier: letter(letter + digit)\*. It takes the **longest match**: >= is one token, not two. If two rules match the same length, the first rule wins, so keywords are listed before identifiers.
-
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q104.
 
 ### Reading regular expressions from UNIX tools
 
@@ -174,15 +147,13 @@ The scanner is a DFA. Identifier: letter(letter + digit)\*. It takes the **longe
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q20; [December 2016](../../previous-papers/december-2016-paper-2.md) Q31; [November 2017](../../previous-papers/november-2017-paper-2.md) Q33.
 
-### When are two machines equivalent?
+### Regular grammars
 
-Two finite machines are **equivalent** if they accept exactly the same strings (for machines with output: the same output for every input). The number of states need not match. **Test:** minimise both; they must be equal except for names.
+Rules have at most one variable, at one end. **Right linear:** S → aS ∣ b. **Left linear:** S → Sa ∣ b. Both give regular languages, but do not mix the two kinds in one grammar.
 
-**Regular languages** are closed under union, intersection, complement and difference. **They need not be closed under infinite union:** {ab} ∪ {aabb} ∪ {aaabbb} ∪ … is not regular.
+**Worked example.** S → aS ∣ b gives a\*b.
 
-**Worked example.** aⁿbⁿ with n ≤ 100 is finite, so it is regular.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q19, Q21; [July 2018](../../previous-papers/july-2018-paper-2.md) Q31, Q32.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q45; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q20; [December 2024](../../previous-papers/2024.md?id=december-2024) Q92.
 
 ### More rules for regular languages
 
@@ -217,6 +188,35 @@ Two finite machines are **equivalent** if they accept exactly the same strings (
 **Order in regular expressions, low to high:** union, joining, star.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q33, Q34; [December 2019](../../previous-papers/2019.md?id=december-2019) Q46; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q32, Q83; [December 2023](../../previous-papers/2023.md?id=december-2023) Q31, Q55.
+
+### Pumping lemma, worked
+
+**Claim:** L = {aⁿbⁿ} is not regular.
+
+```mermaid
+flowchart TD
+  N0["Suppose L is regular"] --> N1
+  N1["Take a long string w in L"] --> N2
+  N2["Cut it: w = xyz"] --> N3
+  N3["Repeat y"] --> N4
+  N4["The new string is not in L"] --> N5
+  N5["So L is not regular"]
+```
+
+1. Suppose it is, with pumping length p.
+2. Take w = aᵖbᵖ.
+3. Split w = xyz with |xy| ≤ p and y not empty. So y holds only a's.
+4. Repeat y: xy²z has more a's than b's, so it is not in L. A contradiction.
+
+**Not regular:** aⁿbⁿ, equal numbers of a and b, palindromes, ww, aⁿ with n prime or n a square. **Regular:** aⁿbᵐ, any finite language, "length divisible by 3".
+
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q31; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q30; [December 2024](../../previous-papers/2024.md?id=december-2024) Q19; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q103.
+
+### Lexical analysis as an application
+
+The scanner is a DFA. Identifier: letter(letter + digit)\*. It takes the **longest match**: >= is one token, not two. If two rules match the same length, the first rule wins, so keywords are listed before identifiers.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q104.
 
 ## Exam notes
 

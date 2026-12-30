@@ -83,22 +83,6 @@ Three instructions finish in 4 + 3 − 1 = 6 ticks, not 12.
 
 **Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q37.
 
-### Arithmetic pipeline
-
-Long calculations can be split too. Floating-point addition has four stages: compare exponents, line up the fractions, add, normalise. While one pair is being added, the next pair is being lined up.
-
-**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q90.
-
-### Speed-up, efficiency and throughput
-
-- **Speed-up** = time without pipeline ÷ time with it
-- **Efficiency** = speed-up ÷ number of stages
-- **Throughput** = instructions finished per second
-
-**Worked example.** Stages of 60, 50, 90 and 80 ns with a 10 ns latch. Tick = 90 + 10 = 100 ns. Without a pipeline: 280 ns each. For very many instructions the speed-up is 280/100 = **2.8**, not 4, because the stages are unequal.
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q9; [November 2020](../../previous-papers/2020.md?id=november-2020) Q7, Q43; [September 2022](../../previous-papers/2022.md?id=september-2022) Q50; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q8.
-
 ### Hazards and stalls, worked
 
 ```text
@@ -112,12 +96,51 @@ I2 wants R1 before I1 has written it: a **RAW** hazard. **Forwarding** sends the
 
 **Branch handling:** stall, predict not taken, predict from history, **delayed branch** (do a useful instruction in the gap), **branch target buffer** (remember where the last jump went).
 
-### Vector and array processors
+### Speed-up, efficiency and throughput
 
-Weather, pictures and AI work on long lists of numbers. A **vector instruction** says "add these two lists" once, instead of fetching ADD a thousand times.
+- **Speed-up** = time without pipeline ÷ time with it
+- **Efficiency** = speed-up ÷ number of stages
+- **Throughput** = instructions finished per second
 
-- **Memory interleaving** puts neighbouring numbers in different memory modules, so several can be read together.
-- **Array processor (SIMD):** many processing elements obey one control unit. An **attached array processor** is a helper joined to an ordinary computer.
+**Worked example.** Stages of 60, 50, 90 and 80 ns with a 10 ns latch. Tick = 90 + 10 = 100 ns. Without a pipeline: 280 ns each. For very many instructions the speed-up is 280/100 = **2.8**, not 4, because the stages are unequal.
+
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q9; [November 2020](../../previous-papers/2020.md?id=november-2020) Q7, Q43; [September 2022](../../previous-papers/2022.md?id=september-2022) Q50; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q8.
+
+### Latency, delay and throughput
+
+- **Latency:** time to finish one task.
+- **Throughput:** tasks finished in a given time.
+- **Delay:** waiting before the next activity starts.
+
+A pipeline raises **throughput**. It does **not** make a single instruction quicker; the latch time even makes each one a little slower.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q135; [June 2026](../../previous-papers/2026.md?id=june-2026) Q70.
+
+### Arithmetic pipeline
+
+Long calculations can be split too. Floating-point addition has four stages: compare exponents, line up the fractions, add, normalise. While one pair is being added, the next pair is being lined up.
+
+**Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q90.
+
+### A pipeline for multiplication
+
+A **carry-save adder (CSA)** turns three numbers into two without waiting for carries. A **carry-propagate adder (CPA)** makes the final sum.
+
+**8-bit multiply, stage by stage:** make 8 partial products → CSAs bring 8 numbers to 4 → CSAs bring 4 to 2 → a CPA adds the last two.
+
+A **reservation table** shows which stage is busy in which step. It matters most when data goes back to an earlier stage (non-linear pipeline).
+
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q9, Q24.
+
+### Pipelined multiplication: carry-save adders
+
+To multiply, make partial products and add them. An ordinary adder waits for carries. A **carry-save adder (CSA)** adds three numbers and gives two: a sum row and a carry row, with no waiting. A tree of CSAs reduces many rows to two (**Wallace tree**). Only the last step uses a normal **carry-propagate adder**.
+
+**Worked example.** Add 5, 3 and 6 with a CSA. 101, 011, 110: sum bits (XOR) 000, carry bits (majority) 111 shifted left = 1110 = 14. 0 + 14 = **14**.
+
+**Worked example.** 8 partial products: each level turns 3 rows into 2: 8 → 6 → 4 → 3 → 2: four levels.
+
+**Asked in:** December 2024 Q18 (from an unofficial copy).
 
 ### Reservation table and collisions
 
@@ -137,35 +160,12 @@ A **reservation table** shows which stage is busy at which time. Rows are stages
 
 **Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q24.
 
-### Pipelined multiplication: carry-save adders
+### Vector and array processors
 
-To multiply, make partial products and add them. An ordinary adder waits for carries. A **carry-save adder (CSA)** adds three numbers and gives two: a sum row and a carry row, with no waiting. A tree of CSAs reduces many rows to two (**Wallace tree**). Only the last step uses a normal **carry-propagate adder**.
+Weather, pictures and AI work on long lists of numbers. A **vector instruction** says "add these two lists" once, instead of fetching ADD a thousand times.
 
-**Worked example.** Add 5, 3 and 6 with a CSA. 101, 011, 110: sum bits (XOR) 000, carry bits (majority) 111 shifted left = 1110 = 14. 0 + 14 = **14**.
-
-**Worked example.** 8 partial products: each level turns 3 rows into 2: 8 → 6 → 4 → 3 → 2: four levels.
-
-**Asked in:** December 2024 Q18 (from an unofficial copy).
-
-### Latency, delay and throughput
-
-- **Latency:** time to finish one task.
-- **Throughput:** tasks finished in a given time.
-- **Delay:** waiting before the next activity starts.
-
-A pipeline raises **throughput**. It does **not** make a single instruction quicker; the latch time even makes each one a little slower.
-
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q135; [June 2026](../../previous-papers/2026.md?id=june-2026) Q70.
-
-### A pipeline for multiplication
-
-A **carry-save adder (CSA)** turns three numbers into two without waiting for carries. A **carry-propagate adder (CPA)** makes the final sum.
-
-**8-bit multiply, stage by stage:** make 8 partial products → CSAs bring 8 numbers to 4 → CSAs bring 4 to 2 → a CPA adds the last two.
-
-A **reservation table** shows which stage is busy in which step. It matters most when data goes back to an earlier stage (non-linear pipeline).
-
-**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q9, Q24.
+- **Memory interleaving** puts neighbouring numbers in different memory modules, so several can be read together.
+- **Array processor (SIMD):** many processing elements obey one control unit. An **attached array processor** is a helper joined to an ordinary computer.
 
 ### Vector lanes, worked
 

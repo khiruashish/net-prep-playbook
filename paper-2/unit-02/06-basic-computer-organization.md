@@ -51,24 +51,6 @@ flowchart TD
 
 In early machines, changing the job meant changing wires. **Von Neumann's idea** was to keep the program in memory like data, so that changing the job means loading other numbers. The weak point is that instructions and data share one path, which is called the **von Neumann bottleneck**. **Harvard architecture** gives them separate memories.
 
-### Registers of the basic computer
-
-Textbooks (Mano) use a small teaching computer with 4096 words of 16 bits.
-
-| Register | Bits | Holds |
-|---|---|---|
-| PC | 12 | Address of the next instruction |
-| AR | 12 | Address for memory |
-| IR | 16 | The present instruction |
-| DR | 16 | Data from memory |
-| AC | 16 | Results |
-| TR | 16 | Temporary data |
-| INPR, OUTR | 8 | Input and output characters |
-
-Its instruction has 1 bit I (direct or indirect), 3 bits of opcode and a 12-bit address.
-
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q82.
-
 ### Why a CPU needs registers
 
 **Purpose.** The ALU works very fast, but main memory is slow. Registers keep the few numbers that are needed right now next to the ALU.
@@ -289,6 +271,29 @@ Each one is given in the same way: purpose, feature, good point, limit and use.
 
 **One line to remember them.** PC finds it, MAR points to it, MDR carries it, IR understands it, the ALU does it, AC keeps it, and the flags describe it.
 
+### Size of a register: 8, 16, 32 and 64 bits
+
+A register of n bits is n flip-flops that share one clock. An **8-bit register** has 8 flip-flops and holds one byte.
+
+![8-bit register: eight D flip-flops with one shared clock, holding 10110101](../../assets/diagrams/register-8-bit.svg)
+
+| Size | Different values | Unsigned range | Signed range (2's complement) | Example CPU |
+|---|---|---|---|---|
+| 8 bits | 2⁸ = 256 | 0 to 255 | −128 to 127 | 8085 |
+| 16 bits | 2¹⁶ = 65,536 | 0 to 65,535 | −32,768 to 32,767 | 8086 |
+| 32 bits | 2³² | 0 to about 4.29 billion | About ±2.15 billion | 80386 |
+| 64 bits | 2⁶⁴ | 0 to about 1.8 × 10¹⁹ | About ±9.2 × 10¹⁸ | Today's PCs and phones |
+
+When people say "a 64-bit processor", they usually mean that its general registers hold 64 bits.
+
+![One register seen at four sizes: RAX 64 bits, EAX 32, AX 16, AH and AL 8 bits each](../../assets/diagrams/register-sizes-x86.svg)
+
+*Intel kept the old names inside the new register: AL and AH are parts of AX, AX is part of EAX, and EAX is part of RAX.*
+
+**The address and data sizes can differ.** The 8085 works on 8-bit data, but its PC and SP have **16 bits**, so it can name 2¹⁶ = 65,536 boxes (64 KB).
+
+**Worked example.** MAR has 20 bits and MDR has 16 bits. Memory has 2²⁰ boxes of 2 bytes each: 2 MB.
+
 ### Flag register: zero, carry, parity, sign and overflow
 
 The **flag register** (condition code register) is a set of single bits. After most arithmetic and logic operations, the ALU sets them to describe the result. A conditional jump then reads them.
@@ -322,28 +327,23 @@ Look at 127 + 1. As an unsigned sum, 128 is right, so C = 0. As a signed sum, th
 
 *The 8085 has 5 flags in an 8-bit register. The 8086 has 9 flags in a 16-bit register: these five, overflow, and three control flags (trap, interrupt, direction).*
 
-### Size of a register: 8, 16, 32 and 64 bits
+### Registers of the basic computer
 
-A register of n bits is n flip-flops that share one clock. An **8-bit register** has 8 flip-flops and holds one byte.
+Textbooks (Mano) use a small teaching computer with 4096 words of 16 bits.
 
-![8-bit register: eight D flip-flops with one shared clock, holding 10110101](../../assets/diagrams/register-8-bit.svg)
+| Register | Bits | Holds |
+|---|---|---|
+| PC | 12 | Address of the next instruction |
+| AR | 12 | Address for memory |
+| IR | 16 | The present instruction |
+| DR | 16 | Data from memory |
+| AC | 16 | Results |
+| TR | 16 | Temporary data |
+| INPR, OUTR | 8 | Input and output characters |
 
-| Size | Different values | Unsigned range | Signed range (2's complement) | Example CPU |
-|---|---|---|---|---|
-| 8 bits | 2⁸ = 256 | 0 to 255 | −128 to 127 | 8085 |
-| 16 bits | 2¹⁶ = 65,536 | 0 to 65,535 | −32,768 to 32,767 | 8086 |
-| 32 bits | 2³² | 0 to about 4.29 billion | About ±2.15 billion | 80386 |
-| 64 bits | 2⁶⁴ | 0 to about 1.8 × 10¹⁹ | About ±9.2 × 10¹⁸ | Today's PCs and phones |
+Its instruction has 1 bit I (direct or indirect), 3 bits of opcode and a 12-bit address.
 
-When people say "a 64-bit processor", they usually mean that its general registers hold 64 bits.
-
-![One register seen at four sizes: RAX 64 bits, EAX 32, AX 16, AH and AL 8 bits each](../../assets/diagrams/register-sizes-x86.svg)
-
-*Intel kept the old names inside the new register: AL and AH are parts of AX, AX is part of EAX, and EAX is part of RAX.*
-
-**The address and data sizes can differ.** The 8085 works on 8-bit data, but its PC and SP have **16 bits**, so it can name 2¹⁶ = 65,536 boxes (64 KB).
-
-**Worked example.** MAR has 20 bits and MDR has 16 bits. Memory has 2²⁰ boxes of 2 bytes each: 2 MB.
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q82.
 
 ### Fetch, decode and execute, step by step
 
@@ -424,17 +424,6 @@ Without interrupts the CPU would ask a slow keyboard "anything yet?" millions of
 
 **Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q60.
 
-### Hardwired and microprogrammed control
-
-| | Hardwired | Microprogrammed |
-|---|---|---|
-| Made of | Gates, decoders, counters | A control memory |
-| Speed | Faster | Slower |
-| To change it | Redesign the circuit | Change the stored bits |
-| Usual in | RISC | CISC |
-
-**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q81.
-
 ### Skip instructions, and what happens at an interrupt
 
 | Instruction | Skips the next one if |
@@ -451,6 +440,17 @@ Without interrupts the CPU would ask a slow keyboard "anything yet?" millions of
 **Inside the routine:** save registers → find which flag is set → serve that device → restore registers → turn interrupts on → return.
 
 **Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q67; [December 2024](../../previous-papers/2024.md?id=december-2024) Q60; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q132.
+
+### Hardwired and microprogrammed control
+
+| | Hardwired | Microprogrammed |
+|---|---|---|
+| Made of | Gates, decoders, counters | A control memory |
+| Speed | Faster | Slower |
+| To change it | Redesign the circuit | Change the stored bits |
+| Usual in | RISC | CISC |
+
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q81.
 
 ## Exam notes
 

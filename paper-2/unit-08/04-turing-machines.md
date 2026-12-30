@@ -63,9 +63,23 @@ Many tapes, many heads, a two-way endless tape, a two-dimensional tape, a "stay"
 
 **Weaker:** read-only head (only regular languages), tape limited to the input (**LBA**).
 
+### Turing machines with several tapes
+
+With k tapes, δ takes the state and **k** symbols, and gives a new state, k symbols and k moves: δ : Q × Γᵏ → Q × Γᵏ × {L, R, S}ᵏ.
+
+It is **not stronger** than one tape, only quicker: one tape needs about the square of the time.
+
+**Turing machine for aⁿbⁿ:** mark an a as X → go right, mark a b as Y → go back → repeat → at the end only X and Y are left.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q89; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q29, Q96; [December 2024](../../previous-papers/2024.md?id=december-2024) Q37.
+
 ### Models of computation and the Church-Turing thesis
 
 Lambda calculus, recursive functions, Post systems, two-stack machines, counter machines with two counters, and your laptop with endless memory can all compute the same things. This is why we believe the **Church-Turing thesis**. It is a thesis and not a theorem, because "step-by-step method" is not a mathematical term.
+
+### The universal Turing machine
+
+Write a machine's table as a string of 0s and 1s and put it on the tape with the input. A **universal** machine reads both and acts as that machine. So one machine can run all programs, as your phone does.
 
 ### Recursive and recursively enumerable, compared
 
@@ -99,10 +113,6 @@ flowchart TD
 Every type is properly inside the one above it (leaving aside the empty string for type 1).
 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q50; [September 2022](../../previous-papers/2022.md?id=september-2022) Q78; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q30; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q77; [December 2024](../../previous-papers/2024.md?id=december-2024) Q56; [June 2025](../../previous-papers/2025.md?id=june-2025) Q14, Q76; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q108; [June 2026](../../previous-papers/2026.md?id=june-2026) Q120.
-
-### The universal Turing machine
-
-Write a machine's table as a string of 0s and 1s and put it on the tape with the input. A **universal** machine reads both and acts as that machine. So one machine can run all programs, as your phone does.
 
 ### Machines compared by power
 
@@ -143,16 +153,6 @@ In the same way pred gives subtraction, and mul gives powers. All of them stop f
 **One step of a Turing machine:** read → write → move → change state. **Families, small to large:** regular, context-free, Turing-decidable, Turing-acceptable (RE).
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q73; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q63; [June 2026](../../previous-papers/2026.md?id=june-2026) Q116, Q118.
-
-### Turing machines with several tapes
-
-With k tapes, δ takes the state and **k** symbols, and gives a new state, k symbols and k moves: δ : Q × Γᵏ → Q × Γᵏ × {L, R, S}ᵏ.
-
-It is **not stronger** than one tape, only quicker: one tape needs about the square of the time.
-
-**Turing machine for aⁿbⁿ:** mark an a as X → go right, mark a b as Y → go back → repeat → at the end only X and Y are left.
-
-**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q89; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q29, Q96; [December 2024](../../previous-papers/2024.md?id=december-2024) Q37.
 
 ## Exam notes
 

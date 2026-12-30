@@ -102,6 +102,26 @@ In a simple array queue, freed places at the front are wasted. A **circular queu
 
 **Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q42; [June 2023](../../previous-papers/2023.md?id=june-2023) Q18; [December 2024](../../previous-papers/2024.md?id=december-2024) Q33; [June 2025](../../previous-papers/2025.md?id=june-2025) Q49.
 
+### Restricted deques and pushing through a stack and queue
+
+**Deque:** add and remove at both ends. **Input-restricted:** add at one end only, remove at both. **Output-restricted:** add at both, remove at one.
+
+**Worked example.** Queue holds a, b, c (a in front). Move all to a stack and back to the queue: c, b, a. A stack **reverses**; a queue does not.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q22.
+
+### Priority queues
+
+The most important item leaves first, like an emergency ward.
+
+| Built with | Insert | Remove best |
+|---|---|---|
+| Unsorted array | O(1) | O(n) |
+| Sorted array | O(n) | O(1) |
+| Heap | O(log n) | O(log n) |
+
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q37.
+
 ### Linked lists: insert and delete
 
 ```mermaid
@@ -129,26 +149,6 @@ The order matters: if you change P.next first, the rest of the list is lost.
 **Reverse a list** with three pointers: previous, current, next. **Find a loop** with one slow and one fast pointer: they meet if there is a loop (**Floyd**).
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q29.
-
-### Priority queues
-
-The most important item leaves first, like an emergency ward.
-
-| Built with | Insert | Remove best |
-|---|---|---|
-| Unsorted array | O(1) | O(n) |
-| Sorted array | O(n) | O(1) |
-| Heap | O(log n) | O(log n) |
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q37.
-
-### Restricted deques and pushing through a stack and queue
-
-**Deque:** add and remove at both ends. **Input-restricted:** add at one end only, remove at both. **Output-restricted:** add at both, remove at one.
-
-**Worked example.** Queue holds a, b, c (a in front). Move all to a stack and back to the queue: c, b, a. A stack **reverses**; a queue does not.
-
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q22.
 
 ### XOR linked list
 

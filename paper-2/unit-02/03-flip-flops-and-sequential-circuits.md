@@ -91,42 +91,6 @@ A **synchronous** circuit changes state only at a clock pulse, like a school whe
 
 **Worked example.** Add two 8-bit numbers. A **parallel adder** (combinational) uses 8 full adders and gives the answer in one step. A **serial adder** (sequential) uses **1** full adder and one flip-flop for the carry, but needs **8** clock pulses. Sequential saves gates; combinational saves time.
 
-### Where sequential circuits are used
-
-**Counters** count pulses.
-
-- **Digital clock:** a watch crystal ticks 32,768 times a second. As 32,768 = 2¹⁵, a chain of 15 flip-flops turns it into one tick a second. Then mod-60 counters give the seconds and minutes.
-- **Event counter:** people through a gate, items on a factory belt.
-- **Frequency counter:** counts the pulses in a known time. 500 pulses in 0.1 second means 5,000 a second, or 5 kHz.
-- **In a CPU:** the program counter, which holds the address of the next instruction.
-
-**Registers** hold a group of bits.
-
-- **Store:** the numbers that the CPU is working on.
-- **Transfer:** copy data from one register to another over the bus.
-- **Change:** a shift register moves the bits. One place left multiplies an unsigned number by 2, if no 1 falls off the end.
-
-**Memory elements** keep bits for a while.
-
-- **RAM** and cache hold running programs. They lose the data when the power goes off.
-- **Latches** hold an address steady on a shared bus.
-
-**State machines** follow steps and make decisions.
-
-- **Control systems:** traffic lights, lifts, washing machines, vending machines.
-- **Communication:** a protocol waits, sends, waits for the reply, then sends again. Each of these is a state.
-- **In a CPU:** the control unit.
-
-**Timers** measure time, make a delay or start work at a fixed moment. A timer is a counter fed by a clock of known speed.
-
-- **Delay:** a microwave oven, or a screen that turns off when nobody touches it.
-- **Scheduling:** the timer interrupt tells the operating system when to give the CPU to the next process.
-- **Watchdog timer:** restarts a machine if its program hangs.
-
-**Worked example.** A 16-bit timer counts a 1 MHz clock, so each tick is 1 µs. It overflows after 2¹⁶ = 65,536 ticks, which is about **65.5 ms**.
-
-**Asynchronous circuits** are used for handshakes between devices of different speeds, and for removing the bounce of a push button.
-
 ### Latch and flip-flop
 
 A **latch** listens the whole time its control is on, like an open window. A **flip-flop** listens only at the clock's edge, like a camera shutter. The simplest latch is two NOR gates, each feeding the other.
@@ -161,6 +125,16 @@ An ordinary table says "with this input, what happens?". An **excitation table**
 
 **Conversions:** JK becomes T by joining J = K = T. JK becomes D with J = D, K = D′. D becomes T with D = T ⊕ Q.
 
+### Set-up time, hold time and clock speed
+
+**Set-up time:** the input must be steady before the clock edge. **Hold time:** and a little after it.
+
+Smallest clock period = flip-flop delay + logic delay + set-up time.
+
+**Worked example.** 5 ns + 12 ns + 3 ns = 20 ns, so at most 50 MHz.
+
+**Metastability:** if the input changes too near the edge, the output may hang between 0 and 1 for a while.
+
 ### Designing a sequential circuit
 
 ```mermaid
@@ -183,97 +157,6 @@ flowchart TD
 **Mealy machine:** the output depends on the state and the input. **Moore machine:** the output depends on the state only.
 
 **Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q40.
-
-### Shift registers, worked
-
-A register moves its bits one place per tick.
-
-![4-bit shift register: four D flip-flops, each Q joined to the next D, with one shared clock](../../assets/diagrams/shift-register.svg)
-
-**Worked example.** A 4-bit register holds 1011. Shift right with 0 coming in: 0101, then 0010, then 0001, then 0000. After 4 ticks all four old bits have left.
-
-| Type | In | Out |
-|---|---|---|
-| SISO | One by one | One by one |
-| SIPO | One by one | All together |
-| PISO | All together | One by one |
-| PIPO | All together | All together |
-
-SIPO and PISO change serial data to parallel and back, as in USB devices.
-
-### Counters, worked
-
-**Worked example.** A 3-bit counter goes 000, 001, 010, 011, 100, 101, 110, 111 and back to 000.
-
-![3-bit ripple counter: three JK flip-flops with J = K = 1, each clocked by the Q before it, with its waveforms](../../assets/diagrams/ripple-counter.svg)
-
-*Each flip-flop changes when the Q before it falls from 1 to 0.*
-
-A **mod-n counter** has n states. Joining counters multiplies: mod-6 then mod-10 gives mod-60, as in a clock.
-
-**Worked example.** Ripple counter with 4 flip-flops of 10 ns each: worst delay 40 ns, so the highest clock rate is 1/40 ns = 25 MHz. A synchronous counter waits for only one flip-flop and some gates.
-
-**Ring counter (4 bits):** 1000, 0100, 0010, 0001. **Johnson counter (4 bits):** 0000, 1000, 1100, 1110, 1111, 0111, 0011, 0001: 8 states.
-
-**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q7; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q53.
-
-### Memory unit: address and data lines
-
-Memory is a long row of numbered boxes. With k **address lines** you can name 2ᵏ boxes. The number of **data lines** is the bits in each box.
-
-![Memory unit: k address lines, n data lines, read and write controls](../../assets/diagrams/memory-unit.svg)
-
-**Worked example.** A 1K × 8 memory: 1K = 2¹⁰, so 10 address lines and 8 data lines. It stores 8192 bits.
-
-**Worked example.** To build 4K × 8 from 1K × 4 chips: (4 ÷ 1) × (8 ÷ 4) = **8 chips**. A 2-to-4 decoder chooses the row of chips.
-
-**RAM** can be read and written. **ROM** is read only. **PROM** is written once, **EPROM** is erased by ultraviolet light, and **EEPROM / flash** is erased electrically (pen drives).
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q19, Q49; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q6.
-
-### Designing a down counter with JK flip-flops
-
-A 3-bit down counter goes 7, 6, 5, …, 0, 7. A bit flips when all lower bits are **0**.
-
-![3-bit synchronous up counter: one clock for all three JK flip-flops, and an AND gate for the last one](../../assets/diagrams/synchronous-counter.svg)
-
-*This is the up version. For a down counter, take Q₀′ and Q₁′ instead.*
-
-| Flip-flop | J = K = |
-|---|---|
-| Q0 (lowest) | 1 |
-| Q1 | Q0′ |
-| Q2 | Q1′·Q0′ |
-
-**Worked example.** From 100 (4): Q0 flips to 1; Q0 was 0, so Q1 flips to 1; both were 0, so Q2 flips to 0. The result is 011 (3). Correct.
-
-For an **up** counter, use Q0 and Q1·Q0 without the bars.
-
-**Two flip-flops where the first clocks the second** make a ripple counter. If both toggle on the falling edge, it counts 00, 01, 10, 11. If the second is clocked from Q′ of the first, it counts down.
-
-**When does an RS flip-flop stay the same?** When S = R = 0.
-
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q8; [July 2018](../../previous-papers/july-2018-paper-2.md) Q92, Q94.
-
-### Set-up time, hold time and clock speed
-
-**Set-up time:** the input must be steady before the clock edge. **Hold time:** and a little after it.
-
-Smallest clock period = flip-flop delay + logic delay + set-up time.
-
-**Worked example.** 5 ns + 12 ns + 3 ns = 20 ns, so at most 50 MHz.
-
-**Metastability:** if the input changes too near the edge, the output may hang between 0 and 1 for a while.
-
-### Joining counters
-
-Counters in a row multiply: mod-5 followed by mod-8 has **40** states. The output frequency is the input ÷ 40.
-
-**JK is called the universal flip-flop,** because it can be turned into SR, D and T.
-
-**Combinational:** present input only. **Sequential:** present input and stored state.
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q15; [June 2026](../../previous-papers/2026.md?id=june-2026) Q72.
 
 ### Sequence detector, worked
 
@@ -310,6 +193,73 @@ Rows a and d are the same, so remove d and write a in its place. State b now goe
 
 **State assignment** then gives each state a code of 0s and 1s. With s states you need at least ⌈log₂ s⌉ flip-flops. Going from 4 states to 3 saves no flip-flop, but going from 9 to 8 saves one (4 becomes 3).
 
+### Shift registers, worked
+
+A register moves its bits one place per tick.
+
+![4-bit shift register: four D flip-flops, each Q joined to the next D, with one shared clock](../../assets/diagrams/shift-register.svg)
+
+**Worked example.** A 4-bit register holds 1011. Shift right with 0 coming in: 0101, then 0010, then 0001, then 0000. After 4 ticks all four old bits have left.
+
+| Type | In | Out |
+|---|---|---|
+| SISO | One by one | One by one |
+| SIPO | One by one | All together |
+| PISO | All together | One by one |
+| PIPO | All together | All together |
+
+SIPO and PISO change serial data to parallel and back, as in USB devices.
+
+### Counters, worked
+
+**Worked example.** A 3-bit counter goes 000, 001, 010, 011, 100, 101, 110, 111 and back to 000.
+
+![3-bit ripple counter: three JK flip-flops with J = K = 1, each clocked by the Q before it, with its waveforms](../../assets/diagrams/ripple-counter.svg)
+
+*Each flip-flop changes when the Q before it falls from 1 to 0.*
+
+A **mod-n counter** has n states. Joining counters multiplies: mod-6 then mod-10 gives mod-60, as in a clock.
+
+**Worked example.** Ripple counter with 4 flip-flops of 10 ns each: worst delay 40 ns, so the highest clock rate is 1/40 ns = 25 MHz. A synchronous counter waits for only one flip-flop and some gates.
+
+**Ring counter (4 bits):** 1000, 0100, 0010, 0001. **Johnson counter (4 bits):** 0000, 1000, 1100, 1110, 1111, 0111, 0011, 0001: 8 states.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q7; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q53.
+
+### Designing a down counter with JK flip-flops
+
+A 3-bit down counter goes 7, 6, 5, …, 0, 7. A bit flips when all lower bits are **0**.
+
+![3-bit synchronous up counter: one clock for all three JK flip-flops, and an AND gate for the last one](../../assets/diagrams/synchronous-counter.svg)
+
+*This is the up version. For a down counter, take Q₀′ and Q₁′ instead.*
+
+| Flip-flop | J = K = |
+|---|---|
+| Q0 (lowest) | 1 |
+| Q1 | Q0′ |
+| Q2 | Q1′·Q0′ |
+
+**Worked example.** From 100 (4): Q0 flips to 1; Q0 was 0, so Q1 flips to 1; both were 0, so Q2 flips to 0. The result is 011 (3). Correct.
+
+For an **up** counter, use Q0 and Q1·Q0 without the bars.
+
+**Two flip-flops where the first clocks the second** make a ripple counter. If both toggle on the falling edge, it counts 00, 01, 10, 11. If the second is clocked from Q′ of the first, it counts down.
+
+**When does an RS flip-flop stay the same?** When S = R = 0.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q8; [July 2018](../../previous-papers/july-2018-paper-2.md) Q92, Q94.
+
+### Joining counters
+
+Counters in a row multiply: mod-5 followed by mod-8 has **40** states. The output frequency is the input ÷ 40.
+
+**JK is called the universal flip-flop,** because it can be turned into SR, D and T.
+
+**Combinational:** present input only. **Sequential:** present input and stored state.
+
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q15; [June 2026](../../previous-papers/2026.md?id=june-2026) Q72.
+
 ### Unused states, preset and clear
 
 A mod-10 counter has 4 flip-flops, so 16 patterns but only 10 used states. The other **6 are unused**. Noise can push the counter into one of them.
@@ -323,6 +273,56 @@ Most flip-flops also have two inputs that work **without waiting for the clock**
 - **Clear** makes Q = 0.
 
 They set a known start when the power comes on. A ripple mod-10 counter also uses clear: when the count reaches 1010 (ten), a gate clears all the flip-flops to 0000 at once.
+
+### Memory unit: address and data lines
+
+Memory is a long row of numbered boxes. With k **address lines** you can name 2ᵏ boxes. The number of **data lines** is the bits in each box.
+
+![Memory unit: k address lines, n data lines, read and write controls](../../assets/diagrams/memory-unit.svg)
+
+**Worked example.** A 1K × 8 memory: 1K = 2¹⁰, so 10 address lines and 8 data lines. It stores 8192 bits.
+
+**Worked example.** To build 4K × 8 from 1K × 4 chips: (4 ÷ 1) × (8 ÷ 4) = **8 chips**. A 2-to-4 decoder chooses the row of chips.
+
+**RAM** can be read and written. **ROM** is read only. **PROM** is written once, **EPROM** is erased by ultraviolet light, and **EEPROM / flash** is erased electrically (pen drives).
+
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q19, Q49; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q6.
+
+### Where sequential circuits are used
+
+**Counters** count pulses.
+
+- **Digital clock:** a watch crystal ticks 32,768 times a second. As 32,768 = 2¹⁵, a chain of 15 flip-flops turns it into one tick a second. Then mod-60 counters give the seconds and minutes.
+- **Event counter:** people through a gate, items on a factory belt.
+- **Frequency counter:** counts the pulses in a known time. 500 pulses in 0.1 second means 5,000 a second, or 5 kHz.
+- **In a CPU:** the program counter, which holds the address of the next instruction.
+
+**Registers** hold a group of bits.
+
+- **Store:** the numbers that the CPU is working on.
+- **Transfer:** copy data from one register to another over the bus.
+- **Change:** a shift register moves the bits. One place left multiplies an unsigned number by 2, if no 1 falls off the end.
+
+**Memory elements** keep bits for a while.
+
+- **RAM** and cache hold running programs. They lose the data when the power goes off.
+- **Latches** hold an address steady on a shared bus.
+
+**State machines** follow steps and make decisions.
+
+- **Control systems:** traffic lights, lifts, washing machines, vending machines.
+- **Communication:** a protocol waits, sends, waits for the reply, then sends again. Each of these is a state.
+- **In a CPU:** the control unit.
+
+**Timers** measure time, make a delay or start work at a fixed moment. A timer is a counter fed by a clock of known speed.
+
+- **Delay:** a microwave oven, or a screen that turns off when nobody touches it.
+- **Scheduling:** the timer interrupt tells the operating system when to give the CPU to the next process.
+- **Watchdog timer:** restarts a machine if its program hangs.
+
+**Worked example.** A 16-bit timer counts a 1 MHz clock, so each tick is 1 µs. It overflows after 2¹⁶ = 65,536 ticks, which is about **65.5 ms**.
+
+**Asynchronous circuits** are used for handshakes between devices of different speeds, and for removing the bounce of a push button.
 
 ## Exam notes
 

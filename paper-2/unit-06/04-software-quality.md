@@ -63,6 +63,16 @@ Level 3, Defined.
 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q83; [June 2025](../../previous-papers/2025.md?id=june-2025) Q10, Q25.
 
+### Static and dynamic metrics; reliability from failures
+
+**Static metrics** are measured without running: length, complexity, depth of inheritance. **Dynamic metrics** are measured while running: time taken, number of failures.
+
+**Worked example.** Times between failures: 4, 6, 5, 5 hours. MTBF = 5 hours, λ = 0.2. The chance of one hour without failure = e^(−0.2) ≈ **0.82**.
+
+**Security risk = chance × loss.** Common web risks: injection, broken login, wrong settings, scripts put in by others (XSS).
+
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q30, Q43; [June 2023](../../previous-papers/2023.md?id=june-2023) Q71, Q72.
+
 ### Quality control, assurance and cost of quality
 
 | | Assurance (QA) | Control (QC) |
@@ -110,6 +120,22 @@ Risk: key staff may leave (70%).
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q59.
 
+### Naming risks; when must it be repaired?
+
+| Risk | Example |
+|---|---|
+| Project | Staff leave, money runs out |
+| Technical | The design cannot be built |
+| Business | Nobody wants the product |
+| Known / predictable | Seen in past projects |
+| Unpredictable | Comes as a surprise |
+
+**Availability** = MTBF/(MTBF + MTTR). Example: Failure every 1000 minutes, wanted 99.9%: MTTR ≈ 1000 × 0.001/0.999 ≈ **1 minute**.
+
+**Quality control:** checks the **product** (reviews, tests). **Quality assurance:** checks and reports on the **process**.
+
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q85; [November 2021](../../previous-papers/2021.md?id=november-2021) Q15; [December 2024](../../previous-papers/2024.md?id=december-2024) Q8.
+
 ### Software reliability
 
 Hardware wears out, giving a **bathtub curve**: many early failures, few in the middle, many at the end. Software does not wear out, but each change can add new faults.
@@ -144,32 +170,6 @@ flowchart TD
 **Risks by kind:** business risks include building something nobody wants (market), something that does not fit the plan (**strategic**), losing support (management) or money (budget). Lack of people is a **staffing** (project) risk.
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q42; [July 2018](../../previous-papers/july-2018-paper-2.md) Q14, Q15; [November 2020](../../previous-papers/2020.md?id=november-2020) Q68; [November 2021](../../previous-papers/2021.md?id=november-2021) Q18; [December 2024](../../previous-papers/2024.md?id=december-2024) Q87.
-
-### Static and dynamic metrics; reliability from failures
-
-**Static metrics** are measured without running: length, complexity, depth of inheritance. **Dynamic metrics** are measured while running: time taken, number of failures.
-
-**Worked example.** Times between failures: 4, 6, 5, 5 hours. MTBF = 5 hours, λ = 0.2. The chance of one hour without failure = e^(−0.2) ≈ **0.82**.
-
-**Security risk = chance × loss.** Common web risks: injection, broken login, wrong settings, scripts put in by others (XSS).
-
-**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q30, Q43; [June 2023](../../previous-papers/2023.md?id=june-2023) Q71, Q72.
-
-### Naming risks; when must it be repaired?
-
-| Risk | Example |
-|---|---|
-| Project | Staff leave, money runs out |
-| Technical | The design cannot be built |
-| Business | Nobody wants the product |
-| Known / predictable | Seen in past projects |
-| Unpredictable | Comes as a surprise |
-
-**Availability** = MTBF/(MTBF + MTTR). Example: Failure every 1000 minutes, wanted 99.9%: MTTR ≈ 1000 × 0.001/0.999 ≈ **1 minute**.
-
-**Quality control:** checks the **product** (reviews, tests). **Quality assurance:** checks and reports on the **process**.
-
-**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q85; [November 2021](../../previous-papers/2021.md?id=november-2021) Q15; [December 2024](../../previous-papers/2024.md?id=december-2024) Q8.
 
 ## Exam notes
 

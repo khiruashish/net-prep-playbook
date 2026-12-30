@@ -79,6 +79,23 @@ flowchart LR
 
 **Steganography** hides that a message exists, for example in the last bits of a picture. **Cryptography** hides the meaning, not the message.
 
+### Caesar and columnar transposition, worked
+
+**Caesar, decrypt:** go back by the key. Example: KHOOR with key 3: H E L L O.
+
+**Columnar transposition:** write in rows, read by columns in the order of the key. Example: MEET ME NOW, key 3 1 2:
+
+```text
+key  3 1 2
+     M E E
+     T M E
+     N O W
+```
+
+Read column 1 (E M O), 2 (E E W), 3 (M T N): **EMOEEWMTN**. The letters are the same, only their order changed.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q48, Q50; [November 2020](../../previous-papers/2020.md?id=november-2020) Q89.
+
 ### Secret-key algorithms: DES and AES
 
 ```mermaid
@@ -102,6 +119,51 @@ An **AES round** has SubBytes, ShiftRows, MixColumns and AddRoundKey. The last r
 
 **Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q78.
 
+### Block ciphers at a glance
+
+| Cipher | Block | Key | Rounds |
+|---|---|---|---|
+| DES | 64 | 56 (written as 64) | 16 |
+| IDEA | 64 | 128 | 8.5 |
+| Blowfish | 64 | 32 to 448 | 16 |
+| RC5 | 32, 64, 128 | 0 to 2040 | 0 to 255 |
+| AES | 128 | 128, 192, 256 | 10, 12, 14 |
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q45.
+
+### Inside one DES round; key lengths; cipher kinds
+
+**The DES function:** widen 32 bits to 48 (expansion) → XOR with the round key → S-boxes (48 to 32) → straight permutation.
+
+| Method | Key in bits |
+|---|---|
+| DES | 56 |
+| Triple DES | 112 or 168 |
+| AES | 128, 192, 256 |
+| IDEA | 128 |
+| Blowfish | 32 to 448 |
+| RSA | 1024 and more (2048 today) |
+
+**Monoalphabetic:** a letter always becomes the same letter. **Polyalphabetic:** it changes with the position. **Stream cipher:** bit by bit. **CFB mode** turns a block cipher into a self-synchronising stream cipher.
+
+**Secret keys for everyone:** n people need n(n − 1)/2. Example: 8 people: 28.
+
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q61, Q90; [December 2019](../../previous-papers/2019.md?id=december-2019) Q90; [September 2022](../../previous-papers/2022.md?id=september-2022) Q45, Q82; [December 2023](../../previous-papers/2023.md?id=december-2023) Q74.
+
+### The five modes of a block cipher
+
+| Mode | Idea | Note |
+|---|---|---|
+| ECB (codebook) | Each block alone | Equal blocks look equal: unsafe |
+| CBC | Mixes each block with the coded block before it | Needs a starting value |
+| CFB | Works like a stream, feeds back the **coded text** | Repairs itself after an error |
+| OFB | Works like a stream, feeds back the **key stream** | A wrong bit harms only one bit |
+| CTR | Codes a counter for every block | Blocks can be done in parallel |
+
+**Attacks on the way:** **sniffing** (reading along), **spoofing** (false sender address), **man-in-the-middle** (sitting between two people and changing messages), **replay** (sending an old message again).
+
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q89; [September 2022](../../previous-papers/2022.md?id=september-2022) Q45.
+
 ### Public-key algorithms: RSA and Diffie-Hellman
 
 **RSA steps:** choose primes p, q; n = pq; φ = (p − 1)(q − 1); choose e with no common factor with φ; find d with ed = 1 mod φ. Encrypt c = mᵉ mod n. Decrypt m = cᵈ mod n.
@@ -118,6 +180,16 @@ flowchart TD
 
 **Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q32; [September 2022](../../previous-papers/2022.md?id=september-2022) Q18; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q84.
 
+### Speed of the two kinds of keys; IP spoofing
+
+**Public-key** methods are much **slower**, because they calculate with very large numbers. So real systems use them only to agree on a key, then switch to AES.
+
+**IP spoofing:** sending packets with a false source address. **Defence:** routers drop packets whose source cannot come from that side (**ingress filtering**).
+
+**Signing:** signature = Mᵈ mod n with **my** private key; anyone checks with e. Example: p = 3, q = 11, e = 3, d = 7. Sign 2: 2⁷ mod 33 = 29. Check: 29³ mod 33 = 2.
+
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q90; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q113.
+
 ### Hash functions and digital signatures
 
 A good hash: any size in, fixed size out; one way; no two messages found with the same hash. SHA-1 gives 160 bits, SHA-256 gives 256.
@@ -131,6 +203,14 @@ flowchart LR
 We sign the hash, not the whole message, because it is short. A **MAC** uses a shared secret key: it proves the message is unchanged, but not to a third person.
 
 **Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q54; [December 2023](../../previous-papers/2023.md?id=december-2023) Q20.
+
+### Challenge and response
+
+To prove that you know a secret without sending it: the **verifier** sends a fresh random number (a **nonce**). You, the **claimant**, encrypt or hash it with the secret and send the answer back. A listener cannot use it again, because the next number will differ.
+
+**RSA relation to remember:** e × d ≡ 1 mod φ(n), C = Mᵉ mod n, M = Cᵈ mod n.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q29; [July 2018](../../previous-papers/july-2018-paper-2.md) Q47.
 
 ### VPN, IPsec and TLS
 
@@ -166,86 +246,6 @@ A small list of rules:
 Rules are read from the top, and the first match wins. A **DMZ** is a middle zone for public servers. A firewall cannot stop an attack that starts inside.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q66; [November 2020](../../previous-papers/2020.md?id=november-2020) Q60; [December 2024](../../previous-papers/2024.md?id=december-2024) Q52.
-
-### Block ciphers at a glance
-
-| Cipher | Block | Key | Rounds |
-|---|---|---|---|
-| DES | 64 | 56 (written as 64) | 16 |
-| IDEA | 64 | 128 | 8.5 |
-| Blowfish | 64 | 32 to 448 | 16 |
-| RC5 | 32, 64, 128 | 0 to 2040 | 0 to 255 |
-| AES | 128 | 128, 192, 256 | 10, 12, 14 |
-
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q45.
-
-### Caesar and columnar transposition, worked
-
-**Caesar, decrypt:** go back by the key. Example: KHOOR with key 3: H E L L O.
-
-**Columnar transposition:** write in rows, read by columns in the order of the key. Example: MEET ME NOW, key 3 1 2:
-
-```text
-key  3 1 2
-     M E E
-     T M E
-     N O W
-```
-
-Read column 1 (E M O), 2 (E E W), 3 (M T N): **EMOEEWMTN**. The letters are the same, only their order changed.
-
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q48, Q50; [November 2020](../../previous-papers/2020.md?id=november-2020) Q89.
-
-### Challenge and response
-
-To prove that you know a secret without sending it: the **verifier** sends a fresh random number (a **nonce**). You, the **claimant**, encrypt or hash it with the secret and send the answer back. A listener cannot use it again, because the next number will differ.
-
-**RSA relation to remember:** e × d ≡ 1 mod φ(n), C = Mᵉ mod n, M = Cᵈ mod n.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q29; [July 2018](../../previous-papers/july-2018-paper-2.md) Q47.
-
-### Speed of the two kinds of keys; IP spoofing
-
-**Public-key** methods are much **slower**, because they calculate with very large numbers. So real systems use them only to agree on a key, then switch to AES.
-
-**IP spoofing:** sending packets with a false source address. **Defence:** routers drop packets whose source cannot come from that side (**ingress filtering**).
-
-**Signing:** signature = Mᵈ mod n with **my** private key; anyone checks with e. Example: p = 3, q = 11, e = 3, d = 7. Sign 2: 2⁷ mod 33 = 29. Check: 29³ mod 33 = 2.
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q90; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q113.
-
-### Inside one DES round; key lengths; cipher kinds
-
-**The DES function:** widen 32 bits to 48 (expansion) → XOR with the round key → S-boxes (48 to 32) → straight permutation.
-
-| Method | Key in bits |
-|---|---|
-| DES | 56 |
-| Triple DES | 112 or 168 |
-| AES | 128, 192, 256 |
-| IDEA | 128 |
-| Blowfish | 32 to 448 |
-| RSA | 1024 and more (2048 today) |
-
-**Monoalphabetic:** a letter always becomes the same letter. **Polyalphabetic:** it changes with the position. **Stream cipher:** bit by bit. **CFB mode** turns a block cipher into a self-synchronising stream cipher.
-
-**Secret keys for everyone:** n people need n(n − 1)/2. Example: 8 people: 28.
-
-**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q61, Q90; [December 2019](../../previous-papers/2019.md?id=december-2019) Q90; [September 2022](../../previous-papers/2022.md?id=september-2022) Q45, Q82; [December 2023](../../previous-papers/2023.md?id=december-2023) Q74.
-
-### The five modes of a block cipher
-
-| Mode | Idea | Note |
-|---|---|---|
-| ECB (codebook) | Each block alone | Equal blocks look equal: unsafe |
-| CBC | Mixes each block with the coded block before it | Needs a starting value |
-| CFB | Works like a stream, feeds back the **coded text** | Repairs itself after an error |
-| OFB | Works like a stream, feeds back the **key stream** | A wrong bit harms only one bit |
-| CTR | Codes a counter for every block | Blocks can be done in parallel |
-
-**Attacks on the way:** **sniffing** (reading along), **spoofing** (false sender address), **man-in-the-middle** (sitting between two people and changing messages), **replay** (sending an old message again).
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q89; [September 2022](../../previous-papers/2022.md?id=september-2022) Q45.
 
 ## Exam notes
 
