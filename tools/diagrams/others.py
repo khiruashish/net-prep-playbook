@@ -515,3 +515,58 @@ P,u=trap(d,70,20,80,130,'MUX',4);d.path('M280 41V129L360 150V20Z',fill=BLUE);d.t
 for i in range(4):y=P[i][1];d.line((40,y),(70,y));d.line((360,y),(392,y),arrow=1);d.text(32,y+5,'ABCD'[i],'end',b=1);d.text(398,y+5,'ABCD'[i],'start',b=1)
 d.line((150,85),(280,85),w=4,c=ROSE);d.text(215,74,'one shared line',size=13,c=ROSE,b=1);d.text(215,106,'A B C D A B …',size=13)
 d.line((110,180),(110,146),arrow=1);d.line((320,180),(320,144),arrow=1);d.line((110,180),(320,180));d.text(215,200,'same selection lines, in step',size=13)
+# ---- memory
+d=D('memory-types-tree',430,470,'Types of memory as a tree: volatile RAM and registers in blue, non-volatile ROM and secondary memory in pink')
+T_=[(0,'Memory',0),(1,'Primary: the CPU reaches it directly',0),(2,'Registers and cache',1),(2,'RAM: SRAM and DRAM',1),(2,'ROM: PROM, EPROM, EEPROM',2),(1,'Secondary: keeps files',0),(2,'Magnetic: hard disk, tape, floppy, Zip',2),(2,'Optical: CD, DVD, Blu-ray, HVD',2),(2,'Flash: SSD, pen drive, memory card',2)]
+yp={}
+for i,(l,t,k) in enumerate(T_):
+    x=10+36*l;y=10+44*i;w=410-36*l;d.box(x,y,w,34,'',fill=['#fff',BLUE,PK][k]);d.text(x+12,y+22,t,'start',b=1,size=14)
+    if l:d.line((x-18,yp[l-1]),(x-18,y+17),(x,y+17),w=1.6)
+    yp[l]=y+34
+d.box(14,424,22,18,'',fill=BLUE);d.text(44,438,'volatile: lost without power','start',size=13);d.box(224,424,22,18,'',fill=PK);d.text(254,438,'non-volatile: kept','start',size=13)
+d=D('memory-pyramid',430,345,'Memory hierarchy as a pyramid: registers, cache, main memory, SSD, hard disk, and optical disc and tape')
+L_=[('Registers','bytes, under 1 ns'),('Cache: L1, L2, L3','KB to MB, 1 to 20 ns'),('Main memory (RAM)','GB, about 100 ns'),('SSD','GB to TB, about 100 µs'),('Hard disk','TB, about 10 ms'),('Optical disc and tape','archive, seconds or more')]
+xl=lambda y:215-(26+(y-10)*.62);xr=lambda y:430-xl(y)
+for i,(t,s) in enumerate(L_):
+    a=10+50*i;b=a+50;d.path(f'M{xl(a):g} {a}L{xr(a):g} {a}L{xr(b):g} {b}L{xl(b):g} {b}Z',fill=[PK,'#fbe3ec','#fff1c9','#e1f1e8',BLUE,'#e3e6f0'][i])
+    if i==0:d.text(215,a+32,'Regs',b=1,size=13)
+    elif i==1:d.text(215,a+22,'Cache',b=1,size=14);d.text(215,a+39,'L1, L2, L3',size=12)
+    else:d.text(215,a+22,t,b=1,size=14);d.text(215,a+40,s,size=12)
+d.line((22,200),(22,20),arrow=1);d.text(30,24,'faster,','start',size=13);d.text(30,40,'costs more','start',size=13);d.line((408,20),(408,200),arrow=1);d.text(400,24,'larger,','end',size=13);d.text(400,40,'slower','end',size=13)
+d.text(215,332,'Speeds are typical values, to compare the levels',size=13)
+d=D('cache-levels',430,335,'Cache levels in a two-core processor: each core has registers, L1 for instructions and data, and L2; L3 is shared; main memory is outside')
+d.raw(f'<rect x="6" y="8" width="418" height="248" fill="#fff" stroke="{INK}" stroke-width="1.6" stroke-dasharray="6 5"/>');d.text(14,26,'Processor chip','start',b=1,size=13)
+for k in(0,1):
+    x=18+202*k;d.box(x,36,190,156,'',fill='#f6f7fb');d.text(x+95,54,f'Core {k+1}: ALU and control',b=1,size=13);d.box(x+10,62,170,28,'Registers',fill=PK,size=13);d.box(x+10,98,82,38,'L1 I',sub='instructions',size=13);d.box(x+98,98,82,38,'L1 D',sub='data',size=13);d.box(x+10,144,170,38,'L2',sub='its own',fill='#fff1c9',size=13);d.line((x+95,192),(x+95,208))
+d.box(18,208,392,38,'L3: shared by all cores',fill='#e1f1e8',size=14);d.line((214,246),(214,280),arrow=1);d.box(94,282,240,42,'Main memory (DRAM)',fill=BLUE,size=14)
+d=D('sram-and-dram-cell',430,235,'An SRAM cell stores a bit in two inverters that hold each other; a DRAM cell stores it as charge on a capacitor')
+d.text(105,20,'SRAM: 6 transistors',b=1,size=14)
+d.path('M80 62L118 80L80 98Z',fill=TINT);d.circ(123,80,4.5);d.path('M130 122L92 140L130 158Z',fill=TINT);d.circ(87,140,4.5)
+d.line((127.5,80),(160,80),(160,140),(130,140));d.line((82.5,140),(50,140),(50,80),(80,80));d.dot(50,110);d.dot(160,110);d.line((20,110),(50,110));d.line((160,110),(190,110));d.text(20,102,'Q','start',b=1,size=13);d.text(190,102,'Q′','end',b=1,size=13)
+d.text(105,190,'the loop holds the bit',size=13,c=ROSE);d.text(105,208,'no refresh',size=13,c=ROSE)
+d.text(325,20,'DRAM: 1 transistor',b=1,size=14);d.line((240,56),(410,56));d.text(410,48,'word line','end',size=13);d.line((325,56),(325,84));d.line((303,84),(347,84),w=3);d.line((303,93),(347,93),w=3);d.line((258,40),(258,170));d.text(252,186,'bit line','middle',size=13);d.line((258,112),(308,112),(308,93));d.line((342,93),(342,112),(370,112),(370,124));d.dot(258,112);d.line((350,124),(390,124),w=3);d.line((350,134),(390,134),w=3);d.line((370,134),(370,152));d.line((358,152),(382,152));d.line((363,158),(377,158));d.text(396,134,'C','start',b=1)
+d.text(340,190,'the charge leaks',size=13,c=ROSE);d.text(340,208,'refresh every few ms',size=13,c=ROSE)
+d=D('hard-disk-parts',430,300,'Hard disk: top view with a track and a sector, and side view with three platters, six heads and a cylinder')
+cx,cy=112,135
+for r in(92,72,52,32):d.circ(cx,cy,r,fill='#fff' if r!=92 else '#f6f7fb',w=1.4)
+d.raw(f'<circle cx="{cx}" cy="{cy}" r="72" fill="none" stroke="{ROSE}" stroke-width="4"/>')
+a0,a1=math.radians(-60),math.radians(-20);pt_=lambda r,a:f'{cx+r*math.cos(a):.1f} {cy+r*math.sin(a):.1f}'
+d.path(f'M{pt_(92,a0)}A92 92 0 0 1 {pt_(92,a1)}L{pt_(32,a1)}A32 32 0 0 0 {pt_(32,a0)}Z',fill=BLUE,w=1.4);d.path(f'M{pt_(80,a0)}A80 80 0 0 1 {pt_(80,a1)}L{pt_(64,a1)}A64 64 0 0 0 {pt_(64,a0)}Z',fill=PK,w=1.6);d.circ(cx,cy,9,fill=INK)
+d.text(cx,20,'Top view',b=1);d.text(30,252,'pink ring = track','start',size=13,c=ROSE);d.text(30,270,'pink block = sector','start',size=13,c=ROSE)
+X0=250;d.text(330,20,'Side view',b=1);d.line((318,44),(318,218),w=9,c='#8a91ad')
+for i in range(3):
+    y=74+52*i;d.box(X0,y,136,9,'',fill=BLUE)
+    for s_,yy in((0,y-9),(1,y+18)):d.line((412,yy),(366,yy),w=3);d.path(f'M366 {yy}l-7 {5 if s_==0 else -5}',w=3)
+d.line((412,60),(412,200),w=6);d.line((359,44),(359,218),c=ROSE,dash='5 4');d.text(359,236,'cylinder',size=13,c=ROSE);d.text(286,236,'spindle',size=13);d.text(404,52,'arm','end',size=13);d.text(330,264,'3 platters, 6 surfaces, 6 heads',b=1,size=13)
+d=D('optical-disc-reading',430,215,'Reading an optical disc: a laser shines on pits and lands; a change between them is read as 1, no change as 0')
+p=[(20,140)];b_='0010001001000';lv=0;x=20;st=30
+for i,c in enumerate(b_):
+    if c=='1':p+=[(x+15,140-24*lv)];lv^=1;p+=[(x+15,140-24*lv)]
+    d.text(x+15,184,c,b=c=='1',c=ROSE if c=='1' else INK);x+=st
+p+=[(x,140-24*lv)];d.path('M'+'L'.join(f'{a} {b}' for a,b in p)+f'L{x} 158L20 158Z',fill=BLUE)
+d.text(46,133,'land' if 0 else 'land',size=13);d.text(155,108,'pit',size=13);d.box(196,14,70,30,'Laser',fill=PK,size=14);d.line((225,44),(207,112),c=ROSE,arrow=1);d.line((213,112),(300,48),c=ROSE,arrow=1);d.box(300,28,84,30,'Sensor',size=14);d.text(215,208,'A change between pit and land = 1. No change = 0.',size=13,b=1)
+d=D('hdd-and-ssd',430,225,'Hard disk has moving parts: spinning platter and arm. SSD has a controller and flash chips with no moving parts')
+d.text(100,20,'Hard disk (HDD)',b=1);d.box(14,32,172,140,'',fill='#f6f7fb');d.circ(86,100,54,fill=BLUE);d.circ(86,100,8,fill=INK);d.line((168,156),(112,86),w=7,c='#8a91ad');d.circ(168,156,7,fill=INK);d.text(100,194,'moving parts',size=13,c=ROSE);d.text(100,212,'milliseconds',size=13)
+d.text(318,20,'Solid state drive (SSD)',b=1);d.box(224,32,192,140,'',fill='#f6f7fb');d.box(230,48,74,108,'Controller',size=13);
+for i in range(4):d.box(310+50*(i%2),48+58*(i//2),44,50,'Flash',fill=PK,size=12)
+d.text(320,194,'no moving parts',size=13,c=ROSE);d.text(320,212,'about 100 microseconds',size=13)

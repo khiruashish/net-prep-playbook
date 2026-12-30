@@ -2,7 +2,7 @@
 
 [All question pages](README.md)
 
-109 original practice questions, topic by topic in syllabus order. They are not previous-year questions. Then take the [25-question unit test](../paper-2/02-computer-system-architecture.md?id=unit-test).
+117 original practice questions, topic by topic in syllabus order. They are not previous-year questions. Then take the [25-question unit test](../paper-2/02-computer-system-architecture.md?id=unit-test).
 
 ## 1. Logic gates and Boolean algebra
 
@@ -1606,7 +1606,7 @@ In **polling**, software asks the devices one after another.
 
 ## 11. Memory hierarchy
 
-[Read this topic](../paper-2/unit-02/11-memory-hierarchy.md) before you try questions 97 to 105.
+[Read this topic](../paper-2/unit-02/11-memory-hierarchy.md) before you try questions 97 to 113.
 
 **Q97.** *Average time.* A cache answers in 4 ns with a hit rate of 95%. A miss costs 60 ns more. What is the average time?
 
@@ -1769,11 +1769,131 @@ Both are true. The reason for A is locality: programs use the same and neighbour
 
 </details>
 
+**Q106.** *Volatile.* Which memory is primary **and** non-volatile?
+
+- (A) DRAM
+- (B) Cache
+- (C) Hard disk
+- (D) ROM
+
+<details><summary>Show answer</summary>
+
+**(D)** ROM
+
+The CPU reaches ROM directly, and it keeps its data without power. A hard disk is secondary.
+
+</details>
+
+**Q107.** *Erasing.* Which chip is erased with ultraviolet light?
+
+- (A) PROM
+- (B) EPROM
+- (C) EEPROM
+- (D) Flash
+
+<details><summary>Show answer</summary>
+
+**(B)** EPROM
+
+PROM cannot be erased. EEPROM and flash are erased with electricity.
+
+</details>
+
+**Q108.** *Cache levels.* In a usual multicore processor, which cache is shared by all the cores?
+
+- (A) L1 I
+- (B) L1 D
+- (C) L3
+- (D) None of them
+
+<details><summary>Show answer</summary>
+
+**(C)** L3
+
+Each core has its own L1, and usually its own L2.
+
+</details>
+
+**Q109.** *Capacity.* A hard disk has 2 platters with both sides used, 500 tracks on each surface, 100 sectors in a track and 512 bytes in a sector. What is its capacity?
+
+- (A) 102,400,000 bytes
+- (B) 51,200,000 bytes
+- (C) 25,600,000 bytes
+- (D) 204,800,000 bytes
+
+<details><summary>Show answer</summary>
+
+**(A)** 102,400,000 bytes
+
+4 surfaces × 500 × 100 × 512 = 102,400,000. Using 2 instead of 4 gives the common wrong answer.
+
+</details>
+
+**Q110.** *Cylinder.* What is a cylinder in a hard disk?
+
+- (A) One ring on one surface
+- (B) The same track on all surfaces
+- (C) A group of sectors in one track
+- (D) The motor that turns the platters
+
+<details><summary>Show answer</summary>
+
+**(B)** The same track on all surfaces
+
+All its tracks can be read without moving the arm.
+
+</details>
+
+**Q111.** *Optical.* Which disc can be written only once by the user?
+
+- (A) CD-ROM
+- (B) CD-RW
+- (C) DVD-RW
+- (D) CD-R
+
+<details><summary>Show answer</summary>
+
+**(D)** CD-R
+
+R means recordable once, RW means rewritable, and ROM is written in the factory.
+
+</details>
+
+**Q112.** *Blu-ray.* Why does a Blu-ray disc hold more than a DVD of the same size?
+
+- (A) Its laser has a shorter wavelength
+- (B) It spins without a motor
+- (C) It uses magnets
+- (D) It has no pits
+
+<details><summary>Show answer</summary>
+
+**(A)** Its laser has a shorter wavelength
+
+405 nm against 650 nm: smaller pits, closer together.
+
+</details>
+
+**Q113.** *Access.* Which storage has sequential access?
+
+- (A) Hard disk
+- (B) RAM
+- (C) Magnetic tape
+- (D) ROM
+
+<details><summary>Show answer</summary>
+
+**(C)** Magnetic tape
+
+To reach an item, the tape must pass all the items before it.
+
+</details>
+
 ## 12. Multiprocessors
 
-[Read this topic](../paper-2/unit-02/12-multiprocessors.md) before you try questions 106 to 109.
+[Read this topic](../paper-2/unit-02/12-multiprocessors.md) before you try questions 114 to 117.
 
-**Q106.** *Connections.* Match each network with its property.
+**Q114.** *Connections.* Match each network with its property.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -1797,7 +1917,7 @@ The Omega network is a multistage network.
 
 </details>
 
-**Q107.** *Amdahl.* 90% of a program can run in parallel. What is the speed-up with 9 processors?
+**Q115.** *Amdahl.* 90% of a program can run in parallel. What is the speed-up with 9 processors?
 
 - (A) 10
 - (B) 8.1
@@ -1812,7 +1932,7 @@ The Omega network is a multistage network.
 
 </details>
 
-**Q108.** *Memory of multiprocessors.* Which are true?
+**Q116.** *Memory of multiprocessors.* Which are true?
 
 - **A.** In UMA, all memory is equally far from every processor
 - **B.** In NUMA, the own memory is quicker
@@ -1834,7 +1954,7 @@ Loosely coupled processors have their own memory and send messages.
 
 </details>
 
-**Q109.** *Test and set.* Why must "test and set" be one step that cannot be divided?
+**Q117.** *Test and set.* Why must "test and set" be one step that cannot be divided?
 
 - (A) So that the clock can be slower
 - (B) So that the program becomes shorter
