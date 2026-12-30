@@ -72,6 +72,14 @@ The arrow from B2 to itself is the loop.
 
 ### Local optimisation, worked
 
+```mermaid
+flowchart LR
+  R["Local optimisations"] --> N0["Constant folding: 2 × 3 → 6"]
+  R --> N1["Common subexpression: compute once"]
+  R --> N2["Dead code: remove"]
+  R --> N3["Strength reduction: x × 2 → x + x"]
+```
+
 | Before | After | Name |
 |---|---|---|
 | x = 2 \* 3 | x = 6 | Constant folding |

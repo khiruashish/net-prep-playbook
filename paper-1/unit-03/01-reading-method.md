@@ -38,6 +38,15 @@ flowchart LR
 
 ### Types of questions
 
+```mermaid
+flowchart LR
+  R["Questions on a passage"] --> N0["Main idea"]
+  R --> N1["Stated fact"]
+  R --> N2["Inference"]
+  R --> N3["Meaning of a word"]
+  R --> N4["Tone"]
+```
+
 | Type | Asks | How |
 |---|---|---|
 | Main idea | What is it all about? | True for **all** paragraphs, not for one |

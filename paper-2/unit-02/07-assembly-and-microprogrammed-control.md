@@ -60,6 +60,15 @@ The counter starts at −10 and goes up, because the machine has "add 1 and skip
 
 **Pass 1** reads the program and notes the address of each label in a **symbol table**. It counts places with a **location counter**. **Pass 2** reads it again and writes the machine code, using the table.
 
+```mermaid
+flowchart TD
+  S["Assembly program"] --> P1["Pass 1: give every label an address"]
+  P1 --> T["Symbol table"]
+  S --> P2["Pass 2: translate each line"]
+  T --> P2
+  P2 --> O["Machine code"]
+```
+
 **Worked example.** A jump to label END on line 2 is unknown at first. After pass 1 the table says END = 105, so pass 2 can fill it in.
 
 **Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q84.
@@ -67,6 +76,12 @@ The counter starts at −10 and goes up, because the machine has "add 1 and skip
 ### Subroutines
 
 A **subroutine** is a block of code used from many places, such as "print a character". Calling it must save the **return address**. Simple machines store it at the start of the subroutine; modern ones push it on a **stack**, which also allows a subroutine to call itself.
+
+```mermaid
+flowchart TD
+  M["Main program"] -->|"call: save return address"| S["Subroutine"]
+  S -->|"return"| N["Next line of main"]
+```
 
 **Passing data (parameters):** in registers (fast), in memory places after the call, or on the stack.
 
@@ -87,6 +102,15 @@ CIF,  SKI        / skip the next line if input is ready
 This waiting loop is **programmed I/O**. The better way is an interrupt.
 
 ### Control memory and address sequencing
+
+```mermaid
+flowchart TD
+  N0["Opcode"] --> N1
+  N1["Mapping: start address"] --> N2
+  N2["Control memory gives a microinstruction"] --> N3
+  N3["Sequencer finds the next address"] --> N4
+  N4["Control signals"]
+```
 
 The **control memory** holds microinstructions. The **control address register** holds the address of the next one. That address comes from one of four places:
 

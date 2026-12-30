@@ -12,6 +12,14 @@
 
 In ordinary sets, you are in or out. Life is softer: is 5′9″ tall? **Fuzzy sets** give a **membership** between 0 and 1. A person may be "tall" to the degree 0.7.
 
+```mermaid
+flowchart LR
+  X["Crisp input"] --> F["Fuzzify"]
+  F --> R["Rules"]
+  R --> D["Defuzzify"]
+  D --> Y["Crisp output"]
+```
+
 **It is not probability.** A 0.7 membership says how well the word fits, not how likely it is.
 
 **Operations** (Zadeh):

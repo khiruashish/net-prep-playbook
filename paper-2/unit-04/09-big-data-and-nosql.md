@@ -76,6 +76,15 @@ Files are written once and read many times. Each DataNode sends a **heartbeat**;
 
 Find the highest temperature for each city from (Delhi, 30), (Pune, 28), (Delhi, 35), (Pune, 31).
 
+```mermaid
+flowchart TD
+  N0["Split the text"] --> N1
+  N1["Map: (word, 1)"] --> N2
+  N2["Shuffle: bring the same words together"] --> N3
+  N3["Reduce: add them"] --> N4
+  N4["Result"]
+```
+
 1. **Map:** send out (city, temperature).
 2. **Shuffle and sort:** Delhi [30, 35], Pune [28, 31].
 3. **Reduce:** Delhi 35, Pune 31.
@@ -85,6 +94,14 @@ A **combiner** is a small reduce on each machine, to send less. It is safe for m
 **Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q74.
 
 ### NoSQL types with examples
+
+```mermaid
+flowchart LR
+  R["NoSQL"] --> N0["Key-value: Redis"]
+  R --> N1["Document: MongoDB"]
+  R --> N2["Column family: Cassandra"]
+  R --> N3["Graph: Neo4j"]
+```
 
 | Type | Looks like | Good for | Product |
 |---|---|---|---|
@@ -110,6 +127,14 @@ MongoDB: db.students.find({marks: {$gt: 80}}). Cassandra uses CQL, which looks l
 ### CAP theorem with an example
 
 Two machines hold copies of your balance, and the link between them breaks. A withdrawal arrives at one.
+
+```mermaid
+flowchart TD
+  C["Consistency"] --- A["Availability"]
+  A --- P["Partition tolerance"]
+  P --- C
+  N["When the network breaks, keep P and choose C or A"]
+```
 
 - **Choose consistency (CP):** refuse until the link returns. Example: HBase.
 - **Choose availability (AP):** accept now and agree later. Example: Cassandra.

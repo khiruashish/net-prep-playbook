@@ -19,6 +19,15 @@ flowchart LR
 
 ### Commissions and policies
 
+```mermaid
+flowchart TD
+  N0["1948–49: Radhakrishnan"] --> N1
+  N1["1952–53: Mudaliar"] --> N2
+  N2["1964–66: Kothari"] --> N3
+  N3["1986: National Policy"] --> N4
+  N4["2020: NEP"]
+```
+
 | Year | Name | Chair | Main point |
 |---|---|---|---|
 | **1948–49** | University Education Commission | **S. Radhakrishnan** | UGC; rural universities; general education |

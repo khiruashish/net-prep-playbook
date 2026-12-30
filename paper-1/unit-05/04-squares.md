@@ -20,6 +20,14 @@ It works because (B ± d)² = B(B ± 2d) + d², and B ± 2d is n moved by d once
 
 ### Which method to use
 
+```mermaid
+flowchart TD
+  N{"Number ends in 5?"} -->|Yes| F["Ending-in-5 rule"]
+  N -->|No| B{"Near 50 or 100?"}
+  B -->|Yes| G["Use that base"]
+  B -->|No| H["Use the nearest ten"]
+```
+
 | Number | Method | Example |
 |---|---|---|
 | 11 to 19 | Base 10: (n + d) × 10 + d² | 13² = 16 × 10 + 9 = **169** |

@@ -51,6 +51,13 @@ Boundary value analysis.
 
 ### Error, fault, bug and failure
 
+```mermaid
+flowchart TD
+  N0["Error: a person's mistake"] --> N1
+  N1["Fault or bug: wrong code"] --> N2
+  N2["Failure: wrong result seen by the user"]
+```
+
 A tired programmer types &lt; instead of &lt;= (**error**, a human mistake). The code now holds a wrong line (**fault**, also called **bug** or **defect**). A user aged exactly 60 is refused (**failure**, seen from outside). A fault may stay hidden for years until the right input arrives.
 
 ### Levels of testing
@@ -132,6 +139,15 @@ A form accepts marks from 0 to 100.
 **Mutation testing:** put small faults in on purpose. If the tests do not notice, the tests are weak.
 
 ### Debugging
+
+```mermaid
+flowchart TD
+  N0["See the symptom"] --> N1
+  N1["Find the cause"] --> N2
+  N2["Fix it"] --> N3
+  N3["Test again"] --> N4
+  N4["Look for the same mistake elsewhere"]
+```
 
 Testing shows that something is wrong. Debugging finds why. **Brute force:** print everything. **Backtracking:** go backwards from the failure. **Cause elimination:** guess causes and rule them out one by one; **binary search** through versions finds the change that broke it.
 

@@ -55,6 +55,17 @@ Common coupling.
 
 ### Cohesion types with examples
 
+```mermaid
+flowchart TD
+  N0["Functional: best"] --> N1
+  N1["Sequential"] --> N2
+  N2["Communicational"] --> N3
+  N3["Procedural"] --> N4
+  N4["Temporal"] --> N5
+  N5["Logical"] --> N6
+  N6["Coincidental: worst"]
+```
+
 | Type, best first | Example |
 |---|---|
 | Functional | Calculate the tax |
@@ -69,6 +80,16 @@ Common coupling.
 
 ### Coupling types with examples
 
+```mermaid
+flowchart TD
+  N0["Data: best"] --> N1
+  N1["Stamp"] --> N2
+  N2["Control"] --> N3
+  N3["External"] --> N4
+  N4["Common"] --> N5
+  N5["Content: worst"]
+```
+
 | Type, best first | Example |
 |---|---|
 | Data | Passes only the needed values |
@@ -81,6 +102,15 @@ Common coupling.
 **Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q69.
 
 ### Architectural styles
+
+```mermaid
+flowchart LR
+  R["Styles"] --> N0["Layers"]
+  R --> N1["Pipe and filter"]
+  R --> N2["Client-server"]
+  R --> N3["Repository: shared data"]
+  R --> N4["MVC: model, view, controller"]
+```
 
 | Style | Example |
 |---|---|

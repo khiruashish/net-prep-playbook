@@ -60,11 +60,29 @@ Drill-down.
 
 A **cube** has dimensions such as product, city and time. A **concept hierarchy** orders the levels: day → month → quarter → year, or shop → city → state → country. Roll-up climbs it and drill-down goes down.
 
+```mermaid
+flowchart LR
+  R["Moves in a data cube"] --> N0["Roll-up: day to month"]
+  R --> N1["Drill-down: month to day"]
+  R --> N2["Slice: fix one side"]
+  R --> N3["Dice: pick a small cube"]
+  R --> N4["Pivot: turn it"]
+```
+
 **Worked example.** With n dimensions there are 2ⁿ possible group-bys (**cuboids**). With 3 dimensions: 8, from "all together" to "each product, city and day".
 
 **Measures:** **distributive** (sum, count: totals can be added), **algebraic** (average: from sum and count), **holistic** (median: needs all the data).
 
 ### Steps of data mining (KDD)
+
+```mermaid
+flowchart TD
+  N0["Select data"] --> N1
+  N1["Clean it"] --> N2
+  N2["Transform it"] --> N3
+  N3["Mine: find patterns"] --> N4
+  N4["Judge and show the knowledge"]
+```
 
 Clean → integrate → select → transform → **mine** → evaluate → present. Cleaning takes the most time: missing values, typing mistakes and duplicates.
 
@@ -100,6 +118,13 @@ Accuracy = 70/100. **Precision** = 40/60 = 67%. **Recall** = 40/50 = 80%.
 ### Clustering, worked with k-means
 
 Points 1, 2, 9, 10, with k = 2 and starting centres 1 and 2.
+
+```mermaid
+flowchart TD
+  N0["Choose k centres"] --> N1
+  N1["Put each point with the nearest centre"] --> N2
+  N2["Move each centre to the mean"] --> N0
+```
 
 1. Nearest: {1} and {2, 9, 10}. New centres 1 and 7.
 2. Nearest: {1, 2} and {9, 10}. New centres 1.5 and 9.5.

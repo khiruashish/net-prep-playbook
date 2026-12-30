@@ -88,6 +88,14 @@ GSM voice holds a line for the whole call. **GPRS** (2.5G) adds packets: always 
 
 ### Mobile IP, step by step
 
+```mermaid
+flowchart TD
+  S["Sender"] --> H["Home agent"]
+  H -->|"tunnel to care-of address"| F["Foreign agent"]
+  F --> M["Mobile phone, now visiting"]
+  M --> S
+```
+
 1. The phone finds an agent in the new network (**agent discovery**).
 2. It tells its home agent the new **care-of address** (**registration**).
 3. Mail for its home address reaches the **home agent**, which sends it through a **tunnel**.
@@ -116,6 +124,15 @@ GSM voice holds a line for the whole call. **GPRS** (2.5G) adds packets: always 
 **Finding a place:** **GPS** needs 4 satellites (three for the position, one for the clock error). Others: cell ID, **time of arrival**, **time difference**, **angle of arrival**, signal strength.
 
 ### Mobile generations
+
+```mermaid
+flowchart TD
+  N0["1G: analog voice"] --> N1
+  N1["2G: digital voice, SMS"] --> N2
+  N2["3G: mobile internet"] --> N3
+  N3["4G: fast, all IP"] --> N4
+  N4["5G: very fast, low delay"]
+```
 
 | | System | Voice | Notes |
 |---|---|---|---|

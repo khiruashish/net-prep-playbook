@@ -57,6 +57,13 @@ One chlorine atom can destroy many thousands of ozone molecules. Ozone is measur
 
 ### Resources
 
+```mermaid
+flowchart LR
+  R["Energy resources"] --> N0["Renewable: solar, wind, hydro, biomass"]
+  R --> N1["Non-renewable: coal, oil, gas"]
+  R --> N2["Nuclear: uranium, limited"]
+```
+
 | Renewable | Non-renewable |
 |---|---|
 | Comes back within a human lifetime | Does not |

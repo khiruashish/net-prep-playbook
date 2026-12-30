@@ -12,6 +12,14 @@
 
 To reason, a machine must store facts in a useful form.
 
+```mermaid
+flowchart LR
+  R["Knowledge forms"] --> N0["Logic"]
+  R --> N1["Rules: if, then"]
+  R --> N2["Semantic network"]
+  R --> N3["Frames and scripts"]
+```
+
 - **Propositional logic:** whole statements, true or false.
 - **Predicate (first-order) logic:** objects, properties and "for all / there exists". ∀x Human(x) → Mortal(x).
 - **Semantic network:** dots and arrows: Canary —is-a→ Bird —can→ Fly. Properties are inherited.
@@ -107,6 +115,12 @@ A **script** is a typical story: restaurant = enter, order, eat, pay, leave. If 
 ### Rules and conflict resolution
 
 A **production system** has rules, a working memory and a control part: **match → choose → act**. If several rules fit, choose by order, most specific, or newest fact. The **Rete** algorithm makes matching quick.
+
+```mermaid
+flowchart TD
+  F["Forward chaining: facts"] --> G["to conclusions, data-driven"]
+  B["Backward chaining: goal"] --> H["to facts, goal-driven"]
+```
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q75.
 

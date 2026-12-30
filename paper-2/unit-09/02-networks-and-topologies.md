@@ -73,6 +73,15 @@ flowchart TD
 
 ### LAN, MAN, WAN and the Internet
 
+```mermaid
+flowchart TD
+  N0["PAN: around you"] --> N1
+  N1["LAN: a building"] --> N2
+  N2["MAN: a city"] --> N3
+  N3["WAN: countries"] --> N4
+  N4["Internet: the world"]
+```
+
 | | LAN | MAN | WAN |
 |---|---|---|---|
 | Area | Building | City | Country, world |
@@ -110,6 +119,14 @@ A **backbone** joins several LANs. **Bus backbone:** LANs hang on one line throu
 A **VLAN** groups computers by software, not by cable. Accounts staff on three floors can be one LAN. Only a router lets one VLAN talk to another. The **802.1Q** tag marks which VLAN a frame belongs to. Benefits: security, less broadcast traffic, easy moves.
 
 ### Bridges, switches and loops
+
+```mermaid
+flowchart TD
+  N0["Hub: repeats to all"] --> N1
+  N1["Switch: sends by MAC address"] --> N2
+  N2["Router: sends by IP address"] --> N3
+  N3["Gateway: joins different systems"]
+```
 
 A switch **learns**: it notes which address came from which port. If it does not know the destination, it sends to all ports (**flooding**). Two switches joined twice would send frames round for ever, so the **spanning tree protocol** switches off extra links.
 

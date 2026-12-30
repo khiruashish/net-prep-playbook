@@ -41,6 +41,15 @@ A **Boolean function** of n inputs has a truth table with 2ⁿ rows. Each row ca
 
 Suppose a lamp must light when at least two of three switches are on.
 
+```mermaid
+flowchart TD
+  N0["Truth table"] --> N1
+  N1["Mark the rows with output 1"] --> N2
+  N2["Write one minterm for each"] --> N3
+  N3["OR them"] --> N4
+  N4["Simplify"]
+```
+
 | A | B | C | F |
 |---|---|---|---|
 | 0 | 0 | 0 | 0 |

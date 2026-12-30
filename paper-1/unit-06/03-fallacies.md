@@ -10,6 +10,12 @@
 
 **Start here.** A fallacy is an argument that *looks* right but is not. Like a false coin, it has the shape and not the value.
 
+```mermaid
+flowchart LR
+  R["Fallacies"] --> N0["Formal: the shape is wrong"]
+  R --> N1["Informal: the content or words mislead"]
+```
+
 | Formal | Informal |
 |---|---|
 | The **form** is wrong | The **content** or language is wrong |

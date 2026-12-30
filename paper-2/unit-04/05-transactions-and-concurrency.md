@@ -82,6 +82,12 @@ Strict is inside cascadeless, which is inside recoverable.
 
 ### Locking in detail
 
+```mermaid
+flowchart LR
+  G["Growing phase: only take locks"] --> P["Lock point"]
+  P --> S["Shrinking phase: only release locks"]
+```
+
 | Held → wanted | Shared | Exclusive |
 |---|---|---|
 | **Shared** | Yes | No |
@@ -108,6 +114,13 @@ Strict is inside cascadeless, which is inside recoverable.
 ### Recovery with logs, worked
 
 The log holds: T1 start; T1 A: 100 → 50; T1 commit; T2 start; T2 B: 20 → 70; **crash**.
+
+```mermaid
+flowchart TD
+  C["Crash: read the log"] --> Q{"Is COMMIT in the log?"}
+  Q -->|Yes| R["Redo it"]
+  Q -->|No| U["Undo it"]
+```
 
 - T1 committed, so **redo** it: A = 50.
 - T2 did not, so **undo** it: B = 20.
@@ -138,6 +151,15 @@ T1 counts all employees with salary above 50,000. T2 adds a new one. T1 counts a
 ### Drawing the precedence graph, worked
 
 S: R1(X), R2(Y), W1(Y), W2(X).
+
+```mermaid
+flowchart TD
+  N0["One node for each transaction"] --> N1
+  N1["Find conflicting pairs"] --> N2
+  N2["Draw an arrow from the earlier to the later"] --> N3
+  N3["Cycle? Not serialisable"] --> N4
+  N4["No cycle? Serialisable"]
+```
 
 - R2(Y) before W1(Y): T2 → T1.
 - R1(X) before W2(X): T1 → T2.

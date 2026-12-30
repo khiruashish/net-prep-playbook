@@ -365,3 +365,104 @@ P=[(200,'LDA 500'),(201,'ADD 501'),(202,'JMP 205'),(203,'…'),(204,'…'),(205,
 for i,(a,t) in enumerate(P):d.box(150,14+33*i,130,33,t,fill=BLUE if i in(0,1,2,5) else '#fff',size=14);d.text(142,36+33*i,a,'end',size=14,b=1)
 for i in(0,1):d.path(f'M282 {30+33*i}C305 {32+33*i} 305 {56+33*i} 284 {59+33*i}',arrow=1);d.text(308,50+33*i,'PC + 1','start',size=14)
 d.path('M282 100C400 105 400 190 284 194',c=ROSE,arrow=1);d.text(374,140,'jump:','start',c=ROSE,size=14,b=1);d.text(374,157,'PC ← 205'.split(' ← ')[0]+' ← 205','start',c=ROSE,size=12,b=1);d.text(20,100,'PC holds',  'start',size=14);d.text(20,117,'the next','start',size=14);d.text(20,134,'address','start',size=14)
+# ---- one picture for each register
+PK='#fbd9e6'
+def mem(d,x,y,rows,hot,w=100,t='Memory'):
+    d.text(x+w/2,y-8,t,b=1,size=14)
+    for i,(a,v) in enumerate(rows):d.box(x,y+30*i,w,30,v,fill=PK if i==hot else '#fff',size=14);d.text(x-6,y+20+30*i,a,'end',size=13,b=i==hot,c=ROSE if i==hot else INK)
+d=D('reg-mar',430,190,'MAR holds 500 and sends it one way over the address bus, which picks box 500 in memory')
+d.box(14,66,100,56,'MAR',sub='500',fill=BLUE);mem(d,316,34,[(499,'12'),(500,'7'),(501,'30'),(502,'4')],1)
+d.line((114,94),(236,94),w=7,c='#8a91ad');d.path('M232 82L254 94L232 106Z',fill='#8a91ad',c='#8a91ad');d.text(176,76,'Address bus',b=1,size=14);d.text(176,124,'one way only',c=ROSE,size=14);d.text(215,180,'MAR says WHERE. Box 500 is chosen.',b=1,size=14)
+d=D('reg-mdr',430,190,'MDR holds the word 7 and is joined to memory by the two-way data bus')
+d.box(14,66,100,56,'MDR',sub='7',fill=BLUE);mem(d,316,34,[(499,'12'),(500,'7'),(501,'30'),(502,'4')],1)
+d.line((136,94),(236,94),w=7,c='#8a91ad');d.path('M232 82L254 94L232 106Z',fill='#8a91ad',c='#8a91ad');d.path('M138 82L116 94L138 106Z',fill='#8a91ad',c='#8a91ad');d.text(185,76,'Data bus',b=1,size=14);d.text(185,124,'both ways',c=ROSE,size=14);d.text(215,180,'MDR holds WHAT is in the box: 7.',b=1,size=14)
+d=D('reg-ir',430,215,'IR of the basic computer holding ADD 500: bit I is 0, the opcode is 001, the address is 0001 1111 0100')
+assert int('000111110100',2)==500
+for x,w,t,n,f in((15,50,'0','I',TINT),(65,90,'001','Opcode',PK),(155,260,'0001 1111 0100','Address',BLUE)):d.box(x,40,w,42,t,fill=f,size=17);d.text(x+w/2,28,n,b=1,size=14)
+for x,n in((40,'bit 15'),(110,'bits 14–12'),(285,'bits 11–0')):d.text(x,98,n,size=12)
+d.line((110,106),(110,140),arrow=1);d.line((285,106),(285,140),arrow=1);d.box(45,140,130,46,'Control unit',sub='001 means ADD',size=14);d.box(220,140,130,46,'MAR',sub='500',size=14);d.text(215,208,'I = 0 means a direct address',c=ROSE,size=14)
+d=D('reg-accumulator',430,220,'Accumulator: AC gives 5 to the ALU, DR gives 7, and the answer 12 goes back into AC')
+d.box(20,20,110,50,'AC before',sub='5',fill=BLUE,size=14);d.box(20,130,110,50,'DR',sub='7, from memory',size=14);d.path('M190 40L262 74V126L190 160V112L206 100L190 88Z',fill=TINT);d.text(236,106,'ALU',b=1)
+d.line((130,45),(160,45),(160,64),(190,64),arrow=1);d.line((130,155),(160,155),(160,136),(190,136),arrow=1);d.line((262,100),(306,100),arrow=1);d.box(306,75,110,50,'AC after',sub='12',fill=PK,size=14);d.text(215,208,'AC ← AC + DR: the old value is replaced',b=1,size=14,c=ROSE)
+d=D('reg-general',430,250,'General-purpose registers R0 to R7: ADD R1, R2, R3 takes 6 and 9 and puts 15 in R1')
+for i in range(8):d.box(62,14+26*i,70,26,{1:'15',2:'6',3:'9'}.get(i,''),fill=PK if i==1 else BLUE if i in(2,3) else '#fff',size=14);d.text(54,32+26*i,f'R{i}','end',b=1,size=14)
+d.path('M250 50L322 80V122L250 152V112L264 101L250 90Z',fill=TINT);d.text(298,106,'ALU',b=1)
+d.line((132,79),(250,79),arrow=1);d.line((132,105),(200,105),(200,134),(250,134),arrow=1);d.text(222,70,'6',b=1);d.text(222,126,'9',b=1)
+d.line((322,101),(360,101),(360,24),(150,24),(150,53),(132,53),c=ROSE,arrow=1);d.text(372,106,'15','start',c=ROSE,b=1);d.text(290,186,'ADD R1, R2, R3',b=1);d.text(290,208,'3 bits choose 1 of 8',size=14)
+d=D('reg-temporary',430,175,'Temporary register in the interrupt cycle: PC to TR, then TR to memory box 0, then PC gets the new address 1')
+d.box(14,50,100,52,'PC',sub='201');d.box(165,50,100,52,'TR',sub='201',fill=PK);d.box(316,50,100,52,'Memory box 0',sub='201',size=14)
+d.line((114,76),(165,76),arrow=1);d.line((265,76),(316,76),arrow=1);d.text(139,66,'1',c=ROSE,b=1);d.text(290,66,'2',c=ROSE,b=1)
+d.text(215,28,'An interrupt arrives while PC = 201',b=1,size=14);d.text(215,136,'TR keeps the return address for a moment.',size=14);d.text(215,158,'3: PC ← 1, where the service program starts',size=14,c=ROSE,b=1)
+def dev(name,alt,inp):
+    d=D(name,430,175,alt);L=[('Keyboard','key A'),('INPR','0100 0001'),('AC','low 8 bits')] if inp else [('AC','low 8 bits'),('OUTR','0100 0001'),('Printer','prints A')]
+    for i,(t,s) in enumerate(L):d.box(14+151*i,50,108,54,t,sub=s,fill=PK if i==1 else TINT)
+    for i in(0,1):d.line((122+151*i,77),(165+151*i,77),arrow=1)
+    d.line((219,104),(219,122));d.text(219,138,'FGI = 1: a character has arrived' if inp else 'FGO = 1: the printer is free',c=ROSE,b=1,size=14);d.text(215,162,'INP copies it to AC, then FGI = 0' if inp else 'OUT copies AC to OUTR, then FGO = 0',size=14);d.text(215,28,'Slow device on the left, fast CPU on the right' if inp else 'Fast CPU on the left, slow device on the right',size=14)
+assert ord('A')==0b01000001
+dev('reg-input','Input register: the key A goes from the keyboard to INPR and then to AC',1);dev('reg-output','Output register: a character goes from AC to OUTR and then to the printer',0)
+d=D('reg-base',430,245,'Base register: the same distance 2 finds the same item after the block moves from 1000 to 3000')
+for k,(b,n) in enumerate(((1000,'Before'),(3000,'After moving'))):
+    x=95+215*k;d.text(x+42,18,n,b=1,size=14);d.box(x-8,28,100,36,f'Base = {b}',fill=PK,size=14)
+    for i,v in enumerate(('name','age','marks','grade')):d.box(x,84+30*i,84,30,v,fill=BLUE if i==2 else '#fff',size=14);d.text(x-6,104+30*i,b+i,'end',size=13,b=i==2)
+d.text(215,234,'marks = base + 2. Only the base register changed.',b=1,size=14,c=ROSE)
+d=D('reg-flags-example',430,205,'Flags after 127 + 1 in 8 bits: sign and overflow are 1; zero, carry and parity are 0')
+for y,t,b in((14,'127','01111111'),(46,'+ 1','00000001'),(88,'Result','10000000')):d.text(105,y+20,t,'end',b=1);cells(d,118,y,b,30,28,fill=[PK]+['#fff']*7 if y==88 else '#fff')
+d.line((110,81),(365,81),w=1.5)
+for i,(n,v) in enumerate((('Z',0),('C',0),('S',1),('P',0),('V',1))):d.box(118+50*i,134,44,34,v,fill=PK if v else '#fff',size=17);d.text(140+50*i,186,n,b=1)
+d.text(105,156,'Flags','end',b=1)
+# ---- chips and parts
+d=D('sequence-detector-101',430,235,'State diagram of the 101 detector: S0 goes to S1 on 1, S1 to S2 on 0, S2 back to S1 on 1 with output 1, and S2 to S0 on 0')
+SP=[(70,120),(215,120),(360,120)]
+for i,(x,y) in enumerate(SP):d.circ(x,y,26,fill=PK if i==2 else TINT);d.text(x,y+5,f'S{i}',b=1)
+d.path('M97 120H187',arrow=1);d.text(142,112,'1 / 0',size=14);d.path('M234 102C262 78 312 78 339 100',arrow=1);d.text(287,74,'0 / 0',size=14);d.path('M339 140C312 162 262 162 236 139',c=ROSE,arrow=1);d.text(287,152,'1 / 1',size=14,c=ROSE,b=1)
+d.path('M352 146C320 226 110 226 78 147',arrow=1);d.text(215,200,'0 / 0',size=14);d.path('M58 96C40 48 100 48 82 95',arrow=1);d.text(70,48,'0 / 0',size=14);d.path('M203 96C185 48 245 48 227 95',arrow=1);d.text(215,48,'1 / 0',size=14);d.text(215,228,'Label: input / output',size=13)
+def dip(d,x,y,names,w,ph,t):
+    n=len(names)//2;h=ph*n+10;d.box(x,y,w,h,'',fill='#e3e6f0');d.path(f'M{x+w/2-9} {y}A9 9 0 0 0 {x+w/2+9} {y}',fill='#fff')
+    for i,s in enumerate(names):
+        L=i<n;yy=y+5+ph*(i if L else 2*n-1-i)+ph/2;px=x-14 if L else x+w;d.box(px,yy-5,14,10,'',fill='#fff')
+        d.text(x-20 if L else x+w+20,yy+5,i+1,'end' if L else 'start',size=13,b=1,c=ROSE);d.text(x+6 if L else x+w-6,yy+5,s,'start' if L else 'end',size=12)
+    d.circ(x+13,y+9,3.2,fill=INK) if 0 else None;d.text(x+w/2,y+h+22,t,b=1,size=14)
+d=D('dip-8-and-16',430,290,'Pin numbers of an 8-pin chip (555 timer) and a 16-pin chip (74138 decoder), counted from the notch')
+dip(d,42,70,['GND','TRIG','OUT','RESET','CTRL','THRES','DISCH','VCC'],116,28,'8 pins: 555 timer');dip(d,268,16,['A','B','C','G2A','G2B','G1','Y7','GND','Y6','Y5','Y4','Y3','Y2','Y1','Y0','VCC'],116,28,'16 pins: 74138')
+d.path('M100 48V66',arrow=1,c=ROSE);d.text(100,42,'notch',size=13,c=ROSE);d.text(100,262,'Count down the left side,',size=13);d.text(100,279,'then up the right side',size=13)
+d=D('component-symbols',430,215,'Symbols of a resistor, capacitor, diode and NPN transistor')
+for i,t in enumerate(('Resistor','Capacitor','Diode','Transistor (NPN)')):
+    x=[14,120,226,330][i];d.text(x+44,150,t,b=1,size=14 if i<3 else 13);y=80
+    if i==0:d.line((x,y),(x+18,y),(x+22,y-10),(x+30,y+10),(x+38,y-10),(x+46,y+10),(x+54,y-10),(x+62,y+10),(x+66,y),(x+86,y));n='slows current'
+    if i==1:d.line((x,y),(x+38,y));d.line((x+38,y-20),(x+38,y+20),w=3);d.line((x+50,y-20),(x+50,y+20),w=3);d.line((x+50,y),(x+88,y));n='stores charge'
+    if i==2:d.line((x,y),(x+30,y));d.path(f'M{x+30} {y-16}L{x+56} {y}L{x+30} {y+16}Z',fill=BLUE);d.line((x+56,y-16),(x+56,y+16),w=3);d.line((x+56,y),(x+88,y));n='one-way current'
+    if i==3:d.circ(x+48,y,30,fill=TINT);d.line((x,y),(x+38,y));d.line((x+38,y-17),(x+38,y+17),w=3);d.line((x+38,y-8),(x+60,y-22),(x+60,y-46));d.line((x+38,y+8),(x+60,y+22),arrow=1);d.line((x+60,y+22),(x+60,y+46));d.text(x+6,y-7,'B',b=1,size=13);d.text(x+72,y-36,'C',b=1,size=13);d.text(x+72,y+46,'E',b=1,size=13);n='switch, amplifier'
+    d.text(x+44,170,n,size=13,c=ROSE)
+d.text(215,203,'B = base, C = collector, E = emitter',size=13)
+d=D('transistor-switch',430,240,'Transistor as a switch, which makes a NOT gate: input 0 gives output 1, and input 1 gives output 0')
+for k,(i_,o_) in enumerate(((0,1),(1,0))):
+    x=30+215*k;d.text(x+80,18,f'Input {i_}',b=1);d.text(x+92,40,'+5 V',size=13,b=1);d.line((x+92,46),(x+92,56));d.box(x+84,56,16,34,'',fill='#fff');d.line((x+92,90),(x+92,116));d.dot(x+92,104);d.line((x+92,104),(x+135,104));d.text(x+140,109,o_,'start',b=1,c=ROSE,size=18)
+    d.circ(x+82,134,26,fill=PK if i_ else '#fff');d.line((x+92,112),(x+92,122),(x+74,128));d.line((x+74,120),(x+74,148),w=3);d.line((x+74,140),(x+92,148),arrow=1);d.line((x+92,148),(x+92,178));d.line((x+30,134),(x+74,134));d.text(x+22,139,i_,'end',b=1,size=18)
+    d.line((x+78,178),(x+106,178));d.line((x+84,184),(x+100,184));d.line((x+89,190),(x+95,190));d.text(x+80,214,'switch open' if not i_ else 'switch closed',size=14,c=ROSE)
+d.text(215,234,'Output = NOT input',b=1,size=14)
+d=D('capacitor-charging',430,210,'Capacitor charging: the voltage reaches 63 percent after one time constant RC and about 99 percent after five')
+X_=lambda t:60+t*62;Y_=lambda v:165-v*130
+d.line((60,165),(400,165),arrow=1);d.line((60,165),(60,18),arrow=1);d.line((60,Y_(1)),(385,Y_(1)),dash='5 4',c='#8a91ad',w=1.3)
+d.line(*[(round(X_(t/20),1),round(Y_(1-math.exp(-t/20)),1)) for t in range(0,102)],c=ROSE,w=3);d.line((X_(1),165),(X_(1),Y_(1-math.exp(-1))),(60,Y_(1-math.exp(-1))),dash='4 4',w=1.3);assert round(1-math.exp(-1),2)==.63 and round(1-math.exp(-5),2)==.99
+d.text(52,Y_(.632)+5,'63%','end',size=13,b=1);d.text(52,Y_(1)+5,'100%','end',size=13,b=1)
+for t in(1,2,3,4,5):d.text(X_(t),184,f'{t}RC' if t>1 else 'RC',size=13)
+d.text(400,204,'time','end',size=13);d.text(68,24,'voltage','start',size=13)
+def sine(x,y,w,a,c,ph=0):return [(round(x+i,1),round(y-a*math.sin(2*math.pi*c*i/w+ph),1)) for i in range(0,int(w)+1,2)]
+d=D('amplifier-and-oscillator',430,250,'An amplifier makes a small signal larger; an oscillator makes a repeating signal from a steady supply')
+d.text(8,24,'Amplifier','start',b=1);d.line(*sine(20,75,100,7,2),c=ROSE,w=2.4);d.path('M165 38L245 75L165 112Z',fill=TINT);d.text(190,80,'× 5',b=1);d.line((122,75),(165,75));d.line((245,75),(270,75));d.line(*sine(275,75,130,35,2),c=ROSE,w=2.4)
+d.text(8,150,'Oscillator','start',b=1);d.line((20,200),(120,200),c=ROSE,w=2.4);d.text(70,190,'steady supply',size=13);d.box(165,172,80,54,'Osc.',fill=TINT);d.line((120,200),(165,200),arrow=1);d.line((245,200),(270,200));p=[];
+for i in range(5):p+=[(275+26*i,218),(275+26*i,180),(288+26*i,180),(288+26*i,218)]
+d.line(*p,(405,218),c=ROSE,w=2.4);d.text(340,242,'clock pulses',size=13);d.text(340,128,'same shape, larger',size=13)
+d=D('timer-and-counter',430,240,'A timer gives one pulse of a fixed length after a trigger; a counter counts the pulses that arrive')
+d.text(8,22,'Timer','start',b=1);d.text(84,50,'Trigger','end',size=13);d.line((92,52),(130,52),(130,34),(140,34),(140,52),(410,52),w=2.2);d.text(84,96,'Output','end',size=13);d.line((92,98),(130,98),(130,72),(300,72),(300,98),(410,98),c=ROSE,w=2.4);d.text(215,92,'t = 1.1 × R × C',size=14,b=1)
+d.text(8,140,'Counter','start',b=1);d.text(84,172,'Pulses','end',size=13);p=[(92,174)]
+for i in range(6):x=105+50*i;p+=[(x,174),(x,154),(x+20,154),(x+20,174)]
+d.line(*p,(410,174),w=2.2);d.text(84,212,'Count','end',size=13)
+for i in range(6):d.box(100+50*i,192,36,30,i+1,fill=PK if i==5 else '#fff',size=15)
+d=D('microprocessor-microcontroller',430,290,'A microprocessor needs memory and input-output chips outside; a microcontroller has them all on one chip')
+d.text(100,18,'Microprocessor',b=1);d.box(55,34,90,50,'CPU chip',fill=PK,size=14)
+for i,t in enumerate(('RAM','ROM','I/O ports','Timer')):x,y=(8,125) if i==0 else (108,125) if i==1 else (8,185) if i==2 else (108,185);d.box(x,y,86,40,t,size=14)
+d.line((100,84),(100,218));[d.line((100-0,y),(94,y)) or d.line((100,y),(108,y)) for y in(145,205)];d.text(100,252,'separate chips on a board',size=13,c=ROSE)
+d.text(320,18,'Microcontroller',b=1);d.box(218,34,204,196,'',fill='#e3e6f0')
+for i,t in enumerate(('CPU','RAM','Flash / ROM','I/O ports','Timer','ADC')):d.box(230+94*(i%2),46+60*(i//2),86,50,t,fill=PK if i==0 else '#fff',size=14)
+d.text(320,252,'all on one chip',size=13,c=ROSE);d.text(215,280,'Left: inside a PC. Right: inside a washing machine or a toy.',size=13)

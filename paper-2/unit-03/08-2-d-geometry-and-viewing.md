@@ -12,6 +12,15 @@
 
 **Transformation** means moving or changing a shape by changing its points.
 
+```mermaid
+flowchart LR
+  R["Transformations"] --> N0["Translation: move"]
+  R --> N1["Scaling: change size"]
+  R --> N2["Rotation: turn"]
+  R --> N3["Reflection: mirror"]
+  R --> N4["Shear: slant"]
+```
+
 - **Translation (move):** x′ = x + tx, y′ = y + ty.
 - **Scaling (resize):** x′ = x·sx, y′ = y·sy.
 - **Rotation by θ, anticlockwise about the origin:** x′ = x cos θ − y sin θ, y′ = x sin θ + y cos θ.
@@ -77,6 +86,13 @@ Without the extra 1, moving would need addition while the others need multiplica
 ### Composite transformations, worked
 
 **Worked example.** Rotate the point (3, 2) by 90° about (1, 1).
+
+```mermaid
+flowchart TD
+  A["Turn around a point P"] --> B["Move P to the origin"]
+  B --> C["Rotate"]
+  C --> D["Move back"]
+```
 
 1. Move so that (1, 1) becomes the origin: (2, 1).
 2. Rotate 90°: (x, y) becomes (−y, x): (−1, 2).

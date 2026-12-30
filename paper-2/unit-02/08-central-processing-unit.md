@@ -70,6 +70,14 @@ Pushing on a full stack is **overflow**. Popping an empty one is **underflow**.
 
 X = (A + B) × C
 
+```mermaid
+flowchart LR
+  R["Instruction formats"] --> N0["Three-address: ADD R1, A, B"]
+  R --> N1["Two-address: ADD R1, B"]
+  R --> N2["One-address: ADD B, uses AC"]
+  R --> N3["Zero-address: ADD, uses the stack"]
+```
+
 | Three-address | Two-address | One-address | Zero-address |
 |---|---|---|---|
 | ADD R1, A, B | MOV R1, A | LOAD A | PUSH A |

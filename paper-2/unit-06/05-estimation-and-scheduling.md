@@ -72,6 +72,13 @@ With 620 lines per person-month it needs about 11 person-months. At ₹80,000 a 
 
 **Three modes:** organic (2 to 50 KLOC, small and familiar), semi-detached (50 to 300, mixed), embedded (tight hardware and rules).
 
+```mermaid
+flowchart LR
+  R["COCOMO modes"] --> N0["Organic: small, known work"]
+  R --> N1["Semi-detached: mixed"]
+  R --> N2["Embedded: tight limits"]
+```
+
 **Worked example.** Semi-detached, 100 KLOC: effort = 3.0 × 100^1.12 = 3.0 × 173.8 ≈ 521 person-months. Time = 2.5 × 521^0.35 ≈ 22.3 months. Team ≈ 23 people.
 
 **Intermediate:** multiply by the **effort adjustment factor (EAF)** from 15 cost drivers, such as reliability needed and staff skill. **COCOMO II** is the newer version, with application composition, early design and post-architecture stages.

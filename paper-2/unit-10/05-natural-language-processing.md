@@ -12,6 +12,15 @@
 
 **Natural language processing (NLP)** helps computers work with human language: translation, chatbots, voice assistants. **NLU** is understanding, **NLG** is producing.
 
+```mermaid
+flowchart TD
+  N0["Morphology: parts of words"] --> N1
+  N1["Syntax: grammar"] --> N2
+  N2["Semantics: meaning"] --> N3
+  N3["Discourse: sentences together"] --> N4
+  N4["Pragmatics: what is really meant"]
+```
+
 **It is hard because of ambiguity.** "I saw the man with the telescope": who has the telescope?
 
 **Levels:**

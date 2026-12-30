@@ -44,6 +44,16 @@ Merge sort.
 
 ### Searching in detail
 
+```mermaid
+flowchart TD
+  S["Look for 23 in a sorted list"] --> M["Compare with the middle"]
+  M -->|"equal"| F["Found"]
+  M -->|"23 is smaller"| L["Keep the left half"]
+  M -->|"23 is larger"| R["Keep the right half"]
+  L --> M
+  R --> M
+```
+
 Binary search for 23 in 2, 5, 8, 12, 16, 23, 38, 56, 72, 91 (places 0 to 9):
 
 | low | high | mid | Value | Do |
@@ -81,6 +91,16 @@ Merging lists of m and n items needs at most m + n − 1 comparisons.
 ### Quick sort, worked
 
 List 7, 2, 9, 4, 5 with the last item 5 as pivot (Lomuto). Smaller ones go left: 2, 4. Then the pivot: 2, 4, **5**, 7, 9. The pivot is now in its final place. Repeat on both sides.
+
+```mermaid
+flowchart TD
+  A["5 1 4 2, pivot 4"] --> B["Smaller: 1 2"]
+  A --> C["4 in its place"]
+  A --> D["Larger: 5"]
+  B --> E["1 2 4 5"]
+  C --> E
+  D --> E
+```
 
 **Worst case:** always picking the smallest or largest, T(n) = T(n − 1) + n = O(n²). **Fix:** random pivot or the middle of three.
 

@@ -12,6 +12,14 @@
 
 A **program** is a set of instructions. People write it in a **high-level language** such as C or Java. The machine understands only 0s and 1s, so it must be translated.
 
+```mermaid
+flowchart LR
+  R["Languages"] --> N0["Imperative: C"]
+  R --> N1["Object-oriented: Java"]
+  R --> N2["Functional: Haskell"]
+  R --> N3["Logic: Prolog"]
+```
+
 - A **compiler** translates the whole program first, then you run it. Like translating a full book.
 - An **interpreter** translates and runs line by line. Like a live translator.
 
@@ -54,6 +62,15 @@ A **programming environment** is the set of tools you work with: editor, compile
 ### Binding times
 
 A **binding** joins a name to a property. Its time matters.
+
+```mermaid
+flowchart TD
+  N0["Language design: meaning of +"] --> N1
+  N1["Language implementation: size of int"] --> N2
+  N2["Compile time: type of x"] --> N3
+  N3["Load time: address of a global"] --> N4
+  N4["Run time: value of x"]
+```
 
 | Time | Example |
 |---|---|

@@ -48,6 +48,14 @@ A **token** is the smallest meaningful piece: keyword, identifier, constant, str
 
 ### Data types and storage classes
 
+```mermaid
+flowchart LR
+  R["Storage classes"] --> N0["auto: lives in its block"]
+  R --> N1["register: asks for a register"]
+  R --> N2["static: keeps its value"]
+  R --> N3["extern: defined in another file"]
+```
+
 | Type | Usual size | Format in printf |
 |---|---|---|
 | char | 1 byte | %c |
@@ -82,6 +90,13 @@ printf("%d", a > b ? a : b); // 5
 
 ### Control statements
 
+```mermaid
+flowchart LR
+  R["C control"] --> N0["Choose: if, switch"]
+  R --> N1["Repeat: for, while, do-while"]
+  R --> N2["Jump: break, continue, goto, return"]
+```
+
 ```c
 for (int i = 1; i <= 3; i++) {
     if (i == 2) continue;    // skip this round
@@ -94,6 +109,16 @@ for (int i = 1; i <= 3; i++) {
 **Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q78.
 
 ### Functions and recursion
+
+```mermaid
+flowchart TD
+  N0["fact(3)"] --> N1
+  N1["3 × fact(2)"] --> N2
+  N2["2 × fact(1)"] --> N3
+  N3["fact(1) returns 1"] --> N4
+  N4["2 × 1 = 2"] --> N5
+  N5["3 × 2 = 6"]
+```
 
 ```c
 int fact(int n) {

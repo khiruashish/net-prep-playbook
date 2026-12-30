@@ -98,11 +98,25 @@ flowchart TD
 
 **Worked example.** Z-buffer: at one pixel a red face has depth 5 and a blue face depth 3 (smaller is nearer). Start with infinity. Red: 5 &lt; infinity, store red. Blue: 3 &lt; 5, store blue. The pixel is blue, whatever the order of drawing.
 
+```mermaid
+flowchart LR
+  R["Hidden surface methods"] --> N0["Object space: back-face removal"]
+  R --> N1["Image space: z-buffer, scan-line"]
+  R --> N2["Mixed: painter's, area subdivision"]
+```
+
 **Worked example.** Z-buffer memory for 1024 × 1024 with 24 bits of depth: 3 MB.
 
 **Back-face test:** if the viewer's direction and the face normal point the same way (V · N ≥ 0), the face looks away and is skipped. It removes about half the faces.
 
 ### Illumination and shading
+
+```mermaid
+flowchart TD
+  L["Light on a surface"] --> A["Ambient: from everywhere"]
+  L --> D["Diffuse: depends on the angle"]
+  L --> S["Specular: the shiny spot"]
+```
 
 Light on a surface has three parts:
 

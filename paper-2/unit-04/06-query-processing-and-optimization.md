@@ -83,11 +83,27 @@ Same answer, a thousand times less work.
 
 A file larger than memory is sorted in parts. **Pass 0:** fill memory, sort, write a **run**. **Next passes:** merge several runs at a time.
 
+```mermaid
+flowchart TD
+  N0["Read as much as fits in memory"] --> N1
+  N1["Sort it and write a run"] --> N2
+  N2["Repeat for all data"] --> N3
+  N3["Merge the runs"] --> N4
+  N4["One sorted file"]
+```
+
 **Worked example.** 108 blocks with 5 buffers. Pass 0: ⌈108/5⌉ = 22 runs. Then merge 4 at a time: 6, then 2, then 1. In total 4 passes, and 2 × 108 × 4 = **864** block transfers.
 
 ### Indexes: dense, sparse and multilevel
 
 **Worked example.** A file has 30,000 records of 100 bytes and blocks of 1024 bytes. Records per block = 10, so 3000 blocks. An index entry is 15 bytes, so 68 fit in a block. A **sparse** primary index has 3000 entries = 45 blocks. Binary search: ⌈log₂ 45⌉ = 6, plus 1 for the data = **7** reads, against 12 without an index.
+
+```mermaid
+flowchart LR
+  R["Indexes"] --> N0["Dense: an entry for every key value"]
+  R --> N1["Sparse: an entry for each block"]
+  R --> N2["Multilevel: an index on the index"]
+```
 
 **Hash index:** instant for "equals", useless for "between". **B+ tree:** good for both.
 

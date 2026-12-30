@@ -50,6 +50,14 @@ Internal (physical).
 
 A **data model** is a way of describing data.
 
+```mermaid
+flowchart LR
+  R["Data models"] --> N0["Hierarchical: tree"]
+  R --> N1["Network: graph"]
+  R --> N2["Relational: tables"]
+  R --> N3["Object-oriented: objects"]
+```
+
 | Model | Data looks like | Example |
 |---|---|---|
 | Hierarchical | A tree, one parent each | Old IBM IMS |
@@ -89,6 +97,14 @@ The student sees marks, the accounts office sees fees, and neither sees how the 
 **DBA** manages it. **Designers** plan it. **Application programmers** write programs. **End users** may be casual, naive (using ready screens, like a bank clerk) or sophisticated (writing their own queries).
 
 ### Centralised and client-server architecture
+
+```mermaid
+flowchart TD
+  N0["User"] --> N1
+  N1["Client: screen"] --> N2
+  N2["Application server: rules"] --> N3
+  N3["Database server: data"]
+```
 
 - **Centralised:** everything on one computer; users have only screens.
 - **Two-tier:** the client runs the program, the server the database. Joined by ODBC or JDBC.

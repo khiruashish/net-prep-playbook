@@ -29,6 +29,15 @@ flowchart LR
 
 ### Memory
 
+```mermaid
+flowchart TD
+  N0["Registers: fastest, smallest"] --> N1
+  N1["Cache"] --> N2
+  N2["RAM"] --> N3
+  N3["SSD or hard disk"] --> N4
+  N4["Cloud or tape: slowest, largest"]
+```
+
 | | RAM | ROM |
 |---|---|---|
 | Power off | **Lost** (volatile) | Kept |
@@ -82,6 +91,13 @@ flowchart LR
 **Printers:** *impact* (dot matrix, daisy wheel) and *non-impact* (inkjet, laser).
 
 ### Software
+
+```mermaid
+flowchart LR
+  R["Software"] --> N0["System: operating system, drivers"]
+  R --> N1["Application: Word, browser"]
+  R --> N2["Utility: antivirus, backup"]
+```
 
 | System | Application |
 |---|---|

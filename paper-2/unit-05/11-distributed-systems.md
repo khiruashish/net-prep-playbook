@@ -45,6 +45,12 @@ The running process with the highest ID.
 
 ### Network OS and distributed OS compared
 
+```mermaid
+flowchart TD
+  N["Network OS"] --> A["You know which machine you use"]
+  D["Distributed OS"] --> B["Many machines look like one"]
+```
+
 | | Network OS | Distributed OS |
 |---|---|---|
 | You see | Many machines | One system |

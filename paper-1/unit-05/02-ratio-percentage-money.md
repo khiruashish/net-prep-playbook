@@ -70,6 +70,13 @@ The ratio cheaper : dearer is 45 : 15 = **3 : 1**.
 
 **Start here.** Per cent means "out of 100". Always ask: *per cent of what?* That base decides everything.
 
+```mermaid
+flowchart TD
+  F["Fraction 3/4"] -->|"divide"| D["Decimal 0.75"]
+  D -->|"times 100"| P["Percentage 75%"]
+  P -->|"over 100, simplify"| F
+```
+
 | Task | Rule | Example |
 |---|---|---|
 | x% of y | xy/100 | 15% of 240 = 36 |

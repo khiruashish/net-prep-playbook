@@ -83,6 +83,14 @@ This picture assumes P ≠ NP, which most people believe but nobody has proved.
 
 **Clique to vertex cover.** A **clique** is a group where all know each other. The **complement graph** joins those who were not joined.
 
+```mermaid
+flowchart TD
+  N0["Problem A"] --> N1
+  N1["Change quickly into problem B"] --> N2
+  N2["Solve B"] --> N3
+  N3["Answer for A. So B is at least as hard as A"]
+```
+
 G has a clique of size k exactly when its complement has a vertex cover of size n − k.
 
 **Worked example.** n = 6 and a largest clique of 4: the complement has a smallest vertex cover of 2.

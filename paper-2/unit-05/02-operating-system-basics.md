@@ -12,6 +12,14 @@
 
 The **operating system (OS)** is the manager between you and the hardware. It decides which program runs, how memory is shared, and how files are saved. Windows, Linux and Android are examples.
 
+```mermaid
+flowchart TD
+  N0["User"] --> N1
+  N1["Applications"] --> N2
+  N2["Operating system"] --> N3
+  N3["Hardware"]
+```
+
 **Types:**
 
 - **Batch:** jobs run in groups without a user.
@@ -73,6 +81,14 @@ sequenceDiagram
 **Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q86.
 
 ### Structures compared
+
+```mermaid
+flowchart LR
+  R["OS structures"] --> N0["Monolithic: all in one kernel"]
+  R --> N1["Layered: one layer on another"]
+  R --> N2["Microkernel: small kernel, services outside"]
+  R --> N3["Modular: load parts when needed"]
+```
 
 | Structure | Good | Bad | Example |
 |---|---|---|---|

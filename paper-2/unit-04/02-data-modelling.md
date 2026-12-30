@@ -72,6 +72,14 @@ A **weak entity** has no key of its own. "Room 5" means nothing without the host
 
 ### From ER diagram to tables, worked
 
+```mermaid
+flowchart TD
+  E["Entity"] --> T["Its own table"]
+  M["M:N relationship"] --> J["A new table with both keys"]
+  O["1:N relationship"] --> F["Foreign key on the N side"]
+  V["Multivalued attribute"] --> N["A new table"]
+```
+
 1. Each strong entity becomes a table.
 2. A weak entity becomes a table with its owner's key added.
 3. 1:1: add one key as a foreign key, best on the side that must take part.
@@ -129,6 +137,13 @@ Student: (1, Asha, CS), (2, Ravi, IT), (3, Meena, CS). Marks: (1, 80), (3, 65).
 ### How the kinds of keys relate
 
 Every **primary** key is a **candidate** key, and every candidate key is a **super** key. **Alternate keys** are candidate keys not chosen. A **composite** key has several columns. A **surrogate** key is an invented number.
+
+```mermaid
+flowchart TD
+  N0["Super key: identifies a row"] --> N1
+  N1["Candidate key: no extra column"] --> N2
+  N2["Primary key: the chosen one"]
+```
 
 **A many-to-one relationship as a rule:** if many rows of R1 go with one row of R2, then pk(R1) → pk(R2). One-to-one gives arrows both ways.
 

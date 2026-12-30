@@ -12,6 +12,13 @@
 
 **Pipelining** starts the next instruction before the last one ends. Think of laundry: while the first load dries, the second one washes.
 
+```mermaid
+flowchart LR
+  R["Hazards"] --> N0["Structural: two need the same part"]
+  R --> N1["Data: result not ready yet"]
+  R --> N2["Control: a jump changes the path"]
+```
+
 With k stages and n instructions, time = (k + n − 1) clock ticks. Without a pipeline it is n × k ticks.
 
 **Worked example.** 5 stages, 100 instructions: 5 + 100 − 1 = 104 ticks instead of 500. Speed-up = 500 / 104 ≈ 4.8. The best possible is 5, the number of stages.
@@ -42,6 +49,14 @@ Data hazards have three names: **RAW** (read after write, a true dependency), **
 ### Parallel processing and Flynn's classes
 
 **Parallel processing** does several things at once.
+
+```mermaid
+flowchart LR
+  R["Flynn's classes"] --> N0["SISD: one instruction, one data"]
+  R --> N1["SIMD: one instruction, many data"]
+  R --> N2["MISD: rare"]
+  R --> N3["MIMD: multiprocessors"]
+```
 
 | Class | Orders | Data | Example |
 |---|---|---|---|

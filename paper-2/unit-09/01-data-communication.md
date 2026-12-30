@@ -48,6 +48,13 @@
 
 **Message, sender, receiver, medium, protocol.** In a phone call: your words, your phone, your friend's phone, the network, and the agreed way to talk.
 
+```mermaid
+flowchart TD
+  P["Protocol: agreed rules"] -.-> S["Sender"]
+  P -.-> R["Receiver"]
+  S -->|"message over the medium"| R
+```
+
 **Good communication:** delivery (right place), accuracy, timeliness, and low **jitter** (uneven delay, which spoils calls).
 
 ### Analog and digital signals
@@ -130,6 +137,12 @@ Rounding causes **quantisation error**; more bits make it smaller, about 6 dB fo
 **Spread spectrum** uses more bandwidth for safety: **frequency hopping** (Bluetooth) and **direct sequence**.
 
 ### Transmission media
+
+```mermaid
+flowchart LR
+  R["Media"] --> N0["Guided: twisted pair, coaxial, optical fibre"]
+  R --> N1["Unguided: radio, microwave, infrared"]
+```
 
 | Medium | Good | Weak |
 |---|---|---|

@@ -78,6 +78,13 @@ SJF needs the length of the next burst, so we estimate it: next = α × last rea
 
 Smaller number = more important. P1 (burst 10, priority 3), P2 (1, 1), P3 (2, 4), P4 (1, 5), P5 (5, 2), all at time 0.
 
+```mermaid
+flowchart TD
+  N0["Waiting too long: starvation"] --> N1
+  N1["Aging: raise the priority slowly"] --> N2
+  N2["The process runs at last"]
+```
+
 Order: P2, P5, P1, P3, P4. Waits: P2 0, P5 1, P1 6, P3 16, P4 18. Average = 41/5 = **8.2**.
 
 **Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q77, Q96; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q81.
@@ -91,6 +98,14 @@ With several processors: **asymmetric** (one master decides) or **symmetric** (e
 ### Real-time scheduling
 
 Jobs repeat with a period and must finish in time.
+
+```mermaid
+flowchart LR
+  R["Real-time"] --> N0["Hard: a late answer is a failure"]
+  R --> N1["Soft: a late answer is only bad"]
+  R --> N2["Rate monotonic: shortest period first"]
+  R --> N3["EDF: earliest deadline first"]
+```
 
 - **Rate monotonic:** a shorter period gets a higher fixed priority. Surely safe if use ≤ n(2^(1/n) − 1): 0.83 for two jobs, about 0.69 for many.
 - **Earliest deadline first (EDF):** the nearest deadline runs first. Works up to 100% use.

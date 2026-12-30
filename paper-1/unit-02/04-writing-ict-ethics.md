@@ -107,6 +107,14 @@ In the text: APA (Rao, 2020); MLA (Rao 45); IEEE [1].
 
 **Start here.** Two questions guide everything. *Would I accept this being done to me? Would I be willing to show everything to others?*
 
+```mermaid
+flowchart LR
+  R["Research ethics"] --> N0["Honest data: no fabrication"]
+  R --> N1["Credit to others: no plagiarism"]
+  R --> N2["Consent of people studied"]
+  R --> N3["Privacy"]
+```
+
 | Principle | Means |
 |---|---|
 | **Informed consent** | People know the purpose and risks, and can leave at any time |

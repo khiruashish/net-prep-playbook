@@ -74,6 +74,14 @@ The browser turns the page into a tree, the **DOM** (document object model). Jav
 
 ### XML, DTD and schema
 
+```mermaid
+flowchart TD
+  X["XML document"] --> W{"Tags closed and nested?"}
+  W -->|Yes| F["Well formed"]
+  F --> V{"Follows its DTD or schema?"}
+  V -->|Yes| Y["Valid"]
+```
+
 ```xml
 <?xml version="1.0"?>
 <student roll="7">
@@ -104,6 +112,16 @@ A **cookie** is a small note saved in your browser. A **session** keeps your dat
 ### Java, applets and servlets
 
 Java code is compiled to **bytecode**, which the **JVM** runs on any system: "write once, run anywhere". Java has automatic **garbage collection** and no pointers for the programmer.
+
+```mermaid
+flowchart TD
+  N0["Browser sends a request"] --> N1
+  N1["Web server"] --> N2
+  N2["Servlet runs Java code"] --> N3
+  N3["Database"] --> N4
+  N4["Servlet makes HTML"] --> N5
+  N5["Browser shows it"]
+```
 
 **Applet life:** init() once, start() each time it is shown, paint() to draw, stop() when hidden, destroy() at the end. Modern browsers no longer support applets.
 

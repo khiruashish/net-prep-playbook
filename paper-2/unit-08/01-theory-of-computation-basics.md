@@ -12,6 +12,14 @@
 
 **Theory of computation** asks: what can a machine solve at all?
 
+```mermaid
+flowchart TD
+  N0["Alphabet: 0, 1"] --> N1
+  N1["String: 0110"] --> N2
+  N2["Language: a set of strings"] --> N3
+  N3["Machine or grammar that describes it"]
+```
+
 - **Alphabet (Σ):** a set of symbols, such as {0, 1}.
 - **String:** symbols in a row, such as 0110. Its length is 4. The **empty string** ε has length 0.
 - **Language:** a set of strings, such as "all strings ending in 0".

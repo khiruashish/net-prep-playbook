@@ -12,6 +12,17 @@
 
 An **artificial neural network (ANN)** is inspired by brain cells. It is made of simple units that learn from examples.
 
+```mermaid
+flowchart TD
+  N0["Inputs"] --> N1
+  N1["Weights"] --> N2
+  N2["Sum"] --> N3
+  N3["Activation"] --> N4
+  N4["Output"] --> N5
+  N5["Compare with the target"] --> N6
+  N6["Change the weights"] --> N0
+```
+
 **One neuron:** multiply each input by a **weight** (importance), add them and a **bias**, then pass through an **activation function**.
 
 **Worked example.** Inputs 1 and 0, weights 0.6 and 0.4, bias −0.5: total = 0.6 − 0.5 = 0.1. A step function gives 1, because 0.1 is above 0.

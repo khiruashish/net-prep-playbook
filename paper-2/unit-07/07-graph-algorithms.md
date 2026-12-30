@@ -69,6 +69,15 @@ Taking neighbours in alphabetical order from A:
 
 Order tasks so that each comes after those it needs. It is possible only without loops (**DAG**).
 
+```mermaid
+flowchart TD
+  A["Find a vertex with no incoming edge"] --> B["Write it down"]
+  B --> C["Remove it and its edges"]
+  C --> D{"Any left?"}
+  D -->|Yes| A
+  D -->|No| E["Done"]
+```
+
 **Worked example.** Edges: A→C, B→C, C→D. Repeatedly take a task with no arrows coming in (**Kahn**): A, B, C, D or B, A, C, D. There are 2 orders.
 
 **Strongly connected components:** groups in which everyone can reach everyone. Found by **Kosaraju** (two DFS runs) or **Tarjan** (one).
@@ -101,6 +110,12 @@ Shortest: B 1, A 3 (through B), C 8 (S-B-A-C). With a binary heap: O((V + E) log
 ### Prim and Kruskal, worked
 
 Edges: A–B 1, B–C 4, A–C 3, C–D 2, B–D 5.
+
+```mermaid
+flowchart TD
+  P["Prim"] --> A["Grow one tree: add the cheapest edge leaving it"]
+  K["Kruskal"] --> B["Sort all edges: add the cheapest that makes no cycle"]
+```
 
 - **Kruskal** (cheapest first): A–B 1, C–D 2, A–C 3. Total **6**.
 - **Prim** from A: A–B 1, A–C 3, C–D 2. Total **6**.

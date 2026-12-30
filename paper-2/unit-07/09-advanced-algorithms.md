@@ -77,6 +77,14 @@ The FFT chooses special points, the **complex roots of unity**, so that halves c
 
 **KMP prefix table** says: when a mismatch comes, how much of the word still matches?
 
+```mermaid
+flowchart LR
+  R["String matching"] --> N0["Naive: try every place"]
+  R --> N1["KMP: never go back in the text"]
+  R --> N2["Rabin-Karp: compare hash values"]
+  R --> N3["Boyer-Moore: compare from the right"]
+```
+
 | Word | A | B | A | B | C |
 |---|---|---|---|---|---|
 | Table | 0 | 0 | 1 | 2 | 0 |

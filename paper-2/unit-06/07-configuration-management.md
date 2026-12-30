@@ -12,6 +12,14 @@
 
 Software changes all the time. **Software configuration management (SCM)** keeps the changes under control, so that nobody loses work and any old version can be brought back.
 
+```mermaid
+flowchart LR
+  R["Maintenance"] --> N0["Corrective: fix bugs"]
+  R --> N1["Adaptive: new platform"]
+  R --> N2["Perfective: new features"]
+  R --> N3["Preventive: avoid future trouble"]
+```
+
 - **Configuration item:** anything we track: code, documents, tests.
 - **Baseline:** an approved version. After that, changes need permission.
 - **Version control:** stores every version. **Git** is the common tool. A **branch** is a separate line of work, and **merge** joins it back.
@@ -84,6 +92,15 @@ Of all maintenance work, perfective is usually said to be about half, and correc
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q53; [June 2019](../../previous-papers/2019.md?id=june-2019) Q58; [November 2020](../../previous-papers/2020.md?id=november-2020) Q20; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q23.
 
 ### Re-engineering and reverse engineering
+
+```mermaid
+flowchart TD
+  N0["Old code"] --> N1
+  N1["Reverse engineering: find the design"] --> N2
+  N2["Restructure"] --> N3
+  N3["Forward engineering"] --> N4
+  N4["New code"]
+```
 
 | Term | From → to |
 |---|---|

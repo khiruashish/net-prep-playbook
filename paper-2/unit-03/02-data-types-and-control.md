@@ -82,6 +82,12 @@ A **composite** type is built from others.
 
 ### Scope: static and dynamic, worked
 
+```mermaid
+flowchart TD
+  A["Name not found here"] --> S["Static scope: look in the enclosing block of the text"]
+  A --> D["Dynamic scope: look in the function that called"]
+```
+
 ```text
 x = 1
 procedure P: print x
@@ -92,6 +98,14 @@ main: call Q
 **Static scope:** P sees the x around its own text, so it prints **1**. **Dynamic scope:** P looks at its caller Q, so it prints **2**. C, Java and Python use static scope.
 
 ### Parameter passing, worked
+
+```mermaid
+flowchart LR
+  R["Parameter passing"] --> N0["By value: a copy goes in"]
+  R --> N1["By reference: the address goes in"]
+  R --> N2["By value-result: copy in, copy out"]
+  R --> N3["By name: the text is put in"]
+```
 
 ```text
 procedure swap(a, b): t = a; a = b; b = t

@@ -12,6 +12,14 @@
 
 **Start here.** Salt is good in food and bad in a well. A pollutant is *a substance in the wrong place or in too large an amount*.
 
+```mermaid
+flowchart TD
+  P["Pollutants"] --> A["Primary: sent out directly, such as CO"]
+  P --> B["Secondary: made in the air, such as ozone"]
+  P2["By decay"] --> C["Biodegradable: food waste"]
+  P2 --> D["Non-biodegradable: plastic"]
+```
+
 | | Primary | Secondary |
 |---|---|---|
 | Comes | Directly from the source | **Forms in the air** |

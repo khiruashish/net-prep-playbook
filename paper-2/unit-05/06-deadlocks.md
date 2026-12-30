@@ -12,6 +12,14 @@
 
 **Deadlock** is when everyone waits for someone else and nobody moves. Picture four cars at a crossing, each blocking the next.
 
+```mermaid
+flowchart LR
+  R["Four conditions, all needed"] --> N0["Mutual exclusion"]
+  R --> N1["Hold and wait"]
+  R --> N2["No preemption"]
+  R --> N3["Circular wait"]
+```
+
 **All four conditions must hold:**
 
 - **Mutual exclusion:** a resource is used by one at a time.
@@ -67,6 +75,15 @@ P1 waits for R1, held by P2. P2 waits for R2, held by P1. A loop with single cop
 ### Banker's algorithm, worked in full
 
 One resource type is easy; here are three: A, B, C. Free: (3, 3, 2).
+
+```mermaid
+flowchart TD
+  N0["Need = Max − Allocation"] --> N1
+  N1["Find a process with Need ≤ Available"] --> N2
+  N2["Let it finish, take back its resources"] --> N3
+  N3["Repeat"] --> N4
+  N4["All finish? Safe"]
+```
 
 | | Has | Maximum | Still needs |
 |---|---|---|---|

@@ -12,6 +12,14 @@
 
 **Quality** means the software does what is needed, reliably, and is pleasant to use and change.
 
+```mermaid
+flowchart TD
+  N0["SQA: plan and check the process"] --> N1
+  N1["Reviews: find errors early"] --> N2
+  N2["Testing: find errors in the product"] --> N3
+  N3["Quality product"]
+```
+
 **McCall's factors** come in three groups:
 
 - **Using it (operation):** correctness, reliability, efficiency, integrity, usability.
@@ -113,6 +121,15 @@ Hardware wears out, giving a **bathtub curve**: many early failures, few in the 
 **Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q49.
 
 ### CMM levels and availability, worked
+
+```mermaid
+flowchart TD
+  N0["1 Initial: no order"] --> N1
+  N1["2 Repeatable"] --> N2
+  N2["3 Defined"] --> N3
+  N3["4 Managed: measured"] --> N4
+  N4["5 Optimising: keeps improving"]
+```
 
 | Level | Key word | Typical practice |
 |---|---|---|

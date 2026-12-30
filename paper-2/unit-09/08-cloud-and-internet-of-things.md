@@ -51,6 +51,13 @@ PaaS.
 
 ### IaaS, PaaS and SaaS: who manages what
 
+```mermaid
+flowchart TD
+  N0["IaaS: rent machines, you manage the OS and up"] --> N1
+  N1["PaaS: rent a platform, you manage the app"] --> N2
+  N2["SaaS: just use the software"]
+```
+
 | | Own server | IaaS | PaaS | SaaS |
 |---|---|---|---|---|
 | App | You | You | You | Provider |
@@ -74,6 +81,15 @@ PaaS.
 ### Virtual servers and virtualisation types
 
 A **virtual server** looks like a whole machine but is a slice of one. **Types:** server, storage, network, desktop and application virtualisation. **Containers** (Docker) are lighter: they share the kernel. **Kubernetes** manages many containers.
+
+```mermaid
+flowchart TD
+  H["Hardware"] --> A["Type 1 hypervisor"]
+  A --> V["Guest systems"]
+  H --> O["Host OS"]
+  O --> B["Type 2 hypervisor"]
+  B --> W["Guest systems"]
+```
 
 **Worked example.** A server with 64 GB runs VMs of 8 GB each, with 8 GB kept for the hypervisor: 7 VMs.
 

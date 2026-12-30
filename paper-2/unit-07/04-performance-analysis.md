@@ -12,6 +12,17 @@
 
 We compare methods by how the work **grows** as the input grows, not by seconds on one machine.
 
+```mermaid
+flowchart TD
+  N0["O(1)"] --> N1
+  N1["O(log n)"] --> N2
+  N2["O(n)"] --> N3
+  N3["O(n log n)"] --> N4
+  N4["O(n²)"] --> N5
+  N5["O(2ⁿ)"] --> N6
+  N6["O(n!)"]
+```
+
 - **Big O (O):** an upper limit; grows no faster than this.
 - **Omega (Ω):** a lower limit; grows at least this fast.
 - **Theta (Θ):** both, so the exact growth.

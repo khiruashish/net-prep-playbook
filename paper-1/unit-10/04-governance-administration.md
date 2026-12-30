@@ -35,6 +35,14 @@ flowchart TD
 
 ### Types of universities
 
+```mermaid
+flowchart LR
+  R["Universities"] --> N0["Central: by Act of Parliament"]
+  R --> N1["State: by State Act"]
+  R --> N2["Deemed: by section 3 of the UGC Act"]
+  R --> N3["Private: by State Act"]
+```
+
 | Type | Made by | Example |
 |---|---|---|
 | **Central** | Act of **Parliament** | JNU, BHU |

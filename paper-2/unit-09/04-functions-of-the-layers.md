@@ -112,6 +112,18 @@ This is Go-back-N: packet 2 is sent again too.
 
 ### Random access: ALOHA and CSMA
 
+```mermaid
+flowchart TD
+  A["Station has a frame"] --> B{"Is the line free?"}
+  B -->|No| W["Wait"]
+  W --> B
+  B -->|Yes| S["Send and listen"]
+  S --> C{"Collision?"}
+  C -->|No| D["Done"]
+  C -->|Yes| J["Jam, wait a random time"]
+  J --> B
+```
+
 | Method | Rule | Best use |
 |---|---|---|
 | Pure ALOHA | Send at any time | 18.4% at G = 0.5 |
@@ -142,6 +154,13 @@ This is Go-back-N: packet 2 is sent again too.
 
 **Distance vector (Bellman-Ford):** my distance = cost to a neighbour + its distance; take the smallest.
 
+```mermaid
+flowchart LR
+  R["Routing"] --> N0["Distance vector: tell neighbours all, RIP"]
+  R --> N1["Link state: tell all about neighbours, OSPF"]
+  R --> N2["Path vector: between networks, BGP"]
+```
+
 **Worked example.** A's neighbours: B at cost 2 and C at cost 5. B says D is 4 away; C says D is 1 away. Through B: 6. Through C: 6. A tie, so either.
 
 **Count to infinity:** bad news travels slowly. Cures: **split horizon** (do not tell a neighbour what you learned from it), **poison reverse**, and a limit (16 means unreachable in RIP).
@@ -160,6 +179,14 @@ This is Go-back-N: packet 2 is sent again too.
 ### Congestion control
 
 **Open loop** prevents it; **closed loop** reacts. **Leaky bucket:** water drips out at a steady rate whatever comes in. **Token bucket:** saved tokens allow a burst.
+
+```mermaid
+flowchart LR
+  R["Congestion control"] --> N0["Before: open loop, good rules"]
+  R --> N1["After: closed loop, choke packets"]
+  R --> N2["Leaky bucket: steady output"]
+  R --> N3["Token bucket: allows short bursts"]
+```
 
 **Worked example.** Token bucket: capacity C = 1 Mb, token rate r = 2 Mbps, output M = 10 Mbps. Longest burst = C/(M − r) = 1/8 = **0.125 s**.
 

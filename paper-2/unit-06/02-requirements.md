@@ -12,6 +12,15 @@
 
 A **requirement** is something the software must do or be. Mistakes here are the costliest, because everything else is built on them.
 
+```mermaid
+flowchart TD
+  N0["Elicit: ask"] --> N1
+  N1["Analyse: sort and settle conflicts"] --> N2
+  N2["Specify: write the SRS"] --> N3
+  N3["Validate: check with the user"] --> N4
+  N4["Manage: control changes"]
+```
+
 - **Functional:** what it does. "The user can book a ticket."
 - **Non-functional:** how well it does it. "A page opens in 2 seconds." This covers speed, safety and ease of use.
 
@@ -40,6 +49,13 @@ Usually non-functional (security).
 </details>
 
 ### Functional and non-functional, with an example
+
+```mermaid
+flowchart LR
+  R["Requirements"] --> N0["Functional: what it does"]
+  R --> N1["Non-functional: how well it does it"]
+  R --> N2["Domain: rules of the field"]
+```
 
 For an online exam system:
 

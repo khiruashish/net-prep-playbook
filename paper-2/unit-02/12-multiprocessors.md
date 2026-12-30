@@ -107,6 +107,19 @@ Reading and setting must be a single step. If they were two, both processors mig
 
 Processor P1 and P2 both keep a copy of x = 5. P1 writes 7. P2 still sees 5: the caches are **incoherent**.
 
+```mermaid
+flowchart TD
+  M["Modified: only copy, changed"]
+  E["Exclusive: only copy, clean"]
+  S["Shared: others may have it"]
+  I["Invalid: do not use"]
+  E -->|"write"| M
+  E -->|"other reads"| S
+  M -->|"other reads"| S
+  S -->|"other writes"| I
+  I -->|"read miss"| S
+```
+
 | State | Meaning |
 |---|---|
 | Modified | Only copy, changed, memory is old |

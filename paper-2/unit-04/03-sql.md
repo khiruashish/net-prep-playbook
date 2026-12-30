@@ -12,6 +12,14 @@
 
 **SQL** is the language for talking to a relational database. It reads almost like English.
 
+```mermaid
+flowchart LR
+  R["SQL commands"] --> N0["DDL: CREATE, ALTER, DROP"]
+  R --> N1["DML: INSERT, UPDATE, DELETE, SELECT"]
+  R --> N2["DCL: GRANT, REVOKE"]
+  R --> N3["TCL: COMMIT, ROLLBACK"]
+```
+
 - Make a table: CREATE TABLE Student (id INT PRIMARY KEY, name VARCHAR(30), marks INT);
 - Add: INSERT INTO Student VALUES (1, 'Asha', 82);
 - Change: UPDATE Student SET marks = 85 WHERE id = 1;
@@ -84,6 +92,15 @@ Some questions and their answers:
 % means any text; _ means exactly one letter. DISTINCT removes repeats.
 
 ### Joins
+
+```mermaid
+flowchart LR
+  R["Joins"] --> N0["INNER: only matches"]
+  R --> N1["LEFT: all of the left table"]
+  R --> N2["RIGHT: all of the right table"]
+  R --> N3["FULL: all of both"]
+  R --> N4["CROSS: every pair"]
+```
 
 | Join | Keeps |
 |---|---|

@@ -17,6 +17,12 @@ flowchart LR
 
 ### Sources
 
+```mermaid
+flowchart LR
+  R["Sources of data"] --> N0["Primary: collected by you"]
+  R --> N1["Secondary: collected by others earlier"]
+```
+
 | | Primary | Secondary |
 |---|---|---|
 | Collected | By you, for this purpose | By others, for another purpose |
@@ -63,6 +69,15 @@ A phone number is made of digits but is **qualitative**: adding two of them has 
 | Panel | Many units at many times |
 
 ### Classification
+
+```mermaid
+flowchart TD
+  N0["Raw data"] --> N1
+  N1["Group by time, place, quality or size"] --> N2
+  N2["Table"] --> N3
+  N3["Chart"] --> N4
+  N4["Meaning"]
+```
 
 Putting data in groups that are alike. Bases:
 

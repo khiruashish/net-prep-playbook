@@ -44,6 +44,15 @@ No. The inverse of 2 would be 1/2, which is not a whole number.
 
 Each step adds one rule.
 
+```mermaid
+flowchart TD
+  N0["Closed: magma"] --> N1
+  N1["+ associative: semigroup"] --> N2
+  N2["+ identity: monoid"] --> N3
+  N3["+ inverse: group"] --> N4
+  N4["+ commutative: abelian group"]
+```
+
 | Structure | Closed | Associative | Identity | Inverse | Example |
 |---|---|---|---|---|---|
 | Groupoid (magma) | Yes | | | | Whole numbers with − |
@@ -96,6 +105,14 @@ A **direct product** G × H uses pairs and works on each part separately. Its si
 **Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q51.
 
 ### Rings, integral domains and fields
+
+```mermaid
+flowchart TD
+  N0["Ring"] --> N1
+  N1["Commutative ring with 1"] --> N2
+  N2["Integral domain: no zero divisors"] --> N3
+  N3["Field: every non-zero item has an inverse"]
+```
 
 - **Ring:** + makes an abelian group, × is associative, and × distributes over +. Integers are a ring.
 - **Integral domain:** a commutative ring with 1 and no **zero divisors**. A zero divisor is a non-zero item that gives 0 when multiplied by another non-zero item. In mod 6, 2 × 3 = 0, so ℤ₆ is not one.

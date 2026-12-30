@@ -79,6 +79,16 @@ A binary tree with n nodes has 2n pointers, but only n − 1 are used. So n + 1 
 
 ### Binary search tree: insert and delete
 
+```mermaid
+flowchart TD
+  A((50)) --> B((30))
+  A --> C((70))
+  B --> D((20))
+  B --> E((40))
+  C --> F((60))
+  C --> G((80))
+```
+
 To insert, compare and go left or right until there is a free place. To delete:
 
 - **Leaf:** remove it.
@@ -92,6 +102,14 @@ To insert, compare and go left or right until there is a free place. To delete:
 ### AVL rotations, worked
 
 **Balance factor** = height of left − height of right. It must be −1, 0 or 1.
+
+```mermaid
+flowchart TD
+  A{"Where was the item added?"} -->|"Left-Left"| R["One right rotation"]
+  A -->|"Right-Right"| L["One left rotation"]
+  A -->|"Left-Right"| X["Left, then right"]
+  A -->|"Right-Left"| Y["Right, then left"]
+```
 
 | Case | Insert | Fix |
 |---|---|---|

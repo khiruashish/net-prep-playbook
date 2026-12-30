@@ -29,6 +29,14 @@ Each corner of this triangle affects the others: test what you aimed at and taug
 
 **By time**
 
+```mermaid
+flowchart LR
+  R["Evaluation"] --> N0["Placement: before the course"]
+  R --> N1["Formative: during it"]
+  R --> N2["Diagnostic: to find a difficulty"]
+  R --> N3["Summative: at the end"]
+```
+
 | Type | When | Purpose | Example |
 |---|---|---|---|
 | Placement | At entry | Right level | Entrance test |

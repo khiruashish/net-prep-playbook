@@ -20,6 +20,16 @@
 
 ### Six pramanas
 
+```mermaid
+flowchart LR
+  R["Pramanas"] --> N0["Pratyaksha: perception"]
+  R --> N1["Anumana: inference"]
+  R --> N2["Upamana: comparison"]
+  R --> N3["Shabda: testimony"]
+  R --> N4["Arthapatti: implication"]
+  R --> N5["Anupalabdhi: absence"]
+```
+
 | Pramana | English | Example |
 |---|---|---|
 | **Pratyaksha** | Perception | I see the pot |
@@ -53,6 +63,15 @@ Contact of a sense with its object, giving knowledge that is without error and d
 *Laukika* (ordinary): outer by five senses, and inner by the mind. *Alaukika* (extraordinary): *samanyalakshana* (the class in the one), *jnanalakshana* (cold ice is "seen"), *yogaja* (of yogis).
 
 ### Inference (anumana)
+
+```mermaid
+flowchart TD
+  N0["Pratijna: the hill has fire"] --> N1
+  N1["Hetu: because it has smoke"] --> N2
+  N2["Udaharana: like a kitchen"] --> N3
+  N3["Upanaya: this hill has such smoke"] --> N4
+  N4["Nigamana: so it has fire"]
+```
 
 *Anu* = after, *mana* = knowledge: knowledge that comes **after** other knowledge.
 

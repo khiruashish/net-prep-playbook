@@ -63,6 +63,14 @@ A train has length, so ask what distance the *whole* train must cover.
 
 Let b be the boat's speed in still water and s the stream's speed.
 
+```mermaid
+flowchart LR
+  R["Speeds on a river"] --> N0["Downstream = boat + stream"]
+  R --> N1["Upstream = boat − stream"]
+  R --> N2["Boat = half of their sum"]
+  R --> N3["Stream = half of their difference"]
+```
+
 - **Downstream** = b + s. **Upstream** = b − s.
 - b = (down + up)/2 and s = (down − up)/2.
 
@@ -91,6 +99,14 @@ flowchart LR
 ### Pipes and cisterns
 
 It is the same idea, but a leak has a **negative** rate.
+
+```mermaid
+flowchart TD
+  A["Pipe A fills: + 1/a"] --> T["Tank: add the rates"]
+  B["Pipe B fills: + 1/b"] --> T
+  C["Leak empties: − 1/c"] --> T
+  T --> R["Time = 1 ÷ net rate"]
+```
 
 **Worked example.** A fills a tank in 6 h, B in 8 h, and C empties it in 12 h. Tank = 24 units. The rates are 4 + 3 − 2 = 5. Time = **4.8 h**.
 

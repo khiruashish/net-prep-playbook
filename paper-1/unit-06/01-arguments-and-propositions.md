@@ -10,6 +10,13 @@
 
 **Start here.** In daily life an argument is a quarrel. In logic it is a **claim with reasons**. The reasons are *premises*; the claim is the *conclusion*.
 
+```mermaid
+flowchart TD
+  N0["Premise 1 + Premise 2"] --> N1
+  N1["Therefore"] --> N2
+  N2["Conclusion"]
+```
+
 > All servers need power. This machine is a server. **So** this machine needs power.
 
 | Shows a premise | Shows a conclusion |
@@ -19,6 +26,15 @@
 **Not arguments:** a report, an explanation of a known fact, a command, a conditional sentence alone ("If it rains, we stay").
 
 ### Valid, sound, strong
+
+```mermaid
+flowchart TD
+  A{"Does the conclusion follow?"} -->|No| I["Invalid"]
+  A -->|Yes| V["Valid"]
+  V --> B{"Are the premises true?"}
+  B -->|Yes| S["Sound"]
+  B -->|No| U["Valid but not sound"]
+```
 
 | Word | Used for | Means |
 |---|---|---|

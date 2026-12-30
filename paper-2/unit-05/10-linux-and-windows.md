@@ -46,6 +46,15 @@ grep.
 
 Linux follows UNIX ideas: many users, small tools that work together, text as the common form. Three parts: **kernel**, **system libraries**, **system utilities**.
 
+```mermaid
+flowchart TD
+  N0["User programs"] --> N1
+  N1["Shell and libraries"] --> N2
+  N2["System call interface"] --> N3
+  N3["Linux kernel and modules"] --> N4
+  N4["Hardware"]
+```
+
 A **loadable module** is a piece of kernel, such as a driver, that is added or removed while running (insmod, rmmod). So the kernel stays small and need not be rebuilt.
 
 ### Linux processes and scheduling
