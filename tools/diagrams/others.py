@@ -334,3 +334,34 @@ d.box(180,132,100,46,'MDR',sub='word');d.box(24,132,96,46,'IR',sub='instruction'
 d.path('M176 214H214L230 224L246 214H284L264 244H196Z',fill=BLUE);d.text(230,239,'ALU',b=1,size=13)
 d.line((120,67),(180,67),arrow=1);d.line((280,67),(330,67),arrow=1);d.line((280,155),(330,155),arrow=1);d.line((330,155),(280,155),arrow=1);d.line((180,155),(120,155),arrow=1);d.line((72,178),(72,222),arrow=1);d.line((265,178),(265,214),arrow=1);d.line((230,244),(230,264),arrow=1);d.line((180,287),(160,287),(160,200),(200,200),(200,214),c=ROSE,arrow=1)
 d.text(150,59,'1',c=ROSE,b=1);d.text(306,59,'2',c=ROSE,b=1);d.text(306,147,'3',c=ROSE,b=1);d.text(150,147,'4',c=ROSE,b=1)
+# ---- registers and flags
+d=D('register-8-bit',430,190,'8-bit register: eight D flip-flops with one shared clock, holding 10110101')
+for i,v in enumerate('10110101'):
+    x=16+51*i;d.text(x+20,18,f'D{"₇₆₅₄₃₂₁₀"[i]}',size=13,b=1);d.line((x+20,22),(x+20,42),arrow=1);d.box(x,42,40,52,v,size=18);d.path(f'M{x+13} 94L{x+20} 84L{x+27} 94');d.line((x+20,94),(x+20,132));d.dot(x+20,132)
+    d.text(x+20,164,2**(7-i),size=13,c=ROSE if v=='1' else INK,b=v=='1')
+d.line((16,132),(413,132));d.text(16,150,'Clock','start',size=13,b=1);d.text(215,184,'128 + 32 + 16 + 4 + 1 = 181',c=ROSE,b=1,size=14);assert int('10110101',2)==181
+d=D('flag-register-8085',430,165,'Flag register of the 8085: bit 7 sign, bit 6 zero, bit 4 auxiliary carry, bit 2 parity, bit 0 carry')
+for i,(t,n) in enumerate((('S','Sign'),('Z','Zero'),('–',''),('AC','Half carry'),('–',''),('P','Parity'),('–',''),('CY','Carry'))):
+    x=15+50*i;d.text(x+25,20,7-i,size=13);d.box(x,28,50,42,t,fill='#fff' if t=='–' else BLUE if t=='AC' else '#fbd9e6',size=17);d.text(x+25,92,n.split(' ')[0],size=13,c=ROSE);d.text(x+25,108,(n.split(' ')+[''])[1],size=13,c=ROSE)
+d.text(215,146,'– means not used. The 8085 has no overflow flag.',size=14)
+d=D('register-sizes-x86',430,215,'One register seen at four sizes: RAX 64 bits, EAX 32, AX 16, AH and AL 8 bits each')
+for r,(n,w) in enumerate((('RAX',64),('EAX',32),('AX',16))):
+    W=w*5.4;d.text(56,34+44*r,n,'end',b=1);d.box(412-W,14+44*r,W,32,f'{w} bits',fill=[TINT,BLUE,'#d9f0e3'][r],size=14)
+d.text(56,166,'AH, AL','end',b=1);d.box(412-86.4,146,43.2,32,'AH',fill='#fff1c9',size=14);d.box(412-43.2,146,43.2,32,'AL',fill='#fbd9e6',size=14);d.text(412,198,'8 bits each','end',size=13)
+d=D('register-map',430,330,'Registers of a CPU in two groups: general-purpose, and special-purpose for memory, control, status, stack and index, and devices')
+d.box(150,6,130,36,'CPU registers',fill=BLUE)
+d.box(10,76,120,40,'General',sub='',fill='#d9f0e3');d.box(150,76,270,40,'Special-purpose',fill='#fbd9e6')
+d.line((190,42),(70,76),arrow=1);d.line((240,42),(285,76),arrow=1)
+d.box(10,140,120,60,'R0, R1, R2 …',sub='any job',size=14);d.line((70,116),(70,140),arrow=1)
+for (x,y,t,s) in((150,140,'Memory','MAR, MDR (MBR)'),(290,140,'Control','PC, IR, TR'),(150,204,'Arithmetic','AC, flag register'),(290,204,'Address help','SP, index, base'),(150,268,'Devices','INPR, OUTR')):d.box(x,y,130,52,t,sub=s,size=14)
+d.line((285,116),(285,294),(280,294));[d.line((285,yy),(xx,yy)) for yy in(166,230) for xx in(280,290)]
+d=D('index-register-walk',430,190,'An index register walking through an array that starts at address 500')
+v=[12,7,25,9,31]
+for i,a in enumerate(v):d.box(120+60*i,60,60,44,a,fill='#fbd9e6' if i==2 else '#fff',size=17);d.text(150+60*i,50,500+i,size=13);d.text(150+60*i,126,f'X = {i}',size=13,c=ROSE if i==2 else INK,b=i==2)
+d.text(110,88,'Array','end',b=1);d.text(110,50,'Address','end',size=13);d.text(110,126,'Index','end',size=13)
+d.path('M270 136V150',c=ROSE,arrow=0);d.text(215,172,'LDA 500, X with X = 2 reads box 500 + 2 = 502, which is 25',size=14,c=ROSE,b=1);d.text(215,20,'The instruction stays the same. Only X changes.',b=1,size=14)
+d=D('program-counter-steps',430,225,'Program counter: it goes up by one at each fetch, and a jump instruction loads a new address')
+P=[(200,'LDA 500'),(201,'ADD 501'),(202,'JMP 205'),(203,'…'),(204,'…'),(205,'STA 502')]
+for i,(a,t) in enumerate(P):d.box(150,14+33*i,130,33,t,fill=BLUE if i in(0,1,2,5) else '#fff',size=14);d.text(142,36+33*i,a,'end',size=14,b=1)
+for i in(0,1):d.path(f'M282 {30+33*i}C305 {32+33*i} 305 {56+33*i} 284 {59+33*i}',arrow=1);d.text(308,50+33*i,'PC + 1','start',size=14)
+d.path('M282 100C400 105 400 190 284 194',c=ROSE,arrow=1);d.text(374,140,'jump:','start',c=ROSE,size=14,b=1);d.text(374,157,'PC ← 205'.split(' ← ')[0]+' ← 205','start',c=ROSE,size=12,b=1);d.text(20,100,'PC holds',  'start',size=14);d.text(20,117,'the next','start',size=14);d.text(20,134,'address','start',size=14)

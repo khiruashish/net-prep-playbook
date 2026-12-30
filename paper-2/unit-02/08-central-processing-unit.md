@@ -118,6 +118,8 @@ After each calculation the ALU sets **flags**: **Z** (zero), **S** (negative), *
 
 **Worked example.** 0111 + 0001 = 1000 in 4 bits. As signed numbers 7 + 1 gives −8, so V = 1. There is no carry out, so C = 0.
 
+All the flags, with 8-bit examples: [flag register](06-basic-computer-organization.md?id=flag-register-zero-carry-parity-sign-and-overflow).
+
 **Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q83.
 
 ### RISC and CISC
