@@ -1,0 +1,52 @@
+{
+"n": 7,
+"name": "Data Structures and Algorithms",
+"len": 1453,
+"topics": [
+{
+"t": "Arrays, stacks, queues, linked lists",
+"p": "/paper-2/unit-07/01-arrays-stacks-queues-linked-lists",
+"at": 10.2
+},
+{
+"t": "Trees",
+"p": "/paper-2/unit-07/02-trees",
+"at": 185.6
+},
+{
+"t": "Graphs and hashing",
+"p": "/paper-2/unit-07/03-graphs-and-hashing",
+"at": 349.6
+},
+{
+"t": "Performance analysis",
+"p": "/paper-2/unit-07/04-performance-analysis",
+"at": 502.0
+},
+{
+"t": "Searching and sorting",
+"p": "/paper-2/unit-07/05-searching-and-sorting",
+"at": 651.0
+},
+{
+"t": "Design techniques",
+"p": "/paper-2/unit-07/06-design-techniques",
+"at": 823.0
+},
+{
+"t": "Graph algorithms",
+"p": "/paper-2/unit-07/07-graph-algorithms",
+"at": 1007.0
+},
+{
+"t": "Complexity theory",
+"p": "/paper-2/unit-07/08-complexity-theory",
+"at": 1155.2
+},
+{
+"t": "Advanced algorithms",
+"p": "/paper-2/unit-07/09-advanced-algorithms",
+"at": 1280.2
+}
+]
+}

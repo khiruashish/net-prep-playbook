@@ -1,0 +1,1483 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.693
+UGC NET, paper 2. Unit 3: Programming Languages and Computer Graphics. This video explains every subtopic from zero, in 9 topics.
+
+00:00:10.600 --> 00:00:13.413
+Topic 1. Language design and translation.
+
+00:00:14.200 --> 00:00:23.845
+A letter written in Hindi must be translated for a reader who knows only Tamil. A program written by you must be translated for a machine that knows only 0 and 1.
+
+00:00:24.600 --> 00:00:26.488
+First, some words that you will need.
+
+00:00:27.000 --> 00:00:29.062
+Syntax: the form of a sentence.
+
+00:00:29.600 --> 00:00:31.175
+Semantics: its meaning.
+
+00:00:31.600 --> 00:00:33.892
+Token: the smallest word of a program.
+
+00:00:34.400 --> 00:00:36.646
+Binding: joining a name with a property.
+
+00:00:37.000 --> 00:00:38.996
+Paradigm: a style of programming.
+
+00:00:39.400 --> 00:00:42.091
+Compiler: translates the whole program first.
+
+00:00:42.600 --> 00:00:45.595
+Interpreter: translates and runs step by step.
+
+00:00:46.000 --> 00:00:52.655
+Here is the whole picture: Characters, then Tokens, then Parse tree, then Meaning check, then Better code, then Machine code.
+
+00:00:53.600 --> 00:00:55.465
+Programming language concepts.
+
+00:00:56.000 --> 00:00:59.627
+A good language is clear, regular, safe and suited to its job.
+
+00:01:00.200 --> 00:01:01.861
+The main points. Readable.
+
+00:01:02.200 --> 00:01:03.370
+Easy to write.
+
+00:01:03.800 --> 00:01:04.714
+Reliable.
+
+00:01:05.200 --> 00:01:06.566
+Reasonable cost.
+
+00:01:07.200 --> 00:01:10.607
+Where it helps: Comparing languages and learning a new one quickly.
+
+00:01:11.200 --> 00:01:17.757
+A common mistake. No language is best for everything. Speed, safety and ease pull in different directions.
+
+00:01:18.400 --> 00:01:19.899
+Paradigms and models.
+
+00:01:20.400 --> 00:01:23.139
+A paradigm is a way of thinking about a program.
+
+00:01:23.800 --> 00:01:26.728
+The main points. Imperative: do this, then that, C.
+
+00:01:27.200 --> 00:01:30.635
+Object-oriented: objects that send messages, Java.
+
+00:01:31.000 --> 00:01:33.594
+Functional: calculate with functions, Haskell.
+
+00:01:34.000 --> 00:01:36.435
+Logic: state facts and ask, Prolog.
+
+00:01:37.000 --> 00:01:40.745
+Where it helps: Many modern languages, such as Python, mix several.
+
+00:01:41.400 --> 00:01:42.989
+Programming environments.
+
+00:01:43.400 --> 00:01:48.466
+The tools around a language: editor, compiler, debugger, libraries, version control.
+
+00:01:49.000 --> 00:01:52.281
+The advantage: Finds mistakes early and saves typing.
+
+00:01:52.800 --> 00:01:55.360
+The limit: Large tools can be slow to learn.
+
+00:01:56.000 --> 00:01:57.425
+Virtual computers.
+
+00:01:57.800 --> 00:02:04.511
+A machine made by software on top of the real one. The Java Virtual Machine runs the same bytecode on any system.
+
+00:02:05.200 --> 00:02:07.720
+The advantages: Write once, run anywhere.
+
+00:02:08.200 --> 00:02:08.890
+Safer.
+
+00:02:09.400 --> 00:02:11.248
+The limit: Some loss of speed.
+
+00:02:11.800 --> 00:02:13.079
+Binding times.
+
+00:02:13.600 --> 00:02:18.351
+When a property is fixed: at language design, compile, link, load or run time.
+
+00:02:19.000 --> 00:02:25.045
+For example: In C, int x binds the type while compiling. In Python, the type is bound while running.
+
+00:02:25.600 --> 00:02:28.146
+The advantages: Early binding: fast.
+
+00:02:28.600 --> 00:02:30.332
+Late binding: flexible.
+
+00:02:31.000 --> 00:02:32.813
+Programming language syntax.
+
+00:02:33.200 --> 00:02:36.824
+Rules for correct form, usually written as a grammar, BNF.
+
+00:02:37.400 --> 00:02:44.752
+For example: x equals 5 plus, and then nothing, breaks the syntax. The stone eats music has good syntax and poor meaning.
+
+00:02:45.400 --> 00:02:49.094
+The advantage: Exact grammar: people and compilers agree.
+
+00:02:49.600 --> 00:02:51.588
+The limit: Says nothing about meaning.
+
+00:02:52.200 --> 00:02:53.992
+Stages in translation.
+
+00:02:54.400 --> 00:03:04.001
+Analysis reads and understands the program: lexical, syntactic, semantic. Synthesis builds the result: optimisation, code generation, linking.
+
+00:03:04.600 --> 00:03:09.448
+Where it helps: Explains which messages come from the scanner, the parser and the linker.
+
+00:03:10.000 --> 00:03:11.830
+Formal translation models.
+
+00:03:12.200 --> 00:03:18.775
+Regular grammars describe tokens, context-free grammars describe structure, and attribute grammars add meaning.
+
+00:03:19.400 --> 00:03:22.518
+Where it helps: Tools that write scanners and parsers for you.
+
+00:03:23.800 --> 00:03:26.042
+Topic 2. Data types and control.
+
+00:03:26.800 --> 00:03:35.753
+A box for eggs and a box for shoes have different shapes. A data type tells the computer what shape of box is needed and what may be done with its content.
+
+00:03:36.600 --> 00:03:38.488
+First, some words that you will need.
+
+00:03:39.000 --> 00:03:41.605
+Data object: a place that holds a value.
+
+00:03:42.000 --> 00:03:43.528
+Scalar: one value.
+
+00:03:44.000 --> 00:03:46.098
+Composite: made of several values.
+
+00:03:46.600 --> 00:03:48.502
+Scope: where a name can be used.
+
+00:03:49.000 --> 00:03:51.458
+Lifetime: how long the object exists.
+
+00:03:52.000 --> 00:03:58.708
+Here is the whole picture. Data types: Scalar: number character Boolean, Composite: array record union set.
+
+00:03:59.600 --> 00:04:00.982
+Types and objects.
+
+00:04:01.400 --> 00:04:08.960
+An object has a type, a value, a place and a lifetime. The type decides the size, the allowed values and the allowed operations.
+
+00:04:09.600 --> 00:04:12.805
+The main points. Static typing: checked before running.
+
+00:04:13.200 --> 00:04:15.355
+Dynamic typing: checked while running.
+
+00:04:15.800 --> 00:04:17.801
+Strong: few hidden conversions.
+
+00:04:18.400 --> 00:04:20.935
+The advantage: Types catch mistakes early.
+
+00:04:21.600 --> 00:04:23.945
+The limit: Strict types need more writing.
+
+00:04:24.600 --> 00:04:26.111
+Scalar data types.
+
+00:04:26.600 --> 00:04:31.535
+One value at a time: integer, real, character, Boolean, enumeration, pointer.
+
+00:04:32.200 --> 00:04:35.241
+Where it helps: Counters, prices, yes or no answers.
+
+00:04:35.800 --> 00:04:37.379
+Composite data types.
+
+00:04:37.800 --> 00:04:39.823
+Several values under one name.
+
+00:04:40.400 --> 00:04:43.489
+The main points. Array: same type, reached by number.
+
+00:04:43.800 --> 00:04:47.021
+Record or structure: different types, reached by name.
+
+00:04:47.400 --> 00:04:49.751
+Union: different types sharing one place.
+
+00:04:50.200 --> 00:04:51.265
+String.
+
+00:04:51.600 --> 00:04:52.338
+Set.
+
+00:04:52.800 --> 00:04:53.453
+File.
+
+00:04:54.000 --> 00:04:57.127
+The advantages: Array: quick access by index.
+
+00:04:57.600 --> 00:04:59.215
+Union: saves memory.
+
+00:04:59.800 --> 00:05:02.874
+The limits: Array: fixed size in many languages.
+
+00:05:03.200 --> 00:05:05.547
+Union: you must remember what is stored.
+
+00:05:06.200 --> 00:05:07.554
+Sequence control.
+
+00:05:08.000 --> 00:05:12.007
+The order of work: sequence, selection, if, switch, repetition, for, while.
+
+00:05:12.600 --> 00:05:16.839
+Where it helps: Every program is built from sequence, choice and repetition.
+
+00:05:17.400 --> 00:05:21.982
+A common mistake. These three are enough for every program, Bohm and Jacopini.
+
+00:05:22.600 --> 00:05:24.139
+Subprogram control.
+
+00:05:24.600 --> 00:05:28.954
+Calling a function moves control there and back. Parameters carry the data.
+
+00:05:29.600 --> 00:05:32.312
+The main points. Call by value: gets a copy.
+
+00:05:32.800 --> 00:05:34.977
+Call by reference: gets the original.
+
+00:05:35.400 --> 00:05:38.555
+Call by name: the expression is used again each time.
+
+00:05:39.200 --> 00:05:43.672
+For example: You give a photocopy of a form, value, or the form itself, reference.
+
+00:05:44.200 --> 00:05:46.499
+The advantage: Write once, use often.
+
+00:05:47.000 --> 00:05:49.955
+The limit: Every call costs a little time and memory.
+
+00:05:50.600 --> 00:05:51.237
+Scope.
+
+00:05:51.600 --> 00:05:57.925
+In static scope a name is found from the program text. In dynamic scope it is found from the chain of calls.
+
+00:05:58.600 --> 00:06:01.623
+The advantage: Static: easy to read and check.
+
+00:06:02.800 --> 00:06:04.718
+Topic 3. Programming in C.
+
+00:06:05.400 --> 00:06:15.133
+C is like a manual car. It gives full control and high speed, but you must change the gears yourself. Operating systems and small machines are still written in it.
+
+00:06:16.000 --> 00:06:17.887
+First, some words that you will need.
+
+00:06:18.400 --> 00:06:21.169
+Token: smallest unit, such as int or plus.
+
+00:06:21.600 --> 00:06:23.575
+Identifier: a name you choose.
+
+00:06:24.000 --> 00:06:26.428
+Pointer: a variable that holds an address.
+
+00:06:26.800 --> 00:06:28.913
+Header: a file with declarations.
+
+00:06:29.400 --> 00:06:32.322
+Preprocessor: works on the text before compiling.
+
+00:06:32.800 --> 00:06:39.380
+Here is the whole picture: hello.c, then Preprocessor, then Compiler, then Assembler, then Linker, then Program.
+
+00:06:40.200 --> 00:06:41.297
+What C is.
+
+00:06:41.800 --> 00:06:47.800
+A small, fast, compiled language made by Dennis Ritchie in the early 1970s.
+
+00:06:48.400 --> 00:06:50.215
+The main points. Procedural.
+
+00:06:50.600 --> 00:06:51.903
+Close to the hardware.
+
+00:06:52.400 --> 00:06:53.562
+Few keywords.
+
+00:06:54.000 --> 00:06:55.152
+Portable.
+
+00:06:55.800 --> 00:06:57.492
+The advantages: Speed.
+
+00:06:57.800 --> 00:06:59.113
+Small programs.
+
+00:06:59.600 --> 00:07:01.747
+Basis of many later languages.
+
+00:07:02.400 --> 00:07:04.449
+The limits: No check of array limits.
+
+00:07:04.800 --> 00:07:06.742
+Memory is managed by hand.
+
+00:07:07.200 --> 00:07:08.338
+No classes.
+
+00:07:09.000 --> 00:07:13.214
+Where it helps: Operating systems, embedded devices, databases.
+
+00:07:13.800 --> 00:07:16.380
+Tokens, identifiers and data types.
+
+00:07:16.800 --> 00:07:23.552
+Tokens are keywords, names, constants, strings, operators and punctuation. Names cannot begin with a digit.
+
+00:07:24.200 --> 00:07:26.628
+The main points. char, int, float, double.
+
+00:07:27.000 --> 00:07:30.226
+short, long, signed, unsigned change size or sign.
+
+00:07:30.800 --> 00:07:33.537
+Where it helps: Good names make programs readable.
+
+00:07:34.200 --> 00:07:39.858
+A common mistake. Sizes depend on the machine. Only size of, char, equals 1 is fixed.
+
+00:07:40.400 --> 00:07:41.754
+Sequence control.
+
+00:07:42.200 --> 00:07:45.121
+if, else, switch, for, while, do-while, break, continue.
+
+00:07:45.800 --> 00:07:49.880
+For example: do-while runs at least once; while may run zero times.
+
+00:07:50.400 --> 00:07:52.993
+The limit: goto makes programs hard to follow.
+
+00:07:53.600 --> 00:07:57.372
+A common mistake. equals puts a value and equals compares.
+
+00:07:58.000 --> 00:08:00.176
+Functions and subprogram control.
+
+00:08:00.600 --> 00:08:08.519
+A function does one job and may return one value. C passes everything by value; to change the caller's variable, pass its address.
+
+00:08:09.200 --> 00:08:11.654
+The advantage: Reuse, easy testing.
+
+00:08:12.200 --> 00:08:14.331
+The limits: Calls cost a little time.
+
+00:08:14.800 --> 00:08:17.176
+Deep recursion can overflow the stack.
+
+00:08:17.800 --> 00:08:18.975
+Arrays.
+
+00:08:19.400 --> 00:08:22.478
+Equal boxes side by side, numbered from 0.
+
+00:08:23.000 --> 00:08:27.292
+For example: int a 5: boxes a 0 to a 4. a 5 is outside.
+
+00:08:27.800 --> 00:08:29.663
+The advantage: Quick access.
+
+00:08:30.200 --> 00:08:32.358
+The limit: Fixed size, no limit check.
+
+00:08:33.000 --> 00:08:34.553
+Structures and unions.
+
+00:08:35.000 --> 00:08:41.698
+A structure keeps different things together, each in its own place. A union keeps them in the same place, one at a time.
+
+00:08:42.200 --> 00:08:49.525
+For example: int 4 bytes and char 1: a union needs 4. A structure needs at least 5, usually 8 because of padding.
+
+00:08:50.200 --> 00:08:53.103
+The advantages: Structure: groups different facts.
+
+00:08:53.600 --> 00:08:55.215
+Union: saves memory.
+
+00:08:55.800 --> 00:08:59.577
+The limit: Union: only the last stored member is safe to read.
+
+00:09:00.200 --> 00:09:01.326
+Strings.
+
+00:09:01.800 --> 00:09:06.072
+An array of characters that ends with a null character, written backslash zero.
+
+00:09:06.600 --> 00:09:08.824
+For example: cat needs 4 bytes.
+
+00:09:09.400 --> 00:09:12.489
+The limit: Forgetting the last byte causes strange errors.
+
+00:09:13.000 --> 00:09:13.896
+Pointers.
+
+00:09:14.400 --> 00:09:18.238
+A pointer stores where something is, like a house address on paper.
+
+00:09:18.800 --> 00:09:20.881
+The main points. and gives the address.
+
+00:09:21.200 --> 00:09:22.763
+star goes to the address.
+
+00:09:23.400 --> 00:09:27.727
+The advantage: Dynamic memory, quick passing of large data, linked lists.
+
+00:09:28.400 --> 00:09:31.370
+The limit: Wild or null pointers crash programs.
+
+00:09:32.000 --> 00:09:33.186
+File handling.
+
+00:09:33.600 --> 00:09:37.328
+Open, use, close: fopen, fprintf or fread, fclose.
+
+00:09:38.000 --> 00:09:39.740
+The main points. r read.
+
+00:09:40.200 --> 00:09:42.729
+w write and erase old content.
+
+00:09:43.200 --> 00:09:44.489
+a add at the end.
+
+00:09:45.000 --> 00:09:48.041
+Where it helps: Saving data after the program ends.
+
+00:09:48.600 --> 00:09:50.139
+Command-line arguments.
+
+00:09:50.600 --> 00:09:55.585
+Words typed after the program name reach main through argc, count, and argv, texts.
+
+00:09:56.200 --> 00:10:02.239
+For example: copy a.txt b.txt: argc equals 3, argv, 0, is copy.
+
+00:10:02.800 --> 00:10:06.490
+Where it helps: Tools such as copy programs that take file names.
+
+00:10:07.000 --> 00:10:08.145
+Preprocessor.
+
+00:10:08.600 --> 00:10:14.173
+Lines that begin with a hash sign are handled before compiling: include, define, and if-def.
+
+00:10:14.800 --> 00:10:25.142
+For example: Define SQ of x as x star x. Then SQ of 1 plus 2 becomes 1 plus 2 star 1 plus 2, which is 5 and not 9. So write brackets.
+
+00:10:25.800 --> 00:10:28.640
+The advantage: Constants and conditional code.
+
+00:10:29.200 --> 00:10:31.985
+The limit: A macro is only text replacement.
+
+00:10:33.200 --> 00:10:35.706
+Topic 4. Object-oriented programming.
+
+00:10:36.400 --> 00:10:43.732
+A cookie cutter is a class and each cookie is an object. One cutter makes many cookies of the same shape, each with its own topping.
+
+00:10:44.600 --> 00:10:46.487
+First, some words that you will need.
+
+00:10:47.000 --> 00:10:48.149
+Class: a plan.
+
+00:10:48.600 --> 00:10:50.666
+Object: a thing made from the plan.
+
+00:10:51.200 --> 00:10:52.839
+Attribute: what it knows.
+
+00:10:53.200 --> 00:10:54.643
+Method: what it does.
+
+00:10:55.000 --> 00:10:56.884
+Message: a call to a method.
+
+00:10:57.400 --> 00:10:59.075
+Here is the whole picture.
+
+00:11:03.600 --> 00:11:05.380
+Object-oriented programming.
+
+00:11:05.800 --> 00:11:09.499
+Build a program from objects that keep their data and actions together.
+
+00:11:10.000 --> 00:11:11.792
+The advantages: Reuse.
+
+00:11:12.200 --> 00:11:13.493
+Easy to change.
+
+00:11:13.800 --> 00:11:15.238
+Fits the real world.
+
+00:11:15.800 --> 00:11:17.268
+The limits: More planning.
+
+00:11:17.600 --> 00:11:18.755
+Can be slower.
+
+00:11:19.200 --> 00:11:21.031
+Too much for tiny programs.
+
+00:11:21.600 --> 00:11:25.214
+Where it helps: Large business software, games, apps with windows.
+
+00:11:25.800 --> 00:11:27.997
+Class, object and instantiation.
+
+00:11:28.400 --> 00:11:33.734
+Making an object from a class is called instantiation. Each object has its own data.
+
+00:11:34.400 --> 00:11:38.233
+For example: Class Car; objects myCar, red, and yourCar, blue.
+
+00:11:38.800 --> 00:11:42.613
+Where it helps: One class Student, thousands of student objects.
+
+00:11:43.200 --> 00:11:44.564
+Encapsulation.
+
+00:11:45.000 --> 00:11:48.766
+Data is wrapped with the methods that use it, and hidden from outside.
+
+00:11:49.400 --> 00:11:54.524
+Picture it like this. A cash machine: you use the buttons and never touch the money box.
+
+00:11:55.200 --> 00:11:57.170
+The advantages: Safe data.
+
+00:11:57.600 --> 00:12:00.319
+The inside can change without breaking other code.
+
+00:12:01.000 --> 00:12:03.501
+The limit: Extra methods to read and write.
+
+00:12:04.200 --> 00:12:05.239
+Inheritance.
+
+00:12:05.600 --> 00:12:10.942
+A new class takes over the features of an old one and adds its own. It is an is a relation.
+
+00:12:11.600 --> 00:12:14.737
+Single, multiple, multilevel, hierarchical, hybrid.
+
+00:12:15.400 --> 00:12:17.147
+Look at the picture for a moment.
+
+00:12:21.800 --> 00:12:24.224
+The advantage: Reuse of tested code.
+
+00:12:24.800 --> 00:12:28.496
+The limits: Tight link: a change in the parent hits all children.
+
+00:12:28.800 --> 00:12:32.190
+Multiple inheritance can be ambiguous, diamond problem.
+
+00:12:32.800 --> 00:12:34.052
+Abstract class.
+
+00:12:34.600 --> 00:12:41.155
+A class that is only a common idea, so no object can be made from it. Children must fill in the missing methods.
+
+00:12:41.800 --> 00:12:46.254
+For example: Shape has area, without a body. Circle and Square give the body.
+
+00:12:46.800 --> 00:12:50.678
+The advantage: Forces every child to supply the promised function.
+
+00:12:51.200 --> 00:12:53.839
+The limit: Cannot be made into an object itself.
+
+00:12:54.400 --> 00:12:55.535
+Polymorphism.
+
+00:12:56.000 --> 00:13:00.601
+One name, many forms. The same call behaves differently for different objects.
+
+00:13:01.200 --> 00:13:03.784
+The main points. Compile time: overloading.
+
+00:13:04.200 --> 00:13:06.837
+Run time: overriding with virtual methods.
+
+00:13:07.400 --> 00:13:10.797
+For example: speak, gives Woof for a dog and Meow for a cat.
+
+00:13:11.400 --> 00:13:15.247
+The advantage: New kinds can be added without changing old code.
+
+00:13:15.800 --> 00:13:18.487
+The limit: Run-time choice costs a little time.
+
+00:13:19.600 --> 00:13:22.168
+Topic 5. Programming in C plus plus.
+
+00:13:22.800 --> 00:13:30.298
+C plus plus is C with extra gears: you can still drive as in C, but you also have classes, templates and safer tools.
+
+00:13:31.000 --> 00:13:32.888
+First, some words that you will need.
+
+00:13:33.400 --> 00:13:35.898
+Constructor: runs when an object is made.
+
+00:13:36.400 --> 00:13:38.361
+Destructor: runs when it dies.
+
+00:13:38.800 --> 00:13:41.009
+Reference: another name for a variable.
+
+00:13:41.400 --> 00:13:43.849
+Template: a pattern for code with any type.
+
+00:13:44.200 --> 00:13:46.750
+Exception: a signal that something went wrong.
+
+00:13:47.200 --> 00:13:54.583
+Here is the whole picture: Object created, then Constructor, then Object is used, then Destructor, then Memory returned.
+
+00:13:55.400 --> 00:13:58.082
+Tokens, variables, types and operators.
+
+00:13:58.600 --> 00:14:03.987
+Like C, with bool, references, new and delete, and:: for scope. const makes a value fixed.
+
+00:14:04.600 --> 00:14:06.856
+The advantage: Type-safe constants.
+
+00:14:07.400 --> 00:14:09.287
+The limit: Many rules to learn.
+
+00:14:09.800 --> 00:14:11.145
+Control statements.
+
+00:14:11.600 --> 00:14:15.247
+The same as in C, plus a range for loop: for, int x: list.
+
+00:14:15.800 --> 00:14:18.613
+Where it helps: Menus, repeated input, searching.
+
+00:14:19.200 --> 00:14:21.267
+Functions and parameter passing.
+
+00:14:21.800 --> 00:14:28.585
+By value, copy, by reference, int and x, or by pointer. Functions may have default arguments and be inline.
+
+00:14:29.200 --> 00:14:32.348
+The advantage: Reference: no copy, simple writing.
+
+00:14:33.000 --> 00:14:37.264
+A common mistake. Pass large objects as const reference: quick and safe.
+
+00:14:37.800 --> 00:14:39.311
+Classes and objects.
+
+00:14:39.800 --> 00:14:45.318
+private members are for the class only, protected ones also for children, public ones for all.
+
+00:14:46.000 --> 00:14:49.338
+The main points. static member: one for the whole class.
+
+00:14:49.800 --> 00:14:52.193
+friend: an outsider with special permission.
+
+00:14:52.600 --> 00:14:54.884
+this: address of the present object.
+
+00:14:55.400 --> 00:14:58.893
+The advantage: Data and functions stay together, protected.
+
+00:14:59.400 --> 00:15:01.300
+Constructors and destructors.
+
+00:15:01.800 --> 00:15:10.772
+A constructor has the class name and no return type. Kinds: default, with parameters, copy. A destructor has a tilde sign before the class name.
+
+00:15:11.400 --> 00:15:16.249
+The advantage: No forgotten starting values; memory is given back by itself.
+
+00:15:16.800 --> 00:15:20.624
+The limit: A missing destructor for memory taken with new causes leaks.
+
+00:15:21.200 --> 00:15:24.864
+A common mistake. Parents are built first and destroyed last.
+
+00:15:25.400 --> 00:15:26.491
+Overloading.
+
+00:15:27.000 --> 00:15:31.708
+The same name with different parameters, or an operator with a new meaning for your class.
+
+00:15:32.400 --> 00:15:35.177
+For example: plus can add two complex numbers.
+
+00:15:35.800 --> 00:15:38.391
+The limits: Strange meanings confuse readers.
+
+00:15:38.800 --> 00:15:40.875
+::.?: and size of cannot be overloaded.
+
+00:15:41.400 --> 00:15:42.439
+Inheritance.
+
+00:15:42.800 --> 00:15:48.366
+class Dog: public Animal. With virtual inheritance a shared grandparent appears only once.
+
+00:15:49.000 --> 00:15:50.676
+The advantage: Reuse.
+
+00:15:51.200 --> 00:15:56.571
+The limit: Parent and child become tightly bound; multiple inheritance can be ambiguous.
+
+00:15:57.200 --> 00:15:58.582
+Virtual functions.
+
+00:15:59.000 --> 00:16:02.802
+The object, and not the pointer type, decides which function runs.
+
+00:16:03.400 --> 00:16:05.639
+The advantage: Real polymorphism.
+
+00:16:06.200 --> 00:16:09.670
+The limit: A hidden table, vtable, and pointer cost a little.
+
+00:16:10.200 --> 00:16:14.795
+A common mistake. A base class used through pointers needs a virtual destructor.
+
+00:16:15.400 --> 00:16:16.322
+Templates.
+
+00:16:16.800 --> 00:16:21.901
+Write once for any type, with template, class T. The compiler makes the needed versions.
+
+00:16:22.600 --> 00:16:25.308
+The advantages: Reuse without loss of speed.
+
+00:16:25.800 --> 00:16:27.510
+Base of the STL.
+
+00:16:28.200 --> 00:16:30.163
+The limits: Long error messages.
+
+00:16:30.600 --> 00:16:31.884
+Larger program.
+
+00:16:32.400 --> 00:16:34.194
+Exception and event handling.
+
+00:16:34.600 --> 00:16:42.539
+try contains the risky work, throw reports a problem, catch deals with it. An event handler runs when something happens, such as a click.
+
+00:16:43.200 --> 00:16:46.618
+The advantage: Error code stays apart from normal code.
+
+00:16:47.200 --> 00:16:49.393
+The limit: Some cost; can be misused.
+
+00:16:50.000 --> 00:16:51.457
+Streams and files.
+
+00:16:52.000 --> 00:16:57.152
+cin reads and cout writes. ifstream reads a file and ofstream writes one.
+
+00:16:57.800 --> 00:17:00.446
+Where it helps: Reports, settings, saved games.
+
+00:17:01.000 --> 00:17:02.606
+Multifile programs.
+
+00:17:03.000 --> 00:17:09.980
+Declarations go into.h files and bodies into.cpp files. Only changed files are compiled again.
+
+00:17:10.600 --> 00:17:13.025
+The advantage: Teamwork, quicker building.
+
+00:17:13.600 --> 00:17:16.856
+The limit: Double inclusion must be stopped with include guards.
+
+00:17:18.000 --> 00:17:19.849
+Topic 6. Web programming.
+
+00:17:20.600 --> 00:17:29.935
+A web page is like a house: HTML is the walls, CSS the paint, and Java Script the electricity. A server far away sends it when you knock.
+
+00:17:30.800 --> 00:17:32.688
+First, some words that you will need.
+
+00:17:33.200 --> 00:17:34.913
+Browser: shows pages.
+
+00:17:35.400 --> 00:17:37.991
+Tag: a mark such as b in angle brackets.
+
+00:17:38.400 --> 00:17:40.679
+Client side: runs in your browser.
+
+00:17:41.200 --> 00:17:43.318
+Server side: runs on the server.
+
+00:17:43.800 --> 00:17:45.873
+DOM: the tree of a page in memory.
+
+00:17:46.400 --> 00:17:48.075
+Here is the whole picture.
+
+00:17:52.600 --> 00:17:53.923
+HTML.
+
+00:17:54.400 --> 00:18:00.656
+HyperText Markup Language gives the structure: headings, paragraphs, links, pictures, tables, forms.
+
+00:18:01.200 --> 00:18:04.181
+The advantage: Simple; works in every browser.
+
+00:18:04.800 --> 00:18:07.290
+The limit: Static: no logic of its own.
+
+00:18:07.800 --> 00:18:09.673
+Where it helps: Every web page.
+
+00:18:10.200 --> 00:18:15.253
+A common mistake. HTML is a markup language and not a programming language.
+
+00:18:15.800 --> 00:18:17.322
+DHTML.
+
+00:18:17.800 --> 00:18:26.244
+Not a language, but HTML plus CSS plus Java Script plus DOM used together, so that a page changes without loading again.
+
+00:18:26.800 --> 00:18:29.355
+The advantage: Quick reaction, less traffic.
+
+00:18:30.000 --> 00:18:32.061
+The limit: Browsers used to differ.
+
+00:18:32.600 --> 00:18:35.409
+Where it helps: Menus, checking forms, animation.
+
+00:18:36.000 --> 00:18:37.115
+XML.
+
+00:18:37.600 --> 00:18:43.014
+A language to describe data with your own tags. It says what the data is, not how it looks.
+
+00:18:43.600 --> 00:18:46.153
+The main points. Well-formed: correct tags.
+
+00:18:46.600 --> 00:18:49.304
+Valid: also follows a DTD or schema.
+
+00:18:50.000 --> 00:18:55.250
+For example: A book tag holds a title tag, and the title tag holds the word Logic.
+
+00:18:55.800 --> 00:18:58.690
+The advantage: Readable by people and machines.
+
+00:18:59.200 --> 00:19:00.471
+The limit: Long.
+
+00:19:01.000 --> 00:19:04.229
+Where it helps: Data exchange, settings, office files.
+
+00:19:04.800 --> 00:19:05.677
+Scripting.
+
+00:19:06.200 --> 00:19:13.296
+Small programs that run without separate compiling. Client side: Java Script. Server side: PHP, Python.
+
+00:19:13.800 --> 00:19:17.241
+The advantages: Client: fast, no trip to the server.
+
+00:19:17.600 --> 00:19:19.776
+Server: safe, can use the database.
+
+00:19:20.400 --> 00:19:23.609
+The limit: Client code can be seen and switched off by the user.
+
+00:19:24.200 --> 00:19:24.889
+Java.
+
+00:19:25.400 --> 00:19:29.754
+An object-oriented language that compiles to bytecode for the JVM.
+
+00:19:30.400 --> 00:19:32.009
+The main points. Portable.
+
+00:19:32.400 --> 00:19:34.300
+Safe: no direct pointers.
+
+00:19:34.800 --> 00:19:36.739
+Automatic garbage collection.
+
+00:19:37.200 --> 00:19:38.257
+Threads.
+
+00:19:38.800 --> 00:19:41.568
+The advantage: Same program on every system.
+
+00:19:42.200 --> 00:19:44.811
+The limit: Needs a JVM and more memory.
+
+00:19:45.400 --> 00:19:48.233
+Where it helps: Business systems, Android, servers.
+
+00:19:48.800 --> 00:19:49.974
+Servlets.
+
+00:19:50.400 --> 00:19:57.555
+Java programs on the server that answer web requests. Life: init once, service for each request, destroy at the end.
+
+00:19:58.200 --> 00:20:02.877
+The advantage: One process with many threads, so quicker than old CGI.
+
+00:20:03.400 --> 00:20:08.736
+The limit: Mixing HTML in Java is clumsy; JSP was made for that.
+
+00:20:09.400 --> 00:20:10.169
+Applets.
+
+00:20:10.600 --> 00:20:16.081
+Small Java programs that ran inside the browser: init, start, paint, stop, destroy.
+
+00:20:16.600 --> 00:20:20.358
+The limit: Security risks; modern browsers no longer run them.
+
+00:20:21.000 --> 00:20:24.514
+A common mistake. Still in the syllabus, but history in practice.
+
+00:20:25.800 --> 00:20:27.894
+Topic 7. Graphics basics.
+
+00:20:28.600 --> 00:20:38.208
+A sports crowd holds up coloured cards and together they make a picture. Each person is one dot. A computer screen does the same with millions of dots, called pixels.
+
+00:20:39.000 --> 00:20:40.888
+First, some words that you will need.
+
+00:20:41.400 --> 00:20:42.781
+Pixel: one dot.
+
+00:20:43.200 --> 00:20:44.990
+Resolution: number of dots.
+
+00:20:45.400 --> 00:20:47.959
+Frame buffer: memory that holds the picture.
+
+00:20:48.400 --> 00:20:51.394
+Refresh: drawing the picture again many times a second.
+
+00:20:51.800 --> 00:20:53.765
+Aliasing: stair-like edges.
+
+00:20:54.200 --> 00:20:59.279
+Here is the whole picture: Program, then Frame buffer, then Display controller, then Screen.
+
+00:21:00.200 --> 00:21:02.001
+Video display devices.
+
+00:21:02.400 --> 00:21:11.758
+CRT shoots electrons at a coated glass. LCD opens and closes tiny light valves. LED and plasma cells give light themselves.
+
+00:21:12.400 --> 00:21:15.183
+The advantages: LCD: thin, low power.
+
+00:21:15.600 --> 00:21:17.541
+CRT: quick, good colours.
+
+00:21:18.200 --> 00:21:20.845
+The limits: CRT: heavy, high voltage.
+
+00:21:21.200 --> 00:21:23.466
+LCD: needs a light behind it.
+
+00:21:24.000 --> 00:21:25.544
+Raster-scan systems.
+
+00:21:26.000 --> 00:21:30.010
+The beam goes row by row over the whole screen, like reading a page.
+
+00:21:30.600 --> 00:21:43.558
+For example: 1024 times 768 with 24 bits: 1024 times 768 times 3 bytes equals 2.25 megabytes.
+
+00:21:44.200 --> 00:21:46.798
+The advantages: Realistic coloured areas.
+
+00:21:47.200 --> 00:21:48.962
+Same time for any picture.
+
+00:21:49.600 --> 00:21:51.208
+The limits: Large memory.
+
+00:21:51.600 --> 00:21:53.402
+Stairs on slanted lines.
+
+00:21:54.000 --> 00:21:56.145
+Where it helps: Televisions, monitors.
+
+00:21:56.800 --> 00:21:58.315
+Random-scan systems.
+
+00:21:58.800 --> 00:22:01.888
+The beam draws only the lines of the picture, like a pen.
+
+00:22:02.400 --> 00:22:05.024
+The advantage: Smooth lines, little memory.
+
+00:22:05.600 --> 00:22:08.074
+The limits: No filled areas or photographs.
+
+00:22:08.400 --> 00:22:10.006
+Flicker with many lines.
+
+00:22:10.600 --> 00:22:13.456
+Where it helps: Old radar and engineering drawing.
+
+00:22:14.000 --> 00:22:15.380
+Input devices.
+
+00:22:15.800 --> 00:22:21.335
+Tools that give position, choice, text or value: mouse, joystick, tablet, touch panel, scanner.
+
+00:22:22.000 --> 00:22:26.090
+Where it helps: Mouse for pointing, tablet for drawing, scanner for pictures.
+
+00:22:26.600 --> 00:22:27.898
+Points and lines.
+
+00:22:28.400 --> 00:22:33.365
+A line has endless points but the screen has dots. We must choose the nearest dots.
+
+00:22:34.000 --> 00:22:36.957
+The limit: Slanted lines look like stairs, aliasing.
+
+00:22:37.600 --> 00:22:40.308
+Where it helps: Everything on a screen is made of them.
+
+00:22:41.000 --> 00:22:42.674
+Line drawing algorithms.
+
+00:22:43.200 --> 00:22:49.495
+DDA adds the slope step by step and rounds. Bresenham uses only whole numbers and a sign test.
+
+00:22:50.000 --> 00:22:54.633
+The line is ideal. The algorithm chooses the pixels that lie nearest to it.
+
+00:22:56.200 --> 00:22:58.374
+The advantages: DDA: simple.
+
+00:22:58.800 --> 00:23:01.257
+Bresenham: faster, no rounding errors.
+
+00:23:01.800 --> 00:23:04.589
+The limit: DDA: real numbers and rounding.
+
+00:23:05.200 --> 00:23:07.043
+Midpoint circle and ellipse.
+
+00:23:07.400 --> 00:23:13.301
+Calculate one part and copy the rest by symmetry. A circle has 8 equal parts and an ellipse 4.
+
+00:23:14.000 --> 00:23:17.108
+The advantage: Only a small part is calculated.
+
+00:23:17.800 --> 00:23:19.477
+Scan-line polygon fill.
+
+00:23:20.000 --> 00:23:24.764
+For each row find where it crosses the edges, sort the crossings and fill between pairs.
+
+00:23:25.400 --> 00:23:29.703
+On each row the crossings are sorted, and the space between each pair is filled.
+
+00:23:31.400 --> 00:23:33.497
+The advantage: Quick for polygons.
+
+00:23:34.000 --> 00:23:35.819
+The limit: Needs edge lists.
+
+00:23:36.400 --> 00:23:38.122
+Boundary fill and flood fill.
+
+00:23:38.600 --> 00:23:45.492
+Start at an inner point and spread to neighbours. Boundary fill stops at a border colour. Flood fill replaces one old colour.
+
+00:23:46.000 --> 00:23:48.804
+Picture it like this. Pouring paint into a shape.
+
+00:23:49.400 --> 00:23:51.877
+The limit: Deep recursion needs much stack.
+
+00:23:52.400 --> 00:23:55.191
+Where it helps: The bucket tool in drawing programs.
+
+00:23:56.400 --> 00:23:58.819
+Topic 8. 2-D geometry and viewing.
+
+00:23:59.600 --> 00:24:08.649
+When you drag, pinch and turn a photo on your phone, three operations happen: move, change size, rotate. Each is a small calculation on every point.
+
+00:24:09.400 --> 00:24:11.287
+First, some words that you will need.
+
+00:24:11.800 --> 00:24:13.702
+Matrix: a table of numbers.
+
+00:24:14.200 --> 00:24:18.118
+Homogeneous coordinates: x, y, 1, in place of, x, y.
+
+00:24:18.600 --> 00:24:20.725
+Window: the part of the world you choose.
+
+00:24:21.200 --> 00:24:23.129
+Viewport: the place on the screen.
+
+00:24:23.600 --> 00:24:25.925
+Clipping: cutting away what is outside.
+
+00:24:26.400 --> 00:24:31.699
+Here is the whole picture: Model, then World, then Viewing window, then Normalised, then Screen.
+
+00:24:32.600 --> 00:24:34.894
+Translation, scaling, rotation.
+
+00:24:35.400 --> 00:24:40.589
+Translation adds a distance. Scaling multiplies. Rotation turns by an angle.
+
+00:24:41.200 --> 00:24:49.359
+For example: Move, 2, 3, by, 4, 1: 6, 4. Scale by 2: 4, 6. Turn 90 degrees to the left: minus 3, 2.
+
+00:24:50.000 --> 00:24:52.635
+Where it helps: Games, maps, drawing programs.
+
+00:24:53.200 --> 00:24:58.917
+A common mistake. Rotation and scaling are about the origin unless you first move the fixed point there.
+
+00:24:59.600 --> 00:25:01.038
+Reflection and shear.
+
+00:25:01.400 --> 00:25:06.294
+Reflection is a mirror image. Shear pushes the top sideways, like italic letters.
+
+00:25:06.800 --> 00:25:11.173
+For example: Mirror in the x-axis: 2, 3, becomes, 2, minus 3.
+
+00:25:11.800 --> 00:25:14.438
+Where it helps: Mirror pictures, slanted letters.
+
+00:25:15.000 --> 00:25:16.747
+Homogeneous coordinates.
+
+00:25:17.200 --> 00:25:21.379
+With a third number 1, moving also becomes a matrix multiplication.
+
+00:25:22.000 --> 00:25:25.288
+The advantage: All changes join into one matrix.
+
+00:25:25.800 --> 00:25:28.000
+The limit: One more number for each point.
+
+00:25:28.600 --> 00:25:30.400
+Composite transformations.
+
+00:25:30.800 --> 00:25:33.639
+Several changes in a row become one matrix.
+
+00:25:34.200 --> 00:25:38.752
+For example: Turn about a point P: move P to the origin, turn, move back.
+
+00:25:39.400 --> 00:25:42.144
+The advantage: One matrix does many steps.
+
+00:25:42.800 --> 00:25:44.513
+The limit: The order matters.
+
+00:25:45.200 --> 00:25:50.342
+A common mistake. The order matters: move then turn is not the same as turn then move.
+
+00:25:51.000 --> 00:25:53.601
+Transformation between coordinate systems.
+
+00:25:54.000 --> 00:25:59.830
+The same point is described from another corner or direction, like changing the starting point on a map.
+
+00:26:00.400 --> 00:26:03.094
+Where it helps: Placing one drawing inside another.
+
+00:26:03.600 --> 00:26:05.723
+Viewing pipeline and reference frame.
+
+00:26:06.200 --> 00:26:11.582
+The steps from the world to the screen. The viewing frame says where the camera stands and which way is up.
+
+00:26:12.200 --> 00:26:14.381
+Where it helps: Moving and zooming a map.
+
+00:26:15.000 --> 00:26:16.494
+Window to viewport.
+
+00:26:17.000 --> 00:26:22.053
+Keep the relative place: a point in the middle of the window goes to the middle of the viewport.
+
+00:26:22.600 --> 00:26:25.720
+The limit: Different width-to-height ratios stretch the picture.
+
+00:26:26.400 --> 00:26:28.126
+Where it helps: Zoom and pan.
+
+00:26:28.800 --> 00:26:29.892
+Line clipping.
+
+00:26:30.400 --> 00:26:33.056
+Keep only the part of a line inside the window.
+
+00:26:33.600 --> 00:26:37.296
+The main points. Cohen-Sutherland: 4-bit codes for regions.
+
+00:26:37.600 --> 00:26:40.645
+Liang-Barsky: uses parameters, fewer divisions.
+
+00:26:41.200 --> 00:26:47.260
+Each region around the window has a code. The codes show which lines to keep, to throw away, or to cut.
+
+00:26:48.800 --> 00:26:52.034
+The advantage: No time is lost on invisible parts.
+
+00:26:52.600 --> 00:26:53.817
+Polygon clipping.
+
+00:26:54.200 --> 00:26:57.764
+Sutherland-Hodgman cuts the polygon against one edge at a time.
+
+00:26:58.400 --> 00:27:03.093
+The limit: Can give extra lines with concave shapes; Weiler-Atherton does not.
+
+00:27:04.200 --> 00:27:06.195
+Topic 9. 3-D graphics.
+
+00:27:06.800 --> 00:27:16.295
+Draw a box on flat paper so that it looks deep. You chose a viewpoint, drew far edges shorter and hid the back lines. 3D graphics does this by calculation.
+
+00:27:17.000 --> 00:27:18.888
+First, some words that you will need.
+
+00:27:19.400 --> 00:27:21.314
+Surface: the skin of an object.
+
+00:27:21.800 --> 00:27:23.790
+Mesh: a net of small polygons.
+
+00:27:24.200 --> 00:27:26.682
+Control point: a point that pulls a curve.
+
+00:27:27.200 --> 00:27:29.244
+Projection: 3D made flat.
+
+00:27:29.600 --> 00:27:31.706
+Rendering: making the final picture.
+
+00:27:32.200 --> 00:27:34.901
+Normal: a line standing straight on a surface.
+
+00:27:35.400 --> 00:27:43.007
+Here is the whole picture: Build the object, then Place it, then Set camera and light, then Project, then Remove hidden parts, then Shade.
+
+00:27:44.000 --> 00:27:45.395
+Polygon surfaces.
+
+00:27:45.800 --> 00:27:49.944
+The object is covered with many small flat pieces, mostly triangles.
+
+00:27:50.600 --> 00:27:53.198
+The advantage: Simple and quick for hardware.
+
+00:27:53.800 --> 00:27:56.532
+The limit: Round things need very many pieces.
+
+00:27:57.200 --> 00:27:58.977
+Where it helps: Games, films.
+
+00:27:59.600 --> 00:28:00.933
+Quadric surfaces.
+
+00:28:01.400 --> 00:28:05.220
+Surfaces with second-degree equations, such as sphere and ellipsoid.
+
+00:28:05.800 --> 00:28:08.234
+The advantage: Exact with few numbers.
+
+00:28:08.800 --> 00:28:10.645
+The limit: Only a few shapes.
+
+00:28:11.200 --> 00:28:12.887
+Spline representation.
+
+00:28:13.400 --> 00:28:16.855
+Smooth curves made from short pieces that join without a corner.
+
+00:28:17.400 --> 00:28:19.659
+The main points. C0: they touch.
+
+00:28:20.000 --> 00:28:22.214
+C1: same direction and speed.
+
+00:28:22.600 --> 00:28:24.224
+C2: same bending.
+
+00:28:24.800 --> 00:28:27.447
+The advantage: Smooth curves from few points.
+
+00:28:28.000 --> 00:28:30.981
+Where it helps: Car bodies, letters, animation paths.
+
+00:28:31.600 --> 00:28:33.590
+Bezier curves and surfaces.
+
+00:28:34.000 --> 00:28:38.591
+Control points pull the curve. It starts at the first and ends at the last point.
+
+00:28:39.200 --> 00:28:44.176
+A cubic curve with its four control points. It touches only the first and the last one.
+
+00:28:45.800 --> 00:28:48.047
+The advantages: Easy to understand.
+
+00:28:48.400 --> 00:28:50.498
+Stays inside the hull of its points.
+
+00:28:51.000 --> 00:28:53.957
+The limits: Moving one point changes the whole curve.
+
+00:28:54.400 --> 00:28:56.033
+More points, higher degree.
+
+00:28:56.600 --> 00:28:59.119
+Where it helps: Fonts, logos, car bodies.
+
+00:28:59.800 --> 00:29:01.867
+B-spline curves and surfaces.
+
+00:29:02.400 --> 00:29:06.243
+Built from pieces, so the degree does not depend on the number of points.
+
+00:29:06.800 --> 00:29:10.174
+The advantage: Moving a point changes only the near part.
+
+00:29:10.800 --> 00:29:12.859
+The limit: Harder mathematics.
+
+00:29:13.400 --> 00:29:14.890
+Illumination models.
+
+00:29:15.400 --> 00:29:21.303
+Rules for the brightness of a point: ambient, everywhere, diffuse, dull surface, specular, shining spot.
+
+00:29:22.000 --> 00:29:25.890
+For example: Phong model equals ambient plus diffuse plus specular.
+
+00:29:26.400 --> 00:29:29.073
+The advantage: Makes flat pictures look solid.
+
+00:29:29.600 --> 00:29:32.961
+The limit: Simple models ignore light coming from other objects.
+
+00:29:33.600 --> 00:29:35.254
+Polygon rendering methods.
+
+00:29:35.800 --> 00:29:41.399
+Flat: one shade for each piece. Gouraud: mixes corner colours. Phong: mixes the normals.
+
+00:29:42.000 --> 00:29:44.183
+The advantages: Flat: fastest.
+
+00:29:44.600 --> 00:29:46.295
+Gouraud: smooth and quick.
+
+00:29:46.600 --> 00:29:48.156
+Phong: best highlights.
+
+00:29:48.800 --> 00:29:50.848
+The limits: Flat: visible edges.
+
+00:29:51.200 --> 00:29:52.875
+Gouraud: may miss highlights.
+
+00:29:53.200 --> 00:29:54.507
+Phong: slowest.
+
+00:29:55.200 --> 00:29:56.179
+Projection.
+
+00:29:56.600 --> 00:30:01.791
+Parallel projection keeps sizes. Perspective makes far things small, as the eye does.
+
+00:30:02.400 --> 00:30:04.907
+The advantages: Parallel: can be measured.
+
+00:30:05.400 --> 00:30:07.064
+Perspective: realistic.
+
+00:30:07.600 --> 00:30:10.237
+Where it helps: Parallel: engineering drawings.
+
+00:30:10.600 --> 00:30:12.046
+Perspective: games.
+
+00:30:12.600 --> 00:30:14.420
+3D viewing and clipping.
+
+00:30:14.800 --> 00:30:21.034
+The camera sees a box, parallel, or a cut pyramid called a frustum, perspective. Things outside are removed.
+
+00:30:21.600 --> 00:30:24.816
+Where it helps: Games, flight simulators, building plans.
+
+00:30:26.000 --> 00:30:33.599
+That is the whole of unit 3. Now open each topic in the playbook, read the Learn tab, and try the practice questions. Good luck!

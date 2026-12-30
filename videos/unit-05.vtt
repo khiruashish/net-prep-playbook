@@ -1,0 +1,1753 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.496
+UGC NET, paper 2. Unit 5: System Software and Operating System. This video explains every subtopic from zero, in 11 topics.
+
+00:00:10.400 --> 00:00:12.271
+Topic 1. System software.
+
+00:00:13.000 --> 00:00:23.080
+You write a letter in English for a reader of French. You need a translator, someone to put in the enclosures, and someone to deliver it. System software does this for programs.
+
+00:00:23.800 --> 00:00:25.688
+First, some words that you will need.
+
+00:00:26.200 --> 00:00:27.985
+Source program: what you write.
+
+00:00:28.400 --> 00:00:30.537
+Object program: the machine form.
+
+00:00:31.000 --> 00:00:32.830
+Library: ready-made code.
+
+00:00:33.200 --> 00:00:35.587
+Macro: a short name for several lines.
+
+00:00:36.000 --> 00:00:38.278
+Relocation: adjusting addresses.
+
+00:00:38.800 --> 00:00:46.592
+Here is the whole picture: Source program, then Compiler or assembler, then Object file, then Linker, then Loader, then Running program.
+
+00:00:47.400 --> 00:00:50.128
+Machine, assembly and high-level languages.
+
+00:00:50.600 --> 00:00:57.428
+Machine: numbers. Assembly: short words, one for each instruction. High level: near to English and mathematics.
+
+00:00:58.000 --> 00:01:01.900
+The advantages: High level: quick to write, runs on many machines.
+
+00:01:02.200 --> 00:01:03.879
+Low level: full control.
+
+00:01:04.400 --> 00:01:06.962
+The limits: High level: must be translated.
+
+00:01:07.400 --> 00:01:10.163
+Low level: slow to write, for one machine only.
+
+00:01:10.800 --> 00:01:11.849
+Compilers.
+
+00:01:12.200 --> 00:01:14.570
+Translate the whole program before running.
+
+00:01:15.200 --> 00:01:17.146
+The advantages: Fast running.
+
+00:01:17.600 --> 00:01:19.407
+Mistakes shown before running.
+
+00:01:20.000 --> 00:01:22.913
+The limits: Must be compiled again after each change.
+
+00:01:23.400 --> 00:01:25.141
+Made for one kind of machine.
+
+00:01:25.800 --> 00:01:28.117
+Where it helps: C, C plus plus, Rust.
+
+00:01:28.800 --> 00:01:29.965
+Interpreters.
+
+00:01:30.400 --> 00:01:32.558
+Translate and run line by line.
+
+00:01:33.200 --> 00:01:35.779
+The advantages: Easy to test and change.
+
+00:01:36.200 --> 00:01:38.627
+Works on every machine with the interpreter.
+
+00:01:39.200 --> 00:01:40.522
+The limits: Slower.
+
+00:01:41.000 --> 00:01:43.477
+An error appears only when the line is reached.
+
+00:01:44.000 --> 00:01:48.723
+Where it helps: Python, shell, Java Script, modern ones also compile while running.
+
+00:01:49.400 --> 00:01:50.617
+Loading.
+
+00:01:51.000 --> 00:01:53.791
+Puts the program into memory so that it can start.
+
+00:01:54.400 --> 00:01:57.222
+The main points. Absolute: always one place.
+
+00:01:57.600 --> 00:01:59.336
+Relocating: any place.
+
+00:01:59.800 --> 00:02:01.951
+Dynamic: a part only when needed.
+
+00:02:02.600 --> 00:02:05.619
+Where it helps: Happens each time you open a program.
+
+00:02:06.200 --> 00:02:07.466
+Linking.
+
+00:02:08.000 --> 00:02:12.556
+Joins your object files with library files and fills in missing addresses.
+
+00:02:13.200 --> 00:02:16.618
+The main points. Static: a copy goes into the program.
+
+00:02:17.000 --> 00:02:18.848
+Dynamic: shared at run time.
+
+00:02:19.400 --> 00:02:21.147
+Look at the picture for a moment.
+
+00:02:25.800 --> 00:02:28.654
+The advantages: Static: no missing files.
+
+00:02:29.000 --> 00:02:31.546
+Dynamic: small programs, shared updates.
+
+00:02:32.200 --> 00:02:34.345
+The limits: Static: large files.
+
+00:02:34.800 --> 00:02:37.224
+Dynamic: fails if the library is missing.
+
+00:02:37.800 --> 00:02:38.973
+Relocation.
+
+00:02:39.400 --> 00:02:42.815
+Every address is changed by the amount the program was moved.
+
+00:02:43.400 --> 00:02:51.403
+For example: Made for address 0, loaded at 5000: address 120 becomes 5120.
+
+00:02:52.000 --> 00:02:55.570
+The advantage: Many programs can be in memory at any place.
+
+00:02:56.200 --> 00:02:59.366
+The limit: Costs time when loading, unless hardware does it.
+
+00:03:00.000 --> 00:03:00.932
+Macros.
+
+00:03:01.400 --> 00:03:04.767
+The macro name is replaced by its text before translation.
+
+00:03:05.400 --> 00:03:07.445
+The advantage: No calling time.
+
+00:03:08.000 --> 00:03:10.551
+The limit: The program grows with every use.
+
+00:03:11.200 --> 00:03:16.689
+A common mistake. A macro is copied in each place. A function exists once and is called.
+
+00:03:17.200 --> 00:03:18.142
+Debuggers.
+
+00:03:18.600 --> 00:03:22.555
+Tools to run step by step, stop at a breakpoint and look at values.
+
+00:03:23.200 --> 00:03:26.392
+Where it helps: Finding why a program gives a wrong answer.
+
+00:03:27.600 --> 00:03:29.992
+Topic 2. Operating system basics.
+
+00:03:30.600 --> 00:03:41.390
+A hotel manager gives rooms, orders food, keeps guests apart and solves quarrels. The guests never see the kitchen. An operating system is the manager and programs are the guests.
+
+00:03:42.200 --> 00:03:44.088
+First, some words that you will need.
+
+00:03:44.600 --> 00:03:46.940
+Kernel: the core that is always in memory.
+
+00:03:47.400 --> 00:03:49.340
+User mode: limited rights.
+
+00:03:49.800 --> 00:03:51.475
+Kernel mode: full rights.
+
+00:03:52.000 --> 00:03:54.116
+System call: a request to the kernel.
+
+00:03:54.600 --> 00:03:56.239
+Boot: start the computer.
+
+00:03:56.600 --> 00:03:58.766
+Shell: the program that takes your commands.
+
+00:03:59.200 --> 00:04:04.360
+Here is the whole picture: You, then Application, then System call, then Kernel, then Hardware.
+
+00:04:05.200 --> 00:04:07.079
+What an operating system does.
+
+00:04:07.600 --> 00:04:11.842
+It manages the hardware and gives programs a simple, safe way to use it.
+
+00:04:12.400 --> 00:04:14.304
+The advantages: Easy use.
+
+00:04:14.800 --> 00:04:15.901
+Fair sharing.
+
+00:04:16.400 --> 00:04:17.360
+Protection.
+
+00:04:18.000 --> 00:04:20.465
+The limit: Uses memory and time itself.
+
+00:04:21.000 --> 00:04:23.970
+Where it helps: Windows, Linux, macOS, Android.
+
+00:04:24.600 --> 00:04:26.396
+Operations and services.
+
+00:04:26.800 --> 00:04:32.359
+Running programs, input-output, files, communication, error finding, accounts, protection.
+
+00:04:33.000 --> 00:04:37.437
+The main points. Multiprogramming: keep the CPU busy with another job.
+
+00:04:37.800 --> 00:04:41.076
+Time sharing: quick turns, so that everyone feels served.
+
+00:04:41.400 --> 00:04:43.668
+Real-time: answer before a deadline.
+
+00:04:44.200 --> 00:04:47.860
+Where it helps: Everything a program cannot or must not do itself.
+
+00:04:48.400 --> 00:04:49.549
+System calls.
+
+00:04:50.000 --> 00:04:55.106
+The only official door from a program to the kernel: fork, read, write, open, exit.
+
+00:04:55.800 --> 00:05:00.677
+Picture it like this. A bank counter: you fill in a form, and staff open the vault.
+
+00:05:01.200 --> 00:05:02.744
+The advantage: Safe.
+
+00:05:03.400 --> 00:05:05.646
+The limit: Crossing the border takes time.
+
+00:05:06.200 --> 00:05:08.040
+Operating-system structure.
+
+00:05:08.400 --> 00:05:10.271
+How the inside is arranged.
+
+00:05:10.800 --> 00:05:15.635
+The main points. Monolithic: everything together; fast, but one fault may stop all.
+
+00:05:16.000 --> 00:05:17.914
+Layered: easy to test, slower.
+
+00:05:18.400 --> 00:05:22.321
+Microkernel: tiny core, others outside; safe, more messages.
+
+00:05:22.800 --> 00:05:25.363
+Modules: parts are added while running, Linux.
+
+00:05:26.000 --> 00:05:33.394
+Look at the picture: Applications, then System calls, then Kernel: processes, memory, files, then Drivers, then Hardware.
+
+00:05:34.200 --> 00:05:38.603
+Where it helps: minix, microkernel, Linux, modules, old unix, monolithic.
+
+00:05:39.200 --> 00:05:40.963
+Design and implementation.
+
+00:05:41.400 --> 00:05:44.729
+Policy says what, mechanism says how. Keep them apart.
+
+00:05:45.400 --> 00:05:50.678
+For example: Mechanism: a timer. Policy: how many milliseconds each process gets.
+
+00:05:51.200 --> 00:05:56.735
+The advantage: Written in a high-level language such as C, the system can move to other machines.
+
+00:05:57.400 --> 00:06:00.255
+The limit: Some small parts must still be in assembly.
+
+00:06:00.800 --> 00:06:01.930
+System boot.
+
+00:06:02.400 --> 00:06:08.235
+Power on, then firmware checks the parts, then boot loader, then kernel, then first process, then login.
+
+00:06:08.800 --> 00:06:14.778
+Look at the picture: Power, then Firmware check, then Boot loader, then Kernel, then First process, then Login.
+
+00:06:15.600 --> 00:06:19.724
+Where it helps: Knowing the steps helps to find why a computer does not start.
+
+00:06:21.000 --> 00:06:23.079
+Topic 3. Process management.
+
+00:06:23.800 --> 00:06:32.889
+A recipe on paper is a program. Cooking it now is a process. Two cooks can use the same recipe at the same time: one program, two processes.
+
+00:06:33.600 --> 00:06:35.488
+First, some words that you will need.
+
+00:06:36.000 --> 00:06:37.812
+Process: a running program.
+
+00:06:38.200 --> 00:06:40.837
+PCB: the record card of a process.
+
+00:06:41.200 --> 00:06:44.012
+Context switch: changing to another process.
+
+00:06:44.400 --> 00:06:47.394
+Race condition: result depends on who is faster.
+
+00:06:47.800 --> 00:06:50.752
+Critical section: code that uses shared data.
+
+00:06:51.200 --> 00:06:52.875
+Here is the whole picture.
+
+00:06:57.400 --> 00:06:59.554
+Process scheduling and operations.
+
+00:07:00.000 --> 00:07:08.278
+Many processes wait in queues and the scheduler chooses. A process can create children, fork, change its program, exec, wait and end.
+
+00:07:08.800 --> 00:07:11.896
+The main points. Long-term scheduler: lets jobs in.
+
+00:07:12.200 --> 00:07:14.204
+Short-term: gives the CPU.
+
+00:07:14.600 --> 00:07:16.391
+Medium-term: swaps out.
+
+00:07:17.000 --> 00:07:19.861
+The limit: Context switches do no useful work.
+
+00:07:20.400 --> 00:07:22.230
+Interprocess communication.
+
+00:07:22.600 --> 00:07:25.769
+Processes are separated, so they need a way to talk.
+
+00:07:26.400 --> 00:07:30.436
+The main points. Shared memory: a common board; fast, needs care.
+
+00:07:30.800 --> 00:07:33.377
+Message passing: letters; safe, slower.
+
+00:07:33.800 --> 00:07:36.082
+Pipe: output of one goes into another.
+
+00:07:36.600 --> 00:07:38.347
+Look at the picture for a moment.
+
+00:07:43.000 --> 00:07:46.241
+Where it helps: Copy and paste, print service, browser tabs.
+
+00:07:46.800 --> 00:07:49.280
+Communication in client-server systems.
+
+00:07:49.800 --> 00:07:57.113
+Socket: an address with a port. Remote procedure call: call a function on another machine as if it were here. Pipes also work.
+
+00:07:57.800 --> 00:08:00.012
+Where it helps: Every website and app.
+
+00:08:00.600 --> 00:08:02.369
+Process synchronisation.
+
+00:08:02.800 --> 00:08:05.949
+Making processes wait for each other at the right moments.
+
+00:08:06.600 --> 00:08:14.702
+For example: Two people read a balance of 100, each adds 10 and writes 110. The right answer is 120.
+
+00:08:15.400 --> 00:08:18.135
+The limit: Too much waiting makes programs slow.
+
+00:08:18.800 --> 00:08:21.159
+Where it helps: Bank accounts, seat booking.
+
+00:08:21.800 --> 00:08:23.348
+Critical-section problem.
+
+00:08:23.800 --> 00:08:30.056
+Only one may be in the critical section. Three demands: mutual exclusion, progress, bounded waiting.
+
+00:08:30.600 --> 00:08:37.808
+Picture it like this. One bathroom with a lock: one person inside, a free room is given at once, and nobody waits for ever.
+
+00:08:38.400 --> 00:08:41.533
+The limit: A long critical section makes everyone wait.
+
+00:08:42.200 --> 00:08:44.486
+Where it helps: Shared counters and lists.
+
+00:08:45.000 --> 00:08:46.384
+Peterson's solution.
+
+00:08:46.800 --> 00:08:52.082
+For two processes: I want to enter, but you may go first. It uses flag, 2, and turn.
+
+00:08:52.600 --> 00:08:55.174
+The advantage: Needs no special hardware.
+
+00:08:55.800 --> 00:08:57.814
+The limits: Only two processes.
+
+00:08:58.200 --> 00:08:59.385
+Busy waiting.
+
+00:08:59.800 --> 00:09:03.054
+Modern processors may change the order of memory steps.
+
+00:09:03.600 --> 00:09:04.676
+Semaphores.
+
+00:09:05.200 --> 00:09:10.121
+A number with two operations: wait, take one, or wait, and signal, give one back.
+
+00:09:10.800 --> 00:09:16.972
+Picture it like this. Parking with 5 places: the display counts down to 0, and then cars wait.
+
+00:09:17.600 --> 00:09:19.991
+The main points. Binary: 0 or 1.
+
+00:09:20.400 --> 00:09:21.836
+Counting: any number.
+
+00:09:22.400 --> 00:09:24.823
+The advantages: Solves many problems.
+
+00:09:25.200 --> 00:09:26.995
+No busy waiting with a queue.
+
+00:09:27.600 --> 00:09:29.962
+The limit: One wrong order gives a deadlock.
+
+00:09:30.600 --> 00:09:32.526
+Classic problems and monitors.
+
+00:09:33.000 --> 00:09:43.552
+Producer-consumer, readers-writers and dining philosophers are models of real situations. A monitor is a safer tool: only one process at a time can be active inside.
+
+00:09:44.200 --> 00:09:47.367
+The advantage: Monitor: harder to make mistakes.
+
+00:09:48.000 --> 00:09:50.934
+The limit: Monitor: the language must support it.
+
+00:09:52.200 --> 00:09:53.654
+Topic 4. Threads.
+
+00:09:54.400 --> 00:10:02.724
+In a restaurant kitchen one cook cuts and another fries, using the same fridge. They are threads: workers inside one process, sharing its things.
+
+00:10:03.600 --> 00:10:05.487
+First, some words that you will need.
+
+00:10:06.000 --> 00:10:08.209
+Thread: one line of work in a process.
+
+00:10:08.600 --> 00:10:10.949
+User thread: managed by a library.
+
+00:10:11.400 --> 00:10:13.528
+Kernel thread: managed by the kernel.
+
+00:10:14.000 --> 00:10:15.787
+Core: one processing unit.
+
+00:10:16.200 --> 00:10:18.142
+Pool: a group of waiting threads.
+
+00:10:18.600 --> 00:10:20.275
+Here is the whole picture.
+
+00:10:24.800 --> 00:10:26.022
+What a thread is.
+
+00:10:26.400 --> 00:10:32.067
+A thread has its own stack, registers and program counter. It shares code, data and files.
+
+00:10:32.600 --> 00:10:39.230
+One process with three threads. Code, data and files are shared. Each thread has its own registers and stack.
+
+00:10:40.800 --> 00:10:43.309
+The advantages: Quick to create and switch.
+
+00:10:43.800 --> 00:10:45.664
+Program stays responsive.
+
+00:10:46.000 --> 00:10:47.156
+Easy sharing.
+
+00:10:47.800 --> 00:10:50.123
+The limits: One bad thread can crash all.
+
+00:10:50.600 --> 00:10:52.301
+Shared data needs locks.
+
+00:10:53.000 --> 00:10:55.641
+Where it helps: Browsers, games, web servers.
+
+00:10:56.200 --> 00:10:57.708
+Multicore programming.
+
+00:10:58.200 --> 00:11:00.429
+Real parallel work on several cores.
+
+00:11:01.000 --> 00:11:04.821
+The main points. Data parallelism: same work, other data.
+
+00:11:05.200 --> 00:11:07.254
+Task parallelism: other work.
+
+00:11:07.800 --> 00:11:10.337
+The limit: Hard to divide, balance and test.
+
+00:11:11.000 --> 00:11:12.571
+Multithreading models.
+
+00:11:13.000 --> 00:11:15.292
+How user threads meet kernel threads.
+
+00:11:15.800 --> 00:11:19.244
+The main points. Many-to-one: cheap, but one block stops all.
+
+00:11:19.600 --> 00:11:22.021
+One-to-one: real parallelism, more cost.
+
+00:11:22.400 --> 00:11:24.886
+Many-to-many: flexible, complicated.
+
+00:11:25.400 --> 00:11:29.556
+Many user threads on one kernel thread, one for each, or many on some.
+
+00:11:31.200 --> 00:11:33.828
+Where it helps: Linux and Windows use one-to-one.
+
+00:11:34.400 --> 00:11:35.679
+Thread libraries.
+
+00:11:36.200 --> 00:11:41.042
+Ready functions to make and join threads: Pthreads, Windows threads, Java threads.
+
+00:11:41.600 --> 00:11:45.121
+The advantage: Programs are portable where the library exists.
+
+00:11:45.800 --> 00:11:47.164
+Implicit threading.
+
+00:11:47.600 --> 00:11:53.609
+The compiler or library makes the threads for you: thread pools, OpenMP, Grand Central Dispatch.
+
+00:11:54.200 --> 00:11:56.139
+The advantage: Fewer mistakes.
+
+00:11:56.800 --> 00:11:58.392
+The limit: Less control.
+
+00:11:59.000 --> 00:12:00.235
+Threading issues.
+
+00:12:00.600 --> 00:12:06.120
+Does fork copy all threads or one? Which thread gets a signal? How do we stop a thread safely?
+
+00:12:06.800 --> 00:12:09.997
+The main points. Asynchronous cancellation: at once.
+
+00:12:10.400 --> 00:12:12.130
+Deferred: at a safe point.
+
+00:12:12.600 --> 00:12:14.969
+Thread-local storage: private data.
+
+00:12:15.600 --> 00:12:19.791
+Where it helps: Stop button in a browser: the loading threads must be cancelled.
+
+00:12:21.000 --> 00:12:23.119
+Topic 5. CPU scheduling.
+
+00:12:23.800 --> 00:12:33.869
+One doctor and five patients. First come first served? The quickest case first? The most serious? Five minutes each by turns? Each answer is a scheduling algorithm.
+
+00:12:34.600 --> 00:12:36.487
+First, some words that you will need.
+
+00:12:37.000 --> 00:12:39.549
+Burst: the CPU time a process needs.
+
+00:12:40.000 --> 00:12:42.173
+Turnaround: finish minus arrival.
+
+00:12:42.600 --> 00:12:44.729
+Waiting: turnaround minus burst.
+
+00:12:45.200 --> 00:12:47.119
+Preemptive: may be interrupted.
+
+00:12:47.600 --> 00:12:49.527
+Quantum: the length of one turn.
+
+00:12:50.000 --> 00:12:56.136
+Here is the whole picture: Ready queue, then Scheduler chooses, then CPU, then Finished or back to the queue.
+
+00:12:57.000 --> 00:12:58.534
+Scheduling criteria.
+
+00:12:59.000 --> 00:13:04.080
+What we want: high CPU use and throughput; low turnaround, waiting and response time.
+
+00:13:04.600 --> 00:13:10.452
+Where it helps: Choosing an algorithm: phones want quick response, large computing centres want throughput.
+
+00:13:11.000 --> 00:13:16.839
+A common mistake. These wishes conflict. Many short turns give quick response but more switching.
+
+00:13:17.400 --> 00:13:19.067
+First come, first served.
+
+00:13:19.600 --> 00:13:21.075
+In order of arrival.
+
+00:13:21.600 --> 00:13:24.259
+The advantage: Simple and fair by arrival.
+
+00:13:24.800 --> 00:13:27.979
+The limit: One long job makes all wait, convoy effect.
+
+00:13:28.600 --> 00:13:30.070
+Shortest job first.
+
+00:13:30.600 --> 00:13:35.253
+The shortest burst goes first. Preemptive form: shortest remaining time first.
+
+00:13:35.800 --> 00:13:38.418
+The advantage: Least average waiting time.
+
+00:13:39.000 --> 00:13:40.989
+The limits: The length must be guessed.
+
+00:13:41.400 --> 00:13:43.030
+Long jobs may starve.
+
+00:13:43.600 --> 00:13:45.062
+Priority scheduling.
+
+00:13:45.600 --> 00:13:47.562
+The most important goes first.
+
+00:13:48.200 --> 00:13:53.854
+The limit: Low priority may starve; ageing slowly raises the priority of waiting jobs.
+
+00:13:54.400 --> 00:13:55.480
+Round robin.
+
+00:13:56.000 --> 00:13:58.205
+Everyone gets a quantum by turns.
+
+00:13:58.800 --> 00:14:04.187
+The same four processes under four algorithms. Compare the order and the length of the pieces.
+
+00:14:05.800 --> 00:14:08.007
+The advantage: Good response for all.
+
+00:14:08.600 --> 00:14:10.906
+The limits: Small quantum: much switching.
+
+00:14:11.400 --> 00:14:13.937
+Large quantum: becomes FCFS.
+
+00:14:14.600 --> 00:14:16.673
+Where it helps: Time-sharing systems.
+
+00:14:17.200 --> 00:14:18.633
+Multilevel queues.
+
+00:14:19.000 --> 00:14:23.961
+Different queues for different kinds of jobs. With feedback, a job can move between queues.
+
+00:14:24.600 --> 00:14:26.347
+Look at the picture for a moment.
+
+00:14:31.000 --> 00:14:32.728
+The advantage: Flexible.
+
+00:14:33.400 --> 00:14:35.481
+The limit: Many settings to choose.
+
+00:14:36.000 --> 00:14:37.234
+Thread scheduling.
+
+00:14:37.600 --> 00:14:44.852
+Process contention scope: threads of one process compete. System contention scope: all threads of the system compete.
+
+00:14:45.400 --> 00:14:50.473
+Where it helps: Decides whether a program with many threads gets more CPU time than others.
+
+00:14:51.000 --> 00:14:52.915
+Multiple-processor scheduling.
+
+00:14:53.400 --> 00:15:02.111
+Share the jobs over CPUs. Affinity keeps a job on one CPU because its data is still in the cache. Load balancing moves jobs.
+
+00:15:02.800 --> 00:15:05.175
+The advantage: More work at the same time.
+
+00:15:05.800 --> 00:15:08.646
+The limit: Moving a job loses its cached data.
+
+00:15:09.200 --> 00:15:10.637
+Real-time scheduling.
+
+00:15:11.000 --> 00:15:17.414
+The answer must come in time. Hard: a late answer is a failure, airbag. Soft: late is only bad, video.
+
+00:15:18.000 --> 00:15:21.791
+The main points. Rate monotonic: shorter period first, fixed.
+
+00:15:22.200 --> 00:15:24.913
+Earliest deadline first: changes with time.
+
+00:15:25.600 --> 00:15:30.604
+The advantage: EDF can use the CPU fully; rate monotonic is simple.
+
+00:15:31.200 --> 00:15:36.644
+The limit: Rate monotonic guarantees only about 69% use with many processes.
+
+00:15:37.200 --> 00:15:39.535
+Where it helps: Airbags, robots, audio.
+
+00:15:40.800 --> 00:15:42.376
+Topic 6. Deadlocks.
+
+00:15:43.000 --> 00:15:49.844
+Two cars meet on a narrow bridge. Neither can go on and neither wants to go back. Both wait for ever: this is a deadlock.
+
+00:15:50.600 --> 00:15:52.487
+First, some words that you will need.
+
+00:15:53.000 --> 00:15:55.992
+Resource: a thing a process needs, such as a printer.
+
+00:15:56.400 --> 00:15:57.773
+Hold: have it now.
+
+00:15:58.200 --> 00:16:01.227
+Safe state: everybody can still finish in some order.
+
+00:16:01.600 --> 00:16:03.930
+Victim: the process chosen to stop.
+
+00:16:04.400 --> 00:16:07.403
+Starvation: waiting endlessly though others go on.
+
+00:16:07.800 --> 00:16:09.475
+Here is the whole picture.
+
+00:16:14.000 --> 00:16:15.782
+Deadlock characterisation.
+
+00:16:16.200 --> 00:16:18.303
+Four conditions must be true together.
+
+00:16:19.000 --> 00:16:22.625
+The main points. Mutual exclusion: only one can use it.
+
+00:16:23.000 --> 00:16:25.513
+Hold and wait: keeps one, asks for another.
+
+00:16:26.000 --> 00:16:28.403
+No preemption: cannot be taken away.
+
+00:16:28.800 --> 00:16:30.897
+Circular wait: a ring of waiting.
+
+00:16:31.400 --> 00:16:34.940
+Where it helps: If you break one condition, deadlock cannot happen.
+
+00:16:35.600 --> 00:16:43.453
+A common mistake. In a resource graph, a cycle means deadlock if each resource has one unit. With several units it is only possible.
+
+00:16:44.000 --> 00:16:45.867
+Methods for handling deadlocks.
+
+00:16:46.400 --> 00:16:49.328
+Prevent, avoid, detect and recover, or ignore.
+
+00:16:50.000 --> 00:16:55.000
+Where it helps: Most desktop systems ignore it, because it is rare and care is costly.
+
+00:16:55.600 --> 00:16:57.002
+Deadlock prevention.
+
+00:16:57.400 --> 00:16:59.270
+Break one of the four conditions.
+
+00:16:59.800 --> 00:17:05.088
+For example: Give all resources numbers and ask only in rising order: no ring can form.
+
+00:17:05.600 --> 00:17:07.997
+The advantage: Deadlock is impossible.
+
+00:17:08.600 --> 00:17:10.844
+The limit: Resources are poorly used.
+
+00:17:11.400 --> 00:17:12.754
+Deadlock avoidance.
+
+00:17:13.200 --> 00:17:18.119
+Before giving a resource, check that the state stays safe. Banker's algorithm does so.
+
+00:17:18.800 --> 00:17:24.206
+Picture it like this. A banker lends only if enough is left to satisfy somebody completely.
+
+00:17:24.800 --> 00:17:27.321
+The advantage: Better use than prevention.
+
+00:17:28.000 --> 00:17:30.636
+The limit: Needs the maximum need in advance.
+
+00:17:31.200 --> 00:17:36.023
+A common mistake. Unsafe does not mean deadlock. It means deadlock is possible.
+
+00:17:36.600 --> 00:17:37.958
+Deadlock detection.
+
+00:17:38.400 --> 00:17:41.610
+Let it happen and look for it now and then with a wait-for graph.
+
+00:17:42.200 --> 00:17:44.095
+The limit: Takes time to check.
+
+00:17:44.600 --> 00:17:45.967
+Recovery.
+
+00:17:46.400 --> 00:17:51.446
+Stop processes one by one, or take resources away and go back to an earlier point.
+
+00:17:52.000 --> 00:17:53.735
+The limits: Work is lost.
+
+00:17:54.200 --> 00:17:56.614
+The same victim may suffer again and again.
+
+00:17:57.800 --> 00:17:59.867
+Topic 7. Memory management.
+
+00:18:00.600 --> 00:18:13.144
+A theatre has 100 seats and groups of different sizes arrive. Seat groups together and gaps remain. Give every person any free seat and nothing is wasted, but you need a list of who sits where. That is paging.
+
+00:18:14.000 --> 00:18:15.888
+First, some words that you will need.
+
+00:18:16.400 --> 00:18:18.844
+Logical address: seen by the program.
+
+00:18:19.200 --> 00:18:21.152
+Physical address: the real place.
+
+00:18:21.600 --> 00:18:23.452
+Page: a piece of the program.
+
+00:18:24.000 --> 00:18:26.609
+Frame: a place of the same size in memory.
+
+00:18:27.000 --> 00:18:29.118
+Fragmentation: wasted space.
+
+00:18:29.600 --> 00:18:31.893
+Page fault: the page is not in memory.
+
+00:18:32.400 --> 00:18:40.470
+Here is the whole picture: Logical address: page plus offset, then Page table, then Physical address: frame plus offset, then Memory.
+
+00:18:41.400 --> 00:18:43.395
+Contiguous memory allocation.
+
+00:18:43.800 --> 00:18:51.223
+Each process gets one unbroken piece. First fit: first hole. Best fit: smallest hole. Worst fit: largest hole.
+
+00:18:51.800 --> 00:18:54.138
+The advantage: Simple, quick addressing.
+
+00:18:54.800 --> 00:18:58.139
+The limit: Gaps between pieces, external fragmentation.
+
+00:18:58.800 --> 00:18:59.585
+Swapping.
+
+00:19:00.000 --> 00:19:02.995
+A whole process goes to disk and returns later.
+
+00:19:03.600 --> 00:19:06.658
+The advantage: More processes than memory can hold.
+
+00:19:07.200 --> 00:19:08.469
+The limit: Slow.
+
+00:19:09.000 --> 00:19:10.294
+Paging.
+
+00:19:10.800 --> 00:19:15.399
+Equal pieces: pages go into any frames, and a page table remembers where.
+
+00:19:16.000 --> 00:19:29.513
+For example: Page size 1000, address 2345: page 2, offset 345. If page 2 is in frame 7, the address is 7345.
+
+00:19:30.200 --> 00:19:32.858
+The advantage: No external fragmentation.
+
+00:19:33.400 --> 00:19:36.300
+The limits: Last page is partly empty, internal.
+
+00:19:36.800 --> 00:19:38.359
+The table takes memory.
+
+00:19:38.800 --> 00:19:41.547
+An extra memory access without a TLB.
+
+00:19:42.200 --> 00:19:43.426
+Segmentation.
+
+00:19:43.800 --> 00:19:47.208
+Pieces with meaning and different lengths: code, data, stack.
+
+00:19:47.800 --> 00:19:54.363
+Three segments of one program lie at different places in memory. The segment table gives the start and length of each.
+
+00:19:56.000 --> 00:19:58.578
+The advantage: Easy to share and protect.
+
+00:19:59.200 --> 00:20:01.393
+The limit: External fragmentation.
+
+00:20:02.000 --> 00:20:03.322
+Demand paging.
+
+00:20:03.800 --> 00:20:05.932
+Bring a page only when it is used.
+
+00:20:06.600 --> 00:20:08.347
+Look at the picture for a moment.
+
+00:20:13.000 --> 00:20:15.302
+The advantage: Quick start, less memory.
+
+00:20:16.000 --> 00:20:19.406
+The limit: The first use causes a page fault, which is very slow.
+
+00:20:20.000 --> 00:20:21.351
+Page replacement.
+
+00:20:21.800 --> 00:20:24.202
+Memory is full: which page must go?
+
+00:20:24.800 --> 00:20:29.725
+The main points. FIFO: the oldest; simple, may get worse with more frames, Belady.
+
+00:20:30.200 --> 00:20:34.891
+Optimal: not used for the longest time in future; best, impossible in practice.
+
+00:20:35.200 --> 00:20:39.540
+LRU: not used for the longest time in the past; good, costly to record.
+
+00:20:40.200 --> 00:20:43.803
+Where it helps: Whenever more programs are open than fit in memory.
+
+00:20:44.400 --> 00:20:46.026
+Allocation of frames.
+
+00:20:46.400 --> 00:20:51.697
+Equal shares or by size. Global replacement may take from others; local may not.
+
+00:20:52.200 --> 00:20:55.909
+The advantages: Local: one process cannot harm others.
+
+00:20:56.400 --> 00:20:58.267
+Global: better total use.
+
+00:20:58.800 --> 00:21:01.448
+The limits: Local: frames may lie unused.
+
+00:21:01.800 --> 00:21:04.758
+Global: running time changes with other programs.
+
+00:21:05.400 --> 00:21:06.566
+Thrashing.
+
+00:21:07.000 --> 00:21:11.075
+Processes have too few frames and spend their time moving pages.
+
+00:21:11.600 --> 00:21:16.244
+Picture it like this. A tiny desk: you change books all the time and read nothing.
+
+00:21:16.800 --> 00:21:20.876
+Where it helps: Cure: fewer processes, working set model, more memory.
+
+00:21:21.400 --> 00:21:22.871
+Memory-mapped files.
+
+00:21:23.400 --> 00:21:25.739
+A file is treated like a part of memory.
+
+00:21:26.400 --> 00:21:29.006
+The advantages: Simple reading and writing.
+
+00:21:29.400 --> 00:21:31.120
+Sharing between processes.
+
+00:21:31.800 --> 00:21:35.689
+The limit: Not suited to every device; errors are harder to handle.
+
+00:21:36.800 --> 00:21:38.829
+Topic 8. Storage and files.
+
+00:21:39.600 --> 00:21:47.993
+A disk is a warehouse with a man who walks to fetch boxes. If he plans his walk, he fetches more. If shelves are labelled, he finds boxes at once.
+
+00:21:48.800 --> 00:21:50.688
+First, some words that you will need.
+
+00:21:51.200 --> 00:21:52.929
+Track: a circle on the disk.
+
+00:21:53.400 --> 00:21:55.151
+Sector: a part of a track.
+
+00:21:55.600 --> 00:21:57.924
+Cylinder: the same track on all plates.
+
+00:21:58.400 --> 00:21:59.877
+Seek: moving the arm.
+
+00:22:00.400 --> 00:22:02.716
+inode: record of a file in unix.
+
+00:22:03.200 --> 00:22:05.063
+Mount: attach a file system.
+
+00:22:05.600 --> 00:22:11.868
+Here is the whole picture: Application, then File system, then Device driver, then Controller, then Disk.
+
+00:22:12.800 --> 00:22:14.744
+Mass-storage and disk structure.
+
+00:22:15.200 --> 00:22:23.489
+A hard disk has turning plates and a moving arm. Time equals seek plus rotation plus transfer. An SSD has no moving parts.
+
+00:22:24.000 --> 00:22:26.567
+The advantages: Hard disk: cheap space.
+
+00:22:27.000 --> 00:22:29.163
+SSD: very fast, silent.
+
+00:22:29.800 --> 00:22:31.929
+The limits: Hard disk: slow arm.
+
+00:22:32.400 --> 00:22:34.830
+SSD: costs more, cells wear out.
+
+00:22:35.400 --> 00:22:36.654
+Disk scheduling.
+
+00:22:37.200 --> 00:22:39.344
+The order in which requests are served.
+
+00:22:40.000 --> 00:22:43.096
+The main points. FCFS: fair, much walking.
+
+00:22:43.400 --> 00:22:46.551
+SSTF: nearest first; far ones may starve.
+
+00:22:47.000 --> 00:22:48.428
+scan: like a lift.
+
+00:22:48.800 --> 00:22:51.721
+C-scan: one direction only, equal waiting.
+
+00:22:52.200 --> 00:22:54.244
+look: turns at the last request.
+
+00:22:54.800 --> 00:22:58.646
+The path of the arm for the same requests. The less it moves, the better.
+
+00:23:00.200 --> 00:23:05.430
+Where it helps: Servers with hard disks; an SSD has no arm, so order matters little.
+
+00:23:06.000 --> 00:23:07.178
+raid structure.
+
+00:23:07.600 --> 00:23:10.802
+Several disks work as one for speed, safety or both.
+
+00:23:11.400 --> 00:23:14.785
+The main points. 0: striping, fast, no safety.
+
+00:23:15.200 --> 00:23:17.162
+1: mirror, safe, half the space.
+
+00:23:17.600 --> 00:23:20.049
+5: parity spread, one disk may fail.
+
+00:23:20.400 --> 00:23:21.825
+6: two may fail.
+
+00:23:22.200 --> 00:23:23.841
+10: mirror plus stripes.
+
+00:23:24.400 --> 00:23:27.674
+See where the data blocks, the copies and the parity blocks go.
+
+00:23:29.200 --> 00:23:30.947
+Look at the picture for a moment.
+
+00:23:35.600 --> 00:23:37.706
+The advantage: Speed and safety.
+
+00:23:38.400 --> 00:23:42.054
+The limit: More disks to buy; parity slows down small writes.
+
+00:23:42.600 --> 00:23:44.956
+Where it helps: Servers, film studios.
+
+00:23:45.600 --> 00:23:50.845
+A common mistake. raid is not a backup. A deleted file is deleted on all disks.
+
+00:23:51.400 --> 00:23:52.714
+Access methods.
+
+00:23:53.200 --> 00:23:59.174
+Sequential: from the beginning, like a tape. Direct: jump to any block. Indexed: look in a list first.
+
+00:23:59.800 --> 00:24:01.960
+Where it helps: Sequential: films.
+
+00:24:02.400 --> 00:24:04.169
+Direct: databases.
+
+00:24:04.600 --> 00:24:06.791
+Indexed: large lists of records.
+
+00:24:07.400 --> 00:24:08.901
+Directory structure.
+
+00:24:09.400 --> 00:24:12.352
+Single level, two levels, tree, or graph with links.
+
+00:24:13.000 --> 00:24:14.747
+Look at the picture for a moment.
+
+00:24:19.400 --> 00:24:23.163
+The advantage: Tree: order, equal names in different folders.
+
+00:24:23.800 --> 00:24:26.650
+The limit: Graph: cycles make deleting difficult.
+
+00:24:27.200 --> 00:24:28.973
+Mounting and file sharing.
+
+00:24:29.400 --> 00:24:34.231
+Mounting attaches another disk to a folder. Sharing needs owners, groups and rights.
+
+00:24:34.800 --> 00:24:37.718
+The advantage: One tree for all disks; teamwork.
+
+00:24:38.400 --> 00:24:40.985
+The limit: Wrong rights open private files.
+
+00:24:41.600 --> 00:24:43.002
+Allocation methods.
+
+00:24:43.400 --> 00:24:45.153
+How blocks belong to files.
+
+00:24:45.800 --> 00:24:50.633
+The main points. Contiguous: side by side; fast, but gaps and hard to grow.
+
+00:24:51.000 --> 00:24:53.575
+Linked: a chain; no gaps, but slow jumps.
+
+00:24:54.000 --> 00:24:57.784
+Indexed: a list of blocks; quick jumps, but a list for every file.
+
+00:24:58.400 --> 00:25:00.147
+Look at the picture for a moment.
+
+00:25:04.800 --> 00:25:07.215
+Where it helps: Contiguous: DVDs.
+
+00:25:07.600 --> 00:25:08.725
+Linked: fat.
+
+00:25:09.200 --> 00:25:11.013
+Indexed: unix inodes.
+
+00:25:11.600 --> 00:25:13.106
+Free-space management.
+
+00:25:13.600 --> 00:25:16.757
+Bitmap, one bit for a block, linked list, grouping, counting.
+
+00:25:17.400 --> 00:25:26.946
+For example: 1 gigabyte disk with 4 kilobytes blocks: 262144 blocks, so 32 kilobytes for the bitmap.
+
+00:25:27.600 --> 00:25:31.146
+The advantages: Bitmap: easy to find neighbouring blocks.
+
+00:25:31.600 --> 00:25:33.576
+Linked list: no extra space.
+
+00:25:34.200 --> 00:25:37.055
+The limits: Bitmap: must be in memory to be quick.
+
+00:25:37.400 --> 00:25:39.339
+Linked list: slow to walk through.
+
+00:25:40.000 --> 00:25:42.324
+Efficiency, performance and recovery.
+
+00:25:42.800 --> 00:25:49.649
+Caching keeps used blocks in memory. Journaling writes the plan first, so a crash can be repaired. Backups save the rest.
+
+00:25:50.200 --> 00:25:54.111
+The limit: Data in the cache is lost if power fails before it is written.
+
+00:25:54.800 --> 00:25:57.290
+File-system structure and implementation.
+
+00:25:57.800 --> 00:26:14.746
+A file system is built in layers: logical file system, names and rights, file organisation, which blocks, basic file system, orders to the driver, input output control. On disk it keeps a boot block, a superblock with the size and free blocks, directories, and a control block for each file.
+
+00:26:15.400 --> 00:26:18.805
+The advantage: The layers can serve several file systems.
+
+00:26:19.400 --> 00:26:21.760
+The limit: Each layer costs a little time.
+
+00:26:22.400 --> 00:26:25.027
+Where it helps: ext4, NTFS, fat.
+
+00:26:25.600 --> 00:26:27.410
+Directory implementation.
+
+00:26:27.800 --> 00:26:34.787
+How names are found in a folder. Linear list: read name after name. Hash table: calculate the place from the name.
+
+00:26:35.400 --> 00:26:37.393
+The advantages: List: simple.
+
+00:26:37.800 --> 00:26:38.870
+Hash: quick.
+
+00:26:39.400 --> 00:26:41.763
+The limits: List: slow in large folders.
+
+00:26:42.200 --> 00:26:45.289
+Hash: two names may meet in one place; fixed size.
+
+00:26:45.800 --> 00:26:47.495
+input output hardware.
+
+00:26:48.000 --> 00:26:57.464
+A device is joined through a port and a bus to a controller. The processor can ask again and again, polling, be called, interrupt, or let DMA move large blocks.
+
+00:26:58.000 --> 00:27:01.618
+The advantage: DMA and interrupts keep the processor free.
+
+00:27:02.200 --> 00:27:05.213
+The limit: Polling wastes time if the device is slow.
+
+00:27:05.800 --> 00:27:08.241
+Application input output interface.
+
+00:27:08.600 --> 00:27:18.707
+The kernel shows many devices in a few simple kinds: block, disk, character, keyboard, network, socket, clock. A call may wait, blocking, or return at once, non-blocking.
+
+00:27:19.400 --> 00:27:23.002
+The advantage: A program need not know the maker of the device.
+
+00:27:23.600 --> 00:27:27.056
+The limit: Special abilities of a device need special calls.
+
+00:27:27.600 --> 00:27:29.770
+Kernel input output subsystem.
+
+00:27:30.200 --> 00:27:40.063
+Services for all devices: scheduling, buffering, a waiting place between fast and slow, caching, a copy of used data, spooling, a queue for a printer, error handling.
+
+00:27:40.600 --> 00:27:46.842
+A common mistake. A buffer may hold the only copy of the data. A cache always holds a second copy.
+
+00:27:47.400 --> 00:27:50.856
+Transforming input output requests to hardware operations.
+
+00:27:51.400 --> 00:28:04.877
+Follow one read: the program calls read, then the kernel looks in the cache, then if absent, the driver orders the controller, then DMA brings the block, then an interrupt reports it, then the process gets its data and is ready again.
+
+00:28:05.400 --> 00:28:12.428
+Look at the picture: Program, then Kernel cache, then Driver, then Controller, then Disk, then Interrupt, then Data to program.
+
+00:28:13.600 --> 00:28:16.361
+Topic 9. Security and virtual machines.
+
+00:28:17.000 --> 00:28:25.424
+A building has guards, protection, a list of who may enter which room, access matrix, and thieves with tricks, threats. A computer is such a building.
+
+00:28:26.200 --> 00:28:28.088
+First, some words that you will need.
+
+00:28:28.600 --> 00:28:30.270
+Domain: a set of rights.
+
+00:28:30.800 --> 00:28:32.914
+Access matrix: who may do what.
+
+00:28:33.400 --> 00:28:35.640
+Authentication: proving who you are.
+
+00:28:36.000 --> 00:28:37.712
+Malware: harmful software.
+
+00:28:38.200 --> 00:28:41.020
+Virtual machine: a computer made by software.
+
+00:28:41.400 --> 00:28:44.558
+Hypervisor: the software that runs virtual machines.
+
+00:28:45.000 --> 00:28:46.675
+Here is the whole picture.
+
+00:28:51.200 --> 00:28:52.922
+Protection and security.
+
+00:28:53.400 --> 00:28:59.168
+Protection is inner control: who may use what. Security also fights attackers from outside.
+
+00:28:59.800 --> 00:29:03.781
+Where it helps: Rule: give only the rights that are needed, least privilege.
+
+00:29:04.400 --> 00:29:06.658
+Access matrix and access control.
+
+00:29:07.200 --> 00:29:14.472
+Rows are users, columns are objects, cells are rights. Stored by column it is an access list; by row, a capability list.
+
+00:29:15.000 --> 00:29:20.630
+Picture it like this. Access list: a guest list at the door. Capability: a key in your pocket.
+
+00:29:21.200 --> 00:29:24.768
+The advantages: Access list: easy to take rights back.
+
+00:29:25.200 --> 00:29:26.914
+Capability: quick check.
+
+00:29:27.600 --> 00:29:29.439
+Revocation of access rights.
+
+00:29:29.800 --> 00:29:34.289
+Taking rights back: at once or later, for all or some, for ever or for a time.
+
+00:29:34.800 --> 00:29:37.709
+The limit: Keys already given out are hard to collect.
+
+00:29:38.400 --> 00:29:39.631
+Program threats.
+
+00:29:40.000 --> 00:29:50.525
+Virus: joins a program. Trojan: pretends to be useful. Logic bomb: waits for a condition. Trapdoor: a secret entrance. Buffer overflow: too much input breaks in.
+
+00:29:51.200 --> 00:29:56.404
+Where it helps: Install only from trusted places; check input lengths in your programs.
+
+00:29:57.000 --> 00:29:58.871
+System and network threats.
+
+00:29:59.400 --> 00:30:05.498
+Worm: spreads alone. Port scanning: looks for open doors. Denial of service: blocks others with a flood.
+
+00:30:06.000 --> 00:30:09.397
+Where it helps: Close unused ports, update, watch the traffic.
+
+00:30:10.000 --> 00:30:12.242
+Cryptography as a security tool.
+
+00:30:12.600 --> 00:30:17.378
+Encryption hides content, a hash shows changes, a signature shows who wrote it.
+
+00:30:18.000 --> 00:30:21.163
+The advantage: Protects data even if it is stolen.
+
+00:30:21.800 --> 00:30:24.493
+The limit: If the key is lost, the data is lost.
+
+00:30:25.000 --> 00:30:26.665
+User authentication.
+
+00:30:27.200 --> 00:30:32.191
+Something you know, password, have, phone, or are, fingerprint. Two together are much safer.
+
+00:30:32.800 --> 00:30:35.007
+The advantages: Password: cheap.
+
+00:30:35.400 --> 00:30:37.381
+Fingerprint: nothing to remember.
+
+00:30:38.000 --> 00:30:40.196
+The limits: Password: guessed or shared.
+
+00:30:40.600 --> 00:30:43.053
+Fingerprint: cannot be changed if copied.
+
+00:30:43.600 --> 00:30:47.242
+A common mistake. Store salted hashes and never the passwords.
+
+00:30:47.800 --> 00:30:49.438
+Security defences.
+
+00:30:49.800 --> 00:30:54.484
+Several walls: updates, firewall, antivirus, intrusion detection, logs, training.
+
+00:30:55.000 --> 00:30:58.584
+The limit: No wall is perfect, so use several and keep backups.
+
+00:30:59.200 --> 00:31:00.540
+Virtual machines.
+
+00:31:01.000 --> 00:31:03.722
+Several complete computers on one real one.
+
+00:31:04.400 --> 00:31:08.126
+The main points. Type 1: directly on the hardware, servers.
+
+00:31:08.600 --> 00:31:11.751
+Type 2: as a program on an ordinary system, testing.
+
+00:31:12.400 --> 00:31:15.334
+The advantages: Separate, easy to copy and move.
+
+00:31:15.800 --> 00:31:17.299
+Better use of hardware.
+
+00:31:17.800 --> 00:31:19.594
+The limits: Some loss of speed.
+
+00:31:20.000 --> 00:31:21.903
+If the host fails, all fail.
+
+00:31:22.600 --> 00:31:25.450
+Where it helps: Cloud, trying software, old systems.
+
+00:31:26.600 --> 00:31:28.690
+Topic 10. Linux and Windows.
+
+00:31:29.400 --> 00:31:38.216
+Linux and Windows are like two cities. Both have roads, police and post, but one grew from a shared public plan and the other from one company's plan.
+
+00:31:39.000 --> 00:31:40.888
+First, some words that you will need.
+
+00:31:41.400 --> 00:31:43.850
+Kernel module: a part loaded while running.
+
+00:31:44.400 --> 00:31:46.502
+Daemon: a service in the background.
+
+00:31:47.000 --> 00:31:48.631
+Shell: the command program.
+
+00:31:49.000 --> 00:31:51.782
+Registry: the settings database of Windows.
+
+00:31:52.200 --> 00:31:54.854
+HAL: the layer that hides hardware differences.
+
+00:31:55.400 --> 00:32:05.018
+Here is the whole picture. Two systems: Linux: open source, modular kernel, everything is a file. Windows: one company, layered kernel, objects and handles.
+
+00:32:06.000 --> 00:32:07.841
+Linux design principles.
+
+00:32:08.200 --> 00:32:11.589
+Many users, many tasks, unix-like, free and open source.
+
+00:32:12.200 --> 00:32:15.312
+The advantage: Free, stable, secure, can be changed.
+
+00:32:16.000 --> 00:32:19.281
+The limits: Some programs and devices are not supported.
+
+00:32:19.600 --> 00:32:20.846
+Many versions.
+
+00:32:21.400 --> 00:32:24.212
+Where it helps: Servers, Android, supercomputers.
+
+00:32:24.800 --> 00:32:26.092
+Kernel modules.
+
+00:32:26.600 --> 00:32:29.593
+Drivers and file systems added without restarting.
+
+00:32:30.200 --> 00:32:32.996
+The advantage: Small kernel, easy to extend.
+
+00:32:33.600 --> 00:32:36.148
+The limit: A bad module can crash the kernel.
+
+00:32:36.800 --> 00:32:38.925
+Linux processes and scheduling.
+
+00:32:39.400 --> 00:32:46.282
+fork copies, exec changes the program. Threads are tasks that share memory. The scheduler tries to give fair shares.
+
+00:32:46.800 --> 00:32:50.003
+The advantage: fork is cheap because of copy-on-write.
+
+00:32:50.600 --> 00:32:52.368
+Linux memory management.
+
+00:32:52.800 --> 00:32:58.660
+Paging, buddy system for page frames, slab for small kernel objects, copy-on-write after fork.
+
+00:32:59.200 --> 00:33:02.528
+The advantage: Unused memory serves as a file cache.
+
+00:33:03.200 --> 00:33:05.789
+Linux file systems, input and output.
+
+00:33:06.200 --> 00:33:15.596
+Everything looks like a file, even devices. VFS gives one interface for ext4, XFS and others. Devices are block, character or network.
+
+00:33:16.200 --> 00:33:22.936
+For example: chmod 754 file: owner 7, read, write, run, group 5, others 4.
+
+00:33:23.600 --> 00:33:27.154
+The advantage: One set of commands for files and devices.
+
+00:33:27.800 --> 00:33:30.119
+Linux communication and networking.
+
+00:33:30.600 --> 00:33:37.290
+Signals, pipes, shared memory, semaphores, sockets. The network part has layers: socket, protocol, driver.
+
+00:33:37.800 --> 00:33:40.819
+Where it helps: Web servers, routers, cloud machines.
+
+00:33:41.400 --> 00:33:43.255
+Windows design principles.
+
+00:33:43.800 --> 00:33:49.289
+Security, reliability, old programs keep working, many languages, different hardware.
+
+00:33:49.800 --> 00:33:52.667
+The advantage: Easy, large choice of software.
+
+00:33:53.200 --> 00:33:54.992
+The limits: Licence cost.
+
+00:33:55.400 --> 00:33:57.233
+Favourite target of malware.
+
+00:33:57.600 --> 00:33:58.764
+Closed source.
+
+00:33:59.400 --> 00:34:00.846
+Windows components.
+
+00:34:01.200 --> 00:34:07.045
+HAL, kernel, executive, memory, process, input output, security managers, and subsystems.
+
+00:34:07.600 --> 00:34:11.045
+The advantage: HAL lets one system run on different hardware.
+
+00:34:11.600 --> 00:34:14.215
+Terminal services and fast user switching.
+
+00:34:14.600 --> 00:34:23.923
+Terminal services let you use a Windows computer from another one. Fast user switching lets a second person log in while the programs of the first stay open.
+
+00:34:24.600 --> 00:34:28.556
+The advantage: Work from anywhere; several users of one computer.
+
+00:34:29.200 --> 00:34:33.538
+The limit: Needs a good network; an open remote door attracts attackers.
+
+00:34:34.200 --> 00:34:36.521
+Windows file system and networking.
+
+00:34:37.000 --> 00:34:45.872
+NTFS has access lists, journaling, compression and encryption. SMB shares files; domains with Active Directory manage users.
+
+00:34:46.400 --> 00:34:49.587
+The advantage: NTFS: safe, large files.
+
+00:34:50.200 --> 00:34:53.874
+The limit: Some other systems support NTFS only partly.
+
+00:34:55.000 --> 00:34:57.316
+Topic 11. Distributed systems.
+
+00:34:58.000 --> 00:35:07.844
+Ten friends in ten cities write one book. They need messages, common rules, and a plan if one falls ill. A distributed system is computers in this situation.
+
+00:35:08.600 --> 00:35:10.488
+First, some words that you will need.
+
+00:35:11.000 --> 00:35:12.567
+Node: one computer.
+
+00:35:13.000 --> 00:35:16.371
+Transparency: the user does not notice the distribution.
+
+00:35:16.800 --> 00:35:19.339
+Fault tolerance: working in spite of failures.
+
+00:35:19.800 --> 00:35:21.282
+Scalable: can grow.
+
+00:35:21.800 --> 00:35:24.659
+Stateless: the server remembers nothing about clients.
+
+00:35:25.200 --> 00:35:26.875
+Here is the whole picture.
+
+00:35:31.400 --> 00:35:33.355
+What a distributed system is.
+
+00:35:33.800 --> 00:35:36.804
+Independent computers that look like one to the user.
+
+00:35:37.400 --> 00:35:39.134
+The advantages: Sharing.
+
+00:35:39.600 --> 00:35:40.541
+Speed.
+
+00:35:41.000 --> 00:35:42.449
+Works if one fails.
+
+00:35:42.800 --> 00:35:44.008
+Grows easily.
+
+00:35:44.600 --> 00:35:46.390
+The limits: No common clock.
+
+00:35:46.800 --> 00:35:48.030
+Network trouble.
+
+00:35:48.400 --> 00:35:49.848
+Harder security.
+
+00:35:50.400 --> 00:35:53.103
+Where it helps: Search engines, cloud, banking.
+
+00:35:53.800 --> 00:35:56.421
+Types of network-based operating systems.
+
+00:35:56.800 --> 00:36:04.937
+Network OS: you know the other machines and log in. Distributed OS: you see one system, and it may move data, work or processes.
+
+00:36:05.600 --> 00:36:08.026
+The advantages: Network OS: simple.
+
+00:36:08.400 --> 00:36:10.350
+Distributed OS: comfortable.
+
+00:36:11.000 --> 00:36:14.412
+The limits: Network OS: the user must know where things are.
+
+00:36:14.800 --> 00:36:17.038
+Distributed OS: hard to build.
+
+00:36:17.600 --> 00:36:18.972
+Network structure.
+
+00:36:19.400 --> 00:36:25.344
+lan: small area, fast. wan: large area, slower. Topologies differ in cost, speed and safety.
+
+00:36:26.000 --> 00:36:29.022
+Where it helps: lan inside a site, wan between sites.
+
+00:36:29.600 --> 00:36:32.020
+Communication structure and protocols.
+
+00:36:32.400 --> 00:36:38.694
+Naming, routing, connection and conflict handling. Protocols come in layers, OSI, TCP, IP.
+
+00:36:39.200 --> 00:36:42.796
+The advantage: Common rules let different machines work together.
+
+00:36:43.400 --> 00:36:44.519
+Robustness.
+
+00:36:45.000 --> 00:36:50.741
+Detect a failure with regular I am alive messages, change the arrangement, and bring the machine back.
+
+00:36:51.400 --> 00:36:54.514
+Where it helps: Services that must run all day and night.
+
+00:36:55.200 --> 00:36:59.642
+A common mistake. Silence does not tell whether the machine or the line is dead.
+
+00:37:00.200 --> 00:37:01.454
+Design issues.
+
+00:37:02.000 --> 00:37:07.377
+Transparency, fault tolerance, scalability, heterogeneity, security, order of events.
+
+00:37:08.000 --> 00:37:10.816
+Lamport clock: numbers that give events an order.
+
+00:37:11.400 --> 00:37:16.097
+The limit: You cannot have everything: more copies are safer but harder to keep equal.
+
+00:37:16.600 --> 00:37:18.398
+Distributed file systems.
+
+00:37:18.800 --> 00:37:22.712
+Files on other machines look like your own: NFS, AFS.
+
+00:37:23.400 --> 00:37:25.700
+The advantage: Same files everywhere.
+
+00:37:26.200 --> 00:37:28.603
+The limits: Copies in caches may be old.
+
+00:37:29.000 --> 00:37:32.410
+Stateless servers recover easily, stateful ones are quicker.
+
+00:37:33.600 --> 00:37:41.327
+That is the whole of unit 5. Now open each topic in the playbook, read the Learn tab, and try the practice questions. Good luck!

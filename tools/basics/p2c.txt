@@ -530,7 +530,7 @@ x In "int a, b", the word int is passed on to a and b.
 # 2/08/08
 When you call a friend during cooking, you put a mark in the recipe, talk, and return to the mark. A running program keeps such marks for every function call.
 w Activation record = the note for one call ;; Stack = grows with calls ;; Heap = memory taken freely ;; Three-address code = simple steps with at most one operator ;; Backpatching = filling in a jump later
-d TD Code > Static data > Heap grows down > Free space > Stack grows up
+d TD Code > Static data > Heap, grows towards the stack > Free space > Stack, grows towards the heap
 @ Storage organisation
 = Code and static data have fixed places; the stack serves calls; the heap serves data of unknown life.
 + Stack: automatic and fast ;; Heap: flexible

@@ -1,0 +1,1150 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.569
+UGC NET, paper 2. Unit 6: Software Engineering. This video explains every subtopic from zero, in 7 topics.
+
+00:00:09.600 --> 00:00:11.951
+Topic 1. Software process models.
+
+00:00:12.600 --> 00:00:20.732
+Building a kennel needs no plan. Building a hospital does. Software projects also grow, and a process model says who does what, and when.
+
+00:00:21.600 --> 00:00:23.488
+First, some words that you will need.
+
+00:00:24.000 --> 00:00:26.619
+Process: ordered activities to make software.
+
+00:00:27.000 --> 00:00:28.943
+Stakeholder: anyone affected.
+
+00:00:29.400 --> 00:00:31.393
+Iteration: doing the cycle again.
+
+00:00:31.800 --> 00:00:33.818
+Increment: a new usable part.
+
+00:00:34.200 --> 00:00:36.460
+Sprint: a short fixed period of work.
+
+00:00:37.000 --> 00:00:42.878
+Here is the whole picture: Communication, then Planning, then Modelling, then Construction, then Deployment.
+
+00:00:43.800 --> 00:00:46.355
+Software process and framework activities.
+
+00:00:46.800 --> 00:00:54.487
+Five general activities are in all models. Around them are umbrella activities: quality, risk, configuration, measuring.
+
+00:00:55.000 --> 00:00:58.565
+The main points. Task set: the real work for one activity.
+
+00:00:59.000 --> 00:01:02.770
+Process pattern: a proven answer to a common process problem.
+
+00:01:03.400 --> 00:01:06.013
+The advantage: Everyone knows the next step.
+
+00:01:06.600 --> 00:01:09.325
+The limit: Too much process slows small teams.
+
+00:01:10.000 --> 00:01:12.301
+Life cycle and prescriptive models.
+
+00:01:12.800 --> 00:01:15.765
+A prescriptive model gives a clear order of phases.
+
+00:01:16.400 --> 00:01:19.559
+The main points. Waterfall: one phase after another.
+
+00:01:20.000 --> 00:01:22.115
+V-model: a test for each phase.
+
+00:01:22.600 --> 00:01:24.117
+Incremental: parts.
+
+00:01:24.600 --> 00:01:26.557
+Prototype: a trial version.
+
+00:01:27.000 --> 00:01:28.952
+Spiral: risk in every round.
+
+00:01:29.400 --> 00:01:31.109
+rad: quick with components.
+
+00:01:31.800 --> 00:01:34.212
+The advantage: Order and clear results.
+
+00:01:34.800 --> 00:01:38.035
+The limit: Real projects seldom follow the plan exactly.
+
+00:01:38.600 --> 00:01:39.847
+Waterfall model.
+
+00:01:40.200 --> 00:01:43.875
+Requirements, design, coding, testing, maintenance, in this order.
+
+00:01:44.400 --> 00:01:49.340
+Look at the picture: Requirements, then Design, then Coding, then Testing, then Maintenance.
+
+00:01:50.200 --> 00:01:51.928
+The advantages: Simple.
+
+00:01:52.400 --> 00:01:54.029
+Clear papers and dates.
+
+00:01:54.600 --> 00:01:56.535
+The limits: Changes are costly.
+
+00:01:57.000 --> 00:01:58.673
+The customer sees it late.
+
+00:01:59.200 --> 00:02:01.571
+Where it helps: Small, well-known projects.
+
+00:02:02.200 --> 00:02:03.549
+Prototype model.
+
+00:02:04.000 --> 00:02:06.241
+Build a quick trial, show it, improve it.
+
+00:02:06.800 --> 00:02:13.180
+Look at the picture: Ask, then Quick design, then Build trial, then Customer tries it, then Improve, and round again.
+
+00:02:14.000 --> 00:02:16.458
+The advantage: Clears up unclear wishes.
+
+00:02:17.000 --> 00:02:20.582
+The limit: The customer may think that the trial is the finished product.
+
+00:02:21.200 --> 00:02:22.363
+Spiral model.
+
+00:02:22.800 --> 00:02:26.100
+Each round has goals, risk analysis, building and planning.
+
+00:02:26.800 --> 00:02:32.857
+Look at the picture: Set goals, then Study risks, then Build and test, then Plan next round, and round again.
+
+00:02:33.800 --> 00:02:36.500
+The advantage: Best for large, risky work.
+
+00:02:37.200 --> 00:02:38.576
+The limits: Costly.
+
+00:02:39.000 --> 00:02:40.670
+Needs risk experts.
+
+00:02:41.200 --> 00:02:42.586
+Project management.
+
+00:02:43.000 --> 00:02:45.877
+The four P: people, product, process, project.
+
+00:02:46.400 --> 00:02:49.675
+Where it helps: Keeping cost, time and quality in balance.
+
+00:02:50.200 --> 00:02:51.999
+Component-based development.
+
+00:02:52.400 --> 00:02:53.939
+Build from ready parts.
+
+00:02:54.600 --> 00:02:57.498
+The advantage: Fast; parts are already tested.
+
+00:02:58.000 --> 00:03:00.253
+The limit: Parts may not fit exactly.
+
+00:03:00.800 --> 00:03:02.650
+Aspect-oriented development.
+
+00:03:03.000 --> 00:03:07.735
+Things needed everywhere, like logging and security, are written once and woven in.
+
+00:03:08.400 --> 00:03:10.633
+The advantage: No repeated code.
+
+00:03:11.200 --> 00:03:13.401
+The limit: The flow is harder to follow.
+
+00:03:14.000 --> 00:03:15.205
+Formal methods.
+
+00:03:15.600 --> 00:03:18.369
+Describe and prove the software with mathematics.
+
+00:03:19.000 --> 00:03:20.980
+The advantage: Very few errors.
+
+00:03:21.600 --> 00:03:24.041
+The limit: Slow, costly, needs experts.
+
+00:03:24.600 --> 00:03:27.849
+Where it helps: Aircraft, railways, medical devices.
+
+00:03:28.400 --> 00:03:30.118
+Agile process models.
+
+00:03:30.600 --> 00:03:33.929
+Short cycles, working software early, welcome to change.
+
+00:03:34.600 --> 00:03:37.571
+The advantage: Early value, constant feedback.
+
+00:03:38.200 --> 00:03:40.139
+The limits: Less documentation.
+
+00:03:40.600 --> 00:03:42.267
+The customer must have time.
+
+00:03:42.600 --> 00:03:44.421
+Hard with very large teams.
+
+00:03:45.000 --> 00:03:46.466
+Extreme Programming.
+
+00:03:47.000 --> 00:03:51.419
+Pair programming, tests first, small releases, simple design, refactoring.
+
+00:03:52.000 --> 00:03:54.204
+The advantage: High quality code.
+
+00:03:54.800 --> 00:03:57.887
+The limit: Two people at one keyboard is not for everyone.
+
+00:03:58.400 --> 00:03:59.440
+Scrum.
+
+00:03:59.800 --> 00:04:05.835
+Work in sprints of up to a month. Roles: product owner, Scrum master, developers. Daily short meeting.
+
+00:04:06.400 --> 00:04:14.065
+Look at the picture: Product backlog, then Sprint backlog, then Sprint with daily meeting, then Working increment, then Review and look back.
+
+00:04:15.000 --> 00:04:17.897
+The advantage: Progress is seen in every sprint.
+
+00:04:18.400 --> 00:04:22.519
+The limit: Weak if the product owner has no time or the team is not stable.
+
+00:04:23.200 --> 00:04:25.834
+Where it helps: Products whose wishes change often.
+
+00:04:26.400 --> 00:04:27.668
+Web engineering.
+
+00:04:28.200 --> 00:04:32.909
+Web applications change often, serve unknown users and must be quick, safe and easy.
+
+00:04:33.600 --> 00:04:36.494
+The limit: Must work on many browsers and devices.
+
+00:04:37.000 --> 00:04:39.832
+Where it helps: Shops, portals, online courses.
+
+00:04:40.400 --> 00:04:42.278
+Adaptive Software Development.
+
+00:04:42.800 --> 00:04:51.818
+For work full of surprises. Three phases repeat: speculate, plan, knowing it may be wrong, collaborate, work closely together, learn, review and correct.
+
+00:04:52.400 --> 00:04:54.527
+The advantage: Welcomes change.
+
+00:04:55.200 --> 00:04:57.802
+The limit: Needs trusting, experienced teams.
+
+00:04:58.400 --> 00:05:00.684
+Dynamic Systems Development Method.
+
+00:05:01.200 --> 00:05:13.188
+Time and cost are fixed, and the amount of functions may change. About 80% of the benefit is said to come from 20% of the effort. Wishes are sorted: must, should, could, won't have now, MoSCoW.
+
+00:05:13.800 --> 00:05:15.823
+The advantage: Always on time.
+
+00:05:16.400 --> 00:05:19.111
+The limit: Less important wishes may be left out.
+
+00:05:19.800 --> 00:05:22.412
+Where it helps: Business systems with a fixed date.
+
+00:05:23.000 --> 00:05:24.754
+Feature Driven Development.
+
+00:05:25.200 --> 00:05:34.024
+Work is a list of small features that the customer understands, each finished within two weeks. Steps: overall model, list, plan, design, build.
+
+00:05:34.600 --> 00:05:37.800
+For example: Calculate the total of a sale is a feature.
+
+00:05:38.400 --> 00:05:42.444
+The advantage: Progress is easy to count; suits larger teams.
+
+00:05:43.000 --> 00:05:45.560
+The limit: Depends on strong chief programmers.
+
+00:05:46.200 --> 00:05:47.375
+Crystal.
+
+00:05:47.800 --> 00:05:56.401
+A family of methods named by colours: Clear for small teams, then Yellow, Orange, Red for larger ones. The more people and danger, the more rules.
+
+00:05:57.000 --> 00:05:59.431
+The advantage: Fits the method to the team.
+
+00:06:00.000 --> 00:06:02.860
+The limit: Clear works best when the team sits together.
+
+00:06:04.000 --> 00:06:05.644
+Topic 2. Requirements.
+
+00:06:06.400 --> 00:06:16.970
+You tell a tailor, Make me something nice. The result will disappoint you. Blue cotton shirt, size 40, by Friday works. Requirements are the clear order given to software makers.
+
+00:06:17.800 --> 00:06:19.688
+First, some words that you will need.
+
+00:06:20.200 --> 00:06:22.703
+Requirement: what the software must do or be.
+
+00:06:23.200 --> 00:06:25.297
+Elicitation: drawing out wishes.
+
+00:06:25.800 --> 00:06:27.989
+Actor: someone who uses the system.
+
+00:06:28.400 --> 00:06:30.478
+Use case: one goal of an actor.
+
+00:06:31.000 --> 00:06:33.721
+SRS: the document with all requirements.
+
+00:06:34.200 --> 00:06:40.882
+Here is the whole picture: Elicit, then Analyse, then Specify, then Review, then Manage changes, and round again.
+
+00:06:41.800 --> 00:06:43.332
+Functional requirements.
+
+00:06:43.800 --> 00:06:45.200
+What the system does.
+
+00:06:45.800 --> 00:06:48.839
+For example: The student can download the hall ticket.
+
+00:06:49.400 --> 00:06:52.890
+Where it helps: The basis for use cases and black-box tests.
+
+00:06:53.400 --> 00:06:55.145
+Non-functional requirements.
+
+00:06:55.600 --> 00:06:59.110
+How well it does it: speed, safety, ease, availability.
+
+00:06:59.800 --> 00:07:03.861
+For example: The page opens within 2 seconds for 1000 users.
+
+00:07:04.400 --> 00:07:07.558
+The limit: Often forgotten, and costly to add later.
+
+00:07:08.200 --> 00:07:11.573
+Where it helps: The basis for performance and security tests.
+
+00:07:12.200 --> 00:07:15.719
+A common mistake. Write numbers. Fast cannot be tested.
+
+00:07:16.400 --> 00:07:17.940
+Eliciting requirements.
+
+00:07:18.400 --> 00:07:22.442
+Interview, questionnaire, watching people at work, workshop, prototype.
+
+00:07:23.000 --> 00:07:25.714
+The limits: People do not always know what they want.
+
+00:07:26.200 --> 00:07:28.091
+Different people want different things.
+
+00:07:28.600 --> 00:07:30.267
+Developing use cases.
+
+00:07:30.800 --> 00:07:34.031
+Tell a story: who, what goal, normal steps, what can go wrong.
+
+00:07:34.600 --> 00:07:36.347
+Look at the picture for a moment.
+
+00:07:41.000 --> 00:07:43.660
+The advantage: Easy for customers to check.
+
+00:07:44.200 --> 00:07:46.934
+The limit: Does not show non-functional needs well.
+
+00:07:47.600 --> 00:07:49.745
+Requirement analysis and modelling.
+
+00:07:50.200 --> 00:07:56.617
+Turn words into pictures: data flow diagram, ER diagram, class, state and activity diagrams.
+
+00:07:57.200 --> 00:08:00.011
+The main points. DFD: how data moves.
+
+00:08:00.400 --> 00:08:03.087
+State diagram: how one object changes.
+
+00:08:03.600 --> 00:08:05.828
+The advantage: Finds gaps early.
+
+00:08:06.400 --> 00:08:07.847
+Requirements review.
+
+00:08:08.200 --> 00:08:12.805
+Several people read the document to find unclear, missing or conflicting points.
+
+00:08:13.400 --> 00:08:16.408
+The advantage: The cheapest time to correct a mistake.
+
+00:08:17.000 --> 00:08:18.581
+SRS document.
+
+00:08:19.000 --> 00:08:23.372
+The agreement between customer and developer: what is to be built, and not how.
+
+00:08:24.000 --> 00:08:25.616
+The main points. Correct.
+
+00:08:26.000 --> 00:08:26.911
+Complete.
+
+00:08:27.400 --> 00:08:28.044
+Clear.
+
+00:08:28.400 --> 00:08:29.491
+Consistent.
+
+00:08:29.800 --> 00:08:30.950
+Testable.
+
+00:08:31.400 --> 00:08:32.281
+Traceable.
+
+00:08:32.800 --> 00:08:36.436
+Where it helps: Basis for design, testing, cost and contract.
+
+00:08:37.600 --> 00:08:39.543
+Topic 3. Software design.
+
+00:08:40.200 --> 00:08:48.676
+A good kitchen has a place for each kind of work, and you can change the stove without rebuilding the sink. Good software design has the same quality.
+
+00:08:49.400 --> 00:08:51.288
+First, some words that you will need.
+
+00:08:51.800 --> 00:08:53.532
+Module: a separate part.
+
+00:08:54.000 --> 00:08:55.841
+Interface: how parts talk.
+
+00:08:56.200 --> 00:08:59.125
+Cohesion: how well things inside belong together.
+
+00:08:59.600 --> 00:09:02.009
+Coupling: how much parts depend on each other.
+
+00:09:02.400 --> 00:09:04.266
+Pattern: a known good solution.
+
+00:09:04.800 --> 00:09:11.162
+Here is the whole picture: Data design, then Architecture, then Interface design, then Component design.
+
+00:09:12.000 --> 00:09:13.075
+Abstraction.
+
+00:09:13.600 --> 00:09:15.824
+Show the important, hide the detail.
+
+00:09:16.400 --> 00:09:20.795
+Picture it like this. You drive with a wheel and pedals and need not know the engine.
+
+00:09:21.400 --> 00:09:24.181
+The advantage: You can think about large systems.
+
+00:09:24.800 --> 00:09:27.570
+The limit: Hidden details can hide slow parts.
+
+00:09:28.200 --> 00:09:29.326
+Architecture.
+
+00:09:29.800 --> 00:09:32.898
+The large structure: which parts and how they are joined.
+
+00:09:33.400 --> 00:09:34.958
+The main points. Layered.
+
+00:09:35.400 --> 00:09:36.514
+Client-server.
+
+00:09:37.000 --> 00:09:38.175
+Pipe and filter.
+
+00:09:38.600 --> 00:09:39.682
+Repository.
+
+00:09:40.000 --> 00:09:41.141
+MVC.
+
+00:09:41.800 --> 00:09:45.048
+The advantage: Decided early, it carries the whole system.
+
+00:09:45.600 --> 00:09:47.658
+The limit: Hard to change later.
+
+00:09:48.200 --> 00:09:49.442
+Design patterns.
+
+00:09:49.800 --> 00:09:51.938
+Proven answers to common problems.
+
+00:09:52.600 --> 00:09:55.640
+The main points. Creational: Singleton, Factory.
+
+00:09:56.000 --> 00:09:58.231
+Structural: Adapter, Decorator.
+
+00:09:58.600 --> 00:10:00.691
+Behavioural: Observer, Strategy.
+
+00:10:01.200 --> 00:10:03.646
+The advantages: Experience of others.
+
+00:10:04.000 --> 00:10:05.514
+Common words in the team.
+
+00:10:06.200 --> 00:10:09.991
+The limit: Used without need, they make simple things complicated.
+
+00:10:10.600 --> 00:10:13.210
+Separation of concerns and modularity.
+
+00:10:13.600 --> 00:10:16.821
+Divide a big problem into parts, each with one job.
+
+00:10:17.400 --> 00:10:20.582
+The advantage: Easier to understand, test and share.
+
+00:10:21.200 --> 00:10:24.360
+The limit: Too many tiny parts cost effort in joining them.
+
+00:10:25.000 --> 00:10:26.445
+Information hiding.
+
+00:10:26.800 --> 00:10:30.760
+A module keeps its inside secret and shows only its interface.
+
+00:10:31.400 --> 00:10:33.737
+The advantage: Changes stay local.
+
+00:10:34.400 --> 00:10:37.293
+Functional independence: cohesion and coupling.
+
+00:10:37.800 --> 00:10:40.165
+Aim for high cohesion and low coupling.
+
+00:10:40.800 --> 00:10:45.977
+Picture it like this. A drawer only for spoons is cohesive. A drawer for things is not.
+
+00:10:46.600 --> 00:10:54.765
+The main points. Cohesion, best to worst: functional, sequential, communicational, procedural, temporal, logical, coincidental.
+
+00:10:55.200 --> 00:10:59.745
+Coupling, best to worst: data, stamp, control, external, common, content.
+
+00:11:00.400 --> 00:11:03.233
+The advantage: One change touches one module.
+
+00:11:03.800 --> 00:11:05.576
+Object-oriented design.
+
+00:11:06.000 --> 00:11:11.098
+Find the classes, their duties and their links. solid gives five rules for good classes.
+
+00:11:11.600 --> 00:11:14.496
+The advantage: Close to the real world, reusable.
+
+00:11:15.000 --> 00:11:17.529
+The limit: Too many classes for a small task.
+
+00:11:18.200 --> 00:11:19.478
+Data design.
+
+00:11:20.000 --> 00:11:24.440
+Choose data structures and tables. A good choice makes the programs simple.
+
+00:11:25.000 --> 00:11:30.021
+Where it helps: Programs that keep data for years: data lives longer than programs.
+
+00:11:30.600 --> 00:11:32.291
+User interface design.
+
+00:11:32.800 --> 00:11:37.267
+Let the user be in control, reduce what must be remembered, stay consistent.
+
+00:11:37.800 --> 00:11:42.416
+Where it helps: Undo button, clear messages, the same place for the same button.
+
+00:11:43.000 --> 00:11:44.677
+Component-level design.
+
+00:11:45.200 --> 00:11:51.778
+The inside of each part: algorithms, data, interfaces, shown with pseudocode, flowchart or decision table.
+
+00:11:52.400 --> 00:11:54.687
+Where it helps: The last step before coding.
+
+00:11:55.800 --> 00:11:57.748
+Topic 4. Software quality.
+
+00:11:58.400 --> 00:12:08.220
+A pen of good quality writes smoothly, does not leak and lasts. Each is a separate quality. Software quality must also be divided into parts before it can be measured.
+
+00:12:09.000 --> 00:12:10.888
+First, some words that you will need.
+
+00:12:11.400 --> 00:12:13.847
+Quality: fits the need and has few faults.
+
+00:12:14.200 --> 00:12:16.876
+Quality control: find faults in the product.
+
+00:12:17.400 --> 00:12:19.869
+Quality assurance: make the process good.
+
+00:12:20.400 --> 00:12:22.094
+Risk: a possible trouble.
+
+00:12:22.600 --> 00:12:24.946
+Reliability: works without failing.
+
+00:12:25.400 --> 00:12:27.075
+Here is the whole picture.
+
+00:12:31.600 --> 00:12:33.392
+McCall's quality factors.
+
+00:12:33.800 --> 00:12:45.045
+Eleven factors in three groups: using it, correct, reliable, efficient, safe, usable, changing it, maintainable, flexible, testable, and moving it, portable, reusable, interoperable.
+
+00:12:45.600 --> 00:12:48.778
+The advantage: Turns good into parts that can be discussed.
+
+00:12:49.400 --> 00:12:51.724
+The limit: Several are judged by opinion.
+
+00:12:52.400 --> 00:12:56.298
+ISO 9126 quality factors.
+
+00:12:56.800 --> 00:13:02.672
+Six: functionality, reliability, usability, efficiency, maintainability, portability.
+
+00:13:03.200 --> 00:13:05.790
+Where it helps: Comparing products before buying.
+
+00:13:06.400 --> 00:13:15.822
+A common mistake. ISO 25010 has replaced it, but the syllabus still names ISO 9126.
+
+00:13:16.400 --> 00:13:18.702
+Quality control and quality assurance.
+
+00:13:19.200 --> 00:13:22.741
+Control checks the product, assurance checks the way of working.
+
+00:13:23.400 --> 00:13:28.078
+Picture it like this. Tasting the cake, and keeping a clean kitchen with a good recipe.
+
+00:13:28.600 --> 00:13:32.519
+The advantage: Assurance prevents faults; control finds the rest.
+
+00:13:33.200 --> 00:13:35.861
+The limit: Control alone is late and costly.
+
+00:13:36.400 --> 00:13:37.717
+Risk management.
+
+00:13:38.200 --> 00:13:42.779
+Find, judge, plan. Risk exposure equals probability times cost.
+
+00:13:43.400 --> 00:13:48.658
+Look at the picture: Find, then Judge chance and cost, then Plan, then Watch, and round again.
+
+00:13:49.600 --> 00:13:55.878
+For example: A 20% chance of losing 50000 rupees: exposure 10000 rupees.
+
+00:13:56.400 --> 00:13:58.542
+The advantage: Fewer surprises.
+
+00:13:59.200 --> 00:14:01.383
+The limit: Probabilities are guesses.
+
+00:14:02.000 --> 00:14:03.291
+RMMM.
+
+00:14:03.800 --> 00:14:09.584
+Mitigation: lower the chance. Monitoring: watch for signs. Management: what to do if it happens.
+
+00:14:10.200 --> 00:14:18.195
+For example: Risk: people leave. Mitigate: good conditions, shared knowledge. Monitor: mood in the team. Manage: a substitute is ready.
+
+00:14:18.800 --> 00:14:22.577
+Where it helps: A table of the most serious risks, looked at every week.
+
+00:14:23.200 --> 00:14:24.872
+Software reliability.
+
+00:14:25.400 --> 00:14:35.513
+The chance to work without failure for a given time. MTBF equals MTTF plus MTTR. Availability equals MTTF over MTBF.
+
+00:14:36.200 --> 00:14:40.773
+For example: Works 95 hours, repair 5 hours: 95%.
+
+00:14:41.400 --> 00:14:44.004
+Where it helps: Hospitals, aircraft, banking.
+
+00:14:44.600 --> 00:14:50.236
+A common mistake. Software does not wear out. It fails because of mistakes that were always there.
+
+00:14:51.400 --> 00:14:53.829
+Topic 5. Estimation and scheduling.
+
+00:14:54.600 --> 00:15:02.638
+How long will it take to paint the house? You count rooms, remember the last job and add some days for rain. Software estimation does the same.
+
+00:15:03.400 --> 00:15:05.288
+First, some words that you will need.
+
+00:15:05.800 --> 00:15:07.590
+LOC: lines of code.
+
+00:15:08.000 --> 00:15:10.807
+Function point: a measure of what the user gets.
+
+00:15:11.200 --> 00:15:12.738
+Effort: person-months.
+
+00:15:13.200 --> 00:15:15.165
+Milestone: an important date.
+
+00:15:15.600 --> 00:15:18.342
+Critical path: the chain that fixes the end date.
+
+00:15:18.800 --> 00:15:24.014
+Here is the whole picture: Size, then Effort, then Time, then People, then Cost, then Schedule.
+
+00:15:25.000 --> 00:15:26.395
+Software sizing.
+
+00:15:26.800 --> 00:15:30.103
+First find how big it is; everything else depends on it.
+
+00:15:30.800 --> 00:15:33.119
+The limit: Wrong size, wrong everything.
+
+00:15:33.800 --> 00:15:35.748
+LOC-based estimation.
+
+00:15:36.200 --> 00:15:39.219
+Count expected lines, divide by productivity.
+
+00:15:39.800 --> 00:15:44.453
+For example: 12000 lines at 400 a month: 30 person-months.
+
+00:15:45.000 --> 00:15:47.550
+The advantage: Easy to count afterwards.
+
+00:15:48.200 --> 00:15:50.181
+The limits: Depends on the language.
+
+00:15:50.600 --> 00:15:52.420
+Hard to know before writing.
+
+00:15:53.000 --> 00:15:54.853
+Function-point estimation.
+
+00:15:55.400 --> 00:16:06.581
+Count inputs, outputs, inquiries, files and interfaces with weights. FP equals the count, times the sum of 0.65 and 0.01 times sigma F.
+
+00:16:07.200 --> 00:16:14.576
+For example: Count 200, sigma F 35: 200 times 1.00 equals 200 FP.
+
+00:16:15.200 --> 00:16:18.747
+The advantage: Possible early, independent of the language.
+
+00:16:19.400 --> 00:16:21.542
+The limit: Weights are partly opinion.
+
+00:16:22.200 --> 00:16:24.157
+Estimating cost and effort.
+
+00:16:24.600 --> 00:16:29.266
+Expert opinion, comparison with old projects, breaking into parts, or formulas.
+
+00:16:29.800 --> 00:16:32.429
+Where it helps: Offers to customers, budgets.
+
+00:16:33.000 --> 00:16:36.130
+A common mistake. Use at least two methods and compare.
+
+00:16:36.800 --> 00:16:38.144
+cocomo.
+
+00:16:38.600 --> 00:16:49.439
+A formula from size: effort equals a, times the size in K LOC to the power b. Kinds: organic, which is small and known, semi-detached, and embedded, with strict limits.
+
+00:16:50.000 --> 00:16:54.527
+Look at the picture: Size in KLOC, then Effort, then Time, then People.
+
+00:16:55.400 --> 00:17:03.733
+For example: Organic, 10 thousand lines: 2.4 times 10 to the power 1.05 is about 27 person-months.
+
+00:17:04.400 --> 00:17:05.838
+The advantage: Quick.
+
+00:17:06.400 --> 00:17:08.934
+The limit: Only as good as the size estimate.
+
+00:17:09.600 --> 00:17:10.894
+Project scheduling.
+
+00:17:11.400 --> 00:17:14.672
+Divide into tasks, find the order, give people and dates.
+
+00:17:15.200 --> 00:17:17.520
+The advantage: Delays are seen early.
+
+00:17:18.200 --> 00:17:20.515
+The limit: Must be updated all the time.
+
+00:17:21.200 --> 00:17:22.277
+Staffing.
+
+00:17:22.800 --> 00:17:25.803
+People needed change over time: few, many, few.
+
+00:17:26.400 --> 00:17:29.970
+The limit: New people need teaching, which takes time from the others.
+
+00:17:30.600 --> 00:17:35.176
+A common mistake. Brooks: adding people to a late project makes it later.
+
+00:17:35.800 --> 00:17:37.194
+Time-line charts.
+
+00:17:37.600 --> 00:17:40.467
+A Gantt chart shows tasks as bars on a calendar.
+
+00:17:41.000 --> 00:17:43.433
+The advantage: Everyone understands it.
+
+00:17:44.000 --> 00:17:46.934
+The limit: Links between tasks are not easy to see.
+
+00:17:48.200 --> 00:17:49.725
+Topic 6. Testing.
+
+00:17:50.400 --> 00:17:57.846
+You check a new bridge with light cars, then lorries, then more lorries than allowed. Testing tries to find faults before users do.
+
+00:17:58.600 --> 00:18:00.487
+First, some words that you will need.
+
+00:18:01.000 --> 00:18:02.625
+Error: a human mistake.
+
+00:18:03.000 --> 00:18:05.353
+Fault or bug: the wrong place in the code.
+
+00:18:05.800 --> 00:18:08.286
+Failure: wrong behaviour seen by the user.
+
+00:18:08.800 --> 00:18:11.327
+Test case: input with expected output.
+
+00:18:11.800 --> 00:18:13.763
+Coverage: how much was tested.
+
+00:18:14.200 --> 00:18:20.168
+Here is the whole picture: Unit, then Integration, then Validation, then System, then Acceptance.
+
+00:18:21.000 --> 00:18:23.015
+Verification and validation.
+
+00:18:23.400 --> 00:18:27.873
+Verification: are we building it right? Validation: are we building the right thing?
+
+00:18:28.400 --> 00:18:34.624
+Picture it like this. The shirt has the measured size, verification. The customer likes it, validation.
+
+00:18:35.200 --> 00:18:38.308
+Where it helps: Verification: reviews, inspections.
+
+00:18:38.800 --> 00:18:40.815
+Validation: tests with users.
+
+00:18:41.400 --> 00:18:43.240
+Error, fault, bug and failure.
+
+00:18:43.600 --> 00:18:48.371
+A person makes an error, it leaves a fault in the code, and the fault may cause a failure.
+
+00:18:49.000 --> 00:18:51.697
+Where it helps: Exact words in test reports.
+
+00:18:52.200 --> 00:18:56.551
+A common mistake. A fault can sleep for years if nobody uses that part.
+
+00:18:57.200 --> 00:18:58.348
+Unit testing.
+
+00:18:58.800 --> 00:19:01.755
+Each small part alone, usually by its programmer.
+
+00:19:02.400 --> 00:19:04.852
+The advantage: Faults are easy to find.
+
+00:19:05.400 --> 00:19:07.538
+The limit: Needs drivers and stubs.
+
+00:19:08.200 --> 00:19:09.790
+Integration testing.
+
+00:19:10.200 --> 00:19:15.082
+Parts together: top-down, with stubs, bottom-up, with drivers, sandwich, or all at once.
+
+00:19:15.600 --> 00:19:17.347
+Look at the picture for a moment.
+
+00:19:22.000 --> 00:19:25.286
+The limit: All at once: hard to find the guilty part.
+
+00:19:25.800 --> 00:19:27.187
+White-box testing.
+
+00:19:27.600 --> 00:19:29.651
+You see the code and test its paths.
+
+00:19:30.200 --> 00:19:32.455
+The advantage: Finds hidden faults.
+
+00:19:33.000 --> 00:19:35.320
+The limit: Cannot find missing functions.
+
+00:19:36.000 --> 00:19:37.366
+Black-box testing.
+
+00:19:37.800 --> 00:19:39.864
+You see only inputs and outputs.
+
+00:19:40.400 --> 00:19:43.811
+The main points. Equivalence classes: one test for a group.
+
+00:19:44.200 --> 00:19:46.196
+Boundary values: test the edges.
+
+00:19:46.800 --> 00:19:52.141
+For example: Allowed age 18 to 60: test 17, 18, 60, 61.
+
+00:19:52.800 --> 00:19:55.170
+The advantage: No code knowledge needed.
+
+00:19:55.800 --> 00:19:57.975
+The limit: Some paths are never tried.
+
+00:19:58.600 --> 00:20:00.092
+Basis path testing.
+
+00:20:00.600 --> 00:20:07.330
+Cyclomatic complexity V of G equals E minus N plus 2 tells how many independent paths to test.
+
+00:20:08.000 --> 00:20:11.453
+For example: One if in a program: V of G equals 2.
+
+00:20:12.000 --> 00:20:15.007
+The advantage: Every statement runs at least once.
+
+00:20:15.600 --> 00:20:18.136
+The limit: Does not try all combinations.
+
+00:20:18.800 --> 00:20:20.529
+Control structure testing.
+
+00:20:21.000 --> 00:20:24.702
+Test conditions, data use and loops, 0, 1, many passes.
+
+00:20:25.400 --> 00:20:28.373
+Where it helps: Programs with many conditions and loops.
+
+00:20:29.000 --> 00:20:30.665
+Alpha and beta testing.
+
+00:20:31.200 --> 00:20:36.907
+Alpha: users test at the developer's place. Beta: users test at home, before the release.
+
+00:20:37.600 --> 00:20:40.807
+The advantage: Real users find surprising faults.
+
+00:20:41.400 --> 00:20:45.810
+The limit: Beta: reports may be unclear, and conditions are not under control.
+
+00:20:46.400 --> 00:20:47.785
+Regression testing.
+
+00:20:48.200 --> 00:20:50.410
+Repeat old tests after a change.
+
+00:20:51.000 --> 00:20:53.919
+The advantage: Shows whether the change broke something.
+
+00:20:54.600 --> 00:20:57.788
+The limit: Large sets take long, so they are automated.
+
+00:20:58.400 --> 00:21:00.160
+Performance and stress testing.
+
+00:21:00.600 --> 00:21:05.005
+Performance: is it quick under normal load? Stress: what happens beyond the limit?
+
+00:21:05.600 --> 00:21:08.600
+Where it helps: Examination portals, ticket sites.
+
+00:21:09.200 --> 00:21:10.845
+Deriving test cases.
+
+00:21:11.200 --> 00:21:21.590
+Steps for basis paths: draw the flow graph, calculate V of G, list the independent paths, choose an input for each. Write each case with number, input, steps and expected result.
+
+00:21:22.200 --> 00:21:28.581
+For example: Is the number even? has V of G equals 2, so two cases: 4, then yes, 7, then no.
+
+00:21:29.200 --> 00:21:31.978
+The advantage: Planned tests can be repeated.
+
+00:21:32.600 --> 00:21:35.813
+The limit: The expected result must be known before the test.
+
+00:21:37.000 --> 00:21:39.521
+Topic 7. Configuration management.
+
+00:21:40.200 --> 00:21:50.393
+Three people edit one report by e-mail: report final, report final2, really final. Nobody knows which is right. Configuration management ends this chaos.
+
+00:21:51.200 --> 00:21:53.088
+First, some words that you will need.
+
+00:21:53.600 --> 00:21:56.832
+Configuration item: anything kept under control.
+
+00:21:57.200 --> 00:21:59.038
+Baseline: an agreed version.
+
+00:21:59.400 --> 00:22:01.332
+Version: one state in time.
+
+00:22:01.800 --> 00:22:03.941
+Repository: the store of versions.
+
+00:22:04.400 --> 00:22:06.391
+Legacy: old but still in use.
+
+00:22:06.800 --> 00:22:12.761
+Here is the whole picture: Request, then Examine, then Decide, then Change, then Test, then New version.
+
+00:22:13.600 --> 00:22:15.849
+Software configuration management.
+
+00:22:16.200 --> 00:22:20.329
+Know which parts belong to which version, control changes and report them.
+
+00:22:21.000 --> 00:22:23.447
+The advantages: You can always go back.
+
+00:22:23.800 --> 00:22:25.226
+Teamwork without loss.
+
+00:22:25.800 --> 00:22:28.141
+The limit: Discipline and tools are needed.
+
+00:22:28.800 --> 00:22:30.059
+Change control.
+
+00:22:30.600 --> 00:22:35.635
+A change is requested, judged for cost and effect, allowed or refused, done, checked.
+
+00:22:36.200 --> 00:22:39.751
+Picture it like this. Changing the plan of a house while building it.
+
+00:22:40.400 --> 00:22:42.793
+The advantage: No surprise changes.
+
+00:22:43.400 --> 00:22:45.988
+The limit: Too strict a procedure slows work.
+
+00:22:46.600 --> 00:22:47.893
+Version control.
+
+00:22:48.400 --> 00:22:55.388
+Tools keep every version. Centralised: one store, Subversion. Distributed: everyone has a full copy, Git.
+
+00:22:56.000 --> 00:22:57.747
+Look at the picture for a moment.
+
+00:23:02.400 --> 00:23:04.975
+The advantage: Branches for safe trials.
+
+00:23:05.600 --> 00:23:08.865
+The limit: Two people changing one line cause a conflict.
+
+00:23:09.400 --> 00:23:10.723
+Software reuse.
+
+00:23:11.200 --> 00:23:13.474
+Use code, designs or tests again.
+
+00:23:14.000 --> 00:23:16.402
+The advantage: Quicker, already tested.
+
+00:23:17.000 --> 00:23:19.520
+The limits: Searching and adapting takes time.
+
+00:23:20.000 --> 00:23:21.621
+Hidden faults come along.
+
+00:23:22.200 --> 00:23:23.848
+Software re-engineering.
+
+00:23:24.200 --> 00:23:28.416
+Study an old system and rebuild it in a better form with the same function.
+
+00:23:29.000 --> 00:23:32.189
+The advantage: Cheaper and less risky than starting again.
+
+00:23:32.800 --> 00:23:35.087
+The limit: There is a limit to improvement.
+
+00:23:35.600 --> 00:23:37.015
+Reverse engineering.
+
+00:23:37.400 --> 00:23:39.323
+Go from code back to design.
+
+00:23:40.000 --> 00:23:41.747
+Look at the picture for a moment.
+
+00:23:46.400 --> 00:23:49.846
+Where it helps: Lost documents, old systems, study of malware.
+
+00:23:50.400 --> 00:23:57.552
+A common mistake. Forward: design, then code. Reverse: code, then design. Re-engineering: reverse, improve, forward.
+
+00:23:58.800 --> 00:24:06.466
+That is the whole of unit 6. Now open each topic in the playbook, read the Learn tab, and try the practice questions. Good luck!

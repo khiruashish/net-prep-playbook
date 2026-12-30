@@ -1,0 +1,1531 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.872
+UGC NET, paper 2. Unit 4: Database Management Systems. This video explains every subtopic from zero, in 9 topics.
+
+00:00:09.800 --> 00:00:12.725
+Topic 1. Database concepts and architecture.
+
+00:00:13.400 --> 00:00:25.646
+A shopkeeper writes sales in a notebook. When the shop grows to ten branches, notebooks get lost and do not agree. A database is one shared, careful notebook, and the DBMS is the clerk who guards it.
+
+00:00:26.400 --> 00:00:28.288
+First, some words that you will need.
+
+00:00:28.800 --> 00:00:30.576
+Data: recorded facts.
+
+00:00:31.000 --> 00:00:33.532
+Database: organised related data.
+
+00:00:34.000 --> 00:00:36.787
+DBMS: the software that manages it.
+
+00:00:37.200 --> 00:00:38.541
+Schema: the plan.
+
+00:00:39.000 --> 00:00:41.067
+Instance: the data at this moment.
+
+00:00:41.600 --> 00:00:43.700
+Query: a question to the database.
+
+00:00:44.200 --> 00:00:45.875
+Here is the whole picture.
+
+00:00:50.400 --> 00:00:52.295
+Database system concepts.
+
+00:00:52.800 --> 00:00:57.981
+ADBMS stores, finds, changes and protects data for many users at once.
+
+00:00:58.600 --> 00:01:00.610
+The main points. Little repetition.
+
+00:01:01.000 --> 00:01:02.641
+Rules for correct data.
+
+00:01:03.000 --> 00:01:04.149
+Many users.
+
+00:01:04.600 --> 00:01:05.666
+Security.
+
+00:01:06.000 --> 00:01:06.895
+Backup.
+
+00:01:07.400 --> 00:01:10.050
+The advantages: One true copy of each fact.
+
+00:01:10.400 --> 00:01:11.729
+Quick search.
+
+00:01:12.200 --> 00:01:13.315
+Safe sharing.
+
+00:01:14.000 --> 00:01:15.870
+The limits: Cost, trained staff.
+
+00:01:16.200 --> 00:01:18.115
+If it stops, everything stops.
+
+00:01:18.600 --> 00:01:20.320
+Too much for a tiny list.
+
+00:01:21.000 --> 00:01:23.837
+Where it helps: Banks, railways, colleges, shops.
+
+00:01:24.400 --> 00:01:25.566
+Data models.
+
+00:01:26.000 --> 00:01:28.192
+A model is a way to picture data.
+
+00:01:28.800 --> 00:01:31.003
+The main points. Hierarchical: a tree.
+
+00:01:31.400 --> 00:01:32.725
+Network: a graph.
+
+00:01:33.200 --> 00:01:34.692
+Relational: tables.
+
+00:01:35.000 --> 00:01:37.838
+Entity-relationship: a drawing for design.
+
+00:01:38.200 --> 00:01:40.118
+Object-oriented: objects.
+
+00:01:40.800 --> 00:01:43.860
+The advantage: Relational: simple and flexible.
+
+00:01:44.400 --> 00:01:48.200
+The limit: Hierarchical and network: the program must know the path.
+
+00:01:48.800 --> 00:01:50.548
+Schemas and instances.
+
+00:01:51.000 --> 00:01:58.644
+The schema is the empty form and the instance is the form filled in today. The schema changes seldom and the instance all the time.
+
+00:01:59.200 --> 00:02:01.588
+Where it helps: Planning first, filling later.
+
+00:02:02.200 --> 00:02:03.953
+Three-schema architecture.
+
+00:02:04.400 --> 00:02:10.037
+External level, what each user sees, conceptual level, the whole, internal level, how it is stored.
+
+00:02:10.600 --> 00:02:13.600
+The advantage: Users need not know about storage.
+
+00:02:14.200 --> 00:02:16.868
+The limit: Mapping between levels takes some time.
+
+00:02:17.400 --> 00:02:18.972
+Data independence.
+
+00:02:19.400 --> 00:02:26.499
+Change one level without disturbing the one above. Physical: change files or indexes. Logical: change tables.
+
+00:02:27.000 --> 00:02:30.992
+The advantage: Storage can be improved without rewriting programs.
+
+00:02:31.600 --> 00:02:37.422
+A common mistake. Logical independence is harder to get, because programs depend on tables.
+
+00:02:38.000 --> 00:02:40.543
+Database languages and interfaces.
+
+00:02:41.000 --> 00:02:53.151
+DDL defines, create, DML works with data, select, insert, DCL gives rights, grant, TCL ends work, commit. Interfaces are menus, forms, apps or typed commands.
+
+00:02:53.800 --> 00:02:59.682
+Where it helps: Managers use forms, analysts type SQL, programmers call it from programs.
+
+00:03:00.200 --> 00:03:02.902
+Centralised and client, server architecture.
+
+00:03:03.400 --> 00:03:11.724
+Centralised: everything on one machine. Two-tier: the client talks to the database. Three-tier: an application server stands between them.
+
+00:03:12.400 --> 00:03:18.355
+Look at the picture: Client: screen, then Application server: rules, then Database server: data.
+
+00:03:19.200 --> 00:03:22.662
+The advantage: Three-tier: safer, serves many users.
+
+00:03:23.200 --> 00:03:25.890
+The limit: Three-tier: more parts to look after.
+
+00:03:26.400 --> 00:03:29.014
+Where it helps: Every banking app is three-tier.
+
+00:03:30.200 --> 00:03:31.949
+Topic 2. Data modelling.
+
+00:03:32.600 --> 00:03:41.755
+Before building a house you draw a plan. Before building a database you draw things, entities, facts about them, attributes, and links between them, relationships.
+
+00:03:42.600 --> 00:03:44.488
+First, some words that you will need.
+
+00:03:45.000 --> 00:03:47.290
+Entity: a thing we store facts about.
+
+00:03:47.800 --> 00:03:49.417
+Attribute: one fact.
+
+00:03:49.800 --> 00:03:51.434
+Relationship: a link.
+
+00:03:51.800 --> 00:03:53.591
+Key: what makes a row unique.
+
+00:03:54.000 --> 00:03:55.261
+Tuple: a row.
+
+00:03:55.800 --> 00:03:57.724
+Constraint: a rule for data.
+
+00:03:58.200 --> 00:03:59.875
+Here is the whole picture.
+
+00:04:04.400 --> 00:04:06.397
+Entity-relationship diagram.
+
+00:04:06.800 --> 00:04:11.557
+Rectangle: entity. Oval: attribute. Diamond: relationship. Underline: key.
+
+00:04:12.200 --> 00:04:15.248
+The main points. One to one: person and passport.
+
+00:04:15.600 --> 00:04:18.058
+One to many: department and employees.
+
+00:04:18.400 --> 00:04:20.655
+Many to many: students and courses.
+
+00:04:21.000 --> 00:04:24.712
+Weak entity: cannot be identified alone, double rectangle.
+
+00:04:25.400 --> 00:04:30.823
+Student and course are entities, enrols is the relationship, and the ovals are attributes.
+
+00:04:32.400 --> 00:04:36.318
+The advantage: Easy to discuss with people who do not know computers.
+
+00:04:37.000 --> 00:04:38.998
+The limit: Cannot show every rule.
+
+00:04:39.600 --> 00:04:40.869
+Relational model.
+
+00:04:41.400 --> 00:04:45.776
+Everything is in tables. Rows have no order, and each cell has one value.
+
+00:04:46.400 --> 00:04:48.128
+The advantages: Simple.
+
+00:04:48.600 --> 00:04:50.126
+Strong mathematics.
+
+00:04:50.600 --> 00:04:52.297
+One language, SQL.
+
+00:04:52.800 --> 00:04:55.065
+The limits: Joining many tables is slow.
+
+00:04:55.400 --> 00:04:57.586
+Not natural for pictures or graphs.
+
+00:04:58.200 --> 00:04:59.728
+Keys and constraints.
+
+00:05:00.200 --> 00:05:08.863
+Super key: any set that is unique. Candidate key: a smallest one. Primary key: the chosen one. Foreign key: points to the key of another table.
+
+00:05:09.400 --> 00:05:11.985
+The main points. Domain: right kind of value.
+
+00:05:12.400 --> 00:05:13.896
+Key: no two alike.
+
+00:05:14.200 --> 00:05:16.489
+Entity: primary key is never null.
+
+00:05:16.800 --> 00:05:19.787
+Referential: a foreign key must match or be null.
+
+00:05:20.400 --> 00:05:25.846
+For example: Roll number is a candidate key. Roll number with name is only a super key.
+
+00:05:26.400 --> 00:05:29.244
+The advantage: Wrong and double entries are stopped.
+
+00:05:29.800 --> 00:05:32.127
+The limit: Checks slow down large loads.
+
+00:05:32.800 --> 00:05:34.552
+From diagram to tables.
+
+00:05:35.000 --> 00:05:43.419
+Each entity becomes a table. One to many: put the key of the one side into the many side. Many to many: make a new table with both keys.
+
+00:05:44.000 --> 00:05:45.747
+Look at the picture for a moment.
+
+00:05:50.400 --> 00:05:53.585
+Where it helps: The step from the plan to a real database.
+
+00:05:54.200 --> 00:05:56.547
+Update operations and violations.
+
+00:05:57.000 --> 00:06:03.546
+Insert, delete and update can break rules. The system may refuse, set null, or cascade, change the others too.
+
+00:06:04.200 --> 00:06:09.128
+For example: Deleting a department that still has employees breaks referential integrity.
+
+00:06:09.800 --> 00:06:12.634
+The advantages: Cascade: nothing left hanging.
+
+00:06:13.000 --> 00:06:14.311
+Refuse: safe.
+
+00:06:15.000 --> 00:06:19.115
+The limit: Cascade: one delete may remove much more than expected.
+
+00:06:19.800 --> 00:06:21.291
+Relational algebra.
+
+00:06:21.800 --> 00:06:26.215
+Operations that take tables and give a table. It says how to get the answer.
+
+00:06:26.800 --> 00:06:29.164
+The main points. sigma, select rows.
+
+00:06:29.600 --> 00:06:31.143
+pi, select columns.
+
+00:06:31.600 --> 00:06:33.184
+the join sign, join.
+
+00:06:33.600 --> 00:06:34.775
+union union.
+
+00:06:35.200 --> 00:06:36.468
+minus difference.
+
+00:06:36.800 --> 00:06:38.052
+times product.
+
+00:06:38.400 --> 00:06:40.295
+divided by division, for all.
+
+00:06:40.800 --> 00:06:43.698
+Where it helps: Inside every query optimiser.
+
+00:06:44.200 --> 00:06:45.769
+Relational calculus.
+
+00:06:46.200 --> 00:06:53.055
+Says what is wanted and not how. Tuple calculus uses rows as variables; domain calculus uses values.
+
+00:06:53.600 --> 00:06:56.745
+The advantage: You think about the result and not the steps.
+
+00:06:57.400 --> 00:07:00.634
+The limit: Unsafe expressions could give endless answers.
+
+00:07:01.200 --> 00:07:04.442
+Where it helps: The idea behind SQL and QBE.
+
+00:07:05.000 --> 00:07:08.867
+A common mistake. Algebra and safe calculus have equal power.
+
+00:07:09.400 --> 00:07:10.465
+Codd's rules.
+
+00:07:11.000 --> 00:07:20.521
+Thirteen rules, numbered 0 to 12, that say what a truly relational system must do: all data in tables, proper nulls, one full language, independence.
+
+00:07:21.200 --> 00:07:25.312
+Where it helps: A yardstick; hardly any product satisfies all of them.
+
+00:07:26.600 --> 00:07:28.240
+Topic 3. SQL.
+
+00:07:29.000 --> 00:07:39.560
+You ask a librarian, All books by Tagore after 1910, newest first. You do not say which shelf to walk to. SQL is such a request written in fixed words.
+
+00:07:40.400 --> 00:07:42.288
+First, some words that you will need.
+
+00:07:42.800 --> 00:07:44.554
+Table: rows and columns.
+
+00:07:45.000 --> 00:07:46.785
+Clause: a part of a command.
+
+00:07:47.200 --> 00:07:48.693
+null: value unknown.
+
+00:07:49.200 --> 00:07:51.252
+Join: put matching rows together.
+
+00:07:51.800 --> 00:07:54.129
+Aggregate: one number from many rows.
+
+00:07:54.600 --> 00:08:00.039
+Here is the whole picture: from, then where, then group by, then having, then select, then order by.
+
+00:08:01.000 --> 00:08:03.379
+Data definition and data types.
+
+00:08:03.800 --> 00:08:09.805
+create makes, alter changes, drop removes a table. Types: int, decimal, char, VARCHAR, date.
+
+00:08:10.400 --> 00:08:13.218
+Where it helps: Making a new system or adding a column.
+
+00:08:13.800 --> 00:08:20.087
+A common mistake. char, 10, always uses 10 places. VARCHAR, 10, uses only what is needed.
+
+00:08:20.600 --> 00:08:25.777
+A common mistake. drop removes the table, truncate all rows, delete chosen rows.
+
+00:08:26.400 --> 00:08:27.383
+Constraints.
+
+00:08:27.800 --> 00:08:31.003
+primary key, foreign key, unique, not null, check, default.
+
+00:08:31.600 --> 00:08:34.340
+The advantage: Wrong data is stopped at the door.
+
+00:08:35.000 --> 00:08:37.332
+The limit: Each check takes a little time.
+
+00:08:38.000 --> 00:08:39.203
+Queries.
+
+00:08:39.600 --> 00:08:45.010
+select columns from table where condition. group by makes groups and having keeps some groups.
+
+00:08:45.600 --> 00:08:52.815
+For example: Select the department and count star, from staff, group by department, having count star greater than 5.
+
+00:08:53.400 --> 00:08:55.942
+The advantages: Short and close to English.
+
+00:08:56.400 --> 00:08:58.358
+The system finds the best way.
+
+00:08:59.000 --> 00:09:01.863
+The limits: Large nested queries are hard to read.
+
+00:09:02.200 --> 00:09:03.509
+Dialects differ.
+
+00:09:04.200 --> 00:09:08.019
+A common mistake. Comparing with null gives unknown. Use is null.
+
+00:09:08.600 --> 00:09:10.391
+Insert, delete, update.
+
+00:09:10.800 --> 00:09:15.110
+insert into adds rows, update... set changes, delete from removes.
+
+00:09:15.800 --> 00:09:18.475
+Where it helps: Every form you save on a website.
+
+00:09:19.000 --> 00:09:23.031
+A common mistake. Without where, update and delete touch every row.
+
+00:09:23.600 --> 00:09:24.717
+Views.
+
+00:09:25.200 --> 00:09:27.365
+A saved query that looks like a table.
+
+00:09:28.000 --> 00:09:30.350
+The advantages: Hides secret columns.
+
+00:09:30.800 --> 00:09:32.495
+Makes long queries simple.
+
+00:09:33.000 --> 00:09:35.376
+The limits: Not every view can be updated.
+
+00:09:35.800 --> 00:09:37.677
+Slow if it is complicated.
+
+00:09:38.200 --> 00:09:40.177
+Stored procedures and functions.
+
+00:09:40.600 --> 00:09:47.526
+Named programs kept inside the database. A function returns a value for use in a query; a procedure is called.
+
+00:09:48.200 --> 00:09:50.547
+The advantages: Less network traffic.
+
+00:09:51.000 --> 00:09:52.408
+One place for rules.
+
+00:09:53.000 --> 00:09:56.056
+The limit: Hard to move to another database product.
+
+00:09:56.600 --> 00:09:58.004
+Database triggers.
+
+00:09:58.400 --> 00:10:02.679
+Code that runs by itself when a row is inserted, changed or deleted.
+
+00:10:03.200 --> 00:10:05.899
+The advantage: Automatic logs and checks.
+
+00:10:06.400 --> 00:10:08.737
+The limits: Hidden actions surprise people.
+
+00:10:09.200 --> 00:10:11.052
+May start each other in a chain.
+
+00:10:11.600 --> 00:10:14.652
+Where it helps: Stock count goes down when a sale is stored.
+
+00:10:15.200 --> 00:10:16.790
+SQL injection.
+
+00:10:17.200 --> 00:10:21.493
+An attacker types SQL into a form, and a careless program runs it.
+
+00:10:22.000 --> 00:10:27.924
+For example: Typing a quotation mark, then or 1 equals 1, may make the condition always true.
+
+00:10:28.600 --> 00:10:32.998
+Where it helps: Defence: parameterised queries, input checks, few rights.
+
+00:10:34.200 --> 00:10:36.097
+Topic 4. Normalisation.
+
+00:10:36.800 --> 00:10:49.039
+One notebook lists each student with the teacher's phone number. The teacher changes the number, and you must correct 60 lines. Miss one, and the notebook contradicts itself. Normalisation stores each fact once.
+
+00:10:49.800 --> 00:10:51.688
+First, some words that you will need.
+
+00:10:52.200 --> 00:10:54.668
+Redundancy: the same fact many times.
+
+00:10:55.200 --> 00:10:57.108
+Anomaly: trouble caused by it.
+
+00:10:57.600 --> 00:11:00.862
+X determines Y: if X is known, Y is fixed.
+
+00:11:01.400 --> 00:11:03.131
+Decompose: split a table.
+
+00:11:03.600 --> 00:11:06.174
+Lossless: nothing is lost when joined again.
+
+00:11:06.600 --> 00:11:17.901
+Here is the whole picture: 1N F: single values, then 2N F: whole key, then 3N F: no chain, then BCNF: every left side is a key, then 4N F, then 5N F.
+
+00:11:18.800 --> 00:11:19.721
+Anomalies.
+
+00:11:20.200 --> 00:11:28.575
+Update: must change many rows. Insert: cannot store a teacher without a student. Delete: removing the last student loses the teacher.
+
+00:11:29.200 --> 00:11:31.902
+Where it helps: A sign that a table should be split.
+
+00:11:32.600 --> 00:11:34.211
+Functional dependency.
+
+00:11:34.600 --> 00:11:38.747
+X determines Y means that two rows with the same X have the same Y.
+
+00:11:39.400 --> 00:11:44.108
+The main points. Armstrong's rules: reflexive, augmentation, transitive.
+
+00:11:44.600 --> 00:11:47.197
+Closure X plus: all that X fixes.
+
+00:11:47.800 --> 00:11:54.708
+For example: Roll number determines name. Name does not determines roll number, because two people may share a name.
+
+00:11:55.400 --> 00:12:00.341
+Where it helps: Finding keys: X is a super key if X plus has every attribute.
+
+00:12:01.000 --> 00:12:02.458
+First normal form.
+
+00:12:03.000 --> 00:12:06.500
+One value in each cell. No lists such as Hindi, English.
+
+00:12:07.200 --> 00:12:09.725
+The advantage: Every value can be searched.
+
+00:12:10.400 --> 00:12:11.901
+Second normal form.
+
+00:12:12.400 --> 00:12:15.108
+No fact may depend on only a part of the key.
+
+00:12:15.800 --> 00:12:21.841
+For example: Key, student, course. Student name depends on student only, so move it to its own table.
+
+00:12:22.400 --> 00:12:25.164
+Where it helps: Tables with a key of several columns.
+
+00:12:25.800 --> 00:12:30.258
+A common mistake. If every key is one column, 2N F is automatic.
+
+00:12:30.800 --> 00:12:32.209
+Third normal form.
+
+00:12:32.600 --> 00:12:35.627
+No non-key column may depend on another non-key column.
+
+00:12:36.200 --> 00:12:37.947
+Look at the picture for a moment.
+
+00:12:42.600 --> 00:12:49.597
+For example: Employee determines department determines location: put department and location in another table.
+
+00:12:50.200 --> 00:12:54.669
+The advantage: Always possible without loss and with all dependencies kept.
+
+00:12:55.200 --> 00:12:56.848
+Boyce-Codd normal form.
+
+00:12:57.200 --> 00:13:02.595
+For every X determines Y, X must be a super key. A little stricter than 3N F.
+
+00:13:03.200 --> 00:13:06.825
+The advantage: No redundancy from functional dependencies.
+
+00:13:07.400 --> 00:13:10.447
+The limit: Some dependencies may be lost in the split.
+
+00:13:11.000 --> 00:13:12.936
+Fourth and fifth normal form.
+
+00:13:13.400 --> 00:13:23.329
+4N F removes independent lists in one table, a person's phones and hobbies. 5N F removes redundancy that needs a split into three or more tables.
+
+00:13:24.000 --> 00:13:27.741
+The advantage: Removes repetition that BCNF leaves.
+
+00:13:28.400 --> 00:13:30.589
+The limit: Seldom needed in practice.
+
+00:13:31.200 --> 00:13:32.741
+Is more always better?
+
+00:13:33.200 --> 00:13:37.541
+Normalisation is good for correct updates. Reading needs more joins.
+
+00:13:38.200 --> 00:13:40.506
+The advantage: Small, clean tables.
+
+00:13:41.200 --> 00:13:42.973
+The limit: Slower reports.
+
+00:13:43.600 --> 00:13:47.510
+Where it helps: Data warehouses often keep some repetition on purpose.
+
+00:13:48.800 --> 00:13:51.430
+Topic 5. Transactions and concurrency.
+
+00:13:52.200 --> 00:14:04.988
+You send 500 rupees to a friend. The bank takes 500 rupees from you and adds 500 rupees to the friend. If power fails between the two steps, the money must not vanish. Both happen, or neither.
+
+00:14:05.800 --> 00:14:07.688
+First, some words that you will need.
+
+00:14:08.200 --> 00:14:10.845
+Transaction: steps that count as one unit.
+
+00:14:11.200 --> 00:14:12.711
+Commit: make permanent.
+
+00:14:13.200 --> 00:14:14.608
+Rollback: undo.
+
+00:14:15.000 --> 00:14:17.901
+Schedule: the order of steps of many transactions.
+
+00:14:18.400 --> 00:14:20.291
+Lock: permission to use an item.
+
+00:14:20.800 --> 00:14:22.602
+Log: diary of changes.
+
+00:14:23.000 --> 00:14:24.675
+Here is the whole picture.
+
+00:14:29.200 --> 00:14:31.466
+Transaction processing and acid.
+
+00:14:32.000 --> 00:14:39.163
+Atomic: all or nothing. Consistent: rules stay true. Isolated: as if alone. Durable: stays after a crash.
+
+00:14:39.800 --> 00:14:43.138
+The advantage: Safe data with many users and failures.
+
+00:14:43.800 --> 00:14:45.925
+The limit: Logs and locks take time.
+
+00:14:46.600 --> 00:14:49.470
+Where it helps: Banks, ticket booking, online shops.
+
+00:14:50.000 --> 00:14:51.888
+Problems when many work together.
+
+00:14:52.400 --> 00:15:02.221
+Lost update: one writes over another. Dirty read: reading what may be undone. Unrepeatable read: a second look gives another value. Phantom: new rows appear.
+
+00:15:02.800 --> 00:15:06.192
+Where it helps: Explains why isolation levels exist.
+
+00:15:06.800 --> 00:15:08.250
+Serialisability.
+
+00:15:08.800 --> 00:15:18.260
+A mixed schedule is correct if it has the same effect as running the transactions one after another. Draw a precedence graph; no cycle means conflict serialisable.
+
+00:15:18.800 --> 00:15:21.581
+The advantage: A clear test for correct mixing.
+
+00:15:22.200 --> 00:15:25.852
+The limit: Strict order lowers the number of transactions at one time.
+
+00:15:26.400 --> 00:15:27.892
+Lock-based control.
+
+00:15:28.400 --> 00:15:35.390
+Shared lock for reading, exclusive lock for writing. Two-phase locking: first only take locks, then only release them.
+
+00:15:36.000 --> 00:15:41.030
+Look at the picture: Take locks, then Lock point: all locks held, then Release locks, then End.
+
+00:15:42.000 --> 00:15:45.192
+The advantage: Guarantees serialisable schedules.
+
+00:15:45.800 --> 00:15:47.173
+The limits: Waiting.
+
+00:15:47.600 --> 00:15:48.376
+Deadlock.
+
+00:15:49.000 --> 00:15:51.179
+Timestamp and optimistic control.
+
+00:15:51.600 --> 00:15:57.976
+Timestamps let the older one win and restart the loser. Optimistic control works freely and checks at the end.
+
+00:15:58.600 --> 00:16:00.409
+The advantage: No deadlock.
+
+00:16:01.000 --> 00:16:04.114
+The limit: Restarts waste work when there are many conflicts.
+
+00:16:04.800 --> 00:16:06.276
+Database recovery.
+
+00:16:06.800 --> 00:16:15.038
+The log is written before the data, write-ahead. After a crash: redo what was committed, undo what was not. A checkpoint shortens the work.
+
+00:16:15.600 --> 00:16:19.877
+Picture it like this. Saving a game, so that you need not start at level one.
+
+00:16:20.400 --> 00:16:22.716
+The advantage: Survives power cuts.
+
+00:16:23.400 --> 00:16:25.765
+The limit: The log takes space and time.
+
+00:16:26.400 --> 00:16:29.130
+Object and object-relational databases.
+
+00:16:29.600 --> 00:16:37.918
+Object databases store objects of a language directly. Object-relational ones add new types, methods and inheritance to tables.
+
+00:16:38.600 --> 00:16:42.093
+The advantage: Good for drawings, maps and complex parts.
+
+00:16:42.600 --> 00:16:46.132
+The limit: Object databases: few standards and tools.
+
+00:16:46.800 --> 00:16:48.823
+Security and authorisation.
+
+00:16:49.200 --> 00:16:55.073
+Who are you, authentication, and what may you do, authorisation? grant gives and revoke takes back.
+
+00:16:55.600 --> 00:16:58.523
+The main points. Discretionary: the owner decides.
+
+00:16:59.000 --> 00:17:01.014
+Mandatory: by secrecy levels.
+
+00:17:01.400 --> 00:17:02.991
+Role-based: by job.
+
+00:17:03.600 --> 00:17:06.796
+The advantage: Each person sees only what is needed.
+
+00:17:07.400 --> 00:17:11.120
+The limit: Too many separate rights become confusing; roles help.
+
+00:17:12.400 --> 00:17:15.426
+Topic 6. Query processing and optimization.
+
+00:17:16.200 --> 00:17:24.648
+To meet a friend you can take three roads to the same place. A route planner compares them before you start. A query optimiser does that for your SQL.
+
+00:17:25.400 --> 00:17:27.287
+First, some words that you will need.
+
+00:17:27.800 --> 00:17:30.077
+Plan: the chosen way to get the answer.
+
+00:17:30.600 --> 00:17:32.966
+Cost: mainly the number of disk blocks read.
+
+00:17:33.400 --> 00:17:35.237
+Index: a quick finding list.
+
+00:17:35.600 --> 00:17:38.024
+Selectivity: the share of rows that pass.
+
+00:17:38.400 --> 00:17:45.980
+Here is the whole picture: SQL, then Check and parse, then Relational algebra, then Optimiser, then Best plan, then Result.
+
+00:17:46.800 --> 00:17:48.601
+Steps of query processing.
+
+00:17:49.000 --> 00:17:51.745
+Parse, translate to algebra, optimise, run.
+
+00:17:52.400 --> 00:17:55.910
+Where it helps: Reading the plan with explain when a query is slow.
+
+00:17:56.600 --> 00:18:01.016
+A common mistake. Disk reads take most of the time, so cost counts blocks.
+
+00:18:01.600 --> 00:18:02.491
+Selection.
+
+00:18:03.000 --> 00:18:05.233
+Read the whole table, or use an index.
+
+00:18:05.800 --> 00:18:09.305
+The advantage: Index: excellent when few rows match.
+
+00:18:10.000 --> 00:18:13.938
+The limit: Index: slower than a full read when most rows match.
+
+00:18:14.600 --> 00:18:15.370
+Sorting.
+
+00:18:15.800 --> 00:18:20.562
+If the data does not fit in memory, sort pieces and merge them, external merge sort.
+
+00:18:21.200 --> 00:18:24.331
+Where it helps: order by, removing doubles, merge join.
+
+00:18:25.000 --> 00:18:26.389
+Join algorithms.
+
+00:18:26.800 --> 00:18:28.170
+Three common ways.
+
+00:18:28.800 --> 00:18:33.419
+The main points. Nested loop: compare each with each; any condition, but slow.
+
+00:18:33.800 --> 00:18:36.278
+Merge join: both sorted, walk together.
+
+00:18:36.600 --> 00:18:40.628
+Hash join: put one in buckets, look up the other; only for equality.
+
+00:18:41.200 --> 00:18:44.551
+The advantages: Hash join: quick for large tables.
+
+00:18:45.000 --> 00:18:47.655
+Merge join: excellent if already sorted.
+
+00:18:48.200 --> 00:18:51.116
+The limits: Nested loop: slow for large tables.
+
+00:18:51.600 --> 00:18:53.396
+Hash join: needs memory.
+
+00:18:54.000 --> 00:18:55.583
+Optimisation rules.
+
+00:18:56.000 --> 00:19:01.660
+Do selections and projections early, so that later steps carry less. Do the smallest joins first.
+
+00:19:02.200 --> 00:19:06.883
+Picture it like this. Throw out bad vegetables before washing the whole basket.
+
+00:19:07.400 --> 00:19:10.089
+The advantage: Smaller tables at each step.
+
+00:19:10.600 --> 00:19:14.198
+The limit: Rules alone do not know the real sizes of the tables.
+
+00:19:14.800 --> 00:19:16.668
+Cost-based optimisation.
+
+00:19:17.200 --> 00:19:21.321
+The system estimates sizes from statistics and takes the cheapest plan.
+
+00:19:22.000 --> 00:19:24.203
+The advantage: Adapts to the data.
+
+00:19:24.800 --> 00:19:27.456
+The limits: Old statistics give bad plans.
+
+00:19:27.800 --> 00:19:29.819
+Trying every order takes too long.
+
+00:19:30.400 --> 00:19:32.028
+Files and indexes.
+
+00:19:32.400 --> 00:19:42.953
+Primary index: on the ordering key. Clustering index: on an ordering non-key. Secondary: on any other column. B plus trees keep sorted keys; hashing finds one key at once.
+
+00:19:43.600 --> 00:19:47.098
+The advantages: B plus tree: ranges and equality.
+
+00:19:47.400 --> 00:19:49.267
+Hash: fastest equality.
+
+00:19:49.800 --> 00:19:52.937
+The limits: Every index slows inserts and takes space.
+
+00:19:53.400 --> 00:19:54.909
+Hash: no ranges.
+
+00:19:56.200 --> 00:19:58.528
+Topic 7. Enhanced data models.
+
+00:19:59.200 --> 00:20:10.268
+Ordinary tables like names and numbers. But what about a film, a map, a history of prices, or a family rule such as a parent's parent is a grandparent? Enhanced models serve these.
+
+00:20:11.000 --> 00:20:12.888
+First, some words that you will need.
+
+00:20:13.400 --> 00:20:15.905
+Valid time: when the fact was true in the world.
+
+00:20:16.400 --> 00:20:18.521
+Transaction time: when it was stored.
+
+00:20:19.000 --> 00:20:20.782
+Fragment: a part of a table.
+
+00:20:21.200 --> 00:20:22.647
+Replica: a copy.
+
+00:20:23.000 --> 00:20:24.560
+Rule: if... then knowledge.
+
+00:20:25.000 --> 00:20:33.676
+Here is the whole picture. Enhanced databases: Temporal, Multimedia, Deductive, XML, Mobile, Geographic, Genome, Distributed.
+
+00:20:34.600 --> 00:20:36.176
+Temporal databases.
+
+00:20:36.600 --> 00:20:41.744
+Keep facts together with time, so that you can ask, What was the salary in 2019?
+
+00:20:42.400 --> 00:20:44.233
+The advantage: Full history.
+
+00:20:44.800 --> 00:20:47.092
+The limit: More space and harder queries.
+
+00:20:47.600 --> 00:20:50.566
+Where it helps: Payroll, insurance, medical history.
+
+00:20:51.200 --> 00:20:53.044
+Multimedia databases.
+
+00:20:53.400 --> 00:20:58.608
+Store pictures, sound and video and search by content, such as find similar faces.
+
+00:20:59.200 --> 00:21:01.091
+The limits: Very large data.
+
+00:21:01.400 --> 00:21:03.092
+Meaning is hard to search.
+
+00:21:03.600 --> 00:21:06.358
+Where it helps: Film libraries, medical images.
+
+00:21:07.000 --> 00:21:08.658
+Deductive databases.
+
+00:21:09.200 --> 00:21:13.646
+Facts plus rules. The system finds new facts. The language is Datalog.
+
+00:21:14.200 --> 00:21:18.782
+For example: parent, a, b, parent, b, c, and a rule give grandparent, a, c.
+
+00:21:19.400 --> 00:21:22.038
+The advantage: Easy recursive questions.
+
+00:21:22.600 --> 00:21:24.569
+The limit: Little commercial use.
+
+00:21:25.200 --> 00:21:27.737
+XML and internet databases.
+
+00:21:28.200 --> 00:21:32.213
+Store data as trees with tags; ask with X path and X query.
+
+00:21:32.800 --> 00:21:35.083
+The advantages: Flexible structure.
+
+00:21:35.400 --> 00:21:36.722
+Good for exchange.
+
+00:21:37.400 --> 00:21:39.840
+The limit: Long texts, slower than tables.
+
+00:21:40.400 --> 00:21:42.020
+Mobile databases.
+
+00:21:42.400 --> 00:21:46.826
+Data on moving devices that are often offline; changes are matched later.
+
+00:21:47.400 --> 00:21:49.259
+The advantage: Work anywhere.
+
+00:21:49.800 --> 00:21:52.568
+The limit: Weak battery, weak network, conflicts.
+
+00:21:53.200 --> 00:21:55.679
+Where it helps: Delivery staff, field workers.
+
+00:21:56.200 --> 00:21:58.238
+Geographic information systems.
+
+00:21:58.600 --> 00:22:03.550
+Store places and shapes: raster, small squares, or vector, points, lines, areas.
+
+00:22:04.200 --> 00:22:07.631
+Where it helps: Maps, farming, disaster relief, city planning.
+
+00:22:08.200 --> 00:22:09.944
+Genome data management.
+
+00:22:10.400 --> 00:22:13.934
+Stores very long DNA strings and what is known about them.
+
+00:22:14.600 --> 00:22:16.191
+The main points. Huge.
+
+00:22:16.600 --> 00:22:17.849
+Changes often.
+
+00:22:18.200 --> 00:22:20.729
+Searched by similarity, not exact match.
+
+00:22:21.400 --> 00:22:23.575
+Where it helps: Medicine, plant breeding.
+
+00:22:24.200 --> 00:22:26.046
+Distributed databases.
+
+00:22:26.400 --> 00:22:29.449
+One database spread over many sites that looks like one.
+
+00:22:30.000 --> 00:22:32.977
+The main points. Horizontal fragment: some rows.
+
+00:22:33.400 --> 00:22:36.173
+Vertical fragment: some columns plus the key.
+
+00:22:36.600 --> 00:22:38.195
+Replication: copies.
+
+00:22:38.800 --> 00:22:40.547
+Look at the picture for a moment.
+
+00:22:45.200 --> 00:22:47.222
+The advantages: Near the users.
+
+00:22:47.600 --> 00:22:49.594
+Continues if one site fails.
+
+00:22:50.200 --> 00:22:52.389
+The limits: Hard to keep copies equal.
+
+00:22:52.800 --> 00:22:55.131
+Two-phase commit needs many messages.
+
+00:22:55.800 --> 00:22:57.575
+Client-server architecture.
+
+00:22:58.000 --> 00:23:03.072
+Clients ask and servers answer. Presentation, rules and data are kept apart.
+
+00:23:03.600 --> 00:23:06.468
+The advantage: Shared data, simple clients.
+
+00:23:07.000 --> 00:23:09.164
+The limit: The server is a weak point.
+
+00:23:09.800 --> 00:23:12.084
+Where it helps: Web shops, office systems.
+
+00:23:13.200 --> 00:23:15.576
+Topic 8. Data warehousing and mining.
+
+00:23:16.200 --> 00:23:27.492
+A supermarket notices that people who buy bread often buy butter. Nobody told it so: the pattern was hidden in millions of bills. Collecting them is warehousing and finding the pattern is mining.
+
+00:23:28.200 --> 00:23:30.088
+First, some words that you will need.
+
+00:23:30.600 --> 00:23:33.955
+Warehouse: a large store of old and new data for analysis.
+
+00:23:34.400 --> 00:23:36.746
+ETL: extract, transform, load.
+
+00:23:37.200 --> 00:23:39.198
+Fact: a number such as sales.
+
+00:23:39.600 --> 00:23:42.271
+Dimension: a view such as time or place.
+
+00:23:42.800 --> 00:23:45.239
+Training data: examples to learn from.
+
+00:23:45.600 --> 00:23:52.527
+Here is the whole picture: Daily databases, then Clean and combine, then Warehouse, then OLAP and mining, then Decision.
+
+00:23:53.400 --> 00:23:54.632
+Data warehouse.
+
+00:23:55.000 --> 00:24:02.104
+Subject-oriented, integrated, time-variant and non-volatile, Inmon: it is for study and not for daily entries.
+
+00:24:02.800 --> 00:24:05.409
+The advantages: One view of the whole business.
+
+00:24:05.800 --> 00:24:06.606
+History.
+
+00:24:07.200 --> 00:24:09.214
+The limits: Costly, slow to build.
+
+00:24:09.600 --> 00:24:10.957
+Not up to the minute.
+
+00:24:11.600 --> 00:24:13.510
+Data modelling for warehouses.
+
+00:24:14.000 --> 00:24:23.338
+Star schema: a fact table in the middle and simple dimension tables around. Snowflake: the dimensions are split further. Galaxy: several fact tables.
+
+00:24:24.000 --> 00:24:25.747
+Look at the picture for a moment.
+
+00:24:30.400 --> 00:24:32.788
+The advantages: Star: quick and simple.
+
+00:24:33.200 --> 00:24:34.992
+Snowflake: less repetition.
+
+00:24:35.600 --> 00:24:37.776
+The limit: Snowflake: more joins.
+
+00:24:38.400 --> 00:24:39.848
+Concept hierarchy.
+
+00:24:40.200 --> 00:24:46.765
+Levels from detailed to general: day determines month determines year. Roll-up goes up and drill-down goes down.
+
+00:24:47.400 --> 00:24:50.656
+Look at the picture: Year, then Quarter, then Month, then Day.
+
+00:24:51.600 --> 00:24:55.300
+Where it helps: Reports by day, month, year, or shop, city, state.
+
+00:24:56.000 --> 00:24:57.945
+OLTP and OLAP.
+
+00:24:58.400 --> 00:25:04.265
+OLTP runs the business, many small changes. OLAP studies it, few large questions.
+
+00:25:04.800 --> 00:25:09.863
+For example: Booking a ticket: OLTP. Which route earned most last year?: OLAP.
+
+00:25:10.400 --> 00:25:13.544
+The advantages: OLTP: quick and up to date.
+
+00:25:14.000 --> 00:25:15.570
+OLAP: deep answers.
+
+00:25:16.200 --> 00:25:18.902
+The limits: OLTP: poor for analysis.
+
+00:25:19.400 --> 00:25:21.114
+OLAP: not up to the minute.
+
+00:25:21.800 --> 00:25:23.309
+Association rules.
+
+00:25:23.800 --> 00:25:27.915
+Things that appear together. Support: how often. Confidence: how sure.
+
+00:25:28.600 --> 00:25:36.009
+For example: 100 bills, 20 with bread, 15 of them with butter: support 15%, confidence 75%.
+
+00:25:36.600 --> 00:25:38.722
+The limit: Very many useless rules.
+
+00:25:39.400 --> 00:25:42.029
+Where it helps: Shop shelves, bought together lists.
+
+00:25:42.600 --> 00:25:43.853
+Classification.
+
+00:25:44.400 --> 00:25:47.638
+Learn from labelled examples to give a label to new ones.
+
+00:25:48.200 --> 00:25:50.736
+Where it helps: Spam or not, sick or healthy.
+
+00:25:51.400 --> 00:25:52.740
+k-nearest neighbour.
+
+00:25:53.200 --> 00:25:56.586
+Ask the k nearest known examples and follow the majority.
+
+00:25:57.200 --> 00:25:59.069
+The advantages: No training.
+
+00:25:59.400 --> 00:26:00.342
+Easy.
+
+00:26:01.000 --> 00:26:02.988
+The limits: Slow with big data.
+
+00:26:03.400 --> 00:26:05.040
+Bad if the scales differ.
+
+00:26:05.600 --> 00:26:07.177
+Support vector machine.
+
+00:26:07.600 --> 00:26:10.646
+Draws the widest possible street between two classes.
+
+00:26:11.200 --> 00:26:14.513
+The advantage: Strong with many features and few examples.
+
+00:26:15.200 --> 00:26:17.476
+The limits: Slow for very large data.
+
+00:26:17.800 --> 00:26:19.150
+Hard to explain.
+
+00:26:19.800 --> 00:26:20.737
+Clustering.
+
+00:26:21.200 --> 00:26:25.213
+Makes groups without labels: k-means, hierarchical, DBSCAN.
+
+00:26:25.800 --> 00:26:28.041
+The limits: k-means: you must choose k.
+
+00:26:28.400 --> 00:26:30.241
+Different starts, different results.
+
+00:26:30.800 --> 00:26:33.326
+Where it helps: Kinds of customers, regions.
+
+00:26:34.000 --> 00:26:34.962
+Regression.
+
+00:26:35.400 --> 00:26:38.859
+Predicts a number, for example the price of a house from its size.
+
+00:26:39.400 --> 00:26:42.582
+The limit: Dangerous outside the range of the known data.
+
+00:26:43.200 --> 00:26:45.732
+Where it helps: Prices, demand, temperature.
+
+00:26:46.400 --> 00:26:47.878
+Hidden Markov model.
+
+00:26:48.400 --> 00:26:50.616
+You see signs but not the real state.
+
+00:26:51.200 --> 00:26:55.517
+For example: A friend tells you only walked or stayed home, and you guess the weather.
+
+00:26:56.200 --> 00:26:59.038
+Where it helps: Speech, handwriting, gene finding.
+
+00:26:59.600 --> 00:27:02.203
+Summarisation and dependency modelling.
+
+00:27:02.600 --> 00:27:09.362
+Summarisation gives a short picture, such as averages. Dependency modelling shows which facts influence which.
+
+00:27:10.000 --> 00:27:14.050
+Where it helps: Reports for managers; finding what influences sales.
+
+00:27:14.600 --> 00:27:17.315
+Link, sequence and social network analysis.
+
+00:27:17.800 --> 00:27:27.936
+Link analysis studies who points to whom, page rank. Sequence analysis studies order, phone, then cover. Social network analysis finds groups and important people.
+
+00:27:28.600 --> 00:27:31.600
+Where it helps: Search engines, fraud, spread of news.
+
+00:27:32.800 --> 00:27:35.354
+Topic 9. Big data and NoSQL.
+
+00:27:36.000 --> 00:27:46.088
+A library with one librarian works for a village. For a whole country you need thousands of rooms, copies of books and many helpers. Big data systems are that kind of library.
+
+00:27:46.800 --> 00:27:48.688
+First, some words that you will need.
+
+00:27:49.200 --> 00:27:51.663
+Cluster: many computers that work together.
+
+00:27:52.200 --> 00:27:53.424
+Node: one of them.
+
+00:27:53.800 --> 00:27:55.410
+Block: a piece of a file.
+
+00:27:55.800 --> 00:27:57.247
+Replica: a copy.
+
+00:27:57.600 --> 00:27:59.887
+Shard: a part of the data on one node.
+
+00:28:00.400 --> 00:28:02.509
+Unstructured: without fixed fields.
+
+00:28:03.000 --> 00:28:04.675
+Here is the whole picture.
+
+00:28:09.200 --> 00:28:11.191
+Characteristics of big data.
+
+00:28:11.600 --> 00:28:17.612
+The V words: volume, amount, velocity, speed, variety, kinds, veracity, trust, value, use.
+
+00:28:18.200 --> 00:28:21.050
+The advantage: Better decisions, new services.
+
+00:28:21.600 --> 00:28:22.993
+The limits: Privacy.
+
+00:28:23.400 --> 00:28:24.031
+Cost.
+
+00:28:24.400 --> 00:28:26.489
+Bad data in, bad results out.
+
+00:28:27.000 --> 00:28:28.453
+Types of big data.
+
+00:28:29.000 --> 00:28:35.342
+Structured: tables. Semi-structured: JSON, XML, logs. Unstructured: text, pictures, video.
+
+00:28:36.000 --> 00:28:38.806
+The advantages: Structured: easy to search.
+
+00:28:39.200 --> 00:28:41.058
+Unstructured: rich in meaning.
+
+00:28:41.600 --> 00:28:44.027
+The limit: Unstructured: hard to search.
+
+00:28:44.600 --> 00:28:46.304
+Big data architecture.
+
+00:28:46.800 --> 00:28:55.741
+Collect determines store determines process determines analyse determines show. Batch works on stored data. Stream works on data as it arrives.
+
+00:28:56.400 --> 00:29:00.048
+For example: Monthly bill: batch. Card fraud alarm: stream.
+
+00:29:00.600 --> 00:29:02.869
+The advantages: Batch: exact, cheap.
+
+00:29:03.200 --> 00:29:04.679
+Stream: immediate.
+
+00:29:05.200 --> 00:29:06.792
+The limits: Batch: late.
+
+00:29:07.200 --> 00:29:08.852
+Stream: harder to build.
+
+00:29:09.400 --> 00:29:10.516
+map reduce.
+
+00:29:11.000 --> 00:29:16.833
+Map: each helper counts in its own part. Shuffle: equal keys come together. Reduce: add up.
+
+00:29:17.400 --> 00:29:21.826
+Picture it like this. Counting votes in every village and then adding the results.
+
+00:29:22.400 --> 00:29:24.883
+The advantages: Runs on cheap machines.
+
+00:29:25.200 --> 00:29:27.057
+Failed tasks are repeated.
+
+00:29:27.600 --> 00:29:31.554
+The limit: Slow for repeated or immediate work, because it writes to disk.
+
+00:29:32.200 --> 00:29:33.094
+Hadoop.
+
+00:29:33.600 --> 00:29:39.373
+Open-source system: HDFS stores, yarn manages the machines, map reduce processes.
+
+00:29:40.000 --> 00:29:41.747
+Look at the picture for a moment.
+
+00:29:46.400 --> 00:29:48.942
+The advantage: Grows by adding machines.
+
+00:29:49.600 --> 00:29:51.752
+The limits: Poor with many small files.
+
+00:29:52.200 --> 00:29:54.018
+Not for quick single lookups.
+
+00:29:54.600 --> 00:29:57.424
+Distributed file system and HDFS.
+
+00:29:57.800 --> 00:30:06.901
+A file is cut into blocks, often 128 megabytes, kept in three copies. The name node knows where they are and the data nodes keep them.
+
+00:30:07.600 --> 00:30:09.347
+Look at the picture for a moment.
+
+00:30:14.000 --> 00:30:16.366
+The advantage: Survives failed disks.
+
+00:30:17.000 --> 00:30:20.057
+The limit: Files are written once and not edited in the middle.
+
+00:30:20.600 --> 00:30:21.819
+NoSQL.
+
+00:30:22.200 --> 00:30:27.498
+Not only SQL: databases without fixed tables, made to grow over many machines.
+
+00:30:28.000 --> 00:30:29.812
+The advantages: Flexible.
+
+00:30:30.200 --> 00:30:30.873
+Fast.
+
+00:30:31.200 --> 00:30:32.291
+Scales out.
+
+00:30:32.800 --> 00:30:35.484
+The limits: Weaker consistency in many of them.
+
+00:30:35.800 --> 00:30:36.919
+Few joins.
+
+00:30:37.400 --> 00:30:38.805
+No common language.
+
+00:30:39.400 --> 00:30:41.093
+NoSQL products.
+
+00:30:41.600 --> 00:30:42.749
+Four families.
+
+00:30:43.400 --> 00:30:46.134
+The main points. Key-value, Redis: a dictionary.
+
+00:30:46.600 --> 00:30:49.393
+Document, Mongo DB: JSON papers.
+
+00:30:49.800 --> 00:30:52.315
+Column family, Cassandra: wide rows.
+
+00:30:52.800 --> 00:30:55.132
+Graph, Neo 4 J: dots and links.
+
+00:30:55.800 --> 00:30:58.222
+Where it helps: Key-value: login sessions.
+
+00:30:58.600 --> 00:31:00.524
+Document: product pages.
+
+00:31:01.000 --> 00:31:02.538
+Column: sensor data.
+
+00:31:03.000 --> 00:31:04.204
+Graph: friends.
+
+00:31:04.800 --> 00:31:06.934
+Querying and managing NoSQL.
+
+00:31:07.400 --> 00:31:12.942
+Decide the questions first, then store data in the form that answers them, even with repetition.
+
+00:31:13.600 --> 00:31:16.295
+The advantage: Very quick for planned questions.
+
+00:31:16.800 --> 00:31:19.661
+The limit: Slow or impossible for unplanned ones.
+
+00:31:20.200 --> 00:31:25.141
+A common mistake. cap: when the network breaks, choose consistency or availability.
+
+00:31:25.800 --> 00:31:28.041
+Indexing and ordering data sets.
+
+00:31:28.400 --> 00:31:35.272
+A partition key says which machine. A sort key says the order inside. Secondary indexes help other questions.
+
+00:31:35.800 --> 00:31:39.261
+The limit: A bad partition key sends all work to one machine.
+
+00:31:39.800 --> 00:31:41.605
+NoSQL in the cloud.
+
+00:31:42.000 --> 00:31:47.638
+The provider runs the machines and you pay for use: Dynamo DB, Bigtable, Cosmos DB.
+
+00:31:48.200 --> 00:31:50.449
+The advantage: No machines to manage.
+
+00:31:51.000 --> 00:31:52.762
+The limits: Hard to move away.
+
+00:31:53.200 --> 00:31:54.663
+Costs can surprise.
+
+00:31:55.800 --> 00:32:03.451
+That is the whole of unit 4. Now open each topic in the playbook, read the Learn tab, and try the practice questions. Good luck!

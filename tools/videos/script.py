@@ -68,6 +68,7 @@ def speak(t, key=''):
     t = re.sub(r'\b([A-Z])\.(?=[A-Z]\b)', r'\1 ', t)
     t = re.sub(r'[()\[\]{}]', ', ', t).replace('_', ' ').replace('|', ' ').replace('*', ' star ').replace('#', ' hash ').replace('&', ' and ').replace('…', '.')
     t = t.replace('+', ' plus ').replace('!', '.') if '+' in t else t
+    t = re.sub(r'(?<![\d.])\b1 (\w+bytes|\w+seconds|kilometres)\b', lambda m: m[0][:-1], t)
     t = re.sub(r'\s*,(\s*,)+', ',', t); t = re.sub(r'\s+([,.:?!])', r'\1', t); t = re.sub(r'([.:?!;]),', r'\1', t); t = re.sub(r',([.:?!;])', r'\1', t); t = re.sub(r'^[\s,]+', '', t)
     return re.sub(r'\s+', ' ', t).strip()
 

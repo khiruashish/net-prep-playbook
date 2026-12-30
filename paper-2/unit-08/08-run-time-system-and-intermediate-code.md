@@ -30,9 +30,9 @@ When you call a friend during cooking, you put a mark in the recipe, talk, and r
 flowchart TD
 N0["Code"]
 N1["Static data"]
-N2["Heap grows down"]
+N2["Heap, grows towards the stack"]
 N3["Free space"]
-N4["Stack grows up"]
+N4["Stack, grows towards the heap"]
 N0 --> N1
 N1 --> N2
 N2 --> N3

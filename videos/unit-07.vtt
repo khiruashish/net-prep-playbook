@@ -1,0 +1,1159 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.201
+UGC NET, paper 2. Unit 7: Data Structures and Algorithms. This video explains every subtopic from zero, in 9 topics.
+
+00:00:10.200 --> 00:00:13.040
+Topic 1. Arrays, stacks, queues, linked lists.
+
+00:00:13.800 --> 00:00:23.237
+Plates in a pile: you take the top one. People in a queue: the first is served first. Train coaches: each is joined to the next. These are a stack, a queue and a linked list.
+
+00:00:24.000 --> 00:00:25.887
+First, some words that you will need.
+
+00:00:26.400 --> 00:00:29.155
+Data structure: a way to arrange data.
+
+00:00:29.600 --> 00:00:31.333
+Index: a position number.
+
+00:00:31.800 --> 00:00:33.942
+Node: a box with data and a link.
+
+00:00:34.400 --> 00:00:36.550
+Pointer: the address of another box.
+
+00:00:37.000 --> 00:00:39.012
+LIFO: last in, first out.
+
+00:00:39.400 --> 00:00:41.443
+FIFO: first in, first out.
+
+00:00:41.800 --> 00:00:46.355
+Here is the whole picture. Linear structures: Array, Linked list, Stack, Queue.
+
+00:00:47.200 --> 00:00:49.152
+Arrays and their applications.
+
+00:00:49.600 --> 00:00:52.191
+Equal boxes side by side with numbers.
+
+00:00:52.800 --> 00:01:01.748
+For example: Base 1000, 4-byte items, from 0: item 5 is at 1000 plus 5 times 4 equals 1020.
+
+00:01:02.400 --> 00:01:05.107
+The advantages: Any box at once, O of 1.
+
+00:01:05.600 --> 00:01:07.028
+Little extra memory.
+
+00:01:07.600 --> 00:01:09.128
+The limits: Fixed size.
+
+00:01:09.600 --> 00:01:12.213
+Inserting in the middle moves the rest, O of n.
+
+00:01:12.800 --> 00:01:16.613
+Where it helps: Lists of marks, pictures, matrices, other structures.
+
+00:01:17.200 --> 00:01:18.436
+Sparse matrix.
+
+00:01:18.800 --> 00:01:23.459
+A table that is mostly 0. Store only the others as, row, column, value.
+
+00:01:24.000 --> 00:01:26.241
+The advantage: Saves much memory.
+
+00:01:26.800 --> 00:01:29.002
+The limit: Harder to calculate with.
+
+00:01:29.600 --> 00:01:32.130
+Where it helps: Large networks, page links.
+
+00:01:32.800 --> 00:01:33.745
+Stacks.
+
+00:01:34.200 --> 00:01:36.528
+Put, push, and take, pop, only at the top.
+
+00:01:37.200 --> 00:01:38.947
+Look at the picture for a moment.
+
+00:01:43.600 --> 00:01:46.303
+The advantage: Simple and fast, O of 1.
+
+00:01:47.000 --> 00:01:49.158
+The limit: Only the top can be reached.
+
+00:01:49.800 --> 00:01:53.931
+Where it helps: Undo button, function calls, checking brackets, expressions.
+
+00:01:54.600 --> 00:01:55.696
+Queues.
+
+00:01:56.200 --> 00:02:02.730
+Enter at the back, leave at the front. A circular queue uses the freed places again. A deque works at both ends.
+
+00:02:03.400 --> 00:02:08.127
+Look at the picture: Enter at the back, then C, then B, then A, then A leaves at the front.
+
+00:02:09.000 --> 00:02:10.834
+The advantage: Fair order.
+
+00:02:11.400 --> 00:02:14.414
+The limit: A simple array queue wastes the front places.
+
+00:02:15.000 --> 00:02:18.740
+Where it helps: Printer jobs, breadth-first search, CPU scheduling.
+
+00:02:19.400 --> 00:02:20.725
+Priority queues.
+
+00:02:21.200 --> 00:02:24.485
+The most important leaves first, usually made with a heap.
+
+00:02:25.000 --> 00:02:27.890
+For example: Insert and remove take O of log n.
+
+00:02:28.400 --> 00:02:32.081
+Where it helps: Emergency ward, Dijkstra, event simulation.
+
+00:02:32.600 --> 00:02:33.740
+Linked lists.
+
+00:02:34.200 --> 00:02:37.869
+Boxes anywhere in memory, each holding the address of the next.
+
+00:02:38.400 --> 00:02:40.709
+The main points. Singly: forward only.
+
+00:02:41.200 --> 00:02:42.648
+Doubly: both ways.
+
+00:02:43.000 --> 00:02:44.901
+Circular: last joins first.
+
+00:02:45.600 --> 00:02:49.534
+Look at the picture: Head, then 10, then 20, then 30, then null.
+
+00:02:50.400 --> 00:02:52.445
+The advantages: Grows easily.
+
+00:02:52.800 --> 00:02:55.140
+Insert at a known place in O of 1.
+
+00:02:55.800 --> 00:02:58.339
+The limits: No jump to item number 50.
+
+00:02:58.800 --> 00:03:00.388
+Extra memory for links.
+
+00:03:01.000 --> 00:03:04.367
+Where it helps: Music lists, hash chains, free memory lists.
+
+00:03:05.600 --> 00:03:07.022
+Topic 2. Trees.
+
+00:03:07.800 --> 00:03:16.522
+Look at the folders on your computer: one main folder, folders inside, files inside them. That shape is a tree, upside down, with the root at the top.
+
+00:03:17.400 --> 00:03:19.287
+First, some words that you will need.
+
+00:03:19.800 --> 00:03:21.174
+Root: the top node.
+
+00:03:21.600 --> 00:03:23.479
+Child, parent: below, above.
+
+00:03:24.000 --> 00:03:25.925
+Leaf: a node without children.
+
+00:03:26.400 --> 00:03:28.714
+Height: length of the longest way down.
+
+00:03:29.200 --> 00:03:31.835
+Balanced: left and right are nearly equal in height.
+
+00:03:32.200 --> 00:03:33.875
+Here is the whole picture.
+
+00:03:38.400 --> 00:03:39.815
+Trees and forest.
+
+00:03:40.200 --> 00:03:46.629
+A tree has one root and no circles. A forest is several trees; remove the root of a tree and you get one.
+
+00:03:47.200 --> 00:03:50.523
+Where it helps: Folders, web pages, organisations.
+
+00:03:51.200 --> 00:03:52.338
+Binary tree.
+
+00:03:52.800 --> 00:03:58.247
+Each node has at most two children. With n leaves there are n minus 1 nodes with two children.
+
+00:03:58.800 --> 00:04:01.388
+The main points. Full: 0 or 2 children.
+
+00:04:01.800 --> 00:04:03.643
+Complete: filled from the left.
+
+00:04:04.000 --> 00:04:05.700
+Perfect: all levels full.
+
+00:04:06.200 --> 00:04:09.519
+Where it helps: Expressions, decisions, heaps, search trees.
+
+00:04:10.200 --> 00:04:11.759
+Threaded binary tree.
+
+00:04:12.200 --> 00:04:14.985
+Empty links are used to point to the next node in order.
+
+00:04:15.600 --> 00:04:17.818
+The advantage: Walks without a stack.
+
+00:04:18.400 --> 00:04:20.735
+The limit: Harder insert and delete.
+
+00:04:21.400 --> 00:04:22.809
+Binary search tree.
+
+00:04:23.200 --> 00:04:25.521
+Smaller to the left, larger to the right.
+
+00:04:26.200 --> 00:04:31.565
+For example: To find 6 in the picture: 8, then left 4, then right 6. Three looks.
+
+00:04:32.200 --> 00:04:34.926
+The advantage: Quick search and sorted output.
+
+00:04:35.600 --> 00:04:38.757
+The limit: Sorted input makes it a long chain, O of n.
+
+00:04:39.400 --> 00:04:40.789
+AVL tree.
+
+00:04:41.200 --> 00:04:46.772
+A search tree that repairs itself with rotations: heights of the two sides differ by at most 1.
+
+00:04:47.400 --> 00:04:49.147
+Look at the picture for a moment.
+
+00:04:53.800 --> 00:04:56.453
+The advantage: Search always O of log n.
+
+00:04:57.000 --> 00:04:59.842
+The limit: Extra work when inserting and deleting.
+
+00:05:00.400 --> 00:05:01.262
+B-tree.
+
+00:05:01.800 --> 00:05:05.902
+Each node holds many keys and has many children, so the tree is very low.
+
+00:05:06.600 --> 00:05:08.710
+The advantage: Few disk reads.
+
+00:05:09.400 --> 00:05:11.984
+The limit: Complicated splitting and joining.
+
+00:05:12.600 --> 00:05:14.931
+Where it helps: Files and databases.
+
+00:05:15.600 --> 00:05:16.794
+B plus tree.
+
+00:05:17.200 --> 00:05:19.880
+All data is in the leaves, and the leaves are linked.
+
+00:05:20.400 --> 00:05:22.147
+Look at the picture for a moment.
+
+00:05:26.800 --> 00:05:30.575
+The advantage: Ideal for ranges: all from 10 to 50.
+
+00:05:31.200 --> 00:05:33.021
+The limit: Keys appear twice.
+
+00:05:33.600 --> 00:05:36.701
+Where it helps: Indexes of nearly all databases.
+
+00:05:37.400 --> 00:05:38.620
+B-star tree.
+
+00:05:39.000 --> 00:05:43.012
+AB-tree whose nodes are kept at least two thirds full by sharing with neighbours.
+
+00:05:43.600 --> 00:05:45.807
+The advantage: Less wasted space.
+
+00:05:46.400 --> 00:05:48.388
+The limit: More work when inserting.
+
+00:05:49.600 --> 00:05:51.564
+Topic 3. Graphs and hashing.
+
+00:05:52.200 --> 00:05:59.365
+In a cloakroom you get a number, and the coat hangs on that hook. Nobody searches. Hashing turns a key into such a hook number.
+
+00:06:00.200 --> 00:06:02.087
+First, some words that you will need.
+
+00:06:02.600 --> 00:06:04.141
+Graph: dots and lines.
+
+00:06:04.600 --> 00:06:06.400
+Adjacency: being neighbours.
+
+00:06:06.800 --> 00:06:09.176
+Hash function: turns a key into a place.
+
+00:06:09.600 --> 00:06:11.587
+Collision: two keys, one place.
+
+00:06:12.000 --> 00:06:14.721
+Load factor: keys divided by places.
+
+00:06:15.200 --> 00:06:16.875
+Here is the whole picture.
+
+00:06:21.400 --> 00:06:23.103
+Data structure for sets.
+
+00:06:23.600 --> 00:06:31.045
+A set must answer: is x in it? Tools: bit vector, small range, hash table, balanced tree, union-find for separate groups.
+
+00:06:31.600 --> 00:06:35.525
+For example: Union-find: are these two cities already connected?
+
+00:06:36.200 --> 00:06:40.858
+The advantages: Bit vector: union and intersection in one step per word.
+
+00:06:41.200 --> 00:06:43.399
+Union-find: nearly constant time.
+
+00:06:44.000 --> 00:06:46.769
+The limit: Bit vector: only for a small range.
+
+00:06:47.400 --> 00:06:48.676
+Graphs in memory.
+
+00:06:49.200 --> 00:06:54.906
+Adjacency matrix: a table n times n. Adjacency list: for each dot, its neighbours.
+
+00:06:55.600 --> 00:06:58.972
+The advantages: Matrix: instant is there an edge?
+
+00:06:59.400 --> 00:07:01.579
+List: little space for few edges.
+
+00:07:02.200 --> 00:07:05.214
+The limits: Matrix: always n squared places.
+
+00:07:05.600 --> 00:07:07.481
+List: slower check of one edge.
+
+00:07:08.000 --> 00:07:09.091
+Hashing.
+
+00:07:09.600 --> 00:07:11.414
+Calculate the place from the key.
+
+00:07:12.000 --> 00:07:15.642
+The advantage: Search, insert, delete in O of 1 on average.
+
+00:07:16.200 --> 00:07:18.027
+The limits: Worst case O of n.
+
+00:07:18.400 --> 00:07:19.774
+No sorted order.
+
+00:07:20.200 --> 00:07:21.552
+Needs free space.
+
+00:07:22.200 --> 00:07:25.951
+Where it helps: Dictionaries, password checks, caches, symbol tables.
+
+00:07:26.600 --> 00:07:27.808
+Hash functions.
+
+00:07:28.200 --> 00:07:33.512
+Division, k mod m, mid-square, folding. A good one is quick and spreads the keys evenly.
+
+00:07:34.200 --> 00:07:37.564
+The limit: A bad function puts everything into a few places.
+
+00:07:38.200 --> 00:07:42.915
+A common mistake. For the division method, a prime number of places is a good choice.
+
+00:07:43.600 --> 00:07:44.945
+Collisions: chaining.
+
+00:07:45.400 --> 00:07:47.290
+Every place has a small list.
+
+00:07:47.800 --> 00:07:49.547
+Look at the picture for a moment.
+
+00:07:54.200 --> 00:07:56.038
+The advantages: Never full.
+
+00:07:56.400 --> 00:07:57.571
+Easy delete.
+
+00:07:58.200 --> 00:08:00.283
+The limit: Extra memory for links.
+
+00:08:00.800 --> 00:08:02.638
+Collisions: open addressing.
+
+00:08:03.000 --> 00:08:07.170
+Look for another place in the table: linear, quadratic or double hashing.
+
+00:08:07.800 --> 00:08:14.179
+For example: Table of 10: 27 at 7, then 37 goes to 8, then 47 to 9.
+
+00:08:14.800 --> 00:08:16.524
+The advantage: No links.
+
+00:08:17.200 --> 00:08:18.844
+The limits: Clusters grow.
+
+00:08:19.200 --> 00:08:20.704
+Deleting is tricky.
+
+00:08:22.000 --> 00:08:24.137
+Topic 4. Performance analysis.
+
+00:08:24.800 --> 00:08:36.135
+To find a name in a telephone book of 1000 pages you could turn every page, or open the middle and halve the rest each time: about 10 looks. The method matters more than the speed of your hands.
+
+00:08:37.000 --> 00:08:38.888
+First, some words that you will need.
+
+00:08:39.400 --> 00:08:41.876
+Algorithm: clear steps to solve a problem.
+
+00:08:42.400 --> 00:08:44.139
+n: the size of the input.
+
+00:08:44.600 --> 00:08:46.208
+O: grows at most like.
+
+00:08:46.600 --> 00:08:48.496
+omega: grows at least like.
+
+00:08:49.000 --> 00:08:51.025
+theta: grows exactly like.
+
+00:08:51.400 --> 00:08:53.883
+Recurrence: a formula that uses itself.
+
+00:08:54.400 --> 00:09:02.532
+Here is the whole picture: 1, then log n, then n, then n log n, then n squared, then n cubed, then 2 to the power n, then n factorial.
+
+00:09:03.400 --> 00:09:04.775
+Time complexity.
+
+00:09:05.200 --> 00:09:08.000
+Not seconds, but how the number of steps grows with n.
+
+00:09:08.600 --> 00:09:14.003
+For example: n equals 1000: log n is about 10, n squared is 1000000.
+
+00:09:14.600 --> 00:09:17.306
+The advantage: Independent of the computer.
+
+00:09:18.000 --> 00:09:21.816
+The limit: Hides constants: for small n a worse method may win.
+
+00:09:22.400 --> 00:09:23.838
+Space complexity.
+
+00:09:24.200 --> 00:09:26.466
+Extra memory needed as n grows.
+
+00:09:27.000 --> 00:09:31.540
+Where it helps: Phones and small devices; you can often trade memory for time.
+
+00:09:32.200 --> 00:09:34.063
+Best, average and worst case.
+
+00:09:34.600 --> 00:09:37.338
+The same algorithm may be lucky or unlucky.
+
+00:09:38.000 --> 00:09:43.257
+For example: Linear search: 1 look at best, n at worst, about n over 2 on average.
+
+00:09:43.800 --> 00:09:48.096
+Where it helps: Worst case for safety systems, average for daily programs.
+
+00:09:48.600 --> 00:09:54.914
+A common mistake. Big O is not the same as worst case. O is an upper limit for whichever case you study.
+
+00:09:55.600 --> 00:09:57.339
+Asymptotic notation.
+
+00:09:57.800 --> 00:10:00.978
+Keep the fastest-growing part and drop constant factors.
+
+00:10:01.600 --> 00:10:06.275
+For example: 3n squared plus 10n plus 7 is theta of n squared.
+
+00:10:06.800 --> 00:10:09.731
+The advantage: Compare methods without a computer.
+
+00:10:10.400 --> 00:10:13.032
+The limit: Says nothing about constant factors.
+
+00:10:13.600 --> 00:10:14.698
+Reading loops.
+
+00:10:15.200 --> 00:10:19.214
+One loop: n. A loop in a loop: n squared. Halving each time: log n.
+
+00:10:19.800 --> 00:10:23.017
+Where it helps: Estimating your own program in seconds.
+
+00:10:23.600 --> 00:10:25.112
+Recurrence relations.
+
+00:10:25.600 --> 00:10:28.361
+The time of a recursive method written by itself.
+
+00:10:29.000 --> 00:10:31.954
+The main points. Substitution: guess and prove.
+
+00:10:32.400 --> 00:10:34.501
+Recursion tree: add the levels.
+
+00:10:35.000 --> 00:10:38.626
+Master theorem: compare n to the power log b a, with f of n.
+
+00:10:39.200 --> 00:10:45.437
+For example: Merge sort: T of n equals 2 times T of n over 2, plus n. This gives n log n.
+
+00:10:46.000 --> 00:10:49.709
+The limit: The simple master theorem does not cover every recurrence.
+
+00:10:51.000 --> 00:10:53.100
+Topic 5. Searching and sorting.
+
+00:10:53.800 --> 00:11:00.157
+You arrange playing cards in your hand by putting each new card in its right place. You already know insertion sort.
+
+00:11:01.000 --> 00:11:02.888
+First, some words that you will need.
+
+00:11:03.400 --> 00:11:05.484
+Key: the value used for comparing.
+
+00:11:06.000 --> 00:11:08.461
+Stable: equal items keep their order.
+
+00:11:09.000 --> 00:11:11.468
+In place: needs almost no extra memory.
+
+00:11:12.000 --> 00:11:14.018
+Pivot: the item used to divide.
+
+00:11:14.400 --> 00:11:24.199
+Here is the whole picture. Sorting: Simple n squared: bubble selection insertion, Fast n log n: merge quick heap, Without comparing: counting radix bucket.
+
+00:11:25.000 --> 00:11:26.115
+Linear search.
+
+00:11:26.600 --> 00:11:28.392
+Look at each item in turn.
+
+00:11:29.000 --> 00:11:31.105
+The advantage: Works on any list.
+
+00:11:31.800 --> 00:11:33.480
+The limit: Slow, O of n.
+
+00:11:34.000 --> 00:11:35.192
+Binary search.
+
+00:11:35.600 --> 00:11:38.673
+Look at the middle of a sorted list and throw away half.
+
+00:11:39.200 --> 00:11:46.823
+Look at the picture: 1 to 100: ask 50, then Higher: ask 75, then Lower: ask 62, then Again until found.
+
+00:11:47.800 --> 00:11:52.192
+The advantage: O of log n: 1000000 items in at most 20 looks.
+
+00:11:52.800 --> 00:11:55.762
+The limit: The list must be sorted and quick to jump in.
+
+00:11:56.400 --> 00:11:58.621
+Bubble, selection and insertion sort.
+
+00:11:59.000 --> 00:12:04.732
+Bubble swaps neighbours, selection picks the smallest each time, insertion puts each into its place.
+
+00:12:05.400 --> 00:12:07.976
+The advantages: Easy, no extra memory.
+
+00:12:08.400 --> 00:12:11.376
+Insertion is quick for nearly sorted or small lists.
+
+00:12:12.000 --> 00:12:14.453
+The limit: O of n squared for large lists.
+
+00:12:15.000 --> 00:12:15.966
+Merge sort.
+
+00:12:16.400 --> 00:12:18.427
+Cut in halves, sort each, join them.
+
+00:12:19.000 --> 00:12:20.747
+Look at the picture for a moment.
+
+00:12:25.400 --> 00:12:27.991
+The advantages: Always O of n log n.
+
+00:12:28.400 --> 00:12:29.126
+Stable.
+
+00:12:29.600 --> 00:12:31.240
+Good for files on disk.
+
+00:12:31.800 --> 00:12:34.325
+The limit: Needs extra memory of size n.
+
+00:12:35.000 --> 00:12:35.903
+Quick sort.
+
+00:12:36.400 --> 00:12:40.307
+Choose a pivot, put smaller ones left and larger ones right, repeat.
+
+00:12:41.000 --> 00:12:42.747
+Look at the picture for a moment.
+
+00:12:47.400 --> 00:12:50.351
+The advantages: Usually the quickest in practice.
+
+00:12:50.800 --> 00:12:52.228
+Little extra memory.
+
+00:12:52.800 --> 00:12:55.532
+The limits: O of n squared with unlucky pivots.
+
+00:12:56.000 --> 00:12:57.055
+Not stable.
+
+00:12:57.600 --> 00:12:58.792
+Heap sort.
+
+00:12:59.200 --> 00:13:01.607
+Make a heap, take the largest again and again.
+
+00:13:02.200 --> 00:13:05.999
+The advantage: Always O of n log n without extra memory.
+
+00:13:06.600 --> 00:13:08.073
+The limits: Not stable.
+
+00:13:08.400 --> 00:13:10.170
+Often slower than quick sort.
+
+00:13:10.800 --> 00:13:12.485
+Sorting without comparing.
+
+00:13:13.000 --> 00:13:19.427
+Counting sort counts each value. Radix sort sorts digit by digit. Bucket sort spreads into boxes.
+
+00:13:20.000 --> 00:13:21.808
+The advantage: Can be linear.
+
+00:13:22.400 --> 00:13:24.891
+The limit: Only for limited kinds of keys.
+
+00:13:25.400 --> 00:13:26.539
+How to choose.
+
+00:13:27.000 --> 00:13:35.650
+Small list: insertion. General: quick. Must be stable or on disk: merge. Guaranteed time and little memory: heap. Small whole numbers: counting.
+
+00:13:36.200 --> 00:13:41.829
+Where it helps: Libraries often mix methods, for example merge with insertion for small parts.
+
+00:13:43.000 --> 00:13:44.992
+Topic 6. Design techniques.
+
+00:13:45.600 --> 00:13:56.724
+To give 70 rupees back, a shopkeeper takes the biggest note first: 50, then 20. That is greedy. Not every problem can be solved so simply, so there are several ways of thinking.
+
+00:13:57.600 --> 00:13:59.487
+First, some words that you will need.
+
+00:14:00.000 --> 00:14:02.787
+Subproblem: a smaller problem of the same kind.
+
+00:14:03.200 --> 00:14:05.349
+Overlap: the same subproblem again.
+
+00:14:05.800 --> 00:14:07.351
+Optimal: best possible.
+
+00:14:07.800 --> 00:14:09.803
+Prune: cut off useless branches.
+
+00:14:10.200 --> 00:14:12.209
+Bound: a limit that helps to cut.
+
+00:14:12.600 --> 00:14:19.778
+Here is the whole picture. Design techniques: Divide and conquer, Dynamic programming, Greedy, Backtracking, Branch and bound.
+
+00:14:20.600 --> 00:14:22.093
+Divide and conquer.
+
+00:14:22.600 --> 00:14:25.118
+Break into parts, solve each, join the answers.
+
+00:14:25.800 --> 00:14:27.837
+The advantages: Often fast.
+
+00:14:28.200 --> 00:14:29.885
+Parts can run in parallel.
+
+00:14:30.400 --> 00:14:32.410
+The limits: Recursion needs stack.
+
+00:14:32.800 --> 00:14:34.636
+Wasteful if parts overlap.
+
+00:14:35.200 --> 00:14:38.665
+Where it helps: Merge sort, quick sort, binary search, Strassen.
+
+00:14:39.200 --> 00:14:40.675
+Dynamic programming.
+
+00:14:41.200 --> 00:14:44.058
+Solve each small problem once and write down the answer.
+
+00:14:44.600 --> 00:14:53.005
+Picture it like this. You note that 1 plus 1 plus 1 plus 1 plus 1 equals 5. Asked for one more, you say 6 without counting again.
+
+00:14:53.600 --> 00:14:55.914
+The advantages: Finds the true best.
+
+00:14:56.400 --> 00:14:58.873
+Exponential work can become polynomial.
+
+00:14:59.400 --> 00:15:00.980
+The limits: Needs memory.
+
+00:15:01.400 --> 00:15:03.195
+Finding the formula is hard.
+
+00:15:03.800 --> 00:15:07.911
+Where it helps: Shortest paths, knapsack, comparing texts, matrix chain.
+
+00:15:08.600 --> 00:15:10.023
+Greedy algorithms.
+
+00:15:10.400 --> 00:15:13.175
+Take the best-looking choice now and never look back.
+
+00:15:13.800 --> 00:15:15.858
+The advantage: Simple and quick.
+
+00:15:16.400 --> 00:15:23.589
+The limit: Often wrong: coins 1, 3, 4 and amount 6: greedy gives 4 plus 1 plus 1, best is 3 plus 3.
+
+00:15:24.200 --> 00:15:27.945
+Where it helps: Kruskal, Prim, Huffman, Dijkstra, fractional knapsack.
+
+00:15:28.600 --> 00:15:29.608
+Backtracking.
+
+00:15:30.000 --> 00:15:32.491
+Try, go on, and return when it cannot work.
+
+00:15:33.000 --> 00:15:37.273
+Picture it like this. A maze: at a dead end, go back to the last crossing.
+
+00:15:37.800 --> 00:15:39.547
+Look at the picture for a moment.
+
+00:15:44.200 --> 00:15:46.558
+The advantages: Finds all answers.
+
+00:15:47.000 --> 00:15:48.112
+Little memory.
+
+00:15:48.800 --> 00:15:51.105
+The limit: Can take exponential time.
+
+00:15:51.800 --> 00:15:54.307
+Where it helps: Sudoku, n queens, puzzles.
+
+00:15:55.000 --> 00:15:56.307
+Branch and bound.
+
+00:15:56.800 --> 00:16:02.679
+Like backtracking for best-answer problems: skip a branch if even its best case is worse than what you have.
+
+00:16:03.200 --> 00:16:06.232
+The advantage: Exact answer, much is cut away.
+
+00:16:06.800 --> 00:16:09.204
+The limit: Worst case still exponential.
+
+00:16:09.800 --> 00:16:12.942
+Where it helps: Travelling salesman, integer programming.
+
+00:16:13.600 --> 00:16:15.741
+Lower bounds: comparison trees.
+
+00:16:16.200 --> 00:16:27.325
+How good can any method be? Each comparison gives yes or no. Sorting has n factorial possible orders, so at least log base 2 of, n factorial, questions, which is of order n log n.
+
+00:16:28.000 --> 00:16:31.472
+The advantage: You know when to stop searching for something better.
+
+00:16:32.000 --> 00:16:34.585
+The limit: Holds only for methods that compare.
+
+00:16:35.200 --> 00:16:37.140
+Lower bounds through reductions.
+
+00:16:37.600 --> 00:16:41.994
+If a hard problem can be turned quickly into yours, yours is at least as hard.
+
+00:16:42.600 --> 00:16:45.731
+Where it helps: Convex hull is at least as hard as sorting.
+
+00:16:47.000 --> 00:16:49.069
+Topic 7. Graph algorithms.
+
+00:16:49.800 --> 00:17:00.383
+A stone falls into water and rings spread evenly: breadth-first. You walk one path to its end before trying another: depth-first. Most graph algorithms begin with one of these.
+
+00:17:01.200 --> 00:17:03.087
+First, some words that you will need.
+
+00:17:03.600 --> 00:17:05.878
+Visit: come to a node for the first time.
+
+00:17:06.400 --> 00:17:09.439
+Relax: improve a distance if a shorter way is found.
+
+00:17:09.800 --> 00:17:12.117
+Capacity: the most an edge can carry.
+
+00:17:12.600 --> 00:17:14.058
+Flow: what it carries.
+
+00:17:14.600 --> 00:17:16.991
+Cut: edges that separate start and end.
+
+00:17:17.400 --> 00:17:29.601
+Here is the whole picture. Which algorithm?: Fewest edges: BFS, Cycles or order: DFS, Cheapest path: Dijkstra or Bellman-Ford, Join all cheaply: Prim or Kruskal, Most flow: Ford-Fulkerson.
+
+00:17:30.600 --> 00:17:31.995
+Breadth-first search.
+
+00:17:32.400 --> 00:17:37.276
+Visit all neighbours first, then their neighbours. Uses a queue. Time O of V plus E.
+
+00:17:37.800 --> 00:17:41.240
+The advantage: Shortest path when all edges count equally.
+
+00:17:41.800 --> 00:17:44.065
+The limit: Needs memory for a whole ring.
+
+00:17:44.600 --> 00:17:47.404
+Where it helps: Friend suggestions, broadcasting.
+
+00:17:48.000 --> 00:17:49.370
+Depth-first search.
+
+00:17:49.800 --> 00:17:55.451
+Go as deep as possible, then come back. Uses a stack or recursion. Time O of V plus E.
+
+00:17:56.000 --> 00:17:57.830
+The advantage: Little memory.
+
+00:17:58.400 --> 00:18:01.273
+The limit: The first path found may not be the shortest.
+
+00:18:01.800 --> 00:18:05.335
+Where it helps: Finding cycles, topological order, mazes.
+
+00:18:06.000 --> 00:18:07.200
+Shortest paths.
+
+00:18:07.600 --> 00:18:16.126
+Dijkstra: one start, no negative weights. Bellman-Ford: negative weights allowed, finds negative cycles. Floyd-Warshall: all pairs.
+
+00:18:16.800 --> 00:18:19.018
+The advantages: Dijkstra: fast.
+
+00:18:19.400 --> 00:18:21.290
+Floyd: very short program.
+
+00:18:21.800 --> 00:18:23.803
+The limits: Bellman-Ford: slower.
+
+00:18:24.200 --> 00:18:25.925
+Floyd: O of V cubed.
+
+00:18:26.600 --> 00:18:28.464
+Where it helps: Maps, routers.
+
+00:18:29.000 --> 00:18:30.249
+Maximum flow.
+
+00:18:30.600 --> 00:18:37.953
+How much can go from source to sink? Ford-Fulkerson adds paths until none is left. Maximum flow equals minimum cut.
+
+00:18:38.600 --> 00:18:42.432
+Picture it like this. Water pipes: the narrowest place decides.
+
+00:18:43.000 --> 00:18:44.747
+Look at the picture for a moment.
+
+00:18:49.400 --> 00:18:52.199
+Where it helps: Traffic, matching workers to jobs.
+
+00:18:52.800 --> 00:18:54.418
+Minimum spanning trees.
+
+00:18:54.800 --> 00:18:58.261
+Join all points at the least total cost, without circles.
+
+00:18:58.800 --> 00:19:02.945
+The main points. Kruskal: cheapest edge first, if it makes no circle.
+
+00:19:03.400 --> 00:19:04.871
+Prim: grow one tree.
+
+00:19:05.400 --> 00:19:07.763
+Where it helps: Cables, pipes, clustering.
+
+00:19:08.400 --> 00:19:14.069
+A common mistake. It is not a shortest-path tree. The total is least, but single routes may be long.
+
+00:19:15.200 --> 00:19:17.199
+Topic 8. Complexity theory.
+
+00:19:17.800 --> 00:19:28.974
+Solving a Sudoku may take an hour, but checking a finished one takes a minute. Is everything that is easy to check also easy to solve? Nobody knows. That is the P versus NP question.
+
+00:19:29.800 --> 00:19:31.688
+First, some words that you will need.
+
+00:19:32.200 --> 00:19:35.937
+Polynomial time: n, n squared, n cubed steps: practical.
+
+00:19:36.400 --> 00:19:40.461
+Exponential: 2 to the power n steps: impractical for large n.
+
+00:19:41.000 --> 00:19:43.380
+Decision problem: answer yes or no.
+
+00:19:43.800 --> 00:19:46.314
+Certificate: a proof that is easy to check.
+
+00:19:46.800 --> 00:19:49.319
+Reduction: turning one problem into another.
+
+00:19:49.800 --> 00:19:51.475
+Here is the whole picture.
+
+00:19:56.000 --> 00:19:57.392
+Class P.
+
+00:19:57.800 --> 00:20:03.034
+Problems with a polynomial-time solution: sorting, shortest path, primality test.
+
+00:20:03.600 --> 00:20:08.241
+Where it helps: Problems that computers solve every day, even for large inputs.
+
+00:20:08.800 --> 00:20:09.987
+Class NP.
+
+00:20:10.400 --> 00:20:13.671
+Problems whose yes-answer can be checked in polynomial time.
+
+00:20:14.200 --> 00:20:17.109
+Where it helps: Timetables, packing, routes, puzzles.
+
+00:20:17.800 --> 00:20:25.277
+A common mistake. NP does not mean not polynomial. It means nondeterministic polynomial. P is inside NP.
+
+00:20:25.800 --> 00:20:27.838
+NP-hard and NP-complete.
+
+00:20:28.200 --> 00:20:34.767
+NP-hard: every NP problem can be reduced to it. NP-complete: NP-hard and also in NP.
+
+00:20:35.400 --> 00:20:40.546
+For example: SAT, 3-sat, clique, vertex cover, Hamiltonian circuit, subset sum.
+
+00:20:41.200 --> 00:20:45.155
+The advantage: Knowing it saves you from hunting for a perfect quick method.
+
+00:20:45.800 --> 00:20:48.435
+The limit: No fast exact method is known.
+
+00:20:49.000 --> 00:20:50.270
+Reducibility.
+
+00:20:50.800 --> 00:20:56.918
+Show A is at most B: change each A question into a B question. Then B is at least as hard as A.
+
+00:20:57.600 --> 00:21:00.889
+The advantage: One proof carries over to many problems.
+
+00:21:01.400 --> 00:21:06.314
+A common mistake. To prove B hard, reduce a known hard problem to B, not from B.
+
+00:21:07.000 --> 00:21:08.800
+What to do with hard problems.
+
+00:21:09.200 --> 00:21:15.077
+Accept a nearly best answer, use randomness, solve small cases exactly, or use a special case.
+
+00:21:15.600 --> 00:21:18.951
+Where it helps: Airline plans, delivery routes, chip design.
+
+00:21:20.200 --> 00:21:22.455
+Topic 9. Advanced algorithms.
+
+00:21:23.200 --> 00:21:32.052
+To count a stadium you can count one block and multiply, approximation, ask random seats, randomised, or let ten people count at once, parallel.
+
+00:21:32.800 --> 00:21:34.688
+First, some words that you will need.
+
+00:21:35.200 --> 00:21:37.723
+GCD: greatest common divisor.
+
+00:21:38.200 --> 00:21:39.450
+mod: remainder.
+
+00:21:39.800 --> 00:21:42.371
+Prime: divisible only by 1 and itself.
+
+00:21:42.800 --> 00:21:44.619
+Pattern: the text you search for.
+
+00:21:45.000 --> 00:21:47.729
+Ratio: how far from the best an answer may be.
+
+00:21:48.200 --> 00:21:56.718
+Here is the whole picture. Advanced algorithms: Numbers, Polynomials and FFT, String matching, Parallel, Approximation, Randomised.
+
+00:21:57.600 --> 00:21:59.550
+Number theoretic algorithms.
+
+00:22:00.000 --> 00:22:04.987
+Working with whole numbers: GCD by Euclid, remainders, primes, inverses.
+
+00:22:05.600 --> 00:22:14.826
+For example: GCD, 48, 18: 48 mod 18 equals 12, 18 mod 12 equals 6, 12 mod 6 equals 0, so 6.
+
+00:22:15.400 --> 00:22:17.562
+Where it helps: Encryption, checksums.
+
+00:22:18.200 --> 00:22:19.822
+Polynomial arithmetic.
+
+00:22:20.200 --> 00:22:31.014
+Adding, multiplying and evaluating expressions such as 3 x squared plus 2 x plus 1. Horner's method writes it as 3 times x, plus 2, all times x, plus 1.
+
+00:22:31.600 --> 00:22:35.423
+The advantage: Horner: n multiplications and n additions.
+
+00:22:36.000 --> 00:22:38.686
+Where it helps: Curves, codes, hashing of strings.
+
+00:22:39.200 --> 00:22:40.861
+Fast Fourier transform.
+
+00:22:41.400 --> 00:22:48.236
+Changes a signal into its frequencies, and helps to multiply polynomials in O of n log n and not n squared.
+
+00:22:48.800 --> 00:22:52.320
+Picture it like this. Hearing a chord and naming the notes in it.
+
+00:22:53.000 --> 00:22:55.735
+Where it helps: Music, pictures, mobile phones.
+
+00:22:56.400 --> 00:22:58.162
+String matching algorithms.
+
+00:22:58.600 --> 00:23:00.207
+Find a word in a text.
+
+00:23:00.800 --> 00:23:03.312
+The main points. Naive: try every place.
+
+00:23:03.800 --> 00:23:06.232
+Rabin-Karp: compare hash numbers first.
+
+00:23:06.600 --> 00:23:08.850
+KMP: never go back in the text.
+
+00:23:09.200 --> 00:23:11.814
+Boyer-Moore: start from the end of the word and jump.
+
+00:23:12.400 --> 00:23:15.438
+Where it helps: Search box, DNA, copying checks.
+
+00:23:16.000 --> 00:23:17.420
+Parallel algorithms.
+
+00:23:17.800 --> 00:23:23.264
+Many processors sort, search and merge together. Cost equals processors times time.
+
+00:23:23.800 --> 00:23:25.683
+The advantage: Shorter time.
+
+00:23:26.200 --> 00:23:28.390
+The limits: Communication and waiting.
+
+00:23:28.800 --> 00:23:30.405
+Some parts stay serial.
+
+00:23:31.000 --> 00:23:32.827
+Approximation algorithms.
+
+00:23:33.200 --> 00:23:35.761
+Quick answers with a promise about their quality.
+
+00:23:36.400 --> 00:23:39.870
+For example: Vertex cover: never more than twice the best.
+
+00:23:40.400 --> 00:23:41.989
+The limit: Not exact.
+
+00:23:42.600 --> 00:23:44.249
+Randomised algorithms.
+
+00:23:44.600 --> 00:23:46.166
+Use random choices.
+
+00:23:46.800 --> 00:23:51.463
+The main points. Las Vegas: always right, time varies, random quick sort.
+
+00:23:51.800 --> 00:23:55.505
+Monte Carlo: time fixed, small chance of error, prime test.
+
+00:23:56.200 --> 00:23:59.383
+The advantage: Simple, no bad input can be prepared.
+
+00:24:00.000 --> 00:24:02.566
+The limit: Result or time is not certain.
+
+00:24:03.800 --> 00:24:11.502
+That is the whole of unit 7. Now open each topic in the playbook, read the Learn tab, and try the practice questions. Good luck!
