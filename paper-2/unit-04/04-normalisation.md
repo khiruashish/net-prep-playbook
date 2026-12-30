@@ -12,6 +12,15 @@
 
 **Normalisation** splits tables so that each fact is stored once. If a teacher's phone number is written in 50 rows, you must change it 50 times and may miss one.
 
+```mermaid
+flowchart TD
+  N0["1NF: single values"] --> N1
+  N1["2NF: no partial dependency"] --> N2
+  N2["3NF: no transitive dependency"] --> N3
+  N3["BCNF: every determinant is a key"] --> N4
+  N4["4NF: no multivalued dependency"]
+```
+
 **Functional dependency X → Y:** if you know X, you know Y. Roll number → name.
 
 **Closure X⁺:** everything you can find out from X. If X⁺ has all columns, X is a super key.
@@ -66,6 +75,15 @@ From these come **union** (X → Y and X → Z give X → YZ), **decomposition**
 ### Finding candidate keys, worked
 
 R(A, B, C, D, E) with A → B, BC → D, D → E.
+
+```mermaid
+flowchart TD
+  N0["List the columns never on a right side"] --> N1
+  N1["They must be in every key"] --> N2
+  N2["Find their closure"] --> N3
+  N3["All columns? It is the key"] --> N4
+  N4["Else add columns and test again"]
+```
 
 1. A and C never appear on a right side, so every key must contain them.
 2. (AC)⁺: start AC. A → B gives ABC. BC → D gives ABCD. D → E gives ABCDE. All columns.

@@ -46,6 +46,13 @@ B's public key.
 
 ### Goals and kinds of attack
 
+```mermaid
+flowchart LR
+  R["Security goals"] --> N0["Confidentiality: only the right people read"]
+  R --> N1["Integrity: nobody changes it"]
+  R --> N2["Availability: it works when needed"]
+```
+
 | Goal | Attack that breaks it |
 |---|---|
 | Confidentiality | Reading secretly (snooping), traffic analysis |
@@ -74,6 +81,12 @@ B's public key.
 
 ### Secret-key algorithms: DES and AES
 
+```mermaid
+flowchart TD
+  A["Message"] -->|"shared secret key"| B["Cipher text"]
+  B -->|"the same key"| C["Message"]
+```
+
 | | DES | 3DES | AES |
 |---|---|---|---|
 | Block | 64 | 64 | 128 |
@@ -92,6 +105,12 @@ An **AES round** has SubBytes, ShiftRows, MixColumns and AddRoundKey. The last r
 ### Public-key algorithms: RSA and Diffie-Hellman
 
 **RSA steps:** choose primes p, q; n = pq; φ = (p − 1)(q − 1); choose e with no common factor with φ; find d with ed = 1 mod φ. Encrypt c = mᵉ mod n. Decrypt m = cᵈ mod n.
+
+```mermaid
+flowchart TD
+  A["Message"] -->|"receiver's public key"| B["Cipher text"]
+  B -->|"receiver's private key"| C["Message"]
+```
 
 **Worked example.** p = 5, q = 11: n = 55, φ = 40. e = 3, d = 27 (81 = 2 × 40 + 1). m = 2: c = 8. Back: 8²⁷ mod 55 = 2.
 
@@ -120,6 +139,15 @@ A **VPN** makes a private tunnel through the public internet. **IPsec** has **AH
 **TLS** (in HTTPS): agree on methods, check the server's certificate, make a shared key, then use fast symmetric encryption.
 
 ### Firewalls
+
+```mermaid
+flowchart TD
+  N0["Internet"] --> N1
+  N1["Firewall: checks each packet"] --> N2
+  N2["Allowed? Pass"] --> N3
+  N3["Else drop"] --> N4
+  N4["Inside network"]
+```
 
 | Type | Looks at | Layer |
 |---|---|---|

@@ -62,6 +62,14 @@ Special rights: **copy** (pass a right on), **owner** (change the column), **con
 
 ### Program, system and network threats
 
+```mermaid
+flowchart LR
+  R["Threats"] --> N0["Trojan horse: useful outside, harmful inside"]
+  R --> N1["Virus: joins a file"]
+  R --> N2["Worm: spreads by itself"]
+  R --> N3["Denial of service: too many requests"]
+```
+
 | Threat | What it is | Defence |
 |---|---|---|
 | Trojan horse | Harmful program that looks useful | Install from trusted sources |

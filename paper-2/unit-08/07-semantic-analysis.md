@@ -12,6 +12,14 @@
 
 **Semantic analysis** checks **meaning**. "int x; x = "hello";" has correct grammar, but the types do not match.
 
+```mermaid
+flowchart TD
+  A["Attributes"] --> S["Synthesized: come from the children"]
+  A --> I["Inherited: come from the parent or brothers"]
+  S --> T["S-attributed: only synthesized"]
+  I --> L["L-attributed: left to right"]
+```
+
 **It checks:** is the variable declared? Do the types fit? Is the number of arguments right? Is break inside a loop?
 
 **Syntax-directed definition (SDD):** attach small rules to the grammar. Each symbol carries **attributes**, which are values such as a type or number.
@@ -88,6 +96,14 @@ Draw an arrow from each value to the values that need it. Work in topological or
 ### Type checking
 
 A **type expression** describes a type: array(10, int), pointer(char), int × int → int (a function of two ints giving an int).
+
+```mermaid
+flowchart TD
+  A["3 + 2.5"] --> B{"Same type?"}
+  B -->|No| C["Change int 3 to 3.0"]
+  B -->|Yes| D["Add"]
+  C --> D
+```
 
 **Rules:** in x = e, the type of e must fit x. In if (e), e must be Boolean. A function's arguments must match its parameters.
 

@@ -69,6 +69,12 @@ Lambda calculus, recursive functions, Post systems, two-stack machines, counter 
 
 ### Recursive and recursively enumerable, compared
 
+```mermaid
+flowchart TD
+  W["Is w in L?"] --> R["Recursive: always stops with yes or no"]
+  W --> E["RE: stops with yes, may run for ever on no"]
+```
+
 | | Recursive | RE |
 |---|---|---|
 | Machine on "yes" | Stops | Stops |
@@ -99,6 +105,14 @@ Every type is properly inside the one above it (leaving aside the empty string f
 Write a machine's table as a string of 0s and 1s and put it on the tape with the input. A **universal** machine reads both and acts as that machine. So one machine can run all programs, as your phone does.
 
 ### Machines compared by power
+
+```mermaid
+flowchart TD
+  N0["Finite automaton: regular"] --> N1
+  N1["Pushdown automaton: context-free"] --> N2
+  N2["Linear bounded automaton: context-sensitive"] --> N3
+  N3["Turing machine: recursively enumerable"]
+```
 
 | Machine | Does non-determinism add power? |
 |---|---|

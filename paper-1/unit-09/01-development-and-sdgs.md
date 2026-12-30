@@ -36,6 +36,12 @@ flowchart TD
 
 ### MDGs and SDGs
 
+```mermaid
+flowchart TD
+  N0["MDGs: 2000 to 2015, 8 goals"] --> N1
+  N1["SDGs: 2015 to 2030, 17 goals"]
+```
+
 | | MDGs | SDGs |
 |---|---|---|
 | Time | 2000 to 2015 | 2016 to 2030 |

@@ -66,6 +66,15 @@ timeline
 
 **Start here.** For about 40 years people disputed. *Orientalists* (Prinsep, H. H. Wilson) wanted Sanskrit, Persian and Arabic. *Anglicists* (Macaulay, Trevelyan) wanted English. In 1835 the second group won.
 
+```mermaid
+flowchart TD
+  N0["1813: money for education"] --> N1
+  N1["1835: Macaulay's Minute"] --> N2
+  N2["1854: Wood's Despatch"] --> N3
+  N3["1857: three universities"] --> N4
+  N4["1904: Indian Universities Act"]
+```
+
 | Year | Event | Remember |
 |---|---|---|
 | 1781 | Calcutta Madrasa | Warren Hastings |

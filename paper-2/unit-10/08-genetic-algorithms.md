@@ -12,6 +12,15 @@
 
 A **genetic algorithm (GA)** finds good answers by copying evolution: the fitter ones survive, mix, and sometimes change a little.
 
+```mermaid
+flowchart TD
+  N0["Chromosome: 0 1 1 0 1"] --> N1
+  N1["Fitness: how good?"] --> N2
+  N2["Selection: the better ones"] --> N3
+  N3["Crossover: mix two"] --> N4
+  N4["Mutation: flip a bit"] --> N0
+```
+
 **Words:** a **chromosome** is one possible answer, often a string of bits. A **gene** is one part of it. The **population** is all present answers. **Fitness** tells how good an answer is.
 
 **Steps:** make random answers → measure the fitness → **select** parents → **crossover** → **mutation** → new generation → repeat until good enough.

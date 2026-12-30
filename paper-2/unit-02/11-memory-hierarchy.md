@@ -85,6 +85,12 @@ Offset = log₂ 16 = 4. For 4-way, 1024/4 = 256 sets = 2⁸. The tag is what is 
 
 **Three kinds of miss:** **compulsory** (first time), **capacity** (cache too small), **conflict** (too many blocks want the same place).
 
+```mermaid
+flowchart TD
+  W["CPU writes a word"] --> T["Write-through: cache and memory now"]
+  W --> B["Write-back: cache now, memory later"]
+```
+
 **Replacement:** LRU, FIFO or random. Direct mapping has no choice to make.
 
 **Writing:** **write-through** changes memory every time. **Write-back** marks the block with a **dirty bit** and writes it later. On a write miss, **write-allocate** brings the block in and **no-write-allocate** does not.
@@ -96,6 +102,15 @@ Offset = log₂ 16 = 4. For 4-way, 1024/4 = 256 sets = 2⁸. The tag is what is 
 ### Virtual memory and memory management hardware
 
 The program uses **virtual addresses**. The **MMU** changes them to real ones with a **page table**, and the **TLB** remembers recent answers.
+
+```mermaid
+flowchart TD
+  N0["Virtual address"] --> N1
+  N1["In the TLB? Use it"] --> N2
+  N2["Else look in the page table"] --> N3
+  N3["In RAM? Get the frame"] --> N4
+  N4["Else page fault: load from disk"]
+```
 
 **Worked example.** Virtual address 32 bits, page 4 KB = 2¹². Pages = 2²⁰. With 4-byte entries the page table is 4 MB for each process. This is why **multilevel** page tables are used.
 

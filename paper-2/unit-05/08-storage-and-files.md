@@ -94,6 +94,14 @@ C-SCAN and C-LOOK here count the return jump.
 
 **Single-level:** one list; names clash. **Two-level:** one list for each user. **Tree:** folders in folders. **Acyclic graph:** one file in two folders through **links**. A **hard link** is another name for the same file. A **soft link** is a note saying where it is; if the file is deleted, the note leads nowhere.
 
+```mermaid
+flowchart TD
+  N0["Root"] --> N1
+  N1["home"] --> N2
+  N2["ashish"] --> N3
+  N3["notes.txt"]
+```
+
 **Mounting** joins a disk to a folder of the tree, such as a pen drive at /media/usb. **Sharing** needs an owner, a group and permissions.
 
 ### Allocation methods, worked
@@ -124,6 +132,15 @@ C-SCAN and C-LOOK here count the return jump.
 ### I/O hardware and the kernel I/O subsystem
 
 A **controller** runs the device, and a **device driver** is the program that knows how to talk to it. **Block devices** (disk) move blocks. **Character devices** (keyboard) move single characters.
+
+```mermaid
+flowchart TD
+  N0["Program"] --> N1
+  N1["Kernel I/O subsystem: buffer, cache, spool"] --> N2
+  N2["Device driver"] --> N3
+  N3["Controller"] --> N4
+  N4["Device"]
+```
 
 The kernel offers: **scheduling** (order), **buffering** (hold data between fast and slow), **caching** (keep a copy), **spooling** (queue print jobs on disk) and error handling.
 

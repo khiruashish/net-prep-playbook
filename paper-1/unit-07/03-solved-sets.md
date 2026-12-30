@@ -10,6 +10,15 @@
 
 **Start here.** Five questions come from one set. The arithmetic is easy; the mistakes come from reading.
 
+```mermaid
+flowchart TD
+  N0["Read the title and units"] --> N1
+  N1["Read the question"] --> N2
+  N2["Pick only the needed numbers"] --> N3
+  N3["Estimate"] --> N4
+  N4["Calculate and choose"]
+```
+
 1. Read the **title, units and notes** first. Lakhs or thousands? Per cent of what?
 2. Understand *one* row fully.
 3. Read the question and mark the numbers that it needs.

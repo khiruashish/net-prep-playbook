@@ -20,6 +20,14 @@ flowchart TD
 
 **Start here.** To see if a new fertiliser works, give it to one field and not to another *equal* field. Then only the fertiliser can explain the difference.
 
+```mermaid
+flowchart TD
+  A["All subjects"] -->|"random"| E["Experimental group: gets the treatment"]
+  A -->|"random"| C["Control group: no treatment"]
+  E --> R["Compare the results"]
+  C --> R
+```
+
 **Three marks:** the researcher **manipulates** a variable, **controls** the others, and assigns subjects **at random**.
 
 | Variable | In "does caffeine improve marks?" |
@@ -114,6 +122,14 @@ External comes first. There is no experiment here, since the past cannot be repe
 | Exploratory sequential | QUAL → quan, to **test** the first ideas |
 
 ### Tools for data
+
+```mermaid
+flowchart LR
+  R["Tools for data"] --> N0["Questionnaire: filled in alone"]
+  R --> N1["Interview: face to face"]
+  R --> N2["Observation: watch and note"]
+  R --> N3["Test or scale: measures"]
+```
 
 | Tool | Good | Weak |
 |---|---|---|

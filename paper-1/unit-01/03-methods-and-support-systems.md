@@ -33,6 +33,13 @@ flowchart TD
 
 ### The methods
 
+```mermaid
+flowchart LR
+  R["Teaching methods"] --> N0["Teacher-centred: lecture, demonstration"]
+  R --> N1["Learner-centred: project, discovery"]
+  R --> N2["Mixed: discussion, seminar"]
+```
+
 | Method | Key point | Name |
 |---|---|---|
 | **Lecture** | Good for introduction and overview | – |

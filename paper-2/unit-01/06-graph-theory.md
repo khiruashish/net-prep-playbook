@@ -42,6 +42,15 @@ No. The degrees must add up to an even number, so the count of odd vertices is a
 
 ### Kinds of graphs
 
+```mermaid
+flowchart LR
+  R["Graphs"] --> N0["Simple: no loops or double edges"]
+  R --> N1["Multigraph: double edges allowed"]
+  R --> N2["Directed: edges have arrows"]
+  R --> N3["Weighted: edges have numbers"]
+  R --> N4["Complete: every pair joined"]
+```
+
 - **Simple graph:** no loops and at most one line between two dots.
 - **Multigraph:** several lines may join the same two dots.
 - **Directed graph:** lines have arrows. **In-degree** counts arrows coming in, **out-degree** arrows going out. The two totals are equal.
@@ -54,6 +63,12 @@ A simple graph on n labelled dots can be made in 2^(n(n−1)/2) ways, since each
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q36.
 
 ### Euler and Hamilton, side by side
+
+```mermaid
+flowchart TD
+  A{"What must be used once?"} -->|"every edge"| E["Euler circuit: all degrees even"]
+  A -->|"every vertex"| H["Hamilton circuit: no simple test"]
+```
 
 | | Euler | Hamilton |
 |---|---|---|

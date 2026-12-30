@@ -40,6 +40,14 @@
 
 The **sample space** is the list of all outcomes. An **event** is the part you care about.
 
+```mermaid
+flowchart TD
+  N0["Experiment: roll a die"] --> N1
+  N1["Sample space: 1 to 6"] --> N2
+  N2["Event: even = 2, 4, 6"] --> N3
+  N3["Probability = 3/6"]
+```
+
 Two dice give 6 × 6 = 36 outcomes. "The sum is 7" has 6 of them: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). So P = 6/36 = 1/6.
 
 **Complement:** P(not A) = 1 − P(A). It is often the quick way for "at least one".
@@ -79,6 +87,14 @@ Positive tests in total: 0.009 + 0.0495 = 0.0585. P(ill given positive) = 0.009/
 ### Random variables and common distributions
 
 A **random variable** is a number that depends on chance.
+
+```mermaid
+flowchart LR
+  R["Distributions"] --> N0["Binomial: successes in n tries"]
+  R --> N1["Poisson: arrivals in a time"]
+  R --> N2["Geometric: tries until the first success"]
+  R --> N3["Normal: bell shape"]
+```
 
 - **Expected value** E(X) = sum of value × probability. **Variance** = E(X²) − (E(X))². It shows the spread.
 - **Binomial:** n tries, each succeeding with chance p. P(k successes) = C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ. Mean np, variance np(1 − p).

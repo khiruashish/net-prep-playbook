@@ -42,6 +42,13 @@ An **interrupt** is a signal that says "please stop and look at this", like a ph
 
 ### Stored program idea
 
+```mermaid
+flowchart TD
+  V["Von Neumann"] --> M["One memory for instructions and data"]
+  H["Harvard"] --> I["Instruction memory"]
+  H --> D["Data memory"]
+```
+
 In early machines, changing the job meant changing wires. **Von Neumann's idea** was to keep the program in memory like data, so that changing the job means loading other numbers. The weak point is that instructions and data share one path, which is called the **von Neumann bottleneck**. **Harvard architecture** gives them separate memories.
 
 ### Registers of the basic computer
@@ -150,6 +157,8 @@ Each one is given in the same way: purpose, feature, good point, limit and use.
 
 #### MAR: memory address register
 
+![MAR holds 500 and sends it one way over the address bus, which picks box 500 in memory](../../assets/diagrams/reg-mar.svg)
+
 - **Purpose:** holds the address of the memory box that the CPU wants to read or write.
 - **Feature:** joined to the **address bus**. Addresses only go out through it.
 - **Good point:** the address stays steady while slow memory works.
@@ -157,6 +166,8 @@ Each one is given in the same way: purpose, feature, good point, limit and use.
 - **Used in:** every fetch, every load and every store.
 
 #### MDR or MBR: memory data (buffer) register
+
+![MDR holds the word 7 and is joined to memory by the two-way data bus](../../assets/diagrams/reg-mdr.svg)
 
 - **Purpose:** holds the word that has just come from memory, or is about to go there.
 - **Feature:** joined to the **data bus**. Data moves **both ways**.
@@ -176,6 +187,8 @@ Each one is given in the same way: purpose, feature, good point, limit and use.
 
 #### IR: instruction register
 
+![IR of the basic computer holding ADD 500: bit I is 0, the opcode is 001, the address is 0001 1111 0100](../../assets/diagrams/reg-ir.svg)
+
 - **Purpose:** holds the instruction that is being carried out **now**.
 - **Feature:** has two main parts: the opcode goes to the control unit, and the address goes to MAR.
 - **Good point:** keeps the instruction steady while it is decoded and executed.
@@ -183,6 +196,8 @@ Each one is given in the same way: purpose, feature, good point, limit and use.
 - **Used in:** the decode step.
 
 #### AC: accumulator
+
+![Accumulator: AC gives 5 to the ALU, DR gives 7, and the answer 12 goes back into AC](../../assets/diagrams/reg-accumulator.svg)
 
 - **Purpose:** holds one number for the ALU, and then receives the answer.
 - **Feature:** instructions do not name it, because it is understood.
@@ -192,6 +207,8 @@ Each one is given in the same way: purpose, feature, good point, limit and use.
 
 #### General-purpose registers: R0, R1, R2 and others
 
+![General-purpose registers R0 to R7: ADD R1, R2, R3 takes 6 and 9 and puts 15 in R1](../../assets/diagrams/reg-general.svg)
+
 - **Purpose:** hold any data, address or count that the program chooses.
 - **Feature:** the instruction picks one by a short number: 3 bits can choose from 8 registers.
 - **Good point:** fewer visits to memory, and the compiler can keep busy variables in them.
@@ -199,6 +216,8 @@ Each one is given in the same way: purpose, feature, good point, limit and use.
 - **Used in:** almost every calculation. RISC machines have many, often 32.
 
 #### TR: temporary register
+
+![Temporary register in the interrupt cycle: PC to TR, then TR to memory box 0, then PC gets the new address 1](../../assets/diagrams/reg-temporary.svg)
 
 - **Purpose:** keeps a number for a moment, between two steps of one instruction.
 - **Feature:** the control unit uses it. The programmer usually cannot see it.
@@ -208,6 +227,8 @@ Each one is given in the same way: purpose, feature, good point, limit and use.
 
 #### INPR: input register
 
+![Input register: the key A goes from the keyboard to INPR and then to AC](../../assets/diagrams/reg-input.svg)
+
 - **Purpose:** receives one character from an input device.
 - **Feature:** 8 bits in the basic computer, with a flag **FGI** that says "a character has arrived".
 - **Good point:** the slow keyboard and the fast CPU do not need to work at the same speed.
@@ -215,6 +236,8 @@ Each one is given in the same way: purpose, feature, good point, limit and use.
 - **Used in:** keyboard and serial input. INP copies it to AC.
 
 #### OUTR: output register
+
+![Output register: a character goes from AC to OUTR and then to the printer](../../assets/diagrams/reg-output.svg)
 
 - **Purpose:** holds one character for an output device.
 - **Feature:** 8 bits, with a flag **FGO** that says "the device is free".
@@ -234,6 +257,8 @@ Each one is given in the same way: purpose, feature, good point, limit and use.
 
 #### Base register: BX on the 8086
 
+![Base register: the same distance 2 finds the same item after the block moves from 1000 to 3000](../../assets/diagrams/reg-base.svg)
+
 - **Purpose:** holds the **starting address** of a block of data.
 - **Feature:** the instruction adds a small distance to it.
 - **Good point:** a program or a table can be moved in memory by changing only this register.
@@ -244,6 +269,8 @@ Each one is given in the same way: purpose, feature, good point, limit and use.
 
 #### SP: stack pointer, or stack control register
 
+![Memory stack that grows down: PUSH lowers the stack pointer and writes, POP reads and raises it](../../assets/diagrams/memory-stack.svg)
+
 - **Purpose:** holds the address of the top of the stack.
 - **Feature:** changes by itself at every PUSH, POP, call and return.
 - **Good point:** functions can call other functions, and each return finds its way back.
@@ -251,6 +278,8 @@ Each one is given in the same way: purpose, feature, good point, limit and use.
 - **Used in:** function calls, interrupts, expression evaluation.
 
 #### Condition code or flag register
+
+![Flags after 127 + 1 in 8 bits: sign and overflow are 1; zero, carry and parity are 0](../../assets/diagrams/reg-flags-example.svg)
 
 - **Purpose:** keeps facts about the last result: zero, carry, sign, parity, overflow.
 - **Feature:** each **bit** has its own meaning. The register is not one number.
@@ -340,6 +369,14 @@ Memory was read **twice**: once for the instruction and once for the number.
 
 ### Three kinds of instructions
 
+```mermaid
+flowchart TD
+  O{"Opcode 111?"} -->|No| M["Memory-reference: ADD, LDA, STA"]
+  O -->|Yes| I{"Bit I?"}
+  I -->|"0"| R["Register-reference: CLA, INC"]
+  I -->|"1"| P["Input-output: INP, OUT"]
+```
+
 - **Memory-reference:** use an address. AND, ADD, LDA (load), STA (store), BUN (jump), BSA (jump and save the return address), ISZ (add 1 and skip if zero).
 - **Register-reference:** work on AC. CLA (clear), CMA (complement), INC (add 1), HLT (stop).
 - **Input-output:** INP (input), OUT (output), ION and IOF (interrupts on and off).
@@ -365,6 +402,16 @@ The control unit counts T0, T1, T2, … Each step happens at one count.
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q77; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q77; [December 2023](../../previous-papers/2023.md?id=december-2023) Q77; [December 2024](../../previous-papers/2024.md?id=december-2024) Q38; [June 2025](../../previous-papers/2025.md?id=june-2025) Q73.
 
 ### Interrupt cycle
+
+```mermaid
+flowchart TD
+  N0["Instruction finishes"] --> N1
+  N1["Interrupt waiting and allowed?"] --> N2
+  N2["Save the return address"] --> N3
+  N3["Turn interrupts off"] --> N4
+  N4["Run the service program"] --> N5
+  N5["Return"]
+```
 
 At the end of each instruction the CPU checks: is a device calling, and are interrupts allowed? If yes:
 

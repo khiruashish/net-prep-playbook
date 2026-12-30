@@ -70,6 +70,13 @@ sequenceDiagram
 
 ### Three modes of transfer compared
 
+```mermaid
+flowchart TD
+  D["Data from a device"] --> A["Programmed: CPU waits and copies"]
+  D --> B["Interrupt: device calls, then CPU copies"]
+  D --> C["DMA: controller copies, CPU is free"]
+```
+
 | | Programmed | Interrupt | DMA |
 |---|---|---|---|
 | CPU while waiting | Keeps asking | Does other work | Does other work |
@@ -111,6 +118,13 @@ An **I/O processor (channel)** is a small CPU only for input and output. It runs
 **Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q75.
 
 ### Kinds of interrupts
+
+```mermaid
+flowchart LR
+  R["Interrupts"] --> N0["External: a device or timer"]
+  R --> N1["Internal: an error such as divide by zero"]
+  R --> N2["Software: a system call"]
+```
 
 | Kind | Meaning |
 |---|---|

@@ -12,6 +12,14 @@
 
 A **regular language** is one that a machine with no extra memory can check.
 
+```mermaid
+flowchart TD
+  R["Regular expression"] --> N["NFA with ε"]
+  N --> D["DFA"]
+  D --> M["Smallest DFA"]
+  D --> R
+```
+
 **DFA:** has states, one start, some accepting states, and exactly one move for each symbol. **NFA:** may have several moves or none, and may move on ε. Both are equally powerful. An NFA with n states can become a DFA with at most 2ⁿ states (**subset construction**).
 
 **Worked example.** DFA for strings with an even number of 1s: two states, Even (start, accepting) and Odd. On 1, switch. On 0, stay. For 1010: Even → Odd → Odd → Even → Even. Accepted.
@@ -119,6 +127,16 @@ Rules have at most one variable, at one end. **Right linear:** S → aS ∣ b. *
 ### Pumping lemma, worked
 
 **Claim:** L = {aⁿbⁿ} is not regular.
+
+```mermaid
+flowchart TD
+  N0["Suppose L is regular"] --> N1
+  N1["Take a long string w in L"] --> N2
+  N2["Cut it: w = xyz"] --> N3
+  N3["Repeat y"] --> N4
+  N4["The new string is not in L"] --> N5
+  N5["So L is not regular"]
+```
 
 1. Suppose it is, with pumping length p.
 2. Take w = aᵖbᵖ.

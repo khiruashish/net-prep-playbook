@@ -12,6 +12,14 @@
 
 **Object-oriented programming** builds a program from **objects**. An object has data and actions. A **class** is the plan, and an object is the thing made from it. "Car" is a class; your own car is an object.
 
+```mermaid
+flowchart LR
+  R["Four ideas of OOP"] --> N0["Encapsulation: data and functions together"]
+  R --> N1["Abstraction: show only what is needed"]
+  R --> N2["Inheritance: build on a parent"]
+  R --> N3["Polymorphism: one name, many forms"]
+```
+
 Four main ideas:
 
 - **Encapsulation:** keep data and its actions together, and protect the data. An ATM lets you use buttons but not touch the cash box.
@@ -76,6 +84,12 @@ Read the arrow as "is a kind of". ElectricCar gets everything from Car and Vehic
 An **interface** (Java) is only a list of promised actions. A class may follow many interfaces, but it can extend only one class in Java.
 
 ### Polymorphism: two kinds
+
+```mermaid
+flowchart LR
+  R["Polymorphism"] --> N0["Compile time: overloading"]
+  R --> N1["Run time: overriding, virtual functions"]
+```
 
 | | Compile time | Run time |
 |---|---|---|

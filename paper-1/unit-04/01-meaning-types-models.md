@@ -10,6 +10,15 @@
 
 **Start here.** You say "The build is broken." Your colleague hears an accusation; you meant a request for help. Words were sent, but the meaning was not shared. Communication is **making a meaning common**. The word comes from the Latin *communis*, common.
 
+```mermaid
+flowchart TD
+  N0["Sender has an idea"] --> N1
+  N1["Encodes it"] --> N2
+  N2["Message goes through a channel"] --> N3
+  N3["Receiver decodes it"] --> N4
+  N4["Feedback"] --> N0
+```
+
 **Characteristics:** two-way, a process without a clear end, needs shared symbols, depends on context, happens also without intention, and **cannot be taken back**.
 
 ### The elements

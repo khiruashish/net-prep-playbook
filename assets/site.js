@@ -152,16 +152,31 @@
     ready = ready || new Promise(function (ok, no) {
       var s = document.createElement('script'); s.src = 'assets/mermaid.min.js'; s.onerror = no;
       s.onload = function () {
-        mermaid.initialize({ startOnLoad: false, theme: 'base', fontFamily: '"Playbook Sans", "Playbook Symbols", system-ui, sans-serif', themeVariables: { primaryColor: '#fdf3f7', primaryBorderColor: '#b02a69', primaryTextColor: '#1c2552', lineColor: '#1c2552', secondaryColor: '#eef0fa', tertiaryColor: '#ffffff', edgeLabelBackground: '#ffffff', fontSize: '16px' } });
+        mermaid.initialize({ startOnLoad: false, theme: 'base', flowchart: { rankSpacing: 30, nodeSpacing: 26, padding: 11 }, fontFamily: '"Playbook Sans", "Playbook Symbols", system-ui, sans-serif', themeVariables: { primaryColor: '#fdf3f7', primaryBorderColor: '#b02a69', primaryTextColor: '#1c2552', lineColor: '#1c2552', secondaryColor: '#eef0fa', tertiaryColor: '#ffffff', edgeLabelBackground: '#ffffff', fontSize: '16px' } });
         ok();
       };
       document.head.appendChild(s);
     });
     var still = true, stop = function () { still = false; };
     ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (e) { window.addEventListener(e, stop, { once: true, passive: true }); });
-    Promise.all([ready, document.fonts ? document.fonts.ready : 0]).then(function () { return mermaid.run({ nodes: nodes }); }).then(function () {
+    var natural = function (n) { var v = n.querySelector('svg'); return v ? v.viewBox.baseVal.width : 0; };
+    Promise.all([ready, document.fonts ? document.fonts.ready : 0]).then(function () {
+      nodes = [].slice.call(nodes).filter(function (n) { return !n.hasAttribute('data-processed'); });
+      nodes.forEach(function (n) { n.dataset.src = n.textContent; });
+      return nodes.length && mermaid.run({ nodes: nodes });
+    }).then(function () {
+      // A flow chart that is wider than the screen is drawn again in the other direction; the narrower one stays.
+      var wide = [].filter.call(nodes, function (n) { return /^\s*flowchart (TD|TB|LR)/.test(n.dataset.src || '') && natural(n) * .78 > n.clientWidth; });
+      wide.forEach(function (n) {
+        n.oldSvg = n.innerHTML; n.oldWidth = natural(n); n.removeAttribute('data-processed');
+        n.textContent = n.dataset.src.replace(/flowchart (TD|TB|LR)/, function (m, d) { return 'flowchart ' + (d === 'LR' ? 'TD' : 'LR'); });
+      });
+      return wide.length && mermaid.run({ nodes: wide }).then(function () {
+        wide.forEach(function (n) { if (natural(n) > n.oldWidth * .92) n.innerHTML = n.oldSvg; });
+      });
+    }).then(function () {
       // Keep the words in a wide diagram readable on a phone: let it scroll sideways instead of shrinking.
-      nodes.forEach(function (n) { var v = n.querySelector('svg'), w = v && v.viewBox.baseVal.width; if (w) v.style.minWidth = Math.round(w * .78) + 'px'; });
+      [].forEach.call(nodes, function (n) { var v = n.querySelector('svg'), w = natural(n); if (w && w * .78 > n.clientWidth * 1.13) v.style.minWidth = Math.round(w * .78) + 'px'; });
       if (still) land();
     });
   }

@@ -47,6 +47,14 @@ Paging, in the last page.
 
 **Swapping** moves a whole process to disk and back.
 
+```mermaid
+flowchart LR
+  R["Placement"] --> N0["First fit: first hole big enough"]
+  R --> N1["Best fit: smallest hole that fits"]
+  R --> N2["Worst fit: largest hole"]
+  R --> N3["Next fit: start from the last place"]
+```
+
 **Worked example.** Holes of 100, 500, 200, 300 and 600 KB. A 212 KB process arrives. **First fit:** 500. **Best fit:** 300 (leaves 88). **Worst fit:** 600.
 
 **Compaction** pushes programs together to join the holes, but it costs time. A **base register** and **limit register** keep each program inside its area.
@@ -87,6 +95,16 @@ Paging, in the last page.
 
 Steps of a page fault: trap → find a free frame → read the page from disk → fix the table → restart the instruction.
 
+```mermaid
+flowchart TD
+  N0["Reference to a page not in RAM"] --> N1
+  N1["Trap to the OS"] --> N2
+  N2["Find a free frame or a victim"] --> N3
+  N3["Read the page from disk"] --> N4
+  N4["Update the table"] --> N5
+  N5["Restart the instruction"]
+```
+
 **Worked example.** Memory 200 ns, page fault 8 ms, fault rate p. Effective time = (1 − p) × 200 + p × 8,000,000 ns. If 1 in 1000 faults, it is about 8200 ns: **about 40 times slower**. So faults must be very rare.
 
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q53.
@@ -108,6 +126,14 @@ LRU is a good, practical guess at Optimal. True LRU is costly, so systems use th
 ### Frame allocation, thrashing and memory-mapped files
 
 **Equal** allocation gives everyone the same. **Proportional** gives by size: 62 free frames for processes of 10 and 127 pages gives about 4 and 57. **Global** replacement may take a frame from others; **local** may not.
+
+```mermaid
+flowchart TD
+  N0["Too few frames"] --> N1
+  N1["More page faults"] --> N2
+  N2["CPU waits for the disk"] --> N3
+  N3["OS adds more processes"] --> N0
+```
 
 **Working set:** the pages used in the last Δ steps. If the working sets of all processes together exceed the memory, pause one.
 

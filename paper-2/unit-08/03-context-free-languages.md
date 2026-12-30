@@ -83,6 +83,15 @@ Do it in this order:
 
 ### Chomsky and Greibach forms, worked
 
+```mermaid
+flowchart TD
+  N0["Remove ε rules"] --> N1
+  N1["Remove unit rules"] --> N2
+  N2["Remove useless symbols"] --> N3
+  N3["Break long rules"] --> N4
+  N4["CNF: A → BC or A → a"]
+```
+
 S → aSb ∣ ab into CNF:
 
 1. A → a, B → b.

@@ -60,6 +60,12 @@ Choose a rule → apply it → notice a solution → notice a dead end → repai
 
 **Predicates:** On(x, y), OnTable(x), Clear(x), Holding(x), HandEmpty.
 
+```mermaid
+flowchart TD
+  A["Before: on(A, table), clear(A), clear(B), handempty"] -->|"PICKUP(A)"| B["holding(A), clear(B)"]
+  B -->|"STACK(A, B)"| C["on(A, B), clear(A), handempty"]
+```
+
 | Action | Needs | Adds | Removes |
 |---|---|---|---|
 | PickUp(x) | Clear(x), OnTable(x), HandEmpty | Holding(x) | OnTable(x), HandEmpty, Clear(x) |
@@ -99,6 +105,15 @@ flowchart LR
 One partial plan stands for **6** full orders. A **causal link** says "this action gives what that one needs". An action that could break it is a **threat** and must move before or after.
 
 ### Hierarchical planning
+
+```mermaid
+flowchart TD
+  A["Travel to Delhi"] --> B["Book a ticket"]
+  A --> C["Go to the station"]
+  A --> D["Take the train"]
+  B --> E["Choose a train"]
+  B --> F["Pay"]
+```
 
 Plan the big steps first: "go to Delhi" → buy a ticket, reach the station, travel. Then open each step. **HTN** (hierarchical task network) planners do this. **ABSTRIPS** ranked the needs by importance and handled the critical ones first.
 

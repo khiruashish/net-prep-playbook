@@ -12,6 +12,13 @@
 
 A **multi-agent system** has several agents that each decide for themselves and work, or compete, in one place. Examples: delivery robots in a warehouse, or buyers and sellers in an online auction.
 
+```mermaid
+flowchart LR
+  A["Agent A"] <-->|"KQML or FIPA message"| B["Agent B"]
+  A --> E["Shared world"]
+  B --> E
+```
+
 **An intelligent agent is:** **autonomous** (acts by itself), **reactive** (answers changes), **proactive** (follows goals) and **social** (talks to others).
 
 **Why several?** The work is spread out, faster, and continues if one fails.

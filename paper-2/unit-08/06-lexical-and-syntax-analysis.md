@@ -12,6 +12,15 @@
 
 A **compiler** works in stages, like reading a sentence: letters into words, words into grammar, grammar into meaning.
 
+```mermaid
+flowchart TD
+  N0["Characters"] --> N1
+  N1["Lexical analyser"] --> N2
+  N2["Tokens"] --> N3
+  N3["Parser"] --> N4
+  N4["Parse tree"]
+```
+
 **Stages:** lexical → syntax → semantic → intermediate code → optimization → code generation. The **symbol table** and **error handler** help all of them.
 
 **Lexical analysis (scanner)** groups letters into **tokens** and removes spaces and comments. It uses regular expressions and DFAs. The tool is **Lex**.
@@ -105,6 +114,13 @@ function F: if next is '(' : match '('; E(); match ')'
 ### Bottom-up: shift and reduce, worked
 
 Grammar: E → E + T ∣ T, T → id. Input id + id.
+
+```mermaid
+flowchart LR
+  R["Parsers"] --> N0["Top-down: LL(1), recursive descent"]
+  R --> N1["Bottom-up: SLR, LALR, CLR"]
+  R --> N2["Power: SLR < LALR < CLR"]
+```
 
 | Stack | Input | Action |
 |---|---|---|

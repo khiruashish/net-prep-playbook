@@ -12,6 +12,14 @@
 
 A screen is a grid of tiny dots called **pixels**. **Computer graphics** decides which dots to light.
 
+```mermaid
+flowchart TD
+  N0["Program"] --> N1
+  N1["Frame buffer: a number for each pixel"] --> N2
+  N2["Display controller"] --> N3
+  N3["Screen"]
+```
+
 - **Raster scan:** draws row by row from the top, like reading a page. Used in normal screens.
 - **Random (vector) scan:** draws only the lines needed, like a pen.
 

@@ -163,6 +163,17 @@ An ordinary table says "with this input, what happens?". An **excitation table**
 
 ### Designing a sequential circuit
 
+```mermaid
+flowchart TD
+  N0["State diagram"] --> N1
+  N1["State table"] --> N2
+  N2["Reduce the states"] --> N3
+  N3["Give codes to states"] --> N4
+  N4["Choose flip-flops"] --> N5
+  N5["Find input equations"] --> N6
+  N6["Draw the circuit"]
+```
+
 1. Draw the **state diagram**: circles are states, arrows are changes.
 2. Write the **state table** and remove duplicate states.
 3. Give each state a binary code. With s states you need ⌈log₂ s⌉ flip-flops.
@@ -267,6 +278,8 @@ Counters in a row multiply: mod-5 followed by mod-8 has **40** states. The outpu
 ### Sequence detector, worked
 
 A **sequence detector** is a state machine that watches a line of bits and says 1 when a pattern appears. Take the pattern **101**, where one pattern may share bits with the next (**overlapping**).
+
+![State diagram of the 101 detector: S0 goes to S1 on 1, S1 to S2 on 0, S2 back to S1 on 1 with output 1, and S2 to S0 on 0](../../assets/diagrams/sequence-detector-101.svg)
 
 Each state remembers how much of the pattern has been seen.
 

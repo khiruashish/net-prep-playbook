@@ -60,6 +60,17 @@ In a class, members are private by default. In a struct, they are public.
 
 ### Order of constructors and destructors
 
+```mermaid
+flowchart TD
+  N0["Base constructor"] --> N1
+  N1["Member objects"] --> N2
+  N2["Derived constructor"] --> N3
+  N3["Object is used"] --> N4
+  N4["Derived destructor"] --> N5
+  N5["Members"] --> N6
+  N6["Base destructor"]
+```
+
 ```cpp
 struct A { A(){cout<<"A";} ~A(){cout<<"a";} };
 struct B : A { B(){cout<<"B";} ~B(){cout<<"b";} };
@@ -100,6 +111,16 @@ big(2.5, 1.5);    // double version
 The **Standard Template Library** has **containers** (vector, list, map, set), **iterators** (pointers that walk through them) and **algorithms** (sort, find).
 
 ### Exceptions
+
+```mermaid
+flowchart TD
+  T["try block runs"] --> Q{"Error thrown?"}
+  Q -->|No| N["Go on after the catch"]
+  Q -->|Yes| C{"Matching catch?"}
+  C -->|Yes| H["Handle it"]
+  C -->|No| U["Go to the caller, else terminate"]
+  H --> N
+```
 
 ```cpp
 try {

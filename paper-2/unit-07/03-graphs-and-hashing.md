@@ -75,6 +75,14 @@ A good hash function is quick and spreads keys evenly.
 
 Table size 10, h(k) = k mod 10, insert 23, 43, 13, 27.
 
+```mermaid
+flowchart LR
+  R["Collisions"] --> N0["Chaining: a list in each box"]
+  R --> N1["Linear probing: next box"]
+  R --> N2["Quadratic probing: 1, 4, 9 away"]
+  R --> N3["Double hashing: a second function gives the step"]
+```
+
 | Method | Where they go |
 |---|---|
 | Chaining | Place 3 holds the list 23, 43, 13; place 7 holds 27 |

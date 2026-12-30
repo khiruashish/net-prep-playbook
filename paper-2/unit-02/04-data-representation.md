@@ -43,6 +43,14 @@ With n bits, 2's complement covers −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1. For 8 bits t
 
 ### Changing between number systems
 
+```mermaid
+flowchart TD
+  D["Decimal"] -->|"divide by 2, read remainders up"| B["Binary"]
+  B -->|"add place values"| D
+  B -->|"groups of 3"| O["Octal"]
+  B -->|"groups of 4"| H["Hexadecimal"]
+```
+
 - **Any base to decimal:** multiply each digit by its place value. 1A3 in hex = 1 × 256 + 10 × 16 + 3 = 419.
 - **Decimal to any base:** keep dividing and read the remainders upwards.
 - **A decimal fraction to binary:** keep multiplying by 2 and read the whole parts downwards. 0.625 × 2 = **1**.25, 0.25 × 2 = **0**.5, 0.5 × 2 = **1**.0. So 0.625 = 0.101.
@@ -103,6 +111,18 @@ A number is stored as sign, exponent and fraction: value = (−1)ˢ × 1.fractio
 ### Multiplication: shift-add and Booth
 
 Binary multiplication is like school multiplication: for each 1 in the multiplier, add a shifted copy.
+
+```mermaid
+flowchart TD
+  A["Look at Q0 and Q−1"] --> B{"Pair?"}
+  B -->|"10"| S["A ← A − M"]
+  B -->|"01"| P["A ← A + M"]
+  B -->|"00 or 11"| N["Nothing"]
+  S --> R["Arithmetic shift right"]
+  P --> R
+  N --> R
+  R --> A
+```
 
 **Worked example.** 5 × 3 = 101 × 011: 101 + 1010 = 1111 = 15.
 

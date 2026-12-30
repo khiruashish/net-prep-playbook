@@ -37,6 +37,12 @@ A hypothesis must be testable, clear and specific. Not every study needs one: ex
 
 **Start here.** To taste a pot of soup, one spoon is enough, *if you stir first*. A sample is the spoon; randomness is the stirring.
 
+```mermaid
+flowchart LR
+  R["Sampling"] --> N0["Probability: random, systematic, stratified, cluster"]
+  R --> N1["Non-probability: convenience, purposive, quota, snowball"]
+```
+
 | Probability (each has a known chance) | How |
 |---|---|
 | **Simple random** | Lottery |
@@ -61,6 +67,14 @@ A hypothesis must be testable, clear and specific. Not every study needs one: ex
 *Population → parameter (μ, σ). Sample → statistic (x̄, s).*
 
 ### Levels of measurement (Stevens)
+
+```mermaid
+flowchart TD
+  N0["Nominal: names only"] --> N1
+  N1["Ordinal: order too"] --> N2
+  N2["Interval: equal gaps too"] --> N3
+  N3["Ratio: true zero too"]
+```
 
 | Level | Order | Equal steps | True zero | Example | Centre |
 |---|---|---|---|---|---|
@@ -94,6 +108,15 @@ One very large value moves the **mean**, hardly the median. That is why income i
 ### Testing a hypothesis
 
 **Start here.** A court says "innocent until proved guilty". H₀ is "innocent". You reject it only with strong evidence.
+
+```mermaid
+flowchart TD
+  N0["State H0 and H1"] --> N1
+  N1["Choose the significance level"] --> N2
+  N2["Collect the sample"] --> N3
+  N3["Work out the test value"] --> N4
+  N4["Reject or do not reject H0"]
+```
 
 | | H₀ is true | H₀ is false |
 |---|---|---|

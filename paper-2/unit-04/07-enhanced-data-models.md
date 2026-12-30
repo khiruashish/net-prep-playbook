@@ -66,6 +66,14 @@ Pictures are searched by colour, texture and shape (**content-based retrieval**)
 
 Facts are stored and rules add new facts, even through repetition.
 
+```mermaid
+flowchart TD
+  N0["Facts: parent(a, b), parent(b, c)"] --> N1
+  N1["Rule: ancestor through parent"] --> N2
+  N2["Engine"] --> N3
+  N3["New fact: ancestor(a, c)"]
+```
+
 ```text
 parent(ram, sita).  parent(sita, gita).
 ancestor(X, Y) :- parent(X, Y).

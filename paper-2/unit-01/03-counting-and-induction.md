@@ -44,6 +44,16 @@ The sign n! ("n factorial") means n × (n−1) × … × 1. So 4! = 24.
 
 Ask two questions: does order matter, and can items repeat?
 
+```mermaid
+flowchart TD
+  A{"Does the order matter?"} -->|Yes| B{"Repeats allowed?"}
+  A -->|No| C{"Repeats allowed?"}
+  B -->|Yes| D["n^r"]
+  B -->|No| E["n! / (n − r)!"]
+  C -->|Yes| F["C(n + r − 1, r)"]
+  C -->|No| G["C(n, r)"]
+```
+
 | | Order matters | Order does not matter |
 |---|---|---|
 | No repeats | nPr = n!/(n−r)! | nCr = n!/(r!(n−r)!) |
@@ -82,6 +92,14 @@ Add the singles, subtract the pairs, add back the triple:
 ### Mathematical induction, a full proof
 
 Show that 1 + 2 + … + n = n(n + 1)/2.
+
+```mermaid
+flowchart TD
+  N0["Base: true for n = 1"] --> N1
+  N1["Assume it is true for k"] --> N2
+  N2["Prove it for k + 1"] --> N3
+  N3["So it is true for every n"]
+```
 
 1. **Base step.** n = 1: left side 1, right side 1 × 2/2 = 1. True.
 2. **Assume** it is true for n = k: the sum to k is k(k + 1)/2.

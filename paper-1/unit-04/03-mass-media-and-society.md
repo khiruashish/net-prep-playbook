@@ -10,6 +10,14 @@
 
 **Start here.** A teacher sees the faces in her class. A newsreader sees only a camera; a million people watch, and she knows none of them. That is mass communication.
 
+```mermaid
+flowchart TD
+  N0["One source"] --> N1
+  N1["Medium: print, radio, TV, web"] --> N2
+  N2["Large, scattered audience"] --> N3
+  N3["Slow or weak feedback"]
+```
+
 **Marks:** large, mixed and unknown audience; quick; one source to many; **late feedback**; *gatekeepers* choose what is shown.
 
 | Media | Examples | Strong point |

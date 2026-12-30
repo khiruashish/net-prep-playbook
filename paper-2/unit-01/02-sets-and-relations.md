@@ -12,6 +12,14 @@
 
 A **set** is a collection of different things, like {tea, coffee, milk}. Order does not matter and repeats are ignored.
 
+```mermaid
+flowchart LR
+  R["Relation on a set"] --> N0["Reflexive: a related to a"]
+  R --> N1["Symmetric: goes both ways"]
+  R --> N2["Antisymmetric: both ways only if equal"]
+  R --> N3["Transitive: a to b, b to c, so a to c"]
+```
+
 - **Union A ∪ B:** everything in either. **Intersection A ∩ B:** only what is in both. **Difference A − B:** in A but not in B.
 - **Power set:** all possible subsets. A set of n items has 2ⁿ subsets, including the empty set.
 
@@ -83,6 +91,13 @@ flowchart LR
 
 A **closure** adds the fewest pairs needed to give a relation some property.
 
+```mermaid
+flowchart TD
+  R["Relation R"] --> A["Reflexive closure: add all (a, a)"]
+  R --> B["Symmetric closure: add every reverse"]
+  R --> C["Transitive closure: add shortcuts, Warshall"]
+```
+
 - **Reflexive closure:** add all (a, a).
 - **Symmetric closure:** for every (a, b), add (b, a).
 - **Transitive closure:** if there is a path from a to b, add (a, b). **Warshall's algorithm** finds it in O(n³).
@@ -94,6 +109,13 @@ A **closure** adds the fewest pairs needed to give a relation some property.
 ### Equivalence classes
 
 An equivalence relation puts items into boxes. Each box is an **equivalence class**. Everyone in a box is related to everyone else in it, and to nobody outside.
+
+```mermaid
+flowchart TD
+  A["Whole numbers, by remainder mod 3"] --> B["Class 0: 0, 3, 6 …"]
+  A --> C["Class 1: 1, 4, 7 …"]
+  A --> D["Class 2: 2, 5, 8 …"]
+```
 
 **Worked example.** On whole numbers, say a R b if a − b is divisible by 3. The classes are {…, 0, 3, 6, …}, {…, 1, 4, 7, …} and {…, 2, 5, 8, …}: three boxes, by remainder.
 

@@ -110,6 +110,12 @@ Its header has a fixed 40 bytes: version, traffic class, flow label, payload len
 
 **ARP** asks everyone on the LAN, "Who has 192.168.1.5?". The owner answers with its MAC address, which is stored for a while. The question is a broadcast and the answer goes to one.
 
+```mermaid
+flowchart TD
+  A["I know the IP address"] -->|"ARP asks all"| B["Owner answers with its MAC address"]
+  C["I know my MAC address"] -->|"DHCP"| D["Server gives an IP address"]
+```
+
 **Direct delivery:** the receiver is on my network, so send straight to it. **Indirect:** it is not, so send to the **router**: the router's MAC, but the final IP address.
 
 **ICMP** reports problems: destination unreachable, time exceeded, echo (ping). **traceroute** uses growing TTLs to find each router.
@@ -136,6 +142,15 @@ Closing takes four steps: FIN, ACK, FIN, ACK.
 ### TCP flow, error and congestion control
 
 **Flow control:** the receiver tells how much room it has (**window**). **Error control:** checksum, acknowledgements, timers; three repeated ACKs mean a loss (**fast retransmit**).
+
+```mermaid
+flowchart TD
+  N0["Slow start: window doubles"] --> N1
+  N1["Threshold: grows by 1 each round"] --> N2
+  N2["Loss seen"] --> N3
+  N3["Cut the window"] --> N4
+  N4["Grow again"]
+```
 
 **Congestion, worked.** Threshold 8, start 1:
 
@@ -253,6 +268,16 @@ Header begins 45 00 02 58 … 40 06 …
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q85; [June 2023](../../previous-papers/2023.md?id=june-2023) Q96, Q97, Q98, Q99, Q100; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q19; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q115; [June 2026](../../previous-papers/2026.md?id=june-2026) Q125.
 
 ### SMTP reply codes, and a DNS question in order
+
+```mermaid
+flowchart TD
+  N0["Browser cache"] --> N1
+  N1["Local DNS server"] --> N2
+  N2["Root server"] --> N3
+  N3["TLD server: .com"] --> N4
+  N4["Authoritative server"] --> N5
+  N5["IP address"]
+```
 
 | First digit | Means | Example |
 |---|---|---|

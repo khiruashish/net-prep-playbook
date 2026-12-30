@@ -99,6 +99,14 @@ An **activation tree** shows who called whom. At any moment the stack holds the 
 
 It stores each name with its type, scope, address and size.
 
+```mermaid
+flowchart TD
+  N0["Name found"] --> N1
+  N1["Look in the symbol table"] --> N2
+  N2["New? Add name, type, scope, address"] --> N3
+  N3["Used again? Read them"]
+```
+
 | Built with | Insert | Look up |
 |---|---|---|
 | List | O(1) | O(n) |
@@ -110,6 +118,13 @@ For nested blocks, keep a stack of tables: look in the innermost first.
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q71; [November 2020](../../previous-papers/2020.md?id=november-2020) Q41; [December 2023](../../previous-papers/2023.md?id=december-2023) Q23.
 
 ### Heap management and garbage collection
+
+```mermaid
+flowchart LR
+  R["Garbage collection"] --> N0["Mark and sweep: mark the used, free the rest"]
+  R --> N1["Reference counting: free at 0"]
+  R --> N2["Copying: move the used to a new area"]
+```
 
 - **Reference counting:** count who points to a block; free it at 0. It fails for blocks that point to each other in a ring.
 - **Mark and sweep:** mark everything reachable, sweep away the rest.

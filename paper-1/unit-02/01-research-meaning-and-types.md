@@ -10,6 +10,15 @@
 
 **Start here.** Your service is slow on Mondays. You may guess, or you may ask a clear question, collect logs, test one cause at a time and report so that others can check. The second way is research: **a systematic search for new, checked knowledge**.
 
+```mermaid
+flowchart TD
+  N0["Question"] --> N1
+  N1["Study what is known"] --> N2
+  N2["Collect data"] --> N3
+  N3["Analyse"] --> N4
+  N4["New knowledge"] --> N0
+```
+
 **Characteristics:** systematic, logical, empirical (rests on observation), objective, replicable, critical, and open to correction.
 
 | Method | Tools |
@@ -56,6 +65,14 @@ flowchart TD
 | Longitudinal | The same or a similar group over years: *trend, cohort, panel* |
 
 ### Two directions of logic
+
+```mermaid
+flowchart TD
+  T["Theory"] -->|"deduction"| H["Hypothesis"]
+  H --> O["Observation"]
+  O -->|"induction"| P["Pattern"]
+  P --> T
+```
 
 | | Deductive | Inductive |
 |---|---|---|

@@ -12,6 +12,15 @@
 
 A **Karnaugh map (K-map)** is a truth table folded into a grid, so that neighbouring squares differ in only one letter. It helps you save gates without long algebra.
 
+```mermaid
+flowchart TD
+  N0["Truth table"] --> N1
+  N1["Fill the K-map"] --> N2
+  N2["Circle groups of 1, 2, 4, 8"] --> N3
+  N3["Drop letters that change"] --> N4
+  N4["Write the short answer"]
+```
+
 - Circle neighbouring 1s in groups of 1, 2, 4, 8 or 16.
 - The letter that changes inside a group drops out.
 - The edges wrap around. Bigger groups give shorter answers.
@@ -155,6 +164,15 @@ Group the **0s** instead of the 1s. A letter that is 0 across the group is writt
 ### Quine-McCluskey method
 
 Maps are hard beyond 5 letters. This **tabular method** does the same with lists and suits a computer.
+
+```mermaid
+flowchart TD
+  N0["List minterms by number of 1s"] --> N1
+  N1["Join pairs that differ in one bit"] --> N2
+  N2["Repeat until no pair joins"] --> N3
+  N3["Prime implicants"] --> N4
+  N4["Choose the essential ones"]
+```
 
 1. Write the minterms in binary and group them by their number of 1s.
 2. Join pairs that differ in one place, and write a dash there: 0101 and 0111 give 01-1.

@@ -52,6 +52,16 @@ Turning words into maths is half the work.
 
 ### The simplex method in plain steps
 
+```mermaid
+flowchart TD
+  N0["Write with slack variables"] --> N1
+  N1["Start at a corner"] --> N2
+  N2["Pick the entering variable"] --> N3
+  N3["Ratio test: pick the leaving one"] --> N4
+  N4["Pivot"] --> N5
+  N5["Any improvement left? Repeat, else stop"]
+```
+
 1. Add a **slack variable** to each ≤ limit to make it an equation.
 2. Put the numbers in a table. Start at the corner where x = y = 0.
 3. **Entering variable:** the one that improves the profit most.
@@ -94,6 +104,15 @@ Sometimes answers must be whole numbers: you cannot buy 2.6 buses. Rounding may 
 
 ### Transportation problem, worked
 
+```mermaid
+flowchart TD
+  N0["Balance supply and demand"] --> N1
+  N1["First solution: North-West, least cost or Vogel"] --> N2
+  N2["Test with MODI"] --> N3
+  N3["Improve along a loop"] --> N4
+  N4["Optimal"]
+```
+
 Two factories have supplies 20 and 30. Two shops need 25 and 25. Costs per unit:
 
 | | Shop 1 | Shop 2 | Supply |
@@ -108,6 +127,15 @@ Two factories have supplies 20 and 30. Two shops need 25 and 25. Costs per unit:
 Check for the best answer with the **MODI (u-v)** or **stepping-stone** method. If supply and demand differ, add a **dummy** row or column with cost 0.
 
 ### Assignment problem: the Hungarian method
+
+```mermaid
+flowchart TD
+  N0["Subtract row minimums"] --> N1
+  N1["Subtract column minimums"] --> N2
+  N2["Cover zeros with fewest lines"] --> N3
+  N3["Lines = n? Then assign"] --> N4
+  N4["Else adjust and cover again"]
+```
 
 Three workers and three jobs with these costs:
 

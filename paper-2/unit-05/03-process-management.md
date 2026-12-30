@@ -74,6 +74,12 @@ After fork there are two processes, each with its own copy of the variables. If 
 
 ### Interprocess communication
 
+```mermaid
+flowchart TD
+  A["Shared memory"] --> B["Both use one area: fast, needs care"]
+  C["Message passing"] --> D["Kernel carries messages: safer, slower"]
+```
+
 | | Shared memory | Message passing |
 |---|---|---|
 | Speed | Fast after setup | Slower; the kernel helps each time |
@@ -89,6 +95,16 @@ After fork there are two processes, each with its own copy of the variables. If 
 ### Race condition, worked
 
 count = 5. One process adds 1, another subtracts 1. Each does: read, change, write.
+
+```mermaid
+flowchart TD
+  A["Count = 5"] --> P["P reads 5"]
+  A --> Q["Q reads 5"]
+  P --> X["P writes 6"]
+  Q --> Y["Q writes 6"]
+  X --> E["Count = 6, but it should be 7"]
+  Y --> E
+```
 
 1. P reads 5. Q reads 5.
 2. P writes 6.
@@ -143,6 +159,14 @@ P and V must be **atomic**. The **dispatcher** hands the CPU to the process that
 ### What a PCB holds, and the four schedulers
 
 **In the PCB:** process ID, state, program counter, CPU registers, scheduling facts, memory facts (page tables), open files, accounting. **Not** in it: the program's code and data themselves.
+
+```mermaid
+flowchart TD
+  J["New jobs"] -->|"long-term scheduler"| R["Ready queue"]
+  R -->|"short-term scheduler"| C["CPU"]
+  R -->|"medium-term: swap out"| D["Disk"]
+  D -->|"swap in"| R
+```
 
 | Scheduler | Does |
 |---|---|

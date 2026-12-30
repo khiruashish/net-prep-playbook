@@ -41,6 +41,13 @@ It stores each answer, so nothing is worked out twice.
 
 ### Divide and conquer, more examples
 
+```mermaid
+flowchart TD
+  N0["Divide into smaller problems"] --> N1
+  N1["Solve each one the same way"] --> N2
+  N2["Combine the answers"]
+```
+
 - **Maximum and minimum together:** 3n/2 − 2 comparisons instead of 2n − 2. For 8 items 10, not 14.
 - **Strassen:** multiplies 2 × 2 blocks with 7 multiplications, not 8.
 - **Karatsuba:** multiplies long numbers in about n^1.58.
@@ -103,6 +110,16 @@ The same answer with six times less work. The number of ways to bracket n matric
 ### Backtracking: N queens
 
 Put N queens so that none attacks another. Place one in each row; if a row has no safe place, go back and move the last queen. For 4 queens there are **2** solutions; for 8 queens there are 92. For 2 and 3 there are none.
+
+```mermaid
+flowchart TD
+  A["Place a queen in the next row"] --> S{"Safe?"}
+  S -->|Yes| N{"Last row?"}
+  S -->|No| T["Try the next column, or go back a row"]
+  T --> A
+  N -->|No| A
+  N -->|Yes| D["Solution"]
+```
 
 ```text
 . Q . .

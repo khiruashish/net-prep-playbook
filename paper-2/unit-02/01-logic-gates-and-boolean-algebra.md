@@ -318,9 +318,201 @@ With NOR gates, swap the pairs: OR needs 2, AND needs 3, NAND needs 4, XNOR need
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q17.
 
+### What is an integrated circuit?
+
+An **integrated circuit (IC)**, or **chip**, is a whole circuit made on one small piece of **silicon**. Transistors, diodes, resistors and their wires are made together, not joined one by one.
+
+```mermaid
+flowchart LR
+  R["Integrated circuits"] --> A["Digital: gates, counters, CPU, memory"]
+  R --> B["Analog: amplifier, voltage regulator"]
+  R --> C["Mixed: timer, ADC and DAC"]
+```
+
+**Features:** very small, sealed in a plastic or ceramic case, joined to the board by metal pins, and made in thousands at a time.
+
+| Advantages | Disadvantages |
+|---|---|
+| Small and light | If one part fails, the whole chip is replaced |
+| Cheap when many are made | The first design costs a lot |
+| Uses little power and is fast, because the wires are short | Can handle only limited power and heat |
+| Reliable: no hand-made joints inside | Large capacitors and coils are hard to put inside |
+
+**Applications:** computers, phones, TVs, cars, medical machines, bank cards.
+
+### 8-pin and 16-pin chips
+
+A common case is the **DIP** (dual in-line package): two rows of pins. A small **notch** or dot shows where pin 1 is. Look from above with the notch at the top. Pin 1 is at the top left. Count **down the left side and up the right side**.
+
+![Pin numbers of an 8-pin chip (555 timer) and a 16-pin chip (74138 decoder), counted from the notch](../../assets/diagrams/dip-8-and-16.svg)
+
+| Point | 8-pin | 16-pin |
+|---|---|---|
+| Pins on each side | 4 | 8 |
+| Pins left for signals, after power and ground | 6 | 14 |
+| Good for | One small job | Several inputs and outputs |
+| Examples | 555 timer, 741 amplifier | 74138 decoder, 74151 multiplexer |
+| Advantage | Small, cheap, easy to wire | More functions in one chip |
+| Disadvantage | Few signals | Takes more space and more wires |
+
+- **More pins do not mean a faster or better chip.** They mean more connections.
+- In many 16-pin logic chips pin 8 is ground and pin 16 is the supply. This is common but not a law, so always read the **datasheet**.
+- Simple gate chips such as the 7400 (four NAND gates) have **14** pins: 4 gates × 3 pins + supply + ground = 14.
+
+### Parts inside a chip: transistor, diode, capacitor, resistor
+
+![Symbols of a resistor, capacitor, diode and NPN transistor](../../assets/diagrams/component-symbols.svg)
+
+#### Transistor
+
+- **Feature:** a small current or voltage controls a larger one.
+- **Advantage:** tiny, fast switch with no moving parts.
+- **Disadvantage:** damaged by heat or too much voltage.
+- **Used in:** gates, memory, amplifiers.
+
+#### Diode
+
+- **Feature:** lets current pass one way only.
+- **Advantage:** simple and cheap.
+- **Disadvantage:** loses about 0.7 V (silicon).
+- **Used in:** AC to DC, protection, LED light.
+
+#### Capacitor
+
+- **Feature:** stores charge for a short time.
+- **Advantage:** charges and gives back energy quickly.
+- **Disadvantage:** leaks, so it cannot hold for long.
+- **Used in:** DRAM cells, smoothing a supply, timing.
+
+#### Resistor
+
+- **Feature:** limits the current.
+- **Advantage:** cheap and steady.
+- **Disadvantage:** wastes energy as heat.
+- **Used in:** protecting LEDs, setting voltages.
+
+**Transistor as a switch.** This is how a chip makes a gate.
+
+![Transistor as a switch, which makes a NOT gate: input 0 gives output 1, and input 1 gives output 0](../../assets/diagrams/transistor-switch.svg)
+
+**BJT and MOSFET.** A **BJT** is controlled by a current and has a base, a collector and an emitter. A **MOSFET** is controlled by a voltage and has a gate, a drain and a source. Today's processors use MOSFETs, in **CMOS** pairs.
+
+**Capacitor in time.** With a resistor R, a capacitor C charges in a known way. That makes timers possible.
+
+![Capacitor charging: the voltage reaches 63 percent after one time constant RC and about 99 percent after five](../../assets/diagrams/capacitor-charging.svg)
+
+**DRAM link.** One bit of DRAM is one transistor and one capacitor. The charge leaks, so the memory must be **refreshed**. SRAM uses flip-flops, usually 6 transistors, and needs no refresh.
+
+### Common chips: amplifier, oscillator, timer, counter and others
+
+![An amplifier makes a small signal larger; an oscillator makes a repeating signal from a steady supply](../../assets/diagrams/amplifier-and-oscillator.svg)
+
+![A timer gives one pulse of a fixed length after a trigger; a counter counts the pulses that arrive](../../assets/diagrams/timer-and-counter.svg)
+
+#### Amplifier (741)
+
+- **Feature:** makes a weak signal larger.
+- **Advantage:** useful with tiny signals.
+- **Disadvantage:** also makes noise larger.
+- **Used in:** microphones, sensors.
+
+#### Oscillator
+
+- **Feature:** makes a repeating wave with no input signal.
+- **Advantage:** a steady clock, very exact with a quartz crystal.
+- **Disadvantage:** the speed can move a little with heat.
+- **Used in:** the clock of a computer, radio, watches.
+
+#### Timer (555)
+
+- **Feature:** gives a delay or regular pulses.
+- **Advantage:** cheap, few parts needed.
+- **Disadvantage:** less exact than a crystal.
+- **Used in:** delay lamps, flashing lights.
+
+#### Counter (7490)
+
+- **Feature:** counts pulses.
+- **Advantage:** simple and reliable.
+- **Disadvantage:** has a largest count, then starts again.
+- **Used in:** clocks, visitor counters.
+
+#### Voltage regulator (7805)
+
+- **Feature:** gives a steady 5 V.
+- **Advantage:** protects other chips.
+- **Disadvantage:** wastes extra voltage as heat.
+- **Used in:** power supplies.
+
+#### ADC and DAC
+
+- **Feature:** change analog to digital, and back.
+- **Advantage:** let a computer hear and speak.
+- **Disadvantage:** small rounding errors.
+- **Used in:** sound cards, sensors.
+
+#### Memory chip
+
+- **Feature:** stores bits.
+- **Advantage:** large storage in a small space.
+- **Disadvantage:** rAM forgets without power.
+- **Used in:** RAM, pen drives.
+
+**Worked example.** A 555 timer gives one pulse of t = 1.1 × R × C. With R = 100 kΩ and C = 10 µF: 1.1 × 100,000 × 0.00001 = **1.1 seconds**.
+
+**Timer or counter?** Both count pulses. A **timer** counts pulses of a known clock, so it measures time. A **counter** counts outside events, which may come at any moment.
+
+### Microprocessor and microcontroller
+
+![A microprocessor needs memory and input-output chips outside; a microcontroller has them all on one chip](../../assets/diagrams/microprocessor-microcontroller.svg)
+
+| Point | Microprocessor | Microcontroller |
+|---|---|---|
+| Is | A CPU on one chip | A small computer on one chip |
+| RAM, ROM, I/O | Outside, on other chips | Inside the same chip |
+| Speed | High | Lower |
+| Cost and power | Higher | Low |
+| Made for | Many different programs | One fixed job |
+| Advantage | Powerful; memory can be added | Cheap, small, works on a battery |
+| Disadvantage | Needs many other chips | Little memory and power; hard to expand |
+| Examples | 8085, 8086, Intel Core | 8051, AVR (Arduino Uno), PIC |
+| Used in | Computers, servers | Washing machine, remote control, toys, smart meters |
+
+An **SoC** (system on a chip) goes further: a phone chip holds a strong CPU, graphics, modem and more.
+
+### How a chip is made
+
+```mermaid
+flowchart TD
+  A["1. Specification: what must it do?"] --> B["2. Architecture: main blocks"]
+  B --> C["3. Logic design: written in VHDL or Verilog"]
+  C --> D["4. Circuit design: gates and transistors"]
+  D --> E["5. Physical design: place and wire them"]
+  E --> F["6. Checks before making"]
+  F --> G["7. Fabrication on a silicon wafer"]
+  G --> H["8. Cut, pack and test"]
+  H --> I["Finished chip"]
+```
+
+The three checks in step 6:
+
+- **DRC** (design rule check): are the shapes wide enough and far enough apart to be made?
+- **LVS** (layout versus schematic): does the drawing match the planned circuit?
+- **ERC** (electrical rule check): are there short circuits or loose wires?
+
+A mistake found on paper is cheap. A mistake found after fabrication costs a lot, so most of the time goes into checking.
+
 ### Integrated circuits and logic families
 
 An **integrated circuit (IC)** is a small chip holding many gates. Chips are grouped by size: SSI (under about 10 gates), MSI, LSI and VLSI (many thousands or more).
+
+```mermaid
+flowchart TD
+  N0["SSI: up to about 10 gates"] --> N1
+  N1["MSI: tens to hundreds"] --> N2
+  N2["LSI: thousands"] --> N3
+  N3["VLSI: very many, as in a processor"]
+```
 
 - **TTL:** older standard. **ECL:** very fast, uses much power. **CMOS:** uses very little power when idle, so it is used in phones and computers.
 - **Fan-out:** how many gate inputs one output can drive.
@@ -434,6 +626,96 @@ Options:
 **(D)** A, B and C only
 
 When both are 1, XOR gives 0 and OR gives 1.
+
+</details>
+
+**Q5.** *Pins.* A 16-pin DIP chip is seen from above with the notch at the top. Where is pin 9?
+
+- (A) Top left
+- (B) Bottom right
+- (C) Top right
+- (D) Bottom left
+
+<details><summary>Show answer</summary>
+
+**(B)** Bottom right
+
+Pins 1 to 8 go down the left side. Pin 9 is opposite pin 8 at the bottom, and the count goes up to 16.
+
+</details>
+
+**Q6.** *Microcontroller.* What does a microcontroller have on its chip that a plain microprocessor does not?
+
+- (A) An ALU
+- (B) A program counter
+- (C) A control unit
+- (D) RAM, ROM and I/O ports
+
+<details><summary>Show answer</summary>
+
+**(D)** RAM, ROM and I/O ports
+
+Both have a CPU. The microcontroller adds memory and ports, so it is a small computer.
+
+</details>
+
+**Q7.** *Diode.* Which part lets current pass in one direction only?
+
+- (A) Diode
+- (B) Resistor
+- (C) Capacitor
+- (D) Crystal
+
+<details><summary>Show answer</summary>
+
+**(A)** Diode
+
+That is why diodes change AC to DC.
+
+</details>
+
+**Q8.** *Match.* Which pair is correct?
+
+- (A) Oscillator: makes a weak signal larger
+- (B) Amplifier: counts pulses
+- (C) Oscillator: makes clock pulses
+- (D) Counter: changes analog to digital
+
+<details><summary>Show answer</summary>
+
+**(C)** Oscillator: makes clock pulses
+
+An amplifier makes signals larger, a counter counts, and an ADC changes analog to digital.
+
+</details>
+
+**Q9.** *DRAM.* Why must DRAM be refreshed?
+
+- (A) Its transistors are too slow
+- (B) The charge in its capacitors leaks away
+- (C) It is made of flip-flops
+- (D) It has only 8 pins
+
+<details><summary>Show answer</summary>
+
+**(B)** The charge in its capacitors leaks away
+
+Each bit is a charge on a tiny capacitor. SRAM uses flip-flops and needs no refresh.
+
+</details>
+
+**Q10.** *Making a chip.* Put these in order: fabrication, logic design, specification, packaging and testing.
+
+- (A) Logic design, specification, fabrication, packaging and testing
+- (B) Specification, fabrication, logic design, packaging and testing
+- (C) Specification, packaging and testing, logic design, fabrication
+- (D) Specification, logic design, fabrication, packaging and testing
+
+<details><summary>Show answer</summary>
+
+**(D)** Specification, logic design, fabrication, packaging and testing
+
+First decide what it must do, then design it, make it, and pack and test it.
 
 </details>
 

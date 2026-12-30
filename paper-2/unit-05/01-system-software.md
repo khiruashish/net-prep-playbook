@@ -61,6 +61,12 @@ flowchart LR
 
 ### Compiler and interpreter compared
 
+```mermaid
+flowchart TD
+  S["Source program"] --> C["Compiler: translate all, then run"]
+  S --> I["Interpreter: translate and run line by line"]
+```
+
 | | Compiler | Interpreter |
 |---|---|---|
 | Translates | Whole program | One statement at a time |
@@ -95,6 +101,14 @@ INCR  TOTAL      / becomes three lines with TOTAL
 &X is a **parameter**. **Conditional macros** (AIF, AGO) keep or skip lines. **Nested macros** use one macro inside another. Expansion happens before assembly, so it adds no delay when running.
 
 ### Loaders and debuggers
+
+```mermaid
+flowchart TD
+  N0["Allocation: find space"] --> N1
+  N1["Linking: join the parts"] --> N2
+  N2["Relocation: fix the addresses"] --> N3
+  N3["Loading: copy to memory"]
+```
 
 | Loader | Point |
 |---|---|

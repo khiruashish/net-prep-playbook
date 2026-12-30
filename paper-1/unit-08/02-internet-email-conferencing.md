@@ -64,6 +64,14 @@ sequenceDiagram
 
 ### E-mail
 
+```mermaid
+flowchart TD
+  N0["You write in the mail app"] --> N1
+  N1["Your mail server: SMTP"] --> N2
+  N2["Receiver's mail server"] --> N3
+  N3["Receiver reads: IMAP or POP3"]
+```
+
 `student@example.ac.in` = **user name** @ **domain**.
 
 | Protocol | Job |
@@ -100,6 +108,14 @@ sequenceDiagram
 **Tips:** mute when you do not speak, light from the front, look at the camera, keep a second plan ready.
 
 ### Safety
+
+```mermaid
+flowchart LR
+  R["Dangers online"] --> N0["Virus and worm"]
+  R --> N1["Phishing: false messages"]
+  R --> N2["Ransomware: locks your files"]
+  R --> N3["Spyware: watches you"]
+```
 
 | Threat | Is | Protection |
 |---|---|---|

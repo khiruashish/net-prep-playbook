@@ -12,6 +12,15 @@
 
 A **proposition** is a sentence that is either true or false. "Delhi is in India" is one. "Close the door" is not. Logic joins propositions with small words and tells us when the whole is true.
 
+```mermaid
+flowchart LR
+  R["Connectives"] --> N0["NOT ¬: flips"]
+  R --> N1["AND ∧: both true"]
+  R --> N2["OR ∨: at least one"]
+  R --> N3["IMPLIES →: false only for T → F"]
+  R --> N4["IFF ↔: both same"]
+```
+
 - **NOT p (¬p):** the opposite of p.
 - **p AND q (p ∧ q):** true only when both are true.
 - **p OR q (p ∨ q):** true when at least one is true.
@@ -93,6 +102,12 @@ Exams often ask you to change a formula into a standard shape.
 
 A predicate becomes a proposition when you fill the blank or add a quantifier. A **nested** quantifier has one inside another, and the order matters.
 
+```mermaid
+flowchart TD
+  A["∀x P(x)"] -->|"negate"| B["∃x ¬P(x)"]
+  C["∃x P(x)"] -->|"negate"| D["∀x ¬P(x)"]
+```
+
 Let L(x, y) mean "x likes y".
 
 - ∀x ∃y L(x, y): everyone likes somebody. The somebody may be different for each person.
@@ -109,6 +124,14 @@ The second always implies the first, but not the other way round.
 ### Rules of inference
 
 These are safe steps from known facts to a new one.
+
+```mermaid
+flowchart TD
+  A["p → q is true"] --> C{"What else do we know?"}
+  C -->|"p"| M["q: modus ponens"]
+  C -->|"not q"| T["not p: modus tollens"]
+  C -->|"q → r"| H["p → r: chain rule"]
+```
 
 | Rule | From | Get |
 |---|---|---|

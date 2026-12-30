@@ -12,6 +12,14 @@
 
 A **register** is a tiny, very fast box inside the processor that holds one number. A **microoperation** is one small step done on registers in one clock tick.
 
+```mermaid
+flowchart LR
+  R["Micro-operations"] --> N0["Register transfer: copy"]
+  R --> N1["Arithmetic: add, subtract"]
+  R --> N2["Logic: AND, OR, XOR"]
+  R --> N3["Shift: move bits"]
+```
+
 We write R2 ← R1, which means "copy R1 into R2". R1 keeps its value. A condition is written before a colon: P: R2 ← R1 means "do this only when P is 1".
 
 - **Bus:** a shared set of wires, like a common road. Only one register may send at a time. A bus can be built from multiplexers or from **three-state buffers**.

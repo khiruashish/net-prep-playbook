@@ -56,6 +56,13 @@ flowchart LR
 
 ### Theories of learning
 
+```mermaid
+flowchart LR
+  R["Theories of learning"] --> N0["Behaviourism: practice and reward"]
+  R --> N1["Cognitivism: how the mind works"]
+  R --> N2["Constructivism: build your own meaning"]
+```
+
 | Theory | Learning is | Teacher | Names |
 |---|---|---|---|
 | Behaviourism | A change in behaviour by reward | Gives stimulus and feedback | Pavlov, Skinner, Thorndike |
@@ -70,6 +77,14 @@ flowchart LR
 ### Individual differences
 
 Learners differ in ability, prior knowledge, interest, speed, language, culture, gender and disability.
+
+```mermaid
+flowchart LR
+  R["How learners differ"] --> N0["Ability"]
+  R --> N1["Interest and motivation"]
+  R --> N2["Learning style and pace"]
+  R --> N3["Home and language"]
+```
 
 | Need | Response |
 |---|---|

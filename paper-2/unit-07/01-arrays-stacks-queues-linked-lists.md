@@ -104,6 +104,13 @@ In a simple array queue, freed places at the front are wasted. A **circular queu
 
 ### Linked lists: insert and delete
 
+```mermaid
+flowchart LR
+  A["A"] -.->|"old link"| C["C"]
+  A -->|"2. A points to B"| B["B: new"]
+  B -->|"1. B points to C"| C
+```
+
 ```text
 Insert X after node P:      Delete the node after P:
 X.next = P.next             P.next = P.next.next

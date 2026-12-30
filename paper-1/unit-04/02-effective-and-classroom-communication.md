@@ -20,6 +20,15 @@
 
 ### Non-verbal communication
 
+```mermaid
+flowchart LR
+  R["Non-verbal signs"] --> N0["Kinesics: movement"]
+  R --> N1["Proxemics: distance"]
+  R --> N2["Haptics: touch"]
+  R --> N3["Chronemics: time"]
+  R --> N4["Paralanguage: voice"]
+```
+
 | Name | Is about | Example |
 |---|---|---|
 | **Kinesics** | Body movement | Gesture, posture, face |
@@ -72,6 +81,14 @@
 ### Classroom communication
 
 **Start here.** A class is communication with a purpose. The teacher sends, but also reads thirty faces.
+
+```mermaid
+flowchart TD
+  N0["Teacher speaks or shows"] --> N1
+  N1["Students listen and think"] --> N2
+  N2["Students ask or answer"] --> N3
+  N3["Teacher adjusts"] --> N0
+```
 
 | Feature | Practice |
 |---|---|

@@ -43,6 +43,15 @@ Spiral.
 
 Every model uses the same five **framework activities**: **communication** (talk to the customer), **planning**, **modelling** (analysis and design), **construction** (code and test), **deployment** (deliver and get feedback). They differ only in the order and repetition.
 
+```mermaid
+flowchart TD
+  N0["Communication"] --> N1
+  N1["Planning"] --> N2
+  N2["Modelling"] --> N3
+  N3["Construction"] --> N4
+  N4["Deployment"]
+```
+
 **Umbrella activities** run all the time: tracking, risk, quality, reviews, measurement, configuration management.
 
 A **task set** is the real list of small jobs for one project. A **process pattern** is a proven solution to a common process problem.
@@ -76,6 +85,15 @@ A **task set** is the real list of small jobs for one project. A **process patte
 ### Agile values and principles
 
 The manifesto prefers individuals and interactions over processes and tools; working software over heavy documents; customer cooperation over contract bargaining; and responding to change over following a plan. The things on the right still have value, but less.
+
+```mermaid
+flowchart TD
+  N0["Product backlog"] --> N1
+  N1["Sprint planning"] --> N2
+  N2["Sprint: 1 to 4 weeks"] --> N3
+  N3["Review"] --> N4
+  N4["Retrospective"] --> N0
+```
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q59; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q53.
 
@@ -143,6 +161,13 @@ Older papers have a few questions on business systems.
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q46, Q50; [November 2017](../../previous-papers/november-2017-paper-2.md) Q47.
 
 ### Test-driven development, CI and FDD steps
+
+```mermaid
+flowchart TD
+  N0["Red: write a failing test"] --> N1
+  N1["Green: write just enough code"] --> N2
+  N2["Refactor: clean it"] --> N0
+```
 
 - **Test-driven development (TDD):** write a failing test → write code to pass it → clean up. Repeat.
 - **Continuous integration (CI):** everyone joins their work to the main branch often, and tests run by themselves.

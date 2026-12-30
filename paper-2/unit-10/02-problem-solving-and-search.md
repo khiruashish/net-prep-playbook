@@ -61,6 +61,14 @@ Uniform cost.
 
 ### Blind search compared
 
+```mermaid
+flowchart LR
+  R["Blind search"] --> N0["BFS: level by level"]
+  R --> N1["DFS: deep first"]
+  R --> N2["Iterative deepening: DFS with a growing limit"]
+  R --> N3["Uniform cost: cheapest first"]
+```
+
 | | BFS | DFS | Depth-limited | Iterative deepening | Uniform cost |
 |---|---|---|---|---|---|
 | Always finds an answer | Yes | No | No | Yes | Yes |
@@ -96,6 +104,14 @@ Best path **S-A-B-G**, cost 8.
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q94; [November 2020](../../previous-papers/2020.md?id=november-2020) Q73; [November 2021](../../previous-papers/2021.md?id=november-2021) Q54; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q37; [December 2023](../../previous-papers/2023.md?id=december-2023) Q73.
 
 ### Local search and its traps
+
+```mermaid
+flowchart TD
+  N0["Start anywhere"] --> N1
+  N1["Look at the neighbours"] --> N2
+  N2["Move to a better one"] --> N3
+  N3["No better one? Stop: it may be a local maximum"]
+```
 
 | Trap | Meaning | Cure |
 |---|---|---|

@@ -45,6 +45,13 @@ Good teaching is purposeful, planned, interactive, learner-centred, flexible, an
 
 ### Phases and operations
 
+```mermaid
+flowchart TD
+  N0["Before class: plan"] --> N1
+  N1["During class: teach and respond"] --> N2
+  N2["After class: test and improve"] --> N0
+```
+
 | Phase (Jackson) | Work |
 |---|---|
 | **Pre-active** | Set aims, choose content, plan |
@@ -98,6 +105,13 @@ The new version uses verbs and exchanges the top two. It also adds four kinds of
 ### Levels of teaching
 
 **Start here.** You can *repeat* a formula, *see why* it works, or *use it to attack a new problem*. These are the three levels.
+
+```mermaid
+flowchart TD
+  N0["Memory level: remember facts (Herbart)"] --> N1
+  N1["Understanding level: see the meaning (Morrison)"] --> N2
+  N2["Reflective level: solve problems (Hunt)"]
+```
 
 | | Memory | Understanding | Reflective |
 |---|---|---|---|

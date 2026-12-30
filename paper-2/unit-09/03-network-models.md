@@ -69,6 +69,14 @@ A **protocol** is the agreement between the same layers of two computers. An **i
 
 ### OSI and TCP/IP compared
 
+```mermaid
+flowchart TD
+  A["Application, presentation, session"] --> B["Application"]
+  C["Transport"] --> D["Transport"]
+  E["Network"] --> F["Internet"]
+  G["Data link, physical"] --> H["Network access"]
+```
+
 | | OSI | TCP/IP |
 |---|---|---|
 | Layers | 7 | 4 (some books draw 5) |
@@ -90,6 +98,14 @@ On the way, the **MAC address changes at every hop**, but the source and destina
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q86; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q14.
 
 ### Switching techniques, worked
+
+```mermaid
+flowchart LR
+  R["Switching"] --> N0["Circuit: a fixed path is kept"]
+  R --> N1["Packet, datagram: each packet finds its way"]
+  R --> N2["Packet, virtual circuit: same path, shared"]
+  R --> N3["Message: store all, then forward"]
+```
 
 | | Circuit | Datagram packet | Virtual circuit |
 |---|---|---|---|

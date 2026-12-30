@@ -61,9 +61,24 @@ A judge types questions to a person and a machine in other rooms. If the judge c
 
 An agent is a function from what it has sensed to an action. **Rational** depends on four things: the measure of success, what it already knows, what it can do, and what it has sensed so far.
 
+```mermaid
+flowchart LR
+  E["Environment"] -->|"sensors"| A["Agent decides"]
+  A -->|"actuators"| E
+```
+
 Why prefer it to "acting like people"? It is more general than logic alone (sometimes there is no time to think) and can be measured.
 
 ### Agent types with one example: a robot cleaner
+
+```mermaid
+flowchart TD
+  N0["Simple reflex: rule for what it sees"] --> N1
+  N1["Model-based: remembers"] --> N2
+  N2["Goal-based: plans"] --> N3
+  N3["Utility-based: chooses the best"] --> N4
+  N4["Learning: improves"]
+```
 
 | Agent | It would… |
 |---|---|
