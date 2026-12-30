@@ -51,4 +51,6 @@ A workbook for UGC NET **Paper 1** and **Paper 2, Computer Science and Applicati
 
 ## Editing the site
 
+The **Design** button offers six looks; each reader's browser remembers the choice. To change the look that new visitors see, edit the word in `window.DESIGN = 'sheet'` in `index.html` (`sheet`, `docs`, `material`, `book`, `cards` or `night`). To share a link in one look, add `?design=book` before the `#`. The styles are in `assets/designs.css`.
+
 The pages are plain Markdown. After you add, rename or change a page, run `python3 tools/build_site.py`. It rebuilds the menu, the search and the pages in `questions/`. The **Basics** part of a page is made by `python3 tools/basics/build.py` from the text files in `tools/basics/`, so change those files and not the page. The **Examples** part of a page is made by `python3 tools/examples/build.py` (needs Python with networkx, GCC and Node.js), so change the sets there and not in the page. The rules for new pages are in the [master prompt](MASTER-PROMPT.md).

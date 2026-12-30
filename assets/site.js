@@ -42,7 +42,7 @@
   function link(path, cur, inner) { return '<a href="#' + path + '"' + (path === cur ? ' class="on" aria-current="page"' : '') + '>' + inner + '</a>'; }
   function drawMenu(path) {
     var s = sectionOf[path];
-    var h = '<nav class="main" aria-label="Sections">' + mainLinks(s) + '</nav>';
+    var h = '<nav class="main" aria-label="Sections">' + mainLinks(s) + '</nav><button type="button" class="look">Design</button>';
     $('tabs').innerHTML = mainLinks(s);
     if (s < 2) {
       var here = at[path] && at[path].unit;
@@ -147,12 +147,21 @@
 
   /* ---- Diagrams: the library is large, so it loads only when a part has one ---- */
   var ready;
-  function diagrams(box) {
+  function paintDiagrams() {
+    var s = getComputedStyle(document.documentElement), v = function (n, d) { return s.getPropertyValue('--' + n).trim() || d; }, rose = v('rose'), ink = v('ink'), paper = v('paper'), night = window.DESIGN === 'night';
+    var t = { pie1: '#e8a3c0', pie2: '#a9b4e0', pie3: '#f3d9a4', pie4: '#a8d5c2', pieOpacity: '1', pieSectionTextColor: '#1c2552', xyChart: { backgroundColor: 'transparent', plotColorPalette: rose }, primaryColor: v('tint'), primaryBorderColor: rose, primaryTextColor: ink, lineColor: ink, secondaryColor: v('mist', '#eef0fa'), tertiaryColor: paper, edgeLabelBackground: paper, fontSize: '16px' };
+    if (night) {
+      t.darkMode = true; t.background = paper; t.noteBkgColor = '#4a4322'; t.noteTextColor = ink; t.noteBorderColor = '#8c7f40';
+      ['x', 'y'].forEach(function (a) { ['Label', 'Title', 'Tick', 'Line'].forEach(function (k) { t.xyChart[a + 'Axis' + k + 'Color'] = ink; }); });
+    }
+    mermaid.initialize({ startOnLoad: false, theme: 'base', flowchart: { rankSpacing: 30, nodeSpacing: 26, padding: 11 }, fontFamily: '"Playbook Sans", "Playbook Symbols", system-ui, sans-serif', themeVariables: t });
+  }
+  function diagrams(box, stay) {
     var nodes = box.querySelectorAll('.mermaid:not([data-processed])'); if (!nodes.length) return;
     ready = ready || new Promise(function (ok, no) {
       var s = document.createElement('script'); s.src = 'assets/mermaid.min.js'; s.onerror = no;
       s.onload = function () {
-        mermaid.initialize({ startOnLoad: false, theme: 'base', flowchart: { rankSpacing: 30, nodeSpacing: 26, padding: 11 }, fontFamily: '"Playbook Sans", "Playbook Symbols", system-ui, sans-serif', themeVariables: { pie1: '#e8a3c0', pie2: '#a9b4e0', pie3: '#f3d9a4', pie4: '#a8d5c2', pieOpacity: '1', xyChart: { backgroundColor: 'transparent', plotColorPalette: '#b0256b' }, primaryColor: '#fdf3f7', primaryBorderColor: '#b02a69', primaryTextColor: '#1c2552', lineColor: '#1c2552', secondaryColor: '#eef0fa', tertiaryColor: '#ffffff', edgeLabelBackground: '#ffffff', fontSize: '16px' } });
+        paintDiagrams();
         ok();
       };
       document.head.appendChild(s);
@@ -177,9 +186,31 @@
     }).then(function () {
       // Keep the words in a wide diagram readable on a phone: let it scroll sideways instead of shrinking.
       [].forEach.call(nodes, function (n) { var v = n.querySelector('svg'), w = natural(n); if (w && w * .78 > n.clientWidth * 1.13) v.style.minWidth = Math.round(w * .78) + 'px'; });
-      if (still) land();
+      [].forEach.call(nodes, function (n) { n.style.minHeight = ''; });
+      if (still && !stay) land();
     });
   }
+
+  /* ---- Designs: the looks a reader can choose (assets/designs.css) ---- */
+  var DESIGNS = [['sheet', 'Answer sheet', 'The first design: pink print and blue pen'], ['docs', 'Clean docs', 'White and blue, clear lines, rounded boxes'], ['material', 'Colour bar', 'A strong blue bar on top, light headings'], ['book', 'Reading book', 'Cream paper and book letters for long reading'], ['cards', 'Cards', 'Soft grey and green, each part in its own box'], ['night', 'Night', 'Dark background for study in the evening']];
+  var pick = $('designs');
+  function setDesign(d) {
+    var y = window.pageYOffset; window.DESIGN = d; save('design', d);
+    if (d === 'sheet') delete document.documentElement.dataset.design; else document.documentElement.dataset.design = d;
+    [].forEach.call(pick.querySelectorAll('.pick'), function (b) { b.setAttribute('aria-pressed', b.dataset.pick === d); });
+    if (window.mermaid) {
+      paintDiagrams();
+      document.querySelectorAll('.mermaid[data-processed]').forEach(function (n) { if (!n.dataset.src) return; n.style.minHeight = n.offsetHeight + 'px'; n.removeAttribute('data-processed'); n.textContent = n.dataset.src; });
+      var p = [].filter.call(document.querySelectorAll('.part'), function (x) { return !x.hidden; })[0] || document.querySelector('.markdown-section');
+      if (p) diagrams(p, true);
+    }
+    go(0, y);
+  }
+  pick.innerHTML = '<header><h2 id="designs-h">Choose a design</h2><button type="button" class="shut">Close</button></header><p>The page changes at once. This browser remembers your choice.</p>' + DESIGNS.map(function (d) {
+    return '<button type="button" class="pick" data-pick="' + d[0] + '" aria-pressed="' + (d[0] === window.DESIGN) + '"><span class="mini" data-design="' + d[0] + '" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>' + d[1] + '</b><small>' + d[2] + '</small></span></button>';
+  }).join('');
+  pick.onclick = function (e) { var b = e.target.closest('.pick'); if (b) setDesign(b.dataset.pick); else if (e.target === pick || e.target.closest('.shut')) pick.close(); };
+  document.addEventListener('click', function (e) { if (e.target.closest('.look')) { drawer(false); pick.showModal(); pick.querySelector('[aria-pressed=true]').focus(); } });
 
   /* ---- Questions: options become bubbles ---- */
   var LET = /^\s*\(([A-H])\)\s*/;
