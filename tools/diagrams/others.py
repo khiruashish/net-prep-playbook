@@ -487,3 +487,31 @@ for x in(80,136):d.line((x,84),(x,162),w=4,c='#8a91ad');d.path(f'M{x-13} 140L{x}
 d.box(292,82,62,22,'part',fill='#e3e6f0',size=13)
 for x in(286,360):d.path(f'M{x-13} 110L{x} 90L{x+13} 110Z',fill='#c9ccd8')
 d.text(108,186,'legs go through holes',size=13,c=ROSE);d.text(108,204,'solder is below',size=13,c=ROSE);d.text(323,186,'no holes',size=13,c=ROSE);d.text(323,204,'solder is on the same side',size=13,c=ROSE);d.text(215,234,'Side view of the circuit board',size=14)
+# ---- multiplexer
+def trap(d,x,y,w,h,t,ins,fill=TINT,size=14,k=.16):
+    d.path(f'M{x} {y}L{x+w} {y+h*k}V{y+h*(1-k)}L{x} {y+h}Z',fill=fill);d.text(x+w/2+4,y+h/2+5,t,b=1,size=size)
+    return [(x,y+h*(i+.5)/ins) for i in range(ins)],(x+w,y+h/2)
+d=D('mux-as-switch',430,235,'A 4-to-1 multiplexer as a switch: with S1 S0 = 10 the switch joins input I2 to the output Y')
+for i in range(4):
+    y=36+42*i;d.text(40,y+5,f'I{"₀₁₂₃"[i]}','end',b=1,c=ROSE if i==2 else INK);d.line((48,y),(140,y),c=ROSE if i==2 else INK,w=3 if i==2 else 2);d.circ(146,y,6,fill=PK if i==2 else '#fff',c=ROSE if i==2 else INK)
+d.line((151,118),(278,100),c=ROSE,w=4);d.circ(284,99,6,fill=PK,c=ROSE);d.line((290,99),(372,99),c=ROSE,w=3);d.text(380,104,'Y = I₂','start',b=1,c=ROSE)
+d.raw(f'<rect x="118" y="12" width="196" height="172" rx="12" fill="none" stroke="{INK}" stroke-width="1.5" stroke-dasharray="6 5"/>');d.line((216,212),(216,186),arrow=1);d.text(216,230,'S₁ S₀ = 1 0, which is 2 in binary',b=1,size=14)
+d=D('mux-2-to-1',400,190,'2-to-1 multiplexer: a NOT gate, two AND gates and an OR gate, giving Y = S′I0 + S I1')
+A,a=d.gate('AND',190,20);B,b=d.gate('AND',190,100);O,o=d.gate('OR',285,60);N,n=d.gate('NOT',110,A[1][1])
+d.inp('I0',40,A[0][1],'I₀');d.wire((40,A[0][1]),A[0]);d.inp('I1',40,B[0][1],'I₁');d.wire((40,B[0][1]),B[0])
+d.inp('S',40,165);d.wire((40,165),(80,165),(80,A[1][1]),N[0]);d.wire(n,A[1]);sy=B[1][1];d.dot(80,sy);d.wire((80,sy),B[1])
+d.wire(a,(262,a[1]),(262,O[0][1]),O[0]);d.wire(b,(262,b[1]),(262,O[1][1]),O[1]);d.wire(o,(355,o[1]));d.out('Y',355,o[1])
+for i0 in(0,1):
+    for i1 in(0,1):
+        for s in(0,1):assert d.sim(dict(I0=i0,I1=i1,S=s))=={'Y':(i0,i1)[s]}
+d=D('mux-8-from-4',430,330,'8-to-1 multiplexer built from two 4-to-1 multiplexers and one 2-to-1 multiplexer')
+P,u=trap(d,90,14,80,124,'4-to-1',4);Q_,v=trap(d,90,166,80,124,'4-to-1',4);R_,w=trap(d,290,107,64,90,'2-to-1',2,fill=BLUE,size=13)
+for i,(x,y) in enumerate(P+Q_):d.line((50,y),(x,y));d.text(42,y+5,f'I{"₀₁₂₃₄₅₆₇"[i]}','end',b=1,size=14)
+d.line(u,(230,u[1]),(230,R_[0][1]),R_[0]);d.line(v,(230,v[1]),(230,R_[1][1]),R_[1]);d.line(w,(392,w[1]));d.text(400,w[1]+5,'Y','start',b=1)
+d.line((60,316),(130,316),(130,282),arrow=1);d.line((130,316),(192,316),(192,150),(130,150),(130,130),arrow=1);d.dot(130,316);d.text(52,321,'S₁ S₀','end',b=1,size=14)
+d.line((322,240),(322,192),arrow=1);d.text(322,258,'S₂',b=1);d.text(322,278,'chooses the half',size=13,c=ROSE)
+d=D('mux-demux-link',430,220,'A multiplexer sends four signals in turn over one line, and a demultiplexer separates them again')
+P,u=trap(d,70,20,80,130,'MUX',4);d.path('M280 41V129L360 150V20Z',fill=BLUE);d.text(318,90,'DEMUX',b=1,size=13)
+for i in range(4):y=P[i][1];d.line((40,y),(70,y));d.line((360,y),(392,y),arrow=1);d.text(32,y+5,'ABCD'[i],'end',b=1);d.text(398,y+5,'ABCD'[i],'start',b=1)
+d.line((150,85),(280,85),w=4,c=ROSE);d.text(215,74,'one shared line',size=13,c=ROSE,b=1);d.text(215,106,'A B C D A B …',size=13)
+d.line((110,180),(110,146),arrow=1);d.line((320,180),(320,144),arrow=1);d.line((110,180),(320,180));d.text(215,200,'same selection lines, in step',size=13)

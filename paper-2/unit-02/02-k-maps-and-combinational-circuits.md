@@ -218,6 +218,117 @@ A **2-to-4 decoder** has 2 inputs and 4 outputs. For input 10 only output number
 
 **Other blocks:** a **priority encoder** reports the most important active input. A **code converter** changes binary to Gray or BCD to seven-segment (the digits on a calculator). A **parity generator** uses XOR gates.
 
+### Multiplexer: what it is and how it works
+
+A **multiplexer (MUX)** has many data inputs and **one** output. The **selection lines** decide which input goes to the output. Another name is **data selector**.
+
+A TV remote is a good picture: many channels come in, you press a number, and one channel is on the screen.
+
+![A 4-to-1 multiplexer as a switch: with S1 S0 = 10 the switch joins input I2 to the output Y](../../assets/diagrams/mux-as-switch.svg)
+
+**Three kinds of lines**
+
+| Line | How many | Job |
+|---|---|---|
+| Data inputs I₀, I₁, … | 2ⁿ | The signals to choose from |
+| Selection lines S₀, S₁, … | n | The number of the chosen input, in binary |
+| Output Y | 1 | A copy of the chosen input |
+
+Many chips also have an **enable** (strobe) input. If it is off, the output does not follow any input.
+
+**Rule:** a MUX with 2ⁿ inputs needs **n** selection lines. So 16 inputs need 4 lines, because 2⁴ = 16.
+
+### Multiplexer sizes: inputs, selection lines and output
+
+| MUX | Data inputs | Selection lines | Example chip |
+|---|---|---|---|
+| 2‑to‑1 | 2 | 1 | 74157 |
+| 4‑to‑1 | 4 | 2 | 74153 |
+| 8‑to‑1 | 8 | 3 | 74151 |
+| 16‑to‑1 | 16 | 4 | 74150 |
+| 32‑to‑1 | 32 | 5 | Built from smaller ones |
+
+Every size has **one** output. Inside, there is one AND gate for each data input, and one OR gate. The 74157 holds four multiplexers in one chip, and the 74153 holds two.
+
+**2-to-1 multiplexer.** Y = S′·I₀ + S·I₁
+
+![2-to-1 multiplexer: a NOT gate, two AND gates and an OR gate, giving Y = S′I0 + S I1](../../assets/diagrams/mux-2-to-1.svg)
+
+| S | Y |
+|---|---|
+| 0 | I₀ |
+| 1 | I₁ |
+
+**4-to-1 multiplexer.** Y = S₁′S₀′·I₀ + S₁′S₀·I₁ + S₁S₀′·I₂ + S₁S₀·I₃
+
+| S₁ | S₀ | Y |
+|---|---|---|
+| 0 | 0 | I₀ |
+| 0 | 1 | I₁ |
+| 1 | 0 | I₂ |
+| 1 | 1 | I₃ |
+
+Its gates are drawn in [the comparison below](02-k-maps-and-combinational-circuits.md?id=demultiplexer-decoder-and-multiplexer-in-one-line-each). Each AND gate is opened by one pattern of the selection lines, and the OR gate joins them.
+
+**Worked example.** I₀ I₁ I₂ I₃ = 1 0 0 1 and S₁ S₀ = 1 1. The number is 3, so Y = I₃ = **1**. With S₁ S₀ = 0 1, Y = I₁ = **0**.
+
+### Building a large multiplexer from small ones
+
+Small ones choose first, and another one chooses among the winners, like a knockout tournament.
+
+![8-to-1 multiplexer built from two 4-to-1 multiplexers and one 2-to-1 multiplexer](../../assets/diagrams/mux-8-from-4.svg)
+
+**Worked example.** I₆ is wanted. 6 = 110, so S₂ = 1 picks the lower half, and S₁ S₀ = 10 picks its third input, which is I₆.
+
+| Build | From | How many |
+|---|---|---|
+| 4-to-1 | 2-to-1 | 2 + 1 = 3 |
+| 8-to-1 | 2-to-1 | 4 + 2 + 1 = 7 |
+| 16-to-1 | 2-to-1 | 8 + 4 + 2 + 1 = 15 |
+| 16-to-1 | 4-to-1 | 4 + 1 = 5 |
+| 64-to-1 | 8-to-1 | 8 + 1 = 9 |
+
+**Rule.** A 2ⁿ-to-1 MUX needs **2ⁿ − 1** of the 2-to-1 size.
+
+**A 2-to-1 MUX is universal,** if 0 and 1 are also available:
+
+- NOT: I₀ = 1, I₁ = 0, S = A
+- AND: I₀ = 0, I₁ = B, S = A
+- OR: I₀ = B, I₁ = 1, S = A
+
+### Multiplexer: advantages, disadvantages and uses
+
+| Advantages | Disadvantages |
+|---|---|
+| Many signals share one line, so there are fewer wires | Only one input can pass at a time |
+| Lower cost and less space | Adds a small delay |
+| Can make any logic function, so fewer kinds of chips are needed | Needs extra selection lines and control |
+| Easy to join into larger ones | If it fails, all its signals are lost |
+
+**Uses in a computer**
+
+- **Common bus:** chooses which register sends its data. For k registers of n bits you need **n** multiplexers of size k-to-1.
+- **ALU input:** chooses between a register and a number in the instruction.
+- **DRAM address pins:** row and column addresses use the same pins in turn.
+- **Parallel to serial:** a counter on the selection lines sends I₀, I₁, I₂, … one after another.
+
+**Uses in daily life:** security cameras on one screen, telephone lines, and sensors that share one ADC.
+
+**With a demultiplexer** at the other end, one line can carry many signals in turn. This is **time-division multiplexing**.
+
+![A multiplexer sends four signals in turn over one line, and a demultiplexer separates them again](../../assets/diagrams/mux-demux-link.svg)
+
+| Point | Multiplexer | Demultiplexer |
+|---|---|---|
+| Direction | Many to one | One to many |
+| Also called | Data selector | Data distributor |
+| Data inputs | 2ⁿ | 1 |
+| Outputs | 1 | 2ⁿ |
+| Selection lines | n | n |
+| Place | At the sender | At the receiver |
+
+**Exam trap.** An **encoder** also has 2ⁿ inputs, but it has n outputs and no selection lines. It gives the **number** of the active input. A multiplexer gives the **data** on the chosen input.
+
 ### Reading a map with don't cares, worked
 
 **Worked example.** F(A, B, C, D) = Σ(0, 1, 4, 5, 10, 11) with don't cares (14, 15).
@@ -579,6 +690,81 @@ You borrow only when A = 0 and B = 1.
 **(A)** C′
 
 Rows 2 and 3 have A B = 0 1. F is 1 at row 2 (C = 0) and 0 at row 3, so the input is C′.
+
+</details>
+
+**Q13.** *Selection lines.* How many selection lines does a 32-to-1 multiplexer need?
+
+- (A) 4
+- (B) 16
+- (C) 5
+- (D) 32
+
+<details><summary>Show answer</summary>
+
+**(C)** 5
+
+2⁵ = 32.
+
+</details>
+
+**Q14.** *Reading a multiplexer.* In a 4-to-1 multiplexer I₀ I₁ I₂ I₃ = 0 1 1 0 and S₁ S₀ = 1 0. What is Y?
+
+- (A) 1
+- (B) 0
+- (C) It keeps the old value
+- (D) It depends on the clock
+
+<details><summary>Show answer</summary>
+
+**(A)** 1
+
+10 is 2 in binary, so Y = I₂ = 1. A multiplexer has no memory and no clock.
+
+</details>
+
+**Q15.** *Building.* How many 2-to-1 multiplexers are needed to build a 16-to-1 multiplexer?
+
+- (A) 8
+- (B) 14
+- (C) 16
+- (D) 15
+
+<details><summary>Show answer</summary>
+
+**(D)** 15
+
+8 + 4 + 2 + 1 = 15, which is 2⁴ − 1.
+
+</details>
+
+**Q16.** *MUX as a gate.* In a 2-to-1 multiplexer I₀ = 0, I₁ = B and S = A. What is Y?
+
+- (A) A + B
+- (B) A·B
+- (C) A′
+- (D) A ⊕ B
+
+<details><summary>Show answer</summary>
+
+**(B)** A·B
+
+If A = 0, Y = 0. If A = 1, Y = B. That is AND.
+
+</details>
+
+**Q17.** *Common bus.* A common bus joins 8 registers of 16 bits with multiplexers. What is needed?
+
+- (A) 8 multiplexers of size 16-to-1
+- (B) 16 multiplexers of size 16-to-1
+- (C) 16 multiplexers of size 8-to-1
+- (D) 8 multiplexers of size 8-to-1
+
+<details><summary>Show answer</summary>
+
+**(C)** 16 multiplexers of size 8-to-1
+
+One multiplexer for each bit line (16), and each one chooses among 8 registers.
 
 </details>
 
