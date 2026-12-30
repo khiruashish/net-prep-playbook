@@ -58,6 +58,67 @@ A **don't care (X)** is an input that never happens; treat it as 1 only when tha
 
 **Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q87; [December 2024](../../previous-papers/2024.md?id=december-2024) Q20.
 
+### What is a combinational circuit?
+
+A **combinational circuit** is a circuit of logic gates whose output depends **only on the inputs right now**. It has no memory, no clock and no path from the output back to the input.
+
+A calculator key is a good picture. Press 7 and it shows 7. It does not matter what you pressed yesterday.
+
+```mermaid
+flowchart TD
+  I["n inputs"] --> G["Logic gates only"] --> O["m outputs"]
+```
+
+With n inputs there are 2ⁿ input rows, and each row always gives the same output. So one **truth table** describes the circuit fully.
+
+**How to design one**
+
+1. Count the inputs and the outputs.
+2. Write the truth table.
+3. Simplify each output with a K-map or algebra.
+4. Draw the gates.
+
+**Worked example.** Three judges vote. The lamp must light when at least two say yes. The rows with output 1 are 011, 101, 110 and 111. The K-map gives **AB + BC + CA**: three AND gates and one OR gate. This is the **majority circuit**, and it is also the carry of a full adder.
+
+**Good points:** fast, simple to design and test, and no clock is needed.
+
+**Weak points:** it cannot remember, count or do steps in order. Paths of different length can also give a short wrong output, called a **glitch** or **hazard**.
+
+### Combinational and sequential circuits: the difference
+
+| Point | Combinational | Sequential |
+|---|---|---|
+| Output depends on | Present input only | Present input and stored state |
+| Memory | No | Yes: latches or flip-flops |
+| Feedback | No | Yes |
+| Clock | Not needed | Needed if synchronous |
+| Described by | Truth table, Boolean expression | State table, state diagram |
+| Same input again | Always the same output | The output can be different |
+| Design | Easier | Harder, because of state and timing |
+| Speed | Only gate delay | Gate delay and flip-flop delay, or the clock |
+| Building blocks | Logic gates | Logic gates and flip-flops |
+| Examples | Adder, decoder, multiplexer | Register, counter, shift register |
+| Everyday picture | A door bell | A lift that knows its floor |
+
+**One question to decide:** can the same input give two different outputs at two different times? If yes, the circuit is sequential.
+
+Most real machines use both. In a CPU, registers (sequential) hold the numbers, the ALU (combinational) adds them, and another register stores the answer. Read about the other kind in [Flip-flops and sequential circuits](03-flip-flops-and-sequential-circuits.md?id=what-is-a-sequential-circuit).
+
+### Where combinational circuits are used
+
+| Circuit | In a computer | In daily life |
+|---|---|---|
+| Adder, subtractor | ALU, address calculation | Calculator |
+| Comparator | Testing A = B or A > B for a branch | Checking a typed code against a set code |
+| Decoder | Choosing one memory chip, reading the opcode | Lighting the right parts of a 7-segment digit |
+| Encoder | Turning a key or an interrupt line into a number | Keypad |
+| Multiplexer | Choosing which register goes to the ALU or bus | Choosing one of many cameras or sensors |
+| Demultiplexer | Sending data to one of many places | Sending one signal to a chosen speaker |
+| Parity generator | Finding a single-bit error in data | Checking data on a serial line |
+| XOR gate | Adding bits, comparing bits | A stair light with two switches |
+
+**Exam trap.** A **ROM** is built as a decoder followed by OR gates, so digital logic books treat it as a combinational circuit: the same address always gives the same word. A **RAM** cell stores a changing bit, so RAM is sequential.
+
 ### A four-variable map, worked
 
 F(A, B, C, D) = Σ(0, 2, 5, 7, 8, 10, 13, 15).
@@ -300,6 +361,81 @@ Each doubling of the group removes one letter: 4 − 3 = 1.
 **(B)** 9
 
 8 for the outputs and 1 to choose among them.
+
+</details>
+
+**Q5.** *Definition.* The output of a combinational circuit depends on
+
+- (A) the present inputs and the clock
+- (B) the present inputs only
+- (C) the present state only
+- (D) the past outputs only
+
+<details><summary>Show answer</summary>
+
+**(B)** the present inputs only
+
+No memory means that the past cannot matter.
+
+</details>
+
+**Q6.** *Odd one out.* Which of these is **not** a combinational circuit?
+
+- (A) Full adder
+- (B) Priority encoder
+- (C) Magnitude comparator
+- (D) Ring counter
+
+<details><summary>Show answer</summary>
+
+**(D)** Ring counter
+
+A counter must remember its present number, so it is sequential.
+
+</details>
+
+**Q7.** *Majority.* A circuit has inputs A, B and C. Its output is 1 when at least two inputs are 1. The simplest sum of products is
+
+- (A) AB + BC + CA
+- (B) A + B + C
+- (C) ABC
+- (D) A ⊕ B ⊕ C
+
+<details><summary>Show answer</summary>
+
+**(A)** AB + BC + CA
+
+Each pair of 1s gives one term. The XOR of all three is the sum of a full adder, and this one is its carry.
+
+</details>
+
+**Q8.** *Truth table.* A combinational circuit has 5 inputs and 3 outputs. How many rows does its truth table have?
+
+- (A) 8
+- (B) 15
+- (C) 32
+- (D) 256
+
+<details><summary>Show answer</summary>
+
+**(C)** 32
+
+Rows depend on the inputs only: 2⁵ = 32.
+
+</details>
+
+**Q9.** *Same input.* A circuit gets the input 1 twice. The output is 0 the first time and 1 the second time. No part is faulty and the output is read after it settles. The circuit is
+
+- (A) a decoder
+- (B) a sequential circuit
+- (C) a multiplexer
+- (D) a half adder
+
+<details><summary>Show answer</summary>
+
+**(B)** a sequential circuit
+
+The same input gave two different outputs, so the circuit remembers something.
 
 </details>
 

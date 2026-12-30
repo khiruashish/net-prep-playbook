@@ -40,6 +40,69 @@
 
 </details>
 
+### What is a sequential circuit?
+
+A **sequential circuit** gives an output that depends on the present input **and on the past**. The past is kept as a few stored bits, called the **state**.
+
+Press "5" in a lift. It goes up from floor 2 but down from floor 8. The same input gives a different result, because the lift remembers its floor.
+
+```mermaid
+flowchart TD
+  I["Input"] --> G["Logic gates"]
+  G --> O["Output"]
+  G -->|"next state"| M["Memory: flip-flops"]
+  M -->|"present state"| G
+  C["Clock"] --> M
+```
+
+**Function:** to store bits, count, move data and do steps in a fixed order.
+
+The gates in the middle are a [combinational circuit](02-k-maps-and-combinational-circuits.md?id=what-is-a-combinational-circuit). Sequential = combinational + memory + feedback.
+
+- **Moore machine:** the output depends on the state only.
+- **Mealy machine:** the output depends on the state and the input, so it can react sooner and often needs fewer states.
+
+### Synchronous and asynchronous sequential circuits
+
+A **synchronous** circuit changes state only at a clock pulse, like a school where every class moves when the bell rings. An **asynchronous** circuit changes as soon as an input changes, like people who each move when they are ready.
+
+| Point | Synchronous | Asynchronous |
+|---|---|---|
+| State changes | Only at a clock pulse | As soon as an input changes |
+| Memory | Clocked flip-flops | Latches or feedback through gates |
+| Speed | Set by the slowest path | Can be faster: no wait for a clock |
+| Design and testing | Easier | Harder |
+| Main problem | Clock skew | Races and hazards |
+| Examples | Register, synchronous counter | SR latch, handshake circuit |
+
+- **Clock skew:** the same pulse reaches two flip-flops at slightly different times.
+- **Race:** two state bits must change together, and one wins. It is a **critical race** if the final state depends on the winner.
+- **Hazard:** a short wrong output, because signals travel paths of different length.
+
+**Exam trap.** A **ripple counter** is called asynchronous because its flip-flops do not share one clock: each one clocks the next.
+
+### Advantages and disadvantages
+
+| Type | Advantages | Disadvantages |
+|---|---|---|
+| Sequential, in general | Can remember, count and follow steps; can use the same gates again and again | Harder to design; needs flip-flops; timing must be right |
+| Synchronous | Predictable; easy to test; ignores short glitches between pulses | Needs a clock; the clock uses power all the time; quick parts wait for slow ones |
+| Asynchronous | No clock; quick response; can use less power when idle | Can be unstable; races and hazards; hard to test |
+
+**Worked example.** Add two 8-bit numbers. A **parallel adder** (combinational) uses 8 full adders and gives the answer in one step. A **serial adder** (sequential) uses **1** full adder and one flip-flop for the carry, but needs **8** clock pulses. Sequential saves gates; combinational saves time.
+
+### Where sequential circuits are used
+
+| Circuit | In a computer | In daily life |
+|---|---|---|
+| Register | Holding numbers inside the CPU | Holding the digits of a phone number as you type |
+| Counter | Program counter, timers | Digital clock, counting visitors at a gate |
+| Shift register | Serial ports, multiply and divide by 2 | Moving message boards |
+| State machine | Control unit | Traffic lights, lift, washing machine, vending machine |
+| Clocked memory | SDRAM main memory | Phone memory |
+| Latch (asynchronous) | Holding an address on a shared bus | Removing the bounce of a push button |
+| Handshake (asynchronous) | Data between devices of different speeds | Printer that says "ready" before each page |
+
 ### Latch and flip-flop
 
 A **latch** listens the whole time its control is on, like an open window. A **flip-flop** listens only at the clock's edge, like a camera shutter. The simplest latch is two NOR gates, each feeding the other.
@@ -320,6 +383,81 @@ Ring: n. Johnson (twisted ring): 2n.
 **(C)** J = 1, K = X
 
 From 0, setting (1, 0) and toggling (1, 1) both give 1.
+
+</details>
+
+**Q5.** *Parts.* Which is the best description of a sequential circuit?
+
+- (A) Logic gates with no feedback
+- (B) Memory with no gates or inputs
+- (C) A decoder followed by OR gates
+- (D) Combinational logic with memory and feedback
+
+<details><summary>Show answer</summary>
+
+**(D)** Combinational logic with memory and feedback
+
+The stored state goes back to the gates as an input. A decoder with OR gates is a ROM.
+
+</details>
+
+**Q6.** *Clock.* In a synchronous sequential circuit the state changes
+
+- (A) only at a clock pulse
+- (B) whenever an input changes
+- (C) only when the power is turned on
+- (D) whenever an output is read
+
+<details><summary>Show answer</summary>
+
+**(A)** only at a clock pulse
+
+A shared clock decides the moment of change.
+
+</details>
+
+**Q7.** *Ripple.* Why is a ripple counter called asynchronous?
+
+- (A) It has no flip-flops
+- (B) It has no fixed counting order
+- (C) Its flip-flops do not share one clock
+- (D) It can count only up
+
+<details><summary>Show answer</summary>
+
+**(C)** Its flip-flops do not share one clock
+
+The output of each flip-flop is the clock of the next one.
+
+</details>
+
+**Q8.** *Serial adder.* A serial adder adds two 16-bit numbers with one full adder and a carry flip-flop. How many clock pulses does it need for the 16 bits?
+
+- (A) 1
+- (B) 16
+- (C) 17
+- (D) 32
+
+<details><summary>Show answer</summary>
+
+**(B)** 16
+
+It adds one pair of bits at each pulse. The last carry stays in the flip-flop.
+
+</details>
+
+**Q9.** *Mealy and Moore.* Which statement is correct?
+
+- (A) In a Moore machine the output depends on the input only
+- (B) A Mealy machine has no states
+- (C) In a Mealy machine the output depends on the state only
+- (D) In a Moore machine the output depends on the state only
+
+<details><summary>Show answer</summary>
+
+**(D)** In a Moore machine the output depends on the state only
+
+In a Mealy machine the output depends on the state and the input.
 
 </details>
 
