@@ -157,6 +157,209 @@ Time = serial part + parallel part ÷ n.
 
 **Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q84.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Hypercube, crossbar and omega network
+
+Count nodes, links and switches from the size.
+
+**1.** In a 4-cube, how many steps are there from node 1100 to node 0000?
+
+<details><summary>Show the working</summary>
+
+- Each step changes one bit, so count the bits that differ.
+- 1100 ⊕ 0000 = 1100
+- **2 steps**
+
+</details>
+
+**2.** In a 3-cube, how many steps are there from node 110 to node 101?
+
+<details><summary>Show the working</summary>
+
+- Each step changes one bit, so count the bits that differ.
+- 110 ⊕ 101 = 011
+- **2 steps**
+
+</details>
+
+**3.** How many processors, links and at most how many steps are there in a 7-dimensional hypercube?
+
+<details><summary>Show the working</summary>
+
+- Processors = 2⁷ = **128**
+- Each has 7 links, and each link joins two: 128 × 7 ÷ 2 = **448 links**
+- Longest shortest path = **7 steps**, one for each bit
+
+</details>
+
+**4.** How many crosspoints does a crossbar switch need for 15 processors and 26 memory modules?
+
+<details><summary>Show the working</summary>
+
+- There is one switch wherever a processor line crosses a memory line.
+- 15 × 26 = **390**
+
+</details>
+
+**5.** In a 2-cube, how many steps are there from node 10 to node 11?
+
+<details><summary>Show the working</summary>
+
+- Each step changes one bit, so count the bits that differ.
+- 10 ⊕ 11 = 01
+- **1 step**
+
+</details>
+
+**6.** How many processors, links and at most how many steps are there in a 4-dimensional hypercube?
+
+<details><summary>Show the working</summary>
+
+- Processors = 2⁴ = **16**
+- Each has 4 links, and each link joins two: 16 × 4 ÷ 2 = **32 links**
+- Longest shortest path = **4 steps**, one for each bit
+
+</details>
+
+**7.** How many processors, links and at most how many steps are there in a 2-dimensional hypercube?
+
+<details><summary>Show the working</summary>
+
+- Processors = 2² = **4**
+- Each has 2 links, and each link joins two: 4 × 2 ÷ 2 = **4 links**
+- Longest shortest path = **2 steps**, one for each bit
+
+</details>
+
+**8.** How many stages and 2×2 switches does a 16×16 omega network need?
+
+<details><summary>Show the working</summary>
+
+- Stages = log₂ 16 = **4**
+- Switches in each stage = 16 ÷ 2 = 8
+- 4 × 8 = **32 switches**
+
+</details>
+
+**9.** How many stages and 2×2 switches does a 64×64 omega network need?
+
+<details><summary>Show the working</summary>
+
+- Stages = log₂ 64 = **6**
+- Switches in each stage = 64 ÷ 2 = 32
+- 6 × 32 = **192 switches**
+
+</details>
+
+**10.** How many crosspoints does a crossbar switch need for 26 processors and 6 memory modules?
+
+<details><summary>Show the working</summary>
+
+- There is one switch wherever a processor line crosses a memory line.
+- 26 × 6 = **156**
+
+</details>
+
+**11.** How many stages and 2×2 switches does a 32×32 omega network need?
+
+<details><summary>Show the working</summary>
+
+- Stages = log₂ 32 = **5**
+- Switches in each stage = 32 ÷ 2 = 16
+- 5 × 16 = **80 switches**
+
+</details>
+
+**12.** How many crosspoints does a crossbar switch need for 14 processors and 22 memory modules?
+
+<details><summary>Show the working</summary>
+
+- There is one switch wherever a processor line crosses a memory line.
+- 14 × 22 = **308**
+
+</details>
+
+**13.** In a 6-cube, how many steps are there from node 111101 to node 110000?
+
+<details><summary>Show the working</summary>
+
+- Each step changes one bit, so count the bits that differ.
+- 111101 ⊕ 110000 = 001101
+- **3 steps**
+
+</details>
+
+**14.** How many crosspoints does a crossbar switch need for 16 processors and 24 memory modules?
+
+<details><summary>Show the working</summary>
+
+- There is one switch wherever a processor line crosses a memory line.
+- 16 × 24 = **384**
+
+</details>
+
+**15.** How many crosspoints does a crossbar switch need for 8 processors and 20 memory modules?
+
+<details><summary>Show the working</summary>
+
+- There is one switch wherever a processor line crosses a memory line.
+- 8 × 20 = **160**
+
+</details>
+
+**16.** In a 4-cube, how many steps are there from node 1001 to node 0011?
+
+<details><summary>Show the working</summary>
+
+- Each step changes one bit, so count the bits that differ.
+- 1001 ⊕ 0011 = 1010
+- **2 steps**
+
+</details>
+
+**17.** How many processors, links and at most how many steps are there in a 5-dimensional hypercube?
+
+<details><summary>Show the working</summary>
+
+- Processors = 2⁵ = **32**
+- Each has 5 links, and each link joins two: 32 × 5 ÷ 2 = **80 links**
+- Longest shortest path = **5 steps**, one for each bit
+
+</details>
+
+**18.** How many stages and 2×2 switches does a 128×128 omega network need?
+
+<details><summary>Show the working</summary>
+
+- Stages = log₂ 128 = **7**
+- Switches in each stage = 128 ÷ 2 = 64
+- 7 × 64 = **448 switches**
+
+</details>
+
+**19.** In a 7-cube, how many steps are there from node 0111000 to node 0011110?
+
+<details><summary>Show the working</summary>
+
+- Each step changes one bit, so count the bits that differ.
+- 0111000 ⊕ 0011110 = 0100110
+- **3 steps**
+
+</details>
+
+**20.** In a 6-cube, how many steps are there from node 011101 to node 011110?
+
+<details><summary>Show the working</summary>
+
+- Each step changes one bit, so count the bits that differ.
+- 011101 ⊕ 011110 = 000011
+- **2 steps**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

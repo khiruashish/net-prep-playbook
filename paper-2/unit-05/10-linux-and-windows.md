@@ -166,6 +166,234 @@ In **NTFS** everything is a file, described in the **master file table (MFT)**. 
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q67.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Linux file permissions
+
+Read = 4, write = 2, execute = 1. Add them for the owner, the group and others.
+
+**1.** What does chmod 453 allow?
+
+<details><summary>Show the working</summary>
+
+- Owner 4: read
+- Group 5: read and execute
+- Others 3: write and execute
+- **`r--r-x-wx`**
+
+</details>
+
+**2.** Write the permissions `--xr--rwx` as a number.
+
+<details><summary>Show the working</summary>
+
+- `--x` = 1
+- `r--` = 4
+- `rwx` = 7
+- **147**
+
+</details>
+
+**3.** Write the permissions `-wx-w----` as a number.
+
+<details><summary>Show the working</summary>
+
+- `-wx` = 3
+- `-w-` = 2
+- `---` = 0
+- **320**
+
+</details>
+
+**4.** Write the permissions `---rwx-w-` as a number.
+
+<details><summary>Show the working</summary>
+
+- `---` = 0
+- `rwx` = 7
+- `-w-` = 2
+- **072**
+
+</details>
+
+**5.** What does chmod 362 allow?
+
+<details><summary>Show the working</summary>
+
+- Owner 3: write and execute
+- Group 6: read and write
+- Others 2: write
+- **`-wxrw--w-`**
+
+</details>
+
+**6.** Write the permissions `--x--xr--` as a number.
+
+<details><summary>Show the working</summary>
+
+- `--x` = 1
+- `--x` = 1
+- `r--` = 4
+- **114**
+
+</details>
+
+**7.** What does chmod 333 allow?
+
+<details><summary>Show the working</summary>
+
+- Owner 3: write and execute
+- Group 3: write and execute
+- Others 3: write and execute
+- **`-wx-wx-wx`**
+
+</details>
+
+**8.** What does chmod 371 allow?
+
+<details><summary>Show the working</summary>
+
+- Owner 3: write and execute
+- Group 7: read and write and execute
+- Others 1: execute
+- **`-wxrwx--x`**
+
+</details>
+
+**9.** What does chmod 351 allow?
+
+<details><summary>Show the working</summary>
+
+- Owner 3: write and execute
+- Group 5: read and execute
+- Others 1: execute
+- **`-wxr-x--x`**
+
+</details>
+
+**10.** What does chmod 711 allow?
+
+<details><summary>Show the working</summary>
+
+- Owner 7: read and write and execute
+- Group 1: execute
+- Others 1: execute
+- **`rwx--x--x`**
+
+</details>
+
+**11.** Write the permissions `--xr-x---` as a number.
+
+<details><summary>Show the working</summary>
+
+- `--x` = 1
+- `r-x` = 5
+- `---` = 0
+- **150**
+
+</details>
+
+**12.** Write the permissions `rw--wx-wx` as a number.
+
+<details><summary>Show the working</summary>
+
+- `rw-` = 6
+- `-wx` = 3
+- `-wx` = 3
+- **633**
+
+</details>
+
+**13.** What does chmod 626 allow?
+
+<details><summary>Show the working</summary>
+
+- Owner 6: read and write
+- Group 2: write
+- Others 6: read and write
+- **`rw--w-rw-`**
+
+</details>
+
+**14.** Write the permissions `------rwx` as a number.
+
+<details><summary>Show the working</summary>
+
+- `---` = 0
+- `---` = 0
+- `rwx` = 7
+- **007**
+
+</details>
+
+**15.** What does chmod 561 allow?
+
+<details><summary>Show the working</summary>
+
+- Owner 5: read and execute
+- Group 6: read and write
+- Others 1: execute
+- **`r-xrw---x`**
+
+</details>
+
+**16.** Write the permissions `rwx---rwx` as a number.
+
+<details><summary>Show the working</summary>
+
+- `rwx` = 7
+- `---` = 0
+- `rwx` = 7
+- **707**
+
+</details>
+
+**17.** Write the permissions `--x-w-r--` as a number.
+
+<details><summary>Show the working</summary>
+
+- `--x` = 1
+- `-w-` = 2
+- `r--` = 4
+- **124**
+
+</details>
+
+**18.** Write the permissions `---rwxr-x` as a number.
+
+<details><summary>Show the working</summary>
+
+- `---` = 0
+- `rwx` = 7
+- `r-x` = 5
+- **075**
+
+</details>
+
+**19.** Write the permissions `rw-------` as a number.
+
+<details><summary>Show the working</summary>
+
+- `rw-` = 6
+- `---` = 0
+- `---` = 0
+- **600**
+
+</details>
+
+**20.** What does chmod 200 allow?
+
+<details><summary>Show the working</summary>
+
+- Owner 2: write
+- Group 0: nothing
+- Others 0: nothing
+- **`-w-------`**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

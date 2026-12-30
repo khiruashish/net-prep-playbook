@@ -162,6 +162,194 @@ flowchart TD
 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q55; [November 2021](../../previous-papers/2021.md?id=november-2021) Q92; [December 2024](../../previous-papers/2024.md?id=december-2024) Q4; [June 2025](../../previous-papers/2025.md?id=june-2025) Q3.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Cells, clusters and reuse distance
+
+N = i² + ij + j², so N can be 3, 4, 7, 9, 12 and so on.
+
+**1.** 840 channels are shared in a cluster of 4 cells, and the cluster is used 3 times. Find the channels in each cell and the total capacity.
+
+<details><summary>Show the working</summary>
+
+- 840 ÷ 4 = **210 channels in each cell**
+- 840 × 3 = **2,520 calls at one time**
+
+</details>
+
+**2.** The cell radius is 2 km and the cluster size is 19. How far apart are two cells that use the same channels?
+
+<details><summary>Show the working</summary>
+
+- D = R × √(3N)
+- 2 × √57 = **15.1 km**
+
+</details>
+
+**3.** The cell radius is 2 km and the cluster size is 9. How far apart are two cells that use the same channels?
+
+<details><summary>Show the working</summary>
+
+- D = R × √(3N)
+- 2 × √27 = **10.39 km**
+
+</details>
+
+**4.** The cell radius is 1 km and the cluster size is 27. How far apart are two cells that use the same channels?
+
+<details><summary>Show the working</summary>
+
+- D = R × √(3N)
+- 1 × √81 = **9 km**
+
+</details>
+
+**5.** The cell radius is 1 km and the cluster size is 19. How far apart are two cells that use the same channels?
+
+<details><summary>Show the working</summary>
+
+- D = R × √(3N)
+- 1 × √57 = **7.55 km**
+
+</details>
+
+**6.** What is the cluster size for i = 2, j = 1 in a hexagonal cell plan?
+
+<details><summary>Show the working</summary>
+
+- N = i² + ij + j²
+- 4 + 2 + 1 = **7**
+
+</details>
+
+**7.** The cell radius is 5 km and the cluster size is 13. How far apart are two cells that use the same channels?
+
+<details><summary>Show the working</summary>
+
+- D = R × √(3N)
+- 5 × √39 = **31.22 km**
+
+</details>
+
+**8.** 840 channels are shared in a cluster of 7 cells, and the cluster is used 3 times. Find the channels in each cell and the total capacity.
+
+<details><summary>Show the working</summary>
+
+- 840 ÷ 7 = **120 channels in each cell**
+- 840 × 3 = **2,520 calls at one time**
+
+</details>
+
+**9.** 560 channels are shared in a cluster of 7 cells, and the cluster is used 3 times. Find the channels in each cell and the total capacity.
+
+<details><summary>Show the working</summary>
+
+- 560 ÷ 7 = **80 channels in each cell**
+- 560 × 3 = **1,680 calls at one time**
+
+</details>
+
+**10.** What is the cluster size for i = 0, j = 2 in a hexagonal cell plan?
+
+<details><summary>Show the working</summary>
+
+- N = i² + ij + j²
+- 0 + 0 + 4 = **4**
+
+</details>
+
+**11.** What is the cluster size for i = 2, j = 2 in a hexagonal cell plan?
+
+<details><summary>Show the working</summary>
+
+- N = i² + ij + j²
+- 4 + 4 + 4 = **12**
+
+</details>
+
+**12.** 420 channels are shared in a cluster of 7 cells, and the cluster is used 10 times. Find the channels in each cell and the total capacity.
+
+<details><summary>Show the working</summary>
+
+- 420 ÷ 7 = **60 channels in each cell**
+- 420 × 10 = **4,200 calls at one time**
+
+</details>
+
+**13.** The cell radius is 2 km and the cluster size is 12. How far apart are two cells that use the same channels?
+
+<details><summary>Show the working</summary>
+
+- D = R × √(3N)
+- 2 × √36 = **12 km**
+
+</details>
+
+**14.** What is the cluster size for i = 1, j = 2 in a hexagonal cell plan?
+
+<details><summary>Show the working</summary>
+
+- N = i² + ij + j²
+- 1 + 2 + 4 = **7**
+
+</details>
+
+**15.** What is the cluster size for i = 1, j = 3 in a hexagonal cell plan?
+
+<details><summary>Show the working</summary>
+
+- N = i² + ij + j²
+- 1 + 3 + 9 = **13**
+
+</details>
+
+**16.** What is the cluster size for i = 0, j = 3 in a hexagonal cell plan?
+
+<details><summary>Show the working</summary>
+
+- N = i² + ij + j²
+- 0 + 0 + 9 = **9**
+
+</details>
+
+**17.** The cell radius is 2 km and the cluster size is 27. How far apart are two cells that use the same channels?
+
+<details><summary>Show the working</summary>
+
+- D = R × √(3N)
+- 2 × √81 = **18 km**
+
+</details>
+
+**18.** The cell radius is 1 km and the cluster size is 3. How far apart are two cells that use the same channels?
+
+<details><summary>Show the working</summary>
+
+- D = R × √(3N)
+- 1 × √9 = **3 km**
+
+</details>
+
+**19.** The cell radius is 3 km and the cluster size is 3. How far apart are two cells that use the same channels?
+
+<details><summary>Show the working</summary>
+
+- D = R × √(3N)
+- 3 × √9 = **9 km**
+
+</details>
+
+**20.** What is the cluster size for i = 3, j = 1 in a hexagonal cell plan?
+
+<details><summary>Show the working</summary>
+
+- N = i² + ij + j²
+- 9 + 3 + 1 = **13**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

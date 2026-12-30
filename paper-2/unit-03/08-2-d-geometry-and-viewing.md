@@ -211,6 +211,647 @@ Do this for left, right, bottom and top in turn. For a concave polygon that spli
 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q18; [June 2023](../../previous-papers/2023.md?id=june-2023) Q77.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 60 examples in 3 sets. They are original, not from past papers.
+
+### 20 examples: Moving, scaling, turning and reflecting a point
+
+To turn about another point: move it to the origin, turn, and move back.
+
+**1.** Rotate (9, −1) by 180° anticlockwise about (−1, 0).
+
+<details><summary>Show the working</summary>
+
+- Move the centre to the origin: (10, −1)
+- Rotate, (x, y) → (−x, −y): (−10, 1)
+- Move back: **(−11, 1)**
+
+</details>
+
+**2.** Translate (2, −5) by (−1, −3).
+
+<details><summary>Show the working</summary>
+
+- (2 + (−1), −5 + (−3))
+- **(1, −8)**
+
+</details>
+
+**3.** Rotate (0, −5) by 270° anticlockwise about (−2, −4).
+
+<details><summary>Show the working</summary>
+
+- Move the centre to the origin: (2, −1)
+- Rotate, (x, y) → (y, −x): (−1, −2)
+- Move back: **(−3, −6)**
+
+</details>
+
+**4.** Translate (4, 4) by (−4, 2).
+
+<details><summary>Show the working</summary>
+
+- (4 + (−4), 4 + 2)
+- **(0, 6)**
+
+</details>
+
+**5.** Scale (−3, 2) by 3 in x and 2 in y, about the origin.
+
+<details><summary>Show the working</summary>
+
+- (−3 × 3, 2 × 2)
+- **(−9, 4)**
+
+</details>
+
+**6.** Translate (4, 6) by (−1, 5).
+
+<details><summary>Show the working</summary>
+
+- (4 + (−1), 6 + 5)
+- **(3, 11)**
+
+</details>
+
+**7.** Translate (2, 5) by (−5, −2).
+
+<details><summary>Show the working</summary>
+
+- (2 + (−5), 5 + (−2))
+- **(−3, 3)**
+
+</details>
+
+**8.** Shear (−1, 4) in the x direction with factor 2.
+
+<details><summary>Show the working</summary>
+
+- x′ = x + factor × y, and y stays
+- −1 + 2 × 4
+- **(7, 4)**
+
+</details>
+
+**9.** Rotate (−1, 3) by 90° anticlockwise about the origin.
+
+<details><summary>Show the working</summary>
+
+- For 90°: (x, y) → (−y, x)
+- **(−3, −1)**
+
+</details>
+
+**10.** Rotate (0, 1) by 270° anticlockwise about the origin.
+
+<details><summary>Show the working</summary>
+
+- For 270°: (x, y) → (y, −x)
+- **(1, 0)**
+
+</details>
+
+**11.** Scale (−5, 1) by 2 in x and 2 in y, about the origin.
+
+<details><summary>Show the working</summary>
+
+- (−5 × 2, 1 × 2)
+- **(−10, 2)**
+
+</details>
+
+**12.** Rotate (−4, 9) by 270° anticlockwise about the origin.
+
+<details><summary>Show the working</summary>
+
+- For 270°: (x, y) → (y, −x)
+- **(9, 4)**
+
+</details>
+
+**13.** Translate (−1, −1) by (−5, 4).
+
+<details><summary>Show the working</summary>
+
+- (−1 + (−5), −1 + 4)
+- **(−6, 3)**
+
+</details>
+
+**14.** Reflect (7, 7) in the origin.
+
+<details><summary>Show the working</summary>
+
+- (x, y) → (−x, −y)
+- **(−7, −7)**
+
+</details>
+
+**15.** Shear (9, −5) in the x direction with factor 2.
+
+<details><summary>Show the working</summary>
+
+- x′ = x + factor × y, and y stays
+- 9 + 2 × (−5)
+- **(−1, −5)**
+
+</details>
+
+**16.** Shear (−5, −2) in the x direction with factor 2.
+
+<details><summary>Show the working</summary>
+
+- x′ = x + factor × y, and y stays
+- −5 + 2 × (−2)
+- **(−9, −2)**
+
+</details>
+
+**17.** Reflect (−4, 8) in the y-axis.
+
+<details><summary>Show the working</summary>
+
+- (x, y) → (−x, y)
+- **(4, 8)**
+
+</details>
+
+**18.** Reflect (4, 0) in the line y = x.
+
+<details><summary>Show the working</summary>
+
+- (x, y) → (y, x)
+- **(0, 4)**
+
+</details>
+
+**19.** Scale (−6, 4) by 1/2 in x and 4 in y, about the origin.
+
+<details><summary>Show the working</summary>
+
+- (−6 × 1/2, 4 × 4)
+- **(−3, 16)**
+
+</details>
+
+**20.** Reflect (2, 2) in the x-axis.
+
+<details><summary>Show the working</summary>
+
+- (x, y) → (x, −y)
+- **(2, −2)**
+
+</details>
+
+### 20 examples: Window to viewport
+
+Find how far the point is from the window corner, scale it, and add the viewport corner.
+
+**1.** The window goes from (0, 0) to (20, 40). The viewport goes from (0, 0) to (100, 300). Where does (14, 32) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 100 ÷ 20 = 5, scale in y = 300 ÷ 40 = 7.5
+- x = 0 + (14 − 0) × 5 = 70
+- y = 0 + (32 − 0) × 7.5 = 240
+- **(70, 240)**
+
+</details>
+
+**2.** The window goes from (0, 20) to (40, 40). The viewport goes from (200, 50) to (400, 150). Where does (20, 36) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 200 ÷ 40 = 5, scale in y = 100 ÷ 20 = 5
+- x = 200 + (20 − 0) × 5 = 300
+- y = 50 + (36 − 20) × 5 = 130
+- **(300, 130)**
+
+</details>
+
+**3.** The window goes from (10, 20) to (30, 70). The viewport goes from (100, 50) to (300, 150). Where does (24, 45) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 200 ÷ 20 = 10, scale in y = 100 ÷ 50 = 2
+- x = 100 + (24 − 10) × 10 = 240
+- y = 50 + (45 − 20) × 2 = 100
+- **(240, 100)**
+
+</details>
+
+**4.** The window goes from (0, 0) to (50, 40). The viewport goes from (200, 100) to (400, 200). Where does (20, 4) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 200 ÷ 50 = 4, scale in y = 100 ÷ 40 = 2.5
+- x = 200 + (20 − 0) × 4 = 280
+- y = 100 + (4 − 0) × 2.5 = 110
+- **(280, 110)**
+
+</details>
+
+**5.** The window goes from (20, 10) to (60, 60). The viewport goes from (100, 50) to (500, 350). Where does (48, 40) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 400 ÷ 40 = 10, scale in y = 300 ÷ 50 = 6
+- x = 100 + (48 − 20) × 10 = 380
+- y = 50 + (40 − 10) × 6 = 230
+- **(380, 230)**
+
+</details>
+
+**6.** The window goes from (20, 0) to (40, 20). The viewport goes from (0, 50) to (100, 150). Where does (36, 6) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 100 ÷ 20 = 5, scale in y = 100 ÷ 20 = 5
+- x = 0 + (36 − 20) × 5 = 80
+- y = 50 + (6 − 0) × 5 = 80
+- **(80, 80)**
+
+</details>
+
+**7.** The window goes from (10, 20) to (60, 40). The viewport goes from (100, 100) to (200, 200). Where does (50, 36) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 100 ÷ 50 = 2, scale in y = 100 ÷ 20 = 5
+- x = 100 + (50 − 10) × 2 = 180
+- y = 100 + (36 − 20) × 5 = 180
+- **(180, 180)**
+
+</details>
+
+**8.** The window goes from (0, 20) to (100, 60). The viewport goes from (0, 50) to (100, 150). Where does (90, 52) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 100 ÷ 100 = 1, scale in y = 100 ÷ 40 = 2.5
+- x = 0 + (90 − 0) × 1 = 90
+- y = 50 + (52 − 20) × 2.5 = 130
+- **(90, 130)**
+
+</details>
+
+**9.** The window goes from (10, 0) to (30, 50). The viewport goes from (0, 50) to (100, 150). Where does (22, 10) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 100 ÷ 20 = 5, scale in y = 100 ÷ 50 = 2
+- x = 0 + (22 − 10) × 5 = 60
+- y = 50 + (10 − 0) × 2 = 70
+- **(60, 70)**
+
+</details>
+
+**10.** The window goes from (10, 0) to (30, 100). The viewport goes from (200, 0) to (300, 300). Where does (20, 90) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 100 ÷ 20 = 5, scale in y = 300 ÷ 100 = 3
+- x = 200 + (20 − 10) × 5 = 250
+- y = 0 + (90 − 0) × 3 = 270
+- **(250, 270)**
+
+</details>
+
+**11.** The window goes from (0, 20) to (50, 60). The viewport goes from (0, 100) to (200, 400). Where does (30, 44) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 200 ÷ 50 = 4, scale in y = 300 ÷ 40 = 7.5
+- x = 0 + (30 − 0) × 4 = 120
+- y = 100 + (44 − 20) × 7.5 = 280
+- **(120, 280)**
+
+</details>
+
+**12.** The window goes from (0, 20) to (50, 70). The viewport goes from (200, 0) to (300, 300). Where does (45, 50) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 100 ÷ 50 = 2, scale in y = 300 ÷ 50 = 6
+- x = 200 + (45 − 0) × 2 = 290
+- y = 0 + (50 − 20) × 6 = 180
+- **(290, 180)**
+
+</details>
+
+**13.** The window goes from (0, 10) to (40, 110). The viewport goes from (200, 50) to (400, 250). Where does (20, 50) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 200 ÷ 40 = 5, scale in y = 200 ÷ 100 = 2
+- x = 200 + (20 − 0) × 5 = 300
+- y = 50 + (50 − 10) × 2 = 130
+- **(300, 130)**
+
+</details>
+
+**14.** The window goes from (10, 10) to (30, 110). The viewport goes from (200, 100) to (300, 200). Where does (14, 30) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 100 ÷ 20 = 5, scale in y = 100 ÷ 100 = 1
+- x = 200 + (14 − 10) × 5 = 220
+- y = 100 + (30 − 10) × 1 = 120
+- **(220, 120)**
+
+</details>
+
+**15.** The window goes from (20, 20) to (60, 70). The viewport goes from (100, 0) to (300, 100). Where does (40, 50) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 200 ÷ 40 = 5, scale in y = 100 ÷ 50 = 2
+- x = 100 + (40 − 20) × 5 = 200
+- y = 0 + (50 − 20) × 2 = 60
+- **(200, 60)**
+
+</details>
+
+**16.** The window goes from (0, 0) to (100, 40). The viewport goes from (100, 50) to (200, 350). Where does (60, 36) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 100 ÷ 100 = 1, scale in y = 300 ÷ 40 = 7.5
+- x = 100 + (60 − 0) × 1 = 160
+- y = 50 + (36 − 0) × 7.5 = 320
+- **(160, 320)**
+
+</details>
+
+**17.** The window goes from (20, 10) to (120, 50). The viewport goes from (100, 50) to (200, 250). Where does (40, 14) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 100 ÷ 100 = 1, scale in y = 200 ÷ 40 = 5
+- x = 100 + (40 − 20) × 1 = 120
+- y = 50 + (14 − 10) × 5 = 70
+- **(120, 70)**
+
+</details>
+
+**18.** The window goes from (10, 10) to (110, 30). The viewport goes from (200, 0) to (400, 100). Where does (40, 24) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 200 ÷ 100 = 2, scale in y = 100 ÷ 20 = 5
+- x = 200 + (40 − 10) × 2 = 260
+- y = 0 + (24 − 10) × 5 = 70
+- **(260, 70)**
+
+</details>
+
+**19.** The window goes from (10, 20) to (50, 120). The viewport goes from (0, 0) to (400, 200). Where does (22, 60) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 400 ÷ 40 = 10, scale in y = 200 ÷ 100 = 2
+- x = 0 + (22 − 10) × 10 = 120
+- y = 0 + (60 − 20) × 2 = 80
+- **(120, 80)**
+
+</details>
+
+**20.** The window goes from (10, 20) to (50, 40). The viewport goes from (0, 50) to (200, 150). Where does (18, 22) go?
+
+<details><summary>Show the working</summary>
+
+- Scale in x = 200 ÷ 40 = 5, scale in y = 100 ÷ 20 = 5
+- x = 0 + (18 − 10) × 5 = 40
+- y = 50 + (22 − 20) × 5 = 60
+- **(40, 60)**
+
+</details>
+
+### 20 examples: Region codes in Cohen–Sutherland clipping
+
+The bits are: above, below, right, left. This is a common order, but books differ.
+
+**1.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (28, 2) and (29, 5), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (28, 2): **0100**
+- (29, 5): **0100**
+- AND of the codes = 0100
+- **Reject**: the AND is not 0000, so both ends are outside the same edge
+
+</details>
+
+**2.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (46, 10) and (25, 5), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (46, 10): **0010**
+- (25, 5): **0100**
+- AND of the codes = 0000
+- **Not decided yet**: cut the line at a window edge and test again
+
+</details>
+
+**3.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (42, 26) and (31, 37), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (42, 26): **0010**
+- (31, 37): **1000**
+- AND of the codes = 0000
+- **Not decided yet**: cut the line at a window edge and test again
+
+</details>
+
+**4.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (15, 29) and (43, 8), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (15, 29): **0000**
+- (43, 8): **0110**
+- AND of the codes = 0000
+- **Not decided yet**: cut the line at a window edge and test again
+
+</details>
+
+**5.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (14, 26) and (2, 29), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (14, 26): **0000**
+- (2, 29): **0001**
+- AND of the codes = 0000
+- **Not decided yet**: cut the line at a window edge and test again
+
+</details>
+
+**6.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (7, 15) and (32, 16), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (7, 15): **0001**
+- (32, 16): **0000**
+- AND of the codes = 0000
+- **Not decided yet**: cut the line at a window edge and test again
+
+</details>
+
+**7.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (15, 16) and (2, 25), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (15, 16): **0000**
+- (2, 25): **0001**
+- AND of the codes = 0000
+- **Not decided yet**: cut the line at a window edge and test again
+
+</details>
+
+**8.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (43, 5) and (33, 22), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (43, 5): **0110**
+- (33, 22): **0000**
+- AND of the codes = 0000
+- **Not decided yet**: cut the line at a window edge and test again
+
+</details>
+
+**9.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (13, 39) and (15, 38), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (13, 39): **1000**
+- (15, 38): **1000**
+- AND of the codes = 1000
+- **Reject**: the AND is not 0000, so both ends are outside the same edge
+
+</details>
+
+**10.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (32, 35) and (50, 34), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (32, 35): **1000**
+- (50, 34): **1010**
+- AND of the codes = 1000
+- **Reject**: the AND is not 0000, so both ends are outside the same edge
+
+</details>
+
+**11.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (29, 32) and (30, 40), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (29, 32): **1000**
+- (30, 40): **1000**
+- AND of the codes = 1000
+- **Reject**: the AND is not 0000, so both ends are outside the same edge
+
+</details>
+
+**12.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (7, 39) and (3, 22), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (7, 39): **1001**
+- (3, 22): **0001**
+- AND of the codes = 0001
+- **Reject**: the AND is not 0000, so both ends are outside the same edge
+
+</details>
+
+**13.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (21, 37) and (29, 33), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (21, 37): **1000**
+- (29, 33): **1000**
+- AND of the codes = 1000
+- **Reject**: the AND is not 0000, so both ends are outside the same edge
+
+</details>
+
+**14.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (8, 5) and (19, 4), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (8, 5): **0101**
+- (19, 4): **0100**
+- AND of the codes = 0100
+- **Reject**: the AND is not 0000, so both ends are outside the same edge
+
+</details>
+
+**15.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (35, 15) and (14, 12), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (35, 15): **0000**
+- (14, 12): **0000**
+- AND of the codes = 0000
+- **Accept**: both codes are 0000
+
+</details>
+
+**16.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (13, 10) and (25, 25), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (13, 10): **0000**
+- (25, 25): **0000**
+- AND of the codes = 0000
+- **Accept**: both codes are 0000
+
+</details>
+
+**17.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (22, 21) and (39, 16), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (22, 21): **0000**
+- (39, 16): **0000**
+- AND of the codes = 0000
+- **Accept**: both codes are 0000
+
+</details>
+
+**18.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (22, 28) and (38, 12), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (22, 28): **0000**
+- (38, 12): **0000**
+- AND of the codes = 0000
+- **Accept**: both codes are 0000
+
+</details>
+
+**19.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (13, 28) and (24, 29), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (13, 28): **0000**
+- (24, 29): **0000**
+- AND of the codes = 0000
+- **Accept**: both codes are 0000
+
+</details>
+
+**20.** The clip window goes from (10, 10) to (40, 30). Find the region codes of (15, 16) and (13, 26), and say what Cohen–Sutherland does with the line between them.
+
+<details><summary>Show the working</summary>
+
+- (15, 16): **0000**
+- (13, 26): **0000**
+- AND of the codes = 0000
+- **Accept**: both codes are 0000
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

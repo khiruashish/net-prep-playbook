@@ -208,6 +208,471 @@ A **hidden Markov model (HMM)** has states you cannot see and signs you can. You
 
 **Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q13.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 40 examples in 2 sets. They are original, not from past papers.
+
+### 20 examples: Support, confidence and lift
+
+Count the bills. Support uses all bills. Confidence uses only the bills with the left item.
+
+**1.** Five bills: bread, milk, tea; milk, tea, eggs; bread, tea, eggs; bread, milk; tea, eggs. Find the support, confidence and lift of milk → bread.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 2/5 = **40%**
+- Confidence = both ÷ bills with milk = 2/3 = **66.67%**
+- Lift = confidence ÷ support of bread = 0.67 ÷ 0.6 = **1.11**
+- Lift above 1: they are bought together more than by chance.
+
+</details>
+
+**2.** Five bills: milk, tea; milk, tea; bread, tea, eggs; milk, tea, eggs; milk, tea. Find the support, confidence and lift of tea → eggs.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 2/5 = **40%**
+- Confidence = both ÷ bills with tea = 2/5 = **40%**
+- Lift = confidence ÷ support of eggs = 0.4 ÷ 0.4 = **1**
+- Lift is 1: there is no link.
+
+</details>
+
+**3.** Five bills: tea, eggs; milk, tea, eggs; bread, tea, eggs; bread, tea, eggs; bread, milk. Find the support, confidence and lift of tea → bread.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 2/5 = **40%**
+- Confidence = both ÷ bills with tea = 2/4 = **50%**
+- Lift = confidence ÷ support of bread = 0.5 ÷ 0.6 = **0.83**
+- Lift below 1: they are bought together less than by chance.
+
+</details>
+
+**4.** Five bills: bread, milk; milk, tea, eggs; milk, tea, eggs; bread, tea; bread, tea. Find the support, confidence and lift of bread → milk.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 1/5 = **20%**
+- Confidence = both ÷ bills with bread = 1/3 = **33.33%**
+- Lift = confidence ÷ support of milk = 0.33 ÷ 0.6 = **0.56**
+- Lift below 1: they are bought together less than by chance.
+
+</details>
+
+**5.** Five bills: tea, eggs; milk, tea, eggs; milk, tea, eggs; bread, tea, eggs; bread, tea. Find the support, confidence and lift of milk → eggs.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 2/5 = **40%**
+- Confidence = both ÷ bills with milk = 2/2 = **100%**
+- Lift = confidence ÷ support of eggs = 1 ÷ 0.8 = **1.25**
+- Lift above 1: they are bought together more than by chance.
+
+</details>
+
+**6.** Five bills: bread, milk; bread, tea, eggs; bread, eggs; bread, tea, eggs; bread, tea. Find the support, confidence and lift of bread → eggs.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 3/5 = **60%**
+- Confidence = both ÷ bills with bread = 3/5 = **60%**
+- Lift = confidence ÷ support of eggs = 0.6 ÷ 0.6 = **1**
+- Lift is 1: there is no link.
+
+</details>
+
+**7.** Five bills: bread, milk, eggs; bread, eggs; bread, milk, tea; bread, milk; milk, tea, eggs. Find the support, confidence and lift of bread → eggs.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 2/5 = **40%**
+- Confidence = both ÷ bills with bread = 2/4 = **50%**
+- Lift = confidence ÷ support of eggs = 0.5 ÷ 0.6 = **0.83**
+- Lift below 1: they are bought together less than by chance.
+
+</details>
+
+**8.** Five bills: bread, eggs; milk, tea, eggs; milk, tea, eggs; milk, tea; bread, milk, eggs. Find the support, confidence and lift of eggs → bread.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 2/5 = **40%**
+- Confidence = both ÷ bills with eggs = 2/4 = **50%**
+- Lift = confidence ÷ support of bread = 0.5 ÷ 0.4 = **1.25**
+- Lift above 1: they are bought together more than by chance.
+
+</details>
+
+**9.** Five bills: milk, tea, eggs; bread, tea; milk, tea; milk, tea, eggs; bread, tea, eggs. Find the support, confidence and lift of eggs → milk.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 2/5 = **40%**
+- Confidence = both ÷ bills with eggs = 2/3 = **66.67%**
+- Lift = confidence ÷ support of milk = 0.67 ÷ 0.6 = **1.11**
+- Lift above 1: they are bought together more than by chance.
+
+</details>
+
+**10.** Five bills: bread, tea; bread, tea; milk, tea, eggs; bread, milk; milk, eggs. Find the support, confidence and lift of tea → eggs.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 1/5 = **20%**
+- Confidence = both ÷ bills with tea = 1/3 = **33.33%**
+- Lift = confidence ÷ support of eggs = 0.33 ÷ 0.4 = **0.83**
+- Lift below 1: they are bought together less than by chance.
+
+</details>
+
+**11.** Five bills: bread, eggs; milk, eggs; milk, tea; bread, milk, eggs; tea, eggs. Find the support, confidence and lift of bread → milk.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 1/5 = **20%**
+- Confidence = both ÷ bills with bread = 1/2 = **50%**
+- Lift = confidence ÷ support of milk = 0.5 ÷ 0.6 = **0.83**
+- Lift below 1: they are bought together less than by chance.
+
+</details>
+
+**12.** Five bills: bread, milk, tea; bread, tea, eggs; bread, tea, eggs; bread, eggs; bread, eggs. Find the support, confidence and lift of milk → bread.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 1/5 = **20%**
+- Confidence = both ÷ bills with milk = 1/1 = **100%**
+- Lift = confidence ÷ support of bread = 1 ÷ 1 = **1**
+- Lift is 1: there is no link.
+
+</details>
+
+**13.** Five bills: bread, milk; tea, eggs; bread, tea, eggs; bread, eggs; bread, milk, eggs. Find the support, confidence and lift of bread → tea.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 1/5 = **20%**
+- Confidence = both ÷ bills with bread = 1/4 = **25%**
+- Lift = confidence ÷ support of tea = 0.25 ÷ 0.4 = **0.62**
+- Lift below 1: they are bought together less than by chance.
+
+</details>
+
+**14.** Five bills: bread, milk, eggs; milk, tea; milk, tea, eggs; bread, tea, eggs; bread, milk, tea. Find the support, confidence and lift of tea → eggs.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 2/5 = **40%**
+- Confidence = both ÷ bills with tea = 2/4 = **50%**
+- Lift = confidence ÷ support of eggs = 0.5 ÷ 0.6 = **0.83**
+- Lift below 1: they are bought together less than by chance.
+
+</details>
+
+**15.** Five bills: bread, eggs; bread, tea; bread, milk, tea; tea, eggs; bread, tea, eggs. Find the support, confidence and lift of bread → tea.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 3/5 = **60%**
+- Confidence = both ÷ bills with bread = 3/4 = **75%**
+- Lift = confidence ÷ support of tea = 0.75 ÷ 0.8 = **0.94**
+- Lift below 1: they are bought together less than by chance.
+
+</details>
+
+**16.** Five bills: bread, milk, tea; milk, tea, eggs; milk, tea; bread, tea, eggs; tea, eggs. Find the support, confidence and lift of bread → eggs.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 1/5 = **20%**
+- Confidence = both ÷ bills with bread = 1/2 = **50%**
+- Lift = confidence ÷ support of eggs = 0.5 ÷ 0.6 = **0.83**
+- Lift below 1: they are bought together less than by chance.
+
+</details>
+
+**17.** Five bills: tea, eggs; bread, milk, eggs; bread, milk, tea; bread, milk, tea; bread, tea. Find the support, confidence and lift of bread → milk.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 3/5 = **60%**
+- Confidence = both ÷ bills with bread = 3/4 = **75%**
+- Lift = confidence ÷ support of milk = 0.75 ÷ 0.6 = **1.25**
+- Lift above 1: they are bought together more than by chance.
+
+</details>
+
+**18.** Five bills: bread, milk; milk, tea; bread, eggs; bread, tea, eggs; tea, eggs. Find the support, confidence and lift of bread → tea.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 1/5 = **20%**
+- Confidence = both ÷ bills with bread = 1/3 = **33.33%**
+- Lift = confidence ÷ support of tea = 0.33 ÷ 0.6 = **0.56**
+- Lift below 1: they are bought together less than by chance.
+
+</details>
+
+**19.** Five bills: bread, tea, eggs; bread, milk; milk, tea; bread, eggs; bread, milk, tea. Find the support, confidence and lift of milk → tea.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 2/5 = **40%**
+- Confidence = both ÷ bills with milk = 2/3 = **66.67%**
+- Lift = confidence ÷ support of tea = 0.67 ÷ 0.6 = **1.11**
+- Lift above 1: they are bought together more than by chance.
+
+</details>
+
+**20.** Five bills: milk, tea; milk, eggs; milk, tea; milk, eggs; milk, tea, eggs. Find the support, confidence and lift of eggs → milk.
+
+<details><summary>Show the working</summary>
+
+- Support = bills with both ÷ all = 3/5 = **60%**
+- Confidence = both ÷ bills with eggs = 3/3 = **100%**
+- Lift = confidence ÷ support of milk = 1 ÷ 1 = **1**
+- Lift is 1: there is no link.
+
+</details>
+
+### 20 examples: k-means clustering
+
+Give each point to the nearest mean, find the new means, and repeat until nothing changes.
+
+**1.** Group 1, 8, 9, 20, 35, 39 into 2 clusters by k-means, starting with means 20, 39.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {1, 8, 9, 20} and {35, 39}, new means 9.5, 37
+- Round 2: {1, 8, 9, 20} and {35, 39}, new means 9.5, 37
+- The means do not change any more.
+- **{1, 8, 9, 20} and {35, 39}**
+
+</details>
+
+**2.** Group 5, 16, 18, 27, 28, 29 into 2 clusters by k-means, starting with means 5, 18.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {5} and {16, 18, 27, 28, 29}, new means 5, 23.6
+- Round 2: {5} and {16, 18, 27, 28, 29}, new means 5, 23.6
+- The means do not change any more.
+- **{5} and {16, 18, 27, 28, 29}**
+
+</details>
+
+**3.** Group 4, 7, 21, 32, 34, 39 into 2 clusters by k-means, starting with means 32, 39.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {4, 7, 21, 32, 34} and {39}, new means 19.6, 39
+- Round 2: {4, 7, 21} and {32, 34, 39}, new means 10.67, 35
+- Round 3: {4, 7, 21} and {32, 34, 39}, new means 10.67, 35
+- The means do not change any more.
+- **{4, 7, 21} and {32, 34, 39}**
+
+</details>
+
+**4.** Group 6, 10, 11, 24, 32, 35 into 2 clusters by k-means, starting with means 32, 24.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {32, 35} and {6, 10, 11, 24}, new means 33.5, 12.75
+- Round 2: {24, 32, 35} and {6, 10, 11}, new means 30.33, 9
+- Round 3: {24, 32, 35} and {6, 10, 11}, new means 30.33, 9
+- The means do not change any more.
+- **{24, 32, 35} and {6, 10, 11}**
+
+</details>
+
+**5.** Group 14, 17, 24, 26, 35, 37 into 2 clusters by k-means, starting with means 26, 14.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {24, 26, 35, 37} and {14, 17}, new means 30.5, 15.5
+- Round 2: {24, 26, 35, 37} and {14, 17}, new means 30.5, 15.5
+- The means do not change any more.
+- **{24, 26, 35, 37} and {14, 17}**
+
+</details>
+
+**6.** Group 1, 7, 15, 22, 26, 28 into 2 clusters by k-means, starting with means 1, 22.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {1, 7} and {15, 22, 26, 28}, new means 4, 22.75
+- Round 2: {1, 7} and {15, 22, 26, 28}, new means 4, 22.75
+- The means do not change any more.
+- **{1, 7} and {15, 22, 26, 28}**
+
+</details>
+
+**7.** Group 15, 19, 21, 23, 27, 31 into 2 clusters by k-means, starting with means 19, 21.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {15, 19} and {21, 23, 27, 31}, new means 17, 25.5
+- Round 2: {15, 19, 21} and {23, 27, 31}, new means 18.33, 27
+- Round 3: {15, 19, 21} and {23, 27, 31}, new means 18.33, 27
+- The means do not change any more.
+- **{15, 19, 21} and {23, 27, 31}**
+
+</details>
+
+**8.** Group 3, 7, 19, 25, 38, 39 into 2 clusters by k-means, starting with means 3, 7.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {3} and {7, 19, 25, 38, 39}, new means 3, 25.6
+- Round 2: {3, 7} and {19, 25, 38, 39}, new means 5, 30.25
+- Round 3: {3, 7} and {19, 25, 38, 39}, new means 5, 30.25
+- The means do not change any more.
+- **{3, 7} and {19, 25, 38, 39}**
+
+</details>
+
+**9.** Group 3, 10, 17, 21, 32, 37 into 2 clusters by k-means, starting with means 17, 32.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {3, 10, 17, 21} and {32, 37}, new means 12.75, 34.5
+- Round 2: {3, 10, 17, 21} and {32, 37}, new means 12.75, 34.5
+- The means do not change any more.
+- **{3, 10, 17, 21} and {32, 37}**
+
+</details>
+
+**10.** Group 2, 11, 15, 29, 31, 32 into 2 clusters by k-means, starting with means 29, 31.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {2, 11, 15, 29} and {31, 32}, new means 14.25, 31.5
+- Round 2: {2, 11, 15} and {29, 31, 32}, new means 9.33, 30.67
+- Round 3: {2, 11, 15} and {29, 31, 32}, new means 9.33, 30.67
+- The means do not change any more.
+- **{2, 11, 15} and {29, 31, 32}**
+
+</details>
+
+**11.** Group 19, 22, 25, 29, 33, 38 into 2 clusters by k-means, starting with means 33, 19.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {29, 33, 38} and {19, 22, 25}, new means 33.33, 22
+- Round 2: {29, 33, 38} and {19, 22, 25}, new means 33.33, 22
+- The means do not change any more.
+- **{29, 33, 38} and {19, 22, 25}**
+
+</details>
+
+**12.** Group 7, 14, 20, 23, 35, 36 into 2 clusters by k-means, starting with means 7, 20.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {7} and {14, 20, 23, 35, 36}, new means 7, 25.6
+- Round 2: {7, 14} and {20, 23, 35, 36}, new means 10.5, 28.5
+- Round 3: {7, 14} and {20, 23, 35, 36}, new means 10.5, 28.5
+- The means do not change any more.
+- **{7, 14} and {20, 23, 35, 36}**
+
+</details>
+
+**13.** Group 12, 14, 18, 19, 29, 38 into 2 clusters by k-means, starting with means 19, 18.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {19, 29, 38} and {12, 14, 18}, new means 28.67, 14.67
+- Round 2: {29, 38} and {12, 14, 18, 19}, new means 33.5, 15.75
+- Round 3: {29, 38} and {12, 14, 18, 19}, new means 33.5, 15.75
+- The means do not change any more.
+- **{29, 38} and {12, 14, 18, 19}**
+
+</details>
+
+**14.** Group 4, 6, 9, 19, 36, 38 into 2 clusters by k-means, starting with means 9, 4.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {9, 19, 36, 38} and {4, 6}, new means 25.5, 5
+- Round 2: {19, 36, 38} and {4, 6, 9}, new means 31, 6.33
+- Round 3: {19, 36, 38} and {4, 6, 9}, new means 31, 6.33
+- The means do not change any more.
+- **{19, 36, 38} and {4, 6, 9}**
+
+</details>
+
+**15.** Group 11, 14, 17, 22, 33, 37 into 2 clusters by k-means, starting with means 37, 22.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {33, 37} and {11, 14, 17, 22}, new means 35, 16
+- Round 2: {33, 37} and {11, 14, 17, 22}, new means 35, 16
+- The means do not change any more.
+- **{33, 37} and {11, 14, 17, 22}**
+
+</details>
+
+**16.** Group 4, 24, 25, 26, 29, 32 into 2 clusters by k-means, starting with means 25, 4.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {24, 25, 26, 29, 32} and {4}, new means 27.2, 4
+- Round 2: {24, 25, 26, 29, 32} and {4}, new means 27.2, 4
+- The means do not change any more.
+- **{24, 25, 26, 29, 32} and {4}**
+
+</details>
+
+**17.** Group 7, 8, 24, 29, 31, 39 into 2 clusters by k-means, starting with means 31, 39.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {7, 8, 24, 29, 31} and {39}, new means 19.8, 39
+- Round 2: {7, 8, 24, 29} and {31, 39}, new means 17, 35
+- Round 3: {7, 8, 24} and {29, 31, 39}, new means 13, 33
+- Round 4: {7, 8} and {24, 29, 31, 39}, new means 7.5, 30.75
+- Round 5: {7, 8} and {24, 29, 31, 39}, new means 7.5, 30.75
+- The means do not change any more.
+- **{7, 8} and {24, 29, 31, 39}**
+
+</details>
+
+**18.** Group 8, 9, 12, 15, 37, 39 into 2 clusters by k-means, starting with means 37, 39.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {8, 9, 12, 15, 37} and {39}, new means 16.2, 39
+- Round 2: {8, 9, 12, 15} and {37, 39}, new means 11, 38
+- Round 3: {8, 9, 12, 15} and {37, 39}, new means 11, 38
+- The means do not change any more.
+- **{8, 9, 12, 15} and {37, 39}**
+
+</details>
+
+**19.** Group 9, 18, 20, 30, 31, 34 into 2 clusters by k-means, starting with means 20, 18.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {20, 30, 31, 34} and {9, 18}, new means 28.75, 13.5
+- Round 2: {30, 31, 34} and {9, 18, 20}, new means 31.67, 15.67
+- Round 3: {30, 31, 34} and {9, 18, 20}, new means 31.67, 15.67
+- The means do not change any more.
+- **{30, 31, 34} and {9, 18, 20}**
+
+</details>
+
+**20.** Group 1, 5, 7, 26, 30, 39 into 2 clusters by k-means, starting with means 39, 7.
+
+<details><summary>Show the working</summary>
+
+- Round 1: {26, 30, 39} and {1, 5, 7}, new means 31.67, 4.33
+- Round 2: {26, 30, 39} and {1, 5, 7}, new means 31.67, 4.33
+- The means do not change any more.
+- **{26, 30, 39} and {1, 5, 7}**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

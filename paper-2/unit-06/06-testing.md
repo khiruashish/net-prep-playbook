@@ -178,6 +178,207 @@ flowchart TD
 
 Testing shows that something is wrong. Debugging finds why. **Brute force:** print everything. **Backtracking:** go backwards from the failure. **Cause elimination:** guess causes and rule them out one by one; **binary search** through versions finds the change that broke it.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Cyclomatic complexity and test values
+
+V(G) = E − N + 2 = decisions + 1.
+
+**1.** A flow graph has 8 edges and 6 nodes. Find its cyclomatic complexity.
+
+<details><summary>Show the working</summary>
+
+- V(G) = E − N + 2 = 8 − 6 + 2
+- **4**, so at most 4 independent paths must be tested
+
+</details>
+
+**2.** A field accepts whole numbers from 5 to 25. Give the equivalence classes and one test for each.
+
+<details><summary>Show the working</summary>
+
+- Below 5 (not valid): 0
+- 5 to 25 (valid): 15
+- Above 25 (not valid): 35
+- **3 classes, 3 tests**
+
+</details>
+
+**3.** A flow graph has 11 edges and 5 nodes. Find its cyclomatic complexity.
+
+<details><summary>Show the working</summary>
+
+- V(G) = E − N + 2 = 11 − 5 + 2
+- **8**, so at most 8 independent paths must be tested
+
+</details>
+
+**4.** A function has 5 if statements and 1 while loop, and 1 of the conditions joins two tests with &&. Find its cyclomatic complexity.
+
+<details><summary>Show the working</summary>
+
+- Decisions = 5 + 1 + 1 extra for && = 7
+- V(G) = decisions + 1 = **8**
+
+</details>
+
+**5.** A flow graph has 7 edges and 5 nodes. Find its cyclomatic complexity.
+
+<details><summary>Show the working</summary>
+
+- V(G) = E − N + 2 = 7 − 5 + 2
+- **4**, so at most 4 independent paths must be tested
+
+</details>
+
+**6.** A flow graph has 11 edges and 8 nodes. Find its cyclomatic complexity.
+
+<details><summary>Show the working</summary>
+
+- V(G) = E − N + 2 = 11 − 8 + 2
+- **5**, so at most 5 independent paths must be tested
+
+</details>
+
+**7.** A function has 1 if statement and 4 while loops. Find its cyclomatic complexity.
+
+<details><summary>Show the working</summary>
+
+- Decisions = 1 + 4 = 5
+- V(G) = decisions + 1 = **6**
+
+</details>
+
+**8.** A function has 1 if statement and 4 while loops, and 1 of the conditions joins two tests with &&. Find its cyclomatic complexity.
+
+<details><summary>Show the working</summary>
+
+- Decisions = 1 + 4 + 1 extra for && = 6
+- V(G) = decisions + 1 = **7**
+
+</details>
+
+**9.** A field accepts whole numbers from 18 to 58. Give the equivalence classes and one test for each.
+
+<details><summary>Show the working</summary>
+
+- Below 18 (not valid): 13
+- 18 to 58 (valid): 38
+- Above 58 (not valid): 68
+- **3 classes, 3 tests**
+
+</details>
+
+**10.** A field accepts whole numbers from 10 to 60. Give the equivalence classes and one test for each.
+
+<details><summary>Show the working</summary>
+
+- Below 10 (not valid): 5
+- 10 to 60 (valid): 35
+- Above 60 (not valid): 70
+- **3 classes, 3 tests**
+
+</details>
+
+**11.** A function has 5 if statements and 3 while loops. Find its cyclomatic complexity.
+
+<details><summary>Show the working</summary>
+
+- Decisions = 5 + 3 = 8
+- V(G) = decisions + 1 = **9**
+
+</details>
+
+**12.** A field accepts whole numbers from 100 to 150. Give the boundary value tests.
+
+<details><summary>Show the working</summary>
+
+- Test each edge and the values just beside it.
+- **99, 100, 101, 149, 150, 151**
+- 99 and 151 must be refused.
+
+</details>
+
+**13.** A function has 3 if statements and 2 while loops. Find its cyclomatic complexity.
+
+<details><summary>Show the working</summary>
+
+- Decisions = 3 + 2 = 5
+- V(G) = decisions + 1 = **6**
+
+</details>
+
+**14.** A field accepts whole numbers from 100 to 190. Give the boundary value tests.
+
+<details><summary>Show the working</summary>
+
+- Test each edge and the values just beside it.
+- **99, 100, 101, 189, 190, 191**
+- 99 and 191 must be refused.
+
+</details>
+
+**15.** A field accepts whole numbers from 20 to 29. Give the boundary value tests.
+
+<details><summary>Show the working</summary>
+
+- Test each edge and the values just beside it.
+- **19, 20, 21, 28, 29, 30**
+- 19 and 30 must be refused.
+
+</details>
+
+**16.** A function has 2 if statements and 3 while loops. Find its cyclomatic complexity.
+
+<details><summary>Show the working</summary>
+
+- Decisions = 2 + 3 = 5
+- V(G) = decisions + 1 = **6**
+
+</details>
+
+**17.** A field accepts whole numbers from 10 to 30. Give the equivalence classes and one test for each.
+
+<details><summary>Show the working</summary>
+
+- Below 10 (not valid): 5
+- 10 to 30 (valid): 20
+- Above 30 (not valid): 40
+- **3 classes, 3 tests**
+
+</details>
+
+**18.** A function has 2 if statements and 1 while loop. Find its cyclomatic complexity.
+
+<details><summary>Show the working</summary>
+
+- Decisions = 2 + 1 = 3
+- V(G) = decisions + 1 = **4**
+
+</details>
+
+**19.** A function has 5 if statements and 1 while loop. Find its cyclomatic complexity.
+
+<details><summary>Show the working</summary>
+
+- Decisions = 5 + 1 = 6
+- V(G) = decisions + 1 = **7**
+
+</details>
+
+**20.** A field accepts whole numbers from 1 to 51. Give the equivalence classes and one test for each.
+
+<details><summary>Show the working</summary>
+
+- Below 1 (not valid): −4
+- 1 to 51 (valid): 26
+- Above 51 (not valid): 61
+- **3 classes, 3 tests**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

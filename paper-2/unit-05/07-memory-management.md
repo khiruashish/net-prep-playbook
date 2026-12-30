@@ -208,6 +208,1218 @@ flowchart TD
 
 **Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q82.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 120 examples in 6 sets. They are original, not from past papers.
+
+### 20 examples: Paging and segmentation addresses
+
+Paging: divide by the page size. Segmentation: check the limit first, then add the base.
+
+**1.** Segments 0, 1, 2 have bases 711, 1670, 2834 and limits 168, 719, 452. Find the physical address of segment 1, offset 944.
+
+<details><summary>Show the working</summary>
+
+- Is 944 less than the limit 719?
+- **No. This is an addressing error (trap).**
+
+</details>
+
+**2.** Segments 0, 1, 2 have bases 6891, 7715, 7118 and limits 680, 548, 631. Find the physical address of segment 1, offset 623.
+
+<details><summary>Show the working</summary>
+
+- Is 623 less than the limit 548?
+- **No. This is an addressing error (trap).**
+
+</details>
+
+**3.** Segments 0, 1, 2 have bases 7313, 2425, 6853 and limits 501, 165, 524. Find the physical address of segment 1, offset 200.
+
+<details><summary>Show the working</summary>
+
+- Is 200 less than the limit 165?
+- **No. This is an addressing error (trap).**
+
+</details>
+
+**4.** The page size is 512 bytes. Page 3 is in frame 7. Change logical address 1782 to a physical address.
+
+<details><summary>Show the working</summary>
+
+- 1782 ÷ 512 = page 3, offset 246
+- 7 × 512 + 246 = **3830**
+
+</details>
+
+**5.** Segments 0, 1, 2 have bases 8346, 3502, 1791 and limits 201, 496, 736. Find the physical address of segment 2, offset 116.
+
+<details><summary>Show the working</summary>
+
+- Is 116 less than the limit 736?
+- Yes. 1791 + 116 = **1907**
+
+</details>
+
+**6.** Addresses have 24 bits and pages are 512 bytes. Each page table entry takes 2 bytes. How many pages are there, and how big is the page table?
+
+<details><summary>Show the working</summary>
+
+- Offset = 9 bits, so the page number has 24 − 9 = 15 bits
+- Pages = 2¹⁵ = **32,768**
+- Table = 32,768 × 2 = **64 KB**
+
+</details>
+
+**7.** The page size is 512 bytes. Page 1 is in frame 5. Change logical address 636 to a physical address.
+
+<details><summary>Show the working</summary>
+
+- 636 ÷ 512 = page 1, offset 124
+- 5 × 512 + 124 = **2684**
+
+</details>
+
+**8.** The page size is 512 bytes. Page 3 is in frame 5. Change logical address 1632 to a physical address.
+
+<details><summary>Show the working</summary>
+
+- 1632 ÷ 512 = page 3, offset 96
+- 5 × 512 + 96 = **2656**
+
+</details>
+
+**9.** Addresses have 16 bits and pages are 2048 bytes. Each page table entry takes 8 bytes. How many pages are there, and how big is the page table?
+
+<details><summary>Show the working</summary>
+
+- Offset = 11 bits, so the page number has 16 − 11 = 5 bits
+- Pages = 2⁵ = **32**
+- Table = 32 × 8 = **256 bytes**
+
+</details>
+
+**10.** Addresses have 32 bits and pages are 512 bytes. Each page table entry takes 4 bytes. How many pages are there, and how big is the page table?
+
+<details><summary>Show the working</summary>
+
+- Offset = 9 bits, so the page number has 32 − 9 = 23 bits
+- Pages = 2²³ = **8,388,608**
+- Table = 8,388,608 × 4 = **32 MB**
+
+</details>
+
+**11.** The page size is 256 bytes. Page 3 is in frame 13. Change logical address 884 to a physical address.
+
+<details><summary>Show the working</summary>
+
+- 884 ÷ 256 = page 3, offset 116
+- 13 × 256 + 116 = **3444**
+
+</details>
+
+**12.** Segments 0, 1, 2 have bases 4563, 2625, 8103 and limits 745, 760, 746. Find the physical address of segment 1, offset 246.
+
+<details><summary>Show the working</summary>
+
+- Is 246 less than the limit 760?
+- Yes. 2625 + 246 = **2871**
+
+</details>
+
+**13.** Addresses have 20 bits and pages are 4096 bytes. Each page table entry takes 2 bytes. How many pages are there, and how big is the page table?
+
+<details><summary>Show the working</summary>
+
+- Offset = 12 bits, so the page number has 20 − 12 = 8 bits
+- Pages = 2⁸ = **256**
+- Table = 256 × 2 = **512 bytes**
+
+</details>
+
+**14.** Segments 0, 1, 2 have bases 4578, 6876, 8044 and limits 889, 531, 364. Find the physical address of segment 2, offset 626.
+
+<details><summary>Show the working</summary>
+
+- Is 626 less than the limit 364?
+- **No. This is an addressing error (trap).**
+
+</details>
+
+**15.** The page size is 4096 bytes. Page 3 is in frame 22. Change logical address 15672 to a physical address.
+
+<details><summary>Show the working</summary>
+
+- 15672 ÷ 4096 = page 3, offset 3384
+- 22 × 4096 + 3384 = **93496**
+
+</details>
+
+**16.** Segments 0, 1, 2 have bases 6339, 1016, 1404 and limits 552, 834, 545. Find the physical address of segment 0, offset 175.
+
+<details><summary>Show the working</summary>
+
+- Is 175 less than the limit 552?
+- Yes. 6339 + 175 = **6514**
+
+</details>
+
+**17.** Segments 0, 1, 2 have bases 6063, 8185, 3509 and limits 127, 876, 500. Find the physical address of segment 1, offset 764.
+
+<details><summary>Show the working</summary>
+
+- Is 764 less than the limit 876?
+- Yes. 8185 + 764 = **8949**
+
+</details>
+
+**18.** The page size is 4096 bytes. Page 3 is in frame 15. Change logical address 12570 to a physical address.
+
+<details><summary>Show the working</summary>
+
+- 12570 ÷ 4096 = page 3, offset 282
+- 15 × 4096 + 282 = **61722**
+
+</details>
+
+**19.** The page size is 256 bytes. Page 3 is in frame 4. Change logical address 839 to a physical address.
+
+<details><summary>Show the working</summary>
+
+- 839 ÷ 256 = page 3, offset 71
+- 4 × 256 + 71 = **1095**
+
+</details>
+
+**20.** Segments 0, 1, 2 have bases 8335, 1047, 8279 and limits 559, 700, 301. Find the physical address of segment 2, offset 789.
+
+<details><summary>Show the working</summary>
+
+- Is 789 less than the limit 301?
+- **No. This is an addressing error (trap).**
+
+</details>
+
+### 20 examples: FIFO page replacement
+
+The page that came in first goes out first. A hit does not change the order.
+
+**1.** There are 3 empty frames. The pages asked for are 4, 1, 4, 6, 0, 6, 0, 4, 3, 6, 0, 6. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 4 fault; 1 fault; 4 hit; 6 fault; 0 fault (out 4); 6 hit; 0 hit; 4 fault (out 1); 3 fault (out 6); 6 fault (out 0); 0 fault (out 4); 6 hit
+- **8 faults**, 4 hits
+
+</details>
+
+**2.** There are 4 empty frames. The pages asked for are 6, 5, 2, 1, 4, 2, 0, 1, 6, 1, 4, 6. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 6 fault; 5 fault; 2 fault; 1 fault; 4 fault (out 6); 2 hit; 0 fault (out 5); 1 hit; 6 fault (out 2); 1 hit; 4 hit; 6 hit
+- **7 faults**, 5 hits
+
+</details>
+
+**3.** There are 4 empty frames. The pages asked for are 6, 4, 1, 5, 0, 6, 2, 6, 5, 2, 6, 0. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 6 fault; 4 fault; 1 fault; 5 fault; 0 fault (out 6); 6 fault (out 4); 2 fault (out 1); 6 hit; 5 hit; 2 hit; 6 hit; 0 hit
+- **7 faults**, 5 hits
+
+</details>
+
+**4.** There are 3 empty frames. The pages asked for are 3, 0, 6, 0, 6, 5, 4, 6, 5, 4, 3, 2. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 3 fault; 0 fault; 6 fault; 0 hit; 6 hit; 5 fault (out 3); 4 fault (out 0); 6 hit; 5 hit; 4 hit; 3 fault (out 6); 2 fault (out 5)
+- **7 faults**, 5 hits
+
+</details>
+
+**5.** There are 3 empty frames. The pages asked for are 1, 3, 6, 3, 5, 0, 3, 0, 1, 5, 0, 6. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 1 fault; 3 fault; 6 fault; 3 hit; 5 fault (out 1); 0 fault (out 3); 3 fault (out 6); 0 hit; 1 fault (out 5); 5 fault (out 0); 0 fault (out 3); 6 fault (out 1)
+- **10 faults**, 2 hits
+
+</details>
+
+**6.** There are 4 empty frames. The pages asked for are 5, 1, 0, 3, 4, 1, 5, 0, 6, 1, 2, 5. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 5 fault; 1 fault; 0 fault; 3 fault; 4 fault (out 5); 1 hit; 5 fault (out 1); 0 hit; 6 fault (out 0); 1 fault (out 3); 2 fault (out 4); 5 hit
+- **9 faults**, 3 hits
+
+</details>
+
+**7.** There are 3 empty frames. The pages asked for are 1, 6, 2, 6, 3, 4, 0, 6, 3, 1, 4, 1. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 1 fault; 6 fault; 2 fault; 6 hit; 3 fault (out 1); 4 fault (out 6); 0 fault (out 2); 6 fault (out 3); 3 fault (out 4); 1 fault (out 0); 4 fault (out 6); 1 hit
+- **10 faults**, 2 hits
+
+</details>
+
+**8.** There are 3 empty frames. The pages asked for are 5, 0, 5, 1, 3, 1, 5, 1, 0, 2, 1, 2. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 5 fault; 0 fault; 5 hit; 1 fault; 3 fault (out 5); 1 hit; 5 fault (out 0); 1 hit; 0 fault (out 1); 2 fault (out 3); 1 fault (out 5); 2 hit
+- **8 faults**, 4 hits
+
+</details>
+
+**9.** There are 3 empty frames. The pages asked for are 4, 2, 5, 3, 4, 1, 6, 1, 6, 1, 2, 1. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 4 fault; 2 fault; 5 fault; 3 fault (out 4); 4 fault (out 2); 1 fault (out 5); 6 fault (out 3); 1 hit; 6 hit; 1 hit; 2 fault (out 4); 1 hit
+- **8 faults**, 4 hits
+
+</details>
+
+**10.** There are 3 empty frames. The pages asked for are 3, 1, 5, 4, 3, 0, 4, 5, 4, 0, 6, 2. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 3 fault; 1 fault; 5 fault; 4 fault (out 3); 3 fault (out 1); 0 fault (out 5); 4 hit; 5 fault (out 4); 4 fault (out 3); 0 hit; 6 fault (out 0); 2 fault (out 5)
+- **10 faults**, 2 hits
+
+</details>
+
+**11.** There are 3 empty frames. The pages asked for are 0, 2, 6, 0, 4, 0, 2, 1, 0, 2, 0, 5. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 0 fault; 2 fault; 6 fault; 0 hit; 4 fault (out 0); 0 fault (out 2); 2 fault (out 6); 1 fault (out 4); 0 hit; 2 hit; 0 hit; 5 fault (out 0)
+- **8 faults**, 4 hits
+
+</details>
+
+**12.** There are 3 empty frames. The pages asked for are 3, 5, 1, 4, 2, 5, 1, 3, 2, 3, 1, 0. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 3 fault; 5 fault; 1 fault; 4 fault (out 3); 2 fault (out 5); 5 fault (out 1); 1 fault (out 4); 3 fault (out 2); 2 fault (out 5); 3 hit; 1 hit; 0 fault (out 1)
+- **10 faults**, 2 hits
+
+</details>
+
+**13.** There are 4 empty frames. The pages asked for are 3, 5, 2, 4, 2, 5, 0, 5, 1, 0, 2, 1. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 3 fault; 5 fault; 2 fault; 4 fault; 2 hit; 5 hit; 0 fault (out 3); 5 hit; 1 fault (out 5); 0 hit; 2 hit; 1 hit
+- **6 faults**, 6 hits
+
+</details>
+
+**14.** There are 3 empty frames. The pages asked for are 6, 4, 1, 3, 6, 4, 3, 4, 2, 0, 1, 4. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 6 fault; 4 fault; 1 fault; 3 fault (out 6); 6 fault (out 4); 4 fault (out 1); 3 hit; 4 hit; 2 fault (out 3); 0 fault (out 6); 1 fault (out 4); 4 fault (out 2)
+- **10 faults**, 2 hits
+
+</details>
+
+**15.** There are 3 empty frames. The pages asked for are 6, 2, 1, 5, 1, 4, 0, 4, 1, 4, 5, 4. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 6 fault; 2 fault; 1 fault; 5 fault (out 6); 1 hit; 4 fault (out 2); 0 fault (out 1); 4 hit; 1 fault (out 5); 4 hit; 5 fault (out 4); 4 fault (out 0)
+- **9 faults**, 3 hits
+
+</details>
+
+**16.** There are 3 empty frames. The pages asked for are 2, 0, 6, 1, 6, 3, 1, 0, 6, 0, 4, 0. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 2 fault; 0 fault; 6 fault; 1 fault (out 2); 6 hit; 3 fault (out 0); 1 hit; 0 fault (out 6); 6 fault (out 1); 0 hit; 4 fault (out 3); 0 hit
+- **8 faults**, 4 hits
+
+</details>
+
+**17.** There are 3 empty frames. The pages asked for are 1, 2, 5, 6, 3, 4, 6, 0, 1, 2, 3, 2. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 1 fault; 2 fault; 5 fault; 6 fault (out 1); 3 fault (out 2); 4 fault (out 5); 6 hit; 0 fault (out 6); 1 fault (out 3); 2 fault (out 4); 3 fault (out 0); 2 hit
+- **10 faults**, 2 hits
+
+</details>
+
+**18.** There are 3 empty frames. The pages asked for are 2, 5, 3, 0, 4, 5, 6, 5, 2, 5, 4, 5. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 2 fault; 5 fault; 3 fault; 0 fault (out 2); 4 fault (out 5); 5 fault (out 3); 6 fault (out 0); 5 hit; 2 fault (out 4); 5 hit; 4 fault (out 5); 5 fault (out 6)
+- **10 faults**, 2 hits
+
+</details>
+
+**19.** There are 4 empty frames. The pages asked for are 3, 2, 5, 4, 2, 3, 2, 4, 5, 3, 1, 5. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 3 fault; 2 fault; 5 fault; 4 fault; 2 hit; 3 hit; 2 hit; 4 hit; 5 hit; 3 hit; 1 fault (out 3); 5 hit
+- **5 faults**, 7 hits
+
+</details>
+
+**20.** There are 4 empty frames. The pages asked for are 5, 2, 6, 0, 1, 3, 0, 4, 1, 5, 4, 0. How many page faults happen with FIFO?
+
+<details><summary>Show the working</summary>
+
+- 5 fault; 2 fault; 6 fault; 0 fault; 1 fault (out 5); 3 fault (out 2); 0 hit; 4 fault (out 6); 1 hit; 5 fault (out 0); 4 hit; 0 fault (out 1)
+- **9 faults**, 3 hits
+
+</details>
+
+### 20 examples: LRU page replacement
+
+The page not used for the longest time goes out. A hit makes a page fresh again.
+
+**1.** There are 4 empty frames. The pages asked for are 0, 4, 1, 4, 0, 6, 5, 4, 2, 6, 3, 6. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 0 fault; 4 fault; 1 fault; 4 hit; 0 hit; 6 fault; 5 fault (out 1); 4 hit; 2 fault (out 0); 6 hit; 3 fault (out 5); 6 hit
+- **7 faults**, 5 hits
+
+</details>
+
+**2.** There are 3 empty frames. The pages asked for are 1, 3, 2, 5, 6, 4, 6, 4, 6, 2, 1, 2. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 1 fault; 3 fault; 2 fault; 5 fault (out 1); 6 fault (out 3); 4 fault (out 2); 6 hit; 4 hit; 6 hit; 2 fault (out 5); 1 fault (out 4); 2 hit
+- **8 faults**, 4 hits
+
+</details>
+
+**3.** There are 3 empty frames. The pages asked for are 4, 3, 0, 5, 2, 3, 1, 3, 5, 6, 5, 4. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 4 fault; 3 fault; 0 fault; 5 fault (out 4); 2 fault (out 3); 3 fault (out 0); 1 fault (out 5); 3 hit; 5 fault (out 2); 6 fault (out 1); 5 hit; 4 fault (out 3)
+- **10 faults**, 2 hits
+
+</details>
+
+**4.** There are 4 empty frames. The pages asked for are 1, 4, 0, 1, 6, 3, 2, 1, 6, 5, 3, 0. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 1 fault; 4 fault; 0 fault; 1 hit; 6 fault; 3 fault (out 4); 2 fault (out 0); 1 hit; 6 hit; 5 fault (out 3); 3 fault (out 2); 0 fault (out 1)
+- **9 faults**, 3 hits
+
+</details>
+
+**5.** There are 3 empty frames. The pages asked for are 1, 3, 5, 4, 3, 4, 2, 0, 1, 2, 5, 6. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 1 fault; 3 fault; 5 fault; 4 fault (out 1); 3 hit; 4 hit; 2 fault (out 5); 0 fault (out 3); 1 fault (out 4); 2 hit; 5 fault (out 0); 6 fault (out 1)
+- **9 faults**, 3 hits
+
+</details>
+
+**6.** There are 3 empty frames. The pages asked for are 2, 5, 2, 0, 5, 2, 0, 2, 5, 6, 2, 4. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 2 fault; 5 fault; 2 hit; 0 fault; 5 hit; 2 hit; 0 hit; 2 hit; 5 hit; 6 fault (out 0); 2 hit; 4 fault (out 5)
+- **5 faults**, 7 hits
+
+</details>
+
+**7.** There are 3 empty frames. The pages asked for are 3, 4, 3, 1, 4, 0, 5, 6, 4, 0, 2, 1. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 3 fault; 4 fault; 3 hit; 1 fault; 4 hit; 0 fault (out 3); 5 fault (out 1); 6 fault (out 4); 4 fault (out 0); 0 fault (out 5); 2 fault (out 6); 1 fault (out 4)
+- **10 faults**, 2 hits
+
+</details>
+
+**8.** There are 3 empty frames. The pages asked for are 5, 3, 4, 0, 6, 0, 1, 0, 5, 2, 4, 5. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 5 fault; 3 fault; 4 fault; 0 fault (out 5); 6 fault (out 3); 0 hit; 1 fault (out 4); 0 hit; 5 fault (out 6); 2 fault (out 1); 4 fault (out 0); 5 hit
+- **9 faults**, 3 hits
+
+</details>
+
+**9.** There are 4 empty frames. The pages asked for are 4, 6, 5, 3, 6, 1, 4, 1, 6, 3, 1, 0. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 4 fault; 6 fault; 5 fault; 3 fault; 6 hit; 1 fault (out 4); 4 fault (out 5); 1 hit; 6 hit; 3 hit; 1 hit; 0 fault (out 4)
+- **7 faults**, 5 hits
+
+</details>
+
+**10.** There are 3 empty frames. The pages asked for are 3, 1, 2, 6, 1, 4, 3, 1, 3, 1, 2, 0. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 3 fault; 1 fault; 2 fault; 6 fault (out 3); 1 hit; 4 fault (out 2); 3 fault (out 6); 1 hit; 3 hit; 1 hit; 2 fault (out 4); 0 fault (out 3)
+- **8 faults**, 4 hits
+
+</details>
+
+**11.** There are 4 empty frames. The pages asked for are 6, 4, 5, 3, 6, 0, 1, 4, 0, 4, 2, 1. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 6 fault; 4 fault; 5 fault; 3 fault; 6 hit; 0 fault (out 4); 1 fault (out 5); 4 fault (out 3); 0 hit; 4 hit; 2 fault (out 6); 1 hit
+- **8 faults**, 4 hits
+
+</details>
+
+**12.** There are 4 empty frames. The pages asked for are 2, 1, 3, 0, 1, 0, 2, 3, 1, 2, 0, 4. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 2 fault; 1 fault; 3 fault; 0 fault; 1 hit; 0 hit; 2 hit; 3 hit; 1 hit; 2 hit; 0 hit; 4 fault (out 3)
+- **5 faults**, 7 hits
+
+</details>
+
+**13.** There are 3 empty frames. The pages asked for are 0, 1, 2, 6, 0, 4, 1, 2, 1, 0, 2, 4. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 0 fault; 1 fault; 2 fault; 6 fault (out 0); 0 fault (out 1); 4 fault (out 2); 1 fault (out 6); 2 fault (out 0); 1 hit; 0 fault (out 4); 2 hit; 4 fault (out 1)
+- **10 faults**, 2 hits
+
+</details>
+
+**14.** There are 3 empty frames. The pages asked for are 5, 0, 6, 1, 0, 1, 4, 6, 2, 5, 0, 6. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 5 fault; 0 fault; 6 fault; 1 fault (out 5); 0 hit; 1 hit; 4 fault (out 6); 6 fault (out 0); 2 fault (out 1); 5 fault (out 4); 0 fault (out 6); 6 fault (out 2)
+- **10 faults**, 2 hits
+
+</details>
+
+**15.** There are 3 empty frames. The pages asked for are 4, 0, 5, 1, 0, 2, 5, 1, 5, 6, 4, 5. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 4 fault; 0 fault; 5 fault; 1 fault (out 4); 0 hit; 2 fault (out 5); 5 fault (out 1); 1 fault (out 0); 5 hit; 6 fault (out 2); 4 fault (out 1); 5 hit
+- **9 faults**, 3 hits
+
+</details>
+
+**16.** There are 3 empty frames. The pages asked for are 5, 3, 0, 3, 4, 6, 3, 4, 2, 4, 2, 0. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 5 fault; 3 fault; 0 fault; 3 hit; 4 fault (out 5); 6 fault (out 0); 3 hit; 4 hit; 2 fault (out 6); 4 hit; 2 hit; 0 fault (out 3)
+- **7 faults**, 5 hits
+
+</details>
+
+**17.** There are 3 empty frames. The pages asked for are 6, 4, 2, 4, 0, 1, 2, 0, 4, 5, 0, 2. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 6 fault; 4 fault; 2 fault; 4 hit; 0 fault (out 6); 1 fault (out 2); 2 fault (out 4); 0 hit; 4 fault (out 1); 5 fault (out 2); 0 hit; 2 fault (out 4)
+- **9 faults**, 3 hits
+
+</details>
+
+**18.** There are 4 empty frames. The pages asked for are 0, 4, 6, 1, 3, 1, 3, 4, 1, 0, 4, 1. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 0 fault; 4 fault; 6 fault; 1 fault; 3 fault (out 0); 1 hit; 3 hit; 4 hit; 1 hit; 0 fault (out 6); 4 hit; 1 hit
+- **6 faults**, 6 hits
+
+</details>
+
+**19.** There are 4 empty frames. The pages asked for are 0, 2, 5, 6, 4, 3, 4, 0, 5, 1, 2, 1. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 0 fault; 2 fault; 5 fault; 6 fault; 4 fault (out 0); 3 fault (out 2); 4 hit; 0 fault (out 5); 5 fault (out 6); 1 fault (out 3); 2 fault (out 4); 1 hit
+- **10 faults**, 2 hits
+
+</details>
+
+**20.** There are 4 empty frames. The pages asked for are 4, 0, 4, 5, 6, 1, 5, 3, 4, 6, 5, 2. How many page faults happen with LRU?
+
+<details><summary>Show the working</summary>
+
+- 4 fault; 0 fault; 4 hit; 5 fault; 6 fault; 1 fault (out 0); 5 hit; 3 fault (out 4); 4 fault (out 6); 6 fault (out 1); 5 hit; 2 fault (out 3)
+- **9 faults**, 3 hits
+
+</details>
+
+### 20 examples: Optimal page replacement
+
+The page that will not be needed for the longest time goes out.
+
+**1.** There are 3 empty frames. The pages asked for are 3, 6, 0, 3, 0, 6, 2, 0, 4, 2, 5, 0. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 3 fault; 6 fault; 0 fault; 3 hit; 0 hit; 6 hit; 2 fault (out 3); 0 hit; 4 fault (out 6); 2 hit; 5 fault (out 2); 0 hit
+- **6 faults**, 6 hits
+
+</details>
+
+**2.** There are 3 empty frames. The pages asked for are 5, 1, 2, 3, 6, 4, 2, 1, 3, 6, 1, 0. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 5 fault; 1 fault; 2 fault; 3 fault (out 5); 6 fault (out 3); 4 fault (out 6); 2 hit; 1 hit; 3 fault (out 2); 6 fault (out 4); 1 hit; 0 fault (out 1)
+- **9 faults**, 3 hits
+
+</details>
+
+**3.** There are 4 empty frames. The pages asked for are 3, 1, 4, 0, 2, 1, 4, 6, 5, 6, 5, 1. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 3 fault; 1 fault; 4 fault; 0 fault; 2 fault (out 3); 1 hit; 4 hit; 6 fault (out 4); 5 fault (out 0); 6 hit; 5 hit; 1 hit
+- **7 faults**, 5 hits
+
+</details>
+
+**4.** There are 3 empty frames. The pages asked for are 2, 6, 3, 1, 2, 4, 5, 6, 1, 6, 0, 4. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 2 fault; 6 fault; 3 fault; 1 fault (out 3); 2 hit; 4 fault (out 2); 5 fault (out 4); 6 hit; 1 hit; 6 hit; 0 fault (out 6); 4 fault (out 1)
+- **8 faults**, 4 hits
+
+</details>
+
+**5.** There are 3 empty frames. The pages asked for are 0, 4, 5, 1, 4, 2, 5, 0, 5, 2, 5, 4. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 0 fault; 4 fault; 5 fault; 1 fault (out 0); 4 hit; 2 fault (out 1); 5 hit; 0 fault (out 4); 5 hit; 2 hit; 5 hit; 4 fault (out 5)
+- **7 faults**, 5 hits
+
+</details>
+
+**6.** There are 3 empty frames. The pages asked for are 6, 2, 5, 0, 4, 6, 0, 4, 1, 5, 0, 1. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 6 fault; 2 fault; 5 fault; 0 fault (out 2); 4 fault (out 5); 6 hit; 0 hit; 4 hit; 1 fault (out 6); 5 fault (out 4); 0 hit; 1 hit
+- **7 faults**, 5 hits
+
+</details>
+
+**7.** There are 3 empty frames. The pages asked for are 4, 3, 4, 5, 4, 6, 4, 6, 5, 2, 4, 3. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 4 fault; 3 fault; 4 hit; 5 fault; 4 hit; 6 fault (out 3); 4 hit; 6 hit; 5 hit; 2 fault (out 5); 4 hit; 3 fault (out 4)
+- **6 faults**, 6 hits
+
+</details>
+
+**8.** There are 4 empty frames. The pages asked for are 3, 5, 4, 6, 0, 5, 1, 4, 5, 1, 4, 6. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 3 fault; 5 fault; 4 fault; 6 fault; 0 fault (out 3); 5 hit; 1 fault (out 0); 4 hit; 5 hit; 1 hit; 4 hit; 6 hit
+- **6 faults**, 6 hits
+
+</details>
+
+**9.** There are 4 empty frames. The pages asked for are 5, 0, 1, 3, 5, 2, 5, 3, 0, 4, 5, 1. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 5 fault; 0 fault; 1 fault; 3 fault; 5 hit; 2 fault (out 1); 5 hit; 3 hit; 0 hit; 4 fault (out 0); 5 hit; 1 fault (out 5)
+- **7 faults**, 5 hits
+
+</details>
+
+**10.** There are 4 empty frames. The pages asked for are 2, 4, 0, 2, 0, 3, 1, 6, 4, 0, 4, 2. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 2 fault; 4 fault; 0 fault; 2 hit; 0 hit; 3 fault; 1 fault (out 3); 6 fault (out 1); 4 hit; 0 hit; 4 hit; 2 hit
+- **6 faults**, 6 hits
+
+</details>
+
+**11.** There are 4 empty frames. The pages asked for are 5, 2, 0, 6, 4, 6, 4, 5, 0, 6, 0, 5. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 5 fault; 2 fault; 0 fault; 6 fault; 4 fault (out 2); 6 hit; 4 hit; 5 hit; 0 hit; 6 hit; 0 hit; 5 hit
+- **5 faults**, 7 hits
+
+</details>
+
+**12.** There are 3 empty frames. The pages asked for are 4, 1, 4, 2, 1, 5, 2, 5, 4, 6, 3, 0. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 4 fault; 1 fault; 4 hit; 2 fault; 1 hit; 5 fault (out 1); 2 hit; 5 hit; 4 hit; 6 fault (out 4); 3 fault (out 2); 0 fault (out 5)
+- **7 faults**, 5 hits
+
+</details>
+
+**13.** There are 3 empty frames. The pages asked for are 6, 4, 5, 4, 6, 0, 6, 3, 4, 0, 4, 1. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 6 fault; 4 fault; 5 fault; 4 hit; 6 hit; 0 fault (out 5); 6 hit; 3 fault (out 6); 4 hit; 0 hit; 4 hit; 1 fault (out 4)
+- **6 faults**, 6 hits
+
+</details>
+
+**14.** There are 4 empty frames. The pages asked for are 1, 4, 2, 3, 4, 6, 1, 3, 6, 3, 6, 1. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 1 fault; 4 fault; 2 fault; 3 fault; 4 hit; 6 fault (out 4); 1 hit; 3 hit; 6 hit; 3 hit; 6 hit; 1 hit
+- **5 faults**, 7 hits
+
+</details>
+
+**15.** There are 3 empty frames. The pages asked for are 1, 6, 5, 2, 4, 5, 2, 3, 0, 4, 0, 6. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 1 fault; 6 fault; 5 fault; 2 fault (out 1); 4 fault (out 6); 5 hit; 2 hit; 3 fault (out 5); 0 fault (out 2); 4 hit; 0 hit; 6 fault (out 4)
+- **8 faults**, 4 hits
+
+</details>
+
+**16.** There are 3 empty frames. The pages asked for are 0, 6, 0, 4, 5, 0, 2, 6, 1, 2, 3, 1. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 0 fault; 6 fault; 0 hit; 4 fault; 5 fault (out 4); 0 hit; 2 fault (out 0); 6 hit; 1 fault (out 6); 2 hit; 3 fault (out 5); 1 hit
+- **7 faults**, 5 hits
+
+</details>
+
+**17.** There are 3 empty frames. The pages asked for are 2, 4, 1, 6, 1, 3, 4, 6, 2, 6, 1, 5. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 2 fault; 4 fault; 1 fault; 6 fault (out 2); 1 hit; 3 fault (out 1); 4 hit; 6 hit; 2 fault (out 4); 6 hit; 1 fault (out 6); 5 fault (out 3)
+- **8 faults**, 4 hits
+
+</details>
+
+**18.** There are 3 empty frames. The pages asked for are 4, 1, 5, 3, 1, 3, 2, 0, 4, 1, 2, 3. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 4 fault; 1 fault; 5 fault; 3 fault (out 5); 1 hit; 3 hit; 2 fault (out 3); 0 fault (out 2); 4 hit; 1 hit; 2 fault (out 4); 3 fault (out 1)
+- **8 faults**, 4 hits
+
+</details>
+
+**19.** There are 3 empty frames. The pages asked for are 1, 3, 2, 1, 6, 2, 5, 2, 5, 6, 2, 1. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 1 fault; 3 fault; 2 fault; 1 hit; 6 fault (out 3); 2 hit; 5 fault (out 1); 2 hit; 5 hit; 6 hit; 2 hit; 1 fault (out 2)
+- **6 faults**, 6 hits
+
+</details>
+
+**20.** There are 3 empty frames. The pages asked for are 5, 1, 3, 1, 2, 6, 3, 2, 4, 5, 1, 6. How many page faults happen with Optimal?
+
+<details><summary>Show the working</summary>
+
+- 5 fault; 1 fault; 3 fault; 1 hit; 2 fault (out 1); 6 fault (out 5); 3 hit; 2 hit; 4 fault (out 3); 5 fault (out 2); 1 fault (out 4); 6 hit
+- **8 faults**, 4 hits
+
+</details>
+
+### 20 examples: Effective access time
+
+Average of the two cases, each multiplied by how often it happens.
+
+**1.** The TLB takes 10 ns and is right 98% of the time. Memory takes 200 ns. The page table is in memory (one level). Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- TLB hit: 10 + 200 = 210 ns
+- TLB miss: 10 + 200 + 200 = 410 ns
+- 0.98 × 210 + 0.02 × 410 = **214 ns**
+
+</details>
+
+**2.** The TLB takes 20 ns and is right 90% of the time. Memory takes 100 ns. The page table is in memory (one level). Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- TLB hit: 20 + 100 = 120 ns
+- TLB miss: 20 + 100 + 100 = 220 ns
+- 0.9 × 120 + 0.1 × 220 = **130 ns**
+
+</details>
+
+**3.** The TLB takes 20 ns and is right 98% of the time. Memory takes 100 ns. The page table is in memory (one level). Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- TLB hit: 20 + 100 = 120 ns
+- TLB miss: 20 + 100 + 100 = 220 ns
+- 0.98 × 120 + 0.02 × 220 = **122 ns**
+
+</details>
+
+**4.** The TLB takes 10 ns and is right 80% of the time. Memory takes 150 ns. The page table is in memory (one level). Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- TLB hit: 10 + 150 = 160 ns
+- TLB miss: 10 + 150 + 150 = 310 ns
+- 0.8 × 160 + 0.2 × 310 = **190 ns**
+
+</details>
+
+**5.** Memory takes 100 ns and a page fault takes 10 ms. One access in 5,000 faults. Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- Fault rate p = 0.0002, and 10 ms = 10,000,000 ns
+- (1 − p) × 100 + p × 10,000,000
+- **2,100 ns**
+
+</details>
+
+**6.** Memory takes 200 ns and a page fault takes 10 ms. One access in 2,000 faults. Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- Fault rate p = 0.0005, and 10 ms = 10,000,000 ns
+- (1 − p) × 200 + p × 10,000,000
+- **5,199.9 ns**
+
+</details>
+
+**7.** Memory takes 200 ns and a page fault takes 5 ms. One access in 1,000 faults. Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- Fault rate p = 0.001, and 5 ms = 5,000,000 ns
+- (1 − p) × 200 + p × 5,000,000
+- **5,199.8 ns**
+
+</details>
+
+**8.** The TLB takes 10 ns and is right 90% of the time. Memory takes 100 ns. The page table is in memory (one level). Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- TLB hit: 10 + 100 = 110 ns
+- TLB miss: 10 + 100 + 100 = 210 ns
+- 0.9 × 110 + 0.1 × 210 = **120 ns**
+
+</details>
+
+**9.** The TLB takes 10 ns and is right 85% of the time. Memory takes 150 ns. The page table is in memory (one level). Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- TLB hit: 10 + 150 = 160 ns
+- TLB miss: 10 + 150 + 150 = 310 ns
+- 0.85 × 160 + 0.15 × 310 = **182.5 ns**
+
+</details>
+
+**10.** Memory takes 100 ns and a page fault takes 5 ms. One access in 100,000 faults. Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- Fault rate p = 0.00001, and 5 ms = 5,000,000 ns
+- (1 − p) × 100 + p × 5,000,000
+- **150 ns**
+
+</details>
+
+**11.** The TLB takes 20 ns and is right 80% of the time. Memory takes 100 ns. The page table is in memory (one level). Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- TLB hit: 20 + 100 = 120 ns
+- TLB miss: 20 + 100 + 100 = 220 ns
+- 0.8 × 120 + 0.2 × 220 = **140 ns**
+
+</details>
+
+**12.** The TLB takes 10 ns and is right 95% of the time. Memory takes 200 ns. The page table is in memory (one level). Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- TLB hit: 10 + 200 = 210 ns
+- TLB miss: 10 + 200 + 200 = 410 ns
+- 0.95 × 210 + 0.05 × 410 = **220 ns**
+
+</details>
+
+**13.** Memory takes 200 ns and a page fault takes 8 ms. One access in 2,000 faults. Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- Fault rate p = 0.0005, and 8 ms = 8,000,000 ns
+- (1 − p) × 200 + p × 8,000,000
+- **4,199.9 ns**
+
+</details>
+
+**14.** Memory takes 100 ns and a page fault takes 8 ms. One access in 10,000 faults. Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- Fault rate p = 0.0001, and 8 ms = 8,000,000 ns
+- (1 − p) × 100 + p × 8,000,000
+- **900 ns**
+
+</details>
+
+**15.** The TLB takes 5 ns and is right 95% of the time. Memory takes 100 ns. The page table is in memory (one level). Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- TLB hit: 5 + 100 = 105 ns
+- TLB miss: 5 + 100 + 100 = 205 ns
+- 0.95 × 105 + 0.05 × 205 = **110 ns**
+
+</details>
+
+**16.** The TLB takes 20 ns and is right 80% of the time. Memory takes 150 ns. The page table is in memory (one level). Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- TLB hit: 20 + 150 = 170 ns
+- TLB miss: 20 + 150 + 150 = 320 ns
+- 0.8 × 170 + 0.2 × 320 = **200 ns**
+
+</details>
+
+**17.** Memory takes 200 ns and a page fault takes 8 ms. One access in 10,000 faults. Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- Fault rate p = 0.0001, and 8 ms = 8,000,000 ns
+- (1 − p) × 200 + p × 8,000,000
+- **1,000 ns**
+
+</details>
+
+**18.** The TLB takes 20 ns and is right 90% of the time. Memory takes 150 ns. The page table is in memory (one level). Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- TLB hit: 20 + 150 = 170 ns
+- TLB miss: 20 + 150 + 150 = 320 ns
+- 0.9 × 170 + 0.1 × 320 = **185 ns**
+
+</details>
+
+**19.** Memory takes 100 ns and a page fault takes 5 ms. One access in 5,000 faults. Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- Fault rate p = 0.0002, and 5 ms = 5,000,000 ns
+- (1 − p) × 100 + p × 5,000,000
+- **1,100 ns**
+
+</details>
+
+**20.** The TLB takes 5 ns and is right 80% of the time. Memory takes 200 ns. The page table is in memory (one level). Find the effective access time.
+
+<details><summary>Show the working</summary>
+
+- TLB hit: 5 + 200 = 205 ns
+- TLB miss: 5 + 200 + 200 = 405 ns
+- 0.8 × 205 + 0.2 × 405 = **245 ns**
+
+</details>
+
+### 20 examples: First fit, best fit and worst fit
+
+After each step, write the new size of the hole. The rest of a hole can be used again.
+
+**1.** Free holes are 450, 200, 350, 300, 500 KB, in this order. Place processes of 460, 400, 160, 360 KB with worst fit.
+
+<details><summary>Show the working</summary>
+
+- Take the largest hole.
+- 460 KB goes in hole 5 (500 KB), 40 KB left
+- 400 KB goes in hole 1 (450 KB), 50 KB left
+- 160 KB goes in hole 3 (350 KB), 190 KB left
+- 360 KB does not fit anywhere and must wait
+- **Some process has to wait**. Holes now: 50, 200, 190, 300, 40 KB
+
+</details>
+
+**2.** Free holes are 350, 150, 250, 550, 200 KB, in this order. Place processes of 487, 312, 227, 280 KB with worst fit.
+
+<details><summary>Show the working</summary>
+
+- Take the largest hole.
+- 487 KB goes in hole 4 (550 KB), 63 KB left
+- 312 KB goes in hole 1 (350 KB), 38 KB left
+- 227 KB goes in hole 3 (250 KB), 23 KB left
+- 280 KB does not fit anywhere and must wait
+- **Some process has to wait**. Holes now: 38, 150, 23, 63, 200 KB
+
+</details>
+
+**3.** Free holes are 150, 550, 450, 250, 200 KB, in this order. Place processes of 472, 267, 160, 427 KB with best fit.
+
+<details><summary>Show the working</summary>
+
+- Take the smallest hole that is big enough.
+- 472 KB goes in hole 2 (550 KB), 78 KB left
+- 267 KB goes in hole 3 (450 KB), 183 KB left
+- 160 KB goes in hole 3 (183 KB), 23 KB left
+- 427 KB does not fit anywhere and must wait
+- **Some process has to wait**. Holes now: 150, 78, 23, 250, 200 KB
+
+</details>
+
+**4.** Free holes are 400, 450, 500, 600, 200 KB, in this order. Place processes of 452, 167, 267, 412 KB with best fit.
+
+<details><summary>Show the working</summary>
+
+- Take the smallest hole that is big enough.
+- 452 KB goes in hole 3 (500 KB), 48 KB left
+- 167 KB goes in hole 5 (200 KB), 33 KB left
+- 267 KB goes in hole 1 (400 KB), 133 KB left
+- 412 KB goes in hole 2 (450 KB), 38 KB left
+- **All are placed**. Holes now: 133, 38, 48, 600, 33 KB
+
+</details>
+
+**5.** Free holes are 500, 650, 400, 250, 550 KB, in this order. Place processes of 460, 232, 180, 327 KB with worst fit.
+
+<details><summary>Show the working</summary>
+
+- Take the largest hole.
+- 460 KB goes in hole 2 (650 KB), 190 KB left
+- 232 KB goes in hole 5 (550 KB), 318 KB left
+- 180 KB goes in hole 1 (500 KB), 320 KB left
+- 327 KB goes in hole 3 (400 KB), 73 KB left
+- **All are placed**. Holes now: 320, 190, 73, 250, 318 KB
+
+</details>
+
+**6.** Free holes are 500, 300, 550, 350, 250 KB, in this order. Place processes of 120, 267, 387, 200 KB with best fit.
+
+<details><summary>Show the working</summary>
+
+- Take the smallest hole that is big enough.
+- 120 KB goes in hole 5 (250 KB), 130 KB left
+- 267 KB goes in hole 2 (300 KB), 33 KB left
+- 387 KB goes in hole 1 (500 KB), 113 KB left
+- 200 KB goes in hole 4 (350 KB), 150 KB left
+- **All are placed**. Holes now: 113, 33, 550, 150, 130 KB
+
+</details>
+
+**7.** Free holes are 150, 650, 250, 450, 100 KB, in this order. Place processes of 107, 427, 332, 340 KB with best fit.
+
+<details><summary>Show the working</summary>
+
+- Take the smallest hole that is big enough.
+- 107 KB goes in hole 1 (150 KB), 43 KB left
+- 427 KB goes in hole 4 (450 KB), 23 KB left
+- 332 KB goes in hole 2 (650 KB), 318 KB left
+- 340 KB does not fit anywhere and must wait
+- **Some process has to wait**. Holes now: 43, 318, 250, 23, 100 KB
+
+</details>
+
+**8.** Free holes are 650, 300, 450, 550, 400 KB, in this order. Place processes of 367, 200, 327, 140 KB with worst fit.
+
+<details><summary>Show the working</summary>
+
+- Take the largest hole.
+- 367 KB goes in hole 1 (650 KB), 283 KB left
+- 200 KB goes in hole 4 (550 KB), 350 KB left
+- 327 KB goes in hole 3 (450 KB), 123 KB left
+- 140 KB goes in hole 5 (400 KB), 260 KB left
+- **All are placed**. Holes now: 283, 300, 123, 350, 260 KB
+
+</details>
+
+**9.** Free holes are 150, 350, 400, 600, 450 KB, in this order. Place processes of 112, 340, 480, 172 KB with worst fit.
+
+<details><summary>Show the working</summary>
+
+- Take the largest hole.
+- 112 KB goes in hole 4 (600 KB), 488 KB left
+- 340 KB goes in hole 4 (488 KB), 148 KB left
+- 480 KB does not fit anywhere and must wait
+- 172 KB goes in hole 5 (450 KB), 278 KB left
+- **Some process has to wait**. Holes now: 150, 350, 400, 148, 278 KB
+
+</details>
+
+**10.** Free holes are 250, 550, 200, 350, 150 KB, in this order. Place processes of 267, 172, 200, 167 KB with worst fit.
+
+<details><summary>Show the working</summary>
+
+- Take the largest hole.
+- 267 KB goes in hole 2 (550 KB), 283 KB left
+- 172 KB goes in hole 4 (350 KB), 178 KB left
+- 200 KB goes in hole 2 (283 KB), 83 KB left
+- 167 KB goes in hole 1 (250 KB), 83 KB left
+- **All are placed**. Holes now: 83, 83, 200, 178, 150 KB
+
+</details>
+
+**11.** Free holes are 350, 300, 400, 150, 200 KB, in this order. Place processes of 120, 260, 340, 392 KB with worst fit.
+
+<details><summary>Show the working</summary>
+
+- Take the largest hole.
+- 120 KB goes in hole 3 (400 KB), 280 KB left
+- 260 KB goes in hole 1 (350 KB), 90 KB left
+- 340 KB does not fit anywhere and must wait
+- 392 KB does not fit anywhere and must wait
+- **Some process has to wait**. Holes now: 90, 300, 280, 150, 200 KB
+
+</details>
+
+**12.** Free holes are 400, 250, 100, 650, 500 KB, in this order. Place processes of 327, 420, 452, 152 KB with worst fit.
+
+<details><summary>Show the working</summary>
+
+- Take the largest hole.
+- 327 KB goes in hole 4 (650 KB), 323 KB left
+- 420 KB goes in hole 5 (500 KB), 80 KB left
+- 452 KB does not fit anywhere and must wait
+- 152 KB goes in hole 1 (400 KB), 248 KB left
+- **Some process has to wait**. Holes now: 248, 250, 100, 323, 80 KB
+
+</details>
+
+**13.** Free holes are 250, 350, 550, 200, 450 KB, in this order. Place processes of 452, 267, 212, 387 KB with worst fit.
+
+<details><summary>Show the working</summary>
+
+- Take the largest hole.
+- 452 KB goes in hole 3 (550 KB), 98 KB left
+- 267 KB goes in hole 5 (450 KB), 183 KB left
+- 212 KB goes in hole 2 (350 KB), 138 KB left
+- 387 KB does not fit anywhere and must wait
+- **Some process has to wait**. Holes now: 250, 138, 98, 200, 183 KB
+
+</details>
+
+**14.** Free holes are 400, 550, 250, 100, 500 KB, in this order. Place processes of 292, 492, 332, 467 KB with first fit.
+
+<details><summary>Show the working</summary>
+
+- Take the first hole that is big enough, always starting from the front.
+- 292 KB goes in hole 1 (400 KB), 108 KB left
+- 492 KB goes in hole 2 (550 KB), 58 KB left
+- 332 KB goes in hole 5 (500 KB), 168 KB left
+- 467 KB does not fit anywhere and must wait
+- **Some process has to wait**. Holes now: 108, 58, 250, 100, 168 KB
+
+</details>
+
+**15.** Free holes are 600, 550, 300, 200, 400 KB, in this order. Place processes of 427, 392, 140, 307 KB with best fit.
+
+<details><summary>Show the working</summary>
+
+- Take the smallest hole that is big enough.
+- 427 KB goes in hole 2 (550 KB), 123 KB left
+- 392 KB goes in hole 5 (400 KB), 8 KB left
+- 140 KB goes in hole 4 (200 KB), 60 KB left
+- 307 KB goes in hole 1 (600 KB), 293 KB left
+- **All are placed**. Holes now: 293, 123, 300, 60, 8 KB
+
+</details>
+
+**16.** Free holes are 200, 600, 400, 500, 150 KB, in this order. Place processes of 192, 112, 212, 332 KB with worst fit.
+
+<details><summary>Show the working</summary>
+
+- Take the largest hole.
+- 192 KB goes in hole 2 (600 KB), 408 KB left
+- 112 KB goes in hole 4 (500 KB), 388 KB left
+- 212 KB goes in hole 2 (408 KB), 196 KB left
+- 332 KB goes in hole 3 (400 KB), 68 KB left
+- **All are placed**. Holes now: 200, 196, 68, 388, 150 KB
+
+</details>
+
+**17.** Free holes are 650, 550, 450, 100, 250 KB, in this order. Place processes of 307, 147, 112, 460 KB with worst fit.
+
+<details><summary>Show the working</summary>
+
+- Take the largest hole.
+- 307 KB goes in hole 1 (650 KB), 343 KB left
+- 147 KB goes in hole 2 (550 KB), 403 KB left
+- 112 KB goes in hole 3 (450 KB), 338 KB left
+- 460 KB does not fit anywhere and must wait
+- **Some process has to wait**. Holes now: 343, 403, 338, 100, 250 KB
+
+</details>
+
+**18.** Free holes are 550, 250, 100, 600, 500 KB, in this order. Place processes of 427, 107, 460, 140 KB with worst fit.
+
+<details><summary>Show the working</summary>
+
+- Take the largest hole.
+- 427 KB goes in hole 4 (600 KB), 173 KB left
+- 107 KB goes in hole 1 (550 KB), 443 KB left
+- 460 KB goes in hole 5 (500 KB), 40 KB left
+- 140 KB goes in hole 1 (443 KB), 303 KB left
+- **All are placed**. Holes now: 303, 250, 100, 173, 40 KB
+
+</details>
+
+**19.** Free holes are 650, 200, 250, 600, 150 KB, in this order. Place processes of 387, 380, 287, 480 KB with first fit.
+
+<details><summary>Show the working</summary>
+
+- Take the first hole that is big enough, always starting from the front.
+- 387 KB goes in hole 1 (650 KB), 263 KB left
+- 380 KB goes in hole 4 (600 KB), 220 KB left
+- 287 KB does not fit anywhere and must wait
+- 480 KB does not fit anywhere and must wait
+- **Some process has to wait**. Holes now: 263, 200, 250, 220, 150 KB
+
+</details>
+
+**20.** Free holes are 150, 600, 550, 400, 250 KB, in this order. Place processes of 432, 252, 400, 267 KB with worst fit.
+
+<details><summary>Show the working</summary>
+
+- Take the largest hole.
+- 432 KB goes in hole 2 (600 KB), 168 KB left
+- 252 KB goes in hole 3 (550 KB), 298 KB left
+- 400 KB goes in hole 4 (400 KB), 0 KB left
+- 267 KB goes in hole 3 (298 KB), 31 KB left
+- **All are placed**. Holes now: 150, 168, 31, 0, 250 KB
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

@@ -154,6 +154,204 @@ A **VLAN** groups computers by software, not by cable. Accounts staff on three f
 
 **Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q99; [December 2023](../../previous-papers/2023.md?id=december-2023) Q90; [December 2024](../../previous-papers/2024.md?id=december-2024) Q70; [June 2025](../../previous-papers/2025.md?id=june-2025) Q61.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Counting cables and finding delay
+
+Sending time depends on the frame size. Travel time depends on the distance.
+
+**1.** How many cables does a star of 9 computers round one switch need?
+
+<details><summary>Show the working</summary>
+
+- One cable for each computer.
+- **9**
+
+</details>
+
+**2.** How many cables does a star of 29 computers round one switch need?
+
+<details><summary>Show the working</summary>
+
+- One cable for each computer.
+- **29**
+
+</details>
+
+**3.** How many cables does a star of 37 computers round one switch need?
+
+<details><summary>Show the working</summary>
+
+- One cable for each computer.
+- **37**
+
+</details>
+
+**4.** 25 computers are in a ring. How many links are there, and what is the longest shortest path if data can go both ways?
+
+<details><summary>Show the working</summary>
+
+- **25 links**
+- Half the way round: ⌊25 ÷ 2⌋ = **12 steps**
+
+</details>
+
+**5.** 2 star networks, each with 8 computers and one switch, are joined by a full mesh of the switches. How many cables are there?
+
+<details><summary>Show the working</summary>
+
+- Inside the stars: 2 × 8 = 16
+- Between the switches: 2 × 1 ÷ 2 = 1
+- **17**
+
+</details>
+
+**6.** How many cables does a star of 31 computers round one switch need?
+
+<details><summary>Show the working</summary>
+
+- One cable for each computer.
+- **31**
+
+</details>
+
+**7.** 5 star networks, each with 5 computers and one switch, are joined by a full mesh of the switches. How many cables are there?
+
+<details><summary>Show the working</summary>
+
+- Inside the stars: 5 × 5 = 25
+- Between the switches: 5 × 4 ÷ 2 = 10
+- **35**
+
+</details>
+
+**8.** A 1000-byte frame goes over 2 km at 1 Mbps. Signals travel at 2 × 10⁸ m/s. Find the sending time and the travel time.
+
+<details><summary>Show the working</summary>
+
+- Sending: 8000 bits ÷ 1 Mbps = **8,000 µs**
+- Travel: 2,000 m ÷ (2 × 10⁸ m/s) = **10 µs**
+- Total = 8,010 µs
+
+</details>
+
+**9.** 2 star networks, each with 5 computers and one switch, are joined by a full mesh of the switches. How many cables are there?
+
+<details><summary>Show the working</summary>
+
+- Inside the stars: 2 × 5 = 10
+- Between the switches: 2 × 1 ÷ 2 = 1
+- **11**
+
+</details>
+
+**10.** 6 star networks, each with 6 computers and one switch, are joined by a full mesh of the switches. How many cables are there?
+
+<details><summary>Show the working</summary>
+
+- Inside the stars: 6 × 6 = 36
+- Between the switches: 6 × 5 ÷ 2 = 15
+- **51**
+
+</details>
+
+**11.** 15 computers are in a ring. How many links are there, and what is the longest shortest path if data can go both ways?
+
+<details><summary>Show the working</summary>
+
+- **15 links**
+- Half the way round: ⌊15 ÷ 2⌋ = **7 steps**
+
+</details>
+
+**12.** 2 star networks, each with 4 computers and one switch, are joined by a full mesh of the switches. How many cables are there?
+
+<details><summary>Show the working</summary>
+
+- Inside the stars: 2 × 4 = 8
+- Between the switches: 2 × 1 ÷ 2 = 1
+- **9**
+
+</details>
+
+**13.** 4 star networks, each with 5 computers and one switch, are joined by a full mesh of the switches. How many cables are there?
+
+<details><summary>Show the working</summary>
+
+- Inside the stars: 4 × 5 = 20
+- Between the switches: 4 × 3 ÷ 2 = 6
+- **26**
+
+</details>
+
+**14.** A 1500-byte frame goes over 2 km at 1 Mbps. Signals travel at 2 × 10⁸ m/s. Find the sending time and the travel time.
+
+<details><summary>Show the working</summary>
+
+- Sending: 12000 bits ÷ 1 Mbps = **12,000 µs**
+- Travel: 2,000 m ÷ (2 × 10⁸ m/s) = **10 µs**
+- Total = 12,010 µs
+
+</details>
+
+**15.** 6 star networks, each with 3 computers and one switch, are joined by a full mesh of the switches. How many cables are there?
+
+<details><summary>Show the working</summary>
+
+- Inside the stars: 6 × 3 = 18
+- Between the switches: 6 × 5 ÷ 2 = 15
+- **33**
+
+</details>
+
+**16.** How many cables does a star of 38 computers round one switch need?
+
+<details><summary>Show the working</summary>
+
+- One cable for each computer.
+- **38**
+
+</details>
+
+**17.** How many cables does a star of 17 computers round one switch need?
+
+<details><summary>Show the working</summary>
+
+- One cable for each computer.
+- **17**
+
+</details>
+
+**18.** How many cables does a star of 4 computers round one switch need?
+
+<details><summary>Show the working</summary>
+
+- One cable for each computer.
+- **4**
+
+</details>
+
+**19.** How many cables does a star of 28 computers round one switch need?
+
+<details><summary>Show the working</summary>
+
+- One cable for each computer.
+- **28**
+
+</details>
+
+**20.** A 500-byte frame goes over 100 km at 100 Mbps. Signals travel at 2 × 10⁸ m/s. Find the sending time and the travel time.
+
+<details><summary>Show the working</summary>
+
+- Sending: 4000 bits ÷ 100 Mbps = **40 µs**
+- Travel: 100,000 m ÷ (2 × 10⁸ m/s) = **500 µs**
+- Total = 540 µs
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

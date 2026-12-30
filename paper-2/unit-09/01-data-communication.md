@@ -220,6 +220,200 @@ flowchart LR
 
 **Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q110.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Bit rate, Nyquist and Shannon
+
+No noise: Nyquist. Noise: Shannon. If dB is given, change it to a plain ratio first.
+
+**1.** A noisy channel has a bandwidth of 3 kHz and a signal-to-noise ratio of 1023. What is its capacity?
+
+<details><summary>Show the working</summary>
+
+- Shannon: B × log₂(1 + S/N)
+- 3 × log₂ 1024 = 3 × 10 = **30 kbps**
+
+</details>
+
+**2.** A line sends 4800 signals each second (baud), with 4 different signals. What is the bit rate?
+
+<details><summary>Show the working</summary>
+
+- Each signal carries log₂ 4 = 2 bits
+- 4800 × 2 = **9,600 bps**
+
+</details>
+
+**3.** A noisy channel has a bandwidth of 20 kHz and a signal-to-noise ratio of 63. What is its capacity?
+
+<details><summary>Show the working</summary>
+
+- Shannon: B × log₂(1 + S/N)
+- 20 × log₂ 64 = 20 × 6 = **120 kbps**
+
+</details>
+
+**4.** The signal-to-noise ratio is 20 dB. What is the capacity of a 4 kHz channel?
+
+<details><summary>Show the working</summary>
+
+- S/N = 10^(20 ÷ 10) = 100
+- 4 × log₂ 101 = 4 × 6.66
+- **about 26.63 kbps**
+
+</details>
+
+**5.** A channel without noise has a bandwidth of 10 kHz and uses 8 signal levels. What is its largest bit rate?
+
+<details><summary>Show the working</summary>
+
+- Nyquist: 2 × B × log₂ L
+- 2 × 10 × 3 = **60 kbps**
+
+</details>
+
+**6.** The signal-to-noise ratio is 30 dB. What is the capacity of a 3 kHz channel?
+
+<details><summary>Show the working</summary>
+
+- S/N = 10^(30 ÷ 10) = 1,000
+- 3 × log₂ 1,001 = 3 × 9.97
+- **about 29.9 kbps**
+
+</details>
+
+**7.** A noisy channel has a bandwidth of 8 kHz and a signal-to-noise ratio of 255. What is its capacity?
+
+<details><summary>Show the working</summary>
+
+- Shannon: B × log₂(1 + S/N)
+- 8 × log₂ 256 = 8 × 8 = **64 kbps**
+
+</details>
+
+**8.** A channel without noise has a bandwidth of 5 kHz and uses 4 signal levels. What is its largest bit rate?
+
+<details><summary>Show the working</summary>
+
+- Nyquist: 2 × B × log₂ L
+- 2 × 5 × 2 = **20 kbps**
+
+</details>
+
+**9.** A noisy channel has a bandwidth of 10 kHz and a signal-to-noise ratio of 15. What is its capacity?
+
+<details><summary>Show the working</summary>
+
+- Shannon: B × log₂(1 + S/N)
+- 10 × log₂ 16 = 10 × 4 = **40 kbps**
+
+</details>
+
+**10.** A channel without noise has a bandwidth of 2 kHz and uses 16 signal levels. What is its largest bit rate?
+
+<details><summary>Show the working</summary>
+
+- Nyquist: 2 × B × log₂ L
+- 2 × 2 × 4 = **16 kbps**
+
+</details>
+
+**11.** A line sends 9600 signals each second (baud), with 16 different signals. What is the bit rate?
+
+<details><summary>Show the working</summary>
+
+- Each signal carries log₂ 16 = 4 bits
+- 9600 × 4 = **38,400 bps**
+
+</details>
+
+**12.** A line sends 1200 signals each second (baud), with 2 different signals. What is the bit rate?
+
+<details><summary>Show the working</summary>
+
+- Each signal carries log₂ 2 = 1 bit
+- 1200 × 1 = **1,200 bps**
+
+</details>
+
+**13.** A line sends 4800 signals each second (baud), with 64 different signals. What is the bit rate?
+
+<details><summary>Show the working</summary>
+
+- Each signal carries log₂ 64 = 6 bits
+- 4800 × 6 = **28,800 bps**
+
+</details>
+
+**14.** A noisy channel has a bandwidth of 3 kHz and a signal-to-noise ratio of 127. What is its capacity?
+
+<details><summary>Show the working</summary>
+
+- Shannon: B × log₂(1 + S/N)
+- 3 × log₂ 128 = 3 × 7 = **21 kbps**
+
+</details>
+
+**15.** A line sends 4800 signals each second (baud), with 16 different signals. What is the bit rate?
+
+<details><summary>Show the working</summary>
+
+- Each signal carries log₂ 16 = 4 bits
+- 4800 × 4 = **19,200 bps**
+
+</details>
+
+**16.** The signal-to-noise ratio is 40 dB. What is the capacity of a 4 kHz channel?
+
+<details><summary>Show the working</summary>
+
+- S/N = 10^(40 ÷ 10) = 10,000
+- 4 × log₂ 10,001 = 4 × 13.29
+- **about 53.15 kbps**
+
+</details>
+
+**17.** The signal-to-noise ratio is 50 dB. What is the capacity of an 8 kHz channel?
+
+<details><summary>Show the working</summary>
+
+- S/N = 10^(50 ÷ 10) = 100,000
+- 8 × log₂ 100,001 = 8 × 16.61
+- **about 132.88 kbps**
+
+</details>
+
+**18.** The signal-to-noise ratio is 30 dB. What is the capacity of a 2 kHz channel?
+
+<details><summary>Show the working</summary>
+
+- S/N = 10^(30 ÷ 10) = 1,000
+- 2 × log₂ 1,001 = 2 × 9.97
+- **about 19.93 kbps**
+
+</details>
+
+**19.** A noisy channel has a bandwidth of 8 kHz and a signal-to-noise ratio of 31. What is its capacity?
+
+<details><summary>Show the working</summary>
+
+- Shannon: B × log₂(1 + S/N)
+- 8 × log₂ 32 = 8 × 5 = **40 kbps**
+
+</details>
+
+**20.** The signal-to-noise ratio is 50 dB. What is the capacity of a 4 kHz channel?
+
+<details><summary>Show the working</summary>
+
+- S/N = 10^(50 ÷ 10) = 100,000
+- 4 × log₂ 100,001 = 4 × 16.61
+- **about 66.44 kbps**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

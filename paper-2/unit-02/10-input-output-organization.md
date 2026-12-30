@@ -171,6 +171,208 @@ An **I/O processor (channel)** is a small CPU only for input and output. It runs
 
 **Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q75.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Serial lines, polling and DMA
+
+Find how much time or how many bits one unit takes, then see how many fit in one second.
+
+**1.** A device sends 16,000 KB (1 KB = 1000 bytes) in one second by DMA cycle stealing, 2 bytes at a time. One memory cycle takes 100 ns. What share of memory cycles does DMA take?
+
+<details><summary>Show the working</summary>
+
+- Transfers in one second = 16,000,000 ÷ 2 = 8,000,000
+- Time used = 8,000,000 × 100 ns = 800 ms out of 1000 ms
+- **80%**
+
+</details>
+
+**2.** A serial line runs at 300 bits per second. Each character has 1 start bit, 8 data bits, 1 parity bit and 2 stop bits. How many characters go in one second?
+
+<details><summary>Show the working</summary>
+
+- Bits for one character = 1 + 8 + 1 + 2 = 12
+- 300 ÷ 12 = **25**
+
+</details>
+
+**3.** A serial line runs at 4800 bits per second. Each character has 1 start bit, 8 data bits, 1 parity bit and 2 stop bits. How many characters go in one second?
+
+<details><summary>Show the working</summary>
+
+- Bits for one character = 1 + 8 + 1 + 2 = 12
+- 4800 ÷ 12 = **400**
+
+</details>
+
+**4.** A serial line runs at 9600 bits per second. Each character has 1 start bit, 8 data bits, 0 parity bits and 1 stop bit. How many characters go in one second?
+
+<details><summary>Show the working</summary>
+
+- Bits for one character = 1 + 8 + 0 + 1 = 10
+- 9600 ÷ 10 = **960**
+
+</details>
+
+**5.** A 5 MHz processor polls a device 30 times a second. One poll takes 800 clocks. What share of processor time goes to polling?
+
+<details><summary>Show the working</summary>
+
+- Clocks used in one second = 30 × 800 = 24,000
+- 24,000 ÷ 5,000,000 × 100
+- **0.48%**
+
+</details>
+
+**6.** A 2 MHz processor polls a device 60 times a second. One poll takes 800 clocks. What share of processor time goes to polling?
+
+<details><summary>Show the working</summary>
+
+- Clocks used in one second = 60 × 800 = 48,000
+- 48,000 ÷ 2,000,000 × 100
+- **2.4%**
+
+</details>
+
+**7.** A 10 MHz processor polls a device 50 times a second. One poll takes 400 clocks. What share of processor time goes to polling?
+
+<details><summary>Show the working</summary>
+
+- Clocks used in one second = 50 × 400 = 20,000
+- 20,000 ÷ 10,000,000 × 100
+- **0.2%**
+
+</details>
+
+**8.** A serial line runs at 4800 bits per second. Each character has 1 start bit, 8 data bits, 0 parity bits and 1 stop bit. How many characters go in one second?
+
+<details><summary>Show the working</summary>
+
+- Bits for one character = 1 + 8 + 0 + 1 = 10
+- 4800 ÷ 10 = **480**
+
+</details>
+
+**9.** A 2 MHz processor polls a device 30 times a second. One poll takes 200 clocks. What share of processor time goes to polling?
+
+<details><summary>Show the working</summary>
+
+- Clocks used in one second = 30 × 200 = 6,000
+- 6,000 ÷ 2,000,000 × 100
+- **0.3%**
+
+</details>
+
+**10.** A device sends 1,000 KB (1 KB = 1000 bytes) in one second by DMA cycle stealing, 4 bytes at a time. One memory cycle takes 200 ns. What share of memory cycles does DMA take?
+
+<details><summary>Show the working</summary>
+
+- Transfers in one second = 1,000,000 ÷ 4 = 250,000
+- Time used = 250,000 × 200 ns = 50 ms out of 1000 ms
+- **5%**
+
+</details>
+
+**11.** A 10 MHz processor polls a device 60 times a second. One poll takes 100 clocks. What share of processor time goes to polling?
+
+<details><summary>Show the working</summary>
+
+- Clocks used in one second = 60 × 100 = 6,000
+- 6,000 ÷ 10,000,000 × 100
+- **0.06%**
+
+</details>
+
+**12.** A serial line runs at 1200 bits per second. Each character has 1 start bit, 8 data bits, 1 parity bit and 2 stop bits. How many characters go in one second?
+
+<details><summary>Show the working</summary>
+
+- Bits for one character = 1 + 8 + 1 + 2 = 12
+- 1200 ÷ 12 = **100**
+
+</details>
+
+**13.** A 1 MHz processor polls a device 100 times a second. One poll takes 800 clocks. What share of processor time goes to polling?
+
+<details><summary>Show the working</summary>
+
+- Clocks used in one second = 100 × 800 = 80,000
+- 80,000 ÷ 1,000,000 × 100
+- **8%**
+
+</details>
+
+**14.** A 5 MHz processor polls a device 50 times a second. One poll takes 200 clocks. What share of processor time goes to polling?
+
+<details><summary>Show the working</summary>
+
+- Clocks used in one second = 50 × 200 = 10,000
+- 10,000 ÷ 5,000,000 × 100
+- **0.2%**
+
+</details>
+
+**15.** A serial line runs at 2400 bits per second. Each character has 1 start bit, 8 data bits, 0 parity bits and 2 stop bits. How many characters go in one second?
+
+<details><summary>Show the working</summary>
+
+- Bits for one character = 1 + 8 + 0 + 2 = 11
+- 2400 ÷ 11 = **218.18**
+
+</details>
+
+**16.** A 1 MHz processor polls a device 60 times a second. One poll takes 800 clocks. What share of processor time goes to polling?
+
+<details><summary>Show the working</summary>
+
+- Clocks used in one second = 60 × 800 = 48,000
+- 48,000 ÷ 1,000,000 × 100
+- **4.8%**
+
+</details>
+
+**17.** A 2 MHz processor polls a device 60 times a second. One poll takes 500 clocks. What share of processor time goes to polling?
+
+<details><summary>Show the working</summary>
+
+- Clocks used in one second = 60 × 500 = 30,000
+- 30,000 ÷ 2,000,000 × 100
+- **1.5%**
+
+</details>
+
+**18.** A device sends 4,000 KB (1 KB = 1000 bytes) in one second by DMA cycle stealing, 4 bytes at a time. One memory cycle takes 500 ns. What share of memory cycles does DMA take?
+
+<details><summary>Show the working</summary>
+
+- Transfers in one second = 4,000,000 ÷ 4 = 1,000,000
+- Time used = 1,000,000 × 500 ns = 500 ms out of 1000 ms
+- **50%**
+
+</details>
+
+**19.** A device sends 1,000 KB (1 KB = 1000 bytes) in one second by DMA cycle stealing, 2 bytes at a time. One memory cycle takes 100 ns. What share of memory cycles does DMA take?
+
+<details><summary>Show the working</summary>
+
+- Transfers in one second = 1,000,000 ÷ 2 = 500,000
+- Time used = 500,000 × 100 ns = 50 ms out of 1000 ms
+- **5%**
+
+</details>
+
+**20.** A device sends 4,000 KB (1 KB = 1000 bytes) in one second by DMA cycle stealing, 1 byte at a time. One memory cycle takes 200 ns. What share of memory cycles does DMA take?
+
+<details><summary>Show the working</summary>
+
+- Transfers in one second = 4,000,000 ÷ 1 = 4,000,000
+- Time used = 4,000,000 × 200 ns = 800 ms out of 1000 ms
+- **80%**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

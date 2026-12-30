@@ -140,6 +140,200 @@ FASTUS reads news with a **chain of finite automata**:
 
 **Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q126.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Bigram probabilities
+
+Count the pair, then divide by the count of the first word.
+
+**1.** Sentences: the bird sang; the cat ran; a dog sat; a cat ran. Find the bigram probability P(ran ∣ cat).
+
+<details><summary>Show the working</summary>
+
+- "cat" appears 2 times. "cat ran" appears 2 times.
+- 2 ÷ 2 = **1**
+
+</details>
+
+**2.** Sentences: a cat ran; the dog ran; the cat ran; the bird sang. Find the bigram probability P(ran ∣ cat).
+
+<details><summary>Show the working</summary>
+
+- "cat" appears 2 times. "cat ran" appears 2 times.
+- 2 ÷ 2 = **1**
+
+</details>
+
+**3.** Sentences: the dog ran; a dog sat; the cat ran; the dog sat. Find the bigram probability P(ran ∣ cat).
+
+<details><summary>Show the working</summary>
+
+- "cat" appears 1 time. "cat ran" appears 1 time.
+- 1 ÷ 1 = **1**
+
+</details>
+
+**4.** Sentences: a dog sat; the cat sat; a bird ran; a cat ran. Find the bigram probability P(cat ∣ a) with add-one smoothing.
+
+<details><summary>Show the working</summary>
+
+- "a" appears 3 times. "a cat" appears 1 time.
+- There are 7 different words.
+- (1 + 1) ÷ (3 + 7) = **1/5**
+
+</details>
+
+**5.** Sentences: the bird sang; a dog sat; the dog ran; a cat ran. Find the bigram probability P(sat ∣ dog).
+
+<details><summary>Show the working</summary>
+
+- "dog" appears 2 times. "dog sat" appears 1 time.
+- 1 ÷ 2 = **1/2**
+
+</details>
+
+**6.** Sentences: the cat sat; the dog sat; a dog sat; the cat ran. Find the bigram probability P(bird ∣ the).
+
+<details><summary>Show the working</summary>
+
+- "the" appears 3 times. "the bird" appears 0 times.
+- 0 ÷ 3 = **0**
+
+</details>
+
+**7.** Sentences: the cat sat; a dog sat; the dog sat; the cat ran. Find the bigram probability P(sat ∣ cat) with add-one smoothing.
+
+<details><summary>Show the working</summary>
+
+- "cat" appears 2 times. "cat sat" appears 1 time.
+- There are 6 different words.
+- (1 + 1) ÷ (2 + 6) = **1/4**
+
+</details>
+
+**8.** Sentences: the dog ran; the bird sang; a cat ran; a bird ran. Find the bigram probability P(sat ∣ cat) with add-one smoothing.
+
+<details><summary>Show the working</summary>
+
+- "cat" appears 1 time. "cat sat" appears 0 times.
+- There are 7 different words.
+- (0 + 1) ÷ (1 + 7) = **1/8**
+
+</details>
+
+**9.** Sentences: a dog sat; a cat ran; a bird ran; the bird sang. Find the bigram probability P(sat ∣ dog) with add-one smoothing.
+
+<details><summary>Show the working</summary>
+
+- "dog" appears 1 time. "dog sat" appears 1 time.
+- There are 8 different words.
+- (1 + 1) ÷ (1 + 8) = **2/9**
+
+</details>
+
+**10.** Sentences: the dog sat; the dog ran; a cat ran; a bird ran. Find the bigram probability P(bird ∣ the).
+
+<details><summary>Show the working</summary>
+
+- "the" appears 2 times. "the bird" appears 0 times.
+- 0 ÷ 2 = **0**
+
+</details>
+
+**11.** Sentences: the bird sang; a bird ran; the cat ran; a cat ran. Find the bigram probability P(ran ∣ bird).
+
+<details><summary>Show the working</summary>
+
+- "bird" appears 2 times. "bird ran" appears 1 time.
+- 1 ÷ 2 = **1/2**
+
+</details>
+
+**12.** Sentences: the dog ran; a bird ran; the cat sat; the cat ran. Find the bigram probability P(cat ∣ the) with add-one smoothing.
+
+<details><summary>Show the working</summary>
+
+- "the" appears 3 times. "the cat" appears 2 times.
+- There are 7 different words.
+- (2 + 1) ÷ (3 + 7) = **3/10**
+
+</details>
+
+**13.** Sentences: a cat ran; the dog ran; a bird ran; the bird sang. Find the bigram probability P(dog ∣ the).
+
+<details><summary>Show the working</summary>
+
+- "the" appears 2 times. "the dog" appears 1 time.
+- 1 ÷ 2 = **1/2**
+
+</details>
+
+**14.** Sentences: the cat ran; the dog sat; a bird ran; the bird sang. Find the bigram probability P(sang ∣ bird).
+
+<details><summary>Show the working</summary>
+
+- "bird" appears 2 times. "bird sang" appears 1 time.
+- 1 ÷ 2 = **1/2**
+
+</details>
+
+**15.** Sentences: the cat ran; the cat sat; the dog sat; a bird ran. Find the bigram probability P(dog ∣ a).
+
+<details><summary>Show the working</summary>
+
+- "a" appears 1 time. "a dog" appears 0 times.
+- 0 ÷ 1 = **0**
+
+</details>
+
+**16.** Sentences: the dog ran; a cat ran; the cat ran; the dog sat. Find the bigram probability P(ran ∣ dog).
+
+<details><summary>Show the working</summary>
+
+- "dog" appears 2 times. "dog ran" appears 1 time.
+- 1 ÷ 2 = **1/2**
+
+</details>
+
+**17.** Sentences: a bird ran; the cat ran; a dog sat; the dog sat. Find the bigram probability P(sang ∣ bird) with add-one smoothing.
+
+<details><summary>Show the working</summary>
+
+- "bird" appears 1 time. "bird sang" appears 0 times.
+- There are 7 different words.
+- (0 + 1) ÷ (1 + 7) = **1/8**
+
+</details>
+
+**18.** Sentences: a cat ran; the dog ran; a dog sat; the cat ran. Find the bigram probability P(bird ∣ a).
+
+<details><summary>Show the working</summary>
+
+- "a" appears 2 times. "a bird" appears 0 times.
+- 0 ÷ 2 = **0**
+
+</details>
+
+**19.** Sentences: the dog sat; the cat sat; a dog sat; the bird sang. Find the bigram probability P(dog ∣ the).
+
+<details><summary>Show the working</summary>
+
+- "the" appears 3 times. "the dog" appears 1 time.
+- 1 ÷ 3 = **1/3**
+
+</details>
+
+**20.** Sentences: a dog sat; a cat ran; the bird sang; the cat ran. Find the bigram probability P(ran ∣ dog).
+
+<details><summary>Show the working</summary>
+
+- "dog" appears 1 time. "dog ran" appears 0 times.
+- 0 ÷ 1 = **0**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

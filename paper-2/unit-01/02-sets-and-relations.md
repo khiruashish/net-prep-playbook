@@ -326,6 +326,623 @@ For a set with n items:
 
 **Why 3 in the first line?** For two different items a and b there are three choices: only (a, b), only (b, a), or neither.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 60 examples in 3 sets. They are original, not from past papers.
+
+### 20 examples: Set operations
+
+U is the set of everything we are talking about.
+
+**1.** U = {1, 2, …, 10}, A = {3, 4, 6, 9}, B = {4, 5, 6, 9, 10}. Find A − B.
+
+<details><summary>Show the working</summary>
+
+- A − B: in A but not in B.
+- **{3}**
+
+</details>
+
+**2.** U = {1, 2, …, 10}, A = {3, 5, 6, 7, 10}, B = {1, 2, 5, 7, 10}. Find A ∩ B.
+
+<details><summary>Show the working</summary>
+
+- A ∩ B: only what is in both.
+- **{5, 7, 10}**
+
+</details>
+
+**3.** U = {1, 2, …, 10}, A = {3, 5, 6, 8, 10}, B = {2, 3, 10}, C = {1, 2, 3, 5, 10}. Find (A ∩ B) − C.
+
+<details><summary>Show the working</summary>
+
+- (A ∩ B) − C: first A ∩ B = {3, 10}.
+- **∅**
+
+</details>
+
+**4.** U = {1, 2, …, 10}, A = {3, 7, 10}, B = {3, 5, 7}, C = {1, 2, 7}. Find A ∩ (B ∪ C).
+
+<details><summary>Show the working</summary>
+
+- A ∩ (B ∪ C): first B ∪ C = {1, 2, 3, 5, 7}.
+- **{3, 7}**
+
+</details>
+
+**5.** U = {1, 2, …, 10}, A = {1, 2, 4, 8}, B = {7, 8, 9}, C = {1, 5, 6, 8, 9}. Find A ∩ (B ∪ C).
+
+<details><summary>Show the working</summary>
+
+- A ∩ (B ∪ C): first B ∪ C = {1, 5, 6, 7, 8, 9}.
+- **{1, 8}**
+
+</details>
+
+**6.** U = {1, 2, …, 10}, A = {2, 3, 6, 10}, B = {2, 3, 7}. Find B − A.
+
+<details><summary>Show the working</summary>
+
+- B − A: in B but not in A.
+- **{7}**
+
+</details>
+
+**7.** U = {1, 2, …, 10}, A = {6, 7, 8}, B = {2, 3, 6, 7, 8}. Find A′.
+
+<details><summary>Show the working</summary>
+
+- A′: in U but not in A.
+- **{1, 2, 3, 4, 5, 9, 10}**
+
+</details>
+
+**8.** U = {1, 2, …, 10}, A = {1, 5, 6, 7, 8}, B = {3, 4, 9}. Find B − A.
+
+<details><summary>Show the working</summary>
+
+- B − A: in B but not in A.
+- **{3, 4, 9}**
+
+</details>
+
+**9.** U = {1, 2, …, 10}, A = {3, 4, 9}, B = {2, 4, 6, 8}. Find (A ∪ B)′.
+
+<details><summary>Show the working</summary>
+
+- (A ∪ B)′: outside both.
+- **{1, 5, 7, 10}**
+
+</details>
+
+**10.** U = {1, 2, …, 10}, A = {1, 2, 5, 6}, B = {3, 4, 6, 9, 10}. Find B − A.
+
+<details><summary>Show the working</summary>
+
+- B − A: in B but not in A.
+- **{3, 4, 9, 10}**
+
+</details>
+
+**11.** U = {1, 2, …, 10}, A = {2, 3, 5, 7, 9}, B = {2, 4, 7, 10}. Find B − A.
+
+<details><summary>Show the working</summary>
+
+- B − A: in B but not in A.
+- **{4, 10}**
+
+</details>
+
+**12.** U = {1, 2, …, 10}, A = {8, 9, 10}, B = {3, 8, 10}, C = {2, 4, 8, 9}. Find (A ∩ B) − C.
+
+<details><summary>Show the working</summary>
+
+- (A ∩ B) − C: first A ∩ B = {8, 10}.
+- **{10}**
+
+</details>
+
+**13.** U = {1, 2, …, 10}, A = {1, 7, 9, 10}, B = {3, 4, 7, 8, 9}, C = {1, 2, 3, 7, 9}. Find (A ∩ B) − C.
+
+<details><summary>Show the working</summary>
+
+- (A ∩ B) − C: first A ∩ B = {7, 9}.
+- **∅**
+
+</details>
+
+**14.** U = {1, 2, …, 10}, A = {1, 3, 5, 6, 7}, B = {1, 3, 4, 7, 10}. Find A − B.
+
+<details><summary>Show the working</summary>
+
+- A − B: in A but not in B.
+- **{5, 6}**
+
+</details>
+
+**15.** U = {1, 2, …, 10}, A = {3, 6, 9}, B = {1, 2, 9, 10}, C = {1, 3, 5, 8}. Find A ∩ (B ∪ C).
+
+<details><summary>Show the working</summary>
+
+- A ∩ (B ∪ C): first B ∪ C = {1, 2, 3, 5, 8, 9, 10}.
+- **{3, 9}**
+
+</details>
+
+**16.** U = {1, 2, …, 10}, A = {2, 5, 10}, B = {2, 6, 8, 9}. Find A ∩ B.
+
+<details><summary>Show the working</summary>
+
+- A ∩ B: only what is in both.
+- **{2}**
+
+</details>
+
+**17.** U = {1, 2, …, 10}, A = {3, 6, 7, 10}, B = {1, 3, 5, 10}. Find A′.
+
+<details><summary>Show the working</summary>
+
+- A′: in U but not in A.
+- **{1, 2, 4, 5, 8, 9}**
+
+</details>
+
+**18.** U = {1, 2, …, 10}, A = {1, 4, 9, 10}, B = {1, 2, 3, 6, 8}, C = {3, 4, 5, 6, 7}. Find (A − B) ∪ C.
+
+<details><summary>Show the working</summary>
+
+- (A − B) ∪ C: first A − B = {4, 9, 10}.
+- **{3, 4, 5, 6, 7, 9, 10}**
+
+</details>
+
+**19.** U = {1, 2, …, 10}, A = {5, 8, 9, 10}, B = {1, 3, 4, 7, 10}. Find A ⊕ B.
+
+<details><summary>Show the working</summary>
+
+- A ⊕ B: in exactly one of them.
+- **{1, 3, 4, 5, 7, 8, 9}**
+
+</details>
+
+**20.** U = {1, 2, …, 10}, A = {1, 2, 5, 10}, B = {3, 4, 5, 10}. Find A′.
+
+<details><summary>Show the working</summary>
+
+- A′: in U but not in A.
+- **{3, 4, 6, 7, 8, 9}**
+
+</details>
+
+### 20 examples: Properties of a relation
+
+Equivalence = reflexive + symmetric + transitive. Partial order = reflexive + antisymmetric + transitive.
+
+**1.** On {1, 2, 3, 4}, R = {(1, 4), (3, 1)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: no, (1, 1) is missing
+- Symmetric: no, (1, 4) is there but (4, 1) is not
+- Antisymmetric: yes
+- Transitive: no, (3, 1) and (1, 4) are there but (3, 4) is not
+- **Neither an equivalence relation nor a partial order**
+
+</details>
+
+**2.** On {1, 2, 3}, R = {(1, 1), (1, 2), (2, 2), (3, 3)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: yes
+- Symmetric: no, (1, 2) is there but (2, 1) is not
+- Antisymmetric: yes
+- Transitive: yes
+- **Partial order**
+
+</details>
+
+**3.** On {1, 2, 3, 4}, R = {(1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (4, 4)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: yes
+- Symmetric: yes
+- Antisymmetric: no, both (1, 2) and (2, 1) are there
+- Transitive: yes
+- **Equivalence relation**
+
+</details>
+
+**4.** On {1, 2, 3}, R = {(1, 1), (2, 1), (2, 2), (3, 3)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: yes
+- Symmetric: no, (2, 1) is there but (1, 2) is not
+- Antisymmetric: yes
+- Transitive: yes
+- **Partial order**
+
+</details>
+
+**5.** On {1, 2, 3, 4}, R = {(1, 1), (2, 1), (2, 2), (2, 4), (3, 1), (3, 2), (3, 3), (3, 4), (4, 4)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: yes
+- Symmetric: no, (2, 1) is there but (1, 2) is not
+- Antisymmetric: yes
+- Transitive: yes
+- **Partial order**
+
+</details>
+
+**6.** On {1, 2, 3}, R = {(1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2), (3, 3)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: yes
+- Symmetric: yes
+- Antisymmetric: no, both (1, 2) and (2, 1) are there
+- Transitive: yes
+- **Equivalence relation**
+
+</details>
+
+**7.** On {1, 2, 3}, R = {(1, 2), (1, 3), (2, 2), (2, 3), (3, 1)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: no, (1, 1) is missing
+- Symmetric: no, (1, 2) is there but (2, 1) is not
+- Antisymmetric: no, both (1, 3) and (3, 1) are there
+- Transitive: no, (1, 3) and (3, 1) are there but (1, 1) is not
+- **Neither an equivalence relation nor a partial order**
+
+</details>
+
+**8.** On {1, 2, 3}, R = {(1, 1), (1, 2), (2, 1), (2, 2), (3, 3)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: yes
+- Symmetric: yes
+- Antisymmetric: no, both (1, 2) and (2, 1) are there
+- Transitive: yes
+- **Equivalence relation**
+
+</details>
+
+**9.** On {1, 2, 3}, R = {(1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (2, 3), (3, 3)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: yes
+- Symmetric: no, (1, 3) is there but (3, 1) is not
+- Antisymmetric: no, both (1, 2) and (2, 1) are there
+- Transitive: yes
+- **Neither an equivalence relation nor a partial order**
+
+</details>
+
+**10.** On {1, 2, 3, 4}, R = {(1, 1), (1, 3), (2, 2), (3, 1), (3, 3), (4, 4)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: yes
+- Symmetric: yes
+- Antisymmetric: no, both (1, 3) and (3, 1) are there
+- Transitive: yes
+- **Equivalence relation**
+
+</details>
+
+**11.** On {1, 2, 3, 4}, R = {(1, 1), (2, 1), (2, 2), (2, 3), (3, 3), (4, 3), (4, 4)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: yes
+- Symmetric: no, (2, 1) is there but (1, 2) is not
+- Antisymmetric: yes
+- Transitive: yes
+- **Partial order**
+
+</details>
+
+**12.** On {1, 2, 3, 4}, R = {(1, 1), (2, 2), (3, 3), (4, 1), (4, 2), (4, 4)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: yes
+- Symmetric: no, (4, 1) is there but (1, 4) is not
+- Antisymmetric: yes
+- Transitive: yes
+- **Partial order**
+
+</details>
+
+**13.** On {1, 2, 3}, R = {(1, 1), (2, 2), (2, 3), (3, 1), (3, 3)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: yes
+- Symmetric: no, (2, 3) is there but (3, 2) is not
+- Antisymmetric: yes
+- Transitive: no, (2, 3) and (3, 1) are there but (2, 1) is not
+- **Neither an equivalence relation nor a partial order**
+
+</details>
+
+**14.** On {1, 2, 3}, R = {(2, 1), (2, 3), (3, 3)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: no, (1, 1) is missing
+- Symmetric: no, (2, 1) is there but (1, 2) is not
+- Antisymmetric: yes
+- Transitive: yes
+- **Neither an equivalence relation nor a partial order**
+
+</details>
+
+**15.** On {1, 2, 3, 4}, R = {(1, 1), (1, 3), (1, 4), (2, 2), (3, 1), (3, 3), (4, 1), (4, 4)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: yes
+- Symmetric: yes
+- Antisymmetric: no, both (1, 3) and (3, 1) are there
+- Transitive: no, (3, 1) and (1, 4) are there but (3, 4) is not
+- **Neither an equivalence relation nor a partial order**
+
+</details>
+
+**16.** On {1, 2, 3}, R = {(1, 2), (1, 3)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: no, (1, 1) is missing
+- Symmetric: no, (1, 2) is there but (2, 1) is not
+- Antisymmetric: yes
+- Transitive: yes
+- **Neither an equivalence relation nor a partial order**
+
+</details>
+
+**17.** On {1, 2, 3, 4}, R = {(1, 1), (1, 3), (2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (4, 3), (4, 4)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: yes
+- Symmetric: no, (1, 3) is there but (3, 1) is not
+- Antisymmetric: no, both (2, 3) and (3, 2) are there
+- Transitive: no, (1, 3) and (3, 2) are there but (1, 2) is not
+- **Neither an equivalence relation nor a partial order**
+
+</details>
+
+**18.** On {1, 2, 3, 4}, R = {(1, 1), (1, 4), (2, 2), (3, 3), (4, 1), (4, 4)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: yes
+- Symmetric: yes
+- Antisymmetric: no, both (1, 4) and (4, 1) are there
+- Transitive: yes
+- **Equivalence relation**
+
+</details>
+
+**19.** On {1, 2, 3}, R = {(1, 1), (1, 3), (2, 2), (3, 3)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: yes
+- Symmetric: no, (1, 3) is there but (3, 1) is not
+- Antisymmetric: yes
+- Transitive: yes
+- **Partial order**
+
+</details>
+
+**20.** On {1, 2, 3, 4}, R = {(1, 1), (1, 2), (1, 4), (2, 1), (2, 2), (3, 3), (4, 1), (4, 4)}. Which properties does R have?
+
+<details><summary>Show the working</summary>
+
+- Reflexive: yes
+- Symmetric: yes
+- Antisymmetric: no, both (1, 2) and (2, 1) are there
+- Transitive: no, (2, 1) and (1, 4) are there but (2, 4) is not
+- **Neither an equivalence relation nor a partial order**
+
+</details>
+
+### 20 examples: Counting functions, relations and subsets
+
+Ask how many free choices there are, then multiply.
+
+**1.** How many reflexive relations are there on a set of 4 elements?
+
+<details><summary>Show the working</summary>
+
+- The 4 pairs (a, a) must be in. The other 12 are free.
+- 2¹² = **4,096**
+
+</details>
+
+**2.** How many onto functions are there from a set of 3 elements to a set of 5?
+
+<details><summary>Show the working</summary>
+
+- 3 is less than 5, so some element is always missed.
+- **0**
+
+</details>
+
+**3.** How many subsets does a set of 7 elements have, and how many are proper?
+
+<details><summary>Show the working</summary>
+
+- 2⁷ = **128**
+- All except the set itself: **127**
+
+</details>
+
+**4.** How many subsets does a set of 9 elements have, and how many are proper?
+
+<details><summary>Show the working</summary>
+
+- 2⁹ = **512**
+- All except the set itself: **511**
+
+</details>
+
+**5.** How many one-to-one functions are there from a set of 5 elements to a set of 5?
+
+<details><summary>Show the working</summary>
+
+- 5 × 4 × 3 × 2 × 1
+- **120**
+
+</details>
+
+**6.** How many symmetric relations are there on a set of 2 elements?
+
+<details><summary>Show the working</summary>
+
+- Free choices: 2 pairs (a, a) and 1 twin pair such as (a, b) with (b, a).
+- 2³ = **8**
+
+</details>
+
+**7.** How many one-to-one functions are there from a set of 2 elements to a set of 5?
+
+<details><summary>Show the working</summary>
+
+- 5 × 4
+- **20**
+
+</details>
+
+**8.** How many subsets does a set of 5 elements have, and how many are proper?
+
+<details><summary>Show the working</summary>
+
+- 2⁵ = **32**
+- All except the set itself: **31**
+
+</details>
+
+**9.** How many symmetric relations are there on a set of 3 elements?
+
+<details><summary>Show the working</summary>
+
+- Free choices: 3 pairs (a, a) and 3 twin pairs such as (a, b) with (b, a).
+- 2⁶ = **64**
+
+</details>
+
+**10.** How many functions are there from a set of 3 elements to a set of 5?
+
+<details><summary>Show the working</summary>
+
+- Each of the 3 elements has 5 choices.
+- 5³ = **125**
+
+</details>
+
+**11.** How many one-to-one functions are there from a set of 2 elements to a set of 2?
+
+<details><summary>Show the working</summary>
+
+- 2 × 1
+- **2**
+
+</details>
+
+**12.** How many onto functions are there from a set of 2 elements to a set of 3?
+
+<details><summary>Show the working</summary>
+
+- 2 is less than 3, so some element is always missed.
+- **0**
+
+</details>
+
+**13.** How many subsets does a set of 6 elements have, and how many are proper?
+
+<details><summary>Show the working</summary>
+
+- 2⁶ = **64**
+- All except the set itself: **63**
+
+</details>
+
+**14.** How many functions are there from a set of 2 elements to a set of 2?
+
+<details><summary>Show the working</summary>
+
+- Each of the 2 elements has 2 choices.
+- 2² = **4**
+
+</details>
+
+**15.** How many onto functions are there from a set of 5 elements to a set of 4?
+
+<details><summary>Show the working</summary>
+
+- Take away the functions that miss some element: Σ (−1)ⁱ C(n, i)(n − i)ᵐ
+- 1×1024 − 4×243 + 6×32 − 4×1
+- **240**
+
+</details>
+
+**16.** How many one-to-one functions are there from a set of 5 elements to a set of 3?
+
+<details><summary>Show the working</summary>
+
+- 5 is more than 3, so two elements must share a value.
+- **0**
+
+</details>
+
+**17.** How many functions are there from a set of 2 elements to a set of 4?
+
+<details><summary>Show the working</summary>
+
+- Each of the 2 elements has 4 choices.
+- 4² = **16**
+
+</details>
+
+**18.** How many relations are there from a set of 2 elements to a set of 4?
+
+<details><summary>Show the working</summary>
+
+- There are 2 × 4 = 8 pairs. Each is in or out.
+- 2⁸ = **256**
+
+</details>
+
+**19.** How many functions are there from a set of 4 elements to a set of 5?
+
+<details><summary>Show the working</summary>
+
+- Each of the 4 elements has 5 choices.
+- 5⁴ = **625**
+
+</details>
+
+**20.** How many subsets does a set of 10 elements have, and how many are proper?
+
+<details><summary>Show the working</summary>
+
+- 2¹⁰ = **1024**
+- All except the set itself: **1023**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

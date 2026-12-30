@@ -113,6 +113,214 @@ Writing threads by hand is hard, so tools do it.
 - **Signals:** which thread receives it?
 - **Thread-local storage:** private data for each thread.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Amdahl’s law
+
+Speed-up = 1 ÷ (serial part + parallel part ÷ cores).
+
+**1.** 50% of a program can run in parallel. What is the largest speed-up with 8 cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.5
+- Speed-up = 1 ÷ (0.5 + 0.5 ÷ 8)
+- **1.78 times**
+
+</details>
+
+**2.** 75% of a program can run in parallel. What is the largest speed-up with 4 cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.25
+- Speed-up = 1 ÷ (0.25 + 0.75 ÷ 4)
+- **2.29 times**
+
+</details>
+
+**3.** 95% of a program can run in parallel. What is the largest speed-up with 16 cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.05
+- Speed-up = 1 ÷ (0.05 + 0.95 ÷ 16)
+- **9.14 times**
+
+</details>
+
+**4.** 70% of a program can run in parallel. What is the largest speed-up with 8 cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.3
+- Speed-up = 1 ÷ (0.3 + 0.7 ÷ 8)
+- **2.58 times**
+
+</details>
+
+**5.** 95% of a program can run in parallel. What is the largest speed-up with any number of cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.05
+- With endless cores the parallel part takes no time: 1 ÷ 0.05
+- **20 times**
+
+</details>
+
+**6.** 50% of a program can run in parallel. What is the largest speed-up with 16 cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.5
+- Speed-up = 1 ÷ (0.5 + 0.5 ÷ 16)
+- **1.88 times**
+
+</details>
+
+**7.** 60% of a program can run in parallel. What is the largest speed-up with 16 cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.4
+- Speed-up = 1 ÷ (0.4 + 0.6 ÷ 16)
+- **2.29 times**
+
+</details>
+
+**8.** 80% of a program can run in parallel. What is the largest speed-up with 4 cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.2
+- Speed-up = 1 ÷ (0.2 + 0.8 ÷ 4)
+- **2.5 times**
+
+</details>
+
+**9.** 95% of a program can run in parallel. What is the largest speed-up with 2 cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.05
+- Speed-up = 1 ÷ (0.05 + 0.95 ÷ 2)
+- **1.9 times**
+
+</details>
+
+**10.** 90% of a program can run in parallel. What is the largest speed-up with 8 cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.1
+- Speed-up = 1 ÷ (0.1 + 0.9 ÷ 8)
+- **4.71 times**
+
+</details>
+
+**11.** 90% of a program can run in parallel. What is the largest speed-up with 4 cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.1
+- Speed-up = 1 ÷ (0.1 + 0.9 ÷ 4)
+- **3.08 times**
+
+</details>
+
+**12.** 75% of a program can run in parallel. What is the largest speed-up with 16 cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.25
+- Speed-up = 1 ÷ (0.25 + 0.75 ÷ 16)
+- **3.37 times**
+
+</details>
+
+**13.** 90% of a program can run in parallel. What is the largest speed-up with any number of cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.1
+- With endless cores the parallel part takes no time: 1 ÷ 0.1
+- **10 times**
+
+</details>
+
+**14.** 50% of a program can run in parallel. What is the largest speed-up with any number of cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.5
+- With endless cores the parallel part takes no time: 1 ÷ 0.5
+- **2 times**
+
+</details>
+
+**15.** 60% of a program can run in parallel. What is the largest speed-up with 8 cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.4
+- Speed-up = 1 ÷ (0.4 + 0.6 ÷ 8)
+- **2.11 times**
+
+</details>
+
+**16.** 50% of a program can run in parallel. What is the largest speed-up with 2 cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.5
+- Speed-up = 1 ÷ (0.5 + 0.5 ÷ 2)
+- **1.33 times**
+
+</details>
+
+**17.** 90% of a program can run in parallel. What is the largest speed-up with 16 cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.1
+- Speed-up = 1 ÷ (0.1 + 0.9 ÷ 16)
+- **6.4 times**
+
+</details>
+
+**18.** 80% of a program can run in parallel. What is the largest speed-up with 16 cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.2
+- Speed-up = 1 ÷ (0.2 + 0.8 ÷ 16)
+- **4 times**
+
+</details>
+
+**19.** 70% of a program can run in parallel. What is the largest speed-up with 4 cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.3
+- Speed-up = 1 ÷ (0.3 + 0.7 ÷ 4)
+- **2.11 times**
+
+</details>
+
+**20.** 70% of a program can run in parallel. What is the largest speed-up with 2 cores?
+
+<details><summary>Show the working</summary>
+
+- Serial part = 0.3
+- Speed-up = 1 ÷ (0.3 + 0.7 ÷ 2)
+- **1.54 times**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

@@ -177,6 +177,438 @@ Twice as many lanes halve the number of rounds. If the number of items does not 
 
 **Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q88.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 40 examples in 2 sets. They are original, not from past papers.
+
+### 20 examples: Pipeline time and speed-up
+
+The first task needs k clocks. After that one task finishes in every clock.
+
+**1.** A pipeline has 3 stages of 25, 30, 60 ns. Find the clock time, the time for 20 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage = **60 ns**
+- Pipeline time = (k + n − 1) × clock = (3 + 20 − 1) × 60 = **1,320 ns**
+- Without a pipeline: 20 × 115 = 2,300 ns
+- Speed-up = 2,300 ÷ 1,320 = **1.74**
+
+</details>
+
+**2.** A pipeline has 6 stages of 60, 20, 20, 30, 50, 30 ns. Find the clock time, the time for 10 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage = **60 ns**
+- Pipeline time = (k + n − 1) × clock = (6 + 10 − 1) × 60 = **900 ns**
+- Without a pipeline: 10 × 210 = 2,100 ns
+- Speed-up = 2,100 ÷ 900 = **2.33**
+
+</details>
+
+**3.** A pipeline has 7 stages of 40, 30, 50, 20, 50, 25, 50 ns. Find the clock time, the time for 500 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage = **50 ns**
+- Pipeline time = (k + n − 1) × clock = (7 + 500 − 1) × 50 = **25,300 ns**
+- Without a pipeline: 500 × 265 = 132,500 ns
+- Speed-up = 132,500 ÷ 25,300 = **5.24**
+
+</details>
+
+**4.** A pipeline has 6 stages of 25, 30, 25, 40, 20, 30 ns. Find the clock time, the time for 500 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage = **40 ns**
+- Pipeline time = (k + n − 1) × clock = (6 + 500 − 1) × 40 = **20,200 ns**
+- Without a pipeline: 500 × 170 = 85,000 ns
+- Speed-up = 85,000 ÷ 20,200 = **4.21**
+
+</details>
+
+**5.** A pipeline has 3 stages of 20, 60, 25 ns and a latch delay of 2 ns. Find the clock time, the time for 200 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage + latch = **62 ns**
+- Pipeline time = (k + n − 1) × clock = (3 + 200 − 1) × 62 = **12,524 ns**
+- Without a pipeline: 200 × 105 = 21,000 ns
+- Speed-up = 21,000 ÷ 12,524 = **1.68**
+
+</details>
+
+**6.** A pipeline has 3 stages of 20, 20, 50 ns and a latch delay of 2 ns. Find the clock time, the time for 100 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage + latch = **52 ns**
+- Pipeline time = (k + n − 1) × clock = (3 + 100 − 1) × 52 = **5,304 ns**
+- Without a pipeline: 100 × 90 = 9,000 ns
+- Speed-up = 9,000 ÷ 5,304 = **1.7**
+
+</details>
+
+**7.** A pipeline has 4 stages of 40, 30, 60, 40 ns. Find the clock time, the time for 20 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage = **60 ns**
+- Pipeline time = (k + n − 1) × clock = (4 + 20 − 1) × 60 = **1,380 ns**
+- Without a pipeline: 20 × 170 = 3,400 ns
+- Speed-up = 3,400 ÷ 1,380 = **2.46**
+
+</details>
+
+**8.** A pipeline has 7 stages of 60, 30, 50, 50, 50, 20, 20 ns and a latch delay of 5 ns. Find the clock time, the time for 1000 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage + latch = **65 ns**
+- Pipeline time = (k + n − 1) × clock = (7 + 1000 − 1) × 65 = **65,390 ns**
+- Without a pipeline: 1000 × 280 = 280,000 ns
+- Speed-up = 280,000 ÷ 65,390 = **4.28**
+
+</details>
+
+**9.** A pipeline has 5 stages of 30, 30, 20, 25, 60 ns and a latch delay of 2 ns. Find the clock time, the time for 20 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage + latch = **62 ns**
+- Pipeline time = (k + n − 1) × clock = (5 + 20 − 1) × 62 = **1,488 ns**
+- Without a pipeline: 20 × 165 = 3,300 ns
+- Speed-up = 3,300 ÷ 1,488 = **2.22**
+
+</details>
+
+**10.** A pipeline has 5 stages of 60, 20, 40, 20, 25 ns and a latch delay of 2 ns. Find the clock time, the time for 100 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage + latch = **62 ns**
+- Pipeline time = (k + n − 1) × clock = (5 + 100 − 1) × 62 = **6,448 ns**
+- Without a pipeline: 100 × 165 = 16,500 ns
+- Speed-up = 16,500 ÷ 6,448 = **2.56**
+
+</details>
+
+**11.** A pipeline has 4 stages of 20, 20, 25, 60 ns and a latch delay of 2 ns. Find the clock time, the time for 500 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage + latch = **62 ns**
+- Pipeline time = (k + n − 1) × clock = (4 + 500 − 1) × 62 = **31,186 ns**
+- Without a pipeline: 500 × 125 = 62,500 ns
+- Speed-up = 62,500 ÷ 31,186 = **2**
+
+</details>
+
+**12.** A pipeline has 3 stages of 30, 25, 40 ns. Find the clock time, the time for 200 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage = **40 ns**
+- Pipeline time = (k + n − 1) × clock = (3 + 200 − 1) × 40 = **8,080 ns**
+- Without a pipeline: 200 × 95 = 19,000 ns
+- Speed-up = 19,000 ÷ 8,080 = **2.35**
+
+</details>
+
+**13.** A pipeline has 4 stages of 20, 40, 20, 50 ns and a latch delay of 5 ns. Find the clock time, the time for 200 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage + latch = **55 ns**
+- Pipeline time = (k + n − 1) × clock = (4 + 200 − 1) × 55 = **11,165 ns**
+- Without a pipeline: 200 × 130 = 26,000 ns
+- Speed-up = 26,000 ÷ 11,165 = **2.33**
+
+</details>
+
+**14.** A pipeline has 8 stages of 30, 40, 40, 25, 50, 30, 50, 50 ns and a latch delay of 5 ns. Find the clock time, the time for 50 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage + latch = **55 ns**
+- Pipeline time = (k + n − 1) × clock = (8 + 50 − 1) × 55 = **3,135 ns**
+- Without a pipeline: 50 × 315 = 15,750 ns
+- Speed-up = 15,750 ÷ 3,135 = **5.02**
+
+</details>
+
+**15.** A pipeline has 4 stages of 40, 40, 50, 60 ns and a latch delay of 2 ns. Find the clock time, the time for 20 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage + latch = **62 ns**
+- Pipeline time = (k + n − 1) × clock = (4 + 20 − 1) × 62 = **1,426 ns**
+- Without a pipeline: 20 × 190 = 3,800 ns
+- Speed-up = 3,800 ÷ 1,426 = **2.66**
+
+</details>
+
+**16.** A pipeline has 4 stages of 50, 25, 50, 60 ns and a latch delay of 2 ns. Find the clock time, the time for 1000 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage + latch = **62 ns**
+- Pipeline time = (k + n − 1) × clock = (4 + 1000 − 1) × 62 = **62,186 ns**
+- Without a pipeline: 1000 × 185 = 185,000 ns
+- Speed-up = 185,000 ÷ 62,186 = **2.97**
+
+</details>
+
+**17.** A pipeline has 8 stages of 25, 50, 25, 20, 40, 20, 20, 20 ns and a latch delay of 5 ns. Find the clock time, the time for 50 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage + latch = **55 ns**
+- Pipeline time = (k + n − 1) × clock = (8 + 50 − 1) × 55 = **3,135 ns**
+- Without a pipeline: 50 × 220 = 11,000 ns
+- Speed-up = 11,000 ÷ 3,135 = **3.51**
+
+</details>
+
+**18.** A pipeline has 4 stages of 30, 40, 25, 40 ns and a latch delay of 2 ns. Find the clock time, the time for 1000 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage + latch = **42 ns**
+- Pipeline time = (k + n − 1) × clock = (4 + 1000 − 1) × 42 = **42,126 ns**
+- Without a pipeline: 1000 × 135 = 135,000 ns
+- Speed-up = 135,000 ÷ 42,126 = **3.2**
+
+</details>
+
+**19.** A pipeline has 3 stages of 40, 25, 30 ns and a latch delay of 2 ns. Find the clock time, the time for 50 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage + latch = **42 ns**
+- Pipeline time = (k + n − 1) × clock = (3 + 50 − 1) × 42 = **2,184 ns**
+- Without a pipeline: 50 × 95 = 4,750 ns
+- Speed-up = 4,750 ÷ 2,184 = **2.17**
+
+</details>
+
+**20.** A pipeline has 3 stages of 50, 25, 25 ns and a latch delay of 5 ns. Find the clock time, the time for 500 tasks, and the speed-up.
+
+<details><summary>Show the working</summary>
+
+- Clock = slowest stage + latch = **55 ns**
+- Pipeline time = (k + n − 1) × clock = (3 + 500 − 1) × 55 = **27,610 ns**
+- Without a pipeline: 500 × 100 = 50,000 ns
+- Speed-up = 50,000 ÷ 27,610 = **1.81**
+
+</details>
+
+### 20 examples: Branch stalls
+
+Extra clocks per instruction = branch share × taken share × penalty.
+
+**1.** A 6-stage pipeline has an ideal CPI of 1. 30% of instructions are branches, 40% of the branches are taken, and each taken branch costs 2 clocks. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.3 × 0.4 × 2 = 0.24
+- CPI = 1 + 0.24 = **1.24**
+- Speed-up = stages ÷ CPI = 6 ÷ 1.24 = **4.84**
+
+</details>
+
+**2.** An 8-stage pipeline has an ideal CPI of 1. 25% of instructions are branches, 50% of the branches are taken, and each taken branch costs 2 clocks. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.25 × 0.5 × 2 = 0.25
+- CPI = 1 + 0.25 = **1.25**
+- Speed-up = stages ÷ CPI = 8 ÷ 1.25 = **6.4**
+
+</details>
+
+**3.** A 6-stage pipeline has an ideal CPI of 1. 25% of instructions are branches, 20% of the branches are taken, and each taken branch costs 3 clocks. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.25 × 0.2 × 3 = 0.15
+- CPI = 1 + 0.15 = **1.15**
+- Speed-up = stages ÷ CPI = 6 ÷ 1.15 = **5.22**
+
+</details>
+
+**4.** A 4-stage pipeline has an ideal CPI of 1. 25% of instructions are branches, 60% of the branches are taken, and each taken branch costs 3 clocks. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.25 × 0.6 × 3 = 0.45
+- CPI = 1 + 0.45 = **1.45**
+- Speed-up = stages ÷ CPI = 4 ÷ 1.45 = **2.76**
+
+</details>
+
+**5.** A 6-stage pipeline has an ideal CPI of 1. 30% of instructions are branches, 50% of the branches are taken, and each taken branch costs 4 clocks. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.3 × 0.5 × 4 = 0.6
+- CPI = 1 + 0.6 = **1.6**
+- Speed-up = stages ÷ CPI = 6 ÷ 1.6 = **3.75**
+
+</details>
+
+**6.** A 4-stage pipeline has an ideal CPI of 1. 30% of instructions are branches, 20% of the branches are taken, and each taken branch costs 2 clocks. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.3 × 0.2 × 2 = 0.12
+- CPI = 1 + 0.12 = **1.12**
+- Speed-up = stages ÷ CPI = 4 ÷ 1.12 = **3.57**
+
+</details>
+
+**7.** A 4-stage pipeline has an ideal CPI of 1. 20% of instructions are branches, 40% of the branches are taken, and each taken branch costs 3 clocks. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.2 × 0.4 × 3 = 0.24
+- CPI = 1 + 0.24 = **1.24**
+- Speed-up = stages ÷ CPI = 4 ÷ 1.24 = **3.23**
+
+</details>
+
+**8.** A 5-stage pipeline has an ideal CPI of 1. 20% of instructions are branches, 50% of the branches are taken, and each taken branch costs 1 clock. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.2 × 0.5 × 1 = 0.1
+- CPI = 1 + 0.1 = **1.1**
+- Speed-up = stages ÷ CPI = 5 ÷ 1.1 = **4.55**
+
+</details>
+
+**9.** A 4-stage pipeline has an ideal CPI of 1. 30% of instructions are branches, 50% of the branches are taken, and each taken branch costs 3 clocks. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.3 × 0.5 × 3 = 0.45
+- CPI = 1 + 0.45 = **1.45**
+- Speed-up = stages ÷ CPI = 4 ÷ 1.45 = **2.76**
+
+</details>
+
+**10.** An 8-stage pipeline has an ideal CPI of 1. 20% of instructions are branches, 60% of the branches are taken, and each taken branch costs 3 clocks. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.2 × 0.6 × 3 = 0.36
+- CPI = 1 + 0.36 = **1.36**
+- Speed-up = stages ÷ CPI = 8 ÷ 1.36 = **5.88**
+
+</details>
+
+**11.** A 6-stage pipeline has an ideal CPI of 1. 15% of instructions are branches, 20% of the branches are taken, and each taken branch costs 1 clock. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.15 × 0.2 × 1 = 0.03
+- CPI = 1 + 0.03 = **1.03**
+- Speed-up = stages ÷ CPI = 6 ÷ 1.03 = **5.83**
+
+</details>
+
+**12.** A 5-stage pipeline has an ideal CPI of 1. 30% of instructions are branches, 20% of the branches are taken, and each taken branch costs 1 clock. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.3 × 0.2 × 1 = 0.06
+- CPI = 1 + 0.06 = **1.06**
+- Speed-up = stages ÷ CPI = 5 ÷ 1.06 = **4.72**
+
+</details>
+
+**13.** A 4-stage pipeline has an ideal CPI of 1. 10% of instructions are branches, 50% of the branches are taken, and each taken branch costs 1 clock. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.1 × 0.5 × 1 = 0.05
+- CPI = 1 + 0.05 = **1.05**
+- Speed-up = stages ÷ CPI = 4 ÷ 1.05 = **3.81**
+
+</details>
+
+**14.** A 6-stage pipeline has an ideal CPI of 1. 10% of instructions are branches, 50% of the branches are taken, and each taken branch costs 4 clocks. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.1 × 0.5 × 4 = 0.2
+- CPI = 1 + 0.2 = **1.2**
+- Speed-up = stages ÷ CPI = 6 ÷ 1.2 = **5**
+
+</details>
+
+**15.** An 8-stage pipeline has an ideal CPI of 1. 15% of instructions are branches, 60% of the branches are taken, and each taken branch costs 2 clocks. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.15 × 0.6 × 2 = 0.18
+- CPI = 1 + 0.18 = **1.18**
+- Speed-up = stages ÷ CPI = 8 ÷ 1.18 = **6.78**
+
+</details>
+
+**16.** An 8-stage pipeline has an ideal CPI of 1. 30% of instructions are branches, 50% of the branches are taken, and each taken branch costs 4 clocks. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.3 × 0.5 × 4 = 0.6
+- CPI = 1 + 0.6 = **1.6**
+- Speed-up = stages ÷ CPI = 8 ÷ 1.6 = **5**
+
+</details>
+
+**17.** A 4-stage pipeline has an ideal CPI of 1. 20% of instructions are branches, 20% of the branches are taken, and each taken branch costs 4 clocks. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.2 × 0.2 × 4 = 0.16
+- CPI = 1 + 0.16 = **1.16**
+- Speed-up = stages ÷ CPI = 4 ÷ 1.16 = **3.45**
+
+</details>
+
+**18.** A 6-stage pipeline has an ideal CPI of 1. 25% of instructions are branches, 60% of the branches are taken, and each taken branch costs 4 clocks. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.25 × 0.6 × 4 = 0.6
+- CPI = 1 + 0.6 = **1.6**
+- Speed-up = stages ÷ CPI = 6 ÷ 1.6 = **3.75**
+
+</details>
+
+**19.** An 8-stage pipeline has an ideal CPI of 1. 10% of instructions are branches, 20% of the branches are taken, and each taken branch costs 2 clocks. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.1 × 0.2 × 2 = 0.04
+- CPI = 1 + 0.04 = **1.04**
+- Speed-up = stages ÷ CPI = 8 ÷ 1.04 = **7.69**
+
+</details>
+
+**20.** An 8-stage pipeline has an ideal CPI of 1. 20% of instructions are branches, 60% of the branches are taken, and each taken branch costs 2 clocks. Find the real CPI and the speed-up over a machine without a pipeline.
+
+<details><summary>Show the working</summary>
+
+- Stalls per instruction = 0.2 × 0.6 × 2 = 0.24
+- CPI = 1 + 0.24 = **1.24**
+- Speed-up = stages ÷ CPI = 8 ÷ 1.24 = **6.45**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

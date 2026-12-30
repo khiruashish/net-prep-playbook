@@ -346,6 +346,876 @@ The fix is brackets: #define SQ(x) ((x) \* (x)).
 
 **Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q16.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 60 examples in 3 sets. They are original, not from past papers.
+
+### 20 examples: Output of C: operators
+
+The code is the inside of main(). Every program was compiled and run to get its output (64-bit GCC).
+
+**1.** What does this print?
+
+```c
+int a = 7, b = 2;
+printf("%d %d", a / b, a % b);
+```
+
+<details><summary>Show the working</summary>
+
+- Integer division throws away the fraction. % gives the remainder.
+- **Output:** `3 1`
+
+</details>
+
+**2.** What does this print?
+
+```c
+int a = 7, b = 2;
+printf("%.1f", (float)a / b);
+```
+
+<details><summary>Show the working</summary>
+
+- The cast changes a to float first, so the division keeps the fraction.
+- **Output:** `3.5`
+
+</details>
+
+**3.** What does this print?
+
+```c
+int x = 5;
+int y = x++ + 2;
+printf("%d %d", x, y);
+```
+
+<details><summary>Show the working</summary>
+
+- x++ uses the old value 5, then x becomes 6.
+- **Output:** `6 7`
+
+</details>
+
+**4.** What does this print?
+
+```c
+int x = 5;
+int y = ++x + 2;
+printf("%d %d", x, y);
+```
+
+<details><summary>Show the working</summary>
+
+- ++x changes x to 6 first, then uses it.
+- **Output:** `6 8`
+
+</details>
+
+**5.** What does this print?
+
+```c
+printf("%d", 2 + 3 * 4 - 6 / 2);
+```
+
+<details><summary>Show the working</summary>
+
+- × and ÷ first: 2 + 12 − 3.
+- **Output:** `11`
+
+</details>
+
+**6.** What does this print?
+
+```c
+printf("%d", 5 & 3);
+```
+
+<details><summary>Show the working</summary>
+
+- 101 AND 011 = 001.
+- **Output:** `1`
+
+</details>
+
+**7.** What does this print?
+
+```c
+printf("%d %d", 5 | 3, 5 ^ 3);
+```
+
+<details><summary>Show the working</summary>
+
+- 101 OR 011 = 111, and 101 XOR 011 = 110.
+- **Output:** `7 6`
+
+</details>
+
+**8.** What does this print?
+
+```c
+printf("%d %d", 3 << 2, 40 >> 3);
+```
+
+<details><summary>Show the working</summary>
+
+- Left shift by 2 multiplies by 4. Right shift by 3 divides by 8.
+- **Output:** `12 5`
+
+</details>
+
+**9.** What does this print?
+
+```c
+printf("%d", ~5);
+```
+
+<details><summary>Show the working</summary>
+
+- In 2’s complement, ~x = −x − 1.
+- **Output:** `-6`
+
+</details>
+
+**10.** What does this print?
+
+```c
+int a = 0, b = 5;
+if (a && b++) ;
+printf("%d", b);
+```
+
+<details><summary>Show the working</summary>
+
+- a is 0, so && stops at once and b++ never runs.
+- **Output:** `5`
+
+</details>
+
+**11.** What does this print?
+
+```c
+int a = 1, b = 5;
+if (a || b++) ;
+printf("%d", b);
+```
+
+<details><summary>Show the working</summary>
+
+- a is true, so || stops at once and b++ never runs.
+- **Output:** `5`
+
+</details>
+
+**12.** What does this print?
+
+```c
+int a = 10;
+printf("%d", a > 5 ? a * 2 : a / 2);
+```
+
+<details><summary>Show the working</summary>
+
+- The condition is true, so the first choice is used.
+- **Output:** `20`
+
+</details>
+
+**13.** What does this print?
+
+```c
+int a = 10, b = 20, c = 5;
+printf("%d", a < b > c);
+```
+
+<details><summary>Show the working</summary>
+
+- a < b gives 1. Then 1 > 5 is false, so 0.
+- **Output:** `0`
+
+</details>
+
+**14.** What does this print?
+
+```c
+int a;
+a = (3, 7, 9);
+printf("%d", a);
+```
+
+<details><summary>Show the working</summary>
+
+- The comma operator works from left to right and gives the last value.
+- **Output:** `9`
+
+</details>
+
+**15.** What does this print?
+
+```c
+printf("%d %d", 5 == 5, 5 != 5);
+```
+
+<details><summary>Show the working</summary>
+
+- True is 1 and false is 0.
+- **Output:** `1 0`
+
+</details>
+
+**16.** What does this print?
+
+```c
+int a = 5;
+a += a * 2;
+printf("%d", a);
+```
+
+<details><summary>Show the working</summary>
+
+- a = 5 + 10.
+- **Output:** `15`
+
+</details>
+
+**17.** What does this print?
+
+```c
+printf("%d", 'A' + 2);
+```
+
+<details><summary>Show the working</summary>
+
+- The code of 'A' is 65.
+- **Output:** `67`
+
+</details>
+
+**18.** What does this print?
+
+```c
+printf("%c", 'a' + 3);
+```
+
+<details><summary>Show the working</summary>
+
+- Three letters after a.
+- **Output:** `d`
+
+</details>
+
+**19.** What does this print?
+
+```c
+printf("%d", (int)sizeof(char) + (int)sizeof(int));
+```
+
+<details><summary>Show the working</summary>
+
+- 1 + 4 bytes on this machine. The size of int can differ on others.
+- **Output:** `5`
+
+</details>
+
+**20.** What does this print?
+
+```c
+printf("%d", !5 + !0);
+```
+
+<details><summary>Show the working</summary>
+
+- !5 is 0 and !0 is 1.
+- **Output:** `1`
+
+</details>
+
+### 20 examples: Output of C: loops and conditions
+
+Make a small table of the variables and go round by round.
+
+**1.** What does this print?
+
+```c
+int i;
+for (i = 0; i < 5; i++) printf("%d ", i);
+```
+
+<details><summary>Show the working</summary>
+
+- i goes from 0 to 4. At 5 the loop stops.
+- **Output:** `0 1 2 3 4`
+
+</details>
+
+**2.** What does this print?
+
+```c
+int i;
+for (i = 0; i < 5; i++) ;
+printf("%d", i);
+```
+
+<details><summary>Show the working</summary>
+
+- The semicolon is an empty body. i is 5 after the loop.
+- **Output:** `5`
+
+</details>
+
+**3.** What does this print?
+
+```c
+int i, s = 0;
+for (i = 1; i <= 10; i++) s += i;
+printf("%d", s);
+```
+
+<details><summary>Show the working</summary>
+
+- 1 + 2 + … + 10 = 10 × 11 ÷ 2.
+- **Output:** `55`
+
+</details>
+
+**4.** What does this print?
+
+```c
+int i = 10;
+while (i > 0) { printf("%d ", i); i -= 3; }
+```
+
+<details><summary>Show the working</summary>
+
+- 10, 7, 4, 1, then −2 stops it.
+- **Output:** `10 7 4 1`
+
+</details>
+
+**5.** What does this print?
+
+```c
+int i = 5;
+do { printf("%d ", i); i++; } while (i < 5);
+```
+
+<details><summary>Show the working</summary>
+
+- A do-while body always runs at least once.
+- **Output:** `5`
+
+</details>
+
+**6.** What does this print?
+
+```c
+int i;
+for (i = 1; i <= 10; i++) { if (i % 3 == 0) continue; printf("%d ", i); }
+```
+
+<details><summary>Show the working</summary>
+
+- continue skips the multiples of 3.
+- **Output:** `1 2 4 5 7 8 10`
+
+</details>
+
+**7.** What does this print?
+
+```c
+int i;
+for (i = 1; i <= 10; i++) { if (i * i > 30) break; }
+printf("%d", i);
+```
+
+<details><summary>Show the working</summary>
+
+- The first i with i² above 30 is 6.
+- **Output:** `6`
+
+</details>
+
+**8.** What does this print?
+
+```c
+int i, j, c = 0;
+for (i = 0; i < 4; i++) for (j = 0; j < 3; j++) c++;
+printf("%d", c);
+```
+
+<details><summary>Show the working</summary>
+
+- 4 × 3 rounds.
+- **Output:** `12`
+
+</details>
+
+**9.** What does this print?
+
+```c
+int i, j;
+for (i = 1; i <= 3; i++) { for (j = 1; j <= i; j++) printf("*"); printf("\n"); }
+```
+
+<details><summary>Show the working</summary>
+
+- Row i has i stars.
+- **Output:** `*` / `**` / `***` (a slash here means a new line)
+
+</details>
+
+**10.** What does this print?
+
+```c
+int n = 1234, r = 0;
+while (n) { r = r * 10 + n % 10; n /= 10; }
+printf("%d", r);
+```
+
+<details><summary>Show the working</summary>
+
+- Take the last digit each time and put it on r. This turns the number round.
+- **Output:** `4321`
+
+</details>
+
+**11.** What does this print?
+
+```c
+int n = 5, f = 1;
+while (n > 1) f *= n--;
+printf("%d", f);
+```
+
+<details><summary>Show the working</summary>
+
+- 5 × 4 × 3 × 2 = 5!.
+- **Output:** `120`
+
+</details>
+
+**12.** What does this print?
+
+```c
+int x = 2;
+switch (x) { case 1: printf("A"); case 2: printf("B"); case 3: printf("C"); }
+```
+
+<details><summary>Show the working</summary>
+
+- There is no break, so it falls through from case 2 to case 3.
+- **Output:** `BC`
+
+</details>
+
+**13.** What does this print?
+
+```c
+int x = 7;
+switch (x) { case 1: printf("A"); break; default: printf("D"); }
+```
+
+<details><summary>Show the working</summary>
+
+- No case matches, so default runs.
+- **Output:** `D`
+
+</details>
+
+**14.** What does this print?
+
+```c
+int x = 0;
+if (x = 5) printf("yes"); else printf("no");
+```
+
+<details><summary>Show the working</summary>
+
+- This is = and not ==. x becomes 5, which counts as true.
+- **Output:** `yes`
+
+</details>
+
+**15.** What does this print?
+
+```c
+int a = 0, b = 1, i, t;
+for (i = 0; i < 7; i++) { printf("%d ", a); t = a + b; a = b; b = t; }
+```
+
+<details><summary>Show the working</summary>
+
+- Each number is the sum of the two before it: Fibonacci.
+- **Output:** `0 1 1 2 3 5 8`
+
+</details>
+
+**16.** What does this print?
+
+```c
+int n = 36, c = 0, i;
+for (i = 1; i <= n; i++) if (n % i == 0) c++;
+printf("%d", c);
+```
+
+<details><summary>Show the working</summary>
+
+- It counts the divisors: 1, 2, 3, 4, 6, 9, 12, 18, 36.
+- **Output:** `9`
+
+</details>
+
+**17.** What does this print?
+
+```c
+int i, j;
+for (i = 0, j = 10; i < j; i++, j--) ;
+printf("%d %d", i, j);
+```
+
+<details><summary>Show the working</summary>
+
+- They walk towards each other and meet at 5.
+- **Output:** `5 5`
+
+</details>
+
+**18.** What does this print?
+
+```c
+int n = 13, c = 0;
+while (n) { c += n & 1; n >>= 1; }
+printf("%d", c);
+```
+
+<details><summary>Show the working</summary>
+
+- It counts the 1 bits: 13 = 1101.
+- **Output:** `3`
+
+</details>
+
+**19.** What does this print?
+
+```c
+int a = 48, b = 18, t;
+while (b) { t = a % b; a = b; b = t; }
+printf("%d", a);
+```
+
+<details><summary>Show the working</summary>
+
+- Euclid’s method for the gcd: (48, 18), (18, 12), (12, 6), (6, 0).
+- **Output:** `6`
+
+</details>
+
+**20.** What does this print?
+
+```c
+int i;
+for (i = 1; i < 100; i *= 2) ;
+printf("%d", i);
+```
+
+<details><summary>Show the working</summary>
+
+- i = 1, 2, 4, …, 64, 128. The first value not below 100 is 128.
+- **Output:** `128`
+
+</details>
+
+### 20 examples: Output of C: pointers, arrays, strings and functions
+
+&x is the address of x. *p is the thing p points to.
+
+**1.** What does this print?
+
+```c
+int x = 5, *p = &x;
+*p = 9;
+printf("%d", x);
+```
+
+<details><summary>Show the working</summary>
+
+- p points to x, so changing &#42;p changes x.
+- **Output:** `9`
+
+</details>
+
+**2.** What does this print?
+
+```c
+int a[] = {10, 20, 30, 40};
+int *p = a;
+printf("%d %d", *(p + 2), *p + 2);
+```
+
+<details><summary>Show the working</summary>
+
+- &#42;(p + 2) is a[2]. &#42;p + 2 is a[0] + 2.
+- **Output:** `30 12`
+
+</details>
+
+**3.** What does this print?
+
+```c
+int a[] = {10, 20, 30};
+int *p = a;
+printf("%d ", *p++);
+printf("%d", *p);
+```
+
+<details><summary>Show the working</summary>
+
+- &#42;p++ gives the old item, then moves p to the next one.
+- **Output:** `10 20`
+
+</details>
+
+**4.** What does this print?
+
+```c
+int a[] = {10, 20, 30};
+int *p = a;
+printf("%d ", ++*p);
+printf("%d", a[0]);
+```
+
+<details><summary>Show the working</summary>
+
+- ++&#42;p adds 1 to the item. The pointer does not move.
+- **Output:** `11 11`
+
+</details>
+
+**5.** What does this print?
+
+```c
+int a[] = {5, 6, 7, 8};
+printf("%d %d", a[2], 2[a]);
+```
+
+<details><summary>Show the working</summary>
+
+- a[2] means &#42;(a + 2), and 2[a] means &#42;(2 + a). They are the same.
+- **Output:** `7 7`
+
+</details>
+
+**6.** What does this print?
+
+```c
+int a[5] = {1, 2};
+printf("%d %d", a[1], a[4]);
+```
+
+<details><summary>Show the working</summary>
+
+- Items that are not given become 0.
+- **Output:** `2 0`
+
+</details>
+
+**7.** What does this print?
+
+```c
+int a[] = {3, 1, 4, 1, 5};
+printf("%d", (int)(sizeof(a) / sizeof(a[0])));
+```
+
+<details><summary>Show the working</summary>
+
+- Whole size ÷ size of one item = number of items.
+- **Output:** `5`
+
+</details>
+
+**8.** What does this print?
+
+```c
+int a[2][3] = {1, 2, 3, 4, 5, 6};
+printf("%d", a[1][0]);
+```
+
+<details><summary>Show the working</summary>
+
+- The array is filled row by row, so row 1 starts with 4.
+- **Output:** `4`
+
+</details>
+
+**9.** What does this print?
+
+```c
+int a[] = {1, 2, 3, 4, 5};
+int *p = a, *q = a + 4;
+printf("%d", (int)(q - p));
+```
+
+<details><summary>Show the working</summary>
+
+- The difference of two pointers is counted in items, not in bytes.
+- **Output:** `4`
+
+</details>
+
+**10.** What does this print?
+
+```c
+char s[] = "HELLO";
+printf("%d %d", (int)strlen(s), (int)sizeof(s));
+```
+
+<details><summary>Show the working</summary>
+
+- strlen does not count the ending '\0'. sizeof does.
+- **Output:** `5 6`
+
+</details>
+
+**11.** What does this print?
+
+```c
+char s[] = "HELLO";
+printf("%s", s + 2);
+```
+
+<details><summary>Show the working</summary>
+
+- Printing starts from the third letter.
+- **Output:** `LLO`
+
+</details>
+
+**12.** What does this print?
+
+```c
+char s[] = "HELLO";
+s[2] = '\0';
+printf("%s", s);
+```
+
+<details><summary>Show the working</summary>
+
+- '\0' ends the string, so only two letters are left.
+- **Output:** `HE`
+
+</details>
+
+**13.** What does this print?
+
+```c
+char *s = "NET";
+while (*s) printf("%d ", *s++ - 'A');
+```
+
+<details><summary>Show the working</summary>
+
+- Place of each letter, counting A as 0.
+- **Output:** `13 4 19`
+
+</details>
+
+**14.** What does this print?
+
+```c
+printf("%d", strcmp("abc", "abc"));
+```
+
+<details><summary>Show the working</summary>
+
+- strcmp gives 0 when the two strings are equal.
+- **Output:** `0`
+
+</details>
+
+**15.** What does this print?
+
+```c
+void f(int x) { x = 100; }
+int main() { int a = 5; f(a); printf("%d", a); }
+```
+
+<details><summary>Show the working</summary>
+
+- C passes a copy, so a does not change.
+- **Output:** `5`
+
+</details>
+
+**16.** What does this print?
+
+```c
+void f(int *x) { *x = 100; }
+int main() { int a = 5; f(&a); printf("%d", a); }
+```
+
+<details><summary>Show the working</summary>
+
+- The address is passed, so f changes the real a.
+- **Output:** `100`
+
+</details>
+
+**17.** What does this print?
+
+```c
+int f(int n) { return n == 0 ? 0 : n % 10 + f(n / 10); }
+int main() { printf("%d", f(2026)); }
+```
+
+<details><summary>Show the working</summary>
+
+- It adds the digits: 6 + 2 + 0 + 2.
+- **Output:** `10`
+
+</details>
+
+**18.** What does this print?
+
+```c
+int f() { static int c = 0; return ++c; }
+int main() { f(); f(); printf("%d", f()); }
+```
+
+<details><summary>Show the working</summary>
+
+- A static variable keeps its value between calls.
+- **Output:** `3`
+
+</details>
+
+**19.** What does this print?
+
+```c
+void f(int n) { if (n > 0) { printf("%d ", n); f(n - 1); printf("%d ", n); } }
+int main() { f(3); }
+```
+
+<details><summary>Show the working</summary>
+
+- The first print happens on the way in, the second on the way back.
+- **Output:** `3 2 1 1 2 3`
+
+</details>
+
+**20.** What does this print?
+
+```c
+#define SQ(x) x * x
+int main() { printf("%d", SQ(2 + 3)); }
+```
+
+<details><summary>Show the working</summary>
+
+- The macro only copies text: 2 + 3 &#42; 2 + 3. Put brackets round x to get 25.
+- **Output:** `11`
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

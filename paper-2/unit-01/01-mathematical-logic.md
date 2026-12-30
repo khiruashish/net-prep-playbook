@@ -259,6 +259,812 @@ A **model** is one choice of true or false for every letter that makes the formu
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q2.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 80 examples in 4 sets. They are original, not from past papers.
+
+### 20 examples: Tautology, contradiction or contingency
+
+Only one case makes p → q false: p true and q false.
+
+**1.** Is p ∨ ¬p a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for p = T, F
+- Values: T, T
+- **Tautology (always true)**
+
+</details>
+
+**2.** Is p ∧ ¬p a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for p = T, F
+- Values: F, F
+- **Contradiction (always false)**
+
+</details>
+
+**3.** Is p → q a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pq = TT, TF, FT, FF
+- Values: T, F, T, T
+- For example, it is false when p = T, q = F
+- **Contingency (sometimes true, sometimes false)**
+
+</details>
+
+**4.** Is (p → q) ∧ p a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pq = TT, TF, FT, FF
+- Values: T, F, F, F
+- For example, it is false when p = T, q = F
+- **Contingency (sometimes true, sometimes false)**
+
+</details>
+
+**5.** Is (p ∧ (p → q)) → q a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pq = TT, TF, FT, FF
+- Values: T, T, T, T
+- **Tautology (always true)**
+
+</details>
+
+**6.** Is p → (q → p) a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pq = TT, TF, FT, FF
+- Values: T, T, T, T
+- **Tautology (always true)**
+
+</details>
+
+**7.** Is (p → q) ↔ (¬q → ¬p) a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pq = TT, TF, FT, FF
+- Values: T, T, T, T
+- **Tautology (always true)**
+
+</details>
+
+**8.** Is (p → q) ↔ (q → p) a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pq = TT, TF, FT, FF
+- Values: T, F, F, T
+- For example, it is false when p = T, q = F
+- **Contingency (sometimes true, sometimes false)**
+
+</details>
+
+**9.** Is (p ∧ q) → p a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pq = TT, TF, FT, FF
+- Values: T, T, T, T
+- **Tautology (always true)**
+
+</details>
+
+**10.** Is p → (p ∧ q) a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pq = TT, TF, FT, FF
+- Values: T, F, T, T
+- For example, it is false when p = T, q = F
+- **Contingency (sometimes true, sometimes false)**
+
+</details>
+
+**11.** Is p → (p ∨ q) a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pq = TT, TF, FT, FF
+- Values: T, T, T, T
+- **Tautology (always true)**
+
+</details>
+
+**12.** Is (p ∨ q) ∧ (¬p ∧ ¬q) a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pq = TT, TF, FT, FF
+- Values: F, F, F, F
+- **Contradiction (always false)**
+
+</details>
+
+**13.** Is ((p ∨ q) ∧ ¬p) → q a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pq = TT, TF, FT, FF
+- Values: T, T, T, T
+- **Tautology (always true)**
+
+</details>
+
+**14.** Is ((p → q) ∧ q) → p a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pq = TT, TF, FT, FF
+- Values: T, T, F, T
+- For example, it is false when p = F, q = T
+- **Contingency (sometimes true, sometimes false)**
+
+</details>
+
+**15.** Is ¬(p ∧ q) ↔ (¬p ∨ ¬q) a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pq = TT, TF, FT, FF
+- Values: T, T, T, T
+- **Tautology (always true)**
+
+</details>
+
+**16.** Is (p ∧ q) ∧ (p → ¬q) a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pq = TT, TF, FT, FF
+- Values: F, F, F, F
+- **Contradiction (always false)**
+
+</details>
+
+**17.** Is (p → q) ∨ (q → p) a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pq = TT, TF, FT, FF
+- Values: T, T, T, T
+- **Tautology (always true)**
+
+</details>
+
+**18.** Is ((p → q) ∧ (q → r)) → (p → r) a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pqr = TTT, TTF, TFT, TFF, FTT, FTF, FFT, FFF
+- Values: T, T, T, T, T, T, T, T
+- **Tautology (always true)**
+
+</details>
+
+**19.** Is (p ∨ q) → r a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pqr = TTT, TTF, TFT, TFF, FTT, FTF, FFT, FFF
+- Values: T, F, T, F, T, F, T, T
+- For example, it is false when p = T, q = T, r = F
+- **Contingency (sometimes true, sometimes false)**
+
+</details>
+
+**20.** Is (p ↔ q) ∧ (p ↔ ¬q) a tautology, a contradiction or a contingency?
+
+<details><summary>Show the working</summary>
+
+- Rows for pq = TT, TF, FT, FF
+- Values: F, F, F, F
+- **Contradiction (always false)**
+
+</details>
+
+### 20 examples: Converse, inverse and contrapositive
+
+Only the contrapositive means the same as the first sentence.
+
+**1.** Write the converse of: "If it rains, then the match stops."
+
+<details><summary>Show the working</summary>
+
+- Converse: swap the two parts.
+- **If the match stops, then it rains.**
+- It does not always have the same truth value as the first sentence.
+
+</details>
+
+**2.** Write the converse of: "If a number is divisible by 4, then it is even."
+
+<details><summary>Show the working</summary>
+
+- Converse: swap the two parts.
+- **If it is even, then a number is divisible by 4.**
+- It does not always have the same truth value as the first sentence.
+
+</details>
+
+**3.** Write the converse of: "If Ravi studies, then he passes."
+
+<details><summary>Show the working</summary>
+
+- Converse: swap the two parts.
+- **If he passes, then Ravi studies.**
+- It does not always have the same truth value as the first sentence.
+
+</details>
+
+**4.** Write the converse of: "If the switch is on, then the lamp glows."
+
+<details><summary>Show the working</summary>
+
+- Converse: swap the two parts.
+- **If the lamp glows, then the switch is on.**
+- It does not always have the same truth value as the first sentence.
+
+</details>
+
+**5.** Write the converse of: "If a shape is a square, then it has four sides."
+
+<details><summary>Show the working</summary>
+
+- Converse: swap the two parts.
+- **If it has four sides, then a shape is a square.**
+- It does not always have the same truth value as the first sentence.
+
+</details>
+
+**6.** Write the converse of: "If the file is open, then it cannot be deleted."
+
+<details><summary>Show the working</summary>
+
+- Converse: swap the two parts.
+- **If it cannot be deleted, then the file is open.**
+- It does not always have the same truth value as the first sentence.
+
+</details>
+
+**7.** Write the converse of: "If x = 2, then x² = 4."
+
+<details><summary>Show the working</summary>
+
+- Converse: swap the two parts.
+- **If x² = 4, then x = 2.**
+- It does not always have the same truth value as the first sentence.
+
+</details>
+
+**8.** Write the contrapositive of: "If it rains, then the match stops."
+
+<details><summary>Show the working</summary>
+
+- Contrapositive: swap the two parts and deny both.
+- **If the match does not stop, then it does not rain.**
+- It always has the same truth value as the first sentence.
+
+</details>
+
+**9.** Write the contrapositive of: "If a number is divisible by 4, then it is even."
+
+<details><summary>Show the working</summary>
+
+- Contrapositive: swap the two parts and deny both.
+- **If it is not even, then it is not divisible by 4.**
+- It always has the same truth value as the first sentence.
+
+</details>
+
+**10.** Write the contrapositive of: "If Ravi studies, then he passes."
+
+<details><summary>Show the working</summary>
+
+- Contrapositive: swap the two parts and deny both.
+- **If he does not pass, then he does not study.**
+- It always has the same truth value as the first sentence.
+
+</details>
+
+**11.** Write the contrapositive of: "If the switch is on, then the lamp glows."
+
+<details><summary>Show the working</summary>
+
+- Contrapositive: swap the two parts and deny both.
+- **If the lamp does not glow, then the switch is not on.**
+- It always has the same truth value as the first sentence.
+
+</details>
+
+**12.** Write the contrapositive of: "If a shape is a square, then it has four sides."
+
+<details><summary>Show the working</summary>
+
+- Contrapositive: swap the two parts and deny both.
+- **If it does not have four sides, then it is not a square.**
+- It always has the same truth value as the first sentence.
+
+</details>
+
+**13.** Write the contrapositive of: "If the file is open, then it cannot be deleted."
+
+<details><summary>Show the working</summary>
+
+- Contrapositive: swap the two parts and deny both.
+- **If it can be deleted, then the file is not open.**
+- It always has the same truth value as the first sentence.
+
+</details>
+
+**14.** Write the contrapositive of: "If x = 2, then x² = 4."
+
+<details><summary>Show the working</summary>
+
+- Contrapositive: swap the two parts and deny both.
+- **If x² is not 4, then x is not 2.**
+- It always has the same truth value as the first sentence.
+
+</details>
+
+**15.** Write the inverse of: "If it rains, then the match stops."
+
+<details><summary>Show the working</summary>
+
+- Inverse: deny both parts but do not swap.
+- **If it does not rain, then the match does not stop.**
+- It has the same truth value as the converse, not as the first sentence.
+
+</details>
+
+**16.** Write the inverse of: "If a number is divisible by 4, then it is even."
+
+<details><summary>Show the working</summary>
+
+- Inverse: deny both parts but do not swap.
+- **If it is not divisible by 4, then it is not even.**
+- It has the same truth value as the converse, not as the first sentence.
+
+</details>
+
+**17.** Write the inverse of: "If Ravi studies, then he passes."
+
+<details><summary>Show the working</summary>
+
+- Inverse: deny both parts but do not swap.
+- **If he does not study, then he does not pass.**
+- It has the same truth value as the converse, not as the first sentence.
+
+</details>
+
+**18.** Write the inverse of: "If the switch is on, then the lamp glows."
+
+<details><summary>Show the working</summary>
+
+- Inverse: deny both parts but do not swap.
+- **If the switch is not on, then the lamp does not glow.**
+- It has the same truth value as the converse, not as the first sentence.
+
+</details>
+
+**19.** Write the inverse of: "If a shape is a square, then it has four sides."
+
+<details><summary>Show the working</summary>
+
+- Inverse: deny both parts but do not swap.
+- **If it is not a square, then it does not have four sides.**
+- It has the same truth value as the converse, not as the first sentence.
+
+</details>
+
+**20.** Write the inverse of: "If the file is open, then it cannot be deleted."
+
+<details><summary>Show the working</summary>
+
+- Inverse: deny both parts but do not swap.
+- **If the file is not open, then it can be deleted.**
+- It has the same truth value as the converse, not as the first sentence.
+
+</details>
+
+### 20 examples: Are the two statements equivalent?
+
+Compare the truth values row by row, starting from all true.
+
+**1.** Are p → q and ¬p ∨ q equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: T F T T
+- Second: T F T T
+- **Yes**, every row matches
+
+</details>
+
+**2.** Are ¬(p → q) and p ∧ ¬q equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: F T F F
+- Second: F T F F
+- **Yes**, every row matches
+
+</details>
+
+**3.** Are p → q and q → p equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: T F T T
+- Second: T T F T
+- **No**. They differ when p = T, q = F
+
+</details>
+
+**4.** Are p → q and ¬q → ¬p equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: T F T T
+- Second: T F T T
+- **Yes**, every row matches
+
+</details>
+
+**5.** Are ¬(p ∨ q) and ¬p ∨ ¬q equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: F F F T
+- Second: F T T T
+- **No**. They differ when p = T, q = F
+
+</details>
+
+**6.** Are ¬(p ∧ q) and ¬p ∨ ¬q equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: F T T T
+- Second: F T T T
+- **Yes**, every row matches
+
+</details>
+
+**7.** Are p ↔ q and (p → q) ∧ (q → p) equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: T F F T
+- Second: T F F T
+- **Yes**, every row matches
+
+</details>
+
+**8.** Are p ⊕ q and ¬(p ↔ q) equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: F T T F
+- Second: F T T F
+- **Yes**, every row matches
+
+</details>
+
+**9.** Are p ∧ (q ∨ r) and (p ∧ q) ∨ (p ∧ r) equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: T T T F F F F F
+- Second: T T T F F F F F
+- **Yes**, every row matches
+
+</details>
+
+**10.** Are p → (q → r) and (p ∧ q) → r equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: T F T T T T T T
+- Second: T F T T T T T T
+- **Yes**, every row matches
+
+</details>
+
+**11.** Are (p → q) → r and p → (q → r) equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: T F T T T F T F
+- Second: T F T T T T T T
+- **No**. They differ when p = F, q = T, r = F
+
+</details>
+
+**12.** Are p ∨ (p ∧ q) and p equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: T T F F
+- Second: T T F F
+- **Yes**, every row matches
+
+</details>
+
+**13.** Are p ∧ (p ∨ q) and q equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: T T F F
+- Second: T F T F
+- **No**. They differ when p = T, q = F
+
+</details>
+
+**14.** Are ¬p → q and p ∨ q equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: T T T F
+- Second: T T T F
+- **Yes**, every row matches
+
+</details>
+
+**15.** Are (p → r) ∧ (q → r) and (p ∨ q) → r equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: T F T F T F T T
+- Second: T F T F T F T T
+- **Yes**, every row matches
+
+</details>
+
+**16.** Are (p → r) ∧ (q → r) and (p ∧ q) → r equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: T F T F T F T T
+- Second: T F T T T T T T
+- **No**. They differ when p = T, q = F, r = F
+
+</details>
+
+**17.** Are p → (q ∧ r) and (p → q) ∧ (p → r) equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: T F F F T T T T
+- Second: T F F F T T T T
+- **Yes**, every row matches
+
+</details>
+
+**18.** Are ¬p ↔ q and p ↔ ¬q equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: F T T F
+- Second: F T T F
+- **Yes**, every row matches
+
+</details>
+
+**19.** Are p ∨ (q ∧ r) and (p ∨ q) ∧ r equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: T T T T T F F F
+- Second: T F T F T F F F
+- **No**. They differ when p = T, q = T, r = F
+
+</details>
+
+**20.** Are ¬(¬p ∧ q) and p ∨ ¬q equivalent?
+
+<details><summary>Show the working</summary>
+
+- First: T T F T
+- Second: T T F T
+- **Yes**, every row matches
+
+</details>
+
+### 20 examples: From English to symbols
+
+Rule: ∀ goes with →, and ∃ goes with ∧.
+
+**1.** Write in symbols: "Every student passed."
+
+<details><summary>Show the working</summary>
+
+- S(x): x is a student. P(x): x passed. "Every" goes with →.
+- **∀x (S(x) → P(x))**
+
+</details>
+
+**2.** Write in symbols: "Some student passed."
+
+<details><summary>Show the working</summary>
+
+- "Some" goes with ∧.
+- **∃x (S(x) ∧ P(x))**
+
+</details>
+
+**3.** Write in symbols: "No student passed."
+
+<details><summary>Show the working</summary>
+
+- The same as ¬∃x (S(x) ∧ P(x)).
+- **∀x (S(x) → ¬P(x))**
+
+</details>
+
+**4.** Write in symbols: "Not every student passed."
+
+<details><summary>Show the working</summary>
+
+- At least one student did not pass.
+- **∃x (S(x) ∧ ¬P(x))**
+
+</details>
+
+**5.** Write in symbols: "Only students passed."
+
+<details><summary>Show the working</summary>
+
+- Whoever passed is a student. The arrow turns round.
+- **∀x (P(x) → S(x))**
+
+</details>
+
+**6.** Write in symbols: "Everyone likes someone."
+
+<details><summary>Show the working</summary>
+
+- The person liked can change with x.
+- **∀x ∃y L(x, y)**
+
+</details>
+
+**7.** Write in symbols: "Someone is liked by everyone."
+
+<details><summary>Show the working</summary>
+
+- One fixed person y for all x.
+- **∃y ∀x L(x, y)**
+
+</details>
+
+**8.** Write in symbols: "Nobody likes everyone."
+
+<details><summary>Show the working</summary>
+
+- The same as ∀x ∃y ¬L(x, y).
+- **¬∃x ∀y L(x, y)**
+
+</details>
+
+**9.** Write in symbols: "Everyone likes himself or herself."
+
+<details><summary>Show the working</summary>
+
+- The same person is in both places.
+- **∀x L(x, x)**
+
+</details>
+
+**10.** Write in symbols: "All birds can fly."
+
+<details><summary>Show the working</summary>
+
+- B(x): x is a bird. F(x): x can fly.
+- **∀x (B(x) → F(x))**
+
+</details>
+
+**11.** Write in symbols: "Some birds cannot fly."
+
+<details><summary>Show the working</summary>
+
+- This is the negation of "all birds can fly".
+- **∃x (B(x) ∧ ¬F(x))**
+
+</details>
+
+**12.** Write in symbols: "Every even number greater than 2 is not prime."
+
+<details><summary>Show the working</summary>
+
+- Two conditions stand before the arrow.
+- **∀x ((E(x) ∧ x > 2) → ¬P(x))**
+
+</details>
+
+**13.** Write in symbols: "There is no largest integer."
+
+<details><summary>Show the working</summary>
+
+- For any number there is a bigger one.
+- **∀x ∃y (y > x)**
+
+</details>
+
+**14.** Write in symbols: "Every number has a square."
+
+<details><summary>Show the working</summary>
+
+- y depends on x.
+- **∀x ∃y (y = x²)**
+
+</details>
+
+**15.** Write in symbols: "There is a number that is smaller than or equal to every natural number."
+
+<details><summary>Show the working</summary>
+
+- One fixed x works for all y. It is the smallest one.
+- **∃x ∀y (x ≤ y)**
+
+</details>
+
+**16.** Write in symbols: "You can enter if you have a ticket."
+
+<details><summary>Show the working</summary>
+
+- "E if T" means T → E.
+- **T → E**
+
+</details>
+
+**17.** Write in symbols: "You can enter only if you have a ticket."
+
+<details><summary>Show the working</summary>
+
+- "E only if T" means E → T.
+- **E → T**
+
+</details>
+
+**18.** Write in symbols: "You can enter if and only if you have a ticket."
+
+<details><summary>Show the working</summary>
+
+- Both directions.
+- **E ↔ T**
+
+</details>
+
+**19.** Write in symbols: "You cannot enter unless you have a ticket."
+
+<details><summary>Show the working</summary>
+
+- The same as E → T.
+- **¬T → ¬E**
+
+</details>
+
+**20.** Write in symbols: "It is cold but it is not raining."
+
+<details><summary>Show the working</summary>
+
+- "But" is AND.
+- **C ∧ ¬R**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

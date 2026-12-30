@@ -196,6 +196,414 @@ P and V must be **atomic**. The **dispatcher** hands the CPU to the process that
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q36; [November 2017](../../previous-papers/november-2017-paper-2.md) Q39, Q40; [July 2018](../../previous-papers/july-2018-paper-2.md) Q51, Q60; [June 2019](../../previous-papers/2019.md?id=june-2019) Q46; [December 2019](../../previous-papers/2019.md?id=december-2019) Q24; [June 2023](../../previous-papers/2023.md?id=june-2023) Q58.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 40 examples in 2 sets. They are original, not from past papers.
+
+### 20 examples: Counting processes made by fork()
+
+After fork(), both the parent and the child go on from the next line.
+
+**1.** `for (i = 0; i < 2; i++) fork(); printf("Hi");` How many times is Hi printed?
+
+<details><summary>Show the working</summary>
+
+- The loop forks 2 times, so there are 2² processes at the end.
+- Every process prints once.
+- **4 times**
+
+</details>
+
+**2.** How many letters in all does this print? fork(); print A; print B; fork(); print C;
+
+<details><summary>Show the working</summary>
+
+- fork(): now 2 processes
+- print A: 2 times
+- print B: 2 times
+- fork(): now 4 processes
+- print C: 4 times
+- **8 letters**
+
+</details>
+
+**3.** `for (i = 0; i < 6; i++) fork(); printf("Hi");` How many times is Hi printed?
+
+<details><summary>Show the working</summary>
+
+- The loop forks 6 times, so there are 2⁶ processes at the end.
+- Every process prints once.
+- **64 times**
+
+</details>
+
+**4.** How many letters in all does this print? fork(); print A; fork(); print B;
+
+<details><summary>Show the working</summary>
+
+- fork(): now 2 processes
+- print A: 2 times
+- fork(): now 4 processes
+- print B: 4 times
+- **6 letters**
+
+</details>
+
+**5.** A program calls fork() 5 times, one after another. How many processes are there at the end, and how many are new?
+
+<details><summary>Show the working</summary>
+
+- Each fork doubles the number of processes.
+- 2⁵ = **32 processes**, of which **31 are new**
+
+</details>
+
+**6.** How many letters in all does this print? fork(); fork(); print A; print B;
+
+<details><summary>Show the working</summary>
+
+- fork(): now 2 processes
+- fork(): now 4 processes
+- print A: 4 times
+- print B: 4 times
+- **8 letters**
+
+</details>
+
+**7.** A program calls fork() 3 times, one after another. How many processes are there at the end, and how many are new?
+
+<details><summary>Show the working</summary>
+
+- Each fork doubles the number of processes.
+- 2³ = **8 processes**, of which **7 are new**
+
+</details>
+
+**8.** A program calls fork() 7 times, one after another. How many processes are there at the end, and how many are new?
+
+<details><summary>Show the working</summary>
+
+- Each fork doubles the number of processes.
+- 2⁷ = **128 processes**, of which **127 are new**
+
+</details>
+
+**9.** `for (i = 0; i < 3; i++) fork(); printf("Hi");` How many times is Hi printed?
+
+<details><summary>Show the working</summary>
+
+- The loop forks 3 times, so there are 2³ processes at the end.
+- Every process prints once.
+- **8 times**
+
+</details>
+
+**10.** A program calls fork() 1 time, one after another. How many processes are there at the end, and how many are new?
+
+<details><summary>Show the working</summary>
+
+- Each fork doubles the number of processes.
+- 2¹ = **2 processes**, of which **1 are new**
+
+</details>
+
+**11.** How many letters in all does this print? fork(); fork(); print A; fork(); print B;
+
+<details><summary>Show the working</summary>
+
+- fork(): now 2 processes
+- fork(): now 4 processes
+- print A: 4 times
+- fork(): now 8 processes
+- print B: 8 times
+- **12 letters**
+
+</details>
+
+**12.** A program calls fork() 4 times, one after another. How many processes are there at the end, and how many are new?
+
+<details><summary>Show the working</summary>
+
+- Each fork doubles the number of processes.
+- 2⁴ = **16 processes**, of which **15 are new**
+
+</details>
+
+**13.** `for (i = 0; i < 5; i++) fork(); printf("Hi");` How many times is Hi printed?
+
+<details><summary>Show the working</summary>
+
+- The loop forks 5 times, so there are 2⁵ processes at the end.
+- Every process prints once.
+- **32 times**
+
+</details>
+
+**14.** How many letters in all does this print? print A; fork(); fork(); print B;
+
+<details><summary>Show the working</summary>
+
+- print A: 1 time
+- fork(): now 2 processes
+- fork(): now 4 processes
+- print B: 4 times
+- **5 letters**
+
+</details>
+
+**15.** How many letters in all does this print? print A; fork(); print B; fork(); print C;
+
+<details><summary>Show the working</summary>
+
+- print A: 1 time
+- fork(): now 2 processes
+- print B: 2 times
+- fork(): now 4 processes
+- print C: 4 times
+- **7 letters**
+
+</details>
+
+**16.** `for (i = 0; i < 7; i++) fork(); printf("Hi");` How many times is Hi printed?
+
+<details><summary>Show the working</summary>
+
+- The loop forks 7 times, so there are 2⁷ processes at the end.
+- Every process prints once.
+- **128 times**
+
+</details>
+
+**17.** How many letters in all does this print? fork(); print A; fork(); fork(); print B;
+
+<details><summary>Show the working</summary>
+
+- fork(): now 2 processes
+- print A: 2 times
+- fork(): now 4 processes
+- fork(): now 8 processes
+- print B: 8 times
+- **10 letters**
+
+</details>
+
+**18.** A program calls fork() 2 times, one after another. How many processes are there at the end, and how many are new?
+
+<details><summary>Show the working</summary>
+
+- Each fork doubles the number of processes.
+- 2² = **4 processes**, of which **3 are new**
+
+</details>
+
+**19.** A program calls fork() 6 times, one after another. How many processes are there at the end, and how many are new?
+
+<details><summary>Show the working</summary>
+
+- Each fork doubles the number of processes.
+- 2⁶ = **64 processes**, of which **63 are new**
+
+</details>
+
+**20.** A program calls fork() 8 times, one after another. How many processes are there at the end, and how many are new?
+
+<details><summary>Show the working</summary>
+
+- Each fork doubles the number of processes.
+- 2⁸ = **256 processes**, of which **255 are new**
+
+</details>
+
+### 20 examples: Semaphore values
+
+Here the value may go below zero, and its size is then the number of waiting processes.
+
+**1.** A counting semaphore starts at 6. Then 5 wait (P) and 5 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 6 − 5 + 5 = **6**
+
+</details>
+
+**2.** A counting semaphore starts at 8. Then 4 wait (P) and 8 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 8 − 4 + 8 = **12**
+
+</details>
+
+**3.** A counting semaphore starts at 7. Then 9 wait (P) and 8 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 7 − 9 + 8 = **6**
+
+</details>
+
+**4.** A counting semaphore starts at 8. Then 6 wait (P) and 11 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 8 − 6 + 11 = **13**
+
+</details>
+
+**5.** A counting semaphore starts at 6. Then 4 wait (P) and 2 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 6 − 4 + 2 = **4**
+
+</details>
+
+**6.** A counting semaphore starts at 8. Then 8 wait (P) and 5 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 8 − 8 + 5 = **5**
+
+</details>
+
+**7.** A counting semaphore starts at 3. Then 11 wait (P) and 8 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 3 − 11 + 8 = **0**
+
+</details>
+
+**8.** A counting semaphore starts at 9. Then 12 wait (P) and 1 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 9 − 12 + 1 = **−2**
+- Negative means 2 processes are waiting.
+
+</details>
+
+**9.** A counting semaphore starts at 4. Then 2 wait (P) and 3 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 4 − 2 + 3 = **5**
+
+</details>
+
+**10.** A counting semaphore starts at 8. Then 12 wait (P) and 3 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 8 − 12 + 3 = **−1**
+- Negative means 1 process is waiting.
+
+</details>
+
+**11.** A counting semaphore starts at 10. Then 2 wait (P) and 3 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 10 − 2 + 3 = **11**
+
+</details>
+
+**12.** A counting semaphore starts at 5. Then 6 wait (P) and 10 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 5 − 6 + 10 = **9**
+
+</details>
+
+**13.** A counting semaphore starts at 10. Then 6 wait (P) and 10 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 10 − 6 + 10 = **14**
+
+</details>
+
+**14.** A counting semaphore starts at 3. Then 11 wait (P) and 4 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 3 − 11 + 4 = **−4**
+- Negative means 4 processes are waiting.
+
+</details>
+
+**15.** A counting semaphore starts at 6. Then 8 wait (P) and 8 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 6 − 8 + 8 = **6**
+
+</details>
+
+**16.** A counting semaphore starts at 0. Then 12 wait (P) and 3 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 0 − 12 + 3 = **−9**
+- Negative means 9 processes are waiting.
+
+</details>
+
+**17.** A counting semaphore starts at 0. Then 6 wait (P) and 5 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 0 − 6 + 5 = **−1**
+- Negative means 1 process is waiting.
+
+</details>
+
+**18.** A counting semaphore starts at 5. Then 5 wait (P) and 1 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 5 − 5 + 1 = **1**
+
+</details>
+
+**19.** A counting semaphore starts at 2. Then 12 wait (P) and 7 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 2 − 12 + 7 = **−3**
+- Negative means 3 processes are waiting.
+
+</details>
+
+**20.** A counting semaphore starts at 1. Then 5 wait (P) and 9 signal (V) operations are done. What is its final value?
+
+<details><summary>Show the working</summary>
+
+- Each wait takes 1 away. Each signal adds 1.
+- 1 − 5 + 9 = **5**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

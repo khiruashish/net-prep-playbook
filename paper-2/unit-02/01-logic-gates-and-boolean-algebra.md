@@ -625,6 +625,846 @@ The three checks in step 6:
 
 A mistake found on paper is cheap. A mistake found after fabrication costs a lot, so most of the time goes into checking.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 80 examples in 4 sets. They are original, not from past papers.
+
+### 20 examples: Gate outputs
+
+One sentence per gate is enough to answer all of these.
+
+**1.** What is the output of a 3-input XOR gate for inputs 1, 0, 1?
+
+<details><summary>Show the working</summary>
+
+- XOR gives 1 when the number of 1s is odd.
+- Number of 1s: 2. Number of 0s: 1.
+- **Output = 0**
+
+</details>
+
+**2.** What is the output of a 2-input OR gate for inputs 0, 0?
+
+<details><summary>Show the working</summary>
+
+- OR gives 1 when any input is 1.
+- Number of 1s: 0. Number of 0s: 2.
+- **Output = 0**
+
+</details>
+
+**3.** What is the output of a 4-input NAND gate for inputs 0, 1, 0, 0?
+
+<details><summary>Show the working</summary>
+
+- NAND is AND turned over: 0 only when all inputs are 1.
+- Number of 1s: 1. Number of 0s: 3.
+- **Output = 1**
+
+</details>
+
+**4.** What is the output of a 2-input AND gate for inputs 1, 1?
+
+<details><summary>Show the working</summary>
+
+- AND gives 1 only when all inputs are 1.
+- Number of 1s: 2. Number of 0s: 0.
+- **Output = 1**
+
+</details>
+
+**5.** What is the output of a 4-input OR gate for inputs 0, 0, 0, 1?
+
+<details><summary>Show the working</summary>
+
+- OR gives 1 when any input is 1.
+- Number of 1s: 1. Number of 0s: 3.
+- **Output = 1**
+
+</details>
+
+**6.** What is the output of a 3-input NAND gate for inputs 0, 0, 0?
+
+<details><summary>Show the working</summary>
+
+- NAND is AND turned over: 0 only when all inputs are 1.
+- Number of 1s: 0. Number of 0s: 3.
+- **Output = 1**
+
+</details>
+
+**7.** What is the output of a 2-input XNOR gate for inputs 1, 1?
+
+<details><summary>Show the working</summary>
+
+- Here XNOR is XOR turned over: 1 when the number of 1s is even.
+- Number of 1s: 2. Number of 0s: 0.
+- **Output = 1**
+
+</details>
+
+**8.** What is the output of a 3-input AND gate for inputs 1, 0, 0?
+
+<details><summary>Show the working</summary>
+
+- AND gives 1 only when all inputs are 1.
+- Number of 1s: 1. Number of 0s: 2.
+- **Output = 0**
+
+</details>
+
+**9.** What is the output of a 2-input NAND gate for inputs 1, 1?
+
+<details><summary>Show the working</summary>
+
+- NAND is AND turned over: 0 only when all inputs are 1.
+- Number of 1s: 2. Number of 0s: 0.
+- **Output = 0**
+
+</details>
+
+**10.** What is the output of a 2-input XOR gate for inputs 1, 0?
+
+<details><summary>Show the working</summary>
+
+- XOR gives 1 when the number of 1s is odd.
+- Number of 1s: 1. Number of 0s: 1.
+- **Output = 1**
+
+</details>
+
+**11.** What is the output of a 3-input NAND gate for inputs 1, 1, 1?
+
+<details><summary>Show the working</summary>
+
+- NAND is AND turned over: 0 only when all inputs are 1.
+- Number of 1s: 3. Number of 0s: 0.
+- **Output = 0**
+
+</details>
+
+**12.** What is the output of a 4-input OR gate for inputs 1, 0, 0, 1?
+
+<details><summary>Show the working</summary>
+
+- OR gives 1 when any input is 1.
+- Number of 1s: 2. Number of 0s: 2.
+- **Output = 1**
+
+</details>
+
+**13.** What is the output of a 3-input AND gate for inputs 1, 0, 1?
+
+<details><summary>Show the working</summary>
+
+- AND gives 1 only when all inputs are 1.
+- Number of 1s: 2. Number of 0s: 1.
+- **Output = 0**
+
+</details>
+
+**14.** What is the output of a 2-input XOR gate for inputs 0, 0?
+
+<details><summary>Show the working</summary>
+
+- XOR gives 1 when the number of 1s is odd.
+- Number of 1s: 0. Number of 0s: 2.
+- **Output = 0**
+
+</details>
+
+**15.** What is the output of a 3-input NOR gate for inputs 1, 1, 1?
+
+<details><summary>Show the working</summary>
+
+- NOR is OR turned over: 1 only when all inputs are 0.
+- Number of 1s: 3. Number of 0s: 0.
+- **Output = 0**
+
+</details>
+
+**16.** What is the output of a 3-input OR gate for inputs 1, 0, 1?
+
+<details><summary>Show the working</summary>
+
+- OR gives 1 when any input is 1.
+- Number of 1s: 2. Number of 0s: 1.
+- **Output = 1**
+
+</details>
+
+**17.** What is the output of a 3-input XNOR gate for inputs 1, 0, 0?
+
+<details><summary>Show the working</summary>
+
+- Here XNOR is XOR turned over: 1 when the number of 1s is even.
+- Number of 1s: 1. Number of 0s: 2.
+- **Output = 0**
+
+</details>
+
+**18.** What is the output of a 2-input OR gate for inputs 0, 1?
+
+<details><summary>Show the working</summary>
+
+- OR gives 1 when any input is 1.
+- Number of 1s: 1. Number of 0s: 1.
+- **Output = 1**
+
+</details>
+
+**19.** What is the output of a 4-input NOR gate for inputs 0, 0, 0, 1?
+
+<details><summary>Show the working</summary>
+
+- NOR is OR turned over: 1 only when all inputs are 0.
+- Number of 1s: 1. Number of 0s: 3.
+- **Output = 0**
+
+</details>
+
+**20.** What is the output of a 2-input NAND gate for inputs 0, 0?
+
+<details><summary>Show the working</summary>
+
+- NAND is AND turned over: 0 only when all inputs are 1.
+- Number of 1s: 0. Number of 0s: 2.
+- **Output = 1**
+
+</details>
+
+### 20 examples: Tracing a three-gate circuit
+
+Work from left to right and write the value on each wire.
+
+**1.** A and B go into an XOR gate. C and D go into an AND gate. The two results go into a NOR gate. Find the output for ABCD = 1000.
+
+<details><summary>Show the working</summary>
+
+- XOR(1, 0) = 1
+- AND(0, 0) = 0
+- NOR(1, 0) = **0**
+
+</details>
+
+**2.** A and B go into an XNOR gate. C and D go into an XOR gate. The two results go into a NOR gate. Find the output for ABCD = 1101.
+
+<details><summary>Show the working</summary>
+
+- XNOR(1, 1) = 1
+- XOR(0, 1) = 1
+- NOR(1, 1) = **0**
+
+</details>
+
+**3.** A and B go into a NOR gate. C and D go into an OR gate. The two results go into an XNOR gate. Find the output for ABCD = 1001.
+
+<details><summary>Show the working</summary>
+
+- NOR(1, 0) = 0
+- OR(0, 1) = 1
+- XNOR(0, 1) = **0**
+
+</details>
+
+**4.** A and B go into an XNOR gate. C and D go into an XOR gate. The two results go into an XNOR gate. Find the output for ABCD = 0110.
+
+<details><summary>Show the working</summary>
+
+- XNOR(0, 1) = 0
+- XOR(1, 0) = 1
+- XNOR(0, 1) = **0**
+
+</details>
+
+**5.** A and B go into a NAND gate. C and D go into a NOR gate. The two results go into a NAND gate. Find the output for ABCD = 1001.
+
+<details><summary>Show the working</summary>
+
+- NAND(1, 0) = 1
+- NOR(0, 1) = 0
+- NAND(1, 0) = **1**
+
+</details>
+
+**6.** A and B go into an AND gate. C and D go into an AND gate. The two results go into an XOR gate. Find the output for ABCD = 0110.
+
+<details><summary>Show the working</summary>
+
+- AND(0, 1) = 0
+- AND(1, 0) = 0
+- XOR(0, 0) = **0**
+
+</details>
+
+**7.** A and B go into an XOR gate. C and D go into an XOR gate. The two results go into an XNOR gate. Find the output for ABCD = 0101.
+
+<details><summary>Show the working</summary>
+
+- XOR(0, 1) = 1
+- XOR(0, 1) = 1
+- XNOR(1, 1) = **1**
+
+</details>
+
+**8.** A and B go into a NAND gate. C and D go into a NAND gate. The two results go into an XOR gate. Find the output for ABCD = 0000.
+
+<details><summary>Show the working</summary>
+
+- NAND(0, 0) = 1
+- NAND(0, 0) = 1
+- XOR(1, 1) = **0**
+
+</details>
+
+**9.** A and B go into an XOR gate. C and D go into an XNOR gate. The two results go into a NAND gate. Find the output for ABCD = 1011.
+
+<details><summary>Show the working</summary>
+
+- XOR(1, 0) = 1
+- XNOR(1, 1) = 1
+- NAND(1, 1) = **0**
+
+</details>
+
+**10.** A and B go into an OR gate. C and D go into an OR gate. The two results go into an XOR gate. Find the output for ABCD = 0000.
+
+<details><summary>Show the working</summary>
+
+- OR(0, 0) = 0
+- OR(0, 0) = 0
+- XOR(0, 0) = **0**
+
+</details>
+
+**11.** A and B go into an AND gate. C and D go into an XNOR gate. The two results go into a NAND gate. Find the output for ABCD = 1111.
+
+<details><summary>Show the working</summary>
+
+- AND(1, 1) = 1
+- XNOR(1, 1) = 1
+- NAND(1, 1) = **0**
+
+</details>
+
+**12.** A and B go into a NAND gate. C and D go into an OR gate. The two results go into an XNOR gate. Find the output for ABCD = 1001.
+
+<details><summary>Show the working</summary>
+
+- NAND(1, 0) = 1
+- OR(0, 1) = 1
+- XNOR(1, 1) = **1**
+
+</details>
+
+**13.** A and B go into an XOR gate. C and D go into an XNOR gate. The two results go into a NOR gate. Find the output for ABCD = 0100.
+
+<details><summary>Show the working</summary>
+
+- XOR(0, 1) = 1
+- XNOR(0, 0) = 1
+- NOR(1, 1) = **0**
+
+</details>
+
+**14.** A and B go into an XOR gate. C and D go into an XNOR gate. The two results go into a NOR gate. Find the output for ABCD = 1101.
+
+<details><summary>Show the working</summary>
+
+- XOR(1, 1) = 0
+- XNOR(0, 1) = 0
+- NOR(0, 0) = **1**
+
+</details>
+
+**15.** A and B go into a NOR gate. C and D go into a NAND gate. The two results go into an XNOR gate. Find the output for ABCD = 1001.
+
+<details><summary>Show the working</summary>
+
+- NOR(1, 0) = 0
+- NAND(0, 1) = 1
+- XNOR(0, 1) = **0**
+
+</details>
+
+**16.** A and B go into a NOR gate. C and D go into a NOR gate. The two results go into an XNOR gate. Find the output for ABCD = 0000.
+
+<details><summary>Show the working</summary>
+
+- NOR(0, 0) = 1
+- NOR(0, 0) = 1
+- XNOR(1, 1) = **1**
+
+</details>
+
+**17.** A and B go into a NAND gate. C and D go into an XOR gate. The two results go into a NAND gate. Find the output for ABCD = 0111.
+
+<details><summary>Show the working</summary>
+
+- NAND(0, 1) = 1
+- XOR(1, 1) = 0
+- NAND(1, 0) = **1**
+
+</details>
+
+**18.** A and B go into an XOR gate. C and D go into a NAND gate. The two results go into a NOR gate. Find the output for ABCD = 1111.
+
+<details><summary>Show the working</summary>
+
+- XOR(1, 1) = 0
+- NAND(1, 1) = 0
+- NOR(0, 0) = **1**
+
+</details>
+
+**19.** A and B go into an XNOR gate. C and D go into a NOR gate. The two results go into a NOR gate. Find the output for ABCD = 0111.
+
+<details><summary>Show the working</summary>
+
+- XNOR(0, 1) = 0
+- NOR(1, 1) = 0
+- NOR(0, 0) = **1**
+
+</details>
+
+**20.** A and B go into an XNOR gate. C and D go into a NOR gate. The two results go into a NAND gate. Find the output for ABCD = 1011.
+
+<details><summary>Show the working</summary>
+
+- XNOR(1, 0) = 0
+- NOR(1, 1) = 0
+- NAND(0, 0) = **1**
+
+</details>
+
+### 20 examples: Gates on whole binary numbers
+
+Line the two numbers up. Each column is a separate gate.
+
+**1.** Find 011001 OR 101001, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- OR gives 1 when any input is 1.
+- `011001`
+- `101001`
+- **`111001`**
+
+</details>
+
+**2.** Find 1101 AND 1000, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- AND gives 1 only when all inputs are 1.
+- `1101`
+- `1000`
+- **`1000`**
+
+</details>
+
+**3.** Find 1001 NAND 0000, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- NAND is AND turned over: 0 only when all inputs are 1.
+- `1001`
+- `0000`
+- **`1111`**
+
+</details>
+
+**4.** Find 00001001 OR 00010110, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- OR gives 1 when any input is 1.
+- `00001001`
+- `00010110`
+- **`00011111`**
+
+</details>
+
+**5.** Find 000100 NOR 001111, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- NOR is OR turned over: 1 only when all inputs are 0.
+- `000100`
+- `001111`
+- **`110000`**
+
+</details>
+
+**6.** Find 0110 XOR 0000, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- XOR gives 1 when the number of 1s is odd.
+- `0110`
+- `0000`
+- **`0110`**
+
+</details>
+
+**7.** Find 11110010 AND 00111001, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- AND gives 1 only when all inputs are 1.
+- `11110010`
+- `00111001`
+- **`00110000`**
+
+</details>
+
+**8.** Find 10010101 XNOR 11110010, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- XNOR is XOR turned over: 1 when the number of 1s is even.
+- `10010101`
+- `11110010`
+- **`10011000`**
+
+</details>
+
+**9.** Find 1001 XOR 0110, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- XOR gives 1 when the number of 1s is odd.
+- `1001`
+- `0110`
+- **`1111`**
+
+</details>
+
+**10.** Find 0000 OR 1000, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- OR gives 1 when any input is 1.
+- `0000`
+- `1000`
+- **`1000`**
+
+</details>
+
+**11.** Find 0110 NAND 0010, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- NAND is AND turned over: 0 only when all inputs are 1.
+- `0110`
+- `0010`
+- **`1101`**
+
+</details>
+
+**12.** Find 10010010 AND 01001110, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- AND gives 1 only when all inputs are 1.
+- `10010010`
+- `01001110`
+- **`00000010`**
+
+</details>
+
+**13.** Find 00101110 XNOR 00011010, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- XNOR is XOR turned over: 1 when the number of 1s is even.
+- `00101110`
+- `00011010`
+- **`11001011`**
+
+</details>
+
+**14.** Find 10100011 XOR 00110000, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- XOR gives 1 when the number of 1s is odd.
+- `10100011`
+- `00110000`
+- **`10010011`**
+
+</details>
+
+**15.** Find 100011 AND 101101, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- AND gives 1 only when all inputs are 1.
+- `100011`
+- `101101`
+- **`100001`**
+
+</details>
+
+**16.** Find 0000 XOR 1001, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- XOR gives 1 when the number of 1s is odd.
+- `0000`
+- `1001`
+- **`1001`**
+
+</details>
+
+**17.** Find 1010 NOR 1000, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- NOR is OR turned over: 1 only when all inputs are 0.
+- `1010`
+- `1000`
+- **`0101`**
+
+</details>
+
+**18.** Find 011101 NAND 100101, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- NAND is AND turned over: 0 only when all inputs are 1.
+- `011101`
+- `100101`
+- **`111010`**
+
+</details>
+
+**19.** Find 010011 NAND 001111, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- NAND is AND turned over: 0 only when all inputs are 1.
+- `010011`
+- `001111`
+- **`111100`**
+
+</details>
+
+**20.** Find 1100 XNOR 0011, bit by bit.
+
+<details><summary>Show the working</summary>
+
+- XNOR is XOR turned over: 1 when the number of 1s is even.
+- `1100`
+- `0011`
+- **`0000`**
+
+</details>
+
+### 20 examples: Building with NAND gates only
+
+NAND can make every other gate. This two-bar method always works, though a cleverer circuit can sometimes use fewer gates (XOR needs only 4).
+
+**1.** Build F = A′ with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Join both inputs of one NAND together.
+- **F = (AA)′**
+- Each bar is one NAND gate: **1 gate** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**2.** Build F = AB with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Join both inputs of one NAND together.
+- **F = ((AB)′)′**
+- Each bar is one NAND gate: **2 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**3.** Build F = A + B with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = (A′B′)′**
+- Each bar is one NAND gate: **3 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**4.** Build F = AB + CD with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = ((AB)′(CD)′)′**
+- Each bar is one NAND gate: **3 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**5.** Build F = A + BC with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = (A′(BC)′)′**
+- Each bar is one NAND gate: **3 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**6.** Build F = AB + C with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = ((AB)′C′)′**
+- Each bar is one NAND gate: **3 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**7.** Build F = A′ + B with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = (AB′)′**
+- Each bar is one NAND gate: **2 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**8.** Build F = AB′ with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = ((AB′)′)′**
+- Each bar is one NAND gate: **3 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**9.** Build F = A′B with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = ((A′B)′)′**
+- Each bar is one NAND gate: **3 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**10.** Build F = AB′ + A′B with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = ((AB′)′(A′B)′)′**
+- Each bar is one NAND gate: **5 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**11.** Build F = AB + A′B′ with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = ((AB)′(A′B′)′)′**
+- Each bar is one NAND gate: **5 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**12.** Build F = ABC with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = ((ABC)′)′**
+- Each bar is one NAND gate: **2 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**13.** Build F = A + B + C with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = (A′B′C′)′**
+- Each bar is one NAND gate: **4 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**14.** Build F = A′B′ with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = ((A′B′)′)′**
+- Each bar is one NAND gate: **4 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**15.** Build F = A′ + B′ with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = (AB)′**
+- Each bar is one NAND gate: **1 gate** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**16.** Build F = AB + BC with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = ((AB)′(BC)′)′**
+- Each bar is one NAND gate: **3 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**17.** Build F = AB + BC + CA with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = ((AB)′(BC)′(CA)′)′**
+- Each bar is one NAND gate: **4 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**18.** Build F = A′C + BC′ with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = ((A′C)′(BC′)′)′**
+- Each bar is one NAND gate: **5 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**19.** Build F = ABC + D with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = ((ABC)′D′)′**
+- Each bar is one NAND gate: **3 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
+**20.** Build F = A(B + C) with NAND gates only.
+
+<details><summary>Show the working</summary>
+
+- Put two bars over F, then break the inner one with De Morgan.
+- **F = ((AB)′(AC)′)′**
+- Each bar is one NAND gate: **3 gates** when NOT is also made from a NAND and equal parts are shared.
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

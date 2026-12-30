@@ -247,6 +247,702 @@ Rules are read from the top, and the first match wins. A **DMZ** is a middle zon
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q66; [November 2020](../../previous-papers/2020.md?id=november-2020) Q60; [December 2024](../../previous-papers/2024.md?id=december-2024) Q52.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 60 examples in 3 sets. They are original, not from past papers.
+
+### 20 examples: Caesar and Vigenère ciphers
+
+A = 0, B = 1 and so on up to Z = 25.
+
+**1.** Encrypt CLOUD with a Caesar cipher and key 14.
+
+<details><summary>Show the working</summary>
+
+- Move each letter 14 places on. After Z comes A.
+- C → Q; L → Z; O → C; U → I; D → R
+- **QZCIR**
+
+</details>
+
+**2.** Encrypt HELLO with the Vigenère cipher and key BAD.
+
+<details><summary>Show the working</summary>
+
+- A = 0, B = 1, …, Z = 25. Add letter by letter, mod 26.
+- H + B = 7 + 1 = 8 = I; E + A = 4 + 0 = 4 = E; L + D = 11 + 3 = 14 = O; L + B = 11 + 1 = 12 = M; O + A = 14 + 0 = 14 = O
+- **IEOMO**
+
+</details>
+
+**3.** Decrypt CHXCU, which was made with a Caesar cipher and key 20.
+
+<details><summary>Show the working</summary>
+
+- Move each letter 20 places back.
+- C → I; H → N; X → D; C → I; U → A
+- **INDIA**
+
+</details>
+
+**4.** Encrypt EXAM with the Vigenère cipher and key CAT.
+
+<details><summary>Show the working</summary>
+
+- A = 0, B = 1, …, Z = 25. Add letter by letter, mod 26.
+- E + C = 4 + 2 = 6 = G; X + A = 23 + 0 = 23 = X; A + T = 0 + 19 = 19 = T; M + C = 12 + 2 = 14 = O
+- **GXTO**
+
+</details>
+
+**5.** Decrypt UNQC, which was made with a Caesar cipher and key 16.
+
+<details><summary>Show the working</summary>
+
+- Move each letter 16 places back.
+- U → E; N → X; Q → A; C → M
+- **EXAM**
+
+</details>
+
+**6.** Encrypt QUIZ with a Caesar cipher and key 13.
+
+<details><summary>Show the working</summary>
+
+- Move each letter 13 places on. After Z comes A.
+- Q → D; U → H; I → V; Z → M
+- **DHVM**
+
+</details>
+
+**7.** Encrypt SECRET with the Vigenère cipher and key BAD.
+
+<details><summary>Show the working</summary>
+
+- A = 0, B = 1, …, Z = 25. Add letter by letter, mod 26.
+- S + B = 18 + 1 = 19 = T; E + A = 4 + 0 = 4 = E; C + D = 2 + 3 = 5 = F; R + B = 17 + 1 = 18 = S; E + A = 4 + 0 = 4 = E; T + D = 19 + 3 = 22 = W
+- **TEFSEW**
+
+</details>
+
+**8.** Encrypt INDIA with the Vigenère cipher and key BAD.
+
+<details><summary>Show the working</summary>
+
+- A = 0, B = 1, …, Z = 25. Add letter by letter, mod 26.
+- I + B = 8 + 1 = 9 = J; N + A = 13 + 0 = 13 = N; D + D = 3 + 3 = 6 = G; I + B = 8 + 1 = 9 = J; A + A = 0 + 0 = 0 = A
+- **JNGJA**
+
+</details>
+
+**9.** Encrypt HELLO with a Caesar cipher and key 6.
+
+<details><summary>Show the working</summary>
+
+- Move each letter 6 places on. After Z comes A.
+- H → N; E → K; L → R; L → R; O → U
+- **NKRRU**
+
+</details>
+
+**10.** Encrypt LAZY with the Vigenère cipher and key BAD.
+
+<details><summary>Show the working</summary>
+
+- A = 0, B = 1, …, Z = 25. Add letter by letter, mod 26.
+- L + B = 11 + 1 = 12 = M; A + A = 0 + 0 = 0 = A; Z + D = 25 + 3 = 2 = C; Y + B = 24 + 1 = 25 = Z
+- **MACZ**
+
+</details>
+
+**11.** Decrypt DAGFQD, which was made with a Caesar cipher and key 12.
+
+<details><summary>Show the working</summary>
+
+- Move each letter 12 places back.
+- D → R; A → O; G → U; F → T; Q → E; D → R
+- **ROUTER**
+
+</details>
+
+**12.** Encrypt SECRET with a Caesar cipher and key 3.
+
+<details><summary>Show the working</summary>
+
+- Move each letter 3 places on. After Z comes A.
+- S → V; E → H; C → F; R → U; E → H; T → W
+- **VHFUHW**
+
+</details>
+
+**13.** Encrypt PAPER with the Vigenère cipher and key CAT.
+
+<details><summary>Show the working</summary>
+
+- A = 0, B = 1, …, Z = 25. Add letter by letter, mod 26.
+- P + C = 15 + 2 = 17 = R; A + A = 0 + 0 = 0 = A; P + T = 15 + 19 = 8 = I; E + C = 4 + 2 = 6 = G; R + A = 17 + 0 = 17 = R
+- **RAIGR**
+
+</details>
+
+**14.** Encrypt QUIZ with a Caesar cipher and key 10.
+
+<details><summary>Show the working</summary>
+
+- Move each letter 10 places on. After Z comes A.
+- Q → A; U → E; I → S; Z → J
+- **AESJ**
+
+</details>
+
+**15.** Decrypt KHNMXK, which was made with a Caesar cipher and key 19.
+
+<details><summary>Show the working</summary>
+
+- Move each letter 19 places back.
+- K → R; H → O; N → U; M → T; X → E; K → R
+- **ROUTER**
+
+</details>
+
+**16.** Encrypt ROUTER with a Caesar cipher and key 7.
+
+<details><summary>Show the working</summary>
+
+- Move each letter 7 places on. After Z comes A.
+- R → Y; O → V; U → B; T → A; E → L; R → Y
+- **YVBALY**
+
+</details>
+
+**17.** Encrypt EXAM with the Vigenère cipher and key BAD.
+
+<details><summary>Show the working</summary>
+
+- A = 0, B = 1, …, Z = 25. Add letter by letter, mod 26.
+- E + B = 4 + 1 = 5 = F; X + A = 23 + 0 = 23 = X; A + D = 0 + 3 = 3 = D; M + B = 12 + 1 = 13 = N
+- **FXDN**
+
+</details>
+
+**18.** Encrypt INDIA with a Caesar cipher and key 4.
+
+<details><summary>Show the working</summary>
+
+- Move each letter 4 places on. After Z comes A.
+- I → M; N → R; D → H; I → M; A → E
+- **MRHME**
+
+</details>
+
+**19.** Encrypt LAZY with the Vigenère cipher and key KEY.
+
+<details><summary>Show the working</summary>
+
+- A = 0, B = 1, …, Z = 25. Add letter by letter, mod 26.
+- L + K = 11 + 10 = 21 = V; A + E = 0 + 4 = 4 = E; Z + Y = 25 + 24 = 23 = X; Y + K = 24 + 10 = 8 = I
+- **VEXI**
+
+</details>
+
+**20.** Encrypt QUIZ with a Caesar cipher and key 4.
+
+<details><summary>Show the working</summary>
+
+- Move each letter 4 places on. After Z comes A.
+- Q → U; U → Y; I → M; Z → D
+- **UYMD**
+
+</details>
+
+### 20 examples: RSA by hand
+
+n = pq, φ = (p − 1)(q − 1), and e × d must leave 1 when divided by φ.
+
+**1.** RSA with p = 13, q = 17, e = 11. Find d, and encrypt the message 2.
+
+<details><summary>Show the working</summary>
+
+- n = 13 × 17 = 221
+- φ(n) = 12 × 16 = 192
+- d: 11 × 35 = 385 = 2 × 192 + 1, so **d = 35**
+- Cipher = 2¹¹ mod 221 = **59**
+- Check: 59³⁵ mod 221 = 2
+
+</details>
+
+**2.** RSA with p = 17, q = 11, e = 11. Find d, and encrypt the message 7.
+
+<details><summary>Show the working</summary>
+
+- n = 17 × 11 = 187
+- φ(n) = 16 × 10 = 160
+- d: 11 × 131 = 1441 = 9 × 160 + 1, so **d = 131**
+- Cipher = 7¹¹ mod 187 = **150**
+- Check: 150¹³¹ mod 187 = 7
+
+</details>
+
+**3.** RSA with p = 5, q = 17, e = 23. Find d, and encrypt the message 6.
+
+<details><summary>Show the working</summary>
+
+- n = 5 × 17 = 85
+- φ(n) = 4 × 16 = 64
+- d: 23 × 39 = 897 = 14 × 64 + 1, so **d = 39**
+- Cipher = 6²³ mod 85 = **31**
+- Check: 31³⁹ mod 85 = 6
+
+</details>
+
+**4.** RSA with p = 11, q = 13, e = 17. Find d, and encrypt the message 4.
+
+<details><summary>Show the working</summary>
+
+- n = 11 × 13 = 143
+- φ(n) = 10 × 12 = 120
+- d: 17 × 113 = 1921 = 16 × 120 + 1, so **d = 113**
+- Cipher = 4¹⁷ mod 143 = **49**
+- Check: 49¹¹³ mod 143 = 4
+
+</details>
+
+**5.** RSA with p = 5, q = 11, e = 3. Find d, and encrypt the message 6.
+
+<details><summary>Show the working</summary>
+
+- n = 5 × 11 = 55
+- φ(n) = 4 × 10 = 40
+- d: 3 × 27 = 81 = 2 × 40 + 1, so **d = 27**
+- Cipher = 6³ mod 55 = **51**
+- Check: 51²⁷ mod 55 = 6
+
+</details>
+
+**6.** RSA with p = 13, q = 7, e = 11. Find d, and encrypt the message 4.
+
+<details><summary>Show the working</summary>
+
+- n = 13 × 7 = 91
+- φ(n) = 12 × 6 = 72
+- d: 11 × 59 = 649 = 9 × 72 + 1, so **d = 59**
+- Cipher = 4¹¹ mod 91 = **23**
+- Check: 23⁵⁹ mod 91 = 4
+
+</details>
+
+**7.** RSA with p = 5, q = 17, e = 19. Find d, and encrypt the message 9.
+
+<details><summary>Show the working</summary>
+
+- n = 5 × 17 = 85
+- φ(n) = 4 × 16 = 64
+- d: 19 × 27 = 513 = 8 × 64 + 1, so **d = 27**
+- Cipher = 9¹⁹ mod 85 = **49**
+- Check: 49²⁷ mod 85 = 9
+
+</details>
+
+**8.** RSA with p = 5, q = 13, e = 11. Find d, and encrypt the message 6.
+
+<details><summary>Show the working</summary>
+
+- n = 5 × 13 = 65
+- φ(n) = 4 × 12 = 48
+- d: 11 × 35 = 385 = 8 × 48 + 1, so **d = 35**
+- Cipher = 6¹¹ mod 65 = **11**
+- Check: 11³⁵ mod 65 = 6
+
+</details>
+
+**9.** RSA with p = 7, q = 17, e = 7. Find d, and encrypt the message 12.
+
+<details><summary>Show the working</summary>
+
+- n = 7 × 17 = 119
+- φ(n) = 6 × 16 = 96
+- d: 7 × 55 = 385 = 4 × 96 + 1, so **d = 55**
+- Cipher = 12⁷ mod 119 = **75**
+- Check: 75⁵⁵ mod 119 = 12
+
+</details>
+
+**10.** RSA with p = 17, q = 13, e = 7. Find d, and encrypt the message 8.
+
+<details><summary>Show the working</summary>
+
+- n = 17 × 13 = 221
+- φ(n) = 16 × 12 = 192
+- d: 7 × 55 = 385 = 2 × 192 + 1, so **d = 55**
+- Cipher = 8⁷ mod 221 = **83**
+- Check: 83⁵⁵ mod 221 = 8
+
+</details>
+
+**11.** RSA with p = 17, q = 5, e = 3. Find d, and encrypt the message 5.
+
+<details><summary>Show the working</summary>
+
+- n = 17 × 5 = 85
+- φ(n) = 16 × 4 = 64
+- d: 3 × 43 = 129 = 2 × 64 + 1, so **d = 43**
+- Cipher = 5³ mod 85 = **40**
+- Check: 40⁴³ mod 85 = 5
+
+</details>
+
+**12.** RSA with p = 5, q = 17, e = 11. Find d, and encrypt the message 5.
+
+<details><summary>Show the working</summary>
+
+- n = 5 × 17 = 85
+- φ(n) = 4 × 16 = 64
+- d: 11 × 35 = 385 = 6 × 64 + 1, so **d = 35**
+- Cipher = 5¹¹ mod 85 = **45**
+- Check: 45³⁵ mod 85 = 5
+
+</details>
+
+**13.** RSA with p = 13, q = 17, e = 5. Find d, and encrypt the message 12.
+
+<details><summary>Show the working</summary>
+
+- n = 13 × 17 = 221
+- φ(n) = 12 × 16 = 192
+- d: 5 × 77 = 385 = 2 × 192 + 1, so **d = 77**
+- Cipher = 12⁵ mod 221 = **207**
+- Check: 207⁷⁷ mod 221 = 12
+
+</details>
+
+**14.** RSA with p = 11, q = 5, e = 3. Find d, and encrypt the message 4.
+
+<details><summary>Show the working</summary>
+
+- n = 11 × 5 = 55
+- φ(n) = 10 × 4 = 40
+- d: 3 × 27 = 81 = 2 × 40 + 1, so **d = 27**
+- Cipher = 4³ mod 55 = **9**
+- Check: 9²⁷ mod 55 = 4
+
+</details>
+
+**15.** RSA with p = 17, q = 13, e = 7. Find d, and encrypt the message 11.
+
+<details><summary>Show the working</summary>
+
+- n = 17 × 13 = 221
+- φ(n) = 16 × 12 = 192
+- d: 7 × 55 = 385 = 2 × 192 + 1, so **d = 55**
+- Cipher = 11⁷ mod 221 = **54**
+- Check: 54⁵⁵ mod 221 = 11
+
+</details>
+
+**16.** RSA with p = 7, q = 11, e = 23. Find d, and encrypt the message 6.
+
+<details><summary>Show the working</summary>
+
+- n = 7 × 11 = 77
+- φ(n) = 6 × 10 = 60
+- d: 23 × 47 = 1081 = 18 × 60 + 1, so **d = 47**
+- Cipher = 6²³ mod 77 = **62**
+- Check: 62⁴⁷ mod 77 = 6
+
+</details>
+
+**17.** RSA with p = 11, q = 17, e = 19. Find d, and encrypt the message 6.
+
+<details><summary>Show the working</summary>
+
+- n = 11 × 17 = 187
+- φ(n) = 10 × 16 = 160
+- d: 19 × 59 = 1121 = 7 × 160 + 1, so **d = 59**
+- Cipher = 6¹⁹ mod 187 = **46**
+- Check: 46⁵⁹ mod 187 = 6
+
+</details>
+
+**18.** RSA with p = 11, q = 3, e = 13. Find d, and encrypt the message 7.
+
+<details><summary>Show the working</summary>
+
+- n = 11 × 3 = 33
+- φ(n) = 10 × 2 = 20
+- d: 13 × 17 = 221 = 11 × 20 + 1, so **d = 17**
+- Cipher = 7¹³ mod 33 = **13**
+- Check: 13¹⁷ mod 33 = 7
+
+</details>
+
+**19.** RSA with p = 11, q = 13, e = 23. Find d, and encrypt the message 10.
+
+<details><summary>Show the working</summary>
+
+- n = 11 × 13 = 143
+- φ(n) = 10 × 12 = 120
+- d: 23 × 47 = 1081 = 9 × 120 + 1, so **d = 47**
+- Cipher = 10²³ mod 143 = **43**
+- Check: 43⁴⁷ mod 143 = 10
+
+</details>
+
+**20.** RSA with p = 17, q = 5, e = 5. Find d, and encrypt the message 12.
+
+<details><summary>Show the working</summary>
+
+- n = 17 × 5 = 85
+- φ(n) = 16 × 4 = 64
+- d: 5 × 13 = 65 = 1 × 64 + 1, so **d = 13**
+- Cipher = 12⁵ mod 85 = **37**
+- Check: 37¹³ mod 85 = 12
+
+</details>
+
+### 20 examples: Diffie–Hellman key exchange
+
+Both sides reach the same number, and it is never sent.
+
+**1.** Diffie–Hellman with p = 19 and g = 2. Asha chooses 15 and Bala chooses 6. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 2¹⁵ mod 19 = 12
+- Bala sends 2⁶ mod 19 = 7
+- Asha finds 7¹⁵ mod 19 = 1
+- Bala finds 12⁶ mod 19 = 1
+- **Shared key = 1**
+
+</details>
+
+**2.** Diffie–Hellman with p = 23 and g = 5. Asha chooses 16 and Bala chooses 21. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 5¹⁶ mod 23 = 3
+- Bala sends 5²¹ mod 23 = 14
+- Asha finds 14¹⁶ mod 23 = 8
+- Bala finds 3²¹ mod 23 = 8
+- **Shared key = 8**
+
+</details>
+
+**3.** Diffie–Hellman with p = 7 and g = 3. Asha chooses 4 and Bala chooses 2. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 3⁴ mod 7 = 4
+- Bala sends 3² mod 7 = 2
+- Asha finds 2⁴ mod 7 = 2
+- Bala finds 4² mod 7 = 2
+- **Shared key = 2**
+
+</details>
+
+**4.** Diffie–Hellman with p = 19 and g = 2. Asha chooses 12 and Bala chooses 5. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 2¹² mod 19 = 11
+- Bala sends 2⁵ mod 19 = 13
+- Asha finds 13¹² mod 19 = 7
+- Bala finds 11⁵ mod 19 = 7
+- **Shared key = 7**
+
+</details>
+
+**5.** Diffie–Hellman with p = 13 and g = 2. Asha chooses 10 and Bala chooses 3. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 2¹⁰ mod 13 = 10
+- Bala sends 2³ mod 13 = 8
+- Asha finds 8¹⁰ mod 13 = 12
+- Bala finds 10³ mod 13 = 12
+- **Shared key = 12**
+
+</details>
+
+**6.** Diffie–Hellman with p = 19 and g = 2. Asha chooses 8 and Bala chooses 15. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 2⁸ mod 19 = 9
+- Bala sends 2¹⁵ mod 19 = 12
+- Asha finds 12⁸ mod 19 = 11
+- Bala finds 9¹⁵ mod 19 = 11
+- **Shared key = 11**
+
+</details>
+
+**7.** Diffie–Hellman with p = 13 and g = 2. Asha chooses 2 and Bala chooses 8. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 2² mod 13 = 4
+- Bala sends 2⁸ mod 13 = 9
+- Asha finds 9² mod 13 = 3
+- Bala finds 4⁸ mod 13 = 3
+- **Shared key = 3**
+
+</details>
+
+**8.** Diffie–Hellman with p = 7 and g = 3. Asha chooses 5 and Bala chooses 3. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 3⁵ mod 7 = 5
+- Bala sends 3³ mod 7 = 6
+- Asha finds 6⁵ mod 7 = 6
+- Bala finds 5³ mod 7 = 6
+- **Shared key = 6**
+
+</details>
+
+**9.** Diffie–Hellman with p = 13 and g = 2. Asha chooses 9 and Bala chooses 8. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 2⁹ mod 13 = 5
+- Bala sends 2⁸ mod 13 = 9
+- Asha finds 9⁹ mod 13 = 1
+- Bala finds 5⁸ mod 13 = 1
+- **Shared key = 1**
+
+</details>
+
+**10.** Diffie–Hellman with p = 17 and g = 3. Asha chooses 3 and Bala chooses 12. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 3³ mod 17 = 10
+- Bala sends 3¹² mod 17 = 4
+- Asha finds 4³ mod 17 = 13
+- Bala finds 10¹² mod 17 = 13
+- **Shared key = 13**
+
+</details>
+
+**11.** Diffie–Hellman with p = 7 and g = 3. Asha chooses 3 and Bala chooses 4. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 3³ mod 7 = 6
+- Bala sends 3⁴ mod 7 = 4
+- Asha finds 4³ mod 7 = 1
+- Bala finds 6⁴ mod 7 = 1
+- **Shared key = 1**
+
+</details>
+
+**12.** Diffie–Hellman with p = 23 and g = 5. Asha chooses 6 and Bala chooses 11. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 5⁶ mod 23 = 8
+- Bala sends 5¹¹ mod 23 = 22
+- Asha finds 22⁶ mod 23 = 1
+- Bala finds 8¹¹ mod 23 = 1
+- **Shared key = 1**
+
+</details>
+
+**13.** Diffie–Hellman with p = 7 and g = 3. Asha chooses 3 and Bala chooses 2. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 3³ mod 7 = 6
+- Bala sends 3² mod 7 = 2
+- Asha finds 2³ mod 7 = 1
+- Bala finds 6² mod 7 = 1
+- **Shared key = 1**
+
+</details>
+
+**14.** Diffie–Hellman with p = 7 and g = 3. Asha chooses 4 and Bala chooses 3. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 3⁴ mod 7 = 4
+- Bala sends 3³ mod 7 = 6
+- Asha finds 6⁴ mod 7 = 1
+- Bala finds 4³ mod 7 = 1
+- **Shared key = 1**
+
+</details>
+
+**15.** Diffie–Hellman with p = 17 and g = 3. Asha chooses 15 and Bala chooses 3. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 3¹⁵ mod 17 = 6
+- Bala sends 3³ mod 17 = 10
+- Asha finds 10¹⁵ mod 17 = 12
+- Bala finds 6³ mod 17 = 12
+- **Shared key = 12**
+
+</details>
+
+**16.** Diffie–Hellman with p = 13 and g = 2. Asha chooses 10 and Bala chooses 4. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 2¹⁰ mod 13 = 10
+- Bala sends 2⁴ mod 13 = 3
+- Asha finds 3¹⁰ mod 13 = 3
+- Bala finds 10⁴ mod 13 = 3
+- **Shared key = 3**
+
+</details>
+
+**17.** Diffie–Hellman with p = 11 and g = 2. Asha chooses 7 and Bala chooses 2. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 2⁷ mod 11 = 7
+- Bala sends 2² mod 11 = 4
+- Asha finds 4⁷ mod 11 = 5
+- Bala finds 7² mod 11 = 5
+- **Shared key = 5**
+
+</details>
+
+**18.** Diffie–Hellman with p = 13 and g = 2. Asha chooses 8 and Bala chooses 10. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 2⁸ mod 13 = 9
+- Bala sends 2¹⁰ mod 13 = 10
+- Asha finds 10⁸ mod 13 = 9
+- Bala finds 9¹⁰ mod 13 = 9
+- **Shared key = 9**
+
+</details>
+
+**19.** Diffie–Hellman with p = 19 and g = 2. Asha chooses 14 and Bala chooses 4. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 2¹⁴ mod 19 = 6
+- Bala sends 2⁴ mod 19 = 16
+- Asha finds 16¹⁴ mod 19 = 4
+- Bala finds 6⁴ mod 19 = 4
+- **Shared key = 4**
+
+</details>
+
+**20.** Diffie–Hellman with p = 23 and g = 5. Asha chooses 15 and Bala chooses 10. Find the shared key.
+
+<details><summary>Show the working</summary>
+
+- Asha sends 5¹⁵ mod 23 = 19
+- Bala sends 5¹⁰ mod 23 = 9
+- Asha finds 9¹⁵ mod 23 = 6
+- Bala finds 19¹⁰ mod 23 = 6
+- **Shared key = 6**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

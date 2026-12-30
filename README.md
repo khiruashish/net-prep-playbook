@@ -40,6 +40,7 @@ A workbook for UGC NET **Paper 1** and **Paper 2, Computer Science and Applicati
 
 | Page | Use |
 |---|---|
+| [Worked examples](examples.md) | Sets of 20 examples with hidden working |
 | [Questions by unit](questions/README.md) | Every practice question, topic by topic |
 | [Tests](mock-tests/README.md) | Unit tests and mock tests |
 | [Past papers](previous-papers/README.md) | Year by year, 2016 to 2026: the topic of every question, official papers with explained answers, and a practice paper for each session |
@@ -50,4 +51,4 @@ A workbook for UGC NET **Paper 1** and **Paper 2, Computer Science and Applicati
 
 ## Editing the site
 
-The pages are plain Markdown. After you add, rename or change a page, run `python3 tools/build_site.py`. It rebuilds the menu, the search and the pages in `questions/`. The rules for new pages are in the [master prompt](MASTER-PROMPT.md).
+The pages are plain Markdown. After you add, rename or change a page, run `python3 tools/build_site.py`. It rebuilds the menu, the search and the pages in `questions/`. The **Examples** part of a page is made by `python3 tools/examples/build.py` (needs Python with networkx, GCC and Node.js), so change the sets there and not in the page. The rules for new pages are in the [master prompt](MASTER-PROMPT.md).

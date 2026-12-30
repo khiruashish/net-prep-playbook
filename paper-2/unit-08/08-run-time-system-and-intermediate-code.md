@@ -173,6 +173,252 @@ A **DAG** notices that b \* −c is repeated and keeps one copy: only minus, \*,
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q72; [November 2020](../../previous-papers/2020.md?id=november-2020) Q30; [December 2024](../../previous-papers/2024.md?id=december-2024) Q43.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Three-address code
+
+Each line does only one operation and puts it in a new temporary: t1, t2 and so on.
+
+**1.** Write three-address code for x = a + b × c.
+
+<details><summary>Show the working</summary>
+
+- t1 = b × c
+- t2 = a + t1
+- x = t2
+- **2 temporaries**, and no part is repeated
+
+</details>
+
+**2.** Write three-address code for x = (a + b) × c.
+
+<details><summary>Show the working</summary>
+
+- t1 = a + b
+- t2 = t1 × c
+- x = t2
+- **2 temporaries**, and no part is repeated
+
+</details>
+
+**3.** Write three-address code for x = a × b + c × d.
+
+<details><summary>Show the working</summary>
+
+- t1 = a × b
+- t2 = c × d
+- t3 = t1 + t2
+- x = t3
+- **3 temporaries**, and no part is repeated
+
+</details>
+
+**4.** Write three-address code for x = (a + b) × (c − d).
+
+<details><summary>Show the working</summary>
+
+- t1 = a + b
+- t2 = c − d
+- t3 = t1 × t2
+- x = t3
+- **3 temporaries**, and no part is repeated
+
+</details>
+
+**5.** Write three-address code for x = a − b − c.
+
+<details><summary>Show the working</summary>
+
+- t1 = a − b
+- t2 = t1 − c
+- x = t2
+- **2 temporaries**, and no part is repeated
+
+</details>
+
+**6.** Write three-address code for x = a + b × c − d.
+
+<details><summary>Show the working</summary>
+
+- t1 = b × c
+- t2 = a + t1
+- t3 = t2 − d
+- x = t3
+- **3 temporaries**, and no part is repeated
+
+</details>
+
+**7.** Write three-address code for x = a × (b + c) × d.
+
+<details><summary>Show the working</summary>
+
+- t1 = b + c
+- t2 = a × t1
+- t3 = t2 × d
+- x = t3
+- **3 temporaries**, and no part is repeated
+
+</details>
+
+**8.** Write three-address code for x = (a − b) ÷ (c + d).
+
+<details><summary>Show the working</summary>
+
+- t1 = a − b
+- t2 = c + d
+- t3 = t1 ÷ t2
+- x = t3
+- **3 temporaries**, and no part is repeated
+
+</details>
+
+**9.** Write three-address code for x = a × b × c.
+
+<details><summary>Show the working</summary>
+
+- t1 = a × b
+- t2 = t1 × c
+- x = t2
+- **2 temporaries**, and no part is repeated
+
+</details>
+
+**10.** Write three-address code for x = a ÷ b + c.
+
+<details><summary>Show the working</summary>
+
+- t1 = a ÷ b
+- t2 = t1 + c
+- x = t2
+- **2 temporaries**, and no part is repeated
+
+</details>
+
+**11.** Write three-address code for x = (a + b + c) × d.
+
+<details><summary>Show the working</summary>
+
+- t1 = a + b
+- t2 = t1 + c
+- t3 = t2 × d
+- x = t3
+- **3 temporaries**, and no part is repeated
+
+</details>
+
+**12.** Write three-address code for x = a − (b − c).
+
+<details><summary>Show the working</summary>
+
+- t1 = b − c
+- t2 = a − t1
+- x = t2
+- **2 temporaries**, and no part is repeated
+
+</details>
+
+**13.** Write three-address code for x = a × b − c ÷ d.
+
+<details><summary>Show the working</summary>
+
+- t1 = a × b
+- t2 = c ÷ d
+- t3 = t1 − t2
+- x = t3
+- **3 temporaries**, and no part is repeated
+
+</details>
+
+**14.** Write three-address code for x = ((a + b) × c) − d.
+
+<details><summary>Show the working</summary>
+
+- t1 = a + b
+- t2 = t1 × c
+- t3 = t2 − d
+- x = t3
+- **3 temporaries**, and no part is repeated
+
+</details>
+
+**15.** Write three-address code for x = a + (b × (c + d)).
+
+<details><summary>Show the working</summary>
+
+- t1 = c + d
+- t2 = b × t1
+- t3 = a + t2
+- x = t3
+- **3 temporaries**, and no part is repeated
+
+</details>
+
+**16.** Write three-address code for x = (a + b) × (a + b).
+
+<details><summary>Show the working</summary>
+
+- t1 = a + b
+- t2 = a + b
+- t3 = t1 × t2
+- x = t3
+- **3 temporaries**. A DAG shares equal parts, so only 2 operations are needed.
+
+</details>
+
+**17.** Write three-address code for x = a × a + b × b.
+
+<details><summary>Show the working</summary>
+
+- t1 = a × a
+- t2 = b × b
+- t3 = t1 + t2
+- x = t3
+- **3 temporaries**, and no part is repeated
+
+</details>
+
+**18.** Write three-address code for x = (a − b) × (a + b).
+
+<details><summary>Show the working</summary>
+
+- t1 = a − b
+- t2 = a + b
+- t3 = t1 × t2
+- x = t3
+- **3 temporaries**, and no part is repeated
+
+</details>
+
+**19.** Write three-address code for x = a + a × (b − c) + (b − c) × d.
+
+<details><summary>Show the working</summary>
+
+- t1 = b − c
+- t2 = a × t1
+- t3 = a + t2
+- t4 = b − c
+- t5 = t4 × d
+- t6 = t3 + t5
+- x = t6
+- **6 temporaries**. A DAG shares equal parts, so only 5 operations are needed.
+
+</details>
+
+**20.** Write three-address code for x = b × b − 4 × a × c.
+
+<details><summary>Show the working</summary>
+
+- t1 = b × b
+- t2 = 4 × a
+- t3 = t2 × c
+- t4 = t1 − t3
+- x = t4
+- **4 temporaries**, and no part is repeated
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

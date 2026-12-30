@@ -430,6 +430,1128 @@ A decoder with an **enable** input works as a demultiplexer: send the data to th
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q93; [September 2022](../../previous-papers/2022.md?id=september-2022) Q7.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 100 examples in 5 sets. They are original, not from past papers.
+
+### 20 examples: Three-variable K-maps
+
+Column order is 00, 01, 11, 10. Make groups of 8, 4, 2 or 1, as large as possible. The letters that do not change stay.
+
+**1.** Simplify F(A, B, C) = Σm(1, 3, 5, 7).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (1, 3, 5, 7) gives C
+- **F = C**
+
+</details>
+
+**2.** Simplify F(A, B, C) = Σm(1, 6, 7).
+
+<details><summary>Show the working</summary>
+
+- Pair (6, 7) gives AB
+- Single cell (1) gives A′B′C
+- **F = AB + A′B′C**
+
+</details>
+
+**3.** Simplify F(A, B, C) = Σm(1, 3, 4, 5, 6, 7).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (1, 3, 5, 7) gives C
+- Group of 4 (4, 5, 6, 7) gives A
+- **F = C + A**
+
+</details>
+
+**4.** Simplify F(A, B, C) = Σm(0, 1, 7).
+
+<details><summary>Show the working</summary>
+
+- Pair (0, 1) gives A′B′
+- Single cell (7) gives ABC
+- **F = A′B′ + ABC**
+
+</details>
+
+**5.** Simplify F(A, B, C) = Σm(0, 2, 3, 6, 7).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (2, 3, 6, 7) gives B
+- Pair (0, 2) gives A′C′
+- **F = B + A′C′**
+
+</details>
+
+**6.** Simplify F(A, B, C) = Σm(1, 3, 4).
+
+<details><summary>Show the working</summary>
+
+- Pair (1, 3) gives A′C
+- Single cell (4) gives AB′C′
+- **F = A′C + AB′C′**
+
+</details>
+
+**7.** Simplify F(A, B, C) = Σm(0, 1, 2, 4, 5, 7).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (0, 1, 4, 5) gives B′
+- Pair (0, 2) gives A′C′
+- Pair (5, 7) gives AC
+- **F = B′ + A′C′ + AC**
+
+</details>
+
+**8.** Simplify F(A, B, C) = Σm(4, 5, 7).
+
+<details><summary>Show the working</summary>
+
+- Pair (4, 5) gives AB′
+- Pair (5, 7) gives AC
+- **F = AB′ + AC**
+
+</details>
+
+**9.** Simplify F(A, B, C) = Σm(0, 2, 4, 6).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (0, 2, 4, 6) gives C′
+- **F = C′**
+
+</details>
+
+**10.** Simplify F(A, B, C) = Σm(1, 5, 7).
+
+<details><summary>Show the working</summary>
+
+- Pair (1, 5) gives B′C
+- Pair (5, 7) gives AC
+- **F = B′C + AC**
+
+</details>
+
+**11.** Simplify F(A, B, C) = Σm(3, 4, 5, 7).
+
+<details><summary>Show the working</summary>
+
+- Pair (4, 5) gives AB′
+- Pair (3, 7) gives BC
+- **F = AB′ + BC**
+
+</details>
+
+**12.** Simplify F(A, B, C) = Σm(1, 3, 4, 5, 6).
+
+<details><summary>Show the working</summary>
+
+- Pair (1, 5) gives B′C
+- Pair (1, 3) gives A′C
+- Pair (4, 6) gives AC′
+- **F = B′C + A′C + AC′** (another answer of the same size is also correct)
+
+</details>
+
+**13.** Simplify F(A, B, C) = Σm(2, 5, 7).
+
+<details><summary>Show the working</summary>
+
+- Pair (5, 7) gives AC
+- Single cell (2) gives A′BC′
+- **F = AC + A′BC′**
+
+</details>
+
+**14.** Simplify F(A, B, C) = Σm(1, 2, 3, 4, 6, 7).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (2, 3, 6, 7) gives B
+- Pair (1, 3) gives A′C
+- Pair (4, 6) gives AC′
+- **F = B + A′C + AC′**
+
+</details>
+
+**15.** Simplify F(A, B, C) = Σm(1, 2, 3).
+
+<details><summary>Show the working</summary>
+
+- Pair (1, 3) gives A′C
+- Pair (2, 3) gives A′B
+- **F = A′C + A′B**
+
+</details>
+
+**16.** Simplify F(A, B, C) = Σm(0, 2, 3, 5, 6).
+
+<details><summary>Show the working</summary>
+
+- Pair (0, 2) gives A′C′
+- Pair (2, 3) gives A′B
+- Pair (2, 6) gives BC′
+- Single cell (5) gives AB′C
+- **F = A′C′ + A′B + BC′ + AB′C**
+
+</details>
+
+**17.** Simplify F(A, B, C) = Σm(0, 1, 2, 3, 5, 7).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (1, 3, 5, 7) gives C
+- Group of 4 (0, 1, 2, 3) gives A′
+- **F = C + A′**
+
+</details>
+
+**18.** Simplify F(A, B, C) = Σm(1, 3, 6).
+
+<details><summary>Show the working</summary>
+
+- Pair (1, 3) gives A′C
+- Single cell (6) gives ABC′
+- **F = A′C + ABC′**
+
+</details>
+
+**19.** Simplify F(A, B, C) = Σm(0, 1, 2, 3, 7).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (0, 1, 2, 3) gives A′
+- Pair (3, 7) gives BC
+- **F = A′ + BC**
+
+</details>
+
+**20.** Simplify F(A, B, C) = Σm(0, 1, 2, 3, 4, 5).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (0, 1, 2, 3) gives A′
+- Group of 4 (0, 1, 4, 5) gives B′
+- **F = A′ + B′**
+
+</details>
+
+### 20 examples: Four-variable K-maps
+
+Look for groups of 8, then 4, then 2. The edges touch each other, and so do the four corners (0, 2, 8, 10).
+
+**1.** Simplify F(A, B, C, D) = Σm(0, 2, 4, 5, 8, 10, 11, 13).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (0, 2, 8, 10) gives B′D′
+- Pair (5, 13) gives BC′D
+- Pair (0, 4) gives A′C′D′
+- Pair (10, 11) gives AB′C
+- **F = B′D′ + BC′D + A′C′D′ + AB′C** (another answer of the same size is also correct)
+
+</details>
+
+**2.** Simplify F(A, B, C, D) = Σm(0, 1, 2, 3, 4, 6, 11, 12, 14, 15).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (4, 6, 12, 14) gives BD′
+- Group of 4 (0, 1, 2, 3) gives A′B′
+- Pair (11, 15) gives ACD
+- **F = BD′ + A′B′ + ACD**
+
+</details>
+
+**3.** Simplify F(A, B, C, D) = Σm(1, 3, 4, 5, 6, 9, 11, 12, 13, 14).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (4, 5, 12, 13) gives BC′
+- Group of 4 (4, 6, 12, 14) gives BD′
+- Group of 4 (1, 3, 9, 11) gives B′D
+- **F = BC′ + BD′ + B′D** (another answer of the same size is also correct)
+
+</details>
+
+**4.** Simplify F(A, B, C, D) = Σm(0, 6, 11, 13, 15).
+
+<details><summary>Show the working</summary>
+
+- Pair (13, 15) gives ABD
+- Pair (11, 15) gives ACD
+- Single cell (6) gives A′BCD′
+- Single cell (0) gives A′B′C′D′
+- **F = ABD + ACD + A′BCD′ + A′B′C′D′**
+
+</details>
+
+**5.** Simplify F(A, B, C, D) = Σm(0, 1, 2, 3, 6, 9, 13, 15).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (0, 1, 2, 3) gives A′B′
+- Pair (2, 6) gives A′CD′
+- Pair (13, 15) gives ABD
+- Pair (1, 9) gives B′C′D
+- **F = A′B′ + A′CD′ + ABD + B′C′D** (another answer of the same size is also correct)
+
+</details>
+
+**6.** Simplify F(A, B, C, D) = Σm(3, 5, 6, 13, 14).
+
+<details><summary>Show the working</summary>
+
+- Pair (6, 14) gives BCD′
+- Pair (5, 13) gives BC′D
+- Single cell (3) gives A′B′CD
+- **F = BCD′ + BC′D + A′B′CD**
+
+</details>
+
+**7.** Simplify F(A, B, C, D) = Σm(0, 2, 8, 13, 15).
+
+<details><summary>Show the working</summary>
+
+- Pair (13, 15) gives ABD
+- Pair (0, 2) gives A′B′D′
+- Pair (0, 8) gives B′C′D′
+- **F = ABD + A′B′D′ + B′C′D′**
+
+</details>
+
+**8.** Simplify F(A, B, C, D) = Σm(1, 3, 6, 8, 15).
+
+<details><summary>Show the working</summary>
+
+- Pair (1, 3) gives A′B′D
+- Single cell (15) gives ABCD
+- Single cell (8) gives AB′C′D′
+- Single cell (6) gives A′BCD′
+- **F = A′B′D + ABCD + AB′C′D′ + A′BCD′**
+
+</details>
+
+**9.** Simplify F(A, B, C, D) = Σm(1, 2, 6, 9, 10, 11, 12, 14).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (2, 6, 10, 14) gives CD′
+- Pair (12, 14) gives ABD′
+- Pair (1, 9) gives B′C′D
+- Pair (10, 11) gives AB′C
+- **F = CD′ + ABD′ + B′C′D + AB′C** (another answer of the same size is also correct)
+
+</details>
+
+**10.** Simplify F(A, B, C, D) = Σm(2, 3, 9, 12, 14).
+
+<details><summary>Show the working</summary>
+
+- Pair (2, 3) gives A′B′C
+- Pair (12, 14) gives ABD′
+- Single cell (9) gives AB′C′D
+- **F = A′B′C + ABD′ + AB′C′D**
+
+</details>
+
+**11.** Simplify F(A, B, C, D) = Σm(1, 5, 8, 9, 10, 11, 12, 13, 15).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (1, 5, 9, 13) gives C′D
+- Group of 4 (8, 9, 10, 11) gives AB′
+- Group of 4 (8, 9, 12, 13) gives AC′
+- Group of 4 (9, 11, 13, 15) gives AD
+- **F = C′D + AB′ + AC′ + AD**
+
+</details>
+
+**12.** Simplify F(A, B, C, D) = Σm(3, 6, 7, 11, 13).
+
+<details><summary>Show the working</summary>
+
+- Pair (6, 7) gives A′BC
+- Pair (3, 11) gives B′CD
+- Single cell (13) gives ABC′D
+- **F = A′BC + B′CD + ABC′D**
+
+</details>
+
+**13.** Simplify F(A, B, C, D) = Σm(1, 4, 5, 10, 14, 15).
+
+<details><summary>Show the working</summary>
+
+- Pair (14, 15) gives ABC
+- Pair (10, 14) gives ACD′
+- Pair (4, 5) gives A′BC′
+- Pair (1, 5) gives A′C′D
+- **F = ABC + ACD′ + A′BC′ + A′C′D**
+
+</details>
+
+**14.** Simplify F(A, B, C, D) = Σm(0, 3, 6, 8, 12, 13, 14).
+
+<details><summary>Show the working</summary>
+
+- Pair (12, 13) gives ABC′
+- Pair (6, 14) gives BCD′
+- Pair (0, 8) gives B′C′D′
+- Single cell (3) gives A′B′CD
+- **F = ABC′ + BCD′ + B′C′D′ + A′B′CD**
+
+</details>
+
+**15.** Simplify F(A, B, C, D) = Σm(0, 1, 2, 5, 9, 10, 11).
+
+<details><summary>Show the working</summary>
+
+- Pair (0, 1) gives A′B′C′
+- Pair (9, 11) gives AB′D
+- Pair (1, 5) gives A′C′D
+- Pair (2, 10) gives B′CD′
+- **F = A′B′C′ + AB′D + A′C′D + B′CD′** (another answer of the same size is also correct)
+
+</details>
+
+**16.** Simplify F(A, B, C, D) = Σm(1, 2, 3, 6, 7, 8, 13).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (2, 3, 6, 7) gives A′C
+- Pair (1, 3) gives A′B′D
+- Single cell (13) gives ABC′D
+- Single cell (8) gives AB′C′D′
+- **F = A′C + A′B′D + ABC′D + AB′C′D′**
+
+</details>
+
+**17.** Simplify F(A, B, C, D) = Σm(1, 4, 5, 7, 9, 10, 11, 13, 15).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (1, 5, 9, 13) gives C′D
+- Group of 4 (5, 7, 13, 15) gives BD
+- Pair (4, 5) gives A′BC′
+- Pair (10, 11) gives AB′C
+- **F = C′D + BD + A′BC′ + AB′C**
+
+</details>
+
+**18.** Simplify F(A, B, C, D) = Σm(2, 8, 10, 13, 15).
+
+<details><summary>Show the working</summary>
+
+- Pair (13, 15) gives ABD
+- Pair (8, 10) gives AB′D′
+- Pair (2, 10) gives B′CD′
+- **F = ABD + AB′D′ + B′CD′**
+
+</details>
+
+**19.** Simplify F(A, B, C, D) = Σm(0, 3, 5, 12, 14).
+
+<details><summary>Show the working</summary>
+
+- Pair (12, 14) gives ABD′
+- Single cell (5) gives A′BC′D
+- Single cell (3) gives A′B′CD
+- Single cell (0) gives A′B′C′D′
+- **F = ABD′ + A′BC′D + A′B′CD + A′B′C′D′**
+
+</details>
+
+**20.** Simplify F(A, B, C, D) = Σm(5, 7, 8, 9, 11, 14).
+
+<details><summary>Show the working</summary>
+
+- Pair (5, 7) gives A′BD
+- Pair (8, 9) gives AB′C′
+- Pair (9, 11) gives AB′D
+- Single cell (14) gives ABCD′
+- **F = A′BD + AB′C′ + AB′D + ABCD′**
+
+</details>
+
+### 20 examples: K-maps with don’t-cares
+
+Use a don’t-care cell only when it makes a group bigger. You need not cover it.
+
+**1.** Simplify F(A, B, C, D) = Σm(0, 3, 4, 9, 12, 13) with don’t-cares d(1, 6, 7).
+
+<details><summary>Show the working</summary>
+
+- Pair (0, 1) gives A′B′C′
+- Pair (3, 7) gives A′CD
+- Pair (4, 12) gives BC′D′
+- Pair (9, 13) gives AC′D
+- **F = A′B′C′ + A′CD + BC′D′ + AC′D** (another answer of the same size is also correct)
+
+</details>
+
+**2.** Simplify F(A, B, C, D) = Σm(3, 5, 15) with don’t-cares d(1, 7, 8).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (1, 3, 5, 7) gives A′D
+- Pair (7, 15) gives BCD
+- **F = A′D + BCD**
+
+</details>
+
+**3.** Simplify F(A, B, C, D) = Σm(2, 5, 9, 13, 14) with don’t-cares d(1, 6).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (1, 5, 9, 13) gives C′D
+- Pair (2, 6) gives A′CD′
+- Pair (6, 14) gives BCD′
+- **F = C′D + A′CD′ + BCD′**
+
+</details>
+
+**4.** Simplify F(A, B, C, D) = Σm(2, 4, 5, 7, 10, 12) with don’t-cares d(8).
+
+<details><summary>Show the working</summary>
+
+- Pair (2, 10) gives B′CD′
+- Pair (4, 12) gives BC′D′
+- Pair (5, 7) gives A′BD
+- **F = B′CD′ + BC′D′ + A′BD**
+
+</details>
+
+**5.** Simplify F(A, B, C, D) = Σm(0, 3, 6, 9, 11, 13, 15) with don’t-cares d(7).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (3, 7, 11, 15) gives CD
+- Group of 4 (9, 11, 13, 15) gives AD
+- Pair (6, 7) gives A′BC
+- Single cell (0) gives A′B′C′D′
+- **F = CD + AD + A′BC + A′B′C′D′**
+
+</details>
+
+**6.** Simplify F(A, B, C, D) = Σm(3, 12, 13) with don’t-cares d(5, 8, 9).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (8, 9, 12, 13) gives AC′
+- Single cell (3) gives A′B′CD
+- **F = AC′ + A′B′CD**
+
+</details>
+
+**7.** Simplify F(A, B, C, D) = Σm(1, 2, 5, 6, 7, 8, 9, 10) with don’t-cares d(14).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (2, 6, 10, 14) gives CD′
+- Pair (5, 7) gives A′BD
+- Pair (8, 9) gives AB′C′
+- Pair (1, 9) gives B′C′D
+- **F = CD′ + A′BD + AB′C′ + B′C′D** (another answer of the same size is also correct)
+
+</details>
+
+**8.** Simplify F(A, B, C, D) = Σm(0, 1, 4, 8, 9, 14, 15) with don’t-cares d(7).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (0, 1, 8, 9) gives B′C′
+- Pair (14, 15) gives ABC
+- Pair (0, 4) gives A′C′D′
+- **F = B′C′ + ABC + A′C′D′**
+
+</details>
+
+**9.** Simplify F(A, B, C, D) = Σm(1, 2, 5, 9, 14) with don’t-cares d(12).
+
+<details><summary>Show the working</summary>
+
+- Pair (1, 9) gives B′C′D
+- Pair (12, 14) gives ABD′
+- Pair (1, 5) gives A′C′D
+- Single cell (2) gives A′B′CD′
+- **F = B′C′D + ABD′ + A′C′D + A′B′CD′**
+
+</details>
+
+**10.** Simplify F(A, B, C, D) = Σm(6, 7, 11, 13, 15) with don’t-cares d(3, 5, 12).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (3, 7, 11, 15) gives CD
+- Group of 4 (5, 7, 13, 15) gives BD
+- Pair (6, 7) gives A′BC
+- **F = CD + BD + A′BC**
+
+</details>
+
+**11.** Simplify F(A, B, C, D) = Σm(1, 2, 7, 8, 15) with don’t-cares d(4, 9).
+
+<details><summary>Show the working</summary>
+
+- Pair (8, 9) gives AB′C′
+- Pair (1, 9) gives B′C′D
+- Pair (7, 15) gives BCD
+- Single cell (2) gives A′B′CD′
+- **F = AB′C′ + B′C′D + BCD + A′B′CD′**
+
+</details>
+
+**12.** Simplify F(A, B, C, D) = Σm(2, 7, 11, 15) with don’t-cares d(5, 12).
+
+<details><summary>Show the working</summary>
+
+- Pair (11, 15) gives ACD
+- Pair (7, 15) gives BCD
+- Single cell (2) gives A′B′CD′
+- **F = ACD + BCD + A′B′CD′** (another answer of the same size is also correct)
+
+</details>
+
+**13.** Simplify F(A, B, C, D) = Σm(5, 8, 11, 13, 15) with don’t-cares d(0).
+
+<details><summary>Show the working</summary>
+
+- Pair (0, 8) gives B′C′D′
+- Pair (11, 15) gives ACD
+- Pair (5, 13) gives BC′D
+- **F = B′C′D′ + ACD + BC′D**
+
+</details>
+
+**14.** Simplify F(A, B, C, D) = Σm(2, 6, 9) with don’t-cares d(7, 8).
+
+<details><summary>Show the working</summary>
+
+- Pair (2, 6) gives A′CD′
+- Pair (8, 9) gives AB′C′
+- **F = A′CD′ + AB′C′**
+
+</details>
+
+**15.** Simplify F(A, B, C, D) = Σm(4, 8, 9, 10, 11, 13, 15) with don’t-cares d(7).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (8, 9, 10, 11) gives AB′
+- Group of 4 (9, 11, 13, 15) gives AD
+- Single cell (4) gives A′BC′D′
+- **F = AB′ + AD + A′BC′D′**
+
+</details>
+
+**16.** Simplify F(A, B, C, D) = Σm(2, 6, 12) with don’t-cares d(7, 10, 15).
+
+<details><summary>Show the working</summary>
+
+- Pair (2, 6) gives A′CD′
+- Single cell (12) gives ABC′D′
+- **F = A′CD′ + ABC′D′**
+
+</details>
+
+**17.** Simplify F(A, B, C, D) = Σm(1, 2, 6, 7, 12, 14, 15) with don’t-cares d(8, 11).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (6, 7, 14, 15) gives BC
+- Pair (2, 6) gives A′CD′
+- Pair (8, 12) gives AC′D′
+- Single cell (1) gives A′B′C′D
+- **F = BC + A′CD′ + AC′D′ + A′B′C′D** (another answer of the same size is also correct)
+
+</details>
+
+**18.** Simplify F(A, B, C, D) = Σm(1, 8, 15) with don’t-cares d(0, 7).
+
+<details><summary>Show the working</summary>
+
+- Pair (0, 1) gives A′B′C′
+- Pair (0, 8) gives B′C′D′
+- Pair (7, 15) gives BCD
+- **F = A′B′C′ + B′C′D′ + BCD**
+
+</details>
+
+**19.** Simplify F(A, B, C, D) = Σm(1, 7, 9, 12) with don’t-cares d(4).
+
+<details><summary>Show the working</summary>
+
+- Pair (1, 9) gives B′C′D
+- Pair (4, 12) gives BC′D′
+- Single cell (7) gives A′BCD
+- **F = B′C′D + BC′D′ + A′BCD**
+
+</details>
+
+**20.** Simplify F(A, B, C, D) = Σm(4, 5, 6, 7, 8, 14) with don’t-cares d(12, 13).
+
+<details><summary>Show the working</summary>
+
+- Group of 4 (4, 6, 12, 14) gives BD′
+- Group of 4 (4, 5, 6, 7) gives A′B
+- Pair (8, 12) gives AC′D′
+- **F = BD′ + A′B + AC′D′**
+
+</details>
+
+### 20 examples: Multiplexer outputs and functions
+
+The select lines are a binary number that picks one data input. The inputs tied to 1 are the minterms.
+
+**1.** An 8×1 multiplexer has data inputs I₀ to I₇ = 1, 1, 0, 0, 1, 0, 0, 1. The select lines are A, B, C = 1, 0, 0. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 100 in binary is 4, so input I₄ is passed on.
+- **Output = 1**
+- The inputs tied to 1 are 0, 1, 4, 7, so **F = Σm(0, 1, 4, 7)**
+
+</details>
+
+**2.** A 4×1 multiplexer has data inputs I₀ to I₃ = 0, 0, 1, 1. The select lines are A, B = 0, 1. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 01 in binary is 1, so input I₁ is passed on.
+- **Output = 0**
+- The inputs tied to 1 are 2, 3, so **F = Σm(2, 3)**
+
+</details>
+
+**3.** A 4×1 multiplexer has data inputs I₀ to I₃ = 1, 1, 1, 0. The select lines are A, B = 0, 1. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 01 in binary is 1, so input I₁ is passed on.
+- **Output = 1**
+- The inputs tied to 1 are 0, 1, 2, so **F = Σm(0, 1, 2)**
+
+</details>
+
+**4.** An 8×1 multiplexer has data inputs I₀ to I₇ = 1, 0, 0, 1, 1, 1, 0, 1. The select lines are A, B, C = 1, 0, 1. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 101 in binary is 5, so input I₅ is passed on.
+- **Output = 1**
+- The inputs tied to 1 are 0, 3, 4, 5, 7, so **F = Σm(0, 3, 4, 5, 7)**
+
+</details>
+
+**5.** A 4×1 multiplexer has data inputs I₀ to I₃ = 1, 0, 0, 0. The select lines are A, B = 1, 1. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 11 in binary is 3, so input I₃ is passed on.
+- **Output = 0**
+- The inputs tied to 1 are 0, so **F = Σm(0)**
+
+</details>
+
+**6.** A 4×1 multiplexer has data inputs I₀ to I₃ = 1, 1, 0, 0. The select lines are A, B = 0, 0. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 00 in binary is 0, so input I₀ is passed on.
+- **Output = 1**
+- The inputs tied to 1 are 0, 1, so **F = Σm(0, 1)**
+
+</details>
+
+**7.** A 4×1 multiplexer has data inputs I₀ to I₃ = 0, 0, 1, 1. The select lines are A, B = 1, 1. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 11 in binary is 3, so input I₃ is passed on.
+- **Output = 1**
+- The inputs tied to 1 are 2, 3, so **F = Σm(2, 3)**
+
+</details>
+
+**8.** An 8×1 multiplexer has data inputs I₀ to I₇ = 0, 0, 1, 1, 0, 1, 1, 0. The select lines are A, B, C = 1, 1, 0. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 110 in binary is 6, so input I₆ is passed on.
+- **Output = 1**
+- The inputs tied to 1 are 2, 3, 5, 6, so **F = Σm(2, 3, 5, 6)**
+
+</details>
+
+**9.** An 8×1 multiplexer has data inputs I₀ to I₇ = 1, 0, 0, 1, 0, 0, 1, 1. The select lines are A, B, C = 0, 0, 1. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 001 in binary is 1, so input I₁ is passed on.
+- **Output = 0**
+- The inputs tied to 1 are 0, 3, 6, 7, so **F = Σm(0, 3, 6, 7)**
+
+</details>
+
+**10.** An 8×1 multiplexer has data inputs I₀ to I₇ = 1, 0, 0, 1, 1, 0, 0, 0. The select lines are A, B, C = 1, 1, 0. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 110 in binary is 6, so input I₆ is passed on.
+- **Output = 0**
+- The inputs tied to 1 are 0, 3, 4, so **F = Σm(0, 3, 4)**
+
+</details>
+
+**11.** A 4×1 multiplexer has data inputs I₀ to I₃ = 0, 0, 0, 1. The select lines are A, B = 1, 0. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 10 in binary is 2, so input I₂ is passed on.
+- **Output = 0**
+- The inputs tied to 1 are 3, so **F = Σm(3)**
+
+</details>
+
+**12.** A 4×1 multiplexer has data inputs I₀ to I₃ = 1, 1, 1, 0. The select lines are A, B = 0, 0. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 00 in binary is 0, so input I₀ is passed on.
+- **Output = 1**
+- The inputs tied to 1 are 0, 1, 2, so **F = Σm(0, 1, 2)**
+
+</details>
+
+**13.** An 8×1 multiplexer has data inputs I₀ to I₇ = 0, 1, 0, 1, 0, 0, 1, 0. The select lines are A, B, C = 0, 1, 1. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 011 in binary is 3, so input I₃ is passed on.
+- **Output = 1**
+- The inputs tied to 1 are 1, 3, 6, so **F = Σm(1, 3, 6)**
+
+</details>
+
+**14.** A 4×1 multiplexer has data inputs I₀ to I₃ = 0, 0, 1, 1. The select lines are A, B = 0, 0. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 00 in binary is 0, so input I₀ is passed on.
+- **Output = 0**
+- The inputs tied to 1 are 2, 3, so **F = Σm(2, 3)**
+
+</details>
+
+**15.** An 8×1 multiplexer has data inputs I₀ to I₇ = 0, 0, 0, 0, 1, 0, 1, 1. The select lines are A, B, C = 1, 1, 0. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 110 in binary is 6, so input I₆ is passed on.
+- **Output = 1**
+- The inputs tied to 1 are 4, 6, 7, so **F = Σm(4, 6, 7)**
+
+</details>
+
+**16.** An 8×1 multiplexer has data inputs I₀ to I₇ = 1, 0, 0, 0, 0, 1, 0, 1. The select lines are A, B, C = 0, 1, 1. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 011 in binary is 3, so input I₃ is passed on.
+- **Output = 0**
+- The inputs tied to 1 are 0, 5, 7, so **F = Σm(0, 5, 7)**
+
+</details>
+
+**17.** A 4×1 multiplexer has data inputs I₀ to I₃ = 0, 1, 0, 1. The select lines are A, B = 1, 0. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 10 in binary is 2, so input I₂ is passed on.
+- **Output = 0**
+- The inputs tied to 1 are 1, 3, so **F = Σm(1, 3)**
+
+</details>
+
+**18.** A 4×1 multiplexer has data inputs I₀ to I₃ = 0, 0, 1, 1. The select lines are A, B = 1, 0. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 10 in binary is 2, so input I₂ is passed on.
+- **Output = 1**
+- The inputs tied to 1 are 2, 3, so **F = Σm(2, 3)**
+
+</details>
+
+**19.** A 4×1 multiplexer has data inputs I₀ to I₃ = 0, 0, 1, 0. The select lines are A, B = 1, 0. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 10 in binary is 2, so input I₂ is passed on.
+- **Output = 1**
+- The inputs tied to 1 are 2, so **F = Σm(2)**
+
+</details>
+
+**20.** An 8×1 multiplexer has data inputs I₀ to I₇ = 0, 0, 0, 1, 1, 0, 0, 1. The select lines are A, B, C = 1, 0, 1. Find the output, and the function it makes.
+
+<details><summary>Show the working</summary>
+
+- 101 in binary is 5, so input I₅ is passed on.
+- **Output = 0**
+- The inputs tied to 1 are 3, 4, 7, so **F = Σm(3, 4, 7)**
+
+</details>
+
+### 20 examples: Ripple-carry adder, bit by bit
+
+Each full adder adds two bits and the carry from the right.
+
+**1.** A 4-bit ripple-carry adder gets A = 1111, B = 1000 and carry-in 1. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 1 + 0 + carry 1 = 2, so sum 0, carry 1
+- Bit 1: 1 + 0 + carry 1 = 2, so sum 0, carry 1
+- Bit 2: 1 + 0 + carry 1 = 2, so sum 0, carry 1
+- Bit 3: 1 + 1 + carry 1 = 3, so sum 1, carry 1
+- **Sum = 1000, carry-out = 1** (check: 15 + 8 + 1 = 24)
+
+</details>
+
+**2.** A 4-bit ripple-carry adder gets A = 0100, B = 1100 and carry-in 0. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 0 + 0 + carry 0 = 0, so sum 0, carry 0
+- Bit 1: 0 + 0 + carry 0 = 0, so sum 0, carry 0
+- Bit 2: 1 + 1 + carry 0 = 2, so sum 0, carry 1
+- Bit 3: 0 + 1 + carry 1 = 2, so sum 0, carry 1
+- **Sum = 0000, carry-out = 1** (check: 4 + 12 + 0 = 16)
+
+</details>
+
+**3.** A 4-bit ripple-carry adder gets A = 1011, B = 1111 and carry-in 1. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 1 + 1 + carry 1 = 3, so sum 1, carry 1
+- Bit 1: 1 + 1 + carry 1 = 3, so sum 1, carry 1
+- Bit 2: 0 + 1 + carry 1 = 2, so sum 0, carry 1
+- Bit 3: 1 + 1 + carry 1 = 3, so sum 1, carry 1
+- **Sum = 1011, carry-out = 1** (check: 11 + 15 + 1 = 27)
+
+</details>
+
+**4.** A 4-bit ripple-carry adder gets A = 1110, B = 0111 and carry-in 0. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 0 + 1 + carry 0 = 1, so sum 1, carry 0
+- Bit 1: 1 + 1 + carry 0 = 2, so sum 0, carry 1
+- Bit 2: 1 + 1 + carry 1 = 3, so sum 1, carry 1
+- Bit 3: 1 + 0 + carry 1 = 2, so sum 0, carry 1
+- **Sum = 0101, carry-out = 1** (check: 14 + 7 + 0 = 21)
+
+</details>
+
+**5.** A 4-bit ripple-carry adder gets A = 0100, B = 1110 and carry-in 1. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 0 + 0 + carry 1 = 1, so sum 1, carry 0
+- Bit 1: 0 + 1 + carry 0 = 1, so sum 1, carry 0
+- Bit 2: 1 + 1 + carry 0 = 2, so sum 0, carry 1
+- Bit 3: 0 + 1 + carry 1 = 2, so sum 0, carry 1
+- **Sum = 0011, carry-out = 1** (check: 4 + 14 + 1 = 19)
+
+</details>
+
+**6.** A 4-bit ripple-carry adder gets A = 0101, B = 1010 and carry-in 0. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 1 + 0 + carry 0 = 1, so sum 1, carry 0
+- Bit 1: 0 + 1 + carry 0 = 1, so sum 1, carry 0
+- Bit 2: 1 + 0 + carry 0 = 1, so sum 1, carry 0
+- Bit 3: 0 + 1 + carry 0 = 1, so sum 1, carry 0
+- **Sum = 1111, carry-out = 0** (check: 5 + 10 + 0 = 15)
+
+</details>
+
+**7.** A 4-bit ripple-carry adder gets A = 0001, B = 0110 and carry-in 0. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 1 + 0 + carry 0 = 1, so sum 1, carry 0
+- Bit 1: 0 + 1 + carry 0 = 1, so sum 1, carry 0
+- Bit 2: 0 + 1 + carry 0 = 1, so sum 1, carry 0
+- Bit 3: 0 + 0 + carry 0 = 0, so sum 0, carry 0
+- **Sum = 0111, carry-out = 0** (check: 1 + 6 + 0 = 7)
+
+</details>
+
+**8.** A 4-bit ripple-carry adder gets A = 1010, B = 1100 and carry-in 0. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 0 + 0 + carry 0 = 0, so sum 0, carry 0
+- Bit 1: 1 + 0 + carry 0 = 1, so sum 1, carry 0
+- Bit 2: 0 + 1 + carry 0 = 1, so sum 1, carry 0
+- Bit 3: 1 + 1 + carry 0 = 2, so sum 0, carry 1
+- **Sum = 0110, carry-out = 1** (check: 10 + 12 + 0 = 22)
+
+</details>
+
+**9.** A 4-bit ripple-carry adder gets A = 0000, B = 0001 and carry-in 0. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 0 + 1 + carry 0 = 1, so sum 1, carry 0
+- Bit 1: 0 + 0 + carry 0 = 0, so sum 0, carry 0
+- Bit 2: 0 + 0 + carry 0 = 0, so sum 0, carry 0
+- Bit 3: 0 + 0 + carry 0 = 0, so sum 0, carry 0
+- **Sum = 0001, carry-out = 0** (check: 0 + 1 + 0 = 1)
+
+</details>
+
+**10.** A 4-bit ripple-carry adder gets A = 0010, B = 1101 and carry-in 1. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 0 + 1 + carry 1 = 2, so sum 0, carry 1
+- Bit 1: 1 + 0 + carry 1 = 2, so sum 0, carry 1
+- Bit 2: 0 + 1 + carry 1 = 2, so sum 0, carry 1
+- Bit 3: 0 + 1 + carry 1 = 2, so sum 0, carry 1
+- **Sum = 0000, carry-out = 1** (check: 2 + 13 + 1 = 16)
+
+</details>
+
+**11.** A 4-bit ripple-carry adder gets A = 0011, B = 1101 and carry-in 0. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 1 + 1 + carry 0 = 2, so sum 0, carry 1
+- Bit 1: 1 + 0 + carry 1 = 2, so sum 0, carry 1
+- Bit 2: 0 + 1 + carry 1 = 2, so sum 0, carry 1
+- Bit 3: 0 + 1 + carry 1 = 2, so sum 0, carry 1
+- **Sum = 0000, carry-out = 1** (check: 3 + 13 + 0 = 16)
+
+</details>
+
+**12.** A 4-bit ripple-carry adder gets A = 1010, B = 0101 and carry-in 0. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 0 + 1 + carry 0 = 1, so sum 1, carry 0
+- Bit 1: 1 + 0 + carry 0 = 1, so sum 1, carry 0
+- Bit 2: 0 + 1 + carry 0 = 1, so sum 1, carry 0
+- Bit 3: 1 + 0 + carry 0 = 1, so sum 1, carry 0
+- **Sum = 1111, carry-out = 0** (check: 10 + 5 + 0 = 15)
+
+</details>
+
+**13.** A 4-bit ripple-carry adder gets A = 0101, B = 0010 and carry-in 1. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 1 + 0 + carry 1 = 2, so sum 0, carry 1
+- Bit 1: 0 + 1 + carry 1 = 2, so sum 0, carry 1
+- Bit 2: 1 + 0 + carry 1 = 2, so sum 0, carry 1
+- Bit 3: 0 + 0 + carry 1 = 1, so sum 1, carry 0
+- **Sum = 1000, carry-out = 0** (check: 5 + 2 + 1 = 8)
+
+</details>
+
+**14.** A 4-bit ripple-carry adder gets A = 1101, B = 1111 and carry-in 1. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 1 + 1 + carry 1 = 3, so sum 1, carry 1
+- Bit 1: 0 + 1 + carry 1 = 2, so sum 0, carry 1
+- Bit 2: 1 + 1 + carry 1 = 3, so sum 1, carry 1
+- Bit 3: 1 + 1 + carry 1 = 3, so sum 1, carry 1
+- **Sum = 1101, carry-out = 1** (check: 13 + 15 + 1 = 29)
+
+</details>
+
+**15.** A 4-bit ripple-carry adder gets A = 1100, B = 0000 and carry-in 0. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 0 + 0 + carry 0 = 0, so sum 0, carry 0
+- Bit 1: 0 + 0 + carry 0 = 0, so sum 0, carry 0
+- Bit 2: 1 + 0 + carry 0 = 1, so sum 1, carry 0
+- Bit 3: 1 + 0 + carry 0 = 1, so sum 1, carry 0
+- **Sum = 1100, carry-out = 0** (check: 12 + 0 + 0 = 12)
+
+</details>
+
+**16.** A 4-bit ripple-carry adder gets A = 0110, B = 1000 and carry-in 1. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 0 + 0 + carry 1 = 1, so sum 1, carry 0
+- Bit 1: 1 + 0 + carry 0 = 1, so sum 1, carry 0
+- Bit 2: 1 + 0 + carry 0 = 1, so sum 1, carry 0
+- Bit 3: 0 + 1 + carry 0 = 1, so sum 1, carry 0
+- **Sum = 1111, carry-out = 0** (check: 6 + 8 + 1 = 15)
+
+</details>
+
+**17.** A 4-bit ripple-carry adder gets A = 1011, B = 1100 and carry-in 1. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 1 + 0 + carry 1 = 2, so sum 0, carry 1
+- Bit 1: 1 + 0 + carry 1 = 2, so sum 0, carry 1
+- Bit 2: 0 + 1 + carry 1 = 2, so sum 0, carry 1
+- Bit 3: 1 + 1 + carry 1 = 3, so sum 1, carry 1
+- **Sum = 1000, carry-out = 1** (check: 11 + 12 + 1 = 24)
+
+</details>
+
+**18.** A 4-bit ripple-carry adder gets A = 0011, B = 1000 and carry-in 0. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 1 + 0 + carry 0 = 1, so sum 1, carry 0
+- Bit 1: 1 + 0 + carry 0 = 1, so sum 1, carry 0
+- Bit 2: 0 + 0 + carry 0 = 0, so sum 0, carry 0
+- Bit 3: 0 + 1 + carry 0 = 1, so sum 1, carry 0
+- **Sum = 1011, carry-out = 0** (check: 3 + 8 + 0 = 11)
+
+</details>
+
+**19.** A 4-bit ripple-carry adder gets A = 1010, B = 1011 and carry-in 1. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 0 + 1 + carry 1 = 2, so sum 0, carry 1
+- Bit 1: 1 + 1 + carry 1 = 3, so sum 1, carry 1
+- Bit 2: 0 + 0 + carry 1 = 1, so sum 1, carry 0
+- Bit 3: 1 + 1 + carry 0 = 2, so sum 0, carry 1
+- **Sum = 0110, carry-out = 1** (check: 10 + 11 + 1 = 22)
+
+</details>
+
+**20.** A 4-bit ripple-carry adder gets A = 0101, B = 0000 and carry-in 1. Find the sum and the carry-out.
+
+<details><summary>Show the working</summary>
+
+- Bit 0: 1 + 0 + carry 1 = 2, so sum 0, carry 1
+- Bit 1: 0 + 0 + carry 1 = 1, so sum 1, carry 0
+- Bit 2: 1 + 0 + carry 0 = 1, so sum 1, carry 0
+- Bit 3: 0 + 0 + carry 0 = 0, so sum 0, carry 0
+- **Sum = 0110, carry-out = 0** (check: 5 + 0 + 1 = 6)
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

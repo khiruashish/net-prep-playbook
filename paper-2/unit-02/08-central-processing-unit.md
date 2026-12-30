@@ -176,6 +176,426 @@ Some RISC chips use **register windows**: a call uses the next set of registers 
 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q68; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q133.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 40 examples in 2 sets. They are original, not from past papers.
+
+### 20 examples: Effective address in each addressing mode
+
+EA means effective address: where the operand really is.
+
+**1.** A two-word instruction is at address 376, and its address field is 680. R1 = 490, index register = 20, M[680] = 869. Find the effective address in register indirect mode.
+
+<details><summary>Show the working</summary>
+
+- The register holds the address.
+- **EA = 490**
+
+</details>
+
+**2.** A two-word instruction is at address 206, and its address field is 660. R1 = 310, index register = 80, M[660] = 856. Find the effective address in register mode.
+
+<details><summary>Show the working</summary>
+
+- The operand is in the register, so memory is not used.
+- **operand = 310, no memory address**
+
+</details>
+
+**3.** A two-word instruction is at address 168, and its address field is 550. R1 = 440, index register = 20, M[550] = 448. Find the effective address in register indirect mode.
+
+<details><summary>Show the working</summary>
+
+- The register holds the address.
+- **EA = 440**
+
+</details>
+
+**4.** A two-word instruction is at address 112, and its address field is 540. R1 = 350, index register = 80, M[540] = 870. Find the effective address in indexed mode.
+
+<details><summary>Show the working</summary>
+
+- Add the address field and the index register.
+- 540 + 80
+- **EA = 620**
+
+</details>
+
+**5.** A two-word instruction is at address 278, and its address field is 840. R1 = 320, index register = 80, M[840] = 454. Find the effective address in direct mode.
+
+<details><summary>Show the working</summary>
+
+- The address is in the instruction.
+- **EA = 840**
+
+</details>
+
+**6.** A two-word instruction is at address 388, and its address field is 670. R1 = 430, index register = 30, M[670] = 485. Find the effective address in relative mode.
+
+<details><summary>Show the working</summary>
+
+- Add the address field to the PC. The PC already points to the next instruction.
+- 390 + 670
+- **EA = 1060**
+
+</details>
+
+**7.** A two-word instruction is at address 386, and its address field is 570. R1 = 490, index register = 90, M[570] = 332. Find the effective address in immediate mode.
+
+<details><summary>Show the working</summary>
+
+- The operand itself is in the instruction, in the second word.
+- **operand = 570, stored at address 387**
+
+</details>
+
+**8.** A two-word instruction is at address 258, and its address field is 690. R1 = 380, index register = 30, M[690] = 449. Find the effective address in indirect mode.
+
+<details><summary>Show the working</summary>
+
+- The address field points to a place that holds the real address.
+- M[690] = 449
+- **EA = 449**
+
+</details>
+
+**9.** A two-word instruction is at address 260, and its address field is 570. R1 = 300, index register = 80, M[570] = 717. Find the effective address in relative mode.
+
+<details><summary>Show the working</summary>
+
+- Add the address field to the PC. The PC already points to the next instruction.
+- 262 + 570
+- **EA = 832**
+
+</details>
+
+**10.** A two-word instruction is at address 254, and its address field is 610. R1 = 460, index register = 40, M[610] = 860. Find the effective address in register mode.
+
+<details><summary>Show the working</summary>
+
+- The operand is in the register, so memory is not used.
+- **operand = 460, no memory address**
+
+</details>
+
+**11.** A two-word instruction is at address 268, and its address field is 820. R1 = 440, index register = 70, M[820] = 545. Find the effective address in register indirect mode.
+
+<details><summary>Show the working</summary>
+
+- The register holds the address.
+- **EA = 440**
+
+</details>
+
+**12.** A two-word instruction is at address 134, and its address field is 510. R1 = 330, index register = 90, M[510] = 467. Find the effective address in register mode.
+
+<details><summary>Show the working</summary>
+
+- The operand is in the register, so memory is not used.
+- **operand = 330, no memory address**
+
+</details>
+
+**13.** A two-word instruction is at address 344, and its address field is 660. R1 = 480, index register = 60, M[660] = 891. Find the effective address in relative mode.
+
+<details><summary>Show the working</summary>
+
+- Add the address field to the PC. The PC already points to the next instruction.
+- 346 + 660
+- **EA = 1006**
+
+</details>
+
+**14.** A two-word instruction is at address 186, and its address field is 610. R1 = 350, index register = 60, M[610] = 881. Find the effective address in register mode.
+
+<details><summary>Show the working</summary>
+
+- The operand is in the register, so memory is not used.
+- **operand = 350, no memory address**
+
+</details>
+
+**15.** A two-word instruction is at address 214, and its address field is 630. R1 = 450, index register = 70, M[630] = 957. Find the effective address in register mode.
+
+<details><summary>Show the working</summary>
+
+- The operand is in the register, so memory is not used.
+- **operand = 450, no memory address**
+
+</details>
+
+**16.** A two-word instruction is at address 252, and its address field is 820. R1 = 420, index register = 80, M[820] = 859. Find the effective address in immediate mode.
+
+<details><summary>Show the working</summary>
+
+- The operand itself is in the instruction, in the second word.
+- **operand = 820, stored at address 253**
+
+</details>
+
+**17.** A two-word instruction is at address 340, and its address field is 730. R1 = 390, index register = 40, M[730] = 362. Find the effective address in relative mode.
+
+<details><summary>Show the working</summary>
+
+- Add the address field to the PC. The PC already points to the next instruction.
+- 342 + 730
+- **EA = 1072**
+
+</details>
+
+**18.** A two-word instruction is at address 250, and its address field is 830. R1 = 400, index register = 20, M[830] = 393. Find the effective address in relative mode.
+
+<details><summary>Show the working</summary>
+
+- Add the address field to the PC. The PC already points to the next instruction.
+- 252 + 830
+- **EA = 1082**
+
+</details>
+
+**19.** A two-word instruction is at address 160, and its address field is 710. R1 = 470, index register = 20, M[710] = 766. Find the effective address in register indirect mode.
+
+<details><summary>Show the working</summary>
+
+- The register holds the address.
+- **EA = 470**
+
+</details>
+
+**20.** A two-word instruction is at address 228, and its address field is 750. R1 = 470, index register = 20, M[750] = 653. Find the effective address in relative mode.
+
+<details><summary>Show the working</summary>
+
+- Add the address field to the PC. The PC already points to the next instruction.
+- 230 + 750
+- **EA = 980**
+
+</details>
+
+### 20 examples: Fields of an instruction
+
+Take the register bits and address bits away from the instruction length. What is left is the opcode.
+
+**1.** An instruction has 16 bits. It names 1 register out of 8 and one memory address in 1 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 8 = 3 bits
+- 1 K = 2¹⁰, so the address needs 10 bits
+- 16 − 3 − 10 = **3 bits**
+- 2³ = **8 operations**
+
+</details>
+
+**2.** An instruction has 24 bits. It names 1 register out of 32 and one memory address in 4 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 32 = 5 bits
+- 4 K = 2¹², so the address needs 12 bits
+- 24 − 5 − 12 = **7 bits**
+- 2⁷ = **128 operations**
+
+</details>
+
+**3.** An instruction has 32 bits. It names 2 registers out of 8 and one memory address in 256 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 8 = 3 bits, two need 6
+- 256 K = 2¹⁸, so the address needs 18 bits
+- 32 − 6 − 18 = **8 bits**
+- 2⁸ = **256 operations**
+
+</details>
+
+**4.** An instruction has 24 bits. It names 2 registers out of 16 and one memory address in 1 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 16 = 4 bits, two need 8
+- 1 K = 2¹⁰, so the address needs 10 bits
+- 24 − 8 − 10 = **6 bits**
+- 2⁶ = **64 operations**
+
+</details>
+
+**5.** An instruction has 24 bits. It names 2 registers out of 16 and one memory address in 4 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 16 = 4 bits, two need 8
+- 4 K = 2¹², so the address needs 12 bits
+- 24 − 8 − 12 = **4 bits**
+- 2⁴ = **16 operations**
+
+</details>
+
+**6.** An instruction has 32 bits. It names 2 registers out of 16 and one memory address in 1024 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 16 = 4 bits, two need 8
+- 1024 K = 2²⁰, so the address needs 20 bits
+- 32 − 8 − 20 = **4 bits**
+- 2⁴ = **16 operations**
+
+</details>
+
+**7.** An instruction has 32 bits. It names 2 registers out of 64 and one memory address in 64 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 64 = 6 bits, two need 12
+- 64 K = 2¹⁶, so the address needs 16 bits
+- 32 − 12 − 16 = **4 bits**
+- 2⁴ = **16 operations**
+
+</details>
+
+**8.** An instruction has 24 bits. It names 1 register out of 16 and one memory address in 64 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 16 = 4 bits
+- 64 K = 2¹⁶, so the address needs 16 bits
+- 24 − 4 − 16 = **4 bits**
+- 2⁴ = **16 operations**
+
+</details>
+
+**9.** An instruction has 32 bits. It names 1 register out of 64 and one memory address in 1024 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 64 = 6 bits
+- 1024 K = 2²⁰, so the address needs 20 bits
+- 32 − 6 − 20 = **6 bits**
+- 2⁶ = **64 operations**
+
+</details>
+
+**10.** An instruction has 24 bits. It names 2 registers out of 8 and one memory address in 1 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 8 = 3 bits, two need 6
+- 1 K = 2¹⁰, so the address needs 10 bits
+- 24 − 6 − 10 = **8 bits**
+- 2⁸ = **256 operations**
+
+</details>
+
+**11.** An instruction has 24 bits. It names 1 register out of 32 and one memory address in 1 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 32 = 5 bits
+- 1 K = 2¹⁰, so the address needs 10 bits
+- 24 − 5 − 10 = **9 bits**
+- 2⁹ = **512 operations**
+
+</details>
+
+**12.** An instruction has 24 bits. It names 1 register out of 16 and one memory address in 4 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 16 = 4 bits
+- 4 K = 2¹², so the address needs 12 bits
+- 24 − 4 − 12 = **8 bits**
+- 2⁸ = **256 operations**
+
+</details>
+
+**13.** An instruction has 24 bits. It names 1 register out of 32 and one memory address in 64 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 32 = 5 bits
+- 64 K = 2¹⁶, so the address needs 16 bits
+- 24 − 5 − 16 = **3 bits**
+- 2³ = **8 operations**
+
+</details>
+
+**14.** An instruction has 32 bits. It names 1 register out of 64 and one memory address in 256 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 64 = 6 bits
+- 256 K = 2¹⁸, so the address needs 18 bits
+- 32 − 6 − 18 = **8 bits**
+- 2⁸ = **256 operations**
+
+</details>
+
+**15.** An instruction has 32 bits. It names 2 registers out of 32 and one memory address in 64 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 32 = 5 bits, two need 10
+- 64 K = 2¹⁶, so the address needs 16 bits
+- 32 − 10 − 16 = **6 bits**
+- 2⁶ = **64 operations**
+
+</details>
+
+**16.** An instruction has 32 bits. It names 1 register out of 16 and one memory address in 1024 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 16 = 4 bits
+- 1024 K = 2²⁰, so the address needs 20 bits
+- 32 − 4 − 20 = **8 bits**
+- 2⁸ = **256 operations**
+
+</details>
+
+**17.** An instruction has 24 bits. It names 1 register out of 64 and one memory address in 4 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 64 = 6 bits
+- 4 K = 2¹², so the address needs 12 bits
+- 24 − 6 − 12 = **6 bits**
+- 2⁶ = **64 operations**
+
+</details>
+
+**18.** An instruction has 24 bits. It names 1 register out of 64 and one memory address in 1 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 64 = 6 bits
+- 1 K = 2¹⁰, so the address needs 10 bits
+- 24 − 6 − 10 = **8 bits**
+- 2⁸ = **256 operations**
+
+</details>
+
+**19.** An instruction has 32 bits. It names 2 registers out of 16 and one memory address in 256 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 16 = 4 bits, two need 8
+- 256 K = 2¹⁸, so the address needs 18 bits
+- 32 − 8 − 18 = **6 bits**
+- 2⁶ = **64 operations**
+
+</details>
+
+**20.** An instruction has 24 bits. It names 2 registers out of 32 and one memory address in 1 K words. How many opcode bits are left, and how many operations can they name?
+
+<details><summary>Show the working</summary>
+
+- One register needs log₂ 32 = 5 bits, two need 10
+- 1 K = 2¹⁰, so the address needs 10 bits
+- 24 − 10 − 10 = **4 bits**
+- 2⁴ = **16 operations**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

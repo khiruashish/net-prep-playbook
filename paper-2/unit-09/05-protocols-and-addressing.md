@@ -353,6 +353,722 @@ flowchart TD
 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q57; [November 2020](../../previous-papers/2020.md?id=november-2020) Q59; [November 2021](../../previous-papers/2021.md?id=november-2021) Q96; [September 2022](../../previous-papers/2022.md?id=september-2022) Q51, Q83; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q33; [December 2023](../../previous-papers/2023.md?id=december-2023) Q84; [December 2024](../../previous-papers/2024.md?id=december-2024) Q88; [June 2025](../../previous-papers/2025.md?id=june-2025) Q15.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 60 examples in 3 sets. They are original, not from past papers.
+
+### 20 examples: Subnet of an IPv4 address
+
+Block size = 256 − the mask number that is not 255. The network is the start of the block and the broadcast is its end.
+
+**1.** For 172.154.92.90/20, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.240.0**
+- The third number moves in blocks of 256 − 240 = 16. 92 is in the block 80 to 95.
+- Network: **172.154.80.0**
+- Broadcast: **172.154.95.255**
+- Hosts: 2¹² − 2 = **4,094**
+
+</details>
+
+**2.** For 150.156.2.20/19, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.224.0**
+- The third number moves in blocks of 256 − 224 = 32. 2 is in the block 0 to 31.
+- Network: **150.156.0.0**
+- Broadcast: **150.156.31.255**
+- Hosts: 2¹³ − 2 = **8,190**
+
+</details>
+
+**3.** For 172.240.213.163/28, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.255.240**
+- The fourth number moves in blocks of 256 − 240 = 16. 163 is in the block 160 to 175.
+- Network: **172.240.213.160**
+- Broadcast: **172.240.213.175**
+- Hosts: 2⁴ − 2 = **14**
+
+</details>
+
+**4.** For 192.150.80.126/18, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.192.0**
+- The third number moves in blocks of 256 − 192 = 64. 80 is in the block 64 to 127.
+- Network: **192.150.64.0**
+- Broadcast: **192.150.127.255**
+- Hosts: 2¹⁴ − 2 = **16,382**
+
+</details>
+
+**5.** For 200.73.25.72/19, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.224.0**
+- The third number moves in blocks of 256 − 224 = 32. 25 is in the block 0 to 31.
+- Network: **200.73.0.0**
+- Broadcast: **200.73.31.255**
+- Hosts: 2¹³ − 2 = **8,190**
+
+</details>
+
+**6.** For 150.219.14.229/28, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.255.240**
+- The fourth number moves in blocks of 256 − 240 = 16. 229 is in the block 224 to 239.
+- Network: **150.219.14.224**
+- Broadcast: **150.219.14.239**
+- Hosts: 2⁴ − 2 = **14**
+
+</details>
+
+**7.** For 172.82.32.15/26, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.255.192**
+- The fourth number moves in blocks of 256 − 192 = 64. 15 is in the block 0 to 63.
+- Network: **172.82.32.0**
+- Broadcast: **172.82.32.63**
+- Hosts: 2⁶ − 2 = **62**
+
+</details>
+
+**8.** For 150.44.192.120/23, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.254.0**
+- The third number moves in blocks of 256 − 254 = 2. 192 is in the block 192 to 193.
+- Network: **150.44.192.0**
+- Broadcast: **150.44.193.255**
+- Hosts: 2⁹ − 2 = **510**
+
+</details>
+
+**9.** For 150.17.246.51/27, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.255.224**
+- The fourth number moves in blocks of 256 − 224 = 32. 51 is in the block 32 to 63.
+- Network: **150.17.246.32**
+- Broadcast: **150.17.246.63**
+- Hosts: 2⁵ − 2 = **30**
+
+</details>
+
+**10.** For 10.190.216.196/26, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.255.192**
+- The fourth number moves in blocks of 256 − 192 = 64. 196 is in the block 192 to 255.
+- Network: **10.190.216.192**
+- Broadcast: **10.190.216.255**
+- Hosts: 2⁶ − 2 = **62**
+
+</details>
+
+**11.** For 10.218.124.189/20, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.240.0**
+- The third number moves in blocks of 256 − 240 = 16. 124 is in the block 112 to 127.
+- Network: **10.218.112.0**
+- Broadcast: **10.218.127.255**
+- Hosts: 2¹² − 2 = **4,094**
+
+</details>
+
+**12.** For 200.120.207.155/22, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.252.0**
+- The third number moves in blocks of 256 − 252 = 4. 207 is in the block 204 to 207.
+- Network: **200.120.204.0**
+- Broadcast: **200.120.207.255**
+- Hosts: 2¹⁰ − 2 = **1,022**
+
+</details>
+
+**13.** For 150.139.234.136/27, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.255.224**
+- The fourth number moves in blocks of 256 − 224 = 32. 136 is in the block 128 to 159.
+- Network: **150.139.234.128**
+- Broadcast: **150.139.234.159**
+- Hosts: 2⁵ − 2 = **30**
+
+</details>
+
+**14.** For 192.189.36.26/26, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.255.192**
+- The fourth number moves in blocks of 256 − 192 = 64. 26 is in the block 0 to 63.
+- Network: **192.189.36.0**
+- Broadcast: **192.189.36.63**
+- Hosts: 2⁶ − 2 = **62**
+
+</details>
+
+**15.** For 200.133.94.117/17, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.128.0**
+- The third number moves in blocks of 256 − 128 = 128. 94 is in the block 0 to 127.
+- Network: **200.133.0.0**
+- Broadcast: **200.133.127.255**
+- Hosts: 2¹⁵ − 2 = **32,766**
+
+</details>
+
+**16.** For 172.230.176.164/26, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.255.192**
+- The fourth number moves in blocks of 256 − 192 = 64. 164 is in the block 128 to 191.
+- Network: **172.230.176.128**
+- Broadcast: **172.230.176.191**
+- Hosts: 2⁶ − 2 = **62**
+
+</details>
+
+**17.** For 172.149.57.131/23, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.254.0**
+- The third number moves in blocks of 256 − 254 = 2. 57 is in the block 56 to 57.
+- Network: **172.149.56.0**
+- Broadcast: **172.149.57.255**
+- Hosts: 2⁹ − 2 = **510**
+
+</details>
+
+**18.** For 150.184.163.240/20, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.240.0**
+- The third number moves in blocks of 256 − 240 = 16. 163 is in the block 160 to 175.
+- Network: **150.184.160.0**
+- Broadcast: **150.184.175.255**
+- Hosts: 2¹² − 2 = **4,094**
+
+</details>
+
+**19.** For 200.11.62.62/26, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.255.192**
+- The fourth number moves in blocks of 256 − 192 = 64. 62 is in the block 0 to 63.
+- Network: **200.11.62.0**
+- Broadcast: **200.11.62.63**
+- Hosts: 2⁶ − 2 = **62**
+
+</details>
+
+**20.** For 172.97.39.120/25, find the mask, network address, broadcast address and number of usable hosts.
+
+<details><summary>Show the working</summary>
+
+- Mask: **255.255.255.128**
+- The fourth number moves in blocks of 256 − 128 = 128. 120 is in the block 0 to 127.
+- Network: **172.97.39.0**
+- Broadcast: **172.97.39.127**
+- Hosts: 2⁷ − 2 = **126**
+
+</details>
+
+### 20 examples: Planning subnets, and address classes
+
+Borrowed bits give subnets. The bits left over give hosts, and 2 of them are lost.
+
+**1.** Which class is 117.126.89.121?
+
+<details><summary>Show the working</summary>
+
+- First number: A 1–126, B 128–191, C 192–223, D 224–239, E 240–255. 127 is for loopback.
+- 117: **class A**
+
+</details>
+
+**2.** A subnet must hold 698 hosts. What is the smallest size, and its prefix?
+
+<details><summary>Show the working</summary>
+
+- We need 2ʰ − 2 ≥ 698. 2¹⁰ − 2 = 1022 is enough.
+- 32 − 10 = **/22**, with 1022 usable hosts
+
+</details>
+
+**3.** Divide 172.16.0.0/16 into at least 7 equal subnets. Give the new prefix and the usable hosts in each.
+
+<details><summary>Show the working</summary>
+
+- 2³ = 8 ≥ 7, so borrow 3 bits
+- New prefix: 16 + 3 = **/19**
+- Hosts: 2¹³ − 2 = **8,190**
+
+</details>
+
+**4.** A subnet must hold 149 hosts. What is the smallest size, and its prefix?
+
+<details><summary>Show the working</summary>
+
+- We need 2ʰ − 2 ≥ 149. 2⁸ − 2 = 254 is enough.
+- 32 − 8 = **/24**, with 254 usable hosts
+
+</details>
+
+**5.** Divide 172.16.0.0/16 into at least 26 equal subnets. Give the new prefix and the usable hosts in each.
+
+<details><summary>Show the working</summary>
+
+- 2⁵ = 32 ≥ 26, so borrow 5 bits
+- New prefix: 16 + 5 = **/21**
+- Hosts: 2¹¹ − 2 = **2,046**
+
+</details>
+
+**6.** Divide 172.16.0.0/16 into at least 53 equal subnets. Give the new prefix and the usable hosts in each.
+
+<details><summary>Show the working</summary>
+
+- 2⁶ = 64 ≥ 53, so borrow 6 bits
+- New prefix: 16 + 6 = **/22**
+- Hosts: 2¹⁰ − 2 = **1,022**
+
+</details>
+
+**7.** Divide 172.16.0.0/16 into at least 35 equal subnets. Give the new prefix and the usable hosts in each.
+
+<details><summary>Show the working</summary>
+
+- 2⁶ = 64 ≥ 35, so borrow 6 bits
+- New prefix: 16 + 6 = **/22**
+- Hosts: 2¹⁰ − 2 = **1,022**
+
+</details>
+
+**8.** Which class is 17.154.89.63?
+
+<details><summary>Show the working</summary>
+
+- First number: A 1–126, B 128–191, C 192–223, D 224–239, E 240–255. 127 is for loopback.
+- 17: **class A**
+
+</details>
+
+**9.** A subnet must hold 255 hosts. What is the smallest size, and its prefix?
+
+<details><summary>Show the working</summary>
+
+- We need 2ʰ − 2 ≥ 255. 2⁹ − 2 = 510 is enough.
+- 32 − 9 = **/23**, with 510 usable hosts
+
+</details>
+
+**10.** A subnet must hold 792 hosts. What is the smallest size, and its prefix?
+
+<details><summary>Show the working</summary>
+
+- We need 2ʰ − 2 ≥ 792. 2¹⁰ − 2 = 1022 is enough.
+- 32 − 10 = **/22**, with 1022 usable hosts
+
+</details>
+
+**11.** Divide 192.168.1.0/24 into at least 37 equal subnets. Give the new prefix and the usable hosts in each.
+
+<details><summary>Show the working</summary>
+
+- 2⁶ = 64 ≥ 37, so borrow 6 bits
+- New prefix: 24 + 6 = **/30**
+- Hosts: 2² − 2 = **2**
+
+</details>
+
+**12.** Which class is 164.99.78.106?
+
+<details><summary>Show the working</summary>
+
+- First number: A 1–126, B 128–191, C 192–223, D 224–239, E 240–255. 127 is for loopback.
+- 164: **class B**
+
+</details>
+
+**13.** A subnet must hold 585 hosts. What is the smallest size, and its prefix?
+
+<details><summary>Show the working</summary>
+
+- We need 2ʰ − 2 ≥ 585. 2¹⁰ − 2 = 1022 is enough.
+- 32 − 10 = **/22**, with 1022 usable hosts
+
+</details>
+
+**14.** Which class is 196.46.93.128?
+
+<details><summary>Show the working</summary>
+
+- First number: A 1–126, B 128–191, C 192–223, D 224–239, E 240–255. 127 is for loopback.
+- 196: **class C**
+
+</details>
+
+**15.** Which class is 84.230.210.105?
+
+<details><summary>Show the working</summary>
+
+- First number: A 1–126, B 128–191, C 192–223, D 224–239, E 240–255. 127 is for loopback.
+- 84: **class A**
+
+</details>
+
+**16.** A subnet must hold 863 hosts. What is the smallest size, and its prefix?
+
+<details><summary>Show the working</summary>
+
+- We need 2ʰ − 2 ≥ 863. 2¹⁰ − 2 = 1022 is enough.
+- 32 − 10 = **/22**, with 1022 usable hosts
+
+</details>
+
+**17.** A subnet must hold 730 hosts. What is the smallest size, and its prefix?
+
+<details><summary>Show the working</summary>
+
+- We need 2ʰ − 2 ≥ 730. 2¹⁰ − 2 = 1022 is enough.
+- 32 − 10 = **/22**, with 1022 usable hosts
+
+</details>
+
+**18.** Divide 192.168.1.0/24 into at least 33 equal subnets. Give the new prefix and the usable hosts in each.
+
+<details><summary>Show the working</summary>
+
+- 2⁶ = 64 ≥ 33, so borrow 6 bits
+- New prefix: 24 + 6 = **/30**
+- Hosts: 2² − 2 = **2**
+
+</details>
+
+**19.** Which class is 201.15.38.198?
+
+<details><summary>Show the working</summary>
+
+- First number: A 1–126, B 128–191, C 192–223, D 224–239, E 240–255. 127 is for loopback.
+- 201: **class C**
+
+</details>
+
+**20.** A subnet must hold 753 hosts. What is the smallest size, and its prefix?
+
+<details><summary>Show the working</summary>
+
+- We need 2ʰ − 2 ≥ 753. 2¹⁰ − 2 = 1022 is enough.
+- 32 − 10 = **/22**, with 1022 usable hosts
+
+</details>
+
+### 20 examples: IPv4 fragmentation
+
+Each fragment has its own 20-byte header. The offset is counted in units of 8 bytes.
+
+**1.** An IPv4 packet of 1,720 bytes (20-byte header) goes over a link with an MTU of 576 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 1,700 bytes. Space for data = 576 − 20 = 556, cut to 552 so that it divides by 8
+- Fragment 1: 552 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 552 bytes of data, offset 69, more fragments = 1
+- Fragment 3: 552 bytes of data, offset 138, more fragments = 1
+- Fragment 4: 44 bytes of data, offset 207, more fragments = 0
+- **4 fragments**
+
+</details>
+
+**2.** An IPv4 packet of 5,220 bytes (20-byte header) goes over a link with an MTU of 576 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 5,200 bytes. Space for data = 576 − 20 = 556, cut to 552 so that it divides by 8
+- Fragment 1: 552 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 552 bytes of data, offset 69, more fragments = 1
+- Fragment 3: 552 bytes of data, offset 138, more fragments = 1
+- Fragment 4: 552 bytes of data, offset 207, more fragments = 1
+- Fragment 5: 552 bytes of data, offset 276, more fragments = 1
+- Fragment 6: 552 bytes of data, offset 345, more fragments = 1
+- Fragment 7: 552 bytes of data, offset 414, more fragments = 1
+- Fragment 8: 552 bytes of data, offset 483, more fragments = 1
+- Fragment 9: 552 bytes of data, offset 552, more fragments = 1
+- Fragment 10: 232 bytes of data, offset 621, more fragments = 0
+- **10 fragments**
+
+</details>
+
+**3.** An IPv4 packet of 2,120 bytes (20-byte header) goes over a link with an MTU of 620 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 2,100 bytes. Space for data = 620 − 20 = 600, which divides by 8
+- Fragment 1: 600 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 600 bytes of data, offset 75, more fragments = 1
+- Fragment 3: 600 bytes of data, offset 150, more fragments = 1
+- Fragment 4: 300 bytes of data, offset 225, more fragments = 0
+- **4 fragments**
+
+</details>
+
+**4.** An IPv4 packet of 1,620 bytes (20-byte header) goes over a link with an MTU of 1,020 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 1,600 bytes. Space for data = 1020 − 20 = 1000, which divides by 8
+- Fragment 1: 1000 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 600 bytes of data, offset 125, more fragments = 0
+- **2 fragments**
+
+</details>
+
+**5.** An IPv4 packet of 2,720 bytes (20-byte header) goes over a link with an MTU of 1,500 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 2,700 bytes. Space for data = 1500 − 20 = 1480, which divides by 8
+- Fragment 1: 1480 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 1220 bytes of data, offset 185, more fragments = 0
+- **2 fragments**
+
+</details>
+
+**6.** An IPv4 packet of 2,920 bytes (20-byte header) goes over a link with an MTU of 1,020 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 2,900 bytes. Space for data = 1020 − 20 = 1000, which divides by 8
+- Fragment 1: 1000 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 1000 bytes of data, offset 125, more fragments = 1
+- Fragment 3: 900 bytes of data, offset 250, more fragments = 0
+- **3 fragments**
+
+</details>
+
+**7.** An IPv4 packet of 5,820 bytes (20-byte header) goes over a link with an MTU of 1,000 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 5,800 bytes. Space for data = 1000 − 20 = 980, cut to 976 so that it divides by 8
+- Fragment 1: 976 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 976 bytes of data, offset 122, more fragments = 1
+- Fragment 3: 976 bytes of data, offset 244, more fragments = 1
+- Fragment 4: 976 bytes of data, offset 366, more fragments = 1
+- Fragment 5: 976 bytes of data, offset 488, more fragments = 1
+- Fragment 6: 920 bytes of data, offset 610, more fragments = 0
+- **6 fragments**
+
+</details>
+
+**8.** An IPv4 packet of 3,420 bytes (20-byte header) goes over a link with an MTU of 1,500 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 3,400 bytes. Space for data = 1500 − 20 = 1480, which divides by 8
+- Fragment 1: 1480 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 1480 bytes of data, offset 185, more fragments = 1
+- Fragment 3: 440 bytes of data, offset 370, more fragments = 0
+- **3 fragments**
+
+</details>
+
+**9.** An IPv4 packet of 1,820 bytes (20-byte header) goes over a link with an MTU of 1,020 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 1,800 bytes. Space for data = 1020 − 20 = 1000, which divides by 8
+- Fragment 1: 1000 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 800 bytes of data, offset 125, more fragments = 0
+- **2 fragments**
+
+</details>
+
+**10.** An IPv4 packet of 3,320 bytes (20-byte header) goes over a link with an MTU of 576 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 3,300 bytes. Space for data = 576 − 20 = 556, cut to 552 so that it divides by 8
+- Fragment 1: 552 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 552 bytes of data, offset 69, more fragments = 1
+- Fragment 3: 552 bytes of data, offset 138, more fragments = 1
+- Fragment 4: 552 bytes of data, offset 207, more fragments = 1
+- Fragment 5: 552 bytes of data, offset 276, more fragments = 1
+- Fragment 6: 540 bytes of data, offset 345, more fragments = 0
+- **6 fragments**
+
+</details>
+
+**11.** An IPv4 packet of 2,220 bytes (20-byte header) goes over a link with an MTU of 1,500 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 2,200 bytes. Space for data = 1500 − 20 = 1480, which divides by 8
+- Fragment 1: 1480 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 720 bytes of data, offset 185, more fragments = 0
+- **2 fragments**
+
+</details>
+
+**12.** An IPv4 packet of 5,220 bytes (20-byte header) goes over a link with an MTU of 1,020 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 5,200 bytes. Space for data = 1020 − 20 = 1000, which divides by 8
+- Fragment 1: 1000 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 1000 bytes of data, offset 125, more fragments = 1
+- Fragment 3: 1000 bytes of data, offset 250, more fragments = 1
+- Fragment 4: 1000 bytes of data, offset 375, more fragments = 1
+- Fragment 5: 1000 bytes of data, offset 500, more fragments = 1
+- Fragment 6: 200 bytes of data, offset 625, more fragments = 0
+- **6 fragments**
+
+</details>
+
+**13.** An IPv4 packet of 3,720 bytes (20-byte header) goes over a link with an MTU of 620 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 3,700 bytes. Space for data = 620 − 20 = 600, which divides by 8
+- Fragment 1: 600 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 600 bytes of data, offset 75, more fragments = 1
+- Fragment 3: 600 bytes of data, offset 150, more fragments = 1
+- Fragment 4: 600 bytes of data, offset 225, more fragments = 1
+- Fragment 5: 600 bytes of data, offset 300, more fragments = 1
+- Fragment 6: 600 bytes of data, offset 375, more fragments = 1
+- Fragment 7: 100 bytes of data, offset 450, more fragments = 0
+- **7 fragments**
+
+</details>
+
+**14.** An IPv4 packet of 4,520 bytes (20-byte header) goes over a link with an MTU of 820 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 4,500 bytes. Space for data = 820 − 20 = 800, which divides by 8
+- Fragment 1: 800 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 800 bytes of data, offset 100, more fragments = 1
+- Fragment 3: 800 bytes of data, offset 200, more fragments = 1
+- Fragment 4: 800 bytes of data, offset 300, more fragments = 1
+- Fragment 5: 800 bytes of data, offset 400, more fragments = 1
+- Fragment 6: 500 bytes of data, offset 500, more fragments = 0
+- **6 fragments**
+
+</details>
+
+**15.** An IPv4 packet of 5,320 bytes (20-byte header) goes over a link with an MTU of 1,000 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 5,300 bytes. Space for data = 1000 − 20 = 980, cut to 976 so that it divides by 8
+- Fragment 1: 976 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 976 bytes of data, offset 122, more fragments = 1
+- Fragment 3: 976 bytes of data, offset 244, more fragments = 1
+- Fragment 4: 976 bytes of data, offset 366, more fragments = 1
+- Fragment 5: 976 bytes of data, offset 488, more fragments = 1
+- Fragment 6: 420 bytes of data, offset 610, more fragments = 0
+- **6 fragments**
+
+</details>
+
+**16.** An IPv4 packet of 3,820 bytes (20-byte header) goes over a link with an MTU of 1,500 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 3,800 bytes. Space for data = 1500 − 20 = 1480, which divides by 8
+- Fragment 1: 1480 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 1480 bytes of data, offset 185, more fragments = 1
+- Fragment 3: 840 bytes of data, offset 370, more fragments = 0
+- **3 fragments**
+
+</details>
+
+**17.** An IPv4 packet of 5,920 bytes (20-byte header) goes over a link with an MTU of 1,020 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 5,900 bytes. Space for data = 1020 − 20 = 1000, which divides by 8
+- Fragment 1: 1000 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 1000 bytes of data, offset 125, more fragments = 1
+- Fragment 3: 1000 bytes of data, offset 250, more fragments = 1
+- Fragment 4: 1000 bytes of data, offset 375, more fragments = 1
+- Fragment 5: 1000 bytes of data, offset 500, more fragments = 1
+- Fragment 6: 900 bytes of data, offset 625, more fragments = 0
+- **6 fragments**
+
+</details>
+
+**18.** An IPv4 packet of 2,220 bytes (20-byte header) goes over a link with an MTU of 576 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 2,200 bytes. Space for data = 576 − 20 = 556, cut to 552 so that it divides by 8
+- Fragment 1: 552 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 552 bytes of data, offset 69, more fragments = 1
+- Fragment 3: 552 bytes of data, offset 138, more fragments = 1
+- Fragment 4: 544 bytes of data, offset 207, more fragments = 0
+- **4 fragments**
+
+</details>
+
+**19.** An IPv4 packet of 2,220 bytes (20-byte header) goes over a link with an MTU of 1,020 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 2,200 bytes. Space for data = 1020 − 20 = 1000, which divides by 8
+- Fragment 1: 1000 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 1000 bytes of data, offset 125, more fragments = 1
+- Fragment 3: 200 bytes of data, offset 250, more fragments = 0
+- **3 fragments**
+
+</details>
+
+**20.** An IPv4 packet of 5,420 bytes (20-byte header) goes over a link with an MTU of 620 bytes. Show the fragments.
+
+<details><summary>Show the working</summary>
+
+- Data = 5,400 bytes. Space for data = 620 − 20 = 600, which divides by 8
+- Fragment 1: 600 bytes of data, offset 0, more fragments = 1
+- Fragment 2: 600 bytes of data, offset 75, more fragments = 1
+- Fragment 3: 600 bytes of data, offset 150, more fragments = 1
+- Fragment 4: 600 bytes of data, offset 225, more fragments = 1
+- Fragment 5: 600 bytes of data, offset 300, more fragments = 1
+- Fragment 6: 600 bytes of data, offset 375, more fragments = 1
+- Fragment 7: 600 bytes of data, offset 450, more fragments = 1
+- Fragment 8: 600 bytes of data, offset 525, more fragments = 1
+- Fragment 9: 600 bytes of data, offset 600, more fragments = 0
+- **9 fragments**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

@@ -212,6 +212,438 @@ Each change lowers the **energy**, so with one-at-a-time updates it always settl
 
 **Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q93.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 40 examples in 2 sets. They are original, not from past papers.
+
+### 20 examples: Output of one neuron
+
+First the weighted sum with the bias, then the activation function.
+
+**1.** A neuron has inputs 0, 3, 3, weights −0.4, 0.3, −0.6 and bias −0.5. Find its output with the tanh function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 0×(−0.4) + 3×0.3 + 3×(−0.6) + (−0.5) = −1.4
+- tanh(−1.4)
+- **−0.885**
+
+</details>
+
+**2.** A neuron has inputs 1, 0, weights 0.9, −0.9 and bias −0.4. Find its output with the sigmoid function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 1×0.9 + 0×(−0.9) + (−0.4) = 0.5
+- 1 ÷ (1 + e^(−0.5))
+- **0.622**
+
+</details>
+
+**3.** A neuron has inputs 2, 3, 3, weights −1, −0.8, −0.2 and bias 0.7. Find its output with the step function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 2×(−1) + 3×(−0.8) + 3×(−0.2) + 0.7 = −4.3
+- 1 if the net input is 0 or more, otherwise 0
+- **0**
+
+</details>
+
+**4.** A neuron has inputs 1, 2, weights 0.6, −0.1 and bias −0.4. Find its output with the ReLU function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 1×0.6 + 2×(−0.1) + (−0.4) = 0
+- The larger of 0 and 0
+- **0**
+
+</details>
+
+**5.** A neuron has inputs 3, 0, 2, weights 0.8, 1, 0.2 and bias −0.8. Find its output with the step function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 3×0.8 + 0×1 + 2×0.2 + (−0.8) = 2
+- 1 if the net input is 0 or more, otherwise 0
+- **1**
+
+</details>
+
+**6.** A neuron has inputs 1, 2, weights 0.8, 0.8 and bias −0.6. Find its output with the step function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 1×0.8 + 2×0.8 + (−0.6) = 1.8
+- 1 if the net input is 0 or more, otherwise 0
+- **1**
+
+</details>
+
+**7.** A neuron has inputs 3, 0, 1, weights 0.1, −0.3, 1 and bias 0.3. Find its output with the sigmoid function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 3×0.1 + 0×(−0.3) + 1×1 + 0.3 = 1.6
+- 1 ÷ (1 + e^(−1.6))
+- **0.832**
+
+</details>
+
+**8.** A neuron has inputs 3, 3, 1, weights 0.3, 0.5, −0.1 and bias −0.4. Find its output with the sigmoid function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 3×0.3 + 3×0.5 + 1×(−0.1) + (−0.4) = 1.9
+- 1 ÷ (1 + e^(−1.9))
+- **0.87**
+
+</details>
+
+**9.** A neuron has inputs 3, 3, 3, weights −0.6, −0.3, 0.5 and bias −0.9. Find its output with the tanh function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 3×(−0.6) + 3×(−0.3) + 3×0.5 + (−0.9) = −2.1
+- tanh(−2.1)
+- **−0.97**
+
+</details>
+
+**10.** A neuron has inputs 2, 3, 0, weights 0, 0.1, −1 and bias 0. Find its output with the tanh function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 2×0 + 3×0.1 + 0×(−1) + 0 = 0.3
+- tanh(0.3)
+- **0.291**
+
+</details>
+
+**11.** A neuron has inputs 2, 0, weights −0.8, 0.5 and bias −0.9. Find its output with the tanh function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 2×(−0.8) + 0×0.5 + (−0.9) = −2.5
+- tanh(−2.5)
+- **−0.987**
+
+</details>
+
+**12.** A neuron has inputs 3, 0, weights 0.3, 0.2 and bias 0.7. Find its output with the ReLU function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 3×0.3 + 0×0.2 + 0.7 = 1.6
+- The larger of 0 and 1.6
+- **1.6**
+
+</details>
+
+**13.** A neuron has inputs 1, 3, weights −0.7, 1 and bias 0.1. Find its output with the tanh function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 1×(−0.7) + 3×1 + 0.1 = 2.4
+- tanh(2.4)
+- **0.984**
+
+</details>
+
+**14.** A neuron has inputs 0, 3, weights −0.8, −1 and bias −0.7. Find its output with the sigmoid function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 0×(−0.8) + 3×(−1) + (−0.7) = −3.7
+- 1 ÷ (1 + e^(3.7))
+- **0.024**
+
+</details>
+
+**15.** A neuron has inputs 0, 3, 3, weights 0.1, 0.8, 0.6 and bias −0.3. Find its output with the tanh function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 0×0.1 + 3×0.8 + 3×0.6 + (−0.3) = 3.9
+- tanh(3.9)
+- **0.999**
+
+</details>
+
+**16.** A neuron has inputs 0, 3, weights −0.7, 0.4 and bias −0.2. Find its output with the tanh function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 0×(−0.7) + 3×0.4 + (−0.2) = 1
+- tanh(1)
+- **0.762**
+
+</details>
+
+**17.** A neuron has inputs 2, 2, weights 0.7, −0.5 and bias 0.8. Find its output with the tanh function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 2×0.7 + 2×(−0.5) + 0.8 = 1.2
+- tanh(1.2)
+- **0.834**
+
+</details>
+
+**18.** A neuron has inputs 1, 3, weights −0.3, 0 and bias −0.8. Find its output with the tanh function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 1×(−0.3) + 3×0 + (−0.8) = −1.1
+- tanh(−1.1)
+- **−0.8**
+
+</details>
+
+**19.** A neuron has inputs 3, 3, 3, weights −0.9, −0.4, −0.3 and bias −0.8. Find its output with the sigmoid function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 3×(−0.9) + 3×(−0.4) + 3×(−0.3) + (−0.8) = −5.6
+- 1 ÷ (1 + e^(5.6))
+- **0.004**
+
+</details>
+
+**20.** A neuron has inputs 0, 0, 3, weights −0.4, 0.1, 0.6 and bias 0.5. Find its output with the tanh function.
+
+<details><summary>Show the working</summary>
+
+- Net input = 0×(−0.4) + 0×0.1 + 3×0.6 + 0.5 = 2.3
+- tanh(2.3)
+- **0.98**
+
+</details>
+
+### 20 examples: One perceptron learning step
+
+New weight = old weight + rate × error × input.
+
+**1.** A perceptron has weights 0.2, 0.6 and bias 0.2. Input 2, 1 should give 0. The learning rate is 1. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = 1.2, so output = 1 (step at 0)
+- Error = target − output = 0 − 1 = −1
+- Change = rate × error × input: −2, −1; bias −1
+- **Weights −1.8, −0.4, bias −0.8**
+
+</details>
+
+**2.** A perceptron has weights 0.9, −1 and bias 0.5. Input 1, 0 should give 0. The learning rate is 1. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = 1.4, so output = 1 (step at 0)
+- Error = target − output = 0 − 1 = −1
+- Change = rate × error × input: −1, 0; bias −1
+- **Weights −0.1, −1, bias −0.5**
+
+</details>
+
+**3.** A perceptron has weights 0, −0.3 and bias −0.2. Input 0, 1 should give 1. The learning rate is 0.5. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = −0.5, so output = 0 (step at 0)
+- Error = target − output = 1 − 0 = 1
+- Change = rate × error × input: 0, 0.5; bias 0.5
+- **Weights 0, 0.2, bias 0.3**
+
+</details>
+
+**4.** A perceptron has weights 0.6, −0.8 and bias −0.3. Input 2, 2 should give 1. The learning rate is 0.1. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = −0.7, so output = 0 (step at 0)
+- Error = target − output = 1 − 0 = 1
+- Change = rate × error × input: 0.2, 0.2; bias 0.1
+- **Weights 0.8, −0.6, bias −0.2**
+
+</details>
+
+**5.** A perceptron has weights −0.7, 0.1 and bias 0.5. Input 0, 1 should give 0. The learning rate is 0.1. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = 0.6, so output = 1 (step at 0)
+- Error = target − output = 0 − 1 = −1
+- Change = rate × error × input: 0, −0.1; bias −0.1
+- **Weights −0.7, 0, bias 0.4**
+
+</details>
+
+**6.** A perceptron has weights 0.2, −0.7 and bias −0.4. Input 2, 1 should give 1. The learning rate is 0.2. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = −0.7, so output = 0 (step at 0)
+- Error = target − output = 1 − 0 = 1
+- Change = rate × error × input: 0.4, 0.2; bias 0.2
+- **Weights 0.6, −0.5, bias −0.2**
+
+</details>
+
+**7.** A perceptron has weights −1, 0.5 and bias 0. Input 1, 2 should give 0. The learning rate is 1. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = 0, so output = 1 (step at 0)
+- Error = target − output = 0 − 1 = −1
+- Change = rate × error × input: −1, −2; bias −1
+- **Weights −2, −1.5, bias −1**
+
+</details>
+
+**8.** A perceptron has weights 0.2, 0.7 and bias 0.2. Input 0, 1 should give 0. The learning rate is 0.5. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = 0.9, so output = 1 (step at 0)
+- Error = target − output = 0 − 1 = −1
+- Change = rate × error × input: 0, −0.5; bias −0.5
+- **Weights 0.2, 0.2, bias −0.3**
+
+</details>
+
+**9.** A perceptron has weights 0, −0.1 and bias 0.3. Input 1, 1 should give 1. The learning rate is 0.2. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = 0.2, so output = 1 (step at 0)
+- Error = target − output = 1 − 1 = 0
+- Change = rate × error × input: 0, 0; bias 0
+- **Weights 0, −0.1, bias 0.3** (nothing changes when the answer is right)
+
+</details>
+
+**10.** A perceptron has weights 0.1, 0 and bias 0.5. Input 1, 2 should give 0. The learning rate is 0.2. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = 0.6, so output = 1 (step at 0)
+- Error = target − output = 0 − 1 = −1
+- Change = rate × error × input: −0.2, −0.4; bias −0.2
+- **Weights −0.1, −0.4, bias 0.3**
+
+</details>
+
+**11.** A perceptron has weights 1, 0 and bias 0.1. Input 2, 1 should give 1. The learning rate is 1. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = 2.1, so output = 1 (step at 0)
+- Error = target − output = 1 − 1 = 0
+- Change = rate × error × input: 0, 0; bias 0
+- **Weights 1, 0, bias 0.1** (nothing changes when the answer is right)
+
+</details>
+
+**12.** A perceptron has weights −0.2, −0.8 and bias −0.1. Input 1, 0 should give 1. The learning rate is 0.1. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = −0.3, so output = 0 (step at 0)
+- Error = target − output = 1 − 0 = 1
+- Change = rate × error × input: 0.1, 0; bias 0.1
+- **Weights −0.1, −0.8, bias 0**
+
+</details>
+
+**13.** A perceptron has weights −0.8, −0.3 and bias −0.5. Input 1, 0 should give 1. The learning rate is 0.1. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = −1.3, so output = 0 (step at 0)
+- Error = target − output = 1 − 0 = 1
+- Change = rate × error × input: 0.1, 0; bias 0.1
+- **Weights −0.7, −0.3, bias −0.4**
+
+</details>
+
+**14.** A perceptron has weights −0.3, 0.6 and bias 0.1. Input 1, 1 should give 0. The learning rate is 1. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = 0.4, so output = 1 (step at 0)
+- Error = target − output = 0 − 1 = −1
+- Change = rate × error × input: −1, −1; bias −1
+- **Weights −1.3, −0.4, bias −0.9**
+
+</details>
+
+**15.** A perceptron has weights 0.2, 0.4 and bias 0.3. Input 2, 0 should give 0. The learning rate is 0.5. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = 0.7, so output = 1 (step at 0)
+- Error = target − output = 0 − 1 = −1
+- Change = rate × error × input: −1, 0; bias −0.5
+- **Weights −0.8, 0.4, bias −0.2**
+
+</details>
+
+**16.** A perceptron has weights 0.9, 0.5 and bias 0.1. Input 2, 1 should give 0. The learning rate is 0.5. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = 2.4, so output = 1 (step at 0)
+- Error = target − output = 0 − 1 = −1
+- Change = rate × error × input: −1, −0.5; bias −0.5
+- **Weights −0.1, 0, bias −0.4**
+
+</details>
+
+**17.** A perceptron has weights −0.9, 0.2 and bias 0.3. Input 1, 1 should give 1. The learning rate is 0.2. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = −0.4, so output = 0 (step at 0)
+- Error = target − output = 1 − 0 = 1
+- Change = rate × error × input: 0.2, 0.2; bias 0.2
+- **Weights −0.7, 0.4, bias 0.5**
+
+</details>
+
+**18.** A perceptron has weights −0.9, −0.2 and bias −0.5. Input 1, 2 should give 1. The learning rate is 0.5. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = −1.8, so output = 0 (step at 0)
+- Error = target − output = 1 − 0 = 1
+- Change = rate × error × input: 0.5, 1; bias 0.5
+- **Weights −0.4, 0.8, bias 0**
+
+</details>
+
+**19.** A perceptron has weights 0.4, 0 and bias 0.3. Input 0, 1 should give 0. The learning rate is 0.5. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = 0.3, so output = 1 (step at 0)
+- Error = target − output = 0 − 1 = −1
+- Change = rate × error × input: 0, −0.5; bias −0.5
+- **Weights 0.4, −0.5, bias −0.2**
+
+</details>
+
+**20.** A perceptron has weights −0.7, 0.3 and bias 0. Input 1, 2 should give 1. The learning rate is 0.1. Find the new weights and bias.
+
+<details><summary>Show the working</summary>
+
+- Net input = −0.1, so output = 0 (step at 0)
+- Error = target − output = 1 − 0 = 1
+- Change = rate × error × input: 0.1, 0.2; bias 0.1
+- **Weights −0.6, 0.5, bias 0.1**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

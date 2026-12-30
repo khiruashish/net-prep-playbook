@@ -184,6 +184,1065 @@ It works like backtracking for "best" problems. For each branch, work out a **bo
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q68; [June 2025](../../previous-papers/2025.md?id=june-2025) Q83; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q96, Q97.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 80 examples in 4 sets. They are original, not from past papers.
+
+### 20 examples: Knapsack: fractional and 0/1
+
+Fractional: be greedy by value per unit weight. 0/1: greedy can fail, so use the table.
+
+**1.** Fractional knapsack: room 9, weights 5, 6, 3, 1, values 10, 27, 14, 16. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Value per unit: 2, 4.5, 4.67, 16
+- Take all of item 4: value 16, room left 8
+- Take all of item 3: value 14, room left 5
+- Take 5/6 of item 2: value 22.5, room left 0
+- **52.5**
+
+</details>
+
+**2.** 0/1 knapsack: room 9, weights 5, 1, 5, values 40, 12, 28. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Best value for room 0, 1, 2, …, 9, adding one item at a time:
+- With items 1 to 1: 0, 0, 0, 0, 0, 40, 40, 40, 40, 40
+- With items 1 to 2: 0, 12, 12, 12, 12, 40, 52, 52, 52, 52
+- With items 1 to 3: 0, 12, 12, 12, 12, 40, 52, 52, 52, 52
+- **52**, by taking items 1, 2
+
+</details>
+
+**3.** Fractional knapsack: room 10, weights 7, 6, 2, values 19, 35, 15. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Value per unit: 2.71, 5.83, 7.5
+- Take all of item 3: value 15, room left 8
+- Take all of item 2: value 35, room left 2
+- Take 2/7 of item 1: value 5.43, room left 0
+- **55.43**
+
+</details>
+
+**4.** 0/1 knapsack: room 10, weights 3, 2, 7, 4, values 9, 9, 8, 15. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Best value for room 0, 1, 2, …, 10, adding one item at a time:
+- With items 1 to 1: 0, 0, 0, 9, 9, 9, 9, 9, 9, 9, 9
+- With items 1 to 2: 0, 0, 9, 9, 9, 18, 18, 18, 18, 18, 18
+- With items 1 to 3: 0, 0, 9, 9, 9, 18, 18, 18, 18, 18, 18
+- With items 1 to 4: 0, 0, 9, 9, 15, 18, 24, 24, 24, 33, 33
+- **33**, by taking items 1, 2, 4
+
+</details>
+
+**5.** 0/1 knapsack: room 11, weights 2, 6, 6, 5, values 14, 39, 10, 21. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Best value for room 0, 1, 2, …, 11, adding one item at a time:
+- With items 1 to 1: 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14
+- With items 1 to 2: 0, 0, 14, 14, 14, 14, 39, 39, 53, 53, 53, 53
+- With items 1 to 3: 0, 0, 14, 14, 14, 14, 39, 39, 53, 53, 53, 53
+- With items 1 to 4: 0, 0, 14, 14, 14, 21, 39, 39, 53, 53, 53, 60
+- **60**, by taking items 2, 4
+
+</details>
+
+**6.** Fractional knapsack: room 10, weights 5, 1, 5, 1, values 24, 40, 6, 31. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Value per unit: 4.8, 40, 1.2, 31
+- Take all of item 2: value 40, room left 9
+- Take all of item 4: value 31, room left 8
+- Take all of item 1: value 24, room left 3
+- Take 3/5 of item 3: value 3.6, room left 0
+- **98.6**
+
+</details>
+
+**7.** Fractional knapsack: room 7, weights 1, 1, 5, 4, values 13, 37, 24, 39. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Value per unit: 13, 37, 4.8, 9.75
+- Take all of item 2: value 37, room left 6
+- Take all of item 1: value 13, room left 5
+- Take all of item 4: value 39, room left 1
+- Take 1/5 of item 3: value 4.8, room left 0
+- **93.8**
+
+</details>
+
+**8.** 0/1 knapsack: room 10, weights 1, 5, 3, 5, values 22, 16, 32, 26. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Best value for room 0, 1, 2, …, 10, adding one item at a time:
+- With items 1 to 1: 0, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22
+- With items 1 to 2: 0, 22, 22, 22, 22, 22, 38, 38, 38, 38, 38
+- With items 1 to 3: 0, 22, 22, 32, 54, 54, 54, 54, 54, 70, 70
+- With items 1 to 4: 0, 22, 22, 32, 54, 54, 54, 54, 58, 80, 80
+- **80**, by taking items 1, 3, 4
+
+</details>
+
+**9.** Fractional knapsack: room 8, weights 4, 1, 3, 5, values 27, 7, 5, 10. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Value per unit: 6.75, 7, 1.67, 2
+- Take all of item 2: value 7, room left 7
+- Take all of item 1: value 27, room left 3
+- Take 3/5 of item 4: value 6, room left 0
+- **40**
+
+</details>
+
+**10.** Fractional knapsack: room 7, weights 6, 4, 2, 2, values 14, 32, 38, 14. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Value per unit: 2.33, 8, 19, 7
+- Take all of item 3: value 38, room left 5
+- Take all of item 2: value 32, room left 1
+- Take 1/2 of item 4: value 7, room left 0
+- **77**
+
+</details>
+
+**11.** 0/1 knapsack: room 9, weights 7, 4, 2, 3, values 29, 35, 17, 30. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Best value for room 0, 1, 2, …, 9, adding one item at a time:
+- With items 1 to 1: 0, 0, 0, 0, 0, 0, 0, 29, 29, 29
+- With items 1 to 2: 0, 0, 0, 0, 35, 35, 35, 35, 35, 35
+- With items 1 to 3: 0, 0, 17, 17, 35, 35, 52, 52, 52, 52
+- With items 1 to 4: 0, 0, 17, 30, 35, 47, 52, 65, 65, 82
+- **82**, by taking items 2, 3, 4
+
+</details>
+
+**12.** Fractional knapsack: room 7, weights 5, 7, 4, values 16, 9, 27. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Value per unit: 3.2, 1.29, 6.75
+- Take all of item 3: value 27, room left 3
+- Take 3/5 of item 1: value 9.6, room left 0
+- **36.6**
+
+</details>
+
+**13.** Fractional knapsack: room 12, weights 6, 2, 6, values 10, 14, 20. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Value per unit: 1.67, 7, 3.33
+- Take all of item 2: value 14, room left 10
+- Take all of item 3: value 20, room left 4
+- Take 4/6 of item 1: value 6.67, room left 0
+- **40.67**
+
+</details>
+
+**14.** 0/1 knapsack: room 11, weights 6, 2, 3, 2, values 18, 21, 25, 23. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Best value for room 0, 1, 2, …, 11, adding one item at a time:
+- With items 1 to 1: 0, 0, 0, 0, 0, 0, 18, 18, 18, 18, 18, 18
+- With items 1 to 2: 0, 0, 21, 21, 21, 21, 21, 21, 39, 39, 39, 39
+- With items 1 to 3: 0, 0, 21, 25, 25, 46, 46, 46, 46, 46, 46, 64
+- With items 1 to 4: 0, 0, 23, 25, 44, 48, 48, 69, 69, 69, 69, 69
+- **69**, by taking items 2, 3, 4
+
+</details>
+
+**15.** Fractional knapsack: room 8, weights 6, 3, 1, 7, values 28, 27, 38, 13. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Value per unit: 4.67, 9, 38, 1.86
+- Take all of item 3: value 38, room left 7
+- Take all of item 2: value 27, room left 4
+- Take 4/6 of item 1: value 18.67, room left 0
+- **83.67**
+
+</details>
+
+**16.** Fractional knapsack: room 12, weights 6, 5, 7, 2, values 39, 14, 13, 16. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Value per unit: 6.5, 2.8, 1.86, 8
+- Take all of item 4: value 16, room left 10
+- Take all of item 1: value 39, room left 4
+- Take 4/5 of item 2: value 11.2, room left 0
+- **66.2**
+
+</details>
+
+**17.** Fractional knapsack: room 10, weights 7, 6, 2, values 11, 35, 6. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Value per unit: 1.57, 5.83, 3
+- Take all of item 2: value 35, room left 4
+- Take all of item 3: value 6, room left 2
+- Take 2/7 of item 1: value 3.14, room left 0
+- **44.14**
+
+</details>
+
+**18.** Fractional knapsack: room 9, weights 6, 7, 5, values 10, 13, 19. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Value per unit: 1.67, 1.86, 3.8
+- Take all of item 3: value 19, room left 4
+- Take 4/7 of item 2: value 7.43, room left 0
+- **26.43**
+
+</details>
+
+**19.** 0/1 knapsack: room 6, weights 5, 3, 3, 5, values 6, 13, 8, 38. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Best value for room 0, 1, 2, …, 6, adding one item at a time:
+- With items 1 to 1: 0, 0, 0, 0, 0, 6, 6
+- With items 1 to 2: 0, 0, 0, 13, 13, 13, 13
+- With items 1 to 3: 0, 0, 0, 13, 13, 13, 21
+- With items 1 to 4: 0, 0, 0, 13, 13, 38, 38
+- **38**, by taking item 4
+
+</details>
+
+**20.** Fractional knapsack: room 11, weights 7, 7, 5, 1, values 16, 34, 14, 19. Find the best value.
+
+<details><summary>Show the working</summary>
+
+- Value per unit: 2.29, 4.86, 2.8, 19
+- Take all of item 4: value 19, room left 10
+- Take all of item 2: value 34, room left 3
+- Take 3/5 of item 3: value 8.4, room left 0
+- **61.4**
+
+</details>
+
+### 20 examples: Longest common subsequence
+
+The letters must keep their order but need not be side by side. There can be more than one answer of the same length.
+
+**1.** Find the longest common subsequence of ACCDA and DCCDCA.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- A: 0 0 0 0 0 1
+- C: 0 1 1 1 1 1
+- C: 0 1 2 2 2 2
+- D: 1 1 2 3 3 3
+- A: 1 1 2 3 3 4
+- **Length 4**, for example CCDA
+
+</details>
+
+**2.** Find the longest common subsequence of ADCDCB and ADDBCB.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- A: 1 1 1 1 1 1
+- D: 1 2 2 2 2 2
+- C: 1 2 2 2 3 3
+- D: 1 2 3 3 3 3
+- C: 1 2 3 3 4 4
+- B: 1 2 3 4 4 5
+- **Length 5**, for example ADDCB
+
+</details>
+
+**3.** Find the longest common subsequence of CDCAC and CAACB.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- C: 1 1 1 1 1
+- D: 1 1 1 1 1
+- C: 1 1 1 2 2
+- A: 1 2 2 2 2
+- C: 1 2 2 3 3
+- **Length 3**, for example CAC
+
+</details>
+
+**4.** Find the longest common subsequence of DCBCB and BDBD.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- D: 0 1 1 1
+- C: 0 1 1 1
+- B: 1 1 2 2
+- C: 1 1 2 2
+- B: 1 1 2 2
+- **Length 2**, for example DB
+
+</details>
+
+**5.** Find the longest common subsequence of BACAB and BBBADB.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- B: 1 1 1 1 1 1
+- A: 1 1 1 2 2 2
+- C: 1 1 1 2 2 2
+- A: 1 1 1 2 2 2
+- B: 1 2 2 2 2 3
+- **Length 3**, for example BAB
+
+</details>
+
+**6.** Find the longest common subsequence of BBDBD and CCDB.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- B: 0 0 0 1
+- B: 0 0 0 1
+- D: 0 0 1 1
+- B: 0 0 1 2
+- D: 0 0 1 2
+- **Length 2**, for example DB
+
+</details>
+
+**7.** Find the longest common subsequence of AAAAD and ADCACD.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- A: 1 1 1 1 1 1
+- A: 1 1 1 2 2 2
+- A: 1 1 1 2 2 2
+- A: 1 1 1 2 2 2
+- D: 1 2 2 2 2 3
+- **Length 3**, for example AAD
+
+</details>
+
+**8.** Find the longest common subsequence of DABDCD and AAABB.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- D: 0 0 0 0 0
+- A: 1 1 1 1 1
+- B: 1 1 1 2 2
+- D: 1 1 1 2 2
+- C: 1 1 1 2 2
+- D: 1 1 1 2 2
+- **Length 2**, for example AB
+
+</details>
+
+**9.** Find the longest common subsequence of DDCDAD and CBAA.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- D: 0 0 0 0
+- D: 0 0 0 0
+- C: 1 1 1 1
+- D: 1 1 1 1
+- A: 1 1 2 2
+- D: 1 1 2 2
+- **Length 2**, for example CA
+
+</details>
+
+**10.** Find the longest common subsequence of ABBDCB and DCBCCB.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- A: 0 0 0 0 0 0
+- B: 0 0 1 1 1 1
+- B: 0 0 1 1 1 2
+- D: 1 1 1 1 1 2
+- C: 1 2 2 2 2 2
+- B: 1 2 3 3 3 3
+- **Length 3**, for example BCB
+
+</details>
+
+**11.** Find the longest common subsequence of CDBDD and BABBD.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- C: 0 0 0 0 0
+- D: 0 0 0 0 1
+- B: 1 1 1 1 1
+- D: 1 1 1 1 2
+- D: 1 1 1 1 2
+- **Length 2**, for example BD
+
+</details>
+
+**12.** Find the longest common subsequence of BBCAAB and BCADD.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- B: 1 1 1 1 1
+- B: 1 1 1 1 1
+- C: 1 2 2 2 2
+- A: 1 2 3 3 3
+- A: 1 2 3 3 3
+- B: 1 2 3 3 3
+- **Length 3**, for example BCA
+
+</details>
+
+**13.** Find the longest common subsequence of DADAD and DDBDB.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- D: 1 1 1 1 1
+- A: 1 1 1 1 1
+- D: 1 2 2 2 2
+- A: 1 2 2 2 2
+- D: 1 2 2 3 3
+- **Length 3**, for example DDD
+
+</details>
+
+**14.** Find the longest common subsequence of CABABB and ADDBC.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- C: 0 0 0 0 1
+- A: 1 1 1 1 1
+- B: 1 1 1 2 2
+- A: 1 1 1 2 2
+- B: 1 1 1 2 2
+- B: 1 1 1 2 2
+- **Length 2**, for example AB
+
+</details>
+
+**15.** Find the longest common subsequence of CDCAD and BCBDCA.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- C: 0 1 1 1 1 1
+- D: 0 1 1 2 2 2
+- C: 0 1 1 2 3 3
+- A: 0 1 1 2 3 4
+- D: 0 1 1 2 3 4
+- **Length 4**, for example CDCA
+
+</details>
+
+**16.** Find the longest common subsequence of BCAAC and AADBDC.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- B: 0 0 0 1 1 1
+- C: 0 0 0 1 1 2
+- A: 1 1 1 1 1 2
+- A: 1 2 2 2 2 2
+- C: 1 2 2 2 2 3
+- **Length 3**, for example AAC
+
+</details>
+
+**17.** Find the longest common subsequence of BACACD and AABCBB.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- B: 0 0 1 1 1 1
+- A: 1 1 1 1 1 1
+- C: 1 1 1 2 2 2
+- A: 1 2 2 2 2 2
+- C: 1 2 2 3 3 3
+- D: 1 2 2 3 3 3
+- **Length 3**, for example AAC
+
+</details>
+
+**18.** Find the longest common subsequence of CBCDB and DDBC.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- C: 0 0 0 1
+- B: 0 0 1 1
+- C: 0 0 1 2
+- D: 1 1 1 2
+- B: 1 1 2 2
+- **Length 2**, for example BC
+
+</details>
+
+**19.** Find the longest common subsequence of ABADAB and CCADC.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- A: 0 0 1 1 1
+- B: 0 0 1 1 1
+- A: 0 0 1 1 1
+- D: 0 0 1 2 2
+- A: 0 0 1 2 2
+- B: 0 0 1 2 2
+- **Length 2**, for example AD
+
+</details>
+
+**20.** Find the longest common subsequence of DDDCA and DCCACD.
+
+<details><summary>Show the working</summary>
+
+- Same letter: diagonal + 1. Otherwise: the larger of up and left. Row by row:
+- D: 1 1 1 1 1 1
+- D: 1 1 1 1 1 2
+- D: 1 1 1 1 1 2
+- C: 1 2 2 2 2 2
+- A: 1 2 2 3 3 3
+- **Length 3**, for example DCA
+
+</details>
+
+### 20 examples: Matrix chain multiplication
+
+Multiplying p×q by q×r costs p × q × r. Add the costs for each way to place the brackets.
+
+**1.** Matrices A, B, C, D have sizes 20×20, 20×4, 4×15, 15×2. What is the smallest number of multiplications for the product ABCD?
+
+<details><summary>Show the working</summary>
+
+- A(B(CD)): 1,080
+- (AB)(CD): 1,880
+- A((BC)D): 2,600
+- ((AB)C)D: 3,400
+- (A(BC))D: 7,800
+- **1,080**, as A(B(CD))
+
+</details>
+
+**2.** Matrices A, B, C have sizes 2×3, 3×6, 6×5. What is the smallest number of multiplications for the product ABC?
+
+<details><summary>Show the working</summary>
+
+- (AB)C: 96
+- A(BC): 120
+- **96**, as (AB)C
+
+</details>
+
+**3.** Matrices A, B, C have sizes 20×5, 5×3, 3×8. What is the smallest number of multiplications for the product ABC?
+
+<details><summary>Show the working</summary>
+
+- (AB)C: 780
+- A(BC): 920
+- **780**, as (AB)C
+
+</details>
+
+**4.** Matrices A, B, C have sizes 10×8, 8×4, 4×4. What is the smallest number of multiplications for the product ABC?
+
+<details><summary>Show the working</summary>
+
+- A(BC): 448
+- (AB)C: 480
+- **448**, as A(BC)
+
+</details>
+
+**5.** Matrices A, B, C have sizes 10×8, 8×4, 4×10. What is the smallest number of multiplications for the product ABC?
+
+<details><summary>Show the working</summary>
+
+- (AB)C: 720
+- A(BC): 1,120
+- **720**, as (AB)C
+
+</details>
+
+**6.** Matrices A, B, C, D have sizes 6×20, 20×4, 4×3, 3×3. What is the smallest number of multiplications for the product ABCD?
+
+<details><summary>Show the working</summary>
+
+- (AB)(CD): 588
+- ((AB)C)D: 606
+- A(B(CD)): 636
+- (A(BC))D: 654
+- A((BC)D): 780
+- **588**, as (AB)(CD)
+
+</details>
+
+**7.** Matrices A, B, C, D have sizes 8×15, 15×6, 6×2, 2×2. What is the smallest number of multiplications for the product ABCD?
+
+<details><summary>Show the working</summary>
+
+- A(B(CD)): 444
+- (A(BC))D: 452
+- A((BC)D): 480
+- (AB)(CD): 840
+- ((AB)C)D: 848
+- **444**, as A(B(CD))
+
+</details>
+
+**8.** Matrices A, B, C have sizes 20×20, 20×8, 8×6. What is the smallest number of multiplications for the product ABC?
+
+<details><summary>Show the working</summary>
+
+- A(BC): 3,360
+- (AB)C: 4,160
+- **3,360**, as A(BC)
+
+</details>
+
+**9.** Matrices A, B, C have sizes 5×10, 10×10, 10×3. What is the smallest number of multiplications for the product ABC?
+
+<details><summary>Show the working</summary>
+
+- A(BC): 450
+- (AB)C: 650
+- **450**, as A(BC)
+
+</details>
+
+**10.** Matrices A, B, C have sizes 3×2, 2×2, 2×5. What is the smallest number of multiplications for the product ABC?
+
+<details><summary>Show the working</summary>
+
+- (AB)C: 42
+- A(BC): 50
+- **42**, as (AB)C
+
+</details>
+
+**11.** Matrices A, B, C, D have sizes 10×5, 5×20, 20×15, 15×4. What is the smallest number of multiplications for the product ABCD?
+
+<details><summary>Show the working</summary>
+
+- A(B(CD)): 1,800
+- A((BC)D): 2,000
+- (A(BC))D: 2,850
+- (AB)(CD): 3,000
+- ((AB)C)D: 4,600
+- **1,800**, as A(B(CD))
+
+</details>
+
+**12.** Matrices A, B, C, D have sizes 10×15, 15×4, 4×3, 3×15. What is the smallest number of multiplications for the product ABCD?
+
+<details><summary>Show the working</summary>
+
+- (A(BC))D: 1,080
+- ((AB)C)D: 1,170
+- (AB)(CD): 1,380
+- A((BC)D): 3,105
+- A(B(CD)): 3,330
+- **1,080**, as (A(BC))D
+
+</details>
+
+**13.** Matrices A, B, C have sizes 5×8, 8×6, 6×10. What is the smallest number of multiplications for the product ABC?
+
+<details><summary>Show the working</summary>
+
+- (AB)C: 540
+- A(BC): 880
+- **540**, as (AB)C
+
+</details>
+
+**14.** Matrices A, B, C, D have sizes 5×6, 6×4, 4×5, 5×3. What is the smallest number of multiplications for the product ABCD?
+
+<details><summary>Show the working</summary>
+
+- A(B(CD)): 222
+- (AB)(CD): 240
+- ((AB)C)D: 295
+- A((BC)D): 300
+- (A(BC))D: 345
+- **222**, as A(B(CD))
+
+</details>
+
+**15.** Matrices A, B, C have sizes 20×5, 5×3, 3×2. What is the smallest number of multiplications for the product ABC?
+
+<details><summary>Show the working</summary>
+
+- A(BC): 230
+- (AB)C: 420
+- **230**, as A(BC)
+
+</details>
+
+**16.** Matrices A, B, C have sizes 15×2, 2×8, 8×6. What is the smallest number of multiplications for the product ABC?
+
+<details><summary>Show the working</summary>
+
+- A(BC): 276
+- (AB)C: 960
+- **276**, as A(BC)
+
+</details>
+
+**17.** Matrices A, B, C have sizes 10×5, 5×5, 5×20. What is the smallest number of multiplications for the product ABC?
+
+<details><summary>Show the working</summary>
+
+- (AB)C: 1,250
+- A(BC): 1,500
+- **1,250**, as (AB)C
+
+</details>
+
+**18.** Matrices A, B, C have sizes 8×20, 20×4, 4×2. What is the smallest number of multiplications for the product ABC?
+
+<details><summary>Show the working</summary>
+
+- A(BC): 480
+- (AB)C: 704
+- **480**, as A(BC)
+
+</details>
+
+**19.** Matrices A, B, C, D have sizes 6×10, 10×8, 8×10, 10×15. What is the smallest number of multiplications for the product ABCD?
+
+<details><summary>Show the working</summary>
+
+- ((AB)C)D: 1,860
+- (A(BC))D: 2,300
+- (AB)(CD): 2,400
+- A((BC)D): 3,200
+- A(B(CD)): 3,300
+- **1,860**, as ((AB)C)D
+
+</details>
+
+**20.** Matrices A, B, C have sizes 20×15, 15×15, 15×15. What is the smallest number of multiplications for the product ABC?
+
+<details><summary>Show the working</summary>
+
+- A(BC): 7,875
+- (AB)C: 9,000
+- **7,875**, as A(BC)
+
+</details>
+
+### 20 examples: Huffman coding
+
+Always join the two smallest. The code lengths matter; 0 and 1 may be exchanged.
+
+**1.** Letters A, B, C, D, E appear 23, 46, 28, 16, 9 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join E (9) and D (16) = 25
+- Join A (23) and ED (25) = 48
+- Join C (28) and B (46) = 74
+- Join AED (48) and CB (74) = 122
+- Codes (0 for the smaller side): A = 00, B = 11, C = 10, D = 011, E = 010
+- Bits = 23×2 + 46×2 + 28×2 + 16×3 + 9×3 = **269**
+- Average = 2.2 bits for each letter
+
+</details>
+
+**2.** Letters A, B, C, D, E appear 5, 47, 4, 13, 29 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join C (4) and A (5) = 9
+- Join CA (9) and D (13) = 22
+- Join CAD (22) and E (29) = 51
+- Join B (47) and CADE (51) = 98
+- Codes (0 for the smaller side): A = 1001, B = 0, C = 1000, D = 101, E = 11
+- Bits = 5×4 + 47×1 + 4×4 + 13×3 + 29×2 = **180**
+- Average = 1.84 bits for each letter
+
+</details>
+
+**3.** Letters A, B, C, D, E, F appear 23, 8, 19, 24, 25, 20 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join B (8) and C (19) = 27
+- Join F (20) and A (23) = 43
+- Join D (24) and E (25) = 49
+- Join BC (27) and FA (43) = 70
+- Join DE (49) and BCFA (70) = 119
+- Codes (0 for the smaller side): A = 111, B = 100, C = 101, D = 00, E = 01, F = 110
+- Bits = 23×3 + 8×3 + 19×3 + 24×2 + 25×2 + 20×3 = **308**
+- Average = 2.59 bits for each letter
+
+</details>
+
+**4.** Letters A, B, C, D appear 35, 3, 39, 33 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join B (3) and D (33) = 36
+- Join A (35) and BD (36) = 71
+- Join C (39) and ABD (71) = 110
+- Codes (0 for the smaller side): A = 10, B = 110, C = 0, D = 111
+- Bits = 35×2 + 3×3 + 39×1 + 33×3 = **217**
+- Average = 1.97 bits for each letter
+
+</details>
+
+**5.** Letters A, B, C, D, E, F appear 33, 31, 23, 18, 25, 36 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join D (18) and C (23) = 41
+- Join E (25) and B (31) = 56
+- Join A (33) and F (36) = 69
+- Join DC (41) and EB (56) = 97
+- Join AF (69) and DCEB (97) = 166
+- Codes (0 for the smaller side): A = 00, B = 111, C = 101, D = 100, E = 110, F = 01
+- Bits = 33×2 + 31×3 + 23×3 + 18×3 + 25×3 + 36×2 = **429**
+- Average = 2.58 bits for each letter
+
+</details>
+
+**6.** Letters A, B, C, D, E, F appear 23, 4, 13, 6, 10, 31 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join B (4) and D (6) = 10
+- Join E (10) and BD (10) = 20
+- Join C (13) and EBD (20) = 33
+- Join A (23) and F (31) = 54
+- Join CEBD (33) and AF (54) = 87
+- Codes (0 for the smaller side): A = 10, B = 0110, C = 00, D = 0111, E = 010, F = 11
+- Bits = 23×2 + 4×4 + 13×2 + 6×4 + 10×3 + 31×2 = **204**
+- Average = 2.34 bits for each letter
+
+</details>
+
+**7.** Letters A, B, C, D, E, F appear 16, 26, 7, 11, 40, 10 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join C (7) and F (10) = 17
+- Join D (11) and A (16) = 27
+- Join CF (17) and B (26) = 43
+- Join DA (27) and E (40) = 67
+- Join CFB (43) and DAE (67) = 110
+- Codes (0 for the smaller side): A = 101, B = 01, C = 000, D = 100, E = 11, F = 001
+- Bits = 16×3 + 26×2 + 7×3 + 11×3 + 40×2 + 10×3 = **264**
+- Average = 2.4 bits for each letter
+
+</details>
+
+**8.** Letters A, B, C, D, E, F appear 22, 39, 44, 19, 46, 15 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join F (15) and D (19) = 34
+- Join A (22) and FD (34) = 56
+- Join B (39) and C (44) = 83
+- Join E (46) and AFD (56) = 102
+- Join BC (83) and EAFD (102) = 185
+- Codes (0 for the smaller side): A = 110, B = 00, C = 01, D = 1111, E = 10, F = 1110
+- Bits = 22×3 + 39×2 + 44×2 + 19×4 + 46×2 + 15×4 = **460**
+- Average = 2.49 bits for each letter
+
+</details>
+
+**9.** Letters A, B, C, D, E appear 29, 41, 6, 20, 35 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join C (6) and D (20) = 26
+- Join CD (26) and A (29) = 55
+- Join E (35) and B (41) = 76
+- Join CDA (55) and EB (76) = 131
+- Codes (0 for the smaller side): A = 01, B = 11, C = 000, D = 001, E = 10
+- Bits = 29×2 + 41×2 + 6×3 + 20×3 + 35×2 = **288**
+- Average = 2.2 bits for each letter
+
+</details>
+
+**10.** Letters A, B, C, D, E appear 44, 40, 30, 29, 8 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join E (8) and D (29) = 37
+- Join C (30) and ED (37) = 67
+- Join B (40) and A (44) = 84
+- Join CED (67) and BA (84) = 151
+- Codes (0 for the smaller side): A = 11, B = 10, C = 00, D = 011, E = 010
+- Bits = 44×2 + 40×2 + 30×2 + 29×3 + 8×3 = **339**
+- Average = 2.25 bits for each letter
+
+</details>
+
+**11.** Letters A, B, C, D appear 39, 22, 11, 17 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join C (11) and D (17) = 28
+- Join B (22) and CD (28) = 50
+- Join A (39) and BCD (50) = 89
+- Codes (0 for the smaller side): A = 0, B = 10, C = 110, D = 111
+- Bits = 39×1 + 22×2 + 11×3 + 17×3 = **167**
+- Average = 1.88 bits for each letter
+
+</details>
+
+**12.** Letters A, B, C, D, E, F appear 14, 21, 30, 4, 34, 11 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join D (4) and F (11) = 15
+- Join A (14) and DF (15) = 29
+- Join B (21) and ADF (29) = 50
+- Join C (30) and E (34) = 64
+- Join BADF (50) and CE (64) = 114
+- Codes (0 for the smaller side): A = 010, B = 00, C = 10, D = 0110, E = 11, F = 0111
+- Bits = 14×3 + 21×2 + 30×2 + 4×4 + 34×2 + 11×4 = **272**
+- Average = 2.39 bits for each letter
+
+</details>
+
+**13.** Letters A, B, C, D appear 7, 3, 32, 20 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join B (3) and A (7) = 10
+- Join BA (10) and D (20) = 30
+- Join BAD (30) and C (32) = 62
+- Codes (0 for the smaller side): A = 001, B = 000, C = 1, D = 01
+- Bits = 7×3 + 3×3 + 32×1 + 20×2 = **102**
+- Average = 1.65 bits for each letter
+
+</details>
+
+**14.** Letters A, B, C, D, E, F appear 3, 13, 46, 6, 25, 14 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join A (3) and D (6) = 9
+- Join AD (9) and B (13) = 22
+- Join F (14) and ADB (22) = 36
+- Join E (25) and FADB (36) = 61
+- Join C (46) and EFADB (61) = 107
+- Codes (0 for the smaller side): A = 11100, B = 1111, C = 0, D = 11101, E = 10, F = 110
+- Bits = 3×5 + 13×4 + 46×1 + 6×5 + 25×2 + 14×3 = **235**
+- Average = 2.2 bits for each letter
+
+</details>
+
+**15.** Letters A, B, C, D, E, F appear 43, 7, 35, 20, 16, 11 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join B (7) and F (11) = 18
+- Join E (16) and BF (18) = 34
+- Join D (20) and EBF (34) = 54
+- Join C (35) and A (43) = 78
+- Join DEBF (54) and CA (78) = 132
+- Codes (0 for the smaller side): A = 11, B = 0110, C = 10, D = 00, E = 010, F = 0111
+- Bits = 43×2 + 7×4 + 35×2 + 20×2 + 16×3 + 11×4 = **316**
+- Average = 2.39 bits for each letter
+
+</details>
+
+**16.** Letters A, B, C, D appear 3, 10, 16, 24 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join A (3) and B (10) = 13
+- Join AB (13) and C (16) = 29
+- Join D (24) and ABC (29) = 53
+- Codes (0 for the smaller side): A = 100, B = 101, C = 11, D = 0
+- Bits = 3×3 + 10×3 + 16×2 + 24×1 = **95**
+- Average = 1.79 bits for each letter
+
+</details>
+
+**17.** Letters A, B, C, D, E appear 46, 8, 38, 49, 23 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join B (8) and E (23) = 31
+- Join BE (31) and C (38) = 69
+- Join A (46) and D (49) = 95
+- Join BEC (69) and AD (95) = 164
+- Codes (0 for the smaller side): A = 10, B = 000, C = 01, D = 11, E = 001
+- Bits = 46×2 + 8×3 + 38×2 + 49×2 + 23×3 = **359**
+- Average = 2.19 bits for each letter
+
+</details>
+
+**18.** Letters A, B, C, D, E appear 8, 17, 42, 40, 13 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join A (8) and E (13) = 21
+- Join B (17) and AE (21) = 38
+- Join BAE (38) and D (40) = 78
+- Join C (42) and BAED (78) = 120
+- Codes (0 for the smaller side): A = 1010, B = 100, C = 0, D = 11, E = 1011
+- Bits = 8×4 + 17×3 + 42×1 + 40×2 + 13×4 = **257**
+- Average = 2.14 bits for each letter
+
+</details>
+
+**19.** Letters A, B, C, D, E, F appear 5, 9, 35, 33, 24, 29 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join A (5) and B (9) = 14
+- Join AB (14) and E (24) = 38
+- Join F (29) and D (33) = 62
+- Join C (35) and ABE (38) = 73
+- Join FD (62) and CABE (73) = 135
+- Codes (0 for the smaller side): A = 1100, B = 1101, C = 10, D = 01, E = 111, F = 00
+- Bits = 5×4 + 9×4 + 35×2 + 33×2 + 24×3 + 29×2 = **322**
+- Average = 2.39 bits for each letter
+
+</details>
+
+**20.** Letters A, B, C, D appear 5, 15, 4, 30 times. Find a Huffman code and the total number of bits.
+
+<details><summary>Show the working</summary>
+
+- Join C (4) and A (5) = 9
+- Join CA (9) and B (15) = 24
+- Join CAB (24) and D (30) = 54
+- Codes (0 for the smaller side): A = 001, B = 01, C = 000, D = 1
+- Bits = 5×3 + 15×2 + 4×3 + 30×1 = **87**
+- Average = 1.61 bits for each letter
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

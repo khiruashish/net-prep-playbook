@@ -272,6 +272,722 @@ flowchart LR
 
 **Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q34.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 60 examples in 3 sets. They are original, not from past papers.
+
+### 20 examples: CRC by division
+
+Divide with XOR in place of subtraction. Begin each step at the next 1.
+
+**1.** Data is 11010 and the generator is 111. Find the CRC and the frame that is sent.
+
+<details><summary>Show the working</summary>
+
+- Add 2 zeros: 1101000
+- 110 ⊕ 111 = 001
+- 110 ⊕ 111 = 001
+- 100 ⊕ 111 = 011
+- **CRC = 11**
+- **Send 1101011**
+
+</details>
+
+**2.** Data is 1001101 and the generator is 1001. Find the CRC and the frame that is sent.
+
+<details><summary>Show the working</summary>
+
+- Add 3 zeros: 1001101000
+- 1001 ⊕ 1001 = 0000
+- 1010 ⊕ 1001 = 0011
+- 1100 ⊕ 1001 = 0101
+- **CRC = 101**
+- **Send 1001101101**
+
+</details>
+
+**3.** Data is 11110 and the generator is 1001. Find the CRC and the frame that is sent.
+
+<details><summary>Show the working</summary>
+
+- Add 3 zeros: 11110000
+- 1111 ⊕ 1001 = 0110
+- 1100 ⊕ 1001 = 0101
+- 1010 ⊕ 1001 = 0011
+- 1100 ⊕ 1001 = 0101
+- **CRC = 101**
+- **Send 11110101**
+
+</details>
+
+**4.** Data is 1101110 and the generator is 1011. Find the CRC and the frame that is sent.
+
+<details><summary>Show the working</summary>
+
+- Add 3 zeros: 1101110000
+- 1101 ⊕ 1011 = 0110
+- 1101 ⊕ 1011 = 0110
+- 1101 ⊕ 1011 = 0110
+- 1100 ⊕ 1011 = 0111
+- 1110 ⊕ 1011 = 0101
+- 1010 ⊕ 1011 = 0001
+- **CRC = 010**
+- **Send 1101110010**
+
+</details>
+
+**5.** Data is 110110 and the generator is 10011. Find the CRC and the frame that is sent.
+
+<details><summary>Show the working</summary>
+
+- Add 4 zeros: 1101100000
+- 11011 ⊕ 10011 = 01000
+- 10000 ⊕ 10011 = 00011
+- 11000 ⊕ 10011 = 01011
+- 10110 ⊕ 10011 = 00101
+- **CRC = 0101**
+- **Send 1101100101**
+
+</details>
+
+**6.** The frame 1001011 arrives. The generator is 111. Is there an error?
+
+<details><summary>Show the working</summary>
+
+- 100 ⊕ 111 = 011
+- 111 ⊕ 111 = 000
+- Remainder = 11
+- **Yes, there is an error**, because the remainder is not zero
+
+</details>
+
+**7.** Data is 10110 and the generator is 1101. Find the CRC and the frame that is sent.
+
+<details><summary>Show the working</summary>
+
+- Add 3 zeros: 10110000
+- 1011 ⊕ 1101 = 0110
+- 1100 ⊕ 1101 = 0001
+- 1000 ⊕ 1101 = 0101
+- **CRC = 101**
+- **Send 10110101**
+
+</details>
+
+**8.** The frame 10001011000 arrives. The generator is 10011. Is there an error?
+
+<details><summary>Show the working</summary>
+
+- 10001 ⊕ 10011 = 00010
+- 10011 ⊕ 10011 = 00000
+- Remainder = 0000
+- **No error is found**, because the remainder is zero
+
+</details>
+
+**9.** Data is 1110100 and the generator is 1011. Find the CRC and the frame that is sent.
+
+<details><summary>Show the working</summary>
+
+- Add 3 zeros: 1110100000
+- 1110 ⊕ 1011 = 0101
+- 1011 ⊕ 1011 = 0000
+- **CRC = 000**
+- **Send 1110100000**
+
+</details>
+
+**10.** The frame 1111100111 arrives. The generator is 1101. Is there an error?
+
+<details><summary>Show the working</summary>
+
+- 1111 ⊕ 1101 = 0010
+- 1010 ⊕ 1101 = 0111
+- 1110 ⊕ 1101 = 0011
+- 1111 ⊕ 1101 = 0010
+- Remainder = 101
+- **Yes, there is an error**, because the remainder is not zero
+
+</details>
+
+**11.** Data is 1100101 and the generator is 1011. Find the CRC and the frame that is sent.
+
+<details><summary>Show the working</summary>
+
+- Add 3 zeros: 1100101000
+- 1100 ⊕ 1011 = 0111
+- 1111 ⊕ 1011 = 0100
+- 1000 ⊕ 1011 = 0011
+- 1110 ⊕ 1011 = 0101
+- 1010 ⊕ 1011 = 0001
+- **CRC = 010**
+- **Send 1100101010**
+
+</details>
+
+**12.** Data is 10100 and the generator is 1101. Find the CRC and the frame that is sent.
+
+<details><summary>Show the working</summary>
+
+- Add 3 zeros: 10100000
+- 1010 ⊕ 1101 = 0111
+- 1110 ⊕ 1101 = 0011
+- 1100 ⊕ 1101 = 0001
+- **CRC = 010**
+- **Send 10100010**
+
+</details>
+
+**13.** Data is 1110100 and the generator is 101. Find the CRC and the frame that is sent.
+
+<details><summary>Show the working</summary>
+
+- Add 2 zeros: 111010000
+- 111 ⊕ 101 = 010
+- 100 ⊕ 101 = 001
+- 110 ⊕ 101 = 011
+- 110 ⊕ 101 = 011
+- 110 ⊕ 101 = 011
+- 110 ⊕ 101 = 011
+- **CRC = 11**
+- **Send 111010011**
+
+</details>
+
+**14.** Data is 10001 and the generator is 10011. Find the CRC and the frame that is sent.
+
+<details><summary>Show the working</summary>
+
+- Add 4 zeros: 100010000
+- 10001 ⊕ 10011 = 00010
+- 10000 ⊕ 10011 = 00011
+- **CRC = 0110**
+- **Send 100010110**
+
+</details>
+
+**15.** Data is 1110111 and the generator is 1101. Find the CRC and the frame that is sent.
+
+<details><summary>Show the working</summary>
+
+- Add 3 zeros: 1110111000
+- 1110 ⊕ 1101 = 0011
+- 1111 ⊕ 1101 = 0010
+- 1010 ⊕ 1101 = 0111
+- 1110 ⊕ 1101 = 0011
+- **CRC = 110**
+- **Send 1110111110**
+
+</details>
+
+**16.** Data is 11000 and the generator is 10011. Find the CRC and the frame that is sent.
+
+<details><summary>Show the working</summary>
+
+- Add 4 zeros: 110000000
+- 11000 ⊕ 10011 = 01011
+- 10110 ⊕ 10011 = 00101
+- 10100 ⊕ 10011 = 00111
+- **CRC = 1110**
+- **Send 110001110**
+
+</details>
+
+**17.** Data is 100010 and the generator is 1011. Find the CRC and the frame that is sent.
+
+<details><summary>Show the working</summary>
+
+- Add 3 zeros: 100010000
+- 1000 ⊕ 1011 = 0011
+- 1110 ⊕ 1011 = 0101
+- 1010 ⊕ 1011 = 0001
+- **CRC = 100**
+- **Send 100010100**
+
+</details>
+
+**18.** Data is 110101 and the generator is 10011. Find the CRC and the frame that is sent.
+
+<details><summary>Show the working</summary>
+
+- Add 4 zeros: 1101010000
+- 11010 ⊕ 10011 = 01001
+- 10011 ⊕ 10011 = 00000
+- **CRC = 0000**
+- **Send 1101010000**
+
+</details>
+
+**19.** Data is 1101101 and the generator is 10011. Find the CRC and the frame that is sent.
+
+<details><summary>Show the working</summary>
+
+- Add 4 zeros: 11011010000
+- 11011 ⊕ 10011 = 01000
+- 10000 ⊕ 10011 = 00011
+- 11100 ⊕ 10011 = 01111
+- 11110 ⊕ 10011 = 01101
+- 11010 ⊕ 10011 = 01001
+- **CRC = 1001**
+- **Send 11011011001**
+
+</details>
+
+**20.** Data is 100101 and the generator is 10011. Find the CRC and the frame that is sent.
+
+<details><summary>Show the working</summary>
+
+- Add 4 zeros: 1001010000
+- 10010 ⊕ 10011 = 00001
+- 11000 ⊕ 10011 = 01011
+- 10110 ⊕ 10011 = 00101
+- **CRC = 0101**
+- **Send 1001010101**
+
+</details>
+
+### 20 examples: Hamming code
+
+The sum of the failing check numbers is the place of the wrong bit.
+
+**1.** Make the 7-bit Hamming code (even parity) for data 0101. Places 1, 2 and 4 hold the parity bits.
+
+<details><summary>Show the working</summary>
+
+- Data goes in places 3, 5, 6, 7: 0, 1, 0, 1
+- P1 checks 1, 3, 5, 7: P1 = 0
+- P2 checks 2, 3, 6, 7: P2 = 1
+- P4 checks 4, 5, 6, 7: P4 = 0
+- **0100101** (place 1 is written first)
+
+</details>
+
+**2.** The 7-bit Hamming code 0101111 arrives (even parity, place 1 written first). One bit may be wrong. Find it.
+
+<details><summary>Show the working</summary>
+
+- Places 1, 3, 5, 7: even, fine
+- Places 2, 3, 6, 7: odd, fails
+- Places 4, 5, 6, 7: even, fine
+- Add the failing ones: 2 = 2
+- **Bit 2 is wrong.** Correct code: 0001111
+
+</details>
+
+**3.** Make the 7-bit Hamming code (even parity) for data 0110. Places 1, 2 and 4 hold the parity bits.
+
+<details><summary>Show the working</summary>
+
+- Data goes in places 3, 5, 6, 7: 0, 1, 1, 0
+- P1 checks 1, 3, 5, 7: P1 = 1
+- P2 checks 2, 3, 6, 7: P2 = 1
+- P4 checks 4, 5, 6, 7: P4 = 0
+- **1100110** (place 1 is written first)
+
+</details>
+
+**4.** Make the 7-bit Hamming code (even parity) for data 1010. Places 1, 2 and 4 hold the parity bits.
+
+<details><summary>Show the working</summary>
+
+- Data goes in places 3, 5, 6, 7: 1, 0, 1, 0
+- P1 checks 1, 3, 5, 7: P1 = 1
+- P2 checks 2, 3, 6, 7: P2 = 0
+- P4 checks 4, 5, 6, 7: P4 = 1
+- **1011010** (place 1 is written first)
+
+</details>
+
+**5.** The 7-bit Hamming code 1010000 arrives (even parity, place 1 written first). One bit may be wrong. Find it.
+
+<details><summary>Show the working</summary>
+
+- Places 1, 3, 5, 7: even, fine
+- Places 2, 3, 6, 7: odd, fails
+- Places 4, 5, 6, 7: even, fine
+- Add the failing ones: 2 = 2
+- **Bit 2 is wrong.** Correct code: 1110000
+
+</details>
+
+**6.** Make the 7-bit Hamming code (even parity) for data 0111. Places 1, 2 and 4 hold the parity bits.
+
+<details><summary>Show the working</summary>
+
+- Data goes in places 3, 5, 6, 7: 0, 1, 1, 1
+- P1 checks 1, 3, 5, 7: P1 = 0
+- P2 checks 2, 3, 6, 7: P2 = 0
+- P4 checks 4, 5, 6, 7: P4 = 1
+- **0001111** (place 1 is written first)
+
+</details>
+
+**7.** The 7-bit Hamming code 0110001 arrives (even parity, place 1 written first). One bit may be wrong. Find it.
+
+<details><summary>Show the working</summary>
+
+- Places 1, 3, 5, 7: even, fine
+- Places 2, 3, 6, 7: odd, fails
+- Places 4, 5, 6, 7: odd, fails
+- Add the failing ones: 2 + 4 = 6
+- **Bit 6 is wrong.** Correct code: 0110011
+
+</details>
+
+**8.** The 7-bit Hamming code 0010100 arrives (even parity, place 1 written first). One bit may be wrong. Find it.
+
+<details><summary>Show the working</summary>
+
+- Places 1, 3, 5, 7: even, fine
+- Places 2, 3, 6, 7: odd, fails
+- Places 4, 5, 6, 7: odd, fails
+- Add the failing ones: 2 + 4 = 6
+- **Bit 6 is wrong.** Correct code: 0010110
+
+</details>
+
+**9.** Make the 7-bit Hamming code (even parity) for data 0011. Places 1, 2 and 4 hold the parity bits.
+
+<details><summary>Show the working</summary>
+
+- Data goes in places 3, 5, 6, 7: 0, 0, 1, 1
+- P1 checks 1, 3, 5, 7: P1 = 1
+- P2 checks 2, 3, 6, 7: P2 = 0
+- P4 checks 4, 5, 6, 7: P4 = 0
+- **1000011** (place 1 is written first)
+
+</details>
+
+**10.** Make the 7-bit Hamming code (even parity) for data 1101. Places 1, 2 and 4 hold the parity bits.
+
+<details><summary>Show the working</summary>
+
+- Data goes in places 3, 5, 6, 7: 1, 1, 0, 1
+- P1 checks 1, 3, 5, 7: P1 = 1
+- P2 checks 2, 3, 6, 7: P2 = 0
+- P4 checks 4, 5, 6, 7: P4 = 0
+- **1010101** (place 1 is written first)
+
+</details>
+
+**11.** The 7-bit Hamming code 1100000 arrives (even parity, place 1 written first). One bit may be wrong. Find it.
+
+<details><summary>Show the working</summary>
+
+- Places 1, 3, 5, 7: odd, fails
+- Places 2, 3, 6, 7: odd, fails
+- Places 4, 5, 6, 7: even, fine
+- Add the failing ones: 1 + 2 = 3
+- **Bit 3 is wrong.** Correct code: 1110000
+
+</details>
+
+**12.** The 7-bit Hamming code 0100111 arrives (even parity, place 1 written first). One bit may be wrong. Find it.
+
+<details><summary>Show the working</summary>
+
+- Places 1, 3, 5, 7: even, fine
+- Places 2, 3, 6, 7: odd, fails
+- Places 4, 5, 6, 7: odd, fails
+- Add the failing ones: 2 + 4 = 6
+- **Bit 6 is wrong.** Correct code: 0100101
+
+</details>
+
+**13.** The 7-bit Hamming code 1000110 arrives (even parity, place 1 written first). One bit may be wrong. Find it.
+
+<details><summary>Show the working</summary>
+
+- Places 1, 3, 5, 7: even, fine
+- Places 2, 3, 6, 7: odd, fails
+- Places 4, 5, 6, 7: even, fine
+- Add the failing ones: 2 = 2
+- **Bit 2 is wrong.** Correct code: 1100110
+
+</details>
+
+**14.** Make the 7-bit Hamming code (even parity) for data 0100. Places 1, 2 and 4 hold the parity bits.
+
+<details><summary>Show the working</summary>
+
+- Data goes in places 3, 5, 6, 7: 0, 1, 0, 0
+- P1 checks 1, 3, 5, 7: P1 = 1
+- P2 checks 2, 3, 6, 7: P2 = 0
+- P4 checks 4, 5, 6, 7: P4 = 1
+- **1001100** (place 1 is written first)
+
+</details>
+
+**15.** Make the 7-bit Hamming code (even parity) for data 1111. Places 1, 2 and 4 hold the parity bits.
+
+<details><summary>Show the working</summary>
+
+- Data goes in places 3, 5, 6, 7: 1, 1, 1, 1
+- P1 checks 1, 3, 5, 7: P1 = 1
+- P2 checks 2, 3, 6, 7: P2 = 1
+- P4 checks 4, 5, 6, 7: P4 = 1
+- **1111111** (place 1 is written first)
+
+</details>
+
+**16.** The 7-bit Hamming code 0000110 arrives (even parity, place 1 written first). One bit may be wrong. Find it.
+
+<details><summary>Show the working</summary>
+
+- Places 1, 3, 5, 7: odd, fails
+- Places 2, 3, 6, 7: odd, fails
+- Places 4, 5, 6, 7: even, fine
+- Add the failing ones: 1 + 2 = 3
+- **Bit 3 is wrong.** Correct code: 0010110
+
+</details>
+
+**17.** The 7-bit Hamming code 0110100 arrives (even parity, place 1 written first). One bit may be wrong. Find it.
+
+<details><summary>Show the working</summary>
+
+- Places 1, 3, 5, 7: even, fine
+- Places 2, 3, 6, 7: even, fine
+- Places 4, 5, 6, 7: odd, fails
+- Add the failing ones: 4 = 4
+- **Bit 4 is wrong.** Correct code: 0111100
+
+</details>
+
+**18.** The 7-bit Hamming code 0101011 arrives (even parity, place 1 written first). One bit may be wrong. Find it.
+
+<details><summary>Show the working</summary>
+
+- Places 1, 3, 5, 7: odd, fails
+- Places 2, 3, 6, 7: odd, fails
+- Places 4, 5, 6, 7: odd, fails
+- Add the failing ones: 1 + 2 + 4 = 7
+- **Bit 7 is wrong.** Correct code: 0101010
+
+</details>
+
+**19.** The 7-bit Hamming code 1100111 arrives (even parity, place 1 written first). One bit may be wrong. Find it.
+
+<details><summary>Show the working</summary>
+
+- Places 1, 3, 5, 7: odd, fails
+- Places 2, 3, 6, 7: odd, fails
+- Places 4, 5, 6, 7: odd, fails
+- Add the failing ones: 1 + 2 + 4 = 7
+- **Bit 7 is wrong.** Correct code: 1100110
+
+</details>
+
+**20.** Make the 7-bit Hamming code (even parity) for data 1110. Places 1, 2 and 4 hold the parity bits.
+
+<details><summary>Show the working</summary>
+
+- Data goes in places 3, 5, 6, 7: 1, 1, 1, 0
+- P1 checks 1, 3, 5, 7: P1 = 0
+- P2 checks 2, 3, 6, 7: P2 = 0
+- P4 checks 4, 5, 6, 7: P4 = 0
+- **0010110** (place 1 is written first)
+
+</details>
+
+### 20 examples: Sliding window efficiency
+
+a = travel time ÷ sending time. A cycle lasts 1 + 2a.
+
+**1.** Sending a frame takes 1 ms and one-way travel takes 5 ms. Find the efficiency of stop-and-wait. Ignore the time of the acknowledgement.
+
+<details><summary>Show the working</summary>
+
+- Cycle = 1 + 2 × 5 = 11 ms
+- 1 ÷ 11 = **9.09%**
+
+</details>
+
+**2.** Go-back-n has a window of 7. Sending a frame takes 1 ms and one-way travel takes 9 ms. Find the efficiency when nothing is lost.
+
+<details><summary>Show the working</summary>
+
+- Window ÷ (1 + 2a) = 7 ÷ 19 = 0.37
+- The sender has to wait for part of the time.
+- **36.84%**
+
+</details>
+
+**3.** Sequence numbers have 3 bits. What is the largest sender window in go-back-N?
+
+<details><summary>Show the working</summary>
+
+- There are 2³ = 8 numbers.
+- Go-back-N: 2³ − 1
+- **7**
+
+</details>
+
+**4.** Sending a frame takes 1 ms and one-way travel takes 1 ms. Find the efficiency of stop-and-wait. Ignore the time of the acknowledgement.
+
+<details><summary>Show the working</summary>
+
+- Cycle = 1 + 2 × 1 = 3 ms
+- 1 ÷ 3 = **33.33%**
+
+</details>
+
+**5.** Sequence numbers have 4 bits. What is the largest sender window in selective repeat?
+
+<details><summary>Show the working</summary>
+
+- There are 2⁴ = 16 numbers.
+- Selective repeat: half of them, 2³
+- **8**
+
+</details>
+
+**6.** Go-back-n has a window of 1. Sending a frame takes 1 ms and one-way travel takes 10 ms. Find the efficiency when nothing is lost.
+
+<details><summary>Show the working</summary>
+
+- Window ÷ (1 + 2a) = 1 ÷ 21 = 0.05
+- The sender has to wait for part of the time.
+- **4.76%**
+
+</details>
+
+**7.** Selective repeat has a window of 7. Sending a frame takes 1 ms and one-way travel takes 20 ms. Find the efficiency when nothing is lost.
+
+<details><summary>Show the working</summary>
+
+- Window ÷ (1 + 2a) = 7 ÷ 41 = 0.17
+- The sender has to wait for part of the time.
+- **17.07%**
+
+</details>
+
+**8.** Sending a frame takes 1 ms and one-way travel takes 10 ms. Find the efficiency of stop-and-wait. Ignore the time of the acknowledgement.
+
+<details><summary>Show the working</summary>
+
+- Cycle = 1 + 2 × 10 = 21 ms
+- 1 ÷ 21 = **4.76%**
+
+</details>
+
+**9.** Go-back-n has a window of 15. Sending a frame takes 1 ms and one-way travel takes 12 ms. Find the efficiency when nothing is lost.
+
+<details><summary>Show the working</summary>
+
+- Window ÷ (1 + 2a) = 15 ÷ 25 = 0.6
+- The sender has to wait for part of the time.
+- **60%**
+
+</details>
+
+**10.** Go-back-n has a window of 8. Sending a frame takes 1 ms and one-way travel takes 24.5 ms. Find the efficiency when nothing is lost.
+
+<details><summary>Show the working</summary>
+
+- Window ÷ (1 + 2a) = 8 ÷ 50 = 0.16
+- The sender has to wait for part of the time.
+- **16%**
+
+</details>
+
+**11.** Sending a frame takes 1 ms and one-way travel takes 3 ms. Find the efficiency of stop-and-wait. Ignore the time of the acknowledgement.
+
+<details><summary>Show the working</summary>
+
+- Cycle = 1 + 2 × 3 = 7 ms
+- 1 ÷ 7 = **14.29%**
+
+</details>
+
+**12.** Sequence numbers have 6 bits. What is the largest sender window in selective repeat?
+
+<details><summary>Show the working</summary>
+
+- There are 2⁶ = 64 numbers.
+- Selective repeat: half of them, 2⁵
+- **32**
+
+</details>
+
+**13.** Sequence numbers have 5 bits. What is the largest sender window in go-back-N?
+
+<details><summary>Show the working</summary>
+
+- There are 2⁵ = 32 numbers.
+- Go-back-N: 2⁵ − 1
+- **31**
+
+</details>
+
+**14.** Sending a frame takes 1 ms and one-way travel takes 49 ms. Find the efficiency of stop-and-wait. Ignore the time of the acknowledgement.
+
+<details><summary>Show the working</summary>
+
+- Cycle = 1 + 2 × 49 = 99 ms
+- 1 ÷ 99 = **1.01%**
+
+</details>
+
+**15.** Sequence numbers have 2 bits. What is the largest sender window in selective repeat?
+
+<details><summary>Show the working</summary>
+
+- There are 2² = 4 numbers.
+- Selective repeat: half of them, 2¹
+- **2**
+
+</details>
+
+**16.** Sending a frame takes 1 ms and one-way travel takes 2 ms. Find the efficiency of stop-and-wait. Ignore the time of the acknowledgement.
+
+<details><summary>Show the working</summary>
+
+- Cycle = 1 + 2 × 2 = 5 ms
+- 1 ÷ 5 = **20%**
+
+</details>
+
+**17.** Sequence numbers have 2 bits. What is the largest sender window in go-back-N?
+
+<details><summary>Show the working</summary>
+
+- There are 2² = 4 numbers.
+- Go-back-N: 2² − 1
+- **3**
+
+</details>
+
+**18.** Sequence numbers have 3 bits. What is the largest sender window in selective repeat?
+
+<details><summary>Show the working</summary>
+
+- There are 2³ = 8 numbers.
+- Selective repeat: half of them, 2²
+- **4**
+
+</details>
+
+**19.** Selective repeat has a window of 7. Sending a frame takes 1 ms and one-way travel takes 12 ms. Find the efficiency when nothing is lost.
+
+<details><summary>Show the working</summary>
+
+- Window ÷ (1 + 2a) = 7 ÷ 25 = 0.28
+- The sender has to wait for part of the time.
+- **28%**
+
+</details>
+
+**20.** Sequence numbers have 5 bits. What is the largest sender window in selective repeat?
+
+<details><summary>Show the working</summary>
+
+- There are 2⁵ = 32 numbers.
+- Selective repeat: half of them, 2⁴
+- **16**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

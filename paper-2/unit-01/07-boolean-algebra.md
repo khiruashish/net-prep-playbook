@@ -134,6 +134,1623 @@ Two Boolean algebras with the same number of atoms have the same shape.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q5, Q6; [September 2022](../../previous-papers/2022.md?id=september-2022) Q93; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q42.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 160 examples in 8 sets. They are original, not from past papers.
+
+### 20 examples: Finding the value of an expression
+
+Put 0 or 1 in place of each letter. Do brackets first, then NOT, then AND, then OR.
+
+**1.** Find F = AB + C when A = 0, B = 0, C = 1.
+
+<details><summary>Show the working</summary>
+
+- AB = 0
+- **F = 1**
+
+</details>
+
+**2.** Find F = A + BC when A = 0, B = 1, C = 1.
+
+<details><summary>Show the working</summary>
+
+- BC = 1
+- **F = 1**
+
+</details>
+
+**3.** Find F = A′B + C when A = 1, B = 1, C = 0.
+
+<details><summary>Show the working</summary>
+
+- A′ = 0
+- A′B = 0
+- **F = 0**
+
+</details>
+
+**4.** Find F = (A + B)C when A = 0, B = 1, C = 0.
+
+<details><summary>Show the working</summary>
+
+- A + B = 1
+- **F = 0**
+
+</details>
+
+**5.** Find F = (A + B)′ when A = 1, B = 1.
+
+<details><summary>Show the working</summary>
+
+- A + B = 1
+- **F = 0**
+
+</details>
+
+**6.** Find F = (AB)′ + C when A = 0, B = 1, C = 1.
+
+<details><summary>Show the working</summary>
+
+- AB = 0
+- (AB)′ = 1
+- **F = 1**
+
+</details>
+
+**7.** Find F = A ⊕ B when A = 0, B = 0.
+
+<details><summary>Show the working</summary>
+
+- **F = 0**
+
+</details>
+
+**8.** Find F = (A ⊕ B)C when A = 1, B = 0, C = 0.
+
+<details><summary>Show the working</summary>
+
+- A ⊕ B = 1
+- **F = 0**
+
+</details>
+
+**9.** Find F = AB′ + A′B when A = 0, B = 0.
+
+<details><summary>Show the working</summary>
+
+- B′ = 1
+- AB′ = 0
+- A′ = 1
+- A′B = 0
+- **F = 0**
+
+</details>
+
+**10.** Find F = (A + B)(B + C) when A = 1, B = 0, C = 1.
+
+<details><summary>Show the working</summary>
+
+- A + B = 1
+- B + C = 1
+- **F = 1**
+
+</details>
+
+**11.** Find F = A′B′C when A = 0, B = 0, C = 1.
+
+<details><summary>Show the working</summary>
+
+- A′ = 1
+- B′ = 1
+- **F = 1**
+
+</details>
+
+**12.** Find F = A + B′C when A = 1, B = 0, C = 1.
+
+<details><summary>Show the working</summary>
+
+- B′ = 1
+- B′C = 1
+- **F = 1**
+
+</details>
+
+**13.** Find F = (A + B′)(A′ + C) when A = 0, B = 0, C = 1.
+
+<details><summary>Show the working</summary>
+
+- B′ = 1
+- A + B′ = 1
+- A′ = 1
+- A′ + C = 1
+- **F = 1**
+
+</details>
+
+**14.** Find F = ((A + B)C)′ when A = 1, B = 0, C = 1.
+
+<details><summary>Show the working</summary>
+
+- A + B = 1
+- (A + B)C = 1
+- **F = 0**
+
+</details>
+
+**15.** Find F = AB + BC + CA when A = 0, B = 0, C = 1.
+
+<details><summary>Show the working</summary>
+
+- AB = 0
+- BC = 0
+- CA = 0
+- **F = 0**
+
+</details>
+
+**16.** Find F = (A′ + B)C′ when A = 0, B = 1, C = 1.
+
+<details><summary>Show the working</summary>
+
+- A′ = 1
+- A′ + B = 1
+- C′ = 0
+- **F = 0**
+
+</details>
+
+**17.** Find F = A(B + C)′ when A = 0, B = 1, C = 1.
+
+<details><summary>Show the working</summary>
+
+- B + C = 1
+- (B + C)′ = 0
+- **F = 0**
+
+</details>
+
+**18.** Find F = (AB + C′)′ when A = 1, B = 1, C = 0.
+
+<details><summary>Show the working</summary>
+
+- AB = 1
+- C′ = 1
+- AB + C′ = 1
+- **F = 0**
+
+</details>
+
+**19.** Find F = A ⊕ B ⊕ C when A = 1, B = 0, C = 1.
+
+<details><summary>Show the working</summary>
+
+- **F = 0**
+
+</details>
+
+**20.** Find F = (A + B + C)′ + AB when A = 1, B = 0, C = 1.
+
+<details><summary>Show the working</summary>
+
+- A + B + C = 1
+- (A + B + C)′ = 0
+- AB = 0
+- **F = 0**
+
+</details>
+
+### 20 examples: Name the law
+
+Look at what changed from the left side to the right side.
+
+**1.** Which law is this: A + 0 = A?
+
+<details><summary>Show the working</summary>
+
+- OR with 0 changes nothing.
+- **Identity law**
+
+</details>
+
+**2.** Which law is this: A · 1 = A?
+
+<details><summary>Show the working</summary>
+
+- AND with 1 changes nothing.
+- **Identity law**
+
+</details>
+
+**3.** Which law is this: A + 1 = 1?
+
+<details><summary>Show the working</summary>
+
+- OR with 1 is always 1.
+- **Domination (null) law**
+
+</details>
+
+**4.** Which law is this: A · 0 = 0?
+
+<details><summary>Show the working</summary>
+
+- AND with 0 is always 0.
+- **Domination (null) law**
+
+</details>
+
+**5.** Which law is this: B + B = B?
+
+<details><summary>Show the working</summary>
+
+- The same input twice adds nothing new.
+- **Idempotent law**
+
+</details>
+
+**6.** Which law is this: BB = B?
+
+<details><summary>Show the working</summary>
+
+- The same input twice adds nothing new.
+- **Idempotent law**
+
+</details>
+
+**7.** Which law is this: C + C′ = 1?
+
+<details><summary>Show the working</summary>
+
+- One of the two is always 1.
+- **Complement law**
+
+</details>
+
+**8.** Which law is this: CC′ = 0?
+
+<details><summary>Show the working</summary>
+
+- One of the two is always 0.
+- **Complement law**
+
+</details>
+
+**9.** Which law is this: (A′)′ = A?
+
+<details><summary>Show the working</summary>
+
+- Two NOTs cancel.
+- **Double complement (involution) law**
+
+</details>
+
+**10.** Which law is this: A + B = B + A?
+
+<details><summary>Show the working</summary>
+
+- Only the order changed.
+- **Commutative law**
+
+</details>
+
+**11.** Which law is this: (AB)C = A(BC)?
+
+<details><summary>Show the working</summary>
+
+- Only the brackets moved.
+- **Associative law**
+
+</details>
+
+**12.** Which law is this: A(B + C) = AB + AC?
+
+<details><summary>Show the working</summary>
+
+- A is shared out over the sum.
+- **Distributive law**
+
+</details>
+
+**13.** Which law is this: A + BC = (A + B)(A + C)?
+
+<details><summary>Show the working</summary>
+
+- Ordinary algebra does not have this one.
+- **Distributive law of OR over AND**
+
+</details>
+
+**14.** Which law is this: A + AB = A?
+
+<details><summary>Show the working</summary>
+
+- If A is 1, AB does not matter. If A is 0, AB is 0.
+- **Absorption law**
+
+</details>
+
+**15.** Which law is this: A(A + B) = A?
+
+<details><summary>Show the working</summary>
+
+- The dual of A + AB = A.
+- **Absorption law**
+
+</details>
+
+**16.** Which law is this: (A + B)′ = A′B′?
+
+<details><summary>Show the working</summary>
+
+- Break the bar, change + to ·.
+- **De Morgan's first theorem**
+
+</details>
+
+**17.** Which law is this: (AB)′ = A′ + B′?
+
+<details><summary>Show the working</summary>
+
+- Break the bar, change · to +.
+- **De Morgan's second theorem**
+
+</details>
+
+**18.** Which law is this: A + A′B = A + B?
+
+<details><summary>Show the working</summary>
+
+- When A is 0, A′ is 1, so A′B is just B.
+- **Redundant literal rule**
+
+</details>
+
+**19.** Which law is this: AB + AB′ = A?
+
+<details><summary>Show the working</summary>
+
+- A(B + B′) = A·1. This is what a K-map pair does.
+- **Combining (adjacency) law**
+
+</details>
+
+**20.** Which law is this: AB + A′C + BC = AB + A′C?
+
+<details><summary>Show the working</summary>
+
+- BC is already covered, because A is either 1 or 0.
+- **Consensus theorem**
+
+</details>
+
+### 20 examples: Simplifying step by step
+
+Take one step at a time and name the law. Every step here was checked with a truth table.
+
+**1.** Simplify F = AB + AB′.
+
+<details><summary>Show the working</summary>
+
+- = A(B + B′) (take A out)
+- = A(1) (complement)
+- **= A** (identity)
+
+</details>
+
+**2.** Simplify F = A + AB.
+
+<details><summary>Show the working</summary>
+
+- = A(1 + B) (take A out)
+- = A(1) (domination)
+- **= A** (identity)
+
+</details>
+
+**3.** Simplify F = A + A′B.
+
+<details><summary>Show the working</summary>
+
+- = (A + A′)(A + B) (distributive)
+- = 1(A + B) (complement)
+- **= A + B** (identity)
+
+</details>
+
+**4.** Simplify F = A(A′ + B).
+
+<details><summary>Show the working</summary>
+
+- = AA′ + AB (distributive)
+- = 0 + AB (complement)
+- **= AB** (identity)
+
+</details>
+
+**5.** Simplify F = (A + B)(A + B′).
+
+<details><summary>Show the working</summary>
+
+- = A + BB′ (distributive)
+- = A + 0 (complement)
+- **= A** (identity)
+
+</details>
+
+**6.** Simplify F = ABC + ABC′ + AB′.
+
+<details><summary>Show the working</summary>
+
+- = AB(C + C′) + AB′ (take AB out)
+- = AB + AB′ (complement)
+- = A(B + B′) (take A out)
+- **= A** (complement)
+
+</details>
+
+**7.** Simplify F = A′B + AB + AB′.
+
+<details><summary>Show the working</summary>
+
+- = B(A′ + A) + AB′ (take B out)
+- = B + AB′ (complement)
+- **= B + A** (redundant literal)
+
+</details>
+
+**8.** Simplify F = A′B′ + A′B + AB.
+
+<details><summary>Show the working</summary>
+
+- = A′(B′ + B) + AB (take A′ out)
+- = A′ + AB (complement)
+- **= A′ + B** (redundant literal)
+
+</details>
+
+**9.** Simplify F = AB + A′C + BC.
+
+<details><summary>Show the working</summary>
+
+- = AB + A′C + BC(A + A′) BC·1 ()
+- = AB + A′C + ABC + A′BC (distributive)
+- = AB(1 + C) + A′C(1 + B) (take out AB and A′C)
+- **= AB + A′C** (domination)
+
+</details>
+
+**10.** Simplify F = (A + B)(A + C).
+
+<details><summary>Show the working</summary>
+
+- = AA + AC + AB + BC (distributive)
+- = A + AC + AB + BC (idempotent)
+- = A(1 + C + B) + BC (take A out)
+- **= A + BC** (domination)
+
+</details>
+
+**11.** Simplify F = (AB)′ + A.
+
+<details><summary>Show the working</summary>
+
+- = A′ + B′ + A (De Morgan)
+- = 1 + B′ (complement)
+- **= 1** (domination)
+
+</details>
+
+**12.** Simplify F = (A + B)′ + B.
+
+<details><summary>Show the working</summary>
+
+- = A′B′ + B (De Morgan)
+- **= A′ + B** (redundant literal)
+
+</details>
+
+**13.** Simplify F = (A + B)′(A + B).
+
+<details><summary>Show the working</summary>
+
+- **= 0** (complement, because X′X = 0)
+
+</details>
+
+**14.** Simplify F = (A′ + B)′ + A′.
+
+<details><summary>Show the working</summary>
+
+- = AB′ + A′ (De Morgan)
+- **= B′ + A′** (redundant literal)
+
+</details>
+
+**15.** Simplify F = A′BC + AB′C + ABC′ + ABC.
+
+<details><summary>Show the working</summary>
+
+- = BC(A′ + A) + AC(B′ + B) + AB(C′ + C) (use ABC three times)
+- **= BC + AC + AB** (complement)
+
+</details>
+
+**16.** Simplify F = A(B + C) + A′B + BC.
+
+<details><summary>Show the working</summary>
+
+- = AB + AC + A′B + BC (distributive)
+- = B(A + A′) + AC + BC (take B out)
+- = B + AC + BC (complement)
+- **= B + AC** (absorption)
+
+</details>
+
+**17.** Simplify F = (AB′ + C)′.
+
+<details><summary>Show the working</summary>
+
+- = (AB′)′C′ (De Morgan)
+- = (A′ + B)C′ (De Morgan again)
+- **= A′C′ + BC′** (distributive)
+
+</details>
+
+**18.** Simplify F = AB + (A′ + B′).
+
+<details><summary>Show the working</summary>
+
+- = AB + (AB)′ (De Morgan backwards)
+- **= 1** (complement)
+
+</details>
+
+**19.** Simplify F = A′B′C + A′BC + AB′.
+
+<details><summary>Show the working</summary>
+
+- = A′C(B′ + B) + AB′ (take A′C out)
+- **= A′C + AB′** (complement)
+
+</details>
+
+**20.** Simplify F = (A + B′ + C)(A + B′ + C′).
+
+<details><summary>Show the working</summary>
+
+- = (A + B′) + CC′ (distributive)
+- = (A + B′) + 0 (complement)
+- **= A + B′** (identity)
+
+</details>
+
+### 20 examples: De Morgan: finding the complement
+
+Break the bar, change the sign (+ becomes ·, · becomes +), and complement each part. Keep brackets round sums.
+
+**1.** Find the complement of A + B.
+
+<details><summary>Show the working</summary>
+
+- It is a sum, so its parts are joined by · after the bar is broken.
+- (A + B)′ = A′ · B′
+- **Answer: A′B′**
+
+</details>
+
+**2.** Find the complement of AB.
+
+<details><summary>Show the working</summary>
+
+- It is a product, so its parts are joined by + after the bar is broken.
+- (AB)′ = A′ + B′
+- **Answer: A′ + B′**
+
+</details>
+
+**3.** Find the complement of A′ + B.
+
+<details><summary>Show the working</summary>
+
+- It is a sum, so its parts are joined by · after the bar is broken.
+- (A′ + B)′ = (A′)′ · B′
+- **= AB′**
+
+</details>
+
+**4.** Find the complement of A′B′.
+
+<details><summary>Show the working</summary>
+
+- It is a product, so its parts are joined by + after the bar is broken.
+- (A′B′)′ = (A′)′ + (B′)′
+- **= A + B**
+
+</details>
+
+**5.** Find the complement of AB + C.
+
+<details><summary>Show the working</summary>
+
+- It is a sum, so its parts are joined by · after the bar is broken.
+- (AB + C)′ = (AB)′ · C′
+- **= (A′ + B′)C′**
+
+</details>
+
+**6.** Find the complement of (A + B)C.
+
+<details><summary>Show the working</summary>
+
+- It is a product, so its parts are joined by + after the bar is broken.
+- ((A + B)C)′ = (A + B)′ + C′
+- **= A′B′ + C′**
+
+</details>
+
+**7.** Find the complement of A′B + C.
+
+<details><summary>Show the working</summary>
+
+- It is a sum, so its parts are joined by · after the bar is broken.
+- (A′B + C)′ = (A′B)′ · C′
+- **= (A + B′)C′**
+
+</details>
+
+**8.** Find the complement of AB′ + A′B.
+
+<details><summary>Show the working</summary>
+
+- It is a sum, so its parts are joined by · after the bar is broken.
+- (AB′ + A′B)′ = (AB′)′ · (A′B)′
+- **= (A′ + B)(A + B′)**
+
+</details>
+
+**9.** Find the complement of A + BC′.
+
+<details><summary>Show the working</summary>
+
+- It is a sum, so its parts are joined by · after the bar is broken.
+- (A + BC′)′ = A′ · (BC′)′
+- **= A′(B′ + C)**
+
+</details>
+
+**10.** Find the complement of (A + B′)(A′ + C).
+
+<details><summary>Show the working</summary>
+
+- It is a product, so its parts are joined by + after the bar is broken.
+- ((A + B′)(A′ + C))′ = (A + B′)′ + (A′ + C)′
+- **= A′B + AC′**
+
+</details>
+
+**11.** Find the complement of ABC.
+
+<details><summary>Show the working</summary>
+
+- It is a product, so its parts are joined by + after the bar is broken.
+- (ABC)′ = A′ + B′ + C′
+- **Answer: A′ + B′ + C′**
+
+</details>
+
+**12.** Find the complement of A′ + B′ + C.
+
+<details><summary>Show the working</summary>
+
+- It is a sum, so its parts are joined by · after the bar is broken.
+- (A′ + B′ + C)′ = (A′)′ · (B′)′ · C′
+- **= ABC′**
+
+</details>
+
+**13.** Find the complement of AB + CD.
+
+<details><summary>Show the working</summary>
+
+- It is a sum, so its parts are joined by · after the bar is broken.
+- (AB + CD)′ = (AB)′ · (CD)′
+- **= (A′ + B′)(C′ + D′)**
+
+</details>
+
+**14.** Find the complement of (A + B)(C + D).
+
+<details><summary>Show the working</summary>
+
+- It is a product, so its parts are joined by + after the bar is broken.
+- ((A + B)(C + D))′ = (A + B)′ + (C + D)′
+- **= A′B′ + C′D′**
+
+</details>
+
+**15.** Find the complement of A(B + C′).
+
+<details><summary>Show the working</summary>
+
+- It is a product, so its parts are joined by + after the bar is broken.
+- (A(B + C′))′ = A′ + (B + C′)′
+- **= A′ + B′C**
+
+</details>
+
+**16.** Find the complement of A + B(C + D).
+
+<details><summary>Show the working</summary>
+
+- It is a sum, so its parts are joined by · after the bar is broken.
+- (A + B(C + D))′ = A′ · (B(C + D))′
+- **= A′(B′ + C′D′)**
+
+</details>
+
+**17.** Find the complement of A′BC + D.
+
+<details><summary>Show the working</summary>
+
+- It is a sum, so its parts are joined by · after the bar is broken.
+- (A′BC + D)′ = (A′BC)′ · D′
+- **= (A + B′ + C′)D′**
+
+</details>
+
+**18.** Find the complement of (A + B′)C + D′.
+
+<details><summary>Show the working</summary>
+
+- It is a sum, so its parts are joined by · after the bar is broken.
+- ((A + B′)C + D′)′ = ((A + B′)C)′ · (D′)′
+- **= (A′B + C′)D**
+
+</details>
+
+**19.** Find the complement of AB′C + A′C′.
+
+<details><summary>Show the working</summary>
+
+- It is a sum, so its parts are joined by · after the bar is broken.
+- (AB′C + A′C′)′ = (AB′C)′ · (A′C′)′
+- **= (A′ + B + C′)(A + C)**
+
+</details>
+
+**20.** Find the complement of (AB + C)D′.
+
+<details><summary>Show the working</summary>
+
+- It is a product, so its parts are joined by + after the bar is broken.
+- ((AB + C)D′)′ = (AB + C)′ + (D′)′
+- **= (A′ + B′)C′ + D**
+
+</details>
+
+### 20 examples: Writing the dual
+
+The dual changes only the signs and the constants. The complement also changes the letters.
+
+**1.** Write the dual of A + 0.
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **A1**
+- This is the same function as the one we started with, so it is **self-dual**.
+
+</details>
+
+**2.** Write the dual of A · 1.
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **A + 0**
+- This is the same function as the one we started with, so it is **self-dual**.
+
+</details>
+
+**3.** Write the dual of A + A′.
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **AA′**
+
+</details>
+
+**4.** Write the dual of A(B + C).
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **A + BC**
+
+</details>
+
+**5.** Write the dual of A + BC.
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **A(B + C)**
+
+</details>
+
+**6.** Write the dual of AB + A′C.
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **(A + B)(A′ + C)**
+
+</details>
+
+**7.** Write the dual of (A + B)(A′ + C).
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **AB + A′C**
+
+</details>
+
+**8.** Write the dual of A + AB.
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **A(A + B)**
+- This is the same function as the one we started with, so it is **self-dual**.
+
+</details>
+
+**9.** Write the dual of A′B′ + 1.
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **(A′ + B′)0**
+
+</details>
+
+**10.** Write the dual of (A + B + C)′.
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **(ABC)′**
+
+</details>
+
+**11.** Write the dual of AB + BC + CA.
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **(A + B)(B + C)(C + A)**
+- This is the same function as the one we started with, so it is **self-dual**.
+
+</details>
+
+**12.** Write the dual of A(B + 0).
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **A + B1**
+
+</details>
+
+**13.** Write the dual of (A + 1)B.
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **A0 + B**
+- This is the same function as the one we started with, so it is **self-dual**.
+
+</details>
+
+**14.** Write the dual of ABC + D.
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **(A + B + C)D**
+
+</details>
+
+**15.** Write the dual of (A + B)(C + D).
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **AB + CD**
+
+</details>
+
+**16.** Write the dual of A′ + B′C.
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **A′(B′ + C)**
+
+</details>
+
+**17.** Write the dual of (AB)′.
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **(A + B)′**
+
+</details>
+
+**18.** Write the dual of A + B + C′.
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **ABC′**
+
+</details>
+
+**19.** Write the dual of (A + B′)C + A′B.
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **(AB′ + C)(A′ + B)**
+
+</details>
+
+**20.** Write the dual of AB′ + CD′.
+
+<details><summary>Show the working</summary>
+
+- Swap + with · and 0 with 1. Do not touch the letters or their bars.
+- **(A + B′)(C + D′)**
+
+</details>
+
+### 20 examples: From a truth table to SOP and POS
+
+SOP uses the rows where F is 1. POS uses the rows where F is 0. Row 5 of a three-letter table means A = 1, B = 0, C = 1.
+
+**1.** F(A, B, C) is 1 in rows 3, 4, 5 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(3, 4, 5). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′BC + AB′C′ + AB′C**
+- Rows with 0: ΠM(0, 1, 2, 6, 7). In a maxterm it is the other way round.
+- **POS = (A + B + C)(A + B + C′)(A + B′ + C)(A′ + B′ + C)(A′ + B′ + C′)**
+
+</details>
+
+**2.** F(A, B) is 1 in rows 1, 3 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(1, 3). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′B + AB**
+- Rows with 0: ΠM(0, 2). In a maxterm it is the other way round.
+- **POS = (A + B)(A′ + B)**
+
+</details>
+
+**3.** F(A, B, C) is 1 in rows 4, 6, 7 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(4, 6, 7). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = AB′C′ + ABC′ + ABC**
+- Rows with 0: ΠM(0, 1, 2, 3, 5). In a maxterm it is the other way round.
+- **POS = (A + B + C)(A + B + C′)(A + B′ + C)(A + B′ + C′)(A′ + B + C′)**
+
+</details>
+
+**4.** F(A, B, C) is 1 in rows 1, 2, 3, 5, 6 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(1, 2, 3, 5, 6). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′B′C + A′BC′ + A′BC + AB′C + ABC′**
+- Rows with 0: ΠM(0, 4, 7). In a maxterm it is the other way round.
+- **POS = (A + B + C)(A′ + B + C)(A′ + B′ + C′)**
+
+</details>
+
+**5.** F(A, B) is 1 in rows 1, 2 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(1, 2). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′B + AB′**
+- Rows with 0: ΠM(0, 3). In a maxterm it is the other way round.
+- **POS = (A + B)(A′ + B′)**
+
+</details>
+
+**6.** F(A, B) is 1 in rows 0, 1, 2 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(0, 1, 2). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′B′ + A′B + AB′**
+- Rows with 0: ΠM(3). In a maxterm it is the other way round.
+- **POS = (A′ + B′)**
+
+</details>
+
+**7.** F(A, B, C) is 1 in rows 1, 3, 4, 5, 6 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(1, 3, 4, 5, 6). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′B′C + A′BC + AB′C′ + AB′C + ABC′**
+- Rows with 0: ΠM(0, 2, 7). In a maxterm it is the other way round.
+- **POS = (A + B + C)(A + B′ + C)(A′ + B′ + C′)**
+
+</details>
+
+**8.** F(A, B, C) is 1 in rows 0, 1 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(0, 1). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′B′C′ + A′B′C**
+- Rows with 0: ΠM(2, 3, 4, 5, 6, 7). In a maxterm it is the other way round.
+- **POS = (A + B′ + C)(A + B′ + C′)(A′ + B + C)(A′ + B + C′)(A′ + B′ + C)(A′ + B′ + C′)**
+
+</details>
+
+**9.** F(A, B, C) is 1 in rows 2, 3, 4, 6, 7 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(2, 3, 4, 6, 7). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′BC′ + A′BC + AB′C′ + ABC′ + ABC**
+- Rows with 0: ΠM(0, 1, 5). In a maxterm it is the other way round.
+- **POS = (A + B + C)(A + B + C′)(A′ + B + C′)**
+
+</details>
+
+**10.** F(A, B, C) is 1 in rows 0, 2, 4, 6 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(0, 2, 4, 6). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′B′C′ + A′BC′ + AB′C′ + ABC′**
+- Rows with 0: ΠM(1, 3, 5, 7). In a maxterm it is the other way round.
+- **POS = (A + B + C′)(A + B′ + C′)(A′ + B + C′)(A′ + B′ + C′)**
+
+</details>
+
+**11.** F(A, B, C) is 1 in rows 1, 5, 6, 7 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(1, 5, 6, 7). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′B′C + AB′C + ABC′ + ABC**
+- Rows with 0: ΠM(0, 2, 3, 4). In a maxterm it is the other way round.
+- **POS = (A + B + C)(A + B′ + C)(A + B′ + C′)(A′ + B + C)**
+
+</details>
+
+**12.** F(A, B, C) is 1 in rows 0, 1, 3, 5 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(0, 1, 3, 5). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′B′C′ + A′B′C + A′BC + AB′C**
+- Rows with 0: ΠM(2, 4, 6, 7). In a maxterm it is the other way round.
+- **POS = (A + B′ + C)(A′ + B + C)(A′ + B′ + C)(A′ + B′ + C′)**
+
+</details>
+
+**13.** F(A, B) is 1 in rows 0, 1, 3 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(0, 1, 3). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′B′ + A′B + AB**
+- Rows with 0: ΠM(2). In a maxterm it is the other way round.
+- **POS = (A′ + B)**
+
+</details>
+
+**14.** F(A, B) is 1 in rows 2, 3 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(2, 3). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = AB′ + AB**
+- Rows with 0: ΠM(0, 1). In a maxterm it is the other way round.
+- **POS = (A + B)(A + B′)**
+
+</details>
+
+**15.** F(A, B, C) is 1 in rows 0, 2, 3, 6 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(0, 2, 3, 6). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′B′C′ + A′BC′ + A′BC + ABC′**
+- Rows with 0: ΠM(1, 4, 5, 7). In a maxterm it is the other way round.
+- **POS = (A + B + C′)(A′ + B + C)(A′ + B + C′)(A′ + B′ + C′)**
+
+</details>
+
+**16.** F(A, B) is 1 in rows 0, 3 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(0, 3). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′B′ + AB**
+- Rows with 0: ΠM(1, 2). In a maxterm it is the other way round.
+- **POS = (A + B′)(A′ + B)**
+
+</details>
+
+**17.** F(A, B, C) is 1 in rows 0, 1, 4, 5 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(0, 1, 4, 5). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′B′C′ + A′B′C + AB′C′ + AB′C**
+- Rows with 0: ΠM(2, 3, 6, 7). In a maxterm it is the other way round.
+- **POS = (A + B′ + C)(A + B′ + C′)(A′ + B′ + C)(A′ + B′ + C′)**
+
+</details>
+
+**18.** F(A, B, C) is 1 in rows 1, 3, 5, 7 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(1, 3, 5, 7). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′B′C + A′BC + AB′C + ABC**
+- Rows with 0: ΠM(0, 2, 4, 6). In a maxterm it is the other way round.
+- **POS = (A + B + C)(A + B′ + C)(A′ + B + C)(A′ + B′ + C)**
+
+</details>
+
+**19.** F(A, B, C) is 1 in rows 1, 2, 3, 4, 6 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(1, 2, 3, 4, 6). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′B′C + A′BC′ + A′BC + AB′C′ + ABC′**
+- Rows with 0: ΠM(0, 5, 7). In a maxterm it is the other way round.
+- **POS = (A + B + C)(A′ + B + C′)(A′ + B′ + C′)**
+
+</details>
+
+**20.** F(A, B, C) is 1 in rows 2, 4, 6, 7 of its truth table. Write the sum of products and the product of sums.
+
+<details><summary>Show the working</summary>
+
+- Rows with 1: Σm(2, 4, 6, 7). In a minterm, 1 gives the letter and 0 gives the letter with a bar.
+- **SOP = A′BC′ + AB′C′ + ABC′ + ABC**
+- Rows with 0: ΠM(0, 1, 3, 5). In a maxterm it is the other way round.
+- **POS = (A + B + C)(A + B + C′)(A + B′ + C′)(A′ + B + C′)**
+
+</details>
+
+### 20 examples: Writing an expression as minterms
+
+Find every row where the expression is 1. A missing letter can be 0 or 1, so it gives both rows.
+
+**1.** Write F(A, B, C) = A as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 100, 101, 110, 111.
+- Read these as decimal numbers: 4, 5, 6, 7.
+- **F = Σm(4, 5, 6, 7)**, so F = ΠM(0, 1, 2, 3)
+
+</details>
+
+**2.** Write F(A, B, C) = B′ as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 000, 001, 100, 101.
+- Read these as decimal numbers: 0, 1, 4, 5.
+- **F = Σm(0, 1, 4, 5)**, so F = ΠM(2, 3, 6, 7)
+
+</details>
+
+**3.** Write F(A, B, C) = C as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 001, 011, 101, 111.
+- Read these as decimal numbers: 1, 3, 5, 7.
+- **F = Σm(1, 3, 5, 7)**, so F = ΠM(0, 2, 4, 6)
+
+</details>
+
+**4.** Write F(A, B, C) = AB as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 110, 111.
+- Read these as decimal numbers: 6, 7.
+- **F = Σm(6, 7)**, so F = ΠM(0, 1, 2, 3, 4, 5)
+
+</details>
+
+**5.** Write F(A, B, C) = A′C as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 001, 011.
+- Read these as decimal numbers: 1, 3.
+- **F = Σm(1, 3)**, so F = ΠM(0, 2, 4, 5, 6, 7)
+
+</details>
+
+**6.** Write F(A, B, C) = BC′ as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 010, 110.
+- Read these as decimal numbers: 2, 6.
+- **F = Σm(2, 6)**, so F = ΠM(0, 1, 3, 4, 5, 7)
+
+</details>
+
+**7.** Write F(A, B, C) = A + B as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 010, 011, 100, 101, 110, 111.
+- Read these as decimal numbers: 2, 3, 4, 5, 6, 7.
+- **F = Σm(2, 3, 4, 5, 6, 7)**, so F = ΠM(0, 1)
+
+</details>
+
+**8.** Write F(A, B, C) = A′ + C as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 000, 001, 010, 011, 101, 111.
+- Read these as decimal numbers: 0, 1, 2, 3, 5, 7.
+- **F = Σm(0, 1, 2, 3, 5, 7)**, so F = ΠM(4, 6)
+
+</details>
+
+**9.** Write F(A, B, C) = AB + C as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 001, 011, 101, 110, 111.
+- Read these as decimal numbers: 1, 3, 5, 6, 7.
+- **F = Σm(1, 3, 5, 6, 7)**, so F = ΠM(0, 2, 4)
+
+</details>
+
+**10.** Write F(A, B, C) = A + BC as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 011, 100, 101, 110, 111.
+- Read these as decimal numbers: 3, 4, 5, 6, 7.
+- **F = Σm(3, 4, 5, 6, 7)**, so F = ΠM(0, 1, 2)
+
+</details>
+
+**11.** Write F(A, B, C) = A′B + C as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 001, 010, 011, 101, 111.
+- Read these as decimal numbers: 1, 2, 3, 5, 7.
+- **F = Σm(1, 2, 3, 5, 7)**, so F = ΠM(0, 4, 6)
+
+</details>
+
+**12.** Write F(A, B, C) = AB′ + BC as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 011, 100, 101, 111.
+- Read these as decimal numbers: 3, 4, 5, 7.
+- **F = Σm(3, 4, 5, 7)**, so F = ΠM(0, 1, 2, 6)
+
+</details>
+
+**13.** Write F(A, B, C) = A ⊕ B as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 010, 011, 100, 101.
+- Read these as decimal numbers: 2, 3, 4, 5.
+- **F = Σm(2, 3, 4, 5)**, so F = ΠM(0, 1, 6, 7)
+
+</details>
+
+**14.** Write F(A, B, C) = (A + B)C as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 011, 101, 111.
+- Read these as decimal numbers: 3, 5, 7.
+- **F = Σm(3, 5, 7)**, so F = ΠM(0, 1, 2, 4, 6)
+
+</details>
+
+**15.** Write F(A, B, C) = A′B′ + C′ as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 000, 001, 010, 100, 110.
+- Read these as decimal numbers: 0, 1, 2, 4, 6.
+- **F = Σm(0, 1, 2, 4, 6)**, so F = ΠM(3, 5, 7)
+
+</details>
+
+**16.** Write F(A, B, C) = B + AC as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 010, 011, 101, 110, 111.
+- Read these as decimal numbers: 2, 3, 5, 6, 7.
+- **F = Σm(2, 3, 5, 6, 7)**, so F = ΠM(0, 1, 4)
+
+</details>
+
+**17.** Write F(A, B, C) = (A + B)(B + C) as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 010, 011, 101, 110, 111.
+- Read these as decimal numbers: 2, 3, 5, 6, 7.
+- **F = Σm(2, 3, 5, 6, 7)**, so F = ΠM(0, 1, 4)
+
+</details>
+
+**18.** Write F(A, B, C) = A′C + AB as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 001, 011, 110, 111.
+- Read these as decimal numbers: 1, 3, 6, 7.
+- **F = Σm(1, 3, 6, 7)**, so F = ΠM(0, 2, 4, 5)
+
+</details>
+
+**19.** Write F(A, B, C) = A ⊕ B ⊕ C as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 001, 010, 100, 111.
+- Read these as decimal numbers: 1, 2, 4, 7.
+- **F = Σm(1, 2, 4, 7)**, so F = ΠM(0, 3, 5, 6)
+
+</details>
+
+**20.** Write F(A, B, C) = AB + BC + CA as a sum of minterms.
+
+<details><summary>Show the working</summary>
+
+- F is 1 for ABC = 011, 101, 110, 111.
+- Read these as decimal numbers: 3, 5, 6, 7.
+- **F = Σm(3, 5, 6, 7)**, so F = ΠM(0, 1, 2, 4)
+
+</details>
+
+### 20 examples: Are the two expressions equal?
+
+Compare all rows. To prove "not equal", one row is enough.
+
+**1.** Is A + AB equal to A?
+
+<details><summary>Show the working</summary>
+
+- Left side for rows 0 to 3: 0 0 1 1
+- Right side: 0 0 1 1
+- **Equal**, because every row matches
+
+</details>
+
+**2.** Is A + B equal to AB?
+
+<details><summary>Show the working</summary>
+
+- Try A = 0, B = 1.
+- Left side = 1, right side = 0. One difference is enough.
+- **Not equal**
+
+</details>
+
+**3.** Is A + A′B equal to A + B?
+
+<details><summary>Show the working</summary>
+
+- Left side for rows 0 to 3: 0 1 1 1
+- Right side: 0 1 1 1
+- **Equal**, because every row matches
+
+</details>
+
+**4.** Is (A + B)′ equal to A′ + B′?
+
+<details><summary>Show the working</summary>
+
+- Try A = 0, B = 1.
+- Left side = 0, right side = 1. One difference is enough.
+- **Not equal**
+
+</details>
+
+**5.** Is (AB)′ equal to A′ + B′?
+
+<details><summary>Show the working</summary>
+
+- Left side for rows 0 to 3: 1 1 1 0
+- Right side: 1 1 1 0
+- **Equal**, because every row matches
+
+</details>
+
+**6.** Is A(B + C) equal to AB + C?
+
+<details><summary>Show the working</summary>
+
+- Try A = 0, B = 0, C = 1.
+- Left side = 0, right side = 1. One difference is enough.
+- **Not equal**
+
+</details>
+
+**7.** Is A + BC equal to (A + B)(A + C)?
+
+<details><summary>Show the working</summary>
+
+- Left side for rows 0 to 7: 0 0 0 1 1 1 1 1
+- Right side: 0 0 0 1 1 1 1 1
+- **Equal**, because every row matches
+
+</details>
+
+**8.** Is AB + A′C + BC equal to AB + A′C?
+
+<details><summary>Show the working</summary>
+
+- Left side for rows 0 to 7: 0 1 0 1 0 0 1 1
+- Right side: 0 1 0 1 0 0 1 1
+- **Equal**, because every row matches
+
+</details>
+
+**9.** Is A ⊕ B equal to AB′ + A′B?
+
+<details><summary>Show the working</summary>
+
+- Left side for rows 0 to 3: 0 1 1 0
+- Right side: 0 1 1 0
+- **Equal**, because every row matches
+
+</details>
+
+**10.** Is (A ⊕ B)′ equal to AB + A′B′?
+
+<details><summary>Show the working</summary>
+
+- Left side for rows 0 to 3: 1 0 0 1
+- Right side: 1 0 0 1
+- **Equal**, because every row matches
+
+</details>
+
+**11.** Is A′B′ equal to (AB)′?
+
+<details><summary>Show the working</summary>
+
+- Try A = 0, B = 1.
+- Left side = 0, right side = 1. One difference is enough.
+- **Not equal**
+
+</details>
+
+**12.** Is A + B + C equal to A + (B + C)?
+
+<details><summary>Show the working</summary>
+
+- Left side for rows 0 to 7: 0 1 1 1 1 1 1 1
+- Right side: 0 1 1 1 1 1 1 1
+- **Equal**, because every row matches
+
+</details>
+
+**13.** Is A ⊕ B ⊕ C equal to A + B + C?
+
+<details><summary>Show the working</summary>
+
+- Try A = 0, B = 1, C = 1.
+- Left side = 0, right side = 1. One difference is enough.
+- **Not equal**
+
+</details>
+
+**14.** Is A(A + B) equal to A?
+
+<details><summary>Show the working</summary>
+
+- Left side for rows 0 to 3: 0 0 1 1
+- Right side: 0 0 1 1
+- **Equal**, because every row matches
+
+</details>
+
+**15.** Is (A + B)(A′ + C) equal to AC + A′B?
+
+<details><summary>Show the working</summary>
+
+- Left side for rows 0 to 7: 0 0 1 1 0 1 0 1
+- Right side: 0 0 1 1 0 1 0 1
+- **Equal**, because every row matches
+
+</details>
+
+**16.** Is AB + C equal to (A + C)(B + C)?
+
+<details><summary>Show the working</summary>
+
+- Left side for rows 0 to 7: 0 1 0 1 0 1 1 1
+- Right side: 0 1 0 1 0 1 1 1
+- **Equal**, because every row matches
+
+</details>
+
+**17.** Is A′ + AB equal to A′ + B?
+
+<details><summary>Show the working</summary>
+
+- Left side for rows 0 to 3: 1 1 0 1
+- Right side: 1 1 0 1
+- **Equal**, because every row matches
+
+</details>
+
+**18.** Is A ⊕ 1 equal to A′?
+
+<details><summary>Show the working</summary>
+
+- Left side for rows 0 to 1: 1 0
+- Right side: 1 0
+- **Equal**, because every row matches
+
+</details>
+
+**19.** Is AB′ + B equal to A?
+
+<details><summary>Show the working</summary>
+
+- Try A = 0, B = 1.
+- Left side = 1, right side = 0. One difference is enough.
+- **Not equal**
+
+</details>
+
+**20.** Is (A′ + B′)′ equal to AB?
+
+<details><summary>Show the working</summary>
+
+- Left side for rows 0 to 3: 0 0 0 1
+- Right side: 0 0 0 1
+- **Equal**, because every row matches
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

@@ -221,6 +221,398 @@ w is the input and $ marks the end. The top of the stack is written on the right
 
 **After an error:** **panic mode** (skip to a safe symbol such as ;), **phrase level** (small repair), **error productions** (rules for common mistakes), **global correction** (fewest changes; mostly theory).
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 40 examples in 2 sets. They are original, not from past papers.
+
+### 20 examples: Counting tokens
+
+A token is one smallest unit: keyword, name, number, string, operator or punctuation mark. Spaces and comments are not tokens.
+
+**1.** How many tokens are there in `int x = 10;`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `int` `x` `=` `10` `;`
+- **5 tokens**
+
+</details>
+
+**2.** How many tokens are there in `a = b + c * d;`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `a` `=` `b` `+` `c` `*` `d` `;`
+- **8 tokens**
+
+</details>
+
+**3.** How many tokens are there in `if (x > 5) y = 0;`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `if` `(` `x` `>` `5` `)` `y` `=` `0` `;`
+- **10 tokens**
+
+</details>
+
+**4.** How many tokens are there in `printf("Hi %d", n);`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `printf` `(` `"Hi %d"` `,` `n` `)` `;`
+- **7 tokens**
+
+</details>
+
+**5.** How many tokens are there in `i++;`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `i` `++` `;`
+- **3 tokens**
+
+</details>
+
+**6.** How many tokens are there in `x += 2;`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `x` `+=` `2` `;`
+- **4 tokens**
+
+</details>
+
+**7.** How many tokens are there in `return a[i];`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `return` `a` `[` `i` `]` `;`
+- **6 tokens**
+
+</details>
+
+**8.** How many tokens are there in `for (i = 0; i < n; i++)`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `for` `(` `i` `=` `0` `;` `i` `<` `n` `;` `i` `++` `)`
+- **13 tokens**
+
+</details>
+
+**9.** How many tokens are there in `while (a != b)`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `while` `(` `a` `!=` `b` `)`
+- **6 tokens**
+
+</details>
+
+**10.** How many tokens are there in `float r = 3.14;`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `float` `r` `=` `3.14` `;`
+- **5 tokens**
+
+</details>
+
+**11.** How many tokens are there in `p->next = NULL;`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `p` `->` `next` `=` `NULL` `;`
+- **6 tokens**
+
+</details>
+
+**12.** How many tokens are there in `x = y == z;`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `x` `=` `y` `==` `z` `;`
+- **6 tokens**
+
+</details>
+
+**13.** How many tokens are there in `char c = 'a';`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `char` `c` `=` `'a'` `;`
+- **5 tokens**
+
+</details>
+
+**14.** How many tokens are there in `/* add */ s = a + b;`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `s` `=` `a` `+` `b` `;`
+- **6 tokens**
+
+</details>
+
+**15.** How many tokens are there in `z = f(a, b);`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `z` `=` `f` `(` `a` `,` `b` `)` `;`
+- **9 tokens**
+
+</details>
+
+**16.** How many tokens are there in `a[i] = a[i+1];`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `a` `[` `i` `]` `=` `a` `[` `i` `+` `1` `]` `;`
+- **12 tokens**
+
+</details>
+
+**17.** How many tokens are there in `x = -y;`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `x` `=` `-` `y` `;`
+- **5 tokens**
+
+</details>
+
+**18.** How many tokens are there in `if (a && b) c--;`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `if` `(` `a` `&&` `b` `)` `c` `--` `;`
+- **9 tokens**
+
+</details>
+
+**19.** How many tokens are there in `int a, b, c;`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `int` `a` `,` `b` `,` `c` `;`
+- **7 tokens**
+
+</details>
+
+**20.** How many tokens are there in `{ x = 1; }`?
+
+<details><summary>Show the working</summary>
+
+- Tokens: `{` `x` `=` `1` `;` `}`
+- **6 tokens**
+
+</details>
+
+### 20 examples: FIRST, FOLLOW and LL(1)
+
+FIRST: what can a part begin with? FOLLOW: what can come just after it? $ marks the end of the input.
+
+**1.** Find FIRST and FOLLOW: S → aB ∣ b; B → c ∣ ε
+
+<details><summary>Show the working</summary>
+
+- FIRST: S = {a, b}; B = {c, ε}
+- FOLLOW: S = {$}; B = {$}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**2.** Find FIRST and FOLLOW: S → AB; A → a ∣ ε; B → b
+
+<details><summary>Show the working</summary>
+
+- FIRST: S = {a, b}; A = {a, ε}; B = {b}
+- FOLLOW: S = {$}; A = {b}; B = {$}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**3.** Find FIRST and FOLLOW: S → AB; A → a ∣ ε; B → b ∣ ε
+
+<details><summary>Show the working</summary>
+
+- FIRST: S = {a, b, ε}; A = {a, ε}; B = {b, ε}
+- FOLLOW: S = {$}; A = {b, $}; B = {$}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**4.** Find FIRST and FOLLOW: S → aSb ∣ ε
+
+<details><summary>Show the working</summary>
+
+- FIRST: S = {a, ε}
+- FOLLOW: S = {b, $}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**5.** Find FIRST and FOLLOW: S → (S) ∣ a
+
+<details><summary>Show the working</summary>
+
+- FIRST: S = {(, a}
+- FOLLOW: S = {), $}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**6.** Find FIRST and FOLLOW: E → TX; X → +TX ∣ ε; T → i
+
+<details><summary>Show the working</summary>
+
+- FIRST: E = {i}; X = {+, ε}; T = {i}
+- FOLLOW: E = {$}; X = {$}; T = {+, $}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**7.** Find FIRST and FOLLOW: S → ABc; A → a ∣ ε; B → b ∣ ε
+
+<details><summary>Show the working</summary>
+
+- FIRST: S = {a, b, c}; A = {a, ε}; B = {b, ε}
+- FOLLOW: S = {$}; A = {b, c}; B = {c}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**8.** Find FIRST and FOLLOW: S → Aa; A → b ∣ ε
+
+<details><summary>Show the working</summary>
+
+- FIRST: S = {a, b}; A = {b, ε}
+- FOLLOW: S = {$}; A = {a}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**9.** Find FIRST and FOLLOW: S → aAb; A → cA ∣ ε
+
+<details><summary>Show the working</summary>
+
+- FIRST: S = {a}; A = {c, ε}
+- FOLLOW: S = {$}; A = {b}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**10.** Find FIRST and FOLLOW: S → AS ∣ b; A → a
+
+<details><summary>Show the working</summary>
+
+- FIRST: S = {a, b}; A = {a}
+- FOLLOW: S = {$}; A = {a, b}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**11.** Find FIRST and FOLLOW: S → Bd; B → bB ∣ c
+
+<details><summary>Show the working</summary>
+
+- FIRST: S = {b, c}; B = {b, c}
+- FOLLOW: S = {$}; B = {d}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**12.** Find FIRST and FOLLOW: S → iSX ∣ a; X → eS ∣ ε
+
+<details><summary>Show the working</summary>
+
+- FIRST: S = {a, i}; X = {e, ε}
+- FOLLOW: S = {e, $}; X = {e, $}
+- **The grammar is not LL(1)**: two choices clash.
+
+</details>
+
+**13.** Find FIRST and FOLLOW: L → aM; M → ,aM ∣ ε
+
+<details><summary>Show the working</summary>
+
+- FIRST: L = {a}; M = {,, ε}
+- FOLLOW: L = {$}; M = {$}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**14.** Find FIRST and FOLLOW: S → AaB; A → c ∣ ε; B → d ∣ ε
+
+<details><summary>Show the working</summary>
+
+- FIRST: S = {a, c}; A = {c, ε}; B = {d, ε}
+- FOLLOW: S = {$}; A = {a}; B = {$}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**15.** Find FIRST and FOLLOW: S → aAC; A → b ∣ ε; C → c
+
+<details><summary>Show the working</summary>
+
+- FIRST: S = {a}; A = {b, ε}; C = {c}
+- FOLLOW: S = {$}; A = {c}; C = {$}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**16.** Find FIRST and FOLLOW: S → XY; X → xX ∣ ε; Y → yY ∣ ε
+
+<details><summary>Show the working</summary>
+
+- FIRST: S = {x, y, ε}; X = {x, ε}; Y = {y, ε}
+- FOLLOW: S = {$}; X = {y, $}; Y = {$}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**17.** Find FIRST and FOLLOW: T → FY; Y → &#42;FY ∣ ε; F → i ∣ (T)
+
+<details><summary>Show the working</summary>
+
+- FIRST: T = {(, i}; Y = {&#42;, ε}; F = {(, i}
+- FOLLOW: T = {), $}; Y = {), $}; F = {), &#42;, $}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**18.** Find FIRST and FOLLOW: S → aSa ∣ b
+
+<details><summary>Show the working</summary>
+
+- FIRST: S = {a, b}
+- FOLLOW: S = {a, $}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**19.** Find FIRST and FOLLOW: S → A ∣ B; A → aA ∣ c; B → bB ∣ d
+
+<details><summary>Show the working</summary>
+
+- FIRST: S = {a, b, c, d}; A = {a, c}; B = {b, d}
+- FOLLOW: S = {$}; A = {$}; B = {$}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
+**20.** Find FIRST and FOLLOW: D → tL; L → iM; M → ,iM ∣ ε
+
+<details><summary>Show the working</summary>
+
+- FIRST: D = {t}; L = {i}; M = {,, ε}
+- FOLLOW: D = {$}; L = {$}; M = {$}
+- **The grammar is LL(1)**: no two choices start in the same way.
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

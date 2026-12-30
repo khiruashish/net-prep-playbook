@@ -176,6 +176,672 @@ A person has several hobbies and several languages, and they are not connected. 
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q34; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q35; [December 2024](../../previous-papers/2024.md?id=december-2024) Q34, Q78.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 60 examples in 3 sets. They are original, not from past papers.
+
+### 20 examples: Attribute closure
+
+Start with the given letters. Use any rule whose left side you already have. Stop when nothing new comes.
+
+**1.** R(A, B, C, D) has A → B, B → D, C → A. Find the closure of B.
+
+<details><summary>Show the working</summary>
+
+- Start with B.
+- B → D gives BD
+- **B⁺ = BD**
+- B is not a super key, because A, C are missing.
+
+</details>
+
+**2.** R(A, B, C, D, E) has AE → C, C → B, D → E. Find the closure of BD.
+
+<details><summary>Show the working</summary>
+
+- Start with BD.
+- D → E gives BDE
+- **BD⁺ = BDE**
+- BD is not a super key, because A, C are missing.
+
+</details>
+
+**3.** R(A, B, C, D, E) has B → A, DE → A, E → B. Find the closure of BD.
+
+<details><summary>Show the working</summary>
+
+- Start with BD.
+- B → A gives ABD
+- **BD⁺ = ABD**
+- BD is not a super key, because C, E are missing.
+
+</details>
+
+**4.** R(A, B, C, D) has A → B, B → D, D → B. Find the closure of B.
+
+<details><summary>Show the working</summary>
+
+- Start with B.
+- B → D gives BD
+- **B⁺ = BD**
+- B is not a super key, because A, C are missing.
+
+</details>
+
+**5.** R(A, B, C, D) has AD → B, B → C, BD → A. Find the closure of B.
+
+<details><summary>Show the working</summary>
+
+- Start with B.
+- B → C gives BC
+- **B⁺ = BC**
+- B is not a super key, because A, D are missing.
+
+</details>
+
+**6.** R(A, B, C, D, E) has A → B, AD → B, D → E. Find the closure of AC.
+
+<details><summary>Show the working</summary>
+
+- Start with AC.
+- A → B gives ABC
+- **AC⁺ = ABC**
+- AC is not a super key, because D, E are missing.
+
+</details>
+
+**7.** R(A, B, C, D) has A → B, BC → A, BD → C, D → C. Find the closure of AD.
+
+<details><summary>Show the working</summary>
+
+- Start with AD.
+- A → B gives ABD
+- BD → C gives ABCD
+- **AD⁺ = ABCD**
+- AD determines everything, so it is a super key.
+
+</details>
+
+**8.** R(A, B, C, D) has A → D, AD → B, BD → C. Find the closure of AD.
+
+<details><summary>Show the working</summary>
+
+- Start with AD.
+- AD → B gives ABD
+- BD → C gives ABCD
+- **AD⁺ = ABCD**
+- AD determines everything, so it is a super key.
+
+</details>
+
+**9.** R(A, B, C, D) has A → B, B → D, C → D. Find the closure of AD.
+
+<details><summary>Show the working</summary>
+
+- Start with AD.
+- A → B gives ABD
+- **AD⁺ = ABD**
+- AD is not a super key, because C is missing.
+
+</details>
+
+**10.** R(A, B, C, D, E) has B → A, CD → E, E → A. Find the closure of B.
+
+<details><summary>Show the working</summary>
+
+- Start with B.
+- B → A gives AB
+- **B⁺ = AB**
+- B is not a super key, because C, D, E are missing.
+
+</details>
+
+**11.** R(A, B, C, D) has B → D, BC → D, C → A. Find the closure of CD.
+
+<details><summary>Show the working</summary>
+
+- Start with CD.
+- C → A gives ACD
+- **CD⁺ = ACD**
+- CD is not a super key, because B is missing.
+
+</details>
+
+**12.** R(A, B, C, D, E) has A → C, B → C, C → B, D → E. Find the closure of AB.
+
+<details><summary>Show the working</summary>
+
+- Start with AB.
+- A → C gives ABC
+- **AB⁺ = ABC**
+- AB is not a super key, because D, E are missing.
+
+</details>
+
+**13.** R(A, B, C, D, E) has A → E, B → A, C → E, D → E. Find the closure of C.
+
+<details><summary>Show the working</summary>
+
+- Start with C.
+- C → E gives CE
+- **C⁺ = CE**
+- C is not a super key, because A, B, D are missing.
+
+</details>
+
+**14.** R(A, B, C, D, E) has A → D, B → A, D → E. Find the closure of B.
+
+<details><summary>Show the working</summary>
+
+- Start with B.
+- B → A gives AB
+- A → D gives ABD
+- D → E gives ABDE
+- **B⁺ = ABDE**
+- B is not a super key, because C is missing.
+
+</details>
+
+**15.** R(A, B, C, D) has B → C, CD → B, D → C. Find the closure of AD.
+
+<details><summary>Show the working</summary>
+
+- Start with AD.
+- D → C gives ACD
+- CD → B gives ABCD
+- **AD⁺ = ABCD**
+- AD determines everything, so it is a super key.
+
+</details>
+
+**16.** R(A, B, C, D, E) has AC → D, AD → E, B → E, E → D. Find the closure of B.
+
+<details><summary>Show the working</summary>
+
+- Start with B.
+- B → E gives BE
+- E → D gives BDE
+- **B⁺ = BDE**
+- B is not a super key, because A, C are missing.
+
+</details>
+
+**17.** R(A, B, C, D) has A → C, AD → C, C → A, D → C. Find the closure of D.
+
+<details><summary>Show the working</summary>
+
+- Start with D.
+- D → C gives CD
+- C → A gives ACD
+- **D⁺ = ACD**
+- D is not a super key, because B is missing.
+
+</details>
+
+**18.** R(A, B, C, D) has AC → D, CD → A, D → A. Find the closure of AC.
+
+<details><summary>Show the working</summary>
+
+- Start with AC.
+- AC → D gives ACD
+- **AC⁺ = ACD**
+- AC is not a super key, because B is missing.
+
+</details>
+
+**19.** R(A, B, C, D, E) has A → E, CE → D, D → E, E → A. Find the closure of AC.
+
+<details><summary>Show the working</summary>
+
+- Start with AC.
+- A → E gives ACE
+- CE → D gives ACDE
+- **AC⁺ = ACDE**
+- AC is not a super key, because B is missing.
+
+</details>
+
+**20.** R(A, B, C, D) has AD → C, B → C, D → B. Find the closure of BD.
+
+<details><summary>Show the working</summary>
+
+- Start with BD.
+- B → C gives BCD
+- **BD⁺ = BCD**
+- BD is not a super key, because A is missing.
+
+</details>
+
+### 20 examples: Finding candidate keys
+
+Letters that are never on a right side must be in every key. Begin with them and add as few as possible.
+
+**1.** R(A, B, C, D, E) has A → D, B → D, E → A. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: B, C, E
+- BCE⁺ = ABCDE, and no smaller part of it works
+- **Candidate key: BCE**
+
+</details>
+
+**2.** R(A, B, C, D, E) has B → E, BE → D, DE → A. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: B, C
+- BC⁺ = ABCDE, and no smaller part of it works
+- **Candidate key: BC**
+
+</details>
+
+**3.** R(A, B, C, D) has A → D, C → B, D → A. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: C
+- AC⁺ = ABCD, and no smaller part of it works
+- CD⁺ = ABCD, and no smaller part of it works
+- **Candidate keys: AC, CD**
+
+</details>
+
+**4.** R(A, B, C, D) has AB → D, B → D, BD → A, D → A. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: B, C
+- BC⁺ = ABCD, and no smaller part of it works
+- **Candidate key: BC**
+
+</details>
+
+**5.** R(A, B, C, D) has B → D, BC → A, C → B. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: C
+- C⁺ = ABCD
+- **Candidate key: C**
+
+</details>
+
+**6.** R(A, B, C, D, E) has A → D, AB → E, E → B. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: A, C
+- ABC⁺ = ABCDE, and no smaller part of it works
+- ACE⁺ = ABCDE, and no smaller part of it works
+- **Candidate keys: ABC, ACE**
+
+</details>
+
+**7.** R(A, B, C, D) has A → C, AC → D, C → D, D → B. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: A
+- A⁺ = ABCD
+- **Candidate key: A**
+
+</details>
+
+**8.** R(A, B, C, D, E) has AB → E, AC → E, C → A, E → C. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: B, D
+- ABD⁺ = ABCDE, and no smaller part of it works
+- BCD⁺ = ABCDE, and no smaller part of it works
+- BDE⁺ = ABCDE, and no smaller part of it works
+- **Candidate keys: ABD, BCD, BDE**
+
+</details>
+
+**9.** R(A, B, C, D, E) has B → E, BC → A, C → D, E → B. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: C
+- BC⁺ = ABCDE, and no smaller part of it works
+- CE⁺ = ABCDE, and no smaller part of it works
+- **Candidate keys: BC, CE**
+
+</details>
+
+**10.** R(A, B, C, D) has A → D, B → C, C → A, D → B. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: none
+- A⁺ = ABCD
+- B⁺ = ABCD
+- C⁺ = ABCD
+- D⁺ = ABCD
+- **Candidate keys: A, B, C, D**
+
+</details>
+
+**11.** R(A, B, C, D, E) has AB → C, AC → B, BD → E. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: A, D
+- ABD⁺ = ABCDE, and no smaller part of it works
+- ACD⁺ = ABCDE, and no smaller part of it works
+- **Candidate keys: ABD, ACD**
+
+</details>
+
+**12.** R(A, B, C, D) has A → C, B → A, D → C. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: B, D
+- BD⁺ = ABCD, and no smaller part of it works
+- **Candidate key: BD**
+
+</details>
+
+**13.** R(A, B, C, D, E) has A → D, AB → D, AD → B, E → D. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: A, C, E
+- ACE⁺ = ABCDE, and no smaller part of it works
+- **Candidate key: ACE**
+
+</details>
+
+**14.** R(A, B, C, D) has A → D, AD → C, B → C. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: A, B
+- AB⁺ = ABCD, and no smaller part of it works
+- **Candidate key: AB**
+
+</details>
+
+**15.** R(A, B, C, D) has A → B, B → A, C → A, D → C. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: D
+- D⁺ = ABCD
+- **Candidate key: D**
+
+</details>
+
+**16.** R(A, B, C, D) has A → D, AC → D, B → D, D → C. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: A, B
+- AB⁺ = ABCD, and no smaller part of it works
+- **Candidate key: AB**
+
+</details>
+
+**17.** R(A, B, C, D) has A → D, AD → C, C → D. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: A, B
+- AB⁺ = ABCD, and no smaller part of it works
+- **Candidate key: AB**
+
+</details>
+
+**18.** R(A, B, C, D, E) has A → B, C → E, CE → A. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: C, D
+- CD⁺ = ABCDE, and no smaller part of it works
+- **Candidate key: CD**
+
+</details>
+
+**19.** R(A, B, C, D) has AB → D, B → D, C → D. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: A, B, C
+- ABC⁺ = ABCD, and no smaller part of it works
+- **Candidate key: ABC**
+
+</details>
+
+**20.** R(A, B, C, D, E) has AE → C, B → C, C → D, D → A. Find all candidate keys.
+
+<details><summary>Show the working</summary>
+
+- Never on a right side, so in every key: B, E
+- BE⁺ = ABCDE, and no smaller part of it works
+- **Candidate key: BE**
+
+</details>
+
+### 20 examples: Highest normal form
+
+Find the keys first. Then test 2NF, 3NF and BCNF in that order.
+
+**1.** R(A, B, C, D, E) has AD → C, BD → C, C → B, DE → C. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: ADE. Prime attributes: A, D, E
+- AD is only part of a key, but it determines the non-prime B. This partial dependency breaks 2NF.
+- **1NF**
+
+</details>
+
+**2.** R(A, B, C, D, E) has AE → B, BC → E, BE → C. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: ADE, ABCD. Prime attributes: A, B, C, D, E
+- No non-prime attribute depends on only a part of a key, so 2NF holds.
+- In AE → B, the left side is not a super key, but B is prime. So 3NF holds and BCNF does not.
+- **3NF**
+
+</details>
+
+**3.** R(A, B, C, D, E) has AB → D, AE → D, E → C. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: ABE. Prime attributes: A, B, E
+- E is only part of a key, but it determines the non-prime C. This partial dependency breaks 2NF.
+- **1NF**
+
+</details>
+
+**4.** R(A, B, C, D) has A → D, BD → A, C → B, D → C. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: A, D. Prime attributes: A, D
+- No non-prime attribute depends on only a part of a key, so 2NF holds.
+- In C → B, the left side is not a super key and B is not prime. This breaks 3NF.
+- **2NF**
+
+</details>
+
+**5.** R(A, B, C, D, E) has AC → B, B → D, BD → C, E → B. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: AE. Prime attributes: A, E
+- E is only part of a key, but it determines the non-prime B. This partial dependency breaks 2NF.
+- **1NF**
+
+</details>
+
+**6.** R(A, B, C, D, E) has B → A, C → E, E → C. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: BCD, BDE. Prime attributes: B, C, D, E
+- B is only part of a key, but it determines the non-prime A. This partial dependency breaks 2NF.
+- **1NF**
+
+</details>
+
+**7.** R(A, B, C, D, E) has AC → E, CE → A, DE → B. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: ACD, CDE. Prime attributes: A, C, D, E
+- DE is only part of a key, but it determines the non-prime B. This partial dependency breaks 2NF.
+- **1NF**
+
+</details>
+
+**8.** R(A, B, C, D, E) has CD → B, D → B, DE → B. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: ACDE. Prime attributes: A, C, D, E
+- D is only part of a key, but it determines the non-prime B. This partial dependency breaks 2NF.
+- **1NF**
+
+</details>
+
+**9.** R(A, B, C, D, E) has BE → D, CE → B, D → B. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: ACE. Prime attributes: A, C, E
+- CE is only part of a key, but it determines the non-prime B. This partial dependency breaks 2NF.
+- **1NF**
+
+</details>
+
+**10.** R(A, B, C, D) has A → B, AC → D, B → C, D → A. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: A, D. Prime attributes: A, D
+- No non-prime attribute depends on only a part of a key, so 2NF holds.
+- In B → C, the left side is not a super key and C is not prime. This breaks 3NF.
+- **2NF**
+
+</details>
+
+**11.** R(A, B, C, D) has AB → D, AD → C, C → A. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: AB, BC. Prime attributes: A, B, C
+- No non-prime attribute depends on only a part of a key, so 2NF holds.
+- In AD → C, the left side is not a super key, but C is prime. So 3NF holds and BCNF does not.
+- **3NF**
+
+</details>
+
+**12.** R(A, B, C, D) has BC → A, BD → C, C → B, D → C. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: D. Prime attributes: D
+- No non-prime attribute depends on only a part of a key, so 2NF holds.
+- In BC → A, the left side is not a super key and A is not prime. This breaks 3NF.
+- **2NF**
+
+</details>
+
+**13.** R(A, B, C, D) has A → B, AB → C, AD → B, BC → A. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: AD, BCD. Prime attributes: A, B, C, D
+- No non-prime attribute depends on only a part of a key, so 2NF holds.
+- In A → B, the left side is not a super key, but B is prime. So 3NF holds and BCNF does not.
+- **3NF**
+
+</details>
+
+**14.** R(A, B, C, D) has A → D, B → A, C → B. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: C. Prime attributes: C
+- No non-prime attribute depends on only a part of a key, so 2NF holds.
+- In A → D, the left side is not a super key and D is not prime. This breaks 3NF.
+- **2NF**
+
+</details>
+
+**15.** R(A, B, C, D) has AB → C, AC → D, C → D. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: AB. Prime attributes: A, B
+- No non-prime attribute depends on only a part of a key, so 2NF holds.
+- In AC → D, the left side is not a super key and D is not prime. This breaks 3NF.
+- **2NF**
+
+</details>
+
+**16.** R(A, B, C, D) has A → D, B → A, D → B. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: AC, BC, CD. Prime attributes: A, B, C, D
+- No non-prime attribute depends on only a part of a key, so 2NF holds.
+- In A → D, the left side is not a super key, but D is prime. So 3NF holds and BCNF does not.
+- **3NF**
+
+</details>
+
+**17.** R(A, B, C, D) has A → D, AB → C, AD → B. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: A. Prime attributes: A
+- No non-prime attribute depends on only a part of a key, so 2NF holds.
+- Every left side is a super key.
+- **BCNF**
+
+</details>
+
+**18.** R(A, B, C, D) has AB → D, B → A, BD → C, CD → B. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: B, CD. Prime attributes: B, C, D
+- No non-prime attribute depends on only a part of a key, so 2NF holds.
+- Every left side is a super key.
+- **BCNF**
+
+</details>
+
+**19.** R(A, B, C, D) has A → C, AC → B, B → D, D → A. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: A, B, D. Prime attributes: A, B, D
+- No non-prime attribute depends on only a part of a key, so 2NF holds.
+- Every left side is a super key.
+- **BCNF**
+
+</details>
+
+**20.** R(A, B, C, D) has AB → D, B → A, C → B, D → C. What is its highest normal form?
+
+<details><summary>Show the working</summary>
+
+- Candidate keys: B, C, D. Prime attributes: B, C, D
+- No non-prime attribute depends on only a part of a key, so 2NF holds.
+- Every left side is a super key.
+- **BCNF**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

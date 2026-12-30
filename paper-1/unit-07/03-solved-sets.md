@@ -166,6 +166,183 @@ Profit % = (income − expenditure)/**expenditure** × 100.
 | Percentage and percentage points | 40% to 50% is 10 *points*, or 25% |
 | Reading the wrong line of the chart | Put a finger on the legend |
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Reading a table of two colleges
+
+Read only the numbers you need. A percentage change is always counted on the earlier value.
+
+**1.** Students in 2020, 2021, 2022, 2023, 2024: College A had 120, 220, 420, 220, 360, and College B had 400, 480, 280, 380, 380. What was the percentage change in A from 2021 to 2022?
+
+<details><summary>Show the working</summary>
+
+- (420 − 220) ÷ 220 × 100
+- **90.91% rise**
+
+</details>
+
+**2.** Students in 2020, 2021, 2022, 2023, 2024: College A had 160, 360, 300, 440, 140, and College B had 380, 460, 100, 260, 140. What was the average for B?
+
+<details><summary>Show the working</summary>
+
+- 1340 ÷ 5 = **268**
+
+</details>
+
+**3.** Students in 2020, 2021, 2022, 2023, 2024: College A had 380, 120, 100, 220, 200, and College B had 420, 100, 480, 160, 380. What percentage of all these students were in A?
+
+<details><summary>Show the working</summary>
+
+- A: 1,020. Both: 2,560
+- 1,020 ÷ 2,560 × 100 = **39.84%**
+
+</details>
+
+**4.** Students in 2020, 2021, 2022, 2023, 2024: College A had 240, 440, 260, 220, 340, and College B had 240, 260, 340, 220, 480. What was the ratio of A to B in 2022?
+
+<details><summary>Show the working</summary>
+
+- 260 : 340 = **13 : 17**
+
+</details>
+
+**5.** Students in 2020, 2021, 2022, 2023, 2024: College A had 100, 260, 100, 460, 240, and College B had 100, 280, 320, 480, 400. In which year was the difference largest?
+
+<details><summary>Show the working</summary>
+
+- Differences: 0, 20, 220, 20, 160
+- **2022**, by 220
+
+</details>
+
+**6.** Students in 2020, 2021, 2022, 2023, 2024: College A had 220, 240, 400, 480, 280, and College B had 340, 360, 260, 300, 460. What was the ratio of A to B in 2024?
+
+<details><summary>Show the working</summary>
+
+- 280 : 460 = **14 : 23**
+
+</details>
+
+**7.** Students in 2020, 2021, 2022, 2023, 2024: College A had 200, 160, 340, 200, 200, and College B had 140, 480, 120, 440, 320. What was the ratio of A to B in 2022?
+
+<details><summary>Show the working</summary>
+
+- 340 : 120 = **17 : 6**
+
+</details>
+
+**8.** Students in 2020, 2021, 2022, 2023, 2024: College A had 360, 380, 180, 420, 420, and College B had 120, 480, 200, 140, 360. What was the ratio of A to B in 2021?
+
+<details><summary>Show the working</summary>
+
+- 380 : 480 = **19 : 24**
+
+</details>
+
+**9.** Students in 2020, 2021, 2022, 2023, 2024: College A had 240, 420, 200, 360, 100, and College B had 320, 200, 400, 200, 480. What was the ratio of A to B in 2023?
+
+<details><summary>Show the working</summary>
+
+- 360 : 200 = **9 : 5**
+
+</details>
+
+**10.** Students in 2020, 2021, 2022, 2023, 2024: College A had 300, 360, 460, 280, 180, and College B had 100, 400, 400, 120, 380. What percentage of all these students were in A?
+
+<details><summary>Show the working</summary>
+
+- A: 1,580. Both: 2,980
+- 1,580 ÷ 2,980 × 100 = **53.02%**
+
+</details>
+
+**11.** Students in 2020, 2021, 2022, 2023, 2024: College A had 220, 240, 400, 140, 200, and College B had 360, 300, 300, 320, 300. What was the ratio of A to B in 2024?
+
+<details><summary>Show the working</summary>
+
+- 200 : 300 = **2 : 3**
+
+</details>
+
+**12.** Students in 2020, 2021, 2022, 2023, 2024: College A had 300, 420, 480, 280, 480, and College B had 340, 400, 440, 180, 480. In which year was the difference largest?
+
+<details><summary>Show the working</summary>
+
+- Differences: 40, 20, 40, 100, 0
+- **2023**, by 100
+
+</details>
+
+**13.** Students in 2020, 2021, 2022, 2023, 2024: College A had 340, 340, 420, 400, 300, and College B had 400, 420, 100, 180, 480. What was the average for B?
+
+<details><summary>Show the working</summary>
+
+- 1580 ÷ 5 = **316**
+
+</details>
+
+**14.** Students in 2020, 2021, 2022, 2023, 2024: College A had 440, 480, 340, 100, 480, and College B had 200, 100, 440, 420, 480. What was the average for B?
+
+<details><summary>Show the working</summary>
+
+- 1640 ÷ 5 = **328**
+
+</details>
+
+**15.** Students in 2020, 2021, 2022, 2023, 2024: College A had 180, 380, 100, 280, 300, and College B had 460, 380, 380, 220, 400. What was the average for B?
+
+<details><summary>Show the working</summary>
+
+- 1840 ÷ 5 = **368**
+
+</details>
+
+**16.** Students in 2020, 2021, 2022, 2023, 2024: College A had 320, 320, 200, 240, 340, and College B had 240, 240, 340, 260, 300. What was the percentage change in A from 2023 to 2024?
+
+<details><summary>Show the working</summary>
+
+- (340 − 240) ÷ 240 × 100
+- **41.67% rise**
+
+</details>
+
+**17.** Students in 2020, 2021, 2022, 2023, 2024: College A had 280, 100, 320, 300, 200, and College B had 260, 380, 240, 280, 140. In which year was the difference largest?
+
+<details><summary>Show the working</summary>
+
+- Differences: 20, 280, 80, 20, 60
+- **2021**, by 280
+
+</details>
+
+**18.** Students in 2020, 2021, 2022, 2023, 2024: College A had 180, 240, 220, 120, 380, and College B had 340, 160, 440, 180, 220. What was the average for B?
+
+<details><summary>Show the working</summary>
+
+- 1340 ÷ 5 = **268**
+
+</details>
+
+**19.** Students in 2020, 2021, 2022, 2023, 2024: College A had 240, 120, 260, 480, 400, and College B had 360, 100, 460, 320, 120. In which year was the difference largest?
+
+<details><summary>Show the working</summary>
+
+- Differences: 120, 20, 200, 160, 280
+- **2024**, by 280
+
+</details>
+
+**20.** Students in 2020, 2021, 2022, 2023, 2024: College A had 120, 380, 340, 380, 220, and College B had 320, 200, 360, 460, 460. What percentage of all these students were in A?
+
+<details><summary>Show the working</summary>
+
+- A: 1,440. Both: 3,240
+- 1,440 ÷ 3,240 × 100 = **44.44%**
+
+</details>
+
 ## Practice
 
 ### Questions

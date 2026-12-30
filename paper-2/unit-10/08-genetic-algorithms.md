@@ -149,6 +149,203 @@ Timetables, routes (travelling salesman), aircraft parts, choosing features, tra
 
 **Relatives:** evolution strategies, genetic programming, **particle swarm** and **ant colony** optimisation.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Crossover, mutation and selection
+
+Crossover mixes two parents. Mutation turns over single bits.
+
+**1.** Mutate bit 1 and bit 3 of 11101100, counting from the left.
+
+<details><summary>Show the working</summary>
+
+- Turn over these bits only.
+- **01001100**
+
+</details>
+
+**2.** Parents are 10101111 and 00000100. Do two-point crossover, exchanging bits 5 to 6.
+
+<details><summary>Show the working</summary>
+
+- Exchange only the middle: 11 and 01
+- **10100111 and 00001100**
+
+</details>
+
+**3.** Four strings have fitness 57, 16, 30, 7. In roulette wheel selection, what is the chance of string 4, and how many copies are expected in a new group of 4?
+
+<details><summary>Show the working</summary>
+
+- Total = 110
+- 7 ÷ 110 = **0.064**
+- × 4 = **0.25 copies**
+
+</details>
+
+**4.** Parents are 00100111 and 00111010. Do one-point crossover after bit 2.
+
+<details><summary>Show the working</summary>
+
+- Keep the first part and exchange the rest.
+- **00111010 and 00100111**
+
+</details>
+
+**5.** Four strings have fitness 26, 28, 18, 48. In roulette wheel selection, what is the chance of string 2, and how many copies are expected in a new group of 4?
+
+<details><summary>Show the working</summary>
+
+- Total = 120
+- 28 ÷ 120 = **0.233**
+- × 4 = **0.93 copies**
+
+</details>
+
+**6.** Four strings have fitness 54, 25, 31, 40. In roulette wheel selection, what is the chance of string 4, and how many copies are expected in a new group of 4?
+
+<details><summary>Show the working</summary>
+
+- Total = 150
+- 40 ÷ 150 = **0.267**
+- × 4 = **1.07 copies**
+
+</details>
+
+**7.** Four strings have fitness 57, 26, 24, 20. In roulette wheel selection, what is the chance of string 4, and how many copies are expected in a new group of 4?
+
+<details><summary>Show the working</summary>
+
+- Total = 127
+- 20 ÷ 127 = **0.157**
+- × 4 = **0.63 copies**
+
+</details>
+
+**8.** Mutate bit 1 and bit 7 of 00000011, counting from the left.
+
+<details><summary>Show the working</summary>
+
+- Turn over these bits only.
+- **10000001**
+
+</details>
+
+**9.** Four strings have fitness 40, 12, 41, 24. In roulette wheel selection, what is the chance of string 1, and how many copies are expected in a new group of 4?
+
+<details><summary>Show the working</summary>
+
+- Total = 117
+- 40 ÷ 117 = **0.342**
+- × 4 = **1.37 copies**
+
+</details>
+
+**10.** Four strings have fitness 35, 35, 27, 44. In roulette wheel selection, what is the chance of string 1, and how many copies are expected in a new group of 4?
+
+<details><summary>Show the working</summary>
+
+- Total = 141
+- 35 ÷ 141 = **0.248**
+- × 4 = **0.99 copies**
+
+</details>
+
+**11.** Parents are 10011001 and 11010110. Do one-point crossover after bit 6.
+
+<details><summary>Show the working</summary>
+
+- Keep the first part and exchange the rest.
+- **10011010 and 11010101**
+
+</details>
+
+**12.** Four strings have fitness 59, 46, 29, 38. In roulette wheel selection, what is the chance of string 1, and how many copies are expected in a new group of 4?
+
+<details><summary>Show the working</summary>
+
+- Total = 172
+- 59 ÷ 172 = **0.343**
+- × 4 = **1.37 copies**
+
+</details>
+
+**13.** Parents are 01010001 and 11010010. Do one-point crossover after bit 4.
+
+<details><summary>Show the working</summary>
+
+- Keep the first part and exchange the rest.
+- **01010010 and 11010001**
+
+</details>
+
+**14.** Four strings have fitness 36, 11, 20, 38. In roulette wheel selection, what is the chance of string 4, and how many copies are expected in a new group of 4?
+
+<details><summary>Show the working</summary>
+
+- Total = 105
+- 38 ÷ 105 = **0.362**
+- × 4 = **1.45 copies**
+
+</details>
+
+**15.** Parents are 10101001 and 01011010. Do one-point crossover after bit 1.
+
+<details><summary>Show the working</summary>
+
+- Keep the first part and exchange the rest.
+- **11011010 and 00101001**
+
+</details>
+
+**16.** Mutate bit 2 and bit 6 of 00001010, counting from the left.
+
+<details><summary>Show the working</summary>
+
+- Turn over these bits only.
+- **01001110**
+
+</details>
+
+**17.** Mutate bit 2 and bit 7 of 11000100, counting from the left.
+
+<details><summary>Show the working</summary>
+
+- Turn over these bits only.
+- **10000110**
+
+</details>
+
+**18.** Four strings have fitness 16, 29, 53, 41. In roulette wheel selection, what is the chance of string 2, and how many copies are expected in a new group of 4?
+
+<details><summary>Show the working</summary>
+
+- Total = 139
+- 29 ÷ 139 = **0.209**
+- × 4 = **0.83 copies**
+
+</details>
+
+**19.** Mutate bit 1 and bit 7 of 11100010, counting from the left.
+
+<details><summary>Show the working</summary>
+
+- Turn over these bits only.
+- **01100000**
+
+</details>
+
+**20.** Parents are 00011110 and 01111111. Do one-point crossover after bit 1.
+
+<details><summary>Show the working</summary>
+
+- Keep the first part and exchange the rest.
+- **01111111 and 00011110**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

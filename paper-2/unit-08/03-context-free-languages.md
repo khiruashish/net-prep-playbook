@@ -188,6 +188,214 @@ Regular ⊂ linear ⊂ context-free.
 
 **Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q27; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q29.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: From a grammar to its language
+
+Write the few shortest strings first. The pattern then shows itself. Each answer was tested on all strings up to length 6.
+
+**1.** Which language does this grammar make? S → aSb ∣ ab
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: ab, aabb, aaabbb
+- Each step adds one a in front and one b behind.
+- **aⁿbⁿ, n ≥ 1**
+
+</details>
+
+**2.** Which language does this grammar make? S → aSb ∣ ε
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: ε, ab, aabb, aaabbb
+- The same, but the empty string is allowed.
+- **aⁿbⁿ, n ≥ 0**
+
+</details>
+
+**3.** Which language does this grammar make? S → aS ∣ ε
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: ε, a, aa, aaa, aaaa
+- Any number of a’s.
+- **a&#42;**
+
+</details>
+
+**4.** Which language does this grammar make? S → aS ∣ b
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: b, ab, aab, aaab, aaaab
+- Some a’s, then one b.
+- **a&#42;b**
+
+</details>
+
+**5.** Which language does this grammar make? S → aSa ∣ bSb ∣ c
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: c, aca, bcb, aacaa, abcba
+- The right side is the mirror of the left, with c in the middle.
+- **wcwᴿ**
+
+</details>
+
+**6.** Which language does this grammar make? S → aSa ∣ bSb ∣ ε
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: ε, aa, bb, aaaa, abba
+- Letters are added in pairs, one on each side.
+- **palindromes of even length**
+
+</details>
+
+**7.** Which language does this grammar make? S → aSa ∣ bSb ∣ a ∣ b
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: a, b, aaa, aba, bab
+- One letter stays in the middle.
+- **palindromes of odd length**
+
+</details>
+
+**8.** Which language does this grammar make? S → aSbb ∣ ε
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: ε, abb, aabbbb
+- Two b’s for each a.
+- **aⁿb²ⁿ, n ≥ 0**
+
+</details>
+
+**9.** Which language does this grammar make? S → aaSb ∣ ε
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: ε, aab, aaaabb
+- Two a’s for each b.
+- **a²ⁿbⁿ, n ≥ 0**
+
+</details>
+
+**10.** Which language does this grammar make? S → AB, A → aA ∣ a, B → bB ∣ b
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: ab, aab, abb, aaab, aabb
+- The two parts grow on their own.
+- **aᵐbⁿ, m ≥ 1, n ≥ 1**
+
+</details>
+
+**11.** Which language does this grammar make? S → SS ∣ aSb ∣ ε
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: ε, ab, aabb, abab, aaabbb
+- Every a is closed by a later b.
+- **balanced strings, with a as "(" and b as ")"**
+
+</details>
+
+**12.** Which language does this grammar make? S → aSb ∣ aS ∣ ε
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: ε, a, aa, ab, aaa
+- Extra a’s may be added.
+- **aᵐbⁿ, m ≥ n ≥ 0**
+
+</details>
+
+**13.** Which language does this grammar make? S → aSb ∣ Sb ∣ ε
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: ε, b, ab, bb, abb
+- Extra b’s may be added.
+- **aᵐbⁿ, 0 ≤ m ≤ n**
+
+</details>
+
+**14.** Which language does this grammar make? S → aSc ∣ B, B → bB ∣ ε
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: ε, b, ac, bb, abc
+- The a’s and c’s match, and the b’s are free.
+- **aⁿbᵐcⁿ, n, m ≥ 0**
+
+</details>
+
+**15.** Which language does this grammar make? S → aSc ∣ T, T → bTc ∣ ε
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: ε, ac, bc, aacc, abcc
+- Each a and each b brings one c.
+- **aⁿbᵐcⁿ⁺ᵐ, n, m ≥ 0**
+
+</details>
+
+**16.** Which language does this grammar make? S → AC, A → aAb ∣ ε, C → cC ∣ ε
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: ε, c, ab, cc, abc
+- The a’s and b’s match, and the c’s are free.
+- **aⁿbⁿcᵐ, n, m ≥ 0**
+
+</details>
+
+**17.** Which language does this grammar make? S → aaS ∣ ε
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: ε, aa, aaaa, aaaaaa
+- Two a’s are added each time.
+- **an even number of a’s**
+
+</details>
+
+**18.** Which language does this grammar make? S → aB, B → bS ∣ b
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: ab, abab, ababab
+- a and b take turns.
+- **(ab)ⁿ, n ≥ 1**
+
+</details>
+
+**19.** Which language does this grammar make? S → aSbS ∣ bSaS ∣ ε
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: ε, ab, ba, aabb, abab
+- Every a is paired with a b.
+- **equal numbers of a’s and b’s, in any order**
+
+</details>
+
+**20.** Which language does this grammar make? S → bS ∣ aA, A → aA ∣ bA ∣ ε
+
+<details><summary>Show the working</summary>
+
+- Shortest strings: a, aa, ab, ba, aaa
+- After the first a, anything may follow.
+- **strings with at least one a**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
