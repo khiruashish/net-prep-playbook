@@ -286,7 +286,9 @@
       c.innerHTML = '<a href="#' + me.paper.p + '">' + me.paper.t + '</a>' + (me.i === undefined ? '' : ' / <a href="#' + me.unit.p + '">Unit ' + me.unit.n + ', ' + esc(me.unit.t) + '</a>');
       art.insertBefore(c, h1);
     } else if (h1 && h1.nextElementSibling && /^Back to/.test(h1.nextElementSibling.textContent)) h1.nextElementSibling.remove();
-    makeParts(art, path);
+    var film = NAV.videos && NAV.videos[path];
+    if (film && h1) h1.insertAdjacentHTML('afterend', '<p class="watch"><a href="#' + film[0] + '?t=' + film[1] + '">Watch the video</a> ' + film[2] + ' min</p>');
+    makeParts(art, path); cinema(art);
     art.querySelectorAll('.part').forEach(function (p) {
       var name = p.querySelector('h2').textContent.trim(), n = 0;
       if (name === 'Practice') n = questions(p, path, false); if (name === 'Unit test') n = questions(p, path, true);
@@ -304,6 +306,15 @@
     });
     if (me) ending(art, path, me);
     showPart(path); land();
+  }
+  /* A video page: ?t=95 starts at 95 seconds, and the list below the player marks the topic that is playing. */
+  function cinema(art) {
+    var v = art.querySelector('video'); if (!v) return;
+    var links = [].filter.call(art.querySelectorAll('li a'), function (a) { return /[?&]t=/.test(a.hash); }), at = links.map(function (a) { return +a.hash.split('t=')[1]; });
+    function jump(t) { var f = function () { v.currentTime = t + .05; }; if (v.readyState) f(); else v.addEventListener('loadedmetadata', f, { once: true }); }
+    links.forEach(function (a, i) { a.onclick = function (e) { e.preventDefault(); jump(at[i]); v.play(); v.scrollIntoView({ block: 'center' }); }; });
+    v.ontimeupdate = function () { links.forEach(function (a, i) { a.parentNode.classList.toggle('playing', v.currentTime >= at[i] && !(v.currentTime >= at[i + 1])); }); };
+    var m = location.hash.match(/[?&]t=([\d.]+)/); if (m) jump(+m[1]);
   }
   function ending(art, path, me) {
     var e = document.createElement('div'); e.className = 'end'; var b = '', prev, next;

@@ -1,0 +1,54 @@
+# Drawings of the site that a video shows: topic|subtopic|file(s) in assets/diagrams|what the voice says
+01/02|Sets and set operations|set-operations|The circles show union, intersection, difference and symmetric difference.
+01/02|Functions|function-kinds|One-one: no two arrows meet. Onto: every element on the right is reached. Bijective: both together.
+01/03|Inclusion-exclusion principle|inclusion-exclusion|This Venn diagram counts people who know Java, Python and S Q L. The parts where circles overlap must be counted only once.
+01/06|Planar graphs|k4-planar|The same graph, drawn first with a crossing and then without one. So it is planar.
+01/07|Boolean algebra|hasse-boolean-8|The subsets of a set with three elements form a Boolean algebra with 8 elements.
+01/08|Graphical solution|lp-feasible-region|The shaded area holds all allowed solutions. We test only its corners.
+02/01|Logic gates|gate-and gate-or gate-not gate-nand gate-nor gate-xor gate-xnor|These are the symbols of the seven gates. A small circle at the output means not. Learn to recognise each shape.
+02/01|Universal gates|nand-universal|Here are not, and, and or, each built only from nand gates.
+02/01|Digital computers|analog-and-digital-signal|An analog signal can take any value. A digital signal takes only two levels, 1 and 0.
+02/01|Boolean algebra in circuits|circuit-ab-or-not-c|In this circuit A and B enter an and gate, C enters a not gate, and an or gate joins both results to give Y.
+02/02|Map simplification (K-map)|k-map-groups|This map has two groups. The four ones in the middle form one group, and the four corners form the other, because the edges touch.
+02/02|Half adder and full adder|half-adder full-adder|On the first drawing, a half adder: an ex-or gate gives the sum and an and gate gives the carry. The second is a full adder: two half adders and one or gate.
+02/02|Decoder and encoder|decoder-2-to-4|A 2 to 4 decoder. Two input bits choose exactly one of four and gates.
+02/02|Multiplexer and demultiplexer|mux-as-switch|You can think of a multiplexer as a switch. The select bits 1 0 connect input 2 to the output.
+02/03|Flip-flops|latch-against-flip-flop|A latch follows D for the whole time while the clock is high. A flip-flop copies D only at the rising edge.
+02/03|Registers|shift-register|A 4-bit shift register: the output of each flip-flop goes to the next one, and all share one clock.
+02/03|Counters|ripple-counter|A 3-bit ripple counter. Each flip-flop is clocked by the one before it, so each output changes half as often.
+02/03|Memory unit|memory-unit|Address lines choose a word, data lines carry it, and the control lines say read or write.
+02/04|Complements|twos-complement-wheel|The wheel shows 4-bit numbers. 0 to 7 are written as usual. From 1 0 0 0 on, the same bits mean minus 8 to minus 1.
+02/04|Floating-point representation|ieee-754-single|Single precision has 1 sign bit, 8 bits for the exponent and 23 bits for the fraction.
+02/05|Bus and memory transfers|common-bus|A common bus for four registers. One multiplexer for each line chooses which register speaks.
+02/05|Shift micro-operations|shift-operations|Compare the kinds of shift on the same 8 bits, and watch which bit enters at the end.
+02/06|Computer registers|cpu-registers|Follow the arrows: the program counter gives the address, memory gives the word, and the word goes to the instruction register or the accumulator.
+02/08|General register organisation|register-organisation|Two multiplexers choose the inputs of the A L U. A decoder chooses the register that stores the result.
+02/08|Stack organisation|memory-stack|This stack grows down in memory. Push lowers the stack pointer and writes. Pop reads and raises it.
+02/09|Instruction pipeline|pipeline-timing|Three instructions overlap in four stages and finish in 6 clock beats. One after another they would need 12.
+02/10|Priority interrupt|daisy-chain|In a daisy chain, the acknowledge signal passes from device to device, until the one that called keeps it.
+02/10|Direct memory access|dma-transfer|The C P U only starts the controller. The controller then takes the bus and moves the data itself.
+02/11|Memory hierarchy|memory-pyramid|Near the top memory is fast, small and costly. Near the bottom it is slow, large and cheap.
+02/11|Main memory|sram-and-dram-cell|An S-ram cell holds a bit in two inverters. A D-ram cell holds it as a charge on a tiny capacitor, which leaks away.
+02/11|Auxiliary memory|hard-disk-parts|A hard disk from above and from the side: tracks, sectors, platters, heads and a cylinder.
+02/11|Cache memory|cache-mapping|Where may memory block 12 go? Direct mapping allows one line, set associative mapping one set, and fully associative mapping any line.
+02/12|Interconnection structures|crossbar-switch hypercube|On the first drawing, a crossbar: every processor can reach every memory. The second is a hypercube: neighbours differ in exactly one bit.
+03/07|Line drawing algorithms|bresenham-line|The line is ideal. The algorithm chooses the pixels that lie nearest to it.
+03/07|Scan-line polygon fill|scan-line-fill|On each row the crossings are sorted, and the space between each pair is filled.
+03/08|Line clipping|cohen-sutherland-regions|Each region around the window has a code. The codes show which lines to keep, to throw away, or to cut.
+03/09|Bezier curves and surfaces|bezier-curve|A cubic curve with its four control points. It touches only the first and the last one.
+04/02|Entity-relationship diagram|er-diagram|Student and course are entities, enrols is the relationship, and the ovals are attributes.
+05/04|What a thread is|process-and-threads|One process with three threads. Code, data and files are shared. Each thread has its own registers and stack.
+05/04|Multithreading models|threading-models|Many user threads on one kernel thread, one for each, or many on some.
+05/05|Round robin|gantt-scheduling|The same four processes under four algorithms. Compare the order and the length of the pieces.
+05/07|Segmentation|segmentation-map|Three segments of one program lie at different places in memory. The segment table gives the start and length of each.
+05/08|Disk scheduling|disk-scheduling|The path of the arm for the same requests. The less it moves, the better.
+05/08|RAID structure|raid-levels|See where the data blocks, the copies and the parity blocks go.
+08/04|Standard Turing machine|turing-machine-tape|This machine adds 1 to the binary number 1 0 1 1. Watch the tape and the head after each step.
+08/04|Unrestricted grammars and the Chomsky hierarchy|language-classes|The language classes lie inside each other, with regular languages in the middle.
+08/08|Activation record|activation-stack|Each call puts one record on the stack. One record is opened here to show its parts.
+09/01|Data encoding|line-codes|The same bits in four line codes. Look at where each signal changes.
+09/01|Modulation techniques|modulation|The bits 1 0 1 1 sent by a change of height, of frequency, and of phase.
+09/01|Multiplexing|fdm-and-tdm|F D M gives each channel its own frequency all the time. T D M gives each channel the whole band in turns.
+09/03|Layered architecture|encapsulation|Going down, each layer adds its own header. The data link layer also adds a trailer.
+10/07|Membership functions|fuzzy-membership|Triangles and trapeziums for cold, warm and hot. They overlap, so one temperature can be partly warm and partly hot.
+10/09|Single perceptron|and-xor|One straight line can separate the results of and. No single line can do it for ex-or.

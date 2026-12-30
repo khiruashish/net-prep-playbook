@@ -1,0 +1,67 @@
+{
+"n": 2,
+"name": "Computer System Architecture",
+"len": 2303,
+"topics": [
+{
+"t": "Logic gates and Boolean algebra",
+"p": "/paper-2/unit-02/01-logic-gates-and-boolean-algebra",
+"at": 10.0
+},
+{
+"t": "K-maps and combinational circuits",
+"p": "/paper-2/unit-02/02-k-maps-and-combinational-circuits",
+"at": 185.6
+},
+{
+"t": "Flip-flops and sequential circuits",
+"p": "/paper-2/unit-02/03-flip-flops-and-sequential-circuits",
+"at": 364.8
+},
+{
+"t": "Data representation",
+"p": "/paper-2/unit-02/04-data-representation",
+"at": 542.0
+},
+{
+"t": "Register transfer and microoperations",
+"p": "/paper-2/unit-02/05-register-transfer-and-microoperations",
+"at": 786.2
+},
+{
+"t": "Basic computer organization",
+"p": "/paper-2/unit-02/06-basic-computer-organization",
+"at": 961.2
+},
+{
+"t": "Assembly and microprogrammed control",
+"p": "/paper-2/unit-02/07-assembly-and-microprogrammed-control",
+"at": 1152.4
+},
+{
+"t": "Central processing unit",
+"p": "/paper-2/unit-02/08-central-processing-unit",
+"at": 1339.0
+},
+{
+"t": "Pipelining and vector processing",
+"p": "/paper-2/unit-02/09-pipelining-and-vector-processing",
+"at": 1514.8
+},
+{
+"t": "Input-output organization",
+"p": "/paper-2/unit-02/10-input-output-organization",
+"at": 1673.4
+},
+{
+"t": "Memory hierarchy",
+"p": "/paper-2/unit-02/11-memory-hierarchy",
+"at": 1884.8
+},
+{
+"t": "Multiprocessors",
+"p": "/paper-2/unit-02/12-multiprocessors",
+"at": 2099.4
+}
+]
+}

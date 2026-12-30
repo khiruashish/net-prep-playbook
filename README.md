@@ -40,6 +40,7 @@ A workbook for UGC NET **Paper 1** and **Paper 2, Computer Science and Applicati
 
 | Page | Use |
 |---|---|
+| [Videos for Paper 2](videos/README.md) | One for each unit: every subtopic from zero, with pictures and captions |
 | [Worked examples](examples.md) | Sets of 20 examples with hidden working |
 | [Questions by unit](questions/README.md) | Every practice question, topic by topic |
 | [Tests](mock-tests/README.md) | Unit tests and mock tests |
@@ -53,4 +54,4 @@ A workbook for UGC NET **Paper 1** and **Paper 2, Computer Science and Applicati
 
 The **Design** button offers six looks; each reader's browser remembers the choice. To change the look that new visitors see, edit the word in `window.DESIGN = 'sheet'` in `index.html` (`sheet`, `docs`, `material`, `book`, `cards` or `night`). To share a link in one look, add `?design=book` before the `#`. The styles are in `assets/designs.css`.
 
-The pages are plain Markdown. After you add, rename or change a page, run `python3 tools/build_site.py`. It rebuilds the menu, the search and the pages in `questions/`. The **Basics** part of a page is made by `python3 tools/basics/build.py` from the text files in `tools/basics/`, so change those files and not the page. The **Examples** part of a page is made by `python3 tools/examples/build.py` (needs Python with networkx, GCC and Node.js), so change the sets there and not in the page. The rules for new pages are in the [master prompt](MASTER-PROMPT.md).
+The pages are plain Markdown. After you add, rename or change a page, run `python3 tools/build_site.py`. It rebuilds the menu, the search and the pages in `questions/`. The **Basics** part of a page is made by `python3 tools/basics/build.py` from the text files in `tools/basics/`, so change those files and not the page. The **Examples** part of a page is made by `python3 tools/examples/build.py` (needs Python with networkx, GCC and Node.js), so change the sets there and not in the page. The videos in `videos/` are made by the programs in `tools/videos/` from the same Basics text: `voice.py` speaks it with the open Kokoro voice model, `slides.js` draws the pictures and `make.py` joins them. `say.txt` holds the readings of hard lines and `pictures.txt` the drawings that are shown. The rules for new pages are in the [master prompt](MASTER-PROMPT.md).

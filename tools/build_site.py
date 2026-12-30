@@ -62,6 +62,26 @@ with open('questions/README.md', 'w', encoding='utf-8') as h:
             'The same questions are on the topic pages, and your answers are shared between the two.\n\n'
             'For past papers, open [past papers by year](../previous-papers/README.md).\n\n' + '\n'.join(index))
 
+# ---- videos/: one page for each unit video, with its topics as chapters (made by tools/videos)
+clock = lambda s: f'{int(s) // 60}:{int(s) % 60:02d}'
+films, chapters = [json.loads(read(f)) for f in sorted(glob.glob('videos/unit-*.json'))], {}
+films.sort(key=lambda v: (v['n'] != 2, v['n']))      # the course starts with Unit 2, Computer System Architecture
+for v in films:
+    f = f'videos/unit-{v["n"]:02d}'
+    ends = [t['at'] for t in v['topics'][1:]] + [v['len']]
+    for t, e in zip(v['topics'], ends): chapters[t['p']] = [url(f + '.md'), t['at'], round((e - t['at']) / 60) or 1]
+    with open(f + '.md', 'w', encoding='utf-8') as h:
+        h.write(f'# Video: Unit {v["n"]}, {v["name"]}\n\n[All videos](README.md)\n\n{round(v["len"] / 60)} minutes, {len(v["topics"])} topics, from zero. Choose a topic to jump to it.\n\n'
+                f'<video controls playsinline preload="metadata" src="{f}.mp4"><track kind="captions" srclang="en" label="English" src="{f}.vtt"></video>\n\n'
+                '## Topics in this video\n\n' + ''.join(f'- [{t["t"]}](..{url(f + ".md")}.md?t={t["at"]}) {clock(t["at"])} · [read the page](..{t["p"]}.md)\n' for t in v['topics']) +
+                f'\nTurn on captions with the CC button of the player. To watch without the internet, [download the video](https://khiruashish.github.io/net-prep-playbook/{f}.mp4 ":ignore") ({os.path.getsize(f + ".mp4") / 1e6:.0f} MB).\n\n'
+                'The voice is made by a computer. The words come from the **Basics** part of each topic.\n')
+if films:
+    with open('videos/README.md', 'w', encoding='utf-8') as h:
+        h.write(f'# Videos for Paper 2\n\nOne video for each unit{"" if len(films) == 10 else "; the other units follow soon"}. Every subtopic is explained from zero, with pictures and captions. Start with Computer System Architecture.\n\n| Unit | Topics | Length |\n|---|---|---|\n' +
+                ''.join(f'| [{v["n"]}. {v["name"]}](unit-{v["n"]:02d}.md) | {len(v["topics"])} | {round(v["len"] / 60)} min |\n' for v in films) +
+                f'\nTogether they last about {sum(v["len"] for v in films) / 3600:.1f} hours. After each topic, read its page and try the practice questions.\n')
+
 def group(*pages):
     return [[t or title(p), url(p)] for p, t in pages]
 
@@ -84,8 +104,9 @@ sections = [
     {'t': 'Revise', 'g': [['', group(('revision/formula-sheet.md', 'Formula sheet'), ('revision/important-facts.md', 'Important facts'))]]},
     {'t': 'Plan', 'g': [['', group(('examples.md', 'Worked examples'), ('exam-guide.md', 'Exam guide'), ('study-plan.md', 'Study plan'), ('syllabus/README.md', 'Syllabus'), ('progress-tracker.md', 'Tracker to print'))]]},
 ]
+if films: sections.insert(0, {'t': 'Videos', 'g': [['', group(('videos/README.md', 'All videos'))], ['Paper 2', [[f'{v["n"]}. {v["name"]}', f'/videos/unit-{v["n"]:02d}'] for v in films]]]})
 with open('assets/nav.js', 'w', encoding='utf-8') as f:
-    f.write('// Made by tools/build_site.py. Do not edit by hand.\nwindow.NAV = ' + json.dumps({'papers': papers, 'sections': sections}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    f.write('// Made by tools/build_site.py. Do not edit by hand.\nwindow.NAV = ' + json.dumps({'papers': papers, 'sections': sections, 'videos': chapters}, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 # ---- search: one entry for each heading, with the same ids that the site gives its headings
 STRIP = re.compile('[\u2000-\u206f\u2e00-\u2e7f\\\\\'!"#$%&()*+,./:;<=>?@\\[\\]^`{|}~]')

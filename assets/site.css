@@ -24,7 +24,7 @@ noscript { display: block; padding: 24px; }
 .bar { position: sticky; top: 0; z-index: 30; height: var(--head); display: flex; align-items: center; gap: 20px; padding: 0 20px; background: var(--paper); border-bottom: 1px solid var(--print); }
 .brand { font: 700 1.0625rem/1 var(--slab); color: var(--ink); text-decoration: none; white-space: nowrap; }
 .tabs { display: flex; gap: 4px; margin-left: 12px; align-self: stretch; }
-.tabs a { display: flex; align-items: center; padding: 3px 12px 0; color: var(--text); text-decoration: none; border-bottom: 3px solid transparent; font-weight: 500; white-space: nowrap; }
+.tabs a { display: flex; align-items: center; padding: 3px clamp(6px, .9vw, 12px) 0; color: var(--text); text-decoration: none; border-bottom: 3px solid transparent; font-weight: 500; white-space: nowrap; }
 .tabs a:hover { color: var(--rose); } .tabs a.on { color: var(--ink); border-color: var(--ink); font-weight: 650; }
 .find { margin-left: auto; background: none; border: 1px solid var(--print); border-radius: 4px; padding: 6px 14px; min-height: 40px; } .find:hover { border-color: var(--rose); }
 .menu { display: none; background: none; border: 1px solid var(--print); border-radius: 4px; padding: 6px 12px; min-height: 40px; }
@@ -82,6 +82,10 @@ body.bare .markdown-section { max-width: none; }
 details { margin: 0 0 16px; } summary { cursor: pointer; color: var(--rose); padding: 6px 0; font-weight: 550; }
 .crumb { margin: 0 0 6px; font-size: .97rem; color: var(--soft); } .crumb a { color: var(--soft); } .crumb a:hover { color: var(--rose); }
 .task-list-item { list-style: none; margin-left: -1.2em !important; }
+
+/* Videos */
+.markdown-section video { display: block; width: 100%; max-width: 60rem; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--print); margin: 0 0 24px; }
+.watch { color: var(--soft); } .watch a { font-weight: 600; } .playing > a:first-child { font-weight: 700; }
 
 /* Parts of a topic */
 .parts { position: sticky; top: var(--head); z-index: 10; display: flex; gap: 2px; margin: 22px 0 24px; background: var(--paper); border-bottom: 1px solid var(--print); overflow-x: auto; scrollbar-width: none; }

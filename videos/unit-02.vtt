@@ -1,0 +1,1774 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.932
+UGC NET, paper 2. Unit 2: Computer System Architecture. This video explains every subtopic from zero, in 12 topics.
+
+00:00:10.000 --> 00:00:12.796
+Topic 1. Logic gates and Boolean algebra.
+
+00:00:13.400 --> 00:00:24.129
+Two switches in one line light a bulb only if both are on: that is and. Two switches side by side light it if either is on: that is or. A computer is billions of such switches.
+
+00:00:25.000 --> 00:00:26.887
+First, some words that you will need.
+
+00:00:27.400 --> 00:00:30.224
+Digital: works with separate steps, 0 and 1.
+
+00:00:30.600 --> 00:00:34.171
+Voltage: electrical push; high is 1 and low is 0.
+
+00:00:34.600 --> 00:00:37.082
+Gate: a small circuit with a logical rule.
+
+00:00:37.600 --> 00:00:40.323
+Truth table: list of all inputs with the output.
+
+00:00:40.800 --> 00:00:42.949
+IC: many circuits on one chip.
+
+00:00:43.400 --> 00:00:49.894
+Here is the whole picture. Logic gates: Basic: and or not, Universal: nand nor, Special: XOR XNOR.
+
+00:00:50.800 --> 00:00:52.288
+Digital computers.
+
+00:00:52.800 --> 00:00:59.059
+A digital computer stores and handles everything as 0 and 1: numbers, letters, pictures and sound.
+
+00:00:59.600 --> 00:01:05.134
+An analog signal can take any value. A digital signal takes only two levels, 1 and 0.
+
+00:01:06.800 --> 00:01:09.003
+The advantages: Exact copies.
+
+00:01:09.400 --> 00:01:11.685
+Not much disturbed by small noise.
+
+00:01:12.000 --> 00:01:13.265
+Can be programmed.
+
+00:01:13.800 --> 00:01:16.743
+The limits: Real-world signals must be converted.
+
+00:01:17.200 --> 00:01:18.424
+Rounding errors.
+
+00:01:19.000 --> 00:01:21.989
+Where it helps: Phones, banking, control of machines.
+
+00:01:22.600 --> 00:01:23.785
+Logic gates.
+
+00:01:24.200 --> 00:01:26.998
+A gate takes one or more bits and gives one bit.
+
+00:01:27.600 --> 00:01:29.788
+The main points. and: 1 if all are 1.
+
+00:01:30.200 --> 00:01:31.738
+or: 1 if any is 1.
+
+00:01:32.200 --> 00:01:33.537
+not: opposite.
+
+00:01:34.000 --> 00:01:35.371
+nand: not of and.
+
+00:01:35.800 --> 00:01:37.079
+nor: not of or.
+
+00:01:37.400 --> 00:01:39.441
+XOR: 1 if the inputs differ.
+
+00:01:39.800 --> 00:01:41.618
+XNOR: 1 if they are equal.
+
+00:01:42.200 --> 00:01:48.804
+These are the symbols of the seven gates. A small circle at the output means not. Learn to recognise each shape.
+
+00:01:50.400 --> 00:01:53.570
+Where it helps: Alarm systems, adders, comparators.
+
+00:01:54.200 --> 00:01:55.555
+Universal gates.
+
+00:01:56.000 --> 00:01:59.196
+nand alone, or nor alone, can build every other gate.
+
+00:01:59.800 --> 00:02:04.510
+For example: not from nand: join both inputs. A nand A equals A bar.
+
+00:02:05.200 --> 00:02:08.717
+Here are not, and, and or, each built only from nand gates.
+
+00:02:10.400 --> 00:02:13.545
+The advantage: A factory needs only one kind of gate.
+
+00:02:14.200 --> 00:02:16.466
+The limit: May need more gates in total.
+
+00:02:17.000 --> 00:02:18.941
+Boolean algebra in circuits.
+
+00:02:19.400 --> 00:02:25.063
+Each gate is an operation, so a circuit is an expression. Shorter expression, smaller circuit.
+
+00:02:25.600 --> 00:02:32.560
+In this circuit A and B enter an and gate, C enters a not gate, and an or gate joins both results to give Y.
+
+00:02:34.200 --> 00:02:37.255
+The advantage: Fewer gates: cheaper, cooler, faster.
+
+00:02:37.800 --> 00:02:39.392
+Integrated circuits.
+
+00:02:39.800 --> 00:02:42.652
+Many gates made together on a small piece of silicon.
+
+00:02:43.200 --> 00:02:48.387
+The main points. SSI, MSI, LSI, VLSI: growing number of gates.
+
+00:02:48.800 --> 00:02:50.880
+TTL: common old family.
+
+00:02:51.200 --> 00:02:53.148
+ECL: very fast, hot.
+
+00:02:53.600 --> 00:02:55.613
+CMOS: low power, used today.
+
+00:02:56.200 --> 00:02:58.637
+The advantage: Small, cheap, reliable.
+
+00:02:59.200 --> 00:03:01.331
+The limits: Cannot be repaired inside.
+
+00:03:01.800 --> 00:03:04.329
+Harmed by heat and static electricity.
+
+00:03:05.600 --> 00:03:08.572
+Topic 2. K-maps and combinational circuits.
+
+00:03:09.200 --> 00:03:16.914
+A vending machine gives a drink from the buttons pressed now. It need not remember yesterday. Circuits without memory are called combinational.
+
+00:03:17.800 --> 00:03:19.688
+First, some words that you will need.
+
+00:03:20.200 --> 00:03:23.778
+Combinational: output depends only on the present inputs.
+
+00:03:24.200 --> 00:03:26.515
+Minterm: one row of the truth table.
+
+00:03:27.000 --> 00:03:30.256
+K-map: a table that puts similar rows side by side.
+
+00:03:30.800 --> 00:03:32.899
+Don't care: a case that never happens.
+
+00:03:33.400 --> 00:03:39.546
+Here is the whole picture: Problem in words, then Truth table, then K-map, then Short expression, then Circuit.
+
+00:03:40.400 --> 00:03:42.420
+Map simplification, K-map.
+
+00:03:42.800 --> 00:03:50.409
+Put the 1s in a grid where neighbours differ in one variable. Circle groups of 1, 2, 4 or 8. Bigger groups give shorter terms.
+
+00:03:51.000 --> 00:03:57.722
+This map has two groups. The four ones in the middle form one group, and the four corners form the other, because the edges touch.
+
+00:03:59.400 --> 00:04:01.552
+The advantages: Visual and quick.
+
+00:04:02.000 --> 00:04:03.927
+Fewer mistakes than algebra.
+
+00:04:04.600 --> 00:04:07.290
+The limit: Hard beyond 4 or 5 variables.
+
+00:04:07.800 --> 00:04:12.966
+A common mistake. The edges touch each other: the left column is a neighbour of the right one.
+
+00:04:13.600 --> 00:04:15.222
+Half adder and full adder.
+
+00:04:15.600 --> 00:04:23.128
+A half adder adds 2 bits: sum equals A XOR B, carry equals AB. A full adder also takes a carry from the right.
+
+00:04:23.800 --> 00:04:28.249
+For example: 1 plus 1 equals 10 in binary: sum 0, carry 1.
+
+00:04:28.800 --> 00:04:38.081
+On the first drawing, a half adder: an XOR gate gives the sum and an and gate gives the carry. The second is a full adder: two half adders and one or gate.
+
+00:04:39.600 --> 00:04:44.627
+The limit: In a chain of full adders the carry travels slowly; look-ahead carry is faster.
+
+00:04:45.200 --> 00:04:48.162
+Where it helps: The arithmetic unit of a processor.
+
+00:04:48.800 --> 00:04:50.488
+Decoder and encoder.
+
+00:04:51.000 --> 00:04:57.277
+A decoder turns an n-bit number into one active line of 2 to the power n. An encoder does the reverse.
+
+00:04:57.800 --> 00:05:02.595
+Picture it like this. A lift: you press 3 and only the lamp of floor 3 lights.
+
+00:05:03.200 --> 00:05:07.818
+A 2 to 4 decoder. Two input bits choose exactly one of four and gates.
+
+00:05:09.400 --> 00:05:13.369
+Where it helps: Choosing a memory chip, seven-segment display, keyboards.
+
+00:05:14.000 --> 00:05:16.212
+Multiplexer and demultiplexer.
+
+00:05:16.600 --> 00:05:24.666
+A multiplexer, mux, selects one of many inputs and sends it on one line. A demultiplexer sends one input to one of many lines.
+
+00:05:25.200 --> 00:05:29.501
+Picture it like this. A television remote chooses one channel from many.
+
+00:05:30.200 --> 00:05:36.105
+You can think of a multiplexer as a switch. The select bits 1 0 connect input 2 to the output.
+
+00:05:37.800 --> 00:05:39.547
+Look at the picture for a moment.
+
+00:05:44.200 --> 00:05:46.277
+The advantages: Saves wires.
+
+00:05:46.600 --> 00:05:48.825
+One mux can make any Boolean function.
+
+00:05:49.400 --> 00:05:51.348
+The limit: Adds a small delay.
+
+00:05:52.000 --> 00:05:54.759
+Where it helps: Telephone lines, data buses.
+
+00:05:55.400 --> 00:05:56.428
+Comparator.
+
+00:05:56.800 --> 00:06:00.200
+Tells whether A is greater than, equal to or less than B.
+
+00:06:00.800 --> 00:06:03.639
+Where it helps: Sorting hardware, temperature control.
+
+00:06:04.800 --> 00:06:07.681
+Topic 3. Flip-flops and sequential circuits.
+
+00:06:08.400 --> 00:06:17.320
+Press a bell and it rings only while you press: no memory. Press a light switch and the light stays on: memory. A flip-flop is a switch that remembers one bit.
+
+00:06:18.200 --> 00:06:20.087
+First, some words that you will need.
+
+00:06:20.600 --> 00:06:22.883
+Clock: a regular beat of 0 and 1.
+
+00:06:23.400 --> 00:06:25.090
+Edge: the moment of change.
+
+00:06:25.600 --> 00:06:27.287
+State: what is stored now.
+
+00:06:27.800 --> 00:06:30.089
+Latch: follows the input while enabled.
+
+00:06:30.600 --> 00:06:33.142
+Flip-flop: changes only at a clock edge.
+
+00:06:33.600 --> 00:06:38.175
+Here is the whole picture: Input, then Logic, then Flip-flops, then Output.
+
+00:06:39.000 --> 00:06:40.505
+Sequential circuits.
+
+00:06:41.000 --> 00:06:49.170
+The output depends on the inputs now and on what happened before. Synchronous circuits change with a clock; asynchronous circuits change at once.
+
+00:06:49.800 --> 00:06:52.662
+The advantage: Can count, store and follow steps.
+
+00:06:53.200 --> 00:06:55.550
+The limit: Need a clock and careful timing.
+
+00:06:56.200 --> 00:06:59.084
+Where it helps: Counters, traffic lights, processors.
+
+00:06:59.600 --> 00:07:00.941
+Flip-flops.
+
+00:07:01.400 --> 00:07:04.320
+A flip-flop stores one bit until told to change.
+
+00:07:05.000 --> 00:07:08.587
+The main points. SR: set and reset; 1, 1 is forbidden.
+
+00:07:09.000 --> 00:07:11.565
+JK: like SR, but 1, 1 toggles.
+
+00:07:12.000 --> 00:07:13.248
+D: stores D.
+
+00:07:13.600 --> 00:07:15.716
+T: toggles when T equals 1.
+
+00:07:16.400 --> 00:07:22.486
+A latch follows D for the whole time while the clock is high. A flip-flop copies D only at the rising edge.
+
+00:07:24.000 --> 00:07:27.105
+The advantages: JK has no forbidden input.
+
+00:07:27.600 --> 00:07:29.495
+D is the simplest to use.
+
+00:07:30.000 --> 00:07:32.530
+The limits: Each bit needs its own flip-flop.
+
+00:07:33.000 --> 00:07:35.415
+Setup and hold times must be obeyed.
+
+00:07:36.000 --> 00:07:38.622
+Where it helps: Registers, counters, memory.
+
+00:07:39.200 --> 00:07:40.277
+Registers.
+
+00:07:40.800 --> 00:07:46.282
+A row of flip-flops that stores a word. A shift register moves the bits one place at each clock.
+
+00:07:46.800 --> 00:07:52.459
+A 4-bit shift register: the output of each flip-flop goes to the next one, and all share one clock.
+
+00:07:54.000 --> 00:07:58.678
+Where it helps: Serial to parallel conversion, multiply or divide by 2.
+
+00:07:59.200 --> 00:08:00.040
+Counters.
+
+00:08:00.400 --> 00:08:08.788
+A register that goes through a fixed order of states. In a ripple counter one flip-flop drives the next. In a synchronous counter all share the clock.
+
+00:08:09.400 --> 00:08:15.014
+For example: n flip-flops count at most 2 to the power n states: 3 count 0 to 7.
+
+00:08:15.600 --> 00:08:22.282
+A 3-bit ripple counter. Each flip-flop is clocked by the one before it, so each output changes half as often.
+
+00:08:23.800 --> 00:08:25.900
+The advantages: Ripple: simple.
+
+00:08:26.200 --> 00:08:27.577
+Synchronous: fast.
+
+00:08:28.200 --> 00:08:30.183
+The limits: Ripple: delays add up.
+
+00:08:30.600 --> 00:08:32.172
+Synchronous: more gates.
+
+00:08:32.800 --> 00:08:36.356
+Where it helps: Digital clocks, counting events, frequency division.
+
+00:08:37.000 --> 00:08:38.111
+Memory unit.
+
+00:08:38.600 --> 00:08:42.923
+Many registers with an address each. Give an address and say read or write.
+
+00:08:43.600 --> 00:08:49.566
+For example: 1024 words of 8 bits: 10 address lines and 8 data lines.
+
+00:08:50.200 --> 00:08:55.375
+Address lines choose a word, data lines carry it, and the control lines say read or write.
+
+00:08:57.000 --> 00:09:00.726
+Where it helps: Main memory, cache, registers of small devices.
+
+00:09:02.000 --> 00:09:04.305
+Topic 4. Data representation.
+
+00:09:05.000 --> 00:09:13.989
+You write twelve as 12, as 12 or as a dozen. The amount is the same and the way of writing changes. A computer writes everything with 0 and 1.
+
+00:09:14.800 --> 00:09:16.688
+First, some words that you will need.
+
+00:09:17.200 --> 00:09:19.324
+Base: how many different digits are used.
+
+00:09:19.800 --> 00:09:21.463
+Bit: a binary digit.
+
+00:09:22.000 --> 00:09:24.678
+Complement: a form used for negative numbers.
+
+00:09:25.200 --> 00:09:27.065
+Mantissa: the main digits.
+
+00:09:27.600 --> 00:09:29.594
+Exponent: where the point goes.
+
+00:09:30.000 --> 00:09:32.174
+Overflow: the answer does not fit.
+
+00:09:32.600 --> 00:09:39.030
+Here is the whole picture. Data in a computer: Whole numbers, Real numbers, Characters, Error-checking bits.
+
+00:09:40.000 --> 00:09:41.150
+Data types.
+
+00:09:41.600 --> 00:09:49.734
+Bits have no meaning alone. The type tells whether 01000001 is the number 65 or the letter A.
+
+00:09:50.400 --> 00:09:53.537
+The main points. Integer, real, character, logical.
+
+00:09:54.000 --> 00:09:55.689
+ASCII: 7-bit code.
+
+00:09:56.000 --> 00:09:57.951
+Unicode: for all languages.
+
+00:09:58.600 --> 00:10:01.521
+Where it helps: Choosing how a machine word is to be read.
+
+00:10:02.200 --> 00:10:04.241
+Number systems and conversion.
+
+00:10:04.600 --> 00:10:10.681
+The place decides the value. To go to base 2, divide by 2 again and again and read the remainders upwards.
+
+00:10:11.200 --> 00:10:14.548
+The main points. One octal digit equals 3 bits.
+
+00:10:15.000 --> 00:10:17.724
+One hexadecimal digit equals 4 bits.
+
+00:10:18.400 --> 00:10:23.987
+For example: 13: remainders 1, 0, 1, 1 read upwards give 1101.
+
+00:10:24.600 --> 00:10:27.527
+The advantage: Hexadecimal is short for people.
+
+00:10:28.200 --> 00:10:29.150
+Complements.
+
+00:10:29.600 --> 00:10:36.125
+The 1's complement changes each bit. The 2's complement adds 1 to that. Then subtraction becomes addition.
+
+00:10:36.800 --> 00:10:47.626
+For example: minus 5 in 8 bits: 00000101, then 11111010, then 11111011.
+
+00:10:48.200 --> 00:10:56.683
+The wheel shows 4-bit numbers. 0 to 7 are written as usual. From 1000 on, the same bits mean minus 8 to minus 1.
+
+00:10:58.200 --> 00:11:00.913
+The advantages: One adder for plus and minus.
+
+00:11:01.400 --> 00:11:02.725
+Only one zero.
+
+00:11:03.400 --> 00:11:09.767
+The limit: Range is not equal on both sides: minus 128 to 127.
+
+00:11:10.400 --> 00:11:12.301
+Fixed-point representation.
+
+00:11:12.800 --> 00:11:16.059
+The point stays at one place, as in rupees and paise.
+
+00:11:16.600 --> 00:11:19.912
+The advantage: Simple, fast and exact in its range.
+
+00:11:20.600 --> 00:11:22.200
+The limit: Small range.
+
+00:11:22.800 --> 00:11:26.127
+Where it helps: Money, small controllers, signal processing.
+
+00:11:26.800 --> 00:11:28.777
+Floating-point representation.
+
+00:11:29.200 --> 00:11:33.980
+Like scientific notation: sign, exponent, mantissa. The point can move.
+
+00:11:34.600 --> 00:11:41.214
+Picture it like this. 6.02 times 10 to the power 23 writes a huge number with few digits.
+
+00:11:41.800 --> 00:11:51.444
+For example: 0.1 cannot be stored exactly in base 2, so 0.1 plus 0.2 is not exactly 0.3 in most languages.
+
+00:11:52.000 --> 00:11:57.503
+Single precision has 1 sign bit, 8 bits for the exponent and 23 bits for the fraction.
+
+00:11:59.200 --> 00:12:01.369
+The advantage: Very wide range.
+
+00:12:02.000 --> 00:12:03.620
+The limits: Rounding errors.
+
+00:12:04.000 --> 00:12:04.682
+Slower.
+
+00:12:05.200 --> 00:12:07.899
+Where it helps: Science, graphics, machine learning.
+
+00:12:08.400 --> 00:12:09.939
+Error detection codes.
+
+00:12:10.400 --> 00:12:16.205
+Extra bits show that something changed on the way. A parity bit makes the number of 1s even or odd.
+
+00:12:16.800 --> 00:12:20.615
+The main points. Hamming code: finds and corrects one wrong bit.
+
+00:12:21.000 --> 00:12:22.920
+CRC: finds bursts.
+
+00:12:23.600 --> 00:12:26.713
+The advantage: Parity: only one extra bit.
+
+00:12:27.400 --> 00:12:29.800
+The limit: Parity misses two wrong bits.
+
+00:12:30.400 --> 00:12:32.639
+Where it helps: Memory, networks, discs.
+
+00:12:33.200 --> 00:12:34.748
+Computer arithmetic.
+
+00:12:35.200 --> 00:12:42.937
+Addition and subtraction use the adder. Multiplication is repeated shift and add. Division is repeated shift and subtract.
+
+00:12:43.600 --> 00:12:47.410
+The main points. Booth's method: fewer additions for signed numbers.
+
+00:12:47.800 --> 00:12:50.076
+Restoring and non-restoring division.
+
+00:12:50.600 --> 00:12:54.778
+The advantage: Subtraction needs no extra circuit with 2's complement.
+
+00:12:55.400 --> 00:12:58.092
+The limit: Results may overflow or be rounded.
+
+00:12:58.600 --> 00:13:05.061
+A common mistake. Overflow in 2's complement: two numbers with the same sign give an answer with the other sign.
+
+00:13:06.200 --> 00:13:09.615
+Topic 5. Register transfer and microoperations.
+
+00:13:10.400 --> 00:13:22.591
+A clerk takes a number from box 1, adds the number in box 2 and puts the result in box 3. Written shortly: R3 gets R1 plus R2. That short line is register transfer language.
+
+00:13:23.400 --> 00:13:25.288
+First, some words that you will need.
+
+00:13:25.800 --> 00:13:28.933
+Register: a small fast store inside the CPU.
+
+00:13:29.400 --> 00:13:32.962
+Micro-operation: one tiny step in one clock beat.
+
+00:13:33.400 --> 00:13:34.822
+Bus: shared wires.
+
+00:13:35.200 --> 00:13:36.804
+gets: gets the value of.
+
+00:13:37.200 --> 00:13:40.107
+Three-state: can be 0, 1 or disconnected.
+
+00:13:40.600 --> 00:13:44.375
+Here is the whole picture: R1, then Common bus, then R2.
+
+00:13:45.200 --> 00:13:47.095
+Register transfer language.
+
+00:13:47.600 --> 00:13:55.249
+A shorthand that says what moves where, and when. P: R2 gets R1 means that if P equals 1, R1 is copied to R2.
+
+00:13:55.800 --> 00:13:58.007
+The advantages: Short and exact.
+
+00:13:58.400 --> 00:13:59.895
+Shows hardware needs.
+
+00:14:00.400 --> 00:14:03.190
+The limit: Not a program that you can run directly.
+
+00:14:03.800 --> 00:14:06.007
+Where it helps: Design of processors.
+
+00:14:06.600 --> 00:14:10.662
+A common mistake. R1 keeps its value. It is a copy, not a move.
+
+00:14:11.200 --> 00:14:12.985
+Bus and memory transfers.
+
+00:14:13.400 --> 00:14:19.531
+One set of shared wires joins all registers. Multiplexers or three-state buffers choose who speaks.
+
+00:14:20.200 --> 00:14:24.808
+The main points. Memory read: DR gets the memory word at address AR.
+
+00:14:25.200 --> 00:14:28.605
+Memory write: the memory word at address AR gets R1.
+
+00:14:29.200 --> 00:14:34.660
+For example: 8 registers of 16 bits: 16 multiplexers of size 8 by 1.
+
+00:14:35.200 --> 00:14:40.905
+A common bus for four registers. One multiplexer for each line chooses which register speaks.
+
+00:14:42.600 --> 00:14:44.729
+The advantage: Far fewer wires.
+
+00:14:45.400 --> 00:14:47.686
+The limit: Only one sender at a time.
+
+00:14:48.200 --> 00:14:50.302
+Arithmetic micro-operations.
+
+00:14:50.800 --> 00:14:56.928
+Add, subtract, increase by 1, decrease by 1. Subtraction is R1 plus R2 bar plus 1.
+
+00:14:57.600 --> 00:15:00.577
+Where it helps: Adding, counting, address calculation.
+
+00:15:01.200 --> 00:15:03.082
+Logic micro-operations.
+
+00:15:03.600 --> 00:15:05.163
+Work on each bit alone.
+
+00:15:05.800 --> 00:15:08.198
+The main points. or: set chosen bits.
+
+00:15:08.600 --> 00:15:10.580
+and: clear chosen bits, mask.
+
+00:15:11.000 --> 00:15:12.827
+XOR: flip chosen bits.
+
+00:15:13.400 --> 00:15:24.279
+For example: Keep the right half of 10110110: and with 00001111 gives 00000110.
+
+00:15:24.800 --> 00:15:28.910
+Where it helps: Setting flags, reading parts of a word, simple encryption.
+
+00:15:29.600 --> 00:15:31.322
+Shift micro-operations.
+
+00:15:31.800 --> 00:15:33.495
+Move all bits one place.
+
+00:15:34.000 --> 00:15:36.516
+The main points. Logical: 0 enters.
+
+00:15:37.000 --> 00:15:39.660
+Circular: the lost bit returns at the other end.
+
+00:15:40.000 --> 00:15:41.813
+Arithmetic: keeps the sign.
+
+00:15:42.400 --> 00:15:48.977
+For example: Left shift of 0011, 3, gives 0110, 6: multiply by 2.
+
+00:15:49.600 --> 00:15:54.328
+Compare the kinds of shift on the same 8 bits, and watch which bit enters at the end.
+
+00:15:56.000 --> 00:16:00.063
+Where it helps: Quick times 2 and divided by 2, serial transfer.
+
+00:16:01.200 --> 00:16:04.067
+Topic 6. Basic computer organization.
+
+00:16:04.800 --> 00:16:13.637
+A cook reads step 1 of a recipe, does it, reads step 2, and so on. A basic computer does the same: fetch an instruction, understand it, do it, go on.
+
+00:16:14.400 --> 00:16:16.288
+First, some words that you will need.
+
+00:16:16.800 --> 00:16:19.221
+Instruction: one order to the CPU.
+
+00:16:19.600 --> 00:16:21.039
+Opcode: what to do.
+
+00:16:21.400 --> 00:16:23.109
+Address: where the data is.
+
+00:16:23.600 --> 00:16:26.402
+Program counter: where the next instruction is.
+
+00:16:26.800 --> 00:16:29.307
+Accumulator: the main working register.
+
+00:16:29.800 --> 00:16:31.732
+Interrupt: a call for attention.
+
+00:16:32.200 --> 00:16:37.903
+Here is the whole picture: Fetch, then Decode, then Find the operand, then Execute, and round again.
+
+00:16:38.800 --> 00:16:40.777
+Stored-program organisation.
+
+00:16:41.200 --> 00:16:47.005
+Program and data lie in the same memory. To change the job, change the program and not the wires.
+
+00:16:47.600 --> 00:16:50.017
+The advantage: One machine, many jobs.
+
+00:16:50.600 --> 00:16:54.188
+The limits: CPU waits for memory, the von Neumann bottleneck.
+
+00:16:54.600 --> 00:16:56.800
+A wrong program can damage itself.
+
+00:16:57.400 --> 00:16:58.947
+Computer registers.
+
+00:16:59.400 --> 00:17:01.441
+Each register has one duty.
+
+00:17:02.000 --> 00:17:04.207
+The main points. PC: next address.
+
+00:17:04.600 --> 00:17:06.393
+AR: address for memory.
+
+00:17:06.800 --> 00:17:08.544
+DR: data from memory.
+
+00:17:09.000 --> 00:17:10.815
+IR: present instruction.
+
+00:17:11.200 --> 00:17:12.939
+AC: accumulator.
+
+00:17:13.400 --> 00:17:14.740
+TR: temporary.
+
+00:17:15.400 --> 00:17:23.741
+Follow the arrows: the program counter gives the address, memory gives the word, and the word goes to the instruction register or the accumulator.
+
+00:17:25.400 --> 00:17:27.544
+The advantage: Faster than memory.
+
+00:17:28.200 --> 00:17:29.790
+The limit: Only a few.
+
+00:17:30.400 --> 00:17:31.927
+Computer instructions.
+
+00:17:32.400 --> 00:17:37.849
+Three kinds in the basic computer: memory-reference, register-reference and input-output.
+
+00:17:38.400 --> 00:17:44.016
+For example: A 16-bit word: 1 bit for indirect, 3 for the opcode, 12 for the address.
+
+00:17:44.600 --> 00:17:49.735
+Where it helps: Together they must be able to move, calculate, decide and do input-output.
+
+00:17:50.400 --> 00:17:51.840
+Timing and control.
+
+00:17:52.200 --> 00:17:56.720
+A clock gives the beat and the control unit opens the right paths in each beat.
+
+00:17:57.400 --> 00:18:01.414
+The main points. Hardwired: built from gates, fast, hard to change.
+
+00:18:01.800 --> 00:18:05.736
+Microprogrammed: read from a small memory, slower, easy to change.
+
+00:18:06.400 --> 00:18:08.655
+The advantages: Hardwired: fast.
+
+00:18:09.000 --> 00:18:11.182
+Microprogrammed: easy to change.
+
+00:18:11.800 --> 00:18:14.079
+The limits: Hardwired: hard to change.
+
+00:18:14.400 --> 00:18:16.122
+Microprogrammed: slower.
+
+00:18:16.800 --> 00:18:18.211
+Instruction cycle.
+
+00:18:18.600 --> 00:18:23.343
+Fetch, decode, read the effective address if indirect, execute. Then again.
+
+00:18:24.000 --> 00:18:28.279
+Picture it like this. Reading, understanding and doing each line of a list.
+
+00:18:28.800 --> 00:18:33.764
+Where it helps: Every program, from a game to a payroll, is only this cycle repeated.
+
+00:18:34.400 --> 00:18:36.300
+Memory-reference instructions.
+
+00:18:36.800 --> 00:18:44.785
+They use data in memory: and, add, LDA, load, STA, store, BUN, jump, BSA, call, ISZ, add 1 and skip if zero.
+
+00:18:45.400 --> 00:18:47.837
+The limit: Each memory visit costs time.
+
+00:18:48.400 --> 00:18:50.266
+Input-output and interrupt.
+
+00:18:50.800 --> 00:18:57.305
+A flag shows that a device is ready. The CPU can keep asking, polling, or the device can call, interrupt.
+
+00:18:58.000 --> 00:19:02.055
+Picture it like this. Looking at the door every minute, or fitting a doorbell.
+
+00:19:02.600 --> 00:19:06.258
+The advantage: Interrupt: CPU does other work meanwhile.
+
+00:19:06.800 --> 00:19:11.209
+The limit: Interrupt: extra hardware, and saving the present work costs time.
+
+00:19:12.400 --> 00:19:15.468
+Topic 7. Assembly and microprogrammed control.
+
+00:19:16.200 --> 00:19:25.506
+A processor understands only numbers such as 2004. People prefer words such as LDAA. Assembly language is that thin layer of words.
+
+00:19:26.400 --> 00:19:28.287
+First, some words that you will need.
+
+00:19:28.800 --> 00:19:30.799
+Machine language: numbers only.
+
+00:19:31.200 --> 00:19:33.532
+Mnemonic: a short word for an instruction.
+
+00:19:34.000 --> 00:19:35.925
+Label: a name for an address.
+
+00:19:36.400 --> 00:19:38.604
+Assembler: the program that translates.
+
+00:19:39.000 --> 00:19:42.124
+Microinstruction: one step of control signals.
+
+00:19:42.600 --> 00:19:47.972
+Here is the whole picture: Assembly program, then Assembler, then Machine code, then CPU.
+
+00:19:48.800 --> 00:19:50.078
+Machine language.
+
+00:19:50.600 --> 00:19:53.431
+The only language the CPU runs directly.
+
+00:19:54.000 --> 00:19:56.619
+The advantage: Fastest, no translation.
+
+00:19:57.200 --> 00:20:00.316
+The limit: Hard to read, write and move to another machine.
+
+00:20:01.000 --> 00:20:02.324
+Assembly language.
+
+00:20:02.800 --> 00:20:06.878
+One line for one machine instruction, with names in place of numbers.
+
+00:20:07.400 --> 00:20:09.970
+The advantages: Full control of the hardware.
+
+00:20:10.400 --> 00:20:12.138
+Small and quick programs.
+
+00:20:12.800 --> 00:20:14.506
+The limits: Long programs.
+
+00:20:15.000 --> 00:20:16.800
+Different for each processor.
+
+00:20:17.400 --> 00:20:21.198
+Where it helps: Device drivers, start-up code, tiny controllers.
+
+00:20:21.800 --> 00:20:22.638
+Assembler.
+
+00:20:23.000 --> 00:20:29.661
+Translates assembly to machine code. The first pass collects labels and addresses; the second pass makes the code.
+
+00:20:30.200 --> 00:20:32.553
+The advantage: Finds addresses for you.
+
+00:20:33.200 --> 00:20:35.546
+The limit: Made for one kind of processor.
+
+00:20:36.200 --> 00:20:41.388
+A common mistake. Two passes are needed because a jump may name a label that comes later.
+
+00:20:42.000 --> 00:20:43.162
+Program loops.
+
+00:20:43.600 --> 00:20:46.899
+Repeat a group of instructions until a count reaches zero.
+
+00:20:47.400 --> 00:20:50.032
+The advantage: Short program for long work.
+
+00:20:50.600 --> 00:20:53.416
+The limit: Some time goes on counting and jumping.
+
+00:20:54.000 --> 00:20:55.176
+Subroutines.
+
+00:20:55.600 --> 00:20:59.904
+A piece of code used from many places. The return address must be saved.
+
+00:21:00.600 --> 00:21:02.972
+The advantages: Write once, use often.
+
+00:21:03.400 --> 00:21:04.636
+Easy to test.
+
+00:21:05.200 --> 00:21:07.388
+The limit: Call and return take time.
+
+00:21:08.000 --> 00:21:09.751
+Input-output programming.
+
+00:21:10.200 --> 00:21:15.682
+The program checks a flag, moves a character, and repeats, or lets an interrupt start the transfer.
+
+00:21:16.200 --> 00:21:18.800
+The advantage: Simple to write with flags.
+
+00:21:19.400 --> 00:21:24.301
+The limit: Checking a flag again and again wastes the processor's time; interrupts avoid it.
+
+00:21:25.000 --> 00:21:26.230
+Control memory.
+
+00:21:26.600 --> 00:21:32.752
+A small memory inside the control unit. Each word, microinstruction, says which signals to switch on.
+
+00:21:33.400 --> 00:21:37.721
+Picture it like this. A music box: the pins on the drum play the tune.
+
+00:21:38.400 --> 00:21:42.991
+The advantage: A change of microprogram changes the machine's instructions.
+
+00:21:43.600 --> 00:21:45.562
+The limit: Reading it takes time.
+
+00:21:46.200 --> 00:21:47.587
+Address sequencing.
+
+00:21:48.000 --> 00:21:53.821
+How the next microinstruction is chosen: next in line, jump, mapping from the opcode, or return.
+
+00:21:54.400 --> 00:21:59.045
+Where it helps: Going on, jumping, calling and returning inside a microprogram.
+
+00:21:59.600 --> 00:22:01.380
+Design of the control unit.
+
+00:22:01.800 --> 00:22:07.947
+Horizontal microinstructions are wide and act in parallel. Vertical ones are short and need decoding.
+
+00:22:08.600 --> 00:22:10.928
+The advantages: Horizontal: fast.
+
+00:22:11.400 --> 00:22:13.118
+Vertical: small memory.
+
+00:22:13.800 --> 00:22:16.014
+The limits: Horizontal: much memory.
+
+00:22:16.400 --> 00:22:17.798
+Vertical: slower.
+
+00:22:19.000 --> 00:22:21.392
+Topic 8. Central processing unit.
+
+00:22:22.000 --> 00:22:31.862
+A carpenter's bench has a few tools within reach and a store room far away. Registers are the tools at hand, memory is the store room, and the CPU is the carpenter.
+
+00:22:32.600 --> 00:22:34.487
+First, some words that you will need.
+
+00:22:35.000 --> 00:22:37.132
+ALU: the part that calculates.
+
+00:22:37.600 --> 00:22:39.799
+Control unit: the part that directs.
+
+00:22:40.200 --> 00:22:42.140
+Operand: the data worked on.
+
+00:22:42.600 --> 00:22:44.797
+Stack: a pile: last in, first out.
+
+00:22:45.200 --> 00:22:48.203
+Effective address: the final address of the operand.
+
+00:22:48.600 --> 00:22:53.262
+Here is the whole picture. CPU: ALU, Control unit, Registers.
+
+00:22:54.200 --> 00:22:56.478
+General register organisation.
+
+00:22:57.000 --> 00:23:02.455
+Several registers feed the ALU through selectors, and the result goes back to a register.
+
+00:23:03.000 --> 00:23:09.024
+Two multiplexers choose the inputs of the ALU. A decoder chooses the register that stores the result.
+
+00:23:10.600 --> 00:23:13.198
+The advantage: Fast, little use of memory.
+
+00:23:13.800 --> 00:23:17.406
+The limit: Longer instructions, because registers must be named.
+
+00:23:18.000 --> 00:23:19.599
+Stack organisation.
+
+00:23:20.000 --> 00:23:22.999
+Work on the top of a pile: push puts, pop takes.
+
+00:23:23.600 --> 00:23:29.378
+For example: 3 4 plus 5 times means, 3 plus 4, times 5 equals 35.
+
+00:23:30.000 --> 00:23:35.872
+This stack grows down in memory. Push lowers the stack pointer and writes. Pop reads and raises it.
+
+00:23:37.400 --> 00:23:40.986
+The advantages: Very short instructions with no addresses.
+
+00:23:41.400 --> 00:23:43.515
+Good for brackets and function calls.
+
+00:23:44.200 --> 00:23:46.309
+The limit: Only the top can be used.
+
+00:23:47.000 --> 00:23:48.512
+Instruction formats.
+
+00:23:49.000 --> 00:23:50.704
+By the number of addresses.
+
+00:23:51.400 --> 00:23:54.108
+The main points. Three: add R1, A, B.
+
+00:23:54.600 --> 00:23:56.086
+Two: add R1, B.
+
+00:23:56.400 --> 00:23:58.852
+One: add B, uses the accumulator.
+
+00:23:59.200 --> 00:24:01.140
+Zero: add, uses the stack.
+
+00:24:01.800 --> 00:24:04.582
+The advantages: More addresses, shorter program.
+
+00:24:05.000 --> 00:24:07.212
+Fewer addresses, shorter instruction.
+
+00:24:07.800 --> 00:24:09.117
+Addressing modes.
+
+00:24:09.600 --> 00:24:11.490
+Ways to say where the data is.
+
+00:24:12.000 --> 00:24:18.047
+Picture it like this. Here is 10 rupees, it is in drawer 5, drawer 5 has a note that says where it is.
+
+00:24:18.600 --> 00:24:21.173
+The main points. Immediate: the value itself.
+
+00:24:21.600 --> 00:24:23.152
+Direct: its address.
+
+00:24:23.600 --> 00:24:25.703
+Indirect: address of the address.
+
+00:24:26.200 --> 00:24:27.190
+Register.
+
+00:24:27.600 --> 00:24:30.015
+Indexed: base plus index, for arrays.
+
+00:24:30.400 --> 00:24:33.003
+Relative: PC plus distance, for jumps.
+
+00:24:33.600 --> 00:24:36.967
+The advantage: Short programs, easy arrays and loops.
+
+00:24:37.600 --> 00:24:40.441
+The limit: Some modes need extra memory visits.
+
+00:24:41.000 --> 00:24:41.711
+risc.
+
+00:24:42.200 --> 00:24:46.677
+Few, simple instructions of one length, with only load and store touching memory.
+
+00:24:47.200 --> 00:24:49.401
+The advantages: Easy pipelining.
+
+00:24:49.800 --> 00:24:50.787
+Low power.
+
+00:24:51.400 --> 00:24:53.770
+The limit: More instructions in a program.
+
+00:24:54.400 --> 00:24:57.164
+Where it helps: Phones and tablets, arm, risc-V.
+
+00:24:57.800 --> 00:24:58.458
+cisc.
+
+00:24:59.000 --> 00:25:02.258
+Many instructions, some very powerful and of different lengths.
+
+00:25:02.800 --> 00:25:04.977
+The advantages: Shorter programs.
+
+00:25:05.400 --> 00:25:07.266
+Old software keeps working.
+
+00:25:07.800 --> 00:25:10.535
+The limit: Complex control, harder to pipeline.
+
+00:25:11.200 --> 00:25:13.548
+Where it helps: x86 computers.
+
+00:25:14.800 --> 00:25:17.621
+Topic 9. Pipelining and vector processing.
+
+00:25:18.400 --> 00:25:28.338
+One person washes, dries and packs a plate before touching the next. Three people in a line do more: while one dries, another already washes the next. That is a pipeline.
+
+00:25:29.200 --> 00:25:31.088
+First, some words that you will need.
+
+00:25:31.600 --> 00:25:33.463
+Stage: one part of the work.
+
+00:25:34.000 --> 00:25:36.064
+Latency: time for one item.
+
+00:25:36.600 --> 00:25:38.909
+Throughput: items finished per second.
+
+00:25:39.400 --> 00:25:41.548
+Hazard: a problem that stops the line.
+
+00:25:42.000 --> 00:25:43.746
+Vector: a row of numbers.
+
+00:25:44.200 --> 00:25:45.875
+Here is the whole picture.
+
+00:25:50.400 --> 00:25:51.835
+Parallel processing.
+
+00:25:52.200 --> 00:25:54.302
+Doing several things at the same time.
+
+00:25:55.000 --> 00:25:58.560
+The main points. SISD: one instruction, one data.
+
+00:25:59.000 --> 00:26:01.383
+SIMD: one instruction, many data.
+
+00:26:01.800 --> 00:26:03.266
+MISD: rare.
+
+00:26:03.600 --> 00:26:07.025
+MIMD: many processors, each with its own work.
+
+00:26:07.600 --> 00:26:09.983
+The advantage: More work in the same time.
+
+00:26:10.600 --> 00:26:13.447
+The limit: Not every job can be split, Amdahl's law.
+
+00:26:14.000 --> 00:26:15.020
+Pipelining.
+
+00:26:15.400 --> 00:26:23.979
+Divide the work into stages that work together on different items. Time for n items in k stages is, k plus n minus 1, beats.
+
+00:26:24.600 --> 00:26:31.364
+For example: 4 stages and 100 items: 103 beats, against 400 without a pipeline.
+
+00:26:32.000 --> 00:26:35.343
+The advantage: Higher throughput with little extra hardware.
+
+00:26:36.000 --> 00:26:38.243
+The limits: One item is not quicker.
+
+00:26:38.600 --> 00:26:40.060
+Hazards cause stops.
+
+00:26:40.600 --> 00:26:42.251
+Arithmetic pipeline.
+
+00:26:42.800 --> 00:26:50.547
+One long calculation is cut into stages, such as adding floating-point numbers: compare exponents, align, add, normalise.
+
+00:26:51.200 --> 00:26:53.517
+Where it helps: Scientific calculation.
+
+00:26:54.200 --> 00:26:55.787
+Instruction pipeline.
+
+00:26:56.200 --> 00:26:58.729
+The steps of an instruction cycle overlap.
+
+00:26:59.400 --> 00:27:02.762
+The main points. Structural hazard: two need the same part.
+
+00:27:03.200 --> 00:27:05.660
+Data hazard: a result is not ready.
+
+00:27:06.000 --> 00:27:08.646
+Control hazard: a jump changes the way.
+
+00:27:09.200 --> 00:27:15.858
+Three instructions overlap in four stages and finish in 6 clock beats. One after another they would need 12.
+
+00:27:17.400 --> 00:27:21.322
+Look at the picture: Fetch, then Decode, then Execute, then Write back.
+
+00:27:22.200 --> 00:27:25.584
+Where it helps: Cures: forwarding, stalls, branch prediction.
+
+00:27:26.200 --> 00:27:27.599
+Vector processing.
+
+00:27:28.000 --> 00:27:30.649
+One instruction works on whole rows of numbers.
+
+00:27:31.200 --> 00:27:34.029
+The advantage: Few instructions, less loop work.
+
+00:27:34.600 --> 00:27:37.136
+The limit: Useful only for regular data.
+
+00:27:37.800 --> 00:27:40.476
+Where it helps: Weather, images, neural networks.
+
+00:27:41.000 --> 00:27:42.362
+Array processors.
+
+00:27:42.800 --> 00:27:48.392
+Many equal calculating units do the same step on different data under one control unit.
+
+00:27:49.000 --> 00:27:52.155
+Where it helps: Graphics cards use a related idea.
+
+00:27:53.400 --> 00:27:56.068
+Topic 10. Input-output organization.
+
+00:27:56.800 --> 00:28:07.517
+The CPU is a very fast chef and a printer is a slow waiter. If the chef stands and waits, the kitchen stops. Input-output organisation keeps them working well together.
+
+00:28:08.400 --> 00:28:10.287
+First, some words that you will need.
+
+00:28:10.800 --> 00:28:13.243
+Peripheral: a device around the computer.
+
+00:28:13.600 --> 00:28:16.561
+Interface: a translator between device and bus.
+
+00:28:17.000 --> 00:28:18.795
+Handshake: ready? and yes.
+
+00:28:19.200 --> 00:28:21.509
+DMA: direct memory access.
+
+00:28:22.000 --> 00:28:23.957
+Priority: who is served first.
+
+00:28:24.400 --> 00:28:28.833
+Here is the whole picture: CPU, then Bus, then Interface, then Device.
+
+00:28:29.800 --> 00:28:31.285
+Peripheral devices.
+
+00:28:31.800 --> 00:28:36.318
+Everything that brings data in, takes it out or stores it outside main memory.
+
+00:28:37.000 --> 00:28:40.392
+Where it helps: Keyboard, monitor, disk, printer, network card.
+
+00:28:41.000 --> 00:28:42.668
+Input-output interface.
+
+00:28:43.200 --> 00:28:48.374
+It sits between the bus and a device, because they differ in speed, voltage and data form.
+
+00:28:49.000 --> 00:28:51.032
+The main points. Data register.
+
+00:28:51.400 --> 00:28:52.899
+Status register.
+
+00:28:53.200 --> 00:28:54.684
+Control register.
+
+00:28:55.200 --> 00:29:00.018
+The main points. Memory-mapped input output: devices have memory addresses.
+
+00:29:00.400 --> 00:29:04.334
+Isolated input output: separate instructions in and out.
+
+00:29:05.000 --> 00:29:09.574
+Where it helps: Matches speed, signal and code of a device to the processor.
+
+00:29:10.200 --> 00:29:12.178
+Asynchronous data transfer.
+
+00:29:12.600 --> 00:29:19.259
+Two units without a common clock use signals. A strobe says data is here. A handshake also answers I have it.
+
+00:29:19.800 --> 00:29:21.887
+The advantage: Handshake: safe.
+
+00:29:22.400 --> 00:29:24.497
+The limits: Handshake: more signals.
+
+00:29:24.800 --> 00:29:28.017
+Strobe: the sender never knows whether the data was taken.
+
+00:29:28.600 --> 00:29:30.048
+Modes of transfer.
+
+00:29:30.400 --> 00:29:32.130
+Three ways to move data.
+
+00:29:32.800 --> 00:29:37.033
+The main points. Programmed input output: the CPU keeps asking.
+
+00:29:37.400 --> 00:29:39.216
+Interrupt: the device calls.
+
+00:29:39.600 --> 00:29:42.221
+DMA: a controller moves a whole block.
+
+00:29:42.800 --> 00:29:49.777
+For example: Programmed: stand beside the washing machine. Interrupt: it beeps. DMA: someone else does the laundry.
+
+00:29:50.400 --> 00:29:52.624
+The advantages: Programmed: simple.
+
+00:29:53.000 --> 00:29:55.107
+Interrupt: processor stays free.
+
+00:29:55.600 --> 00:29:57.814
+DMA: best for large blocks.
+
+00:29:58.400 --> 00:30:00.752
+The limits: Programmed: processor waits.
+
+00:30:01.200 --> 00:30:03.222
+Interrupt: work for each item.
+
+00:30:03.600 --> 00:30:05.535
+DMA: extra hardware.
+
+00:30:06.200 --> 00:30:07.635
+Priority interrupt.
+
+00:30:08.000 --> 00:30:15.493
+Decides who is served first when several call. A daisy chain gives priority by position. A parallel encoder is quicker.
+
+00:30:16.000 --> 00:30:22.080
+In a daisy chain, the acknowledge signal passes from device to device, until the one that called keeps it.
+
+00:30:23.600 --> 00:30:26.412
+Where it helps: Power failure first, keyboard later.
+
+00:30:27.000 --> 00:30:28.746
+Direct memory access.
+
+00:30:29.200 --> 00:30:34.050
+The DMA controller borrows the bus and moves data between device and memory.
+
+00:30:34.600 --> 00:30:40.455
+The CPU only starts the controller. The controller then takes the bus and moves the data itself.
+
+00:30:42.000 --> 00:30:43.747
+Look at the picture for a moment.
+
+00:30:48.400 --> 00:30:50.522
+The advantages: CPU is free.
+
+00:30:51.000 --> 00:30:52.773
+Very quick for large blocks.
+
+00:30:53.400 --> 00:30:55.169
+The limits: Needs a controller.
+
+00:30:55.600 --> 00:30:58.333
+CPU may wait for the bus, cycle stealing.
+
+00:30:59.000 --> 00:31:01.630
+Where it helps: Disk, sound, network, graphics.
+
+00:31:02.200 --> 00:31:03.775
+Serial communication.
+
+00:31:04.200 --> 00:31:06.573
+Bits go one after another on one line.
+
+00:31:07.200 --> 00:31:09.464
+The main points. Simplex: one way.
+
+00:31:09.800 --> 00:31:12.101
+Half-duplex: both ways by turns.
+
+00:31:12.600 --> 00:31:14.506
+Full duplex: both at once.
+
+00:31:15.200 --> 00:31:18.166
+The advantage: Cheap, works over long distances.
+
+00:31:18.800 --> 00:31:20.893
+The limit: Each bit needs its turn.
+
+00:31:21.400 --> 00:31:23.677
+Where it helps: USB, mouse, modem.
+
+00:31:24.800 --> 00:31:26.952
+Topic 11. Memory hierarchy.
+
+00:31:27.600 --> 00:31:37.230
+The book you use now is on your desk, others are on the shelf, and the rest are in the library. Closer means quicker but smaller. Computer memory is arranged in the same way.
+
+00:31:38.000 --> 00:31:39.888
+First, some words that you will need.
+
+00:31:40.400 --> 00:31:43.194
+Access time: how long until data arrives.
+
+00:31:43.600 --> 00:31:45.544
+Hit: found in the fast memory.
+
+00:31:46.000 --> 00:31:47.324
+Miss: not found.
+
+00:31:47.800 --> 00:31:49.842
+Block: a group of words moved together.
+
+00:31:50.200 --> 00:31:52.307
+Page: a block in virtual memory.
+
+00:31:52.800 --> 00:31:54.783
+Volatile: lost without power.
+
+00:31:55.200 --> 00:32:01.480
+Here is the whole picture: Registers, then Cache, then Main memory, then Solid-state or hard disk, then Tape.
+
+00:32:02.400 --> 00:32:03.801
+Memory hierarchy.
+
+00:32:04.200 --> 00:32:12.795
+Small fast memory near the CPU, large slow memory far away. It works because programs use the same places again and again, locality.
+
+00:32:13.400 --> 00:32:18.880
+Near the top memory is fast, small and costly. Near the bottom it is slow, large and cheap.
+
+00:32:20.400 --> 00:32:23.966
+The advantage: Speed near the fastest, cost near the cheapest.
+
+00:32:24.600 --> 00:32:27.417
+The limit: Needs hardware and software to move data.
+
+00:32:28.000 --> 00:32:29.079
+Main memory.
+
+00:32:29.600 --> 00:32:38.095
+ram holds running programs. SRAM uses flip-flops; DRAM uses tiny charges that must be refreshed. rom keeps start-up code.
+
+00:32:38.600 --> 00:32:46.227
+An SRAM cell holds a bit in two inverters. A DRAM cell holds it as a charge on a tiny capacitor, which leaks away.
+
+00:32:47.800 --> 00:32:50.054
+The advantages: SRAM: fast.
+
+00:32:50.400 --> 00:32:52.051
+DRAM: dense and cheap.
+
+00:32:52.600 --> 00:32:54.987
+The limits: SRAM: large and costly.
+
+00:32:55.400 --> 00:32:57.094
+DRAM: refresh needed.
+
+00:32:57.600 --> 00:32:58.950
+Auxiliary memory.
+
+00:32:59.400 --> 00:33:03.841
+Large permanent storage: hard disk, SSD, tape, optical disc.
+
+00:33:04.400 --> 00:33:09.350
+A hard disk from above and from the side: tracks, sectors, platters, heads and a cylinder.
+
+00:33:11.000 --> 00:33:13.081
+The advantage: Cheap and permanent.
+
+00:33:13.600 --> 00:33:16.399
+The limit: Slow; a hard disk has moving parts.
+
+00:33:17.000 --> 00:33:18.482
+Associative memory.
+
+00:33:19.000 --> 00:33:23.275
+Searched by content and not by address. All cells are compared at once.
+
+00:33:23.800 --> 00:33:28.677
+Picture it like this. Asking a hall, Who is Asha? in place of going seat by seat.
+
+00:33:29.200 --> 00:33:31.586
+The advantage: Extremely quick search.
+
+00:33:32.200 --> 00:33:33.533
+The limit: Costly.
+
+00:33:34.200 --> 00:33:36.633
+Where it helps: TLB, network switches.
+
+00:33:37.200 --> 00:33:38.311
+Cache memory.
+
+00:33:38.800 --> 00:33:42.288
+A small quick memory that keeps copies of recently used blocks.
+
+00:33:42.800 --> 00:33:45.767
+The main points. Direct mapping: one fixed place.
+
+00:33:46.200 --> 00:33:48.150
+Fully associative: any place.
+
+00:33:48.600 --> 00:33:51.303
+Set-associative: any place in a small set.
+
+00:33:52.000 --> 00:34:00.298
+Where may memory block 12 go? Direct mapping allows one line, set associative mapping one set, and fully associative mapping any line.
+
+00:34:01.800 --> 00:34:03.547
+Look at the picture for a moment.
+
+00:34:08.200 --> 00:34:20.003
+For example: Cache 10 nanoseconds, memory 100 nanoseconds more on a miss, hit ratio 0.9: 10 plus 0.1 times 100 equals 20 nanoseconds.
+
+00:34:20.600 --> 00:34:23.471
+The advantage: Greatly reduces average time.
+
+00:34:24.000 --> 00:34:26.311
+The limits: Copies may differ from memory.
+
+00:34:26.800 --> 00:34:28.159
+Misses cost time.
+
+00:34:28.800 --> 00:34:30.037
+Virtual memory.
+
+00:34:30.400 --> 00:34:34.861
+Disk space makes memory look larger. Only the needed pages are in ram.
+
+00:34:35.400 --> 00:34:38.032
+The advantages: Large programs can run.
+
+00:34:38.400 --> 00:34:40.099
+Programs are kept apart.
+
+00:34:40.600 --> 00:34:42.941
+The limits: A page fault is very slow.
+
+00:34:43.400 --> 00:34:45.007
+Too many faults: thrashing.
+
+00:34:45.600 --> 00:34:47.382
+Memory management hardware.
+
+00:34:47.800 --> 00:34:55.230
+The MMU changes logical addresses to physical ones and checks permission. The TLB remembers recent translations.
+
+00:34:55.800 --> 00:34:58.108
+Where it helps: Protection between programs.
+
+00:34:59.400 --> 00:35:01.477
+Topic 12. Multiprocessors.
+
+00:35:02.200 --> 00:35:12.560
+One cashier can only be so quick. Opening more counters helps, but the cashiers must share one stock list and not sell the same item twice. That is the multiprocessor problem.
+
+00:35:13.400 --> 00:35:15.287
+First, some words that you will need.
+
+00:35:15.800 --> 00:35:19.244
+Multiprocessor: several CPUs that share memory.
+
+00:35:19.600 --> 00:35:22.347
+Multicore: several CPUs on one chip.
+
+00:35:22.800 --> 00:35:25.013
+Shared memory: memory used by all.
+
+00:35:25.400 --> 00:35:27.328
+Coherence: all copies agree.
+
+00:35:27.800 --> 00:35:30.365
+Arbitration: deciding who uses the bus.
+
+00:35:30.800 --> 00:35:32.475
+Here is the whole picture.
+
+00:35:37.000 --> 00:35:39.336
+Characteristics of multiprocessors.
+
+00:35:39.800 --> 00:35:48.395
+Two or more CPUs work under one operating system. Tightly coupled systems share memory; loosely coupled systems send messages.
+
+00:35:49.000 --> 00:35:50.890
+The advantages: More speed.
+
+00:35:51.200 --> 00:35:53.619
+Keeps working if one CPU fails.
+
+00:35:54.200 --> 00:35:55.976
+The limits: Complex software.
+
+00:35:56.400 --> 00:35:59.030
+Speed-up is less than the number of CPUs.
+
+00:35:59.600 --> 00:36:01.731
+Where it helps: Servers, simulation.
+
+00:36:02.400 --> 00:36:04.066
+Interconnection structures.
+
+00:36:04.600 --> 00:36:06.932
+The paths between CPUs and memory.
+
+00:36:07.600 --> 00:36:10.573
+The main points. Common bus: cheap, one at a time.
+
+00:36:11.000 --> 00:36:12.947
+Crossbar: many at once, costly.
+
+00:36:13.400 --> 00:36:15.795
+Multistage network: a compromise.
+
+00:36:16.200 --> 00:36:19.544
+Hypercube: n links for each of 2 to the power n nodes.
+
+00:36:20.000 --> 00:36:21.383
+Multiport memory.
+
+00:36:22.000 --> 00:36:30.272
+On the first drawing, a crossbar: every processor can reach every memory. The second is a hypercube: neighbours differ in exactly one bit.
+
+00:36:31.800 --> 00:36:33.741
+The advantages: Bus: cheap.
+
+00:36:34.200 --> 00:36:36.550
+Crossbar: no waiting for different memories.
+
+00:36:37.000 --> 00:36:38.746
+Hypercube: short ways.
+
+00:36:39.400 --> 00:36:41.071
+The limits: Bus: crowded.
+
+00:36:41.400 --> 00:36:43.197
+Crossbar: very many switches.
+
+00:36:43.600 --> 00:36:45.837
+Hypercube: complicated wiring.
+
+00:36:46.400 --> 00:36:48.371
+Interprocessor arbitration.
+
+00:36:48.800 --> 00:36:56.927
+A rule for who gets the bus: fixed priority by daisy chain, or changing priority such as rotating or first come first served.
+
+00:36:57.600 --> 00:37:00.325
+The advantages: Fixed priority: simple.
+
+00:37:00.800 --> 00:37:02.173
+Rotating: fair.
+
+00:37:02.800 --> 00:37:06.271
+The limit: Fixed priority: the last one may wait for ever.
+
+00:37:06.800 --> 00:37:10.445
+A common mistake. Fixed priority may starve the last unit.
+
+00:37:11.000 --> 00:37:14.097
+Interprocessor communication and synchronisation.
+
+00:37:14.600 --> 00:37:22.372
+CPUs leave messages in shared memory and use a lock, test-and-set, semaphore, so that only one changes data at a time.
+
+00:37:23.000 --> 00:37:25.733
+Picture it like this. A key for a single bathroom.
+
+00:37:26.400 --> 00:37:28.738
+The limit: Waiting for a lock wastes time.
+
+00:37:29.400 --> 00:37:32.782
+Where it helps: Shared counters, queues, parallel programs.
+
+00:37:33.400 --> 00:37:34.677
+Cache coherence.
+
+00:37:35.200 --> 00:37:43.078
+If CPU 1 changes x in its cache, the old x in CPU 2's cache is wrong. Protocols such as MESI fix this.
+
+00:37:43.600 --> 00:37:47.725
+The main points. Write-invalidate: tell others to throw away their copy.
+
+00:37:48.200 --> 00:37:50.255
+Write-update: send the new value.
+
+00:37:50.600 --> 00:37:52.422
+Snooping: all watch the bus.
+
+00:37:52.800 --> 00:37:55.081
+Directory: a list says who has a copy.
+
+00:37:55.600 --> 00:37:57.396
+The limit: Extra traffic.
+
+00:37:58.000 --> 00:37:59.646
+Multicore processors.
+
+00:38:00.000 --> 00:38:02.641
+Two or more complete processors on one chip.
+
+00:38:03.200 --> 00:38:06.466
+The advantage: More work without a higher clock, so less heat.
+
+00:38:07.000 --> 00:38:09.771
+The limit: Old one-thread programs gain nothing.
+
+00:38:10.400 --> 00:38:12.802
+Where it helps: Phones, laptops, servers.
+
+00:38:14.000 --> 00:38:21.576
+That is the whole of unit 2. Now open each topic in the playbook, read the Learn tab, and try the practice questions. Good luck!

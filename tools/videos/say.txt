@@ -1,0 +1,43 @@
+# Hand-written readings: text of a line => what the voice says. Used by script.py.
+The number of ways to put r of n things in order: n!/(n − r)!. => A permutation is a way to put r of n things in order. The number of ways is n factorial, divided by the factorial of n minus r.
+The number of ways to choose r of n things: n!/(r!(n − r)!). => The number of ways to choose r of n things: n factorial, divided by r factorial times the factorial of n minus r.
+Among 13 people, two have the same birth month. Among n things in k boxes, some box has at least ⌈n/k⌉. => Among 13 people, two have the same birth month. Among n things in k boxes, some box has at least n over k things, rounded up.
+One die: (1 + 2 + 3 + 4 + 5 + 6)/6 = 3.5. => One die: add 1 to 6, which gives 21, and divide by 6. The average is 3.5.
+A semigroup needs closure and associativity: (a·b)·c = a·(b·c). A monoid also has an identity. => A semigroup needs closure and associativity: a dot b, then dot c, is the same as a dot, b dot c. A monoid also has an identity.
+A homomorphism is a map that keeps the operation: f(a·b) = f(a)·f(b). If it is also one-one and onto, it is an isomorphism: the same group with other names. An isomorphism from a group to itself is an automorphism. => A homomorphism is a map that keeps the operation: f of a dot b equals f of a, dot, f of b. If it is also one-one and onto, it is an isomorphism: the same group with other names. An isomorphism from a group to itself is an automorphism.
+Both draw a project as a network of activities. CPM uses one known time for each activity. PERT uses three guesses: (o + 4m + p)/6. => Both draw a project as a network of activities. C P M uses one known time for each activity. Pert uses three guesses: the optimistic time, plus 4 times the most likely time, plus the pessimistic time, all divided by 6.
+An array of characters that ends with '\0'. => An array of characters that ends with a null character, written backslash zero.
+Lines that begin with # are handled before compiling: #include, #define, #ifdef. => Lines that begin with a hash sign are handled before compiling: include, define, and if-def.
+#define SQ(x) x`*`x makes SQ(1+2) = 1+2`*`1+2 = 5, not 9. Write brackets. => Define S Q of x as x star x. Then S Q of 1 plus 2 becomes 1 plus 2 star 1 plus 2, which is 5 and not 9. So write brackets.
+A constructor has the class name and no return type. Kinds: default, with parameters, copy. A destructor is ~ClassName(). => A constructor has the class name and no return type. Kinds: default, with parameters, copy. A destructor has a tilde sign before the class name.
+Write once for any type: template <class T>. The compiler makes the needed versions. => Write once for any type, with template, class T. The compiler makes the needed versions.
+cin >> reads and cout << writes. ifstream reads a file and ofstream writes one. => See-in reads and see-out writes. I F stream reads a file and O F stream writes one.
+<book><title>Logic</title></book> => A book tag holds a title tag, and the title tag holds the word Logic.
+SELECT dept, COUNT(`*`) FROM staff GROUP BY dept HAVING COUNT(`*`) > 5 => Select the department and count star, from staff, group by department, having count star greater than 5.
+x = 5 + ; breaks the syntax. "The stone eats music" has good syntax and poor meaning. => x equals 5 plus, and then nothing, breaks the syntax. The stone eats music has good syntax and poor meaning.
+Merge sort: T(n) = 2T(n/2) + n, which gives n log n. => Merge sort: T of n equals 2 times T of n over 2, plus n. This gives n log n.
+Adding, multiplying and evaluating expressions such as 3x² + 2x + 1. Horner: ((3)x + 2)x + 1. => Adding, multiplying and evaluating expressions such as 3 x squared plus 2 x plus 1. Horner's method writes it as 3 times x, plus 2, all times x, plus 1.
+Patterns built with joining, choice (+) and repetition (`*`). => Patterns built with joining, choice, written plus, and repetition, written star.
+(0 + 1)`*`1: all binary strings that end in 1. => 0 or 1, any number of times, followed by 1: this gives all binary strings that end in 1.
+(a, ab) and (ba, a): together aba over aba. => The first domino has a on top and a b below. The second has b a on top and a below. Put together, both rows read a b a.
+Nyquist (no noise): 2 × B × log₂L. Shannon (noise): B × log₂(1 + S/N). => Nyquist, with no noise: 2 times the bandwidth, times log base 2 of the number of levels. Shannon, with noise: the bandwidth, times log base 2 of 1 plus the signal to noise ratio.
+https://example.org:443/notes/a.html => H T T P S, example dot org, port 443, then the path: notes, a dot H T M L.
+A rule that gives 0 or 1 for each combination of inputs. With n variables there are 2ⁿ rows and 2^(2ⁿ) functions. => A rule that gives 0 or 1 for each combination of inputs. With n variables there are 2 to the power n rows, and 2 to the power of 2 to the n functions.
+Typing ' OR '1'='1 may make the condition always true. => Typing a quotation mark, then or 1 equals 1, may make the condition always true.
+Memory read: DR ← M[AR] => Memory read: D R gets the memory word at address A R
+Memory write: M[AR] ← R1 => Memory write: the memory word at address A R gets R 1
+int a[5]: boxes a[0] to a[4]. a[5] is outside. => int a 5: boxes a 0 to a 4. a 5 is outside.
+192.168.1.0/26: 32 − 26 = 6 host bits, 64 addresses, 62 for hosts. => 192 dot 168 dot 1 dot 0, slash 26: 32 minus 26 equals 6 host bits, 64 addresses, 62 for hosts.
+110∣01 and 001∣10 give 11010 and 00101. => Cut both after the third bit. 1 1 0 and 0 1, with 0 0 1 and 1 0, give 1 1 0 1 0 and 0 0 1 0 1.
+E → E₁ + T: E.val = E₁.val + T.val => E gives E 1 plus T. The rule: the value of E equals the value of E 1 plus the value of T.
+Rules only A → BC or A → a. => Only two kinds of rule: A gives B C, or A gives small a.
+1 − 2 − 3 with E → E − E ∣ number: (1 − 2) − 3 or 1 − (2 − 3). => 1 minus 2 minus 3 can be read as 1 minus 2, then minus 3, or as 1 minus the result of 2 minus 3.
+8 − 3 − 2 = 3 (left). 2^3^2 = 2⁹ = 512 (right). => 8 minus 3 minus 2 is 3, from the left. 2 to the power 3 to the power 2 is 2 to the power 9, which is 512, from the right.
+aⁿbⁿ, palindromes, balanced brackets. => a to the n, b to the n; palindromes; balanced brackets.
+aⁿbⁿcⁿ. => a to the n, b to the n, c to the n.
+A = {1, 2, 3}, B = {3, 4}: union {1, 2, 3, 4}, intersection {3}, A − B = {1, 2}. => Let A be 1, 2, 3 and B be 3, 4. The union is 1, 2, 3, 4. The intersection is 3. A minus B is 1, 2.
+P(A or B) = P(A) + P(B) − P(A and B). P(not A) = 1 − P(A). => The probability of A or B is the probability of A, plus that of B, minus that of A and B. The probability of not A is 1 minus the probability of A.
+∅ is the empty set. {∅} is not empty: it has one element. => Phi, the empty set, has no element. But a set that contains the empty set is not empty: it has one element.
+Count inputs, outputs, inquiries, files and interfaces with weights: FP = count × (0.65 + 0.01 × ΣF). => Count inputs, outputs, inquiries, files and interfaces with weights. F P equals the count, times the sum of 0.65 and 0.01 times sigma F.
+A formula from size: effort = a × KLOC^b. Kinds: organic (small, known), semi-detached, embedded (strict limits). => A formula from size: effort equals a, times the size in K LOC to the power b. Kinds: organic, which is small and known, semi-detached, and embedded, with strict limits.
+Organic, 10 KLOC: 2.4 × 10^1.05 ≈ 27 person-months. => Organic, 10 thousand lines: 2.4 times 10 to the power 1.05 is about 27 person-months.
