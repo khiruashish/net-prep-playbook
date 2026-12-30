@@ -2,7 +2,7 @@
 
 [All question pages](README.md)
 
-66 original practice questions, topic by topic in syllabus order. They are not previous-year questions. Then take the [25-question unit test](../paper-2/02-computer-system-architecture.md?id=unit-test).
+76 original practice questions, topic by topic in syllabus order. They are not previous-year questions. Then take the [25-question unit test](../paper-2/02-computer-system-architecture.md?id=unit-test).
 
 ## 1. Logic gates and Boolean algebra
 
@@ -86,7 +86,7 @@ When both are 1, XOR gives 0 and OR gives 1.
 
 ## 2. K-maps and combinational circuits
 
-[Read this topic](../paper-2/unit-02/02-k-maps-and-combinational-circuits.md) before you try questions 5 to 8.
+[Read this topic](../paper-2/unit-02/02-k-maps-and-combinational-circuits.md) before you try questions 5 to 13.
 
 **Q5.** *Full adder.* In a full adder the inputs are 1, 1 and 1. What are sum and carry?
 
@@ -157,11 +157,86 @@ Each doubling of the group removes one letter: 4 − 3 = 1.
 
 </details>
 
+**Q9.** *Definition.* The output of a combinational circuit depends on
+
+- (A) the present inputs and the clock
+- (B) the present inputs only
+- (C) the present state only
+- (D) the past outputs only
+
+<details><summary>Show answer</summary>
+
+**(B)** the present inputs only
+
+No memory means that the past cannot matter.
+
+</details>
+
+**Q10.** *Odd one out.* Which of these is **not** a combinational circuit?
+
+- (A) Full adder
+- (B) Priority encoder
+- (C) Magnitude comparator
+- (D) Ring counter
+
+<details><summary>Show answer</summary>
+
+**(D)** Ring counter
+
+A counter must remember its present number, so it is sequential.
+
+</details>
+
+**Q11.** *Majority.* A circuit has inputs A, B and C. Its output is 1 when at least two inputs are 1. The simplest sum of products is
+
+- (A) AB + BC + CA
+- (B) A + B + C
+- (C) ABC
+- (D) A ⊕ B ⊕ C
+
+<details><summary>Show answer</summary>
+
+**(A)** AB + BC + CA
+
+Each pair of 1s gives one term. The XOR of all three is the sum of a full adder, and this one is its carry.
+
+</details>
+
+**Q12.** *Truth table.* A combinational circuit has 5 inputs and 3 outputs. How many rows does its truth table have?
+
+- (A) 8
+- (B) 15
+- (C) 32
+- (D) 256
+
+<details><summary>Show answer</summary>
+
+**(C)** 32
+
+Rows depend on the inputs only: 2⁵ = 32.
+
+</details>
+
+**Q13.** *Same input.* A circuit gets the input 1 twice. The output is 0 the first time and 1 the second time. No part is faulty and the output is read after it settles. The circuit is
+
+- (A) a decoder
+- (B) a sequential circuit
+- (C) a multiplexer
+- (D) a half adder
+
+<details><summary>Show answer</summary>
+
+**(B)** a sequential circuit
+
+The same input gave two different outputs, so the circuit remembers something.
+
+</details>
+
 ## 3. Flip-flops and sequential circuits
 
-[Read this topic](../paper-2/unit-02/03-flip-flops-and-sequential-circuits.md) before you try questions 9 to 12.
+[Read this topic](../paper-2/unit-02/03-flip-flops-and-sequential-circuits.md) before you try questions 14 to 22.
 
-**Q9.** *Latch and flip-flop.* Which are true?
+**Q14.** *Latch and flip-flop.* Which are true?
 
 - **A.** A latch follows its input while it is enabled
 - **B.** An edge-triggered flip-flop changes only at the clock edge
@@ -183,7 +258,7 @@ S = R = 1 is forbidden in an SR flip-flop. JK turns this case into toggling.
 
 </details>
 
-**Q10.** *Ripple counter.* A ripple counter has 5 flip-flops, each with a delay of 12 ns. What is the longest delay until the count is right?
+**Q15.** *Ripple counter.* A ripple counter has 5 flip-flops, each with a delay of 12 ns. What is the longest delay until the count is right?
 
 - (A) 60 ns
 - (B) 24 ns
@@ -198,7 +273,7 @@ The change passes through all five, one after another: 5 × 12.
 
 </details>
 
-**Q11.** *Ring and Johnson.* With 6 flip-flops, a ring counter and a Johnson counter have how many states?
+**Q16.** *Ring and Johnson.* With 6 flip-flops, a ring counter and a Johnson counter have how many states?
 
 - (A) 6 and 64
 - (B) 6 and 12
@@ -213,7 +288,7 @@ Ring: n. Johnson (twisted ring): 2n.
 
 </details>
 
-**Q12.** *Excitation.* A JK flip-flop shall go from 0 to 1. What must J and K be? (X = any value)
+**Q17.** *Excitation.* A JK flip-flop shall go from 0 to 1. What must J and K be? (X = any value)
 
 - (A) J = 0, K = X
 - (B) J = X, K = 0
@@ -228,11 +303,86 @@ From 0, setting (1, 0) and toggling (1, 1) both give 1.
 
 </details>
 
+**Q18.** *Parts.* Which is the best description of a sequential circuit?
+
+- (A) Logic gates with no feedback
+- (B) Memory with no gates or inputs
+- (C) A decoder followed by OR gates
+- (D) Combinational logic with memory and feedback
+
+<details><summary>Show answer</summary>
+
+**(D)** Combinational logic with memory and feedback
+
+The stored state goes back to the gates as an input. A decoder with OR gates is a ROM.
+
+</details>
+
+**Q19.** *Clock.* In a synchronous sequential circuit the state changes
+
+- (A) only at a clock pulse
+- (B) whenever an input changes
+- (C) only when the power is turned on
+- (D) whenever an output is read
+
+<details><summary>Show answer</summary>
+
+**(A)** only at a clock pulse
+
+A shared clock decides the moment of change.
+
+</details>
+
+**Q20.** *Ripple.* Why is a ripple counter called asynchronous?
+
+- (A) It has no flip-flops
+- (B) It has no fixed counting order
+- (C) Its flip-flops do not share one clock
+- (D) It can count only up
+
+<details><summary>Show answer</summary>
+
+**(C)** Its flip-flops do not share one clock
+
+The output of each flip-flop is the clock of the next one.
+
+</details>
+
+**Q21.** *Serial adder.* A serial adder adds two 16-bit numbers with one full adder and a carry flip-flop. How many clock pulses does it need for the 16 bits?
+
+- (A) 1
+- (B) 16
+- (C) 17
+- (D) 32
+
+<details><summary>Show answer</summary>
+
+**(B)** 16
+
+It adds one pair of bits at each pulse. The last carry stays in the flip-flop.
+
+</details>
+
+**Q22.** *Mealy and Moore.* Which statement is correct?
+
+- (A) In a Moore machine the output depends on the input only
+- (B) A Mealy machine has no states
+- (C) In a Mealy machine the output depends on the state only
+- (D) In a Moore machine the output depends on the state only
+
+<details><summary>Show answer</summary>
+
+**(D)** In a Moore machine the output depends on the state only
+
+In a Mealy machine the output depends on the state and the input.
+
+</details>
+
 ## 4. Data representation
 
-[Read this topic](../paper-2/unit-02/04-data-representation.md) before you try questions 13 to 23.
+[Read this topic](../paper-2/unit-02/04-data-representation.md) before you try questions 23 to 33.
 
-**Q13.** *Base change.* The number (3F)₁₆ in octal is
+**Q23.** *Base change.* The number (3F)₁₆ in octal is
 
 - (A) 63
 - (B) 37
@@ -247,7 +397,7 @@ From 0, setting (1, 0) and toggling (1, 1) both give 1.
 
 </details>
 
-**Q14.** *Two's complement.* What is −45 in 8-bit two's complement?
+**Q24.** *Two's complement.* What is −45 in 8-bit two's complement?
 
 - (A) 11010011
 - (B) 10101101
@@ -262,7 +412,7 @@ From 0, setting (1, 0) and toggling (1, 1) both give 1.
 
 </details>
 
-**Q15.** *Range.* Which numbers fit into 10-bit two's complement?
+**Q25.** *Range.* Which numbers fit into 10-bit two's complement?
 
 - (A) −511 to 511
 - (B) 0 to 1023
@@ -277,7 +427,7 @@ From 0, setting (1, 0) and toggling (1, 1) both give 1.
 
 </details>
 
-**Q16.** *Overflow.* Which 4-bit two's complement sum overflows?
+**Q26.** *Overflow.* Which 4-bit two's complement sum overflows?
 
 - (A) 0101 + 1100
 - (B) 0101 + 0100
@@ -292,7 +442,7 @@ From 0, setting (1, 0) and toggling (1, 1) both give 1.
 
 </details>
 
-**Q17.** *Unknown base.* (34) in base b equals (22) in base 10. What is b?
+**Q27.** *Unknown base.* (34) in base b equals (22) in base 10. What is b?
 
 - (A) 5
 - (B) 7
@@ -307,7 +457,7 @@ From 0, setting (1, 0) and toggling (1, 1) both give 1.
 
 </details>
 
-**Q18.** *Gray code.* What is the Gray code of binary 1101?
+**Q28.** *Gray code.* What is the Gray code of binary 1101?
 
 - (A) 0100
 - (B) 1011
@@ -322,7 +472,7 @@ Keep the first bit, then XOR neighbours: 1, 1⊕1 = 0, 1⊕0 = 1, 0⊕1 = 1.
 
 </details>
 
-**Q19.** *IEEE 754.* What does the 32-bit pattern with sign 1, exponent 10000001 and fraction 0100… mean?
+**Q29.** *IEEE 754.* What does the 32-bit pattern with sign 1, exponent 10000001 and fraction 0100… mean?
 
 - (A) 5.0
 - (B) −2.5
@@ -337,7 +487,7 @@ The exponent is 129 − 127 = 2 and the number 1.01₂ = 1.25. So −1.25 × 4 =
 
 </details>
 
-**Q20.** *Codes.* Match each code for the digit 7.
+**Q30.** *Codes.* Match each code for the digit 7.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -361,7 +511,7 @@ Excess-3 is 7 + 3 = 10. In 2421, 2 + 4 + 1 = 7.
 
 </details>
 
-**Q21.** *Booth's algorithm.* In Booth's multiplication, the current multiplier bit is 1 and the bit to its right is 0. The action before the shift is
+**Q31.** *Booth's algorithm.* In Booth's multiplication, the current multiplier bit is 1 and the bit to its right is 0. The action before the shift is
 
 - (A) Complement the multiplier
 - (B) Add the multiplicand
@@ -374,7 +524,7 @@ Excess-3 is 7 + 3 = 10. In 2421, 2 + 4 + 1 = 7.
 
 </details>
 
-**Q22.** *Booth's algorithm.* How many additions and subtractions together does Booth's algorithm need for the 8-bit multiplier 01111100?
+**Q32.** *Booth's algorithm.* How many additions and subtractions together does Booth's algorithm need for the 8-bit multiplier 01111100?
 
 - (A) 8
 - (B) 6
@@ -387,7 +537,7 @@ Excess-3 is 7 + 3 = 10. In 2421, 2 + 4 + 1 = 7.
 
 </details>
 
-**Q23.** *Division algorithm.* In non-restoring division, when the partial remainder becomes negative, the next step
+**Q33.** *Division algorithm.* In non-restoring division, when the partial remainder becomes negative, the next step
 
 - (A) Shifts and subtracts the divisor
 - (B) Adds the divisor back, then shifts and subtracts
@@ -402,9 +552,9 @@ Excess-3 is 7 + 3 = 10. In 2421, 2 + 4 + 1 = 7.
 
 ## 5. Register transfer and microoperations
 
-[Read this topic](../paper-2/unit-02/05-register-transfer-and-microoperations.md) before you try questions 24 to 28.
+[Read this topic](../paper-2/unit-02/05-register-transfer-and-microoperations.md) before you try questions 34 to 38.
 
-**Q24.** *Micro-operations.* Match each kind with an example.
+**Q34.** *Micro-operations.* Match each kind with an example.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -428,7 +578,7 @@ One such step is done in one clock pulse.
 
 </details>
 
-**Q25.** *Arithmetic shift.* The 8-bit register holds 11010100 in two's complement. What does it hold after an arithmetic shift right?
+**Q35.** *Arithmetic shift.* The 8-bit register holds 11010100 in two's complement. What does it hold after an arithmetic shift right?
 
 - (A) 10101000
 - (B) 11101010
@@ -443,7 +593,7 @@ The sign bit stays and is copied: −44 becomes −22.
 
 </details>
 
-**Q26.** *Common bus.* 16 registers of 32 bits share a bus made of multiplexers. How many multiplexers are needed and of which size?
+**Q36.** *Common bus.* 16 registers of 32 bits share a bus made of multiplexers. How many multiplexers are needed and of which size?
 
 - (A) 32 of size 32 × 1
 - (B) 16 of size 32 × 1
@@ -458,7 +608,7 @@ One for each bit, with one input for each register.
 
 </details>
 
-**Q27.** *Selective clear.* A = 1011 and B = 0110. Which bits stay in A if the 1s of B clear them (A ∧ B′)?
+**Q37.** *Selective clear.* A = 1011 and B = 0110. Which bits stay in A if the 1s of B clear them (A ∧ B′)?
 
 - (A) 0010
 - (B) 1101
@@ -473,7 +623,7 @@ B′ = 1001 and 1011 ∧ 1001 = 1001.
 
 </details>
 
-**Q28.** *Logic micro-operation.* Register A holds 1010 and B holds 1100. After the selective-complement operation on A with B, A holds
+**Q38.** *Logic micro-operation.* Register A holds 1010 and B holds 1100. After the selective-complement operation on A with B, A holds
 
 - (A) 0110
 - (B) 1000
@@ -488,9 +638,9 @@ B′ = 1001 and 1011 ∧ 1001 = 1001.
 
 ## 6. Basic computer organization
 
-[Read this topic](../paper-2/unit-02/06-basic-computer-organization.md) before you try questions 29 to 32.
+[Read this topic](../paper-2/unit-02/06-basic-computer-organization.md) before you try questions 39 to 42.
 
-**Q29.** *Registers.* Match each register with its content.
+**Q39.** *Registers.* Match each register with its content.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -514,7 +664,7 @@ The data register DR holds the operand from memory.
 
 </details>
 
-**Q30.** *Fetch and execute.* Put the steps in order.
+**Q40.** *Fetch and execute.* Put the steps in order.
 
 - **A.** AR ← PC
 - **B.** Find the effective address
@@ -537,7 +687,7 @@ The effective address is needed only by instructions that use memory.
 
 </details>
 
-**Q31.** *Stored program.* Read the assertion and the reason, then choose.
+**Q41.** *Stored program.* Read the assertion and the reason, then choose.
 
 - **Assertion A:** Instructions and data can lie in the same memory.
 - **Reason R:** Both are stored as binary words.
@@ -557,7 +707,7 @@ This is the idea of the stored-program (von Neumann) computer.
 
 </details>
 
-**Q32.** *Control unit.* Compared with a hardwired control unit, a microprogrammed one is
+**Q42.** *Control unit.* Compared with a hardwired control unit, a microprogrammed one is
 
 - (A) easier to change but slower
 - (B) faster but harder to change
@@ -574,9 +724,9 @@ Its control signals are read from a control memory, and this costs time.
 
 ## 7. Assembly and microprogrammed control
 
-[Read this topic](../paper-2/unit-02/07-assembly-and-microprogrammed-control.md) before you try questions 33 to 37.
+[Read this topic](../paper-2/unit-02/07-assembly-and-microprogrammed-control.md) before you try questions 43 to 47.
 
-**Q33.** *Assembler directives.* Which one is a pseudo-instruction, which gives no machine code?
+**Q43.** *Assembler directives.* Which one is a pseudo-instruction, which gives no machine code?
 
 - (A) HLT
 - (B) END
@@ -591,7 +741,7 @@ END and ORG only tell the assembler something.
 
 </details>
 
-**Q34.** *Subroutines.* Which are true?
+**Q44.** *Subroutines.* Which are true?
 
 - **A.** The return address must be saved at the call
 - **B.** A stack allows a subroutine to call itself
@@ -613,7 +763,7 @@ Copying the text at each use is what a **macro** does.
 
 </details>
 
-**Q35.** *Microinstruction.* A control memory has 512 words. How many bits has the address of the next microinstruction?
+**Q45.** *Microinstruction.* A control memory has 512 words. How many bits has the address of the next microinstruction?
 
 - (A) 10
 - (B) 8
@@ -628,7 +778,7 @@ Copying the text at each use is what a **macro** does.
 
 </details>
 
-**Q36.** *Two kinds of microcode.* Match each with its property.
+**Q46.** *Two kinds of microcode.* Match each with its property.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -652,7 +802,7 @@ Horizontal microcode is quicker, vertical microcode saves memory.
 
 </details>
 
-**Q37.** *Programming the basic computer.* In Mano's basic computer, a loop that runs a fixed number of times usually stores a negative count and tests it with
+**Q47.** *Programming the basic computer.* In Mano's basic computer, a loop that runs a fixed number of times usually stores a negative count and tests it with
 
 - (A) BSA
 - (B) CLA
@@ -667,9 +817,9 @@ Horizontal microcode is quicker, vertical microcode saves memory.
 
 ## 8. Central processing unit
 
-[Read this topic](../paper-2/unit-02/08-central-processing-unit.md) before you try questions 38 to 41.
+[Read this topic](../paper-2/unit-02/08-central-processing-unit.md) before you try questions 48 to 51.
 
-**Q38.** *Stack machine.* How does a zero-address machine work out (A + B) × C?
+**Q48.** *Stack machine.* How does a zero-address machine work out (A + B) × C?
 
 - (A) PUSH A, PUSH B, ADD, PUSH C, MUL
 - (B) PUSH A, PUSH B, PUSH C, ADD, MUL
@@ -684,7 +834,7 @@ It is the postfix form A B + C ×.
 
 </details>
 
-**Q39.** *Effective address.* The program counter (already moved on) is 804 and the relative address is −12. Which address is used?
+**Q49.** *Effective address.* The program counter (already moved on) is 804 and the relative address is −12. Which address is used?
 
 - (A) 816
 - (B) 804
@@ -699,7 +849,7 @@ It is the postfix form A B + C ×.
 
 </details>
 
-**Q40.** *RISC.* Which fit a RISC processor?
+**Q50.** *RISC.* Which fit a RISC processor?
 
 - **A.** Only load and store use the memory
 - **B.** Many registers
@@ -721,7 +871,7 @@ Different lengths and many addressing modes are typical of CISC.
 
 </details>
 
-**Q41.** *Flags.* Match each status flag with its meaning.
+**Q51.** *Flags.* Match each status flag with its meaning.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -747,9 +897,9 @@ Conditional jumps test these flags.
 
 ## 9. Pipelining and vector processing
 
-[Read this topic](../paper-2/unit-02/09-pipelining-and-vector-processing.md) before you try questions 42 to 47.
+[Read this topic](../paper-2/unit-02/09-pipelining-and-vector-processing.md) before you try questions 52 to 57.
 
-**Q42.** *Pipeline time.* A pipeline has 6 stages of 5 ns each. How long do 95 instructions take without stalls?
+**Q52.** *Pipeline time.* A pipeline has 6 stages of 5 ns each. How long do 95 instructions take without stalls?
 
 - (A) 500 ns
 - (B) 505 ns
@@ -764,7 +914,7 @@ Conditional jumps test these flags.
 
 </details>
 
-**Q43.** *Hazards.* Match each hazard with its cause.
+**Q53.** *Hazards.* Match each hazard with its cause.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -788,7 +938,7 @@ Branch prediction helps against control hazards.
 
 </details>
 
-**Q44.** *Stalls.* The ideal CPI is 1. 25% of the instructions are loads, and 40% of the loads cause 1 stall. What is the real CPI?
+**Q54.** *Stalls.* The ideal CPI is 1. 25% of the instructions are loads, and 40% of the loads cause 1 stall. What is the real CPI?
 
 - (A) 1.65
 - (B) 1.10
@@ -803,7 +953,7 @@ Branch prediction helps against control hazards.
 
 </details>
 
-**Q45.** *Flynn's classes.* Match each class with an example.
+**Q55.** *Flynn's classes.* Match each class with an example.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -827,7 +977,7 @@ S is single and M is multiple; I is instruction and D is data.
 
 </details>
 
-**Q46.** *Array processor.* An SIMD array processor has
+**Q56.** *Array processor.* An SIMD array processor has
 
 - (A) Many control units and one processing element
 - (B) One control unit and many processing elements
@@ -840,7 +990,7 @@ S is single and M is multiple; I is instruction and D is data.
 
 </details>
 
-**Q47.** *Arithmetic pipeline.* What is the correct order of stages in a floating-point addition pipeline?
+**Q57.** *Arithmetic pipeline.* What is the correct order of stages in a floating-point addition pipeline?
 
 - (A) Normalise, add mantissas, align mantissas, compare exponents
 - (B) Add mantissas, compare exponents, align mantissas, normalise
@@ -855,9 +1005,9 @@ S is single and M is multiple; I is instruction and D is data.
 
 ## 10. Input-output organization
 
-[Read this topic](../paper-2/unit-02/10-input-output-organization.md) before you try questions 48 to 53.
+[Read this topic](../paper-2/unit-02/10-input-output-organization.md) before you try questions 58 to 63.
 
-**Q48.** *Modes of transfer.* Match each mode with its behaviour.
+**Q58.** *Modes of transfer.* Match each mode with its behaviour.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -881,7 +1031,7 @@ The last one is a way of addressing, not of moving data.
 
 </details>
 
-**Q49.** *Cycle stealing.* In cycle stealing the DMA controller
+**Q59.** *Cycle stealing.* In cycle stealing the DMA controller
 
 - (A) reads the registers of the CPU
 - (B) changes the clock speed
@@ -896,7 +1046,7 @@ Taking the bus for a whole block is called **burst mode**.
 
 </details>
 
-**Q50.** *Serial line.* A line runs at 9600 baud. Each character uses 1 start bit, 8 data bits and 1 stop bit. How many characters pass in a second?
+**Q60.** *Serial line.* A line runs at 9600 baud. Each character uses 1 start bit, 8 data bits and 1 stop bit. How many characters pass in a second?
 
 - (A) 1200
 - (B) 1066
@@ -911,7 +1061,7 @@ Taking the bus for a whole block is called **burst mode**.
 
 </details>
 
-**Q51.** *Interrupts.* Which are true?
+**Q61.** *Interrupts.* Which are true?
 
 - **A.** In daisy chaining the device nearest to the CPU has the highest priority
 - **B.** A non-maskable interrupt cannot be switched off
@@ -933,7 +1083,7 @@ In **polling**, software asks the devices one after another.
 
 </details>
 
-**Q52.** *Serial communication.* An asynchronous line runs at 19,200 baud with 1 start bit, 7 data bits, 1 parity bit and 1 stop bit. The maximum rate in characters per second is
+**Q62.** *Serial communication.* An asynchronous line runs at 19,200 baud with 1 start bit, 7 data bits, 1 parity bit and 1 stop bit. The maximum rate in characters per second is
 
 - (A) 19200
 - (B) 2400
@@ -946,7 +1096,7 @@ In **polling**, software asks the devices one after another.
 
 </details>
 
-**Q53.** *Priority interrupt.* In a daisy-chain priority interrupt, the highest priority belongs to the device
+**Q63.** *Priority interrupt.* In a daisy-chain priority interrupt, the highest priority belongs to the device
 
 - (A) Nearest to the CPU on the acknowledge line
 - (B) That asked for service first
@@ -961,9 +1111,9 @@ In **polling**, software asks the devices one after another.
 
 ## 11. Memory hierarchy
 
-[Read this topic](../paper-2/unit-02/11-memory-hierarchy.md) before you try questions 54 to 62.
+[Read this topic](../paper-2/unit-02/11-memory-hierarchy.md) before you try questions 64 to 72.
 
-**Q54.** *Average time.* A cache answers in 4 ns with a hit rate of 95%. A miss costs 60 ns more. What is the average time?
+**Q64.** *Average time.* A cache answers in 4 ns with a hit rate of 95%. A miss costs 60 ns more. What is the average time?
 
 - (A) 5 ns
 - (B) 7 ns
@@ -978,7 +1128,7 @@ In **polling**, software asks the devices one after another.
 
 </details>
 
-**Q55.** *Address bits.* How many address and data lines has a 64K × 8 memory?
+**Q65.** *Address bits.* How many address and data lines has a 64K × 8 memory?
 
 - (A) 6 and 8
 - (B) 16 and 3
@@ -993,7 +1143,7 @@ In **polling**, software asks the devices one after another.
 
 </details>
 
-**Q56.** *Chips.* How many 4K × 4 chips make a 32K × 8 memory?
+**Q66.** *Chips.* How many 4K × 4 chips make a 32K × 8 memory?
 
 - (A) 8
 - (B) 4
@@ -1008,7 +1158,7 @@ In **polling**, software asks the devices one after another.
 
 </details>
 
-**Q57.** *Set-associative.* A 4-way cache has 256 blocks of 16 bytes. Addresses have 24 bits. How many tag bits are there?
+**Q67.** *Set-associative.* A 4-way cache has 256 blocks of 16 bytes. Addresses have 24 bits. How many tag bits are there?
 
 - (A) 16
 - (B) 14
@@ -1023,7 +1173,7 @@ In **polling**, software asks the devices one after another.
 
 </details>
 
-**Q58.** *Mapping.* Match each way of placing blocks with its fact.
+**Q68.** *Mapping.* Match each way of placing blocks with its fact.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -1047,7 +1197,7 @@ The last one is a way of writing, not of placing.
 
 </details>
 
-**Q59.** *Speed.* Order these from quickest to slowest.
+**Q69.** *Speed.* Order these from quickest to slowest.
 
 - **A.** Magnetic disk
 - **B.** L1 cache
@@ -1069,7 +1219,7 @@ The quicker a memory is, the smaller and dearer it is.
 
 </details>
 
-**Q60.** *RAM and ROM.* Which statements are true?
+**Q70.** *RAM and ROM.* Which statements are true?
 
 - **A.** DRAM must be refreshed
 - **B.** SRAM is quicker than DRAM
@@ -1091,7 +1241,7 @@ A DRAM bit needs one transistor and a capacitor. An SRAM bit needs about six tra
 
 </details>
 
-**Q61.** *Locality.* Read the assertion and the reason, then choose.
+**Q71.** *Locality.* Read the assertion and the reason, then choose.
 
 - **Assertion A:** A small cache can answer most memory requests.
 - **Reason R:** Cache memory is usually built from SRAM.
@@ -1111,7 +1261,7 @@ Both are true. The reason for A is locality: programs use the same and neighbour
 
 </details>
 
-**Q62.** *Memory interleaving.* A memory has 8 modules with low-order interleaving. Address 45 (decimal) lies in module
+**Q72.** *Memory interleaving.* A memory has 8 modules with low-order interleaving. Address 45 (decimal) lies in module
 
 - (A) 6
 - (B) 5
@@ -1126,9 +1276,9 @@ Both are true. The reason for A is locality: programs use the same and neighbour
 
 ## 12. Multiprocessors
 
-[Read this topic](../paper-2/unit-02/12-multiprocessors.md) before you try questions 63 to 66.
+[Read this topic](../paper-2/unit-02/12-multiprocessors.md) before you try questions 73 to 76.
 
-**Q63.** *Connections.* Match each network with its property.
+**Q73.** *Connections.* Match each network with its property.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -1152,7 +1302,7 @@ The Omega network is a multistage network.
 
 </details>
 
-**Q64.** *Amdahl.* 90% of a program can run in parallel. What is the speed-up with 9 processors?
+**Q74.** *Amdahl.* 90% of a program can run in parallel. What is the speed-up with 9 processors?
 
 - (A) 10
 - (B) 8.1
@@ -1167,7 +1317,7 @@ The Omega network is a multistage network.
 
 </details>
 
-**Q65.** *Memory of multiprocessors.* Which are true?
+**Q75.** *Memory of multiprocessors.* Which are true?
 
 - **A.** In UMA, all memory is equally far from every processor
 - **B.** In NUMA, the own memory is quicker
@@ -1189,7 +1339,7 @@ Loosely coupled processors have their own memory and send messages.
 
 </details>
 
-**Q66.** *Test and set.* Why must "test and set" be one step that cannot be divided?
+**Q76.** *Test and set.* Why must "test and set" be one step that cannot be divided?
 
 - (A) So that the clock can be slower
 - (B) So that the program becomes shorter
