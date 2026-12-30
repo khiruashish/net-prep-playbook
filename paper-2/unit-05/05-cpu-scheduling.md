@@ -147,6 +147,8 @@ A shorter, denser version of the topic with rules, tables and traps. Read it aft
 
 ### Algorithms on one example
 
+![Gantt charts for FCFS, SJF, SRTF and round robin on the same four processes](../../assets/diagrams/gantt-scheduling.svg)
+
 | Process | Arrival | Burst |
 |---|---|---|
 | P1 | 0 | 7 |

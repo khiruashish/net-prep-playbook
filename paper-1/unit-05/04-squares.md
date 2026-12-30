@@ -10,6 +10,10 @@ Fast ways to square a number without long multiplication. They help in number se
 
 Pick a round base close to n. Let d be the gap between them.
 
+![The square of 43 cut into parts: 40 × 40, two strips 40 × 3, and 3 × 3](../../assets/diagrams/square-of-a-sum.svg)
+
+*The same idea as a picture, with 40 as the base.*
+
 > **n² = (n moved away from the base by d) × base + d²**
 
 It works because (B ± d)² = B(B ± 2d) + d², and B ± 2d is n moved by d once more.

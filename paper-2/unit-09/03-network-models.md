@@ -51,6 +51,10 @@ A **protocol** is the agreement between the same layers of two computers. An **i
 
 ### What each OSI layer does
 
+![Encapsulation: each layer adds its own header, and the data link layer also adds a trailer](../../assets/diagrams/encapsulation.svg)
+
+*On the way in, each layer removes its own header.*
+
 | Layer | Main jobs | Unit | Examples |
 |---|---|---|---|
 | 7 Application | Services for the user | Data | HTTP, SMTP, FTP |

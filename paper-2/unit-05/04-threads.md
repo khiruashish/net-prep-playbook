@@ -40,6 +40,8 @@ One-to-one.
 
 ### Process and thread compared
 
+![One process with three threads: code, data and files are shared; each thread has its own registers and stack](../../assets/diagrams/process-and-threads.svg)
+
 | | Process | Thread |
 |---|---|---|
 | Memory | Own | Shared with its group |
@@ -60,6 +62,8 @@ One-to-one.
 **Worked example.** Adding 1000 numbers on 2 cores: each adds 500, then one final addition.
 
 ### Multithreading models
+
+![Threading models: many user threads on one kernel thread, one each, or many on some](../../assets/diagrams/threading-models.svg)
 
 | Model | User : kernel | Weak point |
 |---|---|---|

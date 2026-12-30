@@ -1,0 +1,336 @@
+BL='#2a3f9d'
+def cells(d,x,y,vals,w=30,h=30,fill='#fff',size=15,b=0,c=INK):
+    for i,v in enumerate(vals): d.box(x+i*w,y,w,h,v,fill=fill if isinstance(fill,str) else fill[i],size=size,b=b,c=c)
+# ---- data representation
+d=D('ieee-754-single',420,140,'IEEE 754 single precision: 1 sign bit, 8 exponent bits, 23 fraction bits, filled in for −6.5')
+for x,w,t,n,v,f in((10,50,'Sign','1 bit','1','#fbd9e6'),(60,120,'Exponent','8 bits','10000001',BLUE),(180,230,'Fraction','23 bits','10100000 … 0',TINT)):
+    d.box(x,40,w,42,v,fill=f);d.text(x+w/2,24,t,b=1);d.text(x+w/2,102,n,size=14)
+d.text(210,130,'−1.101 × 2² = −6.5, and 2 + 127 = 129 = 10000001',c=ROSE,size=14,b=1)
+d=D('hamming-7-4',420,225,'Hamming code 0110011: which places each check bit covers')
+code=[0,1,1,0,0,1,1]
+def par(p):return [i for i in range(1,8) if i&p]
+for p in(1,2,4):assert sum(code[i-1] for i in par(p))%2==0
+for i in range(7):
+    x=90+45*i;k=i+1 in(1,2,4);d.text(x+22,18,i+1,b=1);d.box(x,26,45,36,code[i],fill=BLUE if k else '#fff',b=1,size=17);d.text(x+22,80,f'P{i+1}' if k else 'data',size=13,c=ROSE if k else INK)
+d.text(80,18,'Place','end',b=1);d.text(80,50,'Bit','end',b=1)
+for r,p in enumerate((1,2,4)):
+    y=112+36*r;d.text(80,y+5,f'P{p} checks','end',b=1);d.line((112,y),(382,y),c='#d5d9e8',w=1)
+    for i in par(p):d.circ(112+45*(i-1),y,9,fill=ROSE,c=ROSE)
+d=D('twos-complement-wheel',340,330,"4-bit numbers on a wheel: 0000 to 0111 are 0 to 7, and 1000 to 1111 are −8 to −1")
+cx,cy=170,165;d.circ(cx,cy,100,fill='#fff')
+for i in range(16):
+    a=math.radians(-90+22.5*i);v=i if i<8 else i-16;c=INK if v>=0 else ROSE
+    d.line((cx+96*math.cos(a),cy+96*math.sin(a)),(cx+104*math.cos(a),cy+104*math.sin(a)),c=c);d.text(cx+128*math.cos(a),cy+128*math.sin(a)+5,f'{i:04b}',size=14,c=c);d.text(cx+78*math.cos(a),cy+78*math.sin(a)+5,str(v).replace('-','−'),b=1,c=c)
+d.text(cx,cy-4,'Clockwise',size=14);d.text(cx,cy+14,'= add 1',size=14)
+# ---- register transfer, CPU
+d=D('shift-operations',420,250,'Shift operations on 1001 0110: logical left, logical right, circular left and arithmetic right')
+B='10010110'
+for r,(t,res,note) in enumerate((('Logical left',B[1:]+'0','0 comes in at the right'),('Logical right','0'+B[:-1],'0 comes in at the left'),('Circular left',B[1:]+B[0],'the first bit goes to the end'),('Arithmetic right',B[0]+B[:-1],'the sign bit is copied'))):
+    y=44+52*r;d.text(8,y+16,t,'start',b=1);n=7 if 'left' in t else 0
+    cells(d,140,y-6,res,24,30,fill=['#fbd9e6' if i==n else '#fff' for i in range(8)]);d.text(140,y+41,note,'start',size=13,c=ROSE)
+d.text(8,22,'Start: R','start',b=1);cells(d,140,2,B,24,28,fill=BLUE)
+d=D('common-bus',420,240,'Common bus for four 4-bit registers: one 4-to-1 multiplexer for each bus line, all with the same selection lines')
+for i in range(4):
+    x=20+100*i;d.box(x,15,80,38,f'Register {"ABCD"[i]}',size=14)
+    d.path(f'M{x} 125H{x+80}L{x+66} 163H{x+14}Z',fill=BLUE);d.text(x+40,149,f'MUX {3-i}',b=1,size=14)
+    d.line((x+40,163),(x+40,205),arrow=1)
+for j in range(4):
+    y=68+11*j;d.line((20+100*j+16+0*j,53),(20+100*j+16,y));d.line((32,y),(20+300+16+j*16,y),c=[INK,ROSE,BL,GREEN][j],w=1.6)
+    for i in range(4):x=20+100*i+16+16*j;d.line((x,y),(x,125),c=[INK,ROSE,BL,GREEN][j],w=1.6);d.dot(x,y,2.5,[INK,ROSE,BL,GREEN][j])
+d.line((20,208),(400,208),w=5);d.text(210,232,'4-line common bus',b=1);d.text(210,185,'S₁ S₀ choose the register',size=13,c=ROSE) if 0 else None
+d=D('register-organisation',400,240,'General register organisation: registers feed two multiplexers, the ALU, and the result goes back through a decoder')
+d.box(30,20,95,190,'R1 … R7',sub='registers');d.box(180,30,70,50,'MUX A',size=14);d.box(180,140,70,50,'MUX B',size=14)
+d.path('M300 40L370 80V145L300 185V128L315 112L300 97Z',fill=TINT);d.text(344,118,'ALU',b=1)
+for y in(55,165):d.line((125,y),(180,y),arrow=1)
+d.line((250,55),(280,55),(280,68),(300,68),arrow=1);d.line((250,165),(280,165),(280,156),(300,156),arrow=1);d.text(275,44,'A',b=1);d.text(275,184,'B',b=1)
+d.line((370,112),(388,112),(388,228),(78,228),(78,210),c=ROSE,arrow=1);d.text(232,220,'result goes back',size=13,c=ROSE)
+d=D('memory-stack',420,250,'Memory stack that grows down: PUSH lowers the stack pointer and writes, POP reads and raises it')
+for k,(t,vals,sp) in enumerate((('Before',['A','B','',''],1),('After PUSH C',['A','B','C',''],2),('After POP',['A','B','(C)',''],1))):
+    x=70+140*k;d.text(x+20,22,t,b=1,size=14)
+    for i,v in enumerate(vals):d.box(x-10,36+38*i,60,38,v,fill='#fbd9e6' if i==sp else '#fff',size=15);
+    if k==0:
+        for i in range(4):d.text(x-16,60+38*i,103-i,'end',size=13)
+    d.text(x+20,210,f'SP = {103-sp}',b=1,c=ROSE)
+d.text(210,238,'The next free box has the lower address.',size=14)
+d=D('pipeline-timing',420,215,'Four-stage pipeline: three instructions overlap and finish in 6 clock ticks')
+d.text(80,24,'Clock tick','end',b=1);C=dict(F=BLUE,D=TINT,E='#fbd9e6',W='#eaf6ef')
+for t in range(6):d.text(115+50*t,24,t+1,b=1);
+for i in range(3):
+    d.text(80,60+42*i,f'I{i+1}','end',b=1)
+    for j,s in enumerate('FDEW'):d.box(90+50*(i+j),36+42*i,50,38,s,fill=C[s],size=17)
+d.line((90,176),(390,176),arrow=1);d.text(240,200,'3 instructions: 4 + 3 − 1 = 6 ticks',c=ROSE,b=1,size=14)
+d=D('daisy-chain',420,190,'Daisy chain: the acknowledge signal passes from device 1 to device 2 to device 3 until one keeps it')
+d.box(10,50,72,60,'CPU')
+for i in range(3):d.box(125+100*i,50,72,60,f'Device {i+1}',size=14);d.line((82 if i==0 else 25+100*i+72,72),(125+100*i,72),arrow=1);d.line((161+100*i,110),(161+100*i,150));d.dot(161+100*i,150)
+d.line((361,150),(46,150),(46,110),c=ROSE,arrow=1);d.text(220,172,'Interrupt request, shared line',c=ROSE,b=1,size=14);d.text(210,30,'Acknowledge passes along: the nearest wins',b=1,size=14)
+d=D('dma-transfer',420,260,'DMA: the CPU starts the controller, the controller takes the bus and moves data between the device and memory')
+d.box(20,20,100,56,'CPU');d.box(160,20,100,56,'Memory');d.box(20,175,100,60,'DMA','controller');d.box(300,175,100,60,'Device','disk',size=14)
+d.line((20,125),(400,125),w=6,c='#8a91ad');d.text(400,115,'System bus','end',b=1,size=14)
+for x,a,b in((210,76,122),(90,128,175)):d.line((x,a),(x,b),arrow=1);d.line((x,b),(x,a),arrow=1)
+d.line((45,175),(45,76),c=ROSE,arrow=1);d.text(5,100,'1. bus','start',c=ROSE,size=13);d.line((120,195),(300,195),arrow=1);d.line((300,215),(120,215),arrow=1);d.text(210,188,'ready / start',size=13);d.text(210,232,'data',size=13)
+d.raw('<rect x="0" y="86" width="42" height="34" fill="#fff"/>');d.text(4,98,'Bus','start',c=ROSE,size=12);d.text(4,112,'request','start',c=ROSE,size=12)
+d.raw(f'<rect x="0" y="120" width="0" height="0"/>')
+# ---- cache, interconnection
+d=D('cache-address-split',420,205,'How a 32-bit address is split for direct, 4-way set associative and fully associative mapping')
+for r,(t,p) in enumerate((('Direct',(('Tag',18),('Line',10),('Offset',4))),('4-way set',(('Tag',20),('Set',8),('Offset',4))),('Fully assoc.',(('Tag',28),('Offset',4))))):
+    y=20+62*r;d.text(88,y+24,t,'end',b=1,size=14);x=96
+    for n,w in p:
+        W=w*8+(26 if n=='Offset' else -26*0)*1;W=w*9.0 if n!='Offset' else 62;W=W*(250/(28*9.0)) if n!='Offset' else W
+        d.box(x,y,W,38,f'{n} {w}',fill={'Tag':TINT,'Line':BLUE,'Set':BLUE,'Offset':'#fbd9e6'}[n],size=14);x+=W
+d=D('cache-mapping',430,280,'Where memory block 12 may go in a cache of 8 lines: line 4 only, set 0 only, or any line')
+for k,(t,ok,n) in enumerate((('Direct',[4],'12 mod 8 = 4'),('2-way set',[0,1],'12 mod 4 = set 0'),('Fully associative',range(8),'any line'))):
+    x=50+140*k;d.text(x+35,20,t,b=1,size=14)
+    for i in range(8):d.box(x,30+26*i,70,26,'12' if i in ok else '',fill='#fbd9e6' if i in ok else '#fff',size=14);d.text(x-6,48+26*i,i if k!=1 else (f'S{i//2}' if i%2==0 else ''),'end',size=13)
+    d.text(x+35,262,n,c=ROSE,b=1,size=14)
+d=D('crossbar-switch',340,250,'Crossbar: every processor can reach every memory through its own crosspoint')
+for i in range(4):
+    d.box(10,50+48*i,44,32,f'P{i+1}',size=14);d.line((54,66+48*i),(310,66+48*i));d.box(88+58*i,4,48,30,f'M{i+1}',size=14);d.line((112+58*i,34),(112+58*i,232))
+for i in range(4):
+    for j in range(4):on=(i,j) in((0,1),(1,0),(2,3),(3,2));d.circ(112+58*j,66+48*i,7,fill=ROSE if on else '#fff',c=ROSE if on else INK)
+d=D('omega-network',430,330,'Omega network for 8 processors: 3 stages of four 2 × 2 switches, joined by perfect shuffles')
+Y=lambda i:28+38*i;SX=[110,210,310]
+shuf=lambda i:((i<<1)|(i>>2))&7
+def route(s,t):
+    p=s;o=[]
+    for k in range(3):p=shuf(p);p=(p&6)|(t>>(2-k)&1);o.append(p)
+    return o
+for s in range(8):
+    for t in range(8):assert route(s,t)[-1]==t
+path=route(2,5);cur=2
+for k in range(3):
+    x0=44 if k==0 else SX[k-1]+44
+    for i in range(8):hot=i==cur;d.line((x0,Y(i)),(SX[k]-18,Y(shuf(i))),(SX[k],Y(shuf(i))),c=ROSE if hot else '#8a91ad',w=2.8 if hot else 1.4)
+    for j in range(4):d.box(SX[k],Y(2*j)-14,44,66,'',fill=TINT)
+    d.line((SX[k],Y(shuf(cur))),(SX[k]+44,Y(path[k])),c=ROSE,w=2.8);cur=path[k]
+for i in range(8):hot=i==5;d.line((354,Y(i)),(384,Y(i)),c=ROSE if hot else '#8a91ad',w=2.8 if hot else 1.4);d.text(36,Y(i)+5,f'{i:03b}','end',b=i==2,c=ROSE if i==2 else INK);d.text(392,Y(i)+5,f'{i:03b}','start',b=i==5,c=ROSE if i==5 else INK)
+d.text(215,322,'Path from 010 to 101: at each stage use the next bit of 101',size=13,c=ROSE)
+d=D('hypercube',330,250,'Hypercube of 8 nodes: neighbours differ in exactly one bit')
+pt=lambda i:(70+130*(i&1)+70*(i>>2&1),200-120*(i>>1&1)-50*(i>>2&1))
+for i in range(8):
+    for b in(1,2,4):
+        if i<i^b:d.line(pt(i),pt(i^b),c=[0,INK,ROSE,0,BL][b])
+for i in range(8):x,y=pt(i);d.circ(x,y,19,fill='#fff');d.text(x,y+5,f'{i:03b}',size=14,b=1)
+# ---- discrete maths
+d=D('hasse-boolean-8',320,290,'Hasse diagram of the subsets of {a, b, c}: the Boolean algebra with 8 elements')
+P={'':(160,260),'a':(60,185),'b':(160,185),'c':(260,185),'ab':(60,100),'ac':(160,100),'bc':(260,100),'abc':(160,28)}
+for x in P:
+    for y in P:
+        if set(x)<set(y) and len(y)==len(x)+1:d.line(P[x],P[y],c='#8a91ad',w=1.8)
+for x,(a,b) in P.items():w=26+14*len(x);d.box(a-w/2-6,b-15,w+12,30,'{'+', '.join(x)+'}' if x else '∅',size=14)
+d=D('set-operations',430,330,'Venn diagrams of union, intersection, difference and symmetric difference')
+for k,(t,f) in enumerate((('A ∪ B','UU'),('A ∩ B','I'),('A − B','L'),('A ⊕ B','LR'))):
+    x=30+210*(k%2);y=10+160*(k//2);a,b,r,cyy=x+62,x+118,48,y+62;h=(b-a)/2;v=math.sqrt(r*r-h*h);m=(a+b)/2
+    lens=f'M{m} {cyy-v:.1f}A{r} {r} 0 0 1 {m} {cyy+v:.1f}A{r} {r} 0 0 1 {m} {cyy-v:.1f}Z'
+    if f=='UU':d.circ(a,cyy,r,fill='#f3b9cf',w=0,c='none');d.circ(b,cyy,r,fill='#f3b9cf',w=0,c='none')
+    if f=='I':d.path(lens,fill='#f3b9cf',w=0,c='none')
+    if 'L' in f:d.path(f'M{m} {cyy-v:.1f}A{r} {r} 0 1 0 {m} {cyy+v:.1f}A{r} {r} 0 0 1 {m} {cyy-v:.1f}Z',fill='#f3b9cf',w=0,c='none')
+    if 'R' in f:d.path(f'M{m} {cyy-v:.1f}A{r} {r} 0 1 1 {m} {cyy+v:.1f}A{r} {r} 0 0 0 {m} {cyy-v:.1f}Z',fill='#f3b9cf',w=0,c='none')
+    for c in(a,b):d.raw(f'<circle cx="{c}" cy="{cyy}" r="{r}" fill="none" stroke="{INK}" stroke-width="2"/>')
+    d.text(a-30,cyy+5,'A',b=1);d.text(b+30,cyy+5,'B',b=1);d.text(m,cyy+76,t,b=1,c=ROSE,size=17)
+d=D('function-kinds',430,215,'One-one, onto and bijective functions drawn with arrows')
+for k,(t,A,Bn,m,n) in enumerate((('One-one, not onto',2,3,(0,2),'one target is free'),('Onto, not one-one',3,2,(0,0,1),'two share a target'),('Bijective (both)',3,3,(1,0,2),'perfect pairs'))):
+    x=30+140*k;ya=lambda i,N:100+(i-(N-1)/2)*40
+    d.text(x+45,22,t,b=1,size=14)
+    for cx_ in(x+8,x+82):d.raw(f'<ellipse cx="{cx_}" cy="100" rx="24" ry="66" fill="{TINT}" stroke="#ecc5d6" stroke-width="1.5"/>')
+    for i,j in enumerate(m):d.line((x+8,ya(i,A)),(x+76,ya(j,Bn)),arrow=1)
+    for i in range(A):d.dot(x+8,ya(i,A),4.5)
+    for i in range(Bn):d.dot(x+82,ya(i,Bn),4.5,INK if i in m else ROSE)
+    d.text(x+45,195,n,size=13,c=ROSE)
+# ---- languages and graphics
+d=D('array-storage-order',420,220,'A 3 by 4 array stored row by row and column by column; a[1][2] is at place 6 or place 7')
+for r,(t,g) in enumerate((('Row by row (C)',[(i,j) for i in range(3) for j in range(4)]),('Column by column (Fortran)',[(i,j) for j in range(4) for i in range(3)]))):
+    y=30+100*r;d.text(6,y,t,'start',b=1)
+    for k,(i,j) in enumerate(g):
+        hot=(i,j)==(1,2);assert not hot or k==(6,7)[r];d.box(6+34*k,y+10,34,32,f'{i},{j}',fill='#fbd9e6' if hot else [BLUE,'#fff',TINT,'#eaf6ef'][i if r==0 else j],size=14,b=hot);d.text(23+34*k,y+60,100+k,size=12)
+d.text(6,212,'Pink: a[1][2]. Base address 100, size 1.','start',size=14,c=ROSE)
+def grid(d,x0,y0,nx,ny,c):
+    for i in range(nx+1):d.line((x0+i*c,y0),(x0+i*c,y0+ny*c),c='#ccd0e0',w=1)
+    for j in range(ny+1):d.line((x0,y0+j*c),(x0+nx*c,y0+j*c),c='#ccd0e0',w=1)
+d=D('bresenham-line',340,250,'Bresenham line from (0, 0) to (5, 3): the chosen pixels against the true line')
+c=46;x0,y0=36,16;grid(d,x0,y0,6,4,c);p=1;y=0;pts=[(0,0)]
+for x in range(1,6):
+    if p>=0:y+=1;p+=6-10
+    else:p+=6
+    pts.append((x,y))
+assert pts==[(0,0),(1,1),(2,1),(3,2),(4,2),(5,3)]
+for a,b in pts:d.raw(f'<rect x="{x0+a*c+2}" y="{y0+(3-b)*c+2}" width="{c-4}" height="{c-4}" fill="#f3b9cf"/>')
+d.line((x0+c/2,y0+3.5*c),(x0+5.5*c,y0+.5*c),w=2.5)
+for i in range(6):d.text(x0+i*c+c/2,y0+4*c+18,i,size=14)
+for j in range(4):d.text(x0-8,y0+(3-j)*c+c/2+5,j,'end',size=14)
+d.text(174,246,'x',i=1,size=14)
+d=D('scan-line-fill',380,240,'Scan-line fill: crossings on one row are sorted and filled in pairs')
+poly=[(40,200),(40,50),(140,140),(230,30),(330,90),(330,200)];d.path('M'+'L'.join(f'{a} {b}' for a,b in poly)+'Z',fill=TINT)
+ys=105;X=sorted(a+(ys-b)*(a2-a)/(b2-b) for (a,b),(a2,b2) in zip(poly,poly[1:]+poly[:1]) if (b-ys)*(b2-ys)<0);assert len(X)==4
+d.line((10,ys),(365,ys),c='#8a91ad',dash='5 4',w=1.5)
+for a,b in((X[0],X[1]),(X[2],X[3])):d.line((a,ys),(b,ys),c=ROSE,w=6)
+for i,a in enumerate(X):d.dot(a,ys,5);d.text(a+(-10 if i in(0,2) else 10),ys-10,i+1,b=1)
+d.text(190,230,'Fill from 1 to 2, then from 3 to 4',b=1,size=14,c=ROSE)
+d=D('cohen-sutherland-regions',390,300,'Cohen-Sutherland region codes around the window, with one line accepted, one rejected and one to be cut')
+R=[['1001','1000','1010'],['0001','0000','0010'],['0101','0100','0110']]
+for i in range(3):
+    for j in range(3):x=[0,130,260][j];y=[0,85,185][i];w=130;h=[85,100,85][i];d.box(x,y,w,h,'',fill=TINT if (i,j)==(1,1) else '#fff',c='#8a91ad');d.text(x+10,y+20,R[i][j],'start',b=1,c=ROSE if (i,j)==(1,1) else INK)
+d.raw(f'<rect x="130" y="85" width="130" height="100" fill="none" stroke="{INK}" stroke-width="3"/>')
+for a,b,t,c,o in(((150,165),(235,130),'accept',GREEN,(195,176)),((30,45),(225,30),'reject',ROSE,(80,62)),((185,105),(375,212),'cut',BL,(355,235))):d.line(a,b,c=c,w=3);d.dot(*a,4,c);d.dot(*b,4,c);d.text(*o,t,c=c,b=1,size=14)
+d.text(195,290,'Bits: top, bottom, right, left',size=14)
+# ---- operating system
+d=D('threading-models',430,240,'Threading models: many user threads on one kernel thread, one each, or many on some')
+for k,(t,u,kn,L) in enumerate((('Many-to-one',3,1,[(0,0),(1,0),(2,0)]),('One-to-one',3,3,[(0,0),(1,1),(2,2)]),('Many-to-many',3,2,[(0,0),(1,0),(1,1),(2,1)]))):
+    x=75+143*k;U_=lambda i,n:x+(i-(n-1)/2)*38;d.text(x,20,t,b=1,size=14)
+    for a,b in L:d.line((U_(a,u),72),(U_(b,kn),165),c='#8a91ad')
+    for i in range(u):d.circ(U_(i,u),62,14,fill=BLUE);d.text(U_(i,u),67,'U',size=13,b=1)
+    for i in range(kn):d.circ(U_(i,kn),178,14,fill='#fbd9e6');d.text(U_(i,kn),183,'K',size=13,b=1)
+d.line((5,118),(425,118),dash='6 5',c=INK,w=1.3);d.text(215,228,'U = user thread, K = kernel thread',size=14)
+d=D('process-and-threads',420,250,'One process with three threads: code, data and files are shared; each thread has its own registers and stack')
+d.box(10,30,400,205,'',fill='#fff');d.text(20,22,'One process','start',b=1)
+for i,t in enumerate(('Code','Data, heap','Open files')):d.box(24+126*i,44,120,34,t,fill=BLUE,size=14)
+d.text(210,98,'shared by all threads',size=13,c=ROSE)
+for i in range(3):
+    x=24+126*i;d.text(x+60,120,f'Thread {i+1}',b=1,size=14);d.box(x,128,120,28,'Registers, PC',size=13,b=0);d.box(x,156,120,28,'Stack',size=13,b=0);d.path(f'M{x+60} 190q-10 5 0 10t0 10t0 10',arrow=0,c=ROSE,w=2)
+# Gantt charts are calculated
+J=dict(P1=(0,7),P2=(2,4),P3=(4,1),P4=(5,4))
+def simu(kind):
+    rem={p:b for p,(a,b) in J.items()};t=0;o=[];cur=None;rq=[]
+    if kind=='RR':
+        seen=set();q=[]
+        def arr(t):
+            for p,(a,_) in J.items():
+                if a<=t and p not in seen:seen.add(p);q.append(p)
+        arr(0)
+        while q:
+            p=q.pop(0);r=min(2,rem[p]);o.append((p,t,t+r));t+=r;rem[p]-=r;arr(t)
+            if rem[p]:q.append(p)
+        return o
+    while any(rem.values()):
+        R_=[p for p in rem if rem[p] and J[p][0]<=t]
+        if kind=='FCFS':p=min(R_,key=lambda p:J[p][0]);r=rem[p]
+        if kind=='SJF':p=min(R_,key=lambda p:(J[p][1],J[p][0]));r=rem[p]
+        if kind=='SRTF':p=min(R_,key=lambda p:(rem[p],J[p][0]));r=1
+        if o and o[-1][0]==p:o[-1]=(p,o[-1][1],t+r)
+        else:o.append((p,t,t+r))
+        t+=r;rem[p]-=r
+    return o
+d=D('gantt-scheduling',430,300,'Gantt charts for FCFS, SJF, SRTF and round robin on the same four processes')
+CC=dict(P1=BLUE,P2='#fbd9e6',P3='#fff1c9',P4='#d9f0e3')
+for r,(k,t,w) in enumerate((('FCFS','FCFS',4.75),('SJF','SJF, not preemptive',4),('SRTF','SRTF, preemptive',3),('RR','Round robin, quantum 2',5))):
+    y=22+70*r;S_=simu(k);avg=sum(max(e for q,_,e in S_ if q==p)-sum(J[p]) for p in J)/4;assert avg==w,(k,avg)
+    d.text(10,y-4,t,'start',b=1,size=14);d.text(420,y-4,f'average wait {w:g}','end',size=14,c=ROSE)
+    for p,a,b in S_:d.box(10+25.5*a,y+3,25.5*(b-a),30,p,fill=CC[p],size=13);d.text(10+25.5*a,y+48,a,size=12)
+    d.text(10+25.5*16,y+48,16,size=12)
+Q=[98,183,37,122,14,124,65,67]
+M=dict(FCFS=Q,SSTF=[65,67,37,14,98,122,124,183],LOOK=[37,14,65,67,98,122,124,183])
+d=D('disk-scheduling',430,330,'Head movement for FCFS, SSTF and LOOK on the same requests, starting at track 53')
+sx=lambda t:20+t*390/199
+d.line((sx(0),30),(sx(199),30))
+for t in(0,14,37,53,65,98,122,183,199):d.line((sx(t),26),(sx(t),34));d.text(sx(t),18,t,size=12,b=t==53)
+for k,(n,tot,c,w) in enumerate((('FCFS',640,'#8a91ad',2),('SSTF',236,ROSE,2.6),('LOOK',208,BL,2.6))):
+    p=[53]+M[n];assert sum(abs(a-b) for a,b in zip(p,p[1:]))==tot;off=(0,0,0)[k]
+    pts=[(sx(t)+(3 if n=='LOOK' else 0),44+i*28+(3 if n=='LOOK' else 0)) for i,t in enumerate(p)];d.line(*pts,c=c,w=w,dash='6 4' if n=='LOOK' else 0)
+    for a in pts:d.dot(*a,3,c)
+    d.line((20+140*k,308),(44+140*k,308),c=c,w=3,dash='6 4' if n=='LOOK' else 0);d.text(50+140*k,313,f'{n}: {tot}','start',b=1,size=14)
+d.text(425,60,'time goes down','end',size=12) if 0 else None
+d=D('segmentation-map',420,290,'Segments 0, 1 and 2 of a program placed at 1400, 6300 and 4300 in memory')
+seg=[(1400,1000,BLUE),(6300,400,'#fbd9e6'),(4300,400,'#d9f0e3')];yy=lambda a:20+(a-1000)/6000*250
+d.box(265,yy(1000),80,250,'',fill='#fff')
+for i,(b,l,f) in enumerate(seg):
+    d.box(20,40+72*i,90,44,f'Segment {i}',fill=f,size=14);d.box(265,yy(b),80,l/6000*250,'',fill=f);d.text(305,yy(b+l/2)+5,i,b=1,size=14)
+    d.line((110,62+72*i),(262,yy(b+l/2)),arrow=1);d.text(352,yy(b)+(5 if i else 3),b,'start',size=13);d.text(352,yy(b+l)+(9 if i else 8),b+l,'start',size=13)
+d.text(65,24,'Program',b=1);d.text(305,14,'Memory',b=1)
+d=D('raid-levels',430,250,'RAID 0, 1 and 5: where the data and parity blocks go')
+for k,(t,rows,n) in enumerate((('RAID 0',[['A1','A2'],['A3','A4'],['A5','A6']],'stripes, no copy'),('RAID 1',[['A1','A1'],['A2','A2'],['A3','A3']],'mirror'),('RAID 5',[['A1','A2','P'],['A3','P','A4'],['P','A5','A6']],'parity moves around'))):
+    x=(12,132,255)[k];w=52;d.text(x+w*len(rows[0])/2,20,t,b=1)
+    for j in range(len(rows[0])):
+        d.raw(f'<ellipse cx="{x+w*j+w/2}" cy="42" rx="{w/2-4}" ry="8" fill="{BLUE}" stroke="{INK}" stroke-width="1.6"/>')
+        for i,r in enumerate(rows):d.box(x+w*j+4,46+44*i,w-8,40,r[j],fill='#fbd9e6' if r[j]=='P' else '#fff',size=15)
+    d.text(x+w*len(rows[0])/2,204,n,size=13,c=ROSE)
+d.text(215,238,'P = parity (XOR of the row)',size=14)
+# ---- data structures, theory, compiler
+d=D('array-stack-queue-list',430,330,'Array, stack, queue and linked list drawn side by side')
+d.text(8,20,'Array','start',b=1);cells(d,90,6,['7','3','9','4','1'],44,34);[d.text(112+44*i,56,i,size=13,c=ROSE) for i in range(5)]
+d.text(8,95,'Queue','start',b=1);cells(d,130,80,['A','B','C'],44,34);d.line((90,97),(128,97),arrow=1) if 0 else None
+d.line((130,97),(88,97),arrow=1);d.text(92,86,'out',size=13,c=ROSE);d.line((304,97),(264,97),arrow=1);d.text(290,86,'in',size=13,c=ROSE);d.text(152,130,'front',size=13);d.text(240,130,'rear',size=13)
+d.text(8,175,'Linked list','start',b=1)
+for i,v in enumerate('ABC'):x=100+105*i;d.box(x,158,36,34,v);d.box(x+36,158,28,34,'•' if i<2 else '∕',fill=BLUE);d.line((x+50,175),(x+103,175),arrow=1) if i<2 else None
+d.text(8,250,'Stack','start',b=1)
+for i,v in enumerate('CBA'):d.box(110,215+34*i,60,34,v,fill='#fbd9e6' if i==0 else '#fff')
+d.text(178,237,'← top: push and pop here','start',size=14,c=ROSE);d.text(178,305,'first in, last out','start',size=14)
+d=D('turing-machine-tape',420,240,'Turing machine adding 1 to 1011: the tape and head after each step')
+tape=list('1011');hd=3;y=30;steps=[(''.join(tape),3,'at the right end')]
+while hd>=0 and tape[hd]=='1':tape[hd]='0';hd-=1;steps.append((''.join(tape),hd,'1 → 0, move left'))
+tape[hd]='1';steps.append((''.join(tape),hd,'0 → 1, stop'));assert ''.join(tape)=='1100'
+for r,(s_,h_,n) in enumerate(steps):
+    y=24+56*r;cells(d,60,y,['␣']+list(s_)+['␣'],34,30,fill=['#fbd9e6' if i-1==h_ else '#fff' for i in range(6)],b=1);xx=60+34*(h_+1)+17;d.path(f'M{xx-7} {y+44}L{xx} {y+33}L{xx+7} {y+44}Z',fill=ROSE,c=ROSE);d.text(280,y+20,n,'start',size=14)
+d=D('activation-stack',420,270,'Run-time stack when main has called quick and quick has called part; one record is opened up')
+for i,(t,f) in enumerate((('main','#fff'),('quick',BLUE),('part','#fbd9e6'))):d.box(20,50+58*i,120,58,t,fill=f)
+d.text(80,38,'Stack',b=1);d.line((80,226),(80,256),arrow=1);d.text(92,250,'grows down','start',size=13)
+for i,t in enumerate(('Actual parameters','Return value','Control link','Access link','Return address, registers','Locals and temporaries')):d.box(220,24+38*i,190,38,t,fill=TINT,size=13,b=0)
+d.line((140,166),(220,24),c='#8a91ad',w=1.3);d.line((140,224),(220,252),c='#8a91ad',w=1.3)
+d.line((220,119),(200,119),(200,137),(142,137),c=ROSE,arrow=1);d.text(214,14,'Record of part','start',b=1,size=14)
+d=D('language-classes',420,260,'Language classes inside each other: regular, context-free, context-sensitive, recursive, recursively enumerable')
+for i,(t,f) in enumerate((('Recursively enumerable','#fff'),('Recursive (decidable)','#eef0fa'),('Context-sensitive','#e1f1e8'),('Context-free','#fff1c9'),('Regular','#fbd9e6'))):
+    d.raw(f'<rect x="{10+22*i}" y="{8+36*i}" width="{400-44*i}" height="{216-40*i}" rx="16" fill="{f}" stroke="{INK}" stroke-width="1.6"/>');d.text(210,32+36*i,t,b=1,size=14)
+d.text(210,250,'The halting problem is RE but not recursive',size=14,c=ROSE)
+# ---- networks
+bits='01001110';
+def coded(k):
+    o=[];lv=0;prev=1
+    for b in bits:
+        if k=='NRZ-L':o+=[int(b)]*2
+        if k=='NRZ-I':lv^=int(b);o+=[lv]*2
+        if k=='Manchester':o+=[0,1] if b=='1' else [1,0]
+        if k=='AMI':
+            if b=='1':o+=[prev]*2;prev=-prev
+            else:o+=[0]*2
+    return o
+d=D('line-codes',430,290,'The bits 01001110 in NRZ-L, NRZ-I, Manchester and AMI')
+for i,b in enumerate(bits):d.text(110+40*i,18,b,b=1);d.line((90+40*i,26),(90+40*i,280),c='#ccd0e0',w=1,dash='3 4')
+d.line((410,26),(410,280),c='#ccd0e0',w=1,dash='3 4');d.text(80,18,'Bits','end',b=1)
+for r,k in enumerate(('NRZ-L','NRZ-I','Manchester','AMI')):
+    y=68+64*r;d.text(82,y-8,k,'end',b=1,size=14);d.line((90,y-14 if k!='AMI' else y-14),(410,y-14),c='#e3e6f0',w=1);o=coded(k);h=28
+    pts=[];[pts.extend([(90+20*i,(y-14-14*v) if k=='AMI' else y-h*v),(110+20*i,(y-14-14*v) if k=='AMI' else y-h*v)]) for i,v in enumerate(o)];d.line(*pts,c=ROSE,w=2.5)
+d.text(215,288,'Manchester here: 1 = low to high (IEEE 802.3)',size=13)
+d=D('modulation',430,260,'The bits 1 0 1 1 sent by ASK, FSK and PSK')
+for i,b in enumerate('1011'):d.text(120+80*i,18,b,b=1);d.line((80+80*i,26),(80+80*i,250),c='#ccd0e0',w=1,dash='3 4')
+d.line((400,26),(400,250),c='#ccd0e0',w=1,dash='3 4')
+for r,k in enumerate(('ASK','FSK','PSK')):
+    y=64+74*r;d.text(66,y+5,k,'end',b=1);p=[]
+    for i,b in enumerate('1011'):
+        for t in range(0,81):
+            f=4 if k!='FSK' else (6 if b=='1' else 3);A=26 if k!='ASK' or b=='1' else 8;ph=math.pi if k=='PSK' and b=='0' else 0;p.append((80+80*i+t,y-A*math.sin(2*math.pi*f*t/80+ph)))
+    d.line(*[(round(a,1),round(b,1)) for a,b in p],c=ROSE,w=1.8)
+d=D('fdm-and-tdm',430,220,'FDM gives each channel its own frequency all the time; TDM gives each channel the whole band in turns')
+CH=[BLUE,'#fbd9e6','#fff1c9']
+for x,t in((40,'FDM'),(255,'TDM')):d.text(x+75,18,t,b=1);d.line((x,190),(x+165,190),arrow=1);d.line((x,190),(x,24),arrow=1);d.text(x+150,210,'time',size=13);d.raw(f'<text x="{x-8}" y="110" font-size="13" fill="{INK}" text-anchor="middle" transform="rotate(-90 {x-8} 110)">frequency</text>')
+for i in range(3):d.box(40,140-48*i,145,40,f'Channel {i+1}',fill=CH[i],size=14)
+for i in range(6):d.box(255+25*i,44,25,146,i%3+1,fill=CH[i%3],size=15)
+d=D('encapsulation',430,280,'Encapsulation: each layer adds its own header, and the data link layer also adds a trailer')
+Ls=[('Application',[('Data',150,'#fff')]),('Transport',[('TCP',44,BLUE)]),('Network',[('IP',36,'#fbd9e6')]),('Data link',[('Frame',48,'#fff1c9')])]
+xr=330
+for r,(t,_) in enumerate(Ls):
+    y=14+58*r;d.text(8,y+24,t,'start',b=1,size=14);x=230
+    d.box(x,y,130,38,'Data',fill='#fff')
+    for k in range(1,r+1):n,w,f=Ls[k][1][0];x-=w;d.box(x,y,w,38,n,fill=f,size=13)
+    if r==3:d.box(360,y,54,38,'Trailer',fill='#fff1c9',size=13)
+    if r<3:d.line((295,y+38),(295,y+56),arrow=1)
+    d.text(424,y-0+24,'',b=0)
+d.text(8,262,'Units: data, segment, packet, frame. Then bits on the wire.','start',size=14,c=ROSE)
+# ---- databases, Paper 1
+d=D('er-diagram',430,270,'ER diagram: Student enrols in Course, many to many, with attributes')
+def ell(x,y,w,t,u=0,dash=0,dbl=0):
+    d.raw(f'<ellipse cx="{x}" cy="{y}" rx="{w}" ry="18" fill="#fff" stroke="{INK}" stroke-width="1.6"'+(' stroke-dasharray="5 4"' if dash else '')+'/>')
+    if dbl:d.raw(f'<ellipse cx="{x}" cy="{y}" rx="{w-4}" ry="14" fill="none" stroke="{INK}" stroke-width="1.3"/>')
+    d.text(x,y+5,t,size=14)
+    if u:d.line((x-w*.45,y+9),(x+w*.45,y+9),w=1.2)
+for a,b in(((70,130),(45,45)),((70,130),(125,60)),((70,130),(40,215)),((70,130),(125,225)),((360,130),(325,50)),((360,130),(385,215)),((100,130),(330,130)),((215,130),(215,215))):d.line(a,b,w=1.6)
+ell(45,40,34,'RollNo',1);ell(130,60,32,'Name');ell(42,215,34,'Phone',dbl=1);ell(130,225,32,'Age',dash=1);ell(325,48,36,'Code',1);ell(380,215,34,'Title');ell(215,220,36,'Grade')
+d.box(20,108,100,44,'Student');d.box(310,108,100,44,'Course');d.path('M215 98L275 130L215 162L155 130Z',fill=BLUE);d.text(215,135,'Enrols',b=1,size=14);d.text(137,122,'M',b=1,c=ROSE);d.text(293,122,'N',b=1,c=ROSE)
+d=D('square-of-a-sum',330,290,'The square of 43 cut into parts: 40 × 40, two strips 40 × 3, and 3 × 3')
+d.box(50,40,170,170,'1600',fill=BLUE,size=20);d.box(220,40,46,170,'120',fill=TINT);d.box(50,210,170,46,'120',fill=TINT);d.box(220,210,46,46,'9',fill='#fbd9e6')
+d.text(135,30,'40',b=1);d.text(243,30,'3',b=1);d.text(38,130,'40','end',b=1);d.text(38,238,'3','end',b=1);d.text(165,280,'43² = 1600 + 120 + 120 + 9 = 1849',b=1,c=ROSE);assert 43*43==1849
+
+d=D('cpu-registers',430,330,'CPU registers and memory: PC to MAR, MAR to memory, memory to MDR, MDR to IR or AC, and the ALU with AC')
+d.raw(f'<rect x="8" y="26" width="286" height="296" fill="#fff" stroke="{INK}" stroke-width="1.6" stroke-dasharray="6 5"/>');d.text(16,18,'CPU','start',b=1)
+d.box(330,60,92,220,'Memory',sub='code and data');d.box(24,44,96,46,'PC',sub='next address');d.box(180,44,100,46,'MAR',sub='address')
+d.box(180,132,100,46,'MDR',sub='word');d.box(24,132,96,46,'IR',sub='instruction');d.box(24,222,96,46,'Control unit',sub='decodes',size=14);d.box(180,264,100,46,'AC',sub='result')
+d.path('M176 214H214L230 224L246 214H284L264 244H196Z',fill=BLUE);d.text(230,239,'ALU',b=1,size=13)
+d.line((120,67),(180,67),arrow=1);d.line((280,67),(330,67),arrow=1);d.line((280,155),(330,155),arrow=1);d.line((330,155),(280,155),arrow=1);d.line((180,155),(120,155),arrow=1);d.line((72,178),(72,222),arrow=1);d.line((265,178),(265,214),arrow=1);d.line((230,244),(230,264),arrow=1);d.line((180,287),(160,287),(160,200),(200,200),(200,214),c=ROSE,arrow=1)
+d.text(150,59,'1',c=ROSE,b=1);d.text(306,59,'2',c=ROSE,b=1);d.text(306,147,'3',c=ROSE,b=1);d.text(150,147,'4',c=ROSE,b=1)

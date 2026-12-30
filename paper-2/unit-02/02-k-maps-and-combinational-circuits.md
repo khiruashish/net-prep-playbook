@@ -62,6 +62,10 @@ A **don't care (X)** is an input that never happens; treat it as 1 only when tha
 
 A **combinational circuit** is a circuit of logic gates whose output depends **only on the inputs right now**. It has no memory, no clock and no path from the output back to the input.
 
+![Majority circuit: three AND gates for AB, BC and CA joined by one OR gate](../../assets/diagrams/majority-circuit.svg)
+
+*The three-judges circuit worked out below: AB + BC + CA.*
+
 A calculator key is a good picture. Press 7 and it shows 7. It does not matter what you pressed yesterday.
 
 ```mermaid
@@ -123,6 +127,10 @@ Most real machines use both. In a CPU, registers (sequential) hold the numbers, 
 
 F(A, B, C, D) = Σ(0, 2, 5, 7, 8, 10, 13, 15).
 
+![K-map with two groups: the middle four ones give BD, and the four corners give B′D′](../../assets/diagrams/k-map-groups.svg)
+
+*The corners are one group, because the edges wrap around.*
+
 | AB \\ CD | 00 | 01 | 11 | 10 |
 |---|---|---|---|---|
 | **00** | 1 | 0 | 0 | 1 |
@@ -155,6 +163,14 @@ Maps are hard beyond 5 letters. This **tabular method** does the same with lists
 
 ### Half adder and full adder
 
+![Half adder: an XOR gate gives the sum, an AND gate gives the carry](../../assets/diagrams/half-adder.svg)
+
+*Half adder.*
+
+![Full adder built from two XOR gates, two AND gates and one OR gate](../../assets/diagrams/full-adder.svg)
+
+*Full adder: two half adders and an OR gate.*
+
 | A | B | Sum | Carry |
 |---|---|---|---|
 | 0 | 0 | 0 | 0 |
@@ -173,6 +189,10 @@ A **subtractor** uses the same adder: A − B = A + B′ + 1.
 ### Decoder and multiplexer, worked
 
 A **2-to-4 decoder** has 2 inputs and 4 outputs. For input 10 only output number 2 lights. Each output is one minterm, so a decoder with an OR gate can build any function.
+
+![2-to-4 decoder: two NOT gates and four AND gates, one for each input pair](../../assets/diagrams/decoder-2-to-4.svg)
+
+*Exactly one output is 1 for each input pair.*
 
 **Worked example.** Build F(A, B) = Σ(1, 2) with a 2-to-4 decoder: OR outputs 1 and 2. This is XOR.
 
@@ -195,6 +215,10 @@ Without the don't cares the second term would be AB′C, which needs one more le
 **Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q6, Q10; [July 2018](../../previous-papers/july-2018-paper-2.md) Q99.
 
 ### Demultiplexer, decoder and multiplexer in one line each
+
+![4-to-1 multiplexer: four 3-input AND gates, two NOT gates and one OR gate](../../assets/diagrams/mux-4-to-1.svg)
+
+*S1 and S0 open one AND gate, so only one input reaches Y.*
 
 | Circuit | Inputs | Outputs |
 |---|---|---|
@@ -225,6 +249,14 @@ To send input number k of a multiplexer to the output, write k in binary on the 
 
 A **half subtractor** finds A − B for two bits. It gives a difference D and a **borrow**.
 
+![Half subtractor: an XOR gate gives D, a NOT and an AND gate give the borrow](../../assets/diagrams/half-subtractor.svg)
+
+*Half subtractor: the half adder with one extra NOT gate.*
+
+![4-bit adder-subtractor: four full adders, with an XOR gate on each B input and a control line M](../../assets/diagrams/adder-subtractor.svg)
+
+*M = 0 adds and M = 1 subtracts. FA is a full adder.*
+
 | A | B | D | Borrow |
 |---|---|---|---|
 | 0 | 0 | 0 | 0 |
@@ -246,6 +278,8 @@ A **full subtractor** also takes the borrow from the column before, called Z:
 
 In **BCD**, each decimal digit has its own 4 bits, so only 0000 to 1001 are allowed. A normal 4-bit adder can give 1010 or more, which is not a BCD digit. The cure is to **add 6 (0110)** when the sum is more than 9.
 
+![BCD adder: a 4-bit adder, a check for more than 9, and a second 4-bit adder that adds 6](../../assets/diagrams/bcd-adder.svg)
+
 **Worked example.** 7 + 5: 0111 + 0101 = 1100, which is 12 and too big. Add 0110: 1100 + 0110 = 1 0010. Read it as 1 and 2, so the answer is **12**.
 
 The test for "more than 9" is C = K + Z₈Z₄ + Z₈Z₂, where K is the carry and Z₈, Z₄, Z₂ are sum bits. One BCD digit needs two 4-bit adders and a few gates.
@@ -253,6 +287,8 @@ The test for "more than 9" is C = K + Z₈Z₄ + Z₈Z₂, where K is the carry 
 ### Making any function with a multiplexer
 
 A multiplexer can replace a whole group of gates. For 3 letters, use a **4-to-1** multiplexer: put A and B on the selection lines, and give each data input 0, 1, C or C′.
+
+![F = Σ(1, 2, 6, 7) made with a 4-to-1 multiplexer: inputs C, C′, 0 and 1, selection lines A and B](../../assets/diagrams/mux-function.svg)
 
 **Worked example.** F(A, B, C) = Σ(1, 2, 6, 7)
 

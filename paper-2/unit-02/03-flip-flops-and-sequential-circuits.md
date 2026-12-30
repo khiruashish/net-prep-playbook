@@ -131,6 +131,14 @@ A **synchronous** circuit changes state only at a clock pulse, like a school whe
 
 A **latch** listens the whole time its control is on, like an open window. A **flip-flop** listens only at the clock's edge, like a camera shutter. The simplest latch is two NOR gates, each feeding the other.
 
+![SR latch: two NOR gates, the output of each feeding the other](../../assets/diagrams/sr-latch-nor.svg)
+
+*The pink wires are the feedback that remembers the bit.*
+
+![Timing: a latch follows D for the whole time the clock is high; a flip-flop copies D only at the rising edge](../../assets/diagrams/latch-against-flip-flop.svg)
+
+*D changes while the clock is high. The latch follows it, but the flip-flop does not.*
+
 | S | R | Next Q | Meaning |
 |---|---|---|---|
 | 0 | 0 | Q | Keep |
@@ -169,6 +177,8 @@ An ordinary table says "with this input, what happens?". An **excitation table**
 
 A register moves its bits one place per tick.
 
+![4-bit shift register: four D flip-flops, each Q joined to the next D, with one shared clock](../../assets/diagrams/shift-register.svg)
+
 **Worked example.** A 4-bit register holds 1011. Shift right with 0 coming in: 0101, then 0010, then 0001, then 0000. After 4 ticks all four old bits have left.
 
 | Type | In | Out |
@@ -184,6 +194,10 @@ SIPO and PISO change serial data to parallel and back, as in USB devices.
 
 **Worked example.** A 3-bit counter goes 000, 001, 010, 011, 100, 101, 110, 111 and back to 000.
 
+![3-bit ripple counter: three JK flip-flops with J = K = 1, each clocked by the Q before it, with its waveforms](../../assets/diagrams/ripple-counter.svg)
+
+*Each flip-flop changes when the Q before it falls from 1 to 0.*
+
 A **mod-n counter** has n states. Joining counters multiplies: mod-6 then mod-10 gives mod-60, as in a clock.
 
 **Worked example.** Ripple counter with 4 flip-flops of 10 ns each: worst delay 40 ns, so the highest clock rate is 1/40 ns = 25 MHz. A synchronous counter waits for only one flip-flop and some gates.
@@ -196,6 +210,8 @@ A **mod-n counter** has n states. Joining counters multiplies: mod-6 then mod-10
 
 Memory is a long row of numbered boxes. With k **address lines** you can name 2ᵏ boxes. The number of **data lines** is the bits in each box.
 
+![Memory unit: k address lines, n data lines, read and write controls](../../assets/diagrams/memory-unit.svg)
+
 **Worked example.** A 1K × 8 memory: 1K = 2¹⁰, so 10 address lines and 8 data lines. It stores 8192 bits.
 
 **Worked example.** To build 4K × 8 from 1K × 4 chips: (4 ÷ 1) × (8 ÷ 4) = **8 chips**. A 2-to-4 decoder chooses the row of chips.
@@ -207,6 +223,10 @@ Memory is a long row of numbered boxes. With k **address lines** you can name 2�
 ### Designing a down counter with JK flip-flops
 
 A 3-bit down counter goes 7, 6, 5, …, 0, 7. A bit flips when all lower bits are **0**.
+
+![3-bit synchronous up counter: one clock for all three JK flip-flops, and an AND gate for the last one](../../assets/diagrams/synchronous-counter.svg)
+
+*This is the up version. For a down counter, take Q₀′ and Q₁′ instead.*
 
 | Flip-flop | J = K = |
 |---|---|

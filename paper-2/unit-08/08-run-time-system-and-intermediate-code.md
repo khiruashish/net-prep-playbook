@@ -65,6 +65,8 @@ Stack and heap grow towards each other to share the free space.
 
 ### Activation tree and activation records
 
+![Run-time stack when main has called quick and quick has called part; one record is opened up](../../assets/diagrams/activation-stack.svg)
+
 ```text
 main calls quick; quick calls part, then quick, then quick
 ```

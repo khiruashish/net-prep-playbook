@@ -54,6 +54,10 @@ This is a short way to write what the hardware does in one clock tick.
 
 If each of 8 registers had wires to every other, there would be far too many. A **common bus** shares one set.
 
+![Common bus for four 4-bit registers: one 4-to-1 multiplexer for each bus line, all with the same selection lines](../../assets/diagrams/common-bus.svg)
+
+*S₁ and S₀, not drawn, go to every multiplexer and choose one register.*
+
 - **With multiplexers:** for k registers of n bits, use n multiplexers of size k-to-1.
 - **With three-state buffers:** an output can be 0, 1 or **high impedance**, which means "disconnected". A decoder allows only one register to speak.
 
@@ -88,6 +92,8 @@ With two bits there are 16 possible logic operations. The useful ones, with A = 
 ### Shift micro-operations, worked
 
 Take R = 1001 0110.
+
+![Shift operations on 1001 0110: logical left, logical right, circular left and arithmetic right](../../assets/diagrams/shift-operations.svg)
 
 | Shift | Result | What comes in |
 |---|---|---|

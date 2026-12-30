@@ -74,6 +74,8 @@ A sine wave has **amplitude** (height), **frequency** (waves per second, in Hz) 
 
 ### Line coding: digital data to digital signal
 
+![The bits 01001110 in NRZ-L, NRZ-I, Manchester and AMI](../../assets/diagrams/line-codes.svg)
+
 | Code | Rule |
 |---|---|
 | Unipolar | 1 = high, 0 = zero |
@@ -102,6 +104,8 @@ Rounding causes **quantisation error**; more bits make it smaller, about 6 dB fo
 
 ### Digital to analog: ASK, FSK, PSK, QAM
 
+![The bits 1 0 1 1 sent by ASK, FSK and PSK](../../assets/diagrams/modulation.svg)
+
 | Method | Changes | Note |
 |---|---|---|
 | ASK | Height | Suffers from noise |
@@ -116,6 +120,8 @@ Rounding causes **quantisation error**; more bits make it smaller, about 6 dB fo
 ### Multiplexing, worked
 
 **FDM:** = 5 channels of 100 kHz with 10 kHz guard bands: 5 × 100 + 4 × 10 = 540 kHz.
+
+![FDM gives each channel its own frequency all the time; TDM gives each channel the whole band in turns](../../assets/diagrams/fdm-and-tdm.svg)
 
 **TDM:** = the T1 line: 24 voices × 8 bits + 1 framing bit = 193 bits, 8000 times a second = **1.544 Mbps**.
 

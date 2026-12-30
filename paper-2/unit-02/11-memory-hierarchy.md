@@ -65,6 +65,12 @@ Ordinary memory asks "what is in box 5?". **Associative (content-addressable) me
 
 Memory address 32 bits, cache 16 KB, block 16 bytes. Lines = 16 KB ÷ 16 = 1024.
 
+![How a 32-bit address is split for direct, 4-way set associative and fully associative mapping](../../assets/diagrams/cache-address-split.svg)
+
+![Where memory block 12 may go in a cache of 8 lines: line 4 only, set 0 only, or any line](../../assets/diagrams/cache-mapping.svg)
+
+*Where block 12 may go in a small cache of 8 lines.*
+
 | Mapping | Tag | Line or set | Offset |
 |---|---|---|---|
 | Direct | 18 | 10 (line) | 4 |

@@ -230,6 +230,8 @@ The second form, A + B·C = (A + B)·(A + C), is **not** true for ordinary numbe
 
 ### De Morgan's laws, proved and drawn
 
+![De Morgan's laws as circuits: a NOR gate equals an AND gate with inverted inputs, and a NAND gate equals an OR gate with inverted inputs](../../assets/diagrams/de-morgan-circuits.svg)
+
 | A | B | A + B | (A + B)′ | A′·B′ | A·B | (A·B)′ | A′ + B′ |
 |---|---|---|---|---|---|---|---|
 | 0 | 0 | 0 | 1 | 1 | 0 | 1 | 1 |
@@ -267,6 +269,10 @@ Columns 4 and 5 match, and so do columns 7 and 8. That is a full proof.
 
 ### Laws of XOR and XNOR
 
+![XOR gate built from four NAND gates](../../assets/diagrams/nand-xor.svg)
+
+*XOR from exactly 4 NAND gates.*
+
 | Rule | Result |
 |---|---|
 | A ⊕ 0 | A |
@@ -292,6 +298,10 @@ AND, OR, NAND and NOR extend easily: a 3-input AND gives 1 only when all three a
 **Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q6.
 
 ### Building other gates from NAND
+
+![NOT, AND and OR gates built only from NAND gates](../../assets/diagrams/nand-universal.svg)
+
+*NOT needs 1 NAND, AND needs 2 and OR needs 3.*
 
 | Gate | NAND gates needed |
 |---|---|

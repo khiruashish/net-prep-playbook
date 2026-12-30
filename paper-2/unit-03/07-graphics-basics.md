@@ -67,6 +67,8 @@ Keyboard, mouse, trackball, joystick, touch panel, **light pen** (senses the glo
 
 Line from (0, 0) to (5, 3). Δx = 5, Δy = 3.
 
+![Bresenham line from (0, 0) to (5, 3): the chosen pixels against the true line](../../assets/diagrams/bresenham-line.svg)
+
 **DDA:** slope 0.6. The y values are 0, 0.6, 1.2, 1.8, 2.4, 3.0. Rounded: 0, 1, 1, 2, 2, 3.
 
 **Bresenham:** p₀ = 2Δy − Δx = 1. If p ≥ 0, go up and add 2Δy − 2Δx = −4. If p &lt; 0, stay level and add 2Δy = 6.
@@ -99,6 +101,8 @@ Mirror each dot 8 ways: (2, 5) also gives (5, 2), (−2, 5) and so on. The **mid
 ### Filling shapes
 
 **Scan-line fill:** for each row, find where it crosses the edges, sort the crossings and fill between pairs. At a corner, count carefully, or the wrong side is filled.
+
+![Scan-line fill: crossings on one row are sorted and filled in pairs](../../assets/diagrams/scan-line-fill.svg)
 
 **Inside or outside?** **Odd-even rule:** draw a ray from the point; an odd number of crossings means inside. **Non-zero winding rule:** count direction as well.
 

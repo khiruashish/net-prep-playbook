@@ -10,6 +10,15 @@
 
 **Start here.** A reader wants to know four things: why, how, what was found, and what it means. For articles this is **IMRaD**: Introduction, Methods, Results and Discussion.
 
+```mermaid
+flowchart TD
+  I["Introduction: why?"] --> R["Review of literature: what is known?"]
+  R --> M["Methodology: how?"]
+  M --> F["Results: what was found?"]
+  F --> D["Discussion: what does it mean?"]
+  D --> C["Conclusion, references, appendices"]
+```
+
 | Front | Body | Back |
 |---|---|---|
 | Title, declaration, certificate | Introduction | References |
