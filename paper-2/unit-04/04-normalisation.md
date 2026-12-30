@@ -91,6 +91,21 @@ flowchart TD
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q82; [December 2019](../../previous-papers/2019.md?id=december-2019) Q97; [November 2020](../../previous-papers/2020.md?id=november-2020) Q14; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q14; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q8.
 
+### Several candidate keys, worked
+
+R(A, B, C, D, E) with A → B, BC → D, D → A.
+
+1. E and C are on no right side, so every key contains **CE**.
+2. (CE)⁺ = CE, not enough.
+3. Add one letter: ACE⁺: A → B, BC → D: all. BCE⁺: D, then A: all. DCE⁺: A, then B: all.
+4. Keys: **ACE, BCE, CDE**. Every letter is prime, so R is at least in 3NF.
+
+**When BCNF loses a dependency:** AB → C with C → B. Splitting on C → B separates A, B and C, so AB → C can no longer be checked in one table.
+
+**5NF** is about **join dependency**; **4NF** about multivalued dependency; **DKNF** about domains and keys.
+
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q2, Q41; [June 2026](../../previous-papers/2026.md?id=june-2026) Q88.
+
 ### Minimal (canonical) cover, worked
 
 Remove everything extra from A → BC, B → C, A → B, AB → C.
@@ -99,6 +114,20 @@ Remove everything extra from A → BC, B → C, A → B, AB → C.
 2. In AB → C, A alone gives C, so B is extra: it becomes A → C.
 3. A → C follows from A → B and B → C, so remove it.
 4. Result: **A → B, B → C**.
+
+### Minimal cover, worked
+
+Make the smallest set of rules that means the same.
+
+1. One letter on each right side.
+2. Remove letters from the left side that are not needed.
+3. Remove rules that follow from the others.
+
+**Worked example.** A → BC, B → C, AB → D. Step 1: A → B, A → C, B → C, AB → D. Step 2: A gives B, so AB → D becomes A → D. Step 3: A → C follows from A → B → C, so drop it. Answer: **A → B, B → C, A → D**.
+
+**Match quickly:** BCNF: every FD comes from a key. 4NF: every MVD. 5NF (project-join normal form): every join dependency. 1NF: single values only.
+
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q96, Q99; [September 2022](../../previous-papers/2022.md?id=september-2022) Q61; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q50; [December 2023](../../previous-papers/2023.md?id=december-2023) Q69; [December 2024](../../previous-papers/2024.md?id=december-2024) Q78.
 
 ### Testing the normal form, worked
 
@@ -119,16 +148,6 @@ Splitting R into R1 and R2 is **lossless** if their shared columns are a key of 
 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q100; [June 2023](../../previous-papers/2023.md?id=june-2023) Q24; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q21.
 
-### Fourth and fifth normal forms
-
-A person has several hobbies and several languages, and they are not connected. In one table every hobby must be repeated with every language. This is a **multivalued dependency**: person →→ hobby. **4NF** puts them in two tables.
-
-**Worked example.** 3 hobbies and 2 languages need 6 rows in one table, but 3 + 2 = 5 rows in two tables. With 10 and 10 it is 100 against 20.
-
-**5NF** splits tables that can be rebuilt only by joining three or more parts.
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q34; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q35; [December 2024](../../previous-papers/2024.md?id=december-2024) Q34, Q78.
-
 ### Lossless or not? Three quick cases
 
 | Split | Shared | Lossless? | Dependencies kept? |
@@ -147,34 +166,15 @@ If the parts share nothing, joining gives every pair, so the original is lost.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q10; [December 2016](../../previous-papers/december-2016-paper-2.md) Q19; [November 2017](../../previous-papers/november-2017-paper-2.md) Q19; [July 2018](../../previous-papers/july-2018-paper-2.md) Q64, Q66.
 
-### Several candidate keys, worked
+### Fourth and fifth normal forms
 
-R(A, B, C, D, E) with A → B, BC → D, D → A.
+A person has several hobbies and several languages, and they are not connected. In one table every hobby must be repeated with every language. This is a **multivalued dependency**: person →→ hobby. **4NF** puts them in two tables.
 
-1. E and C are on no right side, so every key contains **CE**.
-2. (CE)⁺ = CE, not enough.
-3. Add one letter: ACE⁺: A → B, BC → D: all. BCE⁺: D, then A: all. DCE⁺: A, then B: all.
-4. Keys: **ACE, BCE, CDE**. Every letter is prime, so R is at least in 3NF.
+**Worked example.** 3 hobbies and 2 languages need 6 rows in one table, but 3 + 2 = 5 rows in two tables. With 10 and 10 it is 100 against 20.
 
-**When BCNF loses a dependency:** AB → C with C → B. Splitting on C → B separates A, B and C, so AB → C can no longer be checked in one table.
+**5NF** splits tables that can be rebuilt only by joining three or more parts.
 
-**5NF** is about **join dependency**; **4NF** about multivalued dependency; **DKNF** about domains and keys.
-
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q2, Q41; [June 2026](../../previous-papers/2026.md?id=june-2026) Q88.
-
-### Minimal cover, worked
-
-Make the smallest set of rules that means the same.
-
-1. One letter on each right side.
-2. Remove letters from the left side that are not needed.
-3. Remove rules that follow from the others.
-
-**Worked example.** A → BC, B → C, AB → D. Step 1: A → B, A → C, B → C, AB → D. Step 2: A gives B, so AB → D becomes A → D. Step 3: A → C follows from A → B → C, so drop it. Answer: **A → B, B → C, A → D**.
-
-**Match quickly:** BCNF: every FD comes from a key. 4NF: every MVD. 5NF (project-join normal form): every join dependency. 1NF: single values only.
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q96, Q99; [September 2022](../../previous-papers/2022.md?id=september-2022) Q61; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q50; [December 2023](../../previous-papers/2023.md?id=december-2023) Q69; [December 2024](../../previous-papers/2024.md?id=december-2024) Q78.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q34; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q35; [December 2024](../../previous-papers/2024.md?id=december-2024) Q34, Q78.
 
 ## Exam notes
 

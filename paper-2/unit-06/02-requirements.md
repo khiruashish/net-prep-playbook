@@ -84,6 +84,12 @@ For an online exam system:
 
 **Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q29; [June 2025](../../previous-papers/2025.md?id=june-2025) Q66.
 
+### Ethnography
+
+In **ethnography** an analyst joins the workplace and watches people for some time. It shows what they **really** do, including habits nobody mentions. It is weak for finding completely new features. The **SRS** then records both functional and non-functional needs.
+
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q37; [June 2026](../../previous-papers/2026.md?id=june-2026) Q101.
+
 ### Writing a use case
 
 **Use case:** Withdraw cash. **Actor:** Customer. **Before:** the card is valid.
@@ -122,11 +128,21 @@ A **traceability matrix** links each need to its design, code and test, so nothi
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q52; [December 2024](../../previous-papers/2024.md?id=december-2024) Q48; [June 2026](../../previous-papers/2026.md?id=june-2026) Q101.
 
-### Ethnography
+### The five checks on requirements
 
-In **ethnography** an analyst joins the workplace and watches people for some time. It shows what they **really** do, including habits nobody mentions. It is weak for finding completely new features. The **SRS** then records both functional and non-functional needs.
+| Check | Question |
+|---|---|
+| **Validity** | Is this what the users really need? |
+| **Consistency** | Do any two requirements disagree? |
+| **Completeness** | Is every wanted function and limit there? |
+| **Realism** | Can we build it with our money, time and tools? |
+| **Verifiability** | Can we test it later? |
 
-**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q37; [June 2026](../../previous-papers/2026.md?id=june-2026) Q101.
+**Ways to check:** reviews by a mixed team, a prototype, and writing test cases early.
+
+**Integrated product team (IPT):** people from all sides (users, designers, testers, maintainers) work as one team. In a software IPT they collect the needs, specify the software and plan the work together.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q88; [June 2023](../../previous-papers/2023.md?id=june-2023) Q1.
 
 ### Jackson's three kinds of statements; good SRS words
 
@@ -143,22 +159,6 @@ Michael Jackson says a description of needs contains **designations** (what our 
 **Traceability tables:** features, source, dependency, subsystem, interface.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q52; [November 2021](../../previous-papers/2021.md?id=november-2021) Q14; [September 2022](../../previous-papers/2022.md?id=september-2022) Q26, Q94; [December 2024](../../previous-papers/2024.md?id=december-2024) Q6, Q57.
-
-### The five checks on requirements
-
-| Check | Question |
-|---|---|
-| **Validity** | Is this what the users really need? |
-| **Consistency** | Do any two requirements disagree? |
-| **Completeness** | Is every wanted function and limit there? |
-| **Realism** | Can we build it with our money, time and tools? |
-| **Verifiability** | Can we test it later? |
-
-**Ways to check:** reviews by a mixed team, a prototype, and writing test cases early.
-
-**Integrated product team (IPT):** people from all sides (users, designers, testers, maintainers) work as one team. In a software IPT they collect the needs, specify the software and plan the work together.
-
-**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q88; [June 2023](../../previous-papers/2023.md?id=june-2023) Q1.
 
 ## Exam notes
 

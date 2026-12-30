@@ -134,31 +134,6 @@ A **correlated** subquery uses a value from the outer row, so it is worked out a
 
 **Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q96.
 
-### Views, procedures, functions and triggers
-
-```sql
-CREATE VIEW HR_Staff AS SELECT id, name FROM Emp WHERE dept = 'HR';
-
-CREATE TRIGGER no_cut BEFORE UPDATE ON Emp FOR EACH ROW
-WHEN (NEW.salary < OLD.salary)
-  -- raise an error here
-```
-
-A **view** stores the question, not the data. You can usually update a view made from one table without grouping. A **stored procedure** is a saved program run with CALL. A **function** returns a value and can be used inside SELECT. A **trigger** runs by itself. The exact trigger syntax differs between products.
-
-**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q62.
-
-### SQL injection and how to stop it
-
-A careless program joins the user's text into the query. If someone types text that contains SQL, the database runs it. A safe program sends the text separately, so that it is always treated as data:
-
-```java
-PreparedStatement ps = con.prepareStatement("SELECT * FROM users WHERE name = ?");
-ps.setString(1, userInput);
-```
-
-Also check the input, give the program only the permissions it needs, and do not show raw database errors.
-
 ### Storage, aggregates and nested queries
 
 **CHAR(n)** always takes n places. **VARCHAR(n)** takes the real length plus a small length field. Example: 'Asha' in CHAR(10) takes 10; in VARCHAR(10) it holds 4 characters (plus the length).
@@ -179,15 +154,6 @@ The inner query is **correlated**: it runs again for each book. "Fewer than n de
 A **view** is a virtual table. To change values use **UPDATE**; to change the structure use **ALTER**.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q11; [December 2016](../../previous-papers/december-2016-paper-2.md) Q16; [November 2017](../../previous-papers/november-2017-paper-2.md) Q16, Q17, Q20; [July 2018](../../previous-papers/july-2018-paper-2.md) Q61, Q62.
-
-### Query language facts
-
-- **HAVING** filters groups; **GROUP BY** makes them.
-- UNION, INTERSECT and EXCEPT (MINUS) remove duplicates; **UNION ALL** keeps them.
-- An ordinary subquery: the **innermost** runs first. A correlated one runs again for every outer row.
-- **Expressive power:** relational algebra, safe tuple calculus and safe domain calculus are **equal**. SQL is stronger, because it can count, add and repeat (recursive queries).
-
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q78; [June 2026](../../previous-papers/2026.md?id=june-2026) Q85.
 
 ### Changing tables, comparing with ALL, and "every"
 
@@ -214,6 +180,40 @@ In relational algebra this is **division**.
 **char(10)** always uses 10 places, filled with spaces. **varchar(10)** uses only as many as needed. "cat" takes 10 places or 3.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q77, Q79; [November 2020](../../previous-papers/2020.md?id=november-2020) Q98, Q99, Q100; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q96, Q97, Q100; [June 2025](../../previous-papers/2025.md?id=june-2025) Q17.
+
+### Views, procedures, functions and triggers
+
+```sql
+CREATE VIEW HR_Staff AS SELECT id, name FROM Emp WHERE dept = 'HR';
+
+CREATE TRIGGER no_cut BEFORE UPDATE ON Emp FOR EACH ROW
+WHEN (NEW.salary < OLD.salary)
+  -- raise an error here
+```
+
+A **view** stores the question, not the data. You can usually update a view made from one table without grouping. A **stored procedure** is a saved program run with CALL. A **function** returns a value and can be used inside SELECT. A **trigger** runs by itself. The exact trigger syntax differs between products.
+
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q62.
+
+### Query language facts
+
+- **HAVING** filters groups; **GROUP BY** makes them.
+- UNION, INTERSECT and EXCEPT (MINUS) remove duplicates; **UNION ALL** keeps them.
+- An ordinary subquery: the **innermost** runs first. A correlated one runs again for every outer row.
+- **Expressive power:** relational algebra, safe tuple calculus and safe domain calculus are **equal**. SQL is stronger, because it can count, add and repeat (recursive queries).
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q78; [June 2026](../../previous-papers/2026.md?id=june-2026) Q85.
+
+### SQL injection and how to stop it
+
+A careless program joins the user's text into the query. If someone types text that contains SQL, the database runs it. A safe program sends the text separately, so that it is always treated as data:
+
+```java
+PreparedStatement ps = con.prepareStatement("SELECT * FROM users WHERE name = ?");
+ps.setString(1, userInput);
+```
+
+Also check the input, give the program only the permissions it needs, and do not show raw database errors.
 
 ## Exam notes
 

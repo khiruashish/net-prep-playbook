@@ -80,6 +80,42 @@ A **composite** type is built from others.
 
 **Widening** (int to float) is usually safe. **Narrowing** (float to int) may lose data.
 
+### Implicit conversion order
+
+When types are mixed, C raises the smaller one:
+
+```text
+char, short → int → unsigned int → long → unsigned long → float → double → long double
+```
+
+**Worked example.** int + double: the int becomes a double. char + char gives an int.
+
+| Type | printf |
+|---|---|
+| long int | %ld |
+| unsigned int | %u |
+| double | %f (scanf %lf) |
+| long double | %Lf |
+| char, unsigned char | %c |
+| address | %p |
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q65; [June 2026](../../previous-papers/2026.md?id=june-2026) Q79, Q81.
+
+### Strong, weak, static and dynamic typing
+
+Two separate questions: **when** are types checked, and **how strict** are they?
+
+| | Static (before running) | Dynamic (while running) |
+|---|---|---|
+| **Strong** (few silent changes) | Java, Haskell | Python |
+| **Weak** (many silent changes) | C | JavaScript |
+
+**Worked example.** In JavaScript "5" \* 2 gives 10. In Python "5" + 2 is an error.
+
+**Duck typing:** if it has the needed action, use it; do not ask for its class.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q7.
+
 ### Scope: static and dynamic, worked
 
 ```mermaid
@@ -116,42 +152,6 @@ swap(i, A[i])
 - **By value:** nothing changes outside.
 - **By reference:** i = 2 and A[1] = 1.
 - **By name:** t = i = 1; i = A[1] = 2; then A[i] is now A[2], so A[2] = 1. The final values are i = 2, A[1] = 2, A[2] = 1. The swap fails, because A[i] is worked out again each time.
-
-### Strong, weak, static and dynamic typing
-
-Two separate questions: **when** are types checked, and **how strict** are they?
-
-| | Static (before running) | Dynamic (while running) |
-|---|---|---|
-| **Strong** (few silent changes) | Java, Haskell | Python |
-| **Weak** (many silent changes) | C | JavaScript |
-
-**Worked example.** In JavaScript "5" \* 2 gives 10. In Python "5" + 2 is an error.
-
-**Duck typing:** if it has the needed action, use it; do not ask for its class.
-
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q7.
-
-### Implicit conversion order
-
-When types are mixed, C raises the smaller one:
-
-```text
-char, short → int → unsigned int → long → unsigned long → float → double → long double
-```
-
-**Worked example.** int + double: the int becomes a double. char + char gives an int.
-
-| Type | printf |
-|---|---|
-| long int | %ld |
-| unsigned int | %u |
-| double | %f (scanf %lf) |
-| long double | %Lf |
-| char, unsigned char | %c |
-| address | %p |
-
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q65; [June 2026](../../previous-papers/2026.md?id=june-2026) Q79, Q81.
 
 ## Exam notes
 

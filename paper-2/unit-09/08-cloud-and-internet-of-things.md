@@ -93,6 +93,20 @@ flowchart TD
 
 **Worked example.** A server with 64 GB runs VMs of 8 GB each, with 8 GB kept for the hypervisor: 7 VMs.
 
+### What makes virtual servers possible?
+
+The **hypervisor**. A load balancer only shares requests; a firewall only filters; DNS only finds addresses.
+
+**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q135.
+
+### Service agreement and virtual machines, in order
+
+**SLA (service level agreement):** the promise about uptime, speed and help. It is a matter of **trust** between customer and provider.
+
+**Order:** put a hypervisor on the server → create virtual machines → give them CPU and memory → run separate work on them.
+
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q68; [June 2025](../../previous-papers/2025.md?id=june-2025) Q26.
+
 ### Cloud storage and databases
 
 | Storage | Like | Example use |
@@ -117,6 +131,21 @@ flowchart TD
 
 **Worked example.** Two parts in a row with 99% each: 0.99 × 0.99 = 98%. Two copies side by side: 1 − 0.01² = 99.99%.
 
+### Cloud product names, and serverless
+
+| Name | Kind |
+|---|---|
+| Amazon EC2 | Virtual machines (IaaS) |
+| Amazon S3 | Storage |
+| Amazon CloudFront | Delivers content from places near the user |
+| Google App Engine | Platform to run your code (PaaS) |
+| Microsoft Azure | Whole cloud platform: IaaS and PaaS |
+| Gmail, Office on the web | SaaS |
+
+**Serverless (function as a service, FaaS):** you upload one small function. It runs only when something calls it, and you pay only for those moments. Servers still exist, but the provider looks after them.
+
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q78.
+
 ### IoT: layers, devices and protocols
 
 ```mermaid
@@ -135,35 +164,6 @@ A **sensor** measures; an **actuator** acts. **RFID** tags identify things witho
 | NB-IoT | Kilometres | Low |
 
 **MQTT:** devices **publish** to a topic such as farm/moisture, and others **subscribe**, through a **broker**. **CoAP** is like a small HTTP over UDP.
-
-### What makes virtual servers possible?
-
-The **hypervisor**. A load balancer only shares requests; a firewall only filters; DNS only finds addresses.
-
-**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q135.
-
-### Service agreement and virtual machines, in order
-
-**SLA (service level agreement):** the promise about uptime, speed and help. It is a matter of **trust** between customer and provider.
-
-**Order:** put a hypervisor on the server → create virtual machines → give them CPU and memory → run separate work on them.
-
-**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q68; [June 2025](../../previous-papers/2025.md?id=june-2025) Q26.
-
-### Cloud product names, and serverless
-
-| Name | Kind |
-|---|---|
-| Amazon EC2 | Virtual machines (IaaS) |
-| Amazon S3 | Storage |
-| Amazon CloudFront | Delivers content from places near the user |
-| Google App Engine | Platform to run your code (PaaS) |
-| Microsoft Azure | Whole cloud platform: IaaS and PaaS |
-| Gmail, Office on the web | SaaS |
-
-**Serverless (function as a service, FaaS):** you upload one small function. It runs only when something calls it, and you pay only for those moments. Servers still exist, but the provider looks after them.
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q78.
 
 ## Exam notes
 

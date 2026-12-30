@@ -54,6 +54,21 @@ Syntax analysis.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q39; [November 2021](../../previous-papers/2021.md?id=november-2021) Q40; [December 2023](../../previous-papers/2023.md?id=december-2023) Q81.
 
+### What each compiler part produces
+
+| Part | Takes | Gives |
+|---|---|---|
+| Scanner | Characters | Tokens |
+| Parser | Tokens | Parse tree |
+| Semantic analysis | Parse tree | Checked, annotated tree |
+| Intermediate code | Annotated tree | Three-address code |
+| Optimiser | Intermediate code | Better intermediate code |
+| Code generator | Intermediate code | Machine code |
+
+A **top-down** parser gives a **leftmost** derivation. A **bottom-up** parser gives a **rightmost** derivation in reverse.
+
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q35; [July 2018](../../previous-papers/july-2018-paper-2.md) Q39; [June 2023](../../previous-papers/2023.md?id=june-2023) Q60; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q71; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q100.
+
 ### Associativity and precedence
 
 **Precedence:** × before +. **Associativity:** the order for equal operators. 9 − 5 − 2 = 2 from left to right, but 6 if done from the right. Most are **left** associative; power and = are **right** associative: 2^3^2 = 2^9 = 512.
@@ -100,6 +115,26 @@ F → ( E ) | id
 
 **Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q18; [June 2026](../../previous-papers/2026.md?id=june-2026) Q146, Q147.
 
+### FIRST, FOLLOW and table counting, worked
+
+S → a B D, B → b B ∣ ε, D → d ∣ ε.
+
+- FIRST(B) = {b, ε}, FIRST(D) = {d, ε}
+- FOLLOW(B) = FIRST(D) without ε, and FOLLOW(S) because D can vanish = {d, $}
+- FOLLOW(D) = {$}
+
+| | a | b | d | $ |
+|---|---|---|---|---|
+| **S** | aBD | | | |
+| **B** | | bB | ε | ε |
+| **D** | | | d | ε |
+
+Row B has 3 filled boxes and D has 2. No box has two rules, so it is **LL(1)**.
+
+**What goes into each phase?** Characters → lexical; tokens → syntax; syntax tree → semantic; intermediate code → code generator. **Shift-reduce parser parts:** stack, input buffer, parsing table.
+
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q74; [December 2023](../../previous-papers/2023.md?id=december-2023) Q71; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q107; [June 2026](../../previous-papers/2026.md?id=june-2026) Q147, Q148.
+
 ### Building and using an LL(1) table
 
 For A → α: put it under every symbol in FIRST(α). If α can vanish, put it under every symbol in FOLLOW(A). Two rules in one box means the grammar is not LL(1).
@@ -135,6 +170,18 @@ flowchart LR
 
 A **handle** is the part ready to be reduced. This is a rightmost derivation in reverse.
 
+### Finding handles
+
+A **handle** is the piece to be reduced next in bottom-up parsing.
+
+**Worked example.** E → E + n ∣ n, word n + n: reduce **n** to E; then E + n is the handle; reduce it to E. The handles are n, then E + n.
+
+**An LR parser** reads from left to right and builds a rightmost derivation backwards. The item for an ε-rule A → ε is A → • : only one.
+
+**yacc** makes **LALR(1)** parsers. **Weak to strong:** LR(0), SLR(1), LALR(1), LR(1).
+
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q91; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q31; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q31; [June 2023](../../previous-papers/2023.md?id=june-2023) Q68; [December 2023](../../previous-papers/2023.md?id=december-2023) Q24; [December 2024](../../previous-papers/2024.md?id=december-2024) Q74; [June 2025](../../previous-papers/2025.md?id=june-2025) Q88.
+
 ### LR items and conflicts
 
 An **item** has a dot that shows how far we have read: E → E · + T. A set of items is one parser state.
@@ -153,59 +200,6 @@ Joining CLR states into LALR can create a new **reduce-reduce** conflict but nev
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q48; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q1; [June 2026](../../previous-papers/2026.md?id=june-2026) Q150.
 
-### Operator precedence and error recovery
-
-**Operator precedence parsing** compares neighbouring operators with &lt;·, ≐ and ·>. It suits expressions and needs a grammar with no ε rules and no two variables side by side.
-
-**After an error:** **panic mode** (skip to a safe symbol such as ;), **phrase level** (small repair), **error productions** (rules for common mistakes), **global correction** (fewest changes; mostly theory).
-
-### What each compiler part produces
-
-| Part | Takes | Gives |
-|---|---|---|
-| Scanner | Characters | Tokens |
-| Parser | Tokens | Parse tree |
-| Semantic analysis | Parse tree | Checked, annotated tree |
-| Intermediate code | Annotated tree | Three-address code |
-| Optimiser | Intermediate code | Better intermediate code |
-| Code generator | Intermediate code | Machine code |
-
-A **top-down** parser gives a **leftmost** derivation. A **bottom-up** parser gives a **rightmost** derivation in reverse.
-
-**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q35; [July 2018](../../previous-papers/july-2018-paper-2.md) Q39; [June 2023](../../previous-papers/2023.md?id=june-2023) Q60; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q71; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q100.
-
-### FIRST, FOLLOW and table counting, worked
-
-S → a B D, B → b B ∣ ε, D → d ∣ ε.
-
-- FIRST(B) = {b, ε}, FIRST(D) = {d, ε}
-- FOLLOW(B) = FIRST(D) without ε, and FOLLOW(S) because D can vanish = {d, $}
-- FOLLOW(D) = {$}
-
-| | a | b | d | $ |
-|---|---|---|---|---|
-| **S** | aBD | | | |
-| **B** | | bB | ε | ε |
-| **D** | | | d | ε |
-
-Row B has 3 filled boxes and D has 2. No box has two rules, so it is **LL(1)**.
-
-**What goes into each phase?** Characters → lexical; tokens → syntax; syntax tree → semantic; intermediate code → code generator. **Shift-reduce parser parts:** stack, input buffer, parsing table.
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q74; [December 2023](../../previous-papers/2023.md?id=december-2023) Q71; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q107; [June 2026](../../previous-papers/2026.md?id=june-2026) Q147, Q148.
-
-### Finding handles
-
-A **handle** is the piece to be reduced next in bottom-up parsing.
-
-**Worked example.** E → E + n ∣ n, word n + n: reduce **n** to E; then E + n is the handle; reduce it to E. The handles are n, then E + n.
-
-**An LR parser** reads from left to right and builds a rightmost derivation backwards. The item for an ε-rule A → ε is A → • : only one.
-
-**yacc** makes **LALR(1)** parsers. **Weak to strong:** LR(0), SLR(1), LALR(1), LR(1).
-
-**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q91; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q31; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q31; [June 2023](../../previous-papers/2023.md?id=june-2023) Q68; [December 2023](../../previous-papers/2023.md?id=december-2023) Q24; [December 2024](../../previous-papers/2024.md?id=december-2024) Q74; [June 2025](../../previous-papers/2025.md?id=june-2025) Q88.
-
 ### Start and end of LL and LR parsing
 
 w is the input and $ marks the end. The top of the stack is written on the right for LR and on the left for LL.
@@ -220,6 +214,12 @@ w is the input and $ marks the end. The top of the stack is written on the right
 **Why so different?** LL begins with the start symbol and breaks it down. LR begins with an empty stack and builds up to the start symbol.
 
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q73.
+
+### Operator precedence and error recovery
+
+**Operator precedence parsing** compares neighbouring operators with &lt;·, ≐ and ·>. It suits expressions and needs a grammar with no ε rules and no two variables side by side.
+
+**After an error:** **panic mode** (skip to a safe symbol such as ;), **phrase level** (small repair), **error productions** (rules for common mistakes), **global correction** (fewest changes; mostly theory).
 
 ## Exam notes
 

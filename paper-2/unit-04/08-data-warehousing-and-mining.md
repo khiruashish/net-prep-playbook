@@ -86,6 +86,24 @@ flowchart TD
 
 Clean → integrate → select → transform → **mine** → evaluate → present. Cleaning takes the most time: missing values, typing mistakes and duplicates.
 
+### Choosing the right mining task
+
+| Question | Task |
+|---|---|
+| Is this mail spam? | Classification |
+| Which customers are alike? (no labels) | Clustering |
+| What will the price be? | Regression |
+| What sells together? | Association |
+| Which payment looks strange? | Outlier (anomaly) detection |
+
+**Clustering families:** partitioning (k-means, k-medoids), hierarchical (AGNES joins, DIANA splits), density (DBSCAN), grid (STING), model (EM). Decision trees and k-NN are **not** clustering.
+
+**Ensembles:** **bagging** trains on random samples and votes (random forest). **Boosting** gives more weight to earlier mistakes.
+
+**Data mining** finds useful patterns in large data; it is one step of **KDD**.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q47; [November 2017](../../previous-papers/november-2017-paper-2.md) Q48.
+
 ### Association rules with Apriori, worked
 
 Bills: {milk, bread}, {milk, butter}, {bread, butter}, {milk, bread, butter}. Minimum support 2.
@@ -134,6 +152,18 @@ flowchart TD
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q40; [November 2020](../../previous-papers/2020.md?id=november-2020) Q83; [December 2023](../../previous-papers/2023.md?id=december-2023) Q85.
 
+### Fuzzy c-means, PCA and overfitting
+
+**k-means** puts a point in one group. **Fuzzy c-means** gives it a share in every group, such as 0.8 and 0.2; the shares add up to 1.
+
+**Manhattan distance:** ∣x₁ − x₂∣ + ∣y₁ − y₂∣. Example: (1, 2) to (4, 6): 3 + 4 = 7. Euclidean: 5. With Manhattan distance the best centre is the **median**.
+
+**PCA (principal component analysis)** replaces many related columns by a few new ones that keep most of the variation. It is unsupervised.
+
+**Overfitting:** good on old data, bad on new. **Apriori** uses: every subset of a frequent set is frequent.
+
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q64; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q73.
+
 ### Regression, hidden Markov models and sequences
 
 **Linear regression** fits y = a + bx, the line with the least squared error. For points (1, 2), (2, 4), (3, 6) it is y = 2x. **Logistic regression** gives a probability for yes or no.
@@ -147,36 +177,6 @@ A **hidden Markov model (HMM)** has states you cannot see and signs you can. You
 ### Summarisation, dependency, link and social network analysis
 
 **Summarisation** gives short descriptions, such as averages for each group. **Dependency modelling** finds which facts depend on others. **Link analysis** studies connections: **PageRank** says that a page is important if important pages link to it. **Social network analysis** looks at people as dots: who has the most links (**degree centrality**), who lies on many paths (**betweenness**), and which groups are close (**communities**).
-
-### Choosing the right mining task
-
-| Question | Task |
-|---|---|
-| Is this mail spam? | Classification |
-| Which customers are alike? (no labels) | Clustering |
-| What will the price be? | Regression |
-| What sells together? | Association |
-| Which payment looks strange? | Outlier (anomaly) detection |
-
-**Clustering families:** partitioning (k-means, k-medoids), hierarchical (AGNES joins, DIANA splits), density (DBSCAN), grid (STING), model (EM). Decision trees and k-NN are **not** clustering.
-
-**Ensembles:** **bagging** trains on random samples and votes (random forest). **Boosting** gives more weight to earlier mistakes.
-
-**Data mining** finds useful patterns in large data; it is one step of **KDD**.
-
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q47; [November 2017](../../previous-papers/november-2017-paper-2.md) Q48.
-
-### Fuzzy c-means, PCA and overfitting
-
-**k-means** puts a point in one group. **Fuzzy c-means** gives it a share in every group, such as 0.8 and 0.2; the shares add up to 1.
-
-**Manhattan distance:** ∣x₁ − x₂∣ + ∣y₁ − y₂∣. Example: (1, 2) to (4, 6): 3 + 4 = 7. Euclidean: 5. With Manhattan distance the best centre is the **median**.
-
-**PCA (principal component analysis)** replaces many related columns by a few new ones that keep most of the variation. It is unsupervised.
-
-**Overfitting:** good on old data, bad on new. **Apriori** uses: every subset of a frequent set is frequent.
-
-**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q64; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q73.
 
 ### Data scrubbing, and rules from a decision tree
 

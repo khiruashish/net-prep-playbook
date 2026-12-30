@@ -67,6 +67,68 @@ De Morgan also works for sets: (A ∪ B)′ = A′ ∩ B′. **Disjoint** sets s
 
 **Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q64; [June 2023](../../previous-papers/2023.md?id=june-2023) Q76.
 
+### Laws of set algebra
+
+| Law | ∪ form | ∩ form |
+|---|---|---|
+| Commutative | A ∪ B = B ∪ A | A ∩ B = B ∩ A |
+| Associative | (A ∪ B) ∪ C = A ∪ (B ∪ C) | (A ∩ B) ∩ C = A ∩ (B ∩ C) |
+| Distributive | A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C) | A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) |
+| Identity | A ∪ ∅ = A | A ∩ U = A |
+| Domination | A ∪ U = U | A ∩ ∅ = ∅ |
+| Idempotent | A ∪ A = A | A ∩ A = A |
+| Complement | A ∪ A′ = U | A ∩ A′ = ∅ |
+| Absorption | A ∪ (A ∩ B) = A | A ∩ (A ∪ B) = A |
+| De Morgan | (A ∪ B)′ = A′ ∩ B′ | (A ∩ B)′ = A′ ∪ B′ |
+
+**Difference:** A − B = A ∩ B′. It is neither commutative nor associative. **Symmetric difference** A ⊕ B = (A − B) ∪ (B − A) is both.
+
+**Worked example.** Simplify (A − B) ∪ (A ∩ B). It is (A ∩ B′) ∪ (A ∩ B) = A ∩ (B′ ∪ B) = A ∩ U = **A**.
+
+**Worked example.** The union of {−1, 0, 1}, {−2, …, 2}, {−3, …, 3}, and so on for ever is the set of **all integers**. Their intersection is {−1, 0, 1}.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q86.
+
+### Member or subset? And dictionary order
+
+**∈** means "is one of the items". **⊆** means "all its items are in".
+
+| Statement | True? |
+|---|---|
+| ∅ ∈ {∅} | Yes |
+| ∅ ⊆ {0} | Yes |
+| ∅ ∈ {0} | No |
+| {∅} ∈ {∅} | No |
+| {∅} ⊂ {∅, {∅}} | Yes |
+
+**Lexicographic (dictionary) order:** compare from the left; a shorter word that is the start of a longer one comes first. Example: 0 &lt; 00 &lt; 01 &lt; 010 &lt; 1.
+
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q74; [December 2023](../../previous-papers/2023.md?id=december-2023) Q66; [December 2024](../../previous-papers/2024.md?id=december-2024) Q89.
+
+### Power sets inside power sets
+
+The power set of n items has 2ⁿ members. Count the **top-level** items only.
+
+**Worked example.** {x, {x, y}, z} has 3 items, because {x, y} counts as one. Its power set has 8.
+
+**Worked example.** P(∅) = {∅} has 1. P(P(∅)) has 2. P(P(P(∅))) has 4.
+
+**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q62.
+
+### Numbers that are in two lists at once
+
+Which numbers are in both 3k + 1 and 5k + 2 (k = 0, 1, 2 …)?
+
+1. Write both: 1, 4, **7**, 10, 13, 16, 19, **22** … and 2, **7**, 12, 17, **22** …
+2. The first common number is 7.
+3. After that they meet again every LCM(3, 5) = 15 steps.
+
+So the common numbers are **15k + 7**: 7, 22, 37 …
+
+If the two steps share a factor, there may be no common number at all. Example: 4k + 1 is always odd and 6k + 2 always even: they never meet.
+
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q84.
+
 ### How to show a relation: matrix and graph
 
 Let A = {1, 2, 3} and R = {(1,1), (1,2), (2,3)}. In a **matrix**, write 1 where the pair exists.
@@ -86,6 +148,51 @@ flowchart LR
 ```
 
 **Read the property from the matrix:** reflexive means all 1s on the main diagonal. Symmetric means the matrix is a mirror image across the diagonal.
+
+### Testing relations quickly
+
+**Worked example.** On {0, 1, 2, 3}, is R = {(0,0), (1,1), (2,2), (3,3), (1,2), (2,1)} an equivalence? All (a, a) are there: reflexive. (1,2) has (2,1): symmetric. (1,2) and (2,1) need (1,1), which is there: transitive. **Yes**, with classes {0}, {1, 2}, {3}.
+
+**Worked example.** On functions from Z to Z, "f(1) = g(1)" is an equivalence. "f(0) = g(0) **or** f(1) = g(1)" is not: f may agree with g at 0 and g with h at 1, while f and h agree nowhere.
+
+**Order words:**
+
+- **Poset:** reflexive, antisymmetric, transitive. Example: ⊆ on a power set.
+- **Total (linear) order:** a poset where any two can be compared. Example: ≤ on integers.
+- **Well-order:** a total order where every non-empty subset has a least item. Example: ≤ on 0, 1, 2, … but not on all integers.
+- **Strict order:** irreflexive and transitive, such as &lt;.
+
+≠ is not a partial order, because it is not reflexive.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q88, Q89, Q90; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q7.
+
+### Relations given as lists: which properties?
+
+On {1, 2, 3, 4}:
+
+| Relation | Check |
+|---|---|
+| {(1,1), (2,2), (3,3), (4,4), (1,3)} | Reflexive; antisymmetric; transitive |
+| {(1,2), (2,1)} | Symmetric only; not transitive, because (1,1) is missing |
+| {(1,2), (2,3), (1,3)} | Transitive and antisymmetric |
+| {(1,2), (2,3)} | Antisymmetric; not transitive, because (1,3) is missing |
+
+**Trap: "or" in a definition.** On pairs, "(a, b) R (c, d) if a ≤ c **and** b ≤ d" is a partial order. With **or** it is not: (1, 5) R (2, 3) and (2, 3) R (1, 5) both hold, yet the pairs differ, so it is not antisymmetric.
+
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q39; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q43; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q54; [June 2026](../../previous-papers/2026.md?id=june-2026) Q61.
+
+### Boolean product of matrices
+
+To join relation R (matrix A) with S (matrix B), multiply the matrices with AND in place of × and OR in place of +. The answer has a 1 where a path goes through some middle item.
+
+**Worked example.** A has rows (1 0) and (1 1). B has rows (0 1) and (1 0).
+
+- Row 1: (1∧0) ∨ (0∧1) = 0, (1∧1) ∨ (0∧0) = 1 → (0 1)
+- Row 2: (1∧0) ∨ (1∧1) = 1, (1∧1) ∨ (1∧0) = 1 → (1 1)
+
+A 4 × 3 matrix with a 3 × 4 matrix gives a 4 × 4 result.
+
+**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q3.
 
 ### Closures
 
@@ -144,27 +251,23 @@ flowchart BT
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q1; [December 2019](../../previous-papers/2019.md?id=december-2019) Q4; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q2.
 
-### Laws of set algebra
+### Joining two relations, and counting relations
 
-| Law | ∪ form | ∩ form |
+**Composition:** go from a to b with the first relation, then from b to c with the second.
+
+**Worked example.** First {(1, 2), (3, 4)}, then {(2, 5), (4, 1)}: the result is {(1, 5), (3, 1)}. Books differ about which one the sign R ∘ S does first, so check the wording.
+
+**How many relations on n items?** There are n² possible pairs.
+
+| Kind | Number | For n = 3 |
 |---|---|---|
-| Commutative | A ∪ B = B ∪ A | A ∩ B = B ∩ A |
-| Associative | (A ∪ B) ∪ C = A ∪ (B ∪ C) | (A ∩ B) ∩ C = A ∩ (B ∩ C) |
-| Distributive | A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C) | A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) |
-| Identity | A ∪ ∅ = A | A ∩ U = A |
-| Domination | A ∪ U = U | A ∩ ∅ = ∅ |
-| Idempotent | A ∪ A = A | A ∩ A = A |
-| Complement | A ∪ A′ = U | A ∩ A′ = ∅ |
-| Absorption | A ∪ (A ∩ B) = A | A ∩ (A ∪ B) = A |
-| De Morgan | (A ∪ B)′ = A′ ∩ B′ | (A ∩ B)′ = A′ ∪ B′ |
+| All | 2^(n²) | 512 |
+| Reflexive | 2^(n² − n) | 64 |
+| Symmetric | 2^(n(n + 1)/2) | 64 |
 
-**Difference:** A − B = A ∩ B′. It is neither commutative nor associative. **Symmetric difference** A ⊕ B = (A − B) ∪ (B − A) is both.
+**"Nearly equal" is not transitive.** Let x R y mean "x and y differ by less than 1". 0 R 0.7 and 0.7 R 1.4, but 0 and 1.4 differ too much. It is reflexive and symmetric only.
 
-**Worked example.** Simplify (A − B) ∪ (A ∩ B). It is (A ∩ B′) ∪ (A ∩ B) = A ∩ (B′ ∪ B) = A ∩ U = **A**.
-
-**Worked example.** The union of {−1, 0, 1}, {−2, …, 2}, {−3, …, 3}, and so on for ever is the set of **all integers**. Their intersection is {−1, 0, 1}.
-
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q86.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q8; [September 2022](../../previous-papers/2022.md?id=september-2022) Q74; [June 2026](../../previous-papers/2026.md?id=june-2026) Q64.
 
 ### Functions: one-one, onto, inverse and composition
 
@@ -190,95 +293,6 @@ Only a **bijection** has an inverse. To find it, solve y = f(x) for x. f(x) = 2x
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q3; [July 2018](../../previous-papers/july-2018-paper-2.md) Q87.
 
-### Boolean product of matrices
-
-To join relation R (matrix A) with S (matrix B), multiply the matrices with AND in place of × and OR in place of +. The answer has a 1 where a path goes through some middle item.
-
-**Worked example.** A has rows (1 0) and (1 1). B has rows (0 1) and (1 0).
-
-- Row 1: (1∧0) ∨ (0∧1) = 0, (1∧1) ∨ (0∧0) = 1 → (0 1)
-- Row 2: (1∧0) ∨ (1∧1) = 1, (1∧1) ∨ (1∧0) = 1 → (1 1)
-
-A 4 × 3 matrix with a 3 × 4 matrix gives a 4 × 4 result.
-
-**Asked in:** [November 2017](../../previous-papers/november-2017-paper-2.md) Q3.
-
-### Testing relations quickly
-
-**Worked example.** On {0, 1, 2, 3}, is R = {(0,0), (1,1), (2,2), (3,3), (1,2), (2,1)} an equivalence? All (a, a) are there: reflexive. (1,2) has (2,1): symmetric. (1,2) and (2,1) need (1,1), which is there: transitive. **Yes**, with classes {0}, {1, 2}, {3}.
-
-**Worked example.** On functions from Z to Z, "f(1) = g(1)" is an equivalence. "f(0) = g(0) **or** f(1) = g(1)" is not: f may agree with g at 0 and g with h at 1, while f and h agree nowhere.
-
-**Order words:**
-
-- **Poset:** reflexive, antisymmetric, transitive. Example: ⊆ on a power set.
-- **Total (linear) order:** a poset where any two can be compared. Example: ≤ on integers.
-- **Well-order:** a total order where every non-empty subset has a least item. Example: ≤ on 0, 1, 2, … but not on all integers.
-- **Strict order:** irreflexive and transitive, such as &lt;.
-
-≠ is not a partial order, because it is not reflexive.
-
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q88, Q89, Q90; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q7.
-
-### Relations given as lists: which properties?
-
-On {1, 2, 3, 4}:
-
-| Relation | Check |
-|---|---|
-| {(1,1), (2,2), (3,3), (4,4), (1,3)} | Reflexive; antisymmetric; transitive |
-| {(1,2), (2,1)} | Symmetric only; not transitive, because (1,1) is missing |
-| {(1,2), (2,3), (1,3)} | Transitive and antisymmetric |
-| {(1,2), (2,3)} | Antisymmetric; not transitive, because (1,3) is missing |
-
-**Trap: "or" in a definition.** On pairs, "(a, b) R (c, d) if a ≤ c **and** b ≤ d" is a partial order. With **or** it is not: (1, 5) R (2, 3) and (2, 3) R (1, 5) both hold, yet the pairs differ, so it is not antisymmetric.
-
-**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q39; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q43; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q54; [June 2026](../../previous-papers/2026.md?id=june-2026) Q61.
-
-### Power sets inside power sets
-
-The power set of n items has 2ⁿ members. Count the **top-level** items only.
-
-**Worked example.** {x, {x, y}, z} has 3 items, because {x, y} counts as one. Its power set has 8.
-
-**Worked example.** P(∅) = {∅} has 1. P(P(∅)) has 2. P(P(P(∅))) has 4.
-
-**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q62.
-
-### Joining two relations, and counting relations
-
-**Composition:** go from a to b with the first relation, then from b to c with the second.
-
-**Worked example.** First {(1, 2), (3, 4)}, then {(2, 5), (4, 1)}: the result is {(1, 5), (3, 1)}. Books differ about which one the sign R ∘ S does first, so check the wording.
-
-**How many relations on n items?** There are n² possible pairs.
-
-| Kind | Number | For n = 3 |
-|---|---|---|
-| All | 2^(n²) | 512 |
-| Reflexive | 2^(n² − n) | 64 |
-| Symmetric | 2^(n(n + 1)/2) | 64 |
-
-**"Nearly equal" is not transitive.** Let x R y mean "x and y differ by less than 1". 0 R 0.7 and 0.7 R 1.4, but 0 and 1.4 differ too much. It is reflexive and symmetric only.
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q8; [September 2022](../../previous-papers/2022.md?id=september-2022) Q74; [June 2026](../../previous-papers/2026.md?id=june-2026) Q64.
-
-### Member or subset? And dictionary order
-
-**∈** means "is one of the items". **⊆** means "all its items are in".
-
-| Statement | True? |
-|---|---|
-| ∅ ∈ {∅} | Yes |
-| ∅ ⊆ {0} | Yes |
-| ∅ ∈ {0} | No |
-| {∅} ∈ {∅} | No |
-| {∅} ⊂ {∅, {∅}} | Yes |
-
-**Lexicographic (dictionary) order:** compare from the left; a shorter word that is the start of a longer one comes first. Example: 0 &lt; 00 &lt; 01 &lt; 010 &lt; 1.
-
-**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q74; [December 2023](../../previous-papers/2023.md?id=december-2023) Q66; [December 2024](../../previous-papers/2024.md?id=december-2024) Q89.
-
 ### Floor and ceiling, worked
 
 **Floor** ⌊x⌋ is the largest whole number not above x. **Ceiling** ⌈x⌉ is the smallest whole number not below x.
@@ -298,20 +312,6 @@ The power set of n items has 2ⁿ members. Count the **top-level** items only.
 **A handy test:** to show that a rule is false, one example is enough. Try 0.5 first.
 
 **Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q22.
-
-### Numbers that are in two lists at once
-
-Which numbers are in both 3k + 1 and 5k + 2 (k = 0, 1, 2 …)?
-
-1. Write both: 1, 4, **7**, 10, 13, 16, 19, **22** … and 2, **7**, 12, 17, **22** …
-2. The first common number is 7.
-3. After that they meet again every LCM(3, 5) = 15 steps.
-
-So the common numbers are **15k + 7**: 7, 22, 37 …
-
-If the two steps share a factor, there may be no common number at all. Example: 4k + 1 is always odd and 6k + 2 always even: they never meet.
-
-**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q84.
 
 ### Counting more kinds of relations and functions
 

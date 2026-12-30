@@ -71,6 +71,18 @@ Multiply the matrix by itself k times, and the entry (i, j) counts the walks of 
 
 A good hash function is quick and spreads keys evenly.
 
+### Universal hashing
+
+If someone knows your hash function, they can choose keys that all collide. **Universal hashing** picks the function at random from a family where any two different keys collide with chance at most 1/m.
+
+**Worked example.** n keys in m places: a given key meets on average (n − 1)/m others. If n ≤ m, that is **less than 1**.
+
+**Perfect hashing:** no collisions at all for a fixed set of keys.
+
+**Worked example.** Linear probing, h = k mod 7: insert 15, 8, 22, 3. 15 → 1. 8 → 1, taken → 2. 22 → 1, 2 taken → 3. 3 → 3, taken → **4**.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q24; [July 2018](../../previous-papers/july-2018-paper-2.md) Q23, Q70.
+
 ### Collision methods, worked
 
 Table size 10, h(k) = k mod 10, insert 23, 43, 13, 27.
@@ -97,26 +109,6 @@ flowchart LR
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q66; [November 2021](../../previous-papers/2021.md?id=november-2021) Q49; [September 2022](../../previous-papers/2022.md?id=september-2022) Q57; [June 2023](../../previous-papers/2023.md?id=june-2023) Q44; [December 2023](../../previous-papers/2023.md?id=december-2023) Q26; [June 2025](../../previous-papers/2025.md?id=june-2025) Q45; [June 2026](../../previous-papers/2026.md?id=june-2026) Q95.
 
-### Sets and union-find, worked
-
-Start with {1}, {2}, {3}, {4}. Union(1, 2) and Union(3, 4) give two trees. Union(2, 4) joins the roots. Find(1) and Find(3) now give the same root, so they are in the same set.
-
-Two tricks make it nearly constant time: **union by rank** (the shorter tree goes under the taller) and **path compression** (while finding, link every node straight to the root).
-
-**Bit vector:** a set of small numbers as 0s and 1s; union is OR and intersection is AND.
-
-### Universal hashing
-
-If someone knows your hash function, they can choose keys that all collide. **Universal hashing** picks the function at random from a family where any two different keys collide with chance at most 1/m.
-
-**Worked example.** n keys in m places: a given key meets on average (n − 1)/m others. If n ≤ m, that is **less than 1**.
-
-**Perfect hashing:** no collisions at all for a fixed set of keys.
-
-**Worked example.** Linear probing, h = k mod 7: insert 15, 8, 22, 3. 15 → 1. 8 → 1, taken → 2. 22 → 1, 2 taken → 3. 3 → 3, taken → **4**.
-
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q24; [July 2018](../../previous-papers/july-2018-paper-2.md) Q23, Q70.
-
 ### Two facts about hashing and one about graphs
 
 **Universal hashing:** choose the hash function by chance from a good family. With n keys in a table of size **n²**, the chance of any collision is **less than ½**.
@@ -124,6 +116,14 @@ If someone knows your hash function, they can choose keys that all collide. **Un
 **Adjacency matrix** = "sequential representation"; adjacency list = "linked representation".
 
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q28; [June 2025](../../previous-papers/2025.md?id=june-2025) Q48.
+
+### Sets and union-find, worked
+
+Start with {1}, {2}, {3}, {4}. Union(1, 2) and Union(3, 4) give two trees. Union(2, 4) joins the roots. Find(1) and Find(3) now give the same root, so they are in the same set.
+
+Two tricks make it nearly constant time: **union by rank** (the shorter tree goes under the taller) and **path compression** (while finding, link every node straight to the root).
+
+**Bit vector:** a set of small numbers as 0s and 1s; union is OR and intersection is AND.
 
 ## Exam notes
 

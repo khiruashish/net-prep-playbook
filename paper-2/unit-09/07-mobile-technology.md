@@ -51,6 +51,28 @@ HLR.
 
 **Co-channel distance:** D/R = √(3N). For N = 7 it is 4.58. A larger cluster means less interference but fewer channels in each cell. **Cell splitting** and **sectoring** (120° antennas) raise the capacity.
 
+### Mobile generations
+
+```mermaid
+flowchart TD
+  N0["1G: analog voice"] --> N1
+  N1["2G: digital voice, SMS"] --> N2
+  N2["3G: mobile internet"] --> N3
+  N3["4G: fast, all IP"] --> N4
+  N4["5G: very fast, low delay"]
+```
+
+| | System | Voice | Notes |
+|---|---|---|---|
+| 1G | AMPS | Analog, FDMA | Calls only |
+| 2G | GSM (TDMA), IS-95 (CDMA) | Digital | SMS |
+| 2.5G | GPRS, EDGE | Digital | Packet data |
+| 3G | W-CDMA (UMTS), CDMA2000 | Digital | 5 MHz carriers in W-CDMA |
+| 4G | LTE | Over IP | OFDMA |
+| 5G | NR | Over IP | Millimetre waves, very low delay |
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q48, Q49; [July 2018](../../previous-papers/july-2018-paper-2.md) Q44; [December 2018](../../previous-papers/2018.md?id=december-2018) Q65.
+
 ### GSM architecture
 
 ```mermaid
@@ -122,28 +144,6 @@ flowchart TD
 **Exposed terminal:** a node stays silent although its sending would harm nobody. **Hidden terminal:** two senders clash at a receiver without hearing each other.
 
 **Finding a place:** **GPS** needs 4 satellites (three for the position, one for the clock error). Others: cell ID, **time of arrival**, **time difference**, **angle of arrival**, signal strength.
-
-### Mobile generations
-
-```mermaid
-flowchart TD
-  N0["1G: analog voice"] --> N1
-  N1["2G: digital voice, SMS"] --> N2
-  N2["3G: mobile internet"] --> N3
-  N3["4G: fast, all IP"] --> N4
-  N4["5G: very fast, low delay"]
-```
-
-| | System | Voice | Notes |
-|---|---|---|---|
-| 1G | AMPS | Analog, FDMA | Calls only |
-| 2G | GSM (TDMA), IS-95 (CDMA) | Digital | SMS |
-| 2.5G | GPRS, EDGE | Digital | Packet data |
-| 3G | W-CDMA (UMTS), CDMA2000 | Digital | 5 MHz carriers in W-CDMA |
-| 4G | LTE | Over IP | OFDMA |
-| 5G | NR | Over IP | Millimetre waves, very low delay |
-
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q48, Q49; [July 2018](../../previous-papers/july-2018-paper-2.md) Q44; [December 2018](../../previous-papers/2018.md?id=december-2018) Q65.
 
 ### Wireless numbers, MANET and satellites
 

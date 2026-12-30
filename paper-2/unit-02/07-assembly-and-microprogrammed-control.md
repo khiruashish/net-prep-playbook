@@ -101,33 +101,23 @@ CIF,  SKI        / skip the next line if input is ready
 
 This waiting loop is **programmed I/O**. The better way is an interrupt.
 
-### Control memory and address sequencing
+### Shift, rotate and carry, worked
 
-```mermaid
-flowchart TD
-  N0["Opcode"] --> N1
-  N1["Mapping: start address"] --> N2
-  N2["Control memory gives a microinstruction"] --> N3
-  N3["Sequencer finds the next address"] --> N4
-  N4["Control signals"]
-```
+**SHL / SHR:** shift; the bit that falls off goes to the carry flag. **ROL / ROR:** rotate; it comes back at the other end. **RCL / RCR:** rotate through the carry flag, so 9 bits go round. **ADC:** add with the carry. **STC** sets the carry.
 
-The **control memory** holds microinstructions. The **control address register** holds the address of the next one. That address comes from one of four places:
+**Worked example.** AL = 1010 0110, carry = 1.
 
-- The next row (+1)
-- A branch, if some condition is true
-- **Mapping:** the opcode is changed into the address of its microprogram
-- A return from a micro-subroutine
+| Do | AL | Carry |
+|---|---|---|
+| ROL 1 | 0100 1101 | 1 |
+| RCL 1 (from the start) | 0100 1101 | 1 |
+| SHR 1 (from the start) | 0101 0011 | 0 |
 
-**Worked example.** If the opcode has 4 bits and each microprogram has 4 rows, the mapping 0-opcode-00 gives a 7-bit address. Opcode 1011 starts at 0101100 = 44.
+Here ROL and RCL agree only because the old carry (1) equals the first bit (1).
 
-### Horizontal and vertical microinstructions, worked
+**XOR AX, AX** makes AX zero. **A loop that begins at 0 and subtracts 1:** 0 − 1 = FFFFH, not −1 on paper. After 10 rounds AX = FFF6H.
 
-**Worked example.** A machine has 3 groups of signals with 10, 20 and 30 signals, and at most one from each group is active. **Horizontal:** 60 bits. **Vertical:** each group is encoded with room for "none": 4 + 5 + 5 = 14 bits, because 11 ≤ 16, 21 ≤ 32 and 31 ≤ 32.
-
-Horizontal is wide but quick. Vertical is narrow but needs decoders.
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q11; [September 2022](../../previous-papers/2022.md?id=september-2022) Q100.
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q32; [November 2017](../../previous-papers/november-2017-paper-2.md) Q31, Q32; [December 2018](../../previous-papers/2018.md?id=december-2018) Q15.
 
 ### The 8085 microprocessor in brief
 
@@ -160,23 +150,35 @@ HLT
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q5, Q6; [July 2018](../../previous-papers/july-2018-paper-2.md) Q100; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q67; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q67.
 
-### Shift, rotate and carry, worked
+### Rewriting the slow part in assembly, worked
 
-**SHL / SHR:** shift; the bit that falls off goes to the carry flag. **ROL / ROR:** rotate; it comes back at the other end. **RCL / RCR:** rotate through the carry flag, so 9 bits go round. **ADC:** add with the carry. **STC** sets the carry.
+A small part of a program often takes most of the running time, so only that part is written in assembly.
 
-**Worked example.** AL = 1010 0110, carry = 1.
+**Worked example.** A program of 5000 lines: one person writes 50 lines a day in either language. In a high-level language it needs 1000 lines, so 20 days. Rewriting 2% of it (20 lines) in assembly needs five times as many lines, 100: 2 more days. The writing time grows by **10%**.
 
-| Do | AL | Carry |
-|---|---|---|
-| ROL 1 | 0100 1101 | 1 |
-| RCL 1 (from the start) | 0100 1101 | 1 |
-| SHR 1 (from the start) | 0101 0011 | 0 |
+**Worked example.** If that 2% took half of the running time and assembly makes it 5 times quicker: new time = 50 + 50/5 = 60. The program is **40%** quicker.
 
-Here ROL and RCL agree only because the old carry (1) equals the first bit (1).
+**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q141, Q142, Q143, Q144, Q145.
 
-**XOR AX, AX** makes AX zero. **A loop that begins at 0 and subtracts 1:** 0 − 1 = FFFFH, not −1 on paper. After 10 rounds AX = FFF6H.
+### Control memory and address sequencing
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q32; [November 2017](../../previous-papers/november-2017-paper-2.md) Q31, Q32; [December 2018](../../previous-papers/2018.md?id=december-2018) Q15.
+```mermaid
+flowchart TD
+  N0["Opcode"] --> N1
+  N1["Mapping: start address"] --> N2
+  N2["Control memory gives a microinstruction"] --> N3
+  N3["Sequencer finds the next address"] --> N4
+  N4["Control signals"]
+```
+
+The **control memory** holds microinstructions. The **control address register** holds the address of the next one. That address comes from one of four places:
+
+- The next row (+1)
+- A branch, if some condition is true
+- **Mapping:** the opcode is changed into the address of its microprogram
+- A return from a micro-subroutine
+
+**Worked example.** If the opcode has 4 bits and each microprogram has 4 rows, the mapping 0-opcode-00 gives a 7-bit address. Opcode 1011 starts at 0101100 = 44.
 
 ### Blocks of a microprogrammed control unit
 
@@ -188,15 +190,13 @@ flowchart LR
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q3; [June 2019](../../previous-papers/2019.md?id=june-2019) Q14; [December 2019](../../previous-papers/2019.md?id=december-2019) Q88; [November 2021](../../previous-papers/2021.md?id=november-2021) Q90.
 
-### Rewriting the slow part in assembly, worked
+### Horizontal and vertical microinstructions, worked
 
-A small part of a program often takes most of the running time, so only that part is written in assembly.
+**Worked example.** A machine has 3 groups of signals with 10, 20 and 30 signals, and at most one from each group is active. **Horizontal:** 60 bits. **Vertical:** each group is encoded with room for "none": 4 + 5 + 5 = 14 bits, because 11 ≤ 16, 21 ≤ 32 and 31 ≤ 32.
 
-**Worked example.** A program of 5000 lines: one person writes 50 lines a day in either language. In a high-level language it needs 1000 lines, so 20 days. Rewriting 2% of it (20 lines) in assembly needs five times as many lines, 100: 2 more days. The writing time grows by **10%**.
+Horizontal is wide but quick. Vertical is narrow but needs decoders.
 
-**Worked example.** If that 2% took half of the running time and assembly makes it 5 times quicker: new time = 50 + 50/5 = 60. The program is **40%** quicker.
-
-**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q141, Q142, Q143, Q144, Q145.
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q11; [September 2022](../../previous-papers/2022.md?id=september-2022) Q100.
 
 ## Exam notes
 

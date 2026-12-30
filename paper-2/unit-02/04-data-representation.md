@@ -60,14 +60,31 @@ Some fractions never end in binary. 0.1 is one of them, so computers store it on
 
 **Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q29.
 
-### Codes: BCD, Excess-3, Gray and ASCII
+### Fractions and quick base changes
 
-- **BCD:** each decimal digit in 4 bits. 59 = 0101 1001.
-- **Excess-3:** BCD plus 3. The digit 5 becomes 1000. It is **self-complementing**: flipping the bits gives the 9's complement.
-- **Gray code:** neighbours differ in one bit. **Binary to Gray:** keep the first bit, then XOR each pair of neighbours. 1011 becomes 1110.
-- **ASCII:** letters as 7-bit numbers. A = 65, a = 97, 0 = 48. **Unicode** covers all scripts, including Hindi and Kannada.
+Digits after the point have weights 1/8, 1/64, … in octal.
 
-**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q6; [June 2025](../../previous-papers/2025.md?id=june-2025) Q44.
+**Worked example.** 0.4₈ = 4/8 = 0.5. 0.24₈ = 2/8 + 4/64 = 0.3125.
+
+**Octal to hexadecimal:** go through binary. 57₈ = 101 111 = 0010 1111 = **2F**.
+
+**Binary to octal:** 10 111 010 = **272₈**. Group from the right for whole numbers, and from the left after the point.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q9, Q10; [November 2017](../../previous-papers/november-2017-paper-2.md) Q7; [July 2018](../../previous-papers/july-2018-paper-2.md) Q95; [November 2021](../../previous-papers/2021.md?id=november-2021) Q82; [June 2023](../../previous-papers/2023.md?id=june-2023) Q32.
+
+### Adding and subtracting in other bases
+
+Work as in decimal, but carry when you reach the base.
+
+**Worked example.** Base 4: 313 + 322. 3 + 2 = 5 = 11₄: write 1, carry 1. 1 + 2 + 1 = 4 = 10₄: write 0, carry 1. 3 + 3 + 1 = 7 = 13₄. Answer **1301₄**.
+
+**Worked example.** Hexadecimal: 3A − 49. This is 58 − 73 = −15. In 8 bits: 256 − 15 = 241 = **F1**.
+
+**Worked example.** (−14) + (−15) in 8 bits: 11110010 + 11110001 = 1 11100011. Drop the carry: **11100011** = −29. No overflow.
+
+**Overflow test:** the carry into the sign bit differs from the carry out of it.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q34; [November 2017](../../previous-papers/november-2017-paper-2.md) Q2; [July 2018](../../previous-papers/july-2018-paper-2.md) Q96.
 
 ### Complements and subtraction
 
@@ -88,25 +105,6 @@ For base r there are two complements: **(r − 1)'s** and **r's**. In decimal th
 | 2's complement | −8 to 7 | One |
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q10; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q5.
-
-### Floating point (IEEE 754), worked
-
-A number is stored as sign, exponent and fraction: value = (−1)ˢ × 1.fraction × 2^(exponent − bias).
-
-![IEEE 754 single precision: 1 sign bit, 8 exponent bits, 23 fraction bits, filled in for −6.5](../../assets/diagrams/ieee-754-single.svg)
-
-**Worked example.** Store −6.5 in single precision.
-
-1. 6.5 = 110.1 in binary = 1.101 × 2².
-2. Sign = 1, because it is negative.
-3. Exponent = 2 + 127 = 129 = 10000001.
-4. Fraction = 101 followed by twenty 0s. The leading 1 is not stored.
-
-**Special values:** exponent all 0s and fraction 0 means zero. Exponent all 1s and fraction 0 means infinity. Exponent all 1s with another fraction means **NaN** (not a number), such as 0 ÷ 0.
-
-**To add two floating-point numbers:** make the exponents equal, add the fractions, normalise and round.
-
-**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q16.
 
 ### Multiplication: shift-add and Booth
 
@@ -147,6 +145,51 @@ Computers divide like long division: shift, try to subtract, note 1 or 0.
 
 **Divide overflow** happens when the answer does not fit, or when dividing by 0.
 
+### Floating point (IEEE 754), worked
+
+A number is stored as sign, exponent and fraction: value = (−1)ˢ × 1.fraction × 2^(exponent − bias).
+
+![IEEE 754 single precision: 1 sign bit, 8 exponent bits, 23 fraction bits, filled in for −6.5](../../assets/diagrams/ieee-754-single.svg)
+
+**Worked example.** Store −6.5 in single precision.
+
+1. 6.5 = 110.1 in binary = 1.101 × 2².
+2. Sign = 1, because it is negative.
+3. Exponent = 2 + 127 = 129 = 10000001.
+4. Fraction = 101 followed by twenty 0s. The leading 1 is not stored.
+
+**Special values:** exponent all 0s and fraction 0 means zero. Exponent all 1s and fraction 0 means infinity. Exponent all 1s with another fraction means **NaN** (not a number), such as 0 ÷ 0.
+
+**To add two floating-point numbers:** make the exponents equal, add the fractions, normalise and round.
+
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q16.
+
+### Codes: BCD, Excess-3, Gray and ASCII
+
+- **BCD:** each decimal digit in 4 bits. 59 = 0101 1001.
+- **Excess-3:** BCD plus 3. The digit 5 becomes 1000. It is **self-complementing**: flipping the bits gives the 9's complement.
+- **Gray code:** neighbours differ in one bit. **Binary to Gray:** keep the first bit, then XOR each pair of neighbours. 1011 becomes 1110.
+- **ASCII:** letters as 7-bit numbers. A = 65, a = 97, 0 = 48. **Unicode** covers all scripts, including Hindi and Kannada.
+
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q6; [June 2025](../../previous-papers/2025.md?id=june-2025) Q44.
+
+### Finding the base from an equation; codes that complement themselves
+
+**Base from the roots:** the numbers in the equation are written in an unknown base b, and the roots are one digit each.
+
+**Worked example.** x² − 11x + 22 = 0 has roots 3 and 6. Sum 9 = (11) in base b = b + 1, so b = **8**. Check: product 18 = 2 × 8 + 2.
+
+**Self-complementing code:** changing every 0 to 1 and every 1 to 0 gives the code of 9 − digit.
+
+| Digit | 8421 | 2421 | Excess-3 |
+|---|---|---|---|
+| 3 | 0011 | 0011 | 0110 |
+| 6 | 0110 | 1100 | 1001 |
+
+2421 and excess-3 are self-complementing; 8421 is not.
+
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q18; [December 2019](../../previous-papers/2019.md?id=december-2019) Q12, Q69; [November 2020](../../previous-papers/2020.md?id=november-2020) Q8; [November 2021](../../previous-papers/2021.md?id=november-2021) Q81; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q11.
+
 ### Error-detecting and error-correcting codes
 
 **Parity:** add a bit so that the count of 1s is even. It misses two wrong bits.
@@ -165,32 +208,6 @@ If place 5 is flipped in travel, checks 1 and 4 fail and 1 + 4 = 5: that is the 
 
 **Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q5.
 
-### Adding and subtracting in other bases
-
-Work as in decimal, but carry when you reach the base.
-
-**Worked example.** Base 4: 313 + 322. 3 + 2 = 5 = 11₄: write 1, carry 1. 1 + 2 + 1 = 4 = 10₄: write 0, carry 1. 3 + 3 + 1 = 7 = 13₄. Answer **1301₄**.
-
-**Worked example.** Hexadecimal: 3A − 49. This is 58 − 73 = −15. In 8 bits: 256 − 15 = 241 = **F1**.
-
-**Worked example.** (−14) + (−15) in 8 bits: 11110010 + 11110001 = 1 11100011. Drop the carry: **11100011** = −29. No overflow.
-
-**Overflow test:** the carry into the sign bit differs from the carry out of it.
-
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q34; [November 2017](../../previous-papers/november-2017-paper-2.md) Q2; [July 2018](../../previous-papers/july-2018-paper-2.md) Q96.
-
-### Fractions and quick base changes
-
-Digits after the point have weights 1/8, 1/64, … in octal.
-
-**Worked example.** 0.4₈ = 4/8 = 0.5. 0.24₈ = 2/8 + 4/64 = 0.3125.
-
-**Octal to hexadecimal:** go through binary. 57₈ = 101 111 = 0010 1111 = **2F**.
-
-**Binary to octal:** 10 111 010 = **272₈**. Group from the right for whole numbers, and from the left after the point.
-
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q9, Q10; [November 2017](../../previous-papers/november-2017-paper-2.md) Q7; [July 2018](../../previous-papers/july-2018-paper-2.md) Q95; [November 2021](../../previous-papers/2021.md?id=november-2021) Q82; [June 2023](../../previous-papers/2023.md?id=june-2023) Q32.
-
 ### Hamming distance and the Hamming bound
 
 | Smallest distance d | Can detect | Can correct |
@@ -208,23 +225,6 @@ Detect d − 1; correct ⌊(d − 1)/2⌋. So to correct t errors you need d ≥
 **Worked example.** Hamming (7, 4): 2⁴ × (1 + 7) = 128 = 2⁷. It is perfect.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q64, Q65; [July 2018](../../previous-papers/july-2018-paper-2.md) Q49.
-
-### Finding the base from an equation; codes that complement themselves
-
-**Base from the roots:** the numbers in the equation are written in an unknown base b, and the roots are one digit each.
-
-**Worked example.** x² − 11x + 22 = 0 has roots 3 and 6. Sum 9 = (11) in base b = b + 1, so b = **8**. Check: product 18 = 2 × 8 + 2.
-
-**Self-complementing code:** changing every 0 to 1 and every 1 to 0 gives the code of 9 − digit.
-
-| Digit | 8421 | 2421 | Excess-3 |
-|---|---|---|---|
-| 3 | 0011 | 0011 | 0110 |
-| 6 | 0110 | 1100 | 1001 |
-
-2421 and excess-3 are self-complementing; 8421 is not.
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q18; [December 2019](../../previous-papers/2019.md?id=december-2019) Q12, Q69; [November 2020](../../previous-papers/2020.md?id=november-2020) Q8; [November 2021](../../previous-papers/2021.md?id=november-2021) Q81; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q11.
 
 ## Exam notes
 

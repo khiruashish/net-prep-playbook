@@ -67,6 +67,20 @@ A sine wave has **amplitude** (height), **frequency** (waves per second, in Hz) 
 
 **Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q88; [December 2024](../../previous-papers/2024.md?id=december-2024) Q16; [June 2026](../../previous-papers/2026.md?id=june-2026) Q131.
 
+### Frequency and period
+
+f = 1/T. Example: A period of 20 ms: f = 1/0.02 = **50 Hz** = 0.05 kHz.
+
+| Unit | Seconds | Partner |
+|---|---|---|
+| ms | 10⁻³ | kHz |
+| µs | 10⁻⁶ | MHz |
+| ns | 10⁻⁹ | GHz |
+
+**Noiseless channel (Nyquist):** = B = 4 kHz, 8 levels: 2 × 4000 × 3 = **24 kbps**.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q42; [November 2020](../../previous-papers/2020.md?id=november-2020) Q34.
+
 ### Bandwidth, throughput and latency
 
 **Bandwidth** is the width of the road, **throughput** is the traffic that really passes, and **latency** is the travel time.
@@ -78,6 +92,18 @@ A sine wave has **amplitude** (height), **frequency** (waves per second, in Hz) 
 **Bandwidth-delay product** = bits that fill the pipe: 10⁶ × 0.01 = 10,000 bits.
 
 **Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q35; [June 2023](../../previous-papers/2023.md?id=june-2023) Q81.
+
+### How much bandwidth does a website need?
+
+**Worked example.** 6000 users each ask for a page of 5000 bytes once a minute.
+
+1. Requests a second: 6000/60 = 100.
+2. Bits for each page: 5000 × 8 = 40,000.
+3. Together: 100 × 40,000 = **4 Mbps**.
+
+**Traps:** bytes against bits (× 8), and minutes against seconds (÷ 60).
+
+**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q49.
 
 ### Line coding: digital data to digital signal
 
@@ -95,6 +121,21 @@ A sine wave has **amplitude** (height), **frequency** (waves per second, in Hz) 
 **Problem:** a long run of the same bit loses the timing. Manchester solves it but needs twice the bandwidth. **4B/5B** and **scrambling** (B8ZS, HDB3) are other cures.
 
 **Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q84.
+
+### RZ coding and choosing a line code
+
+**RZ (return to zero):** the signal returns to 0 in the middle of each bit. It gives the timing, but needs three levels and more bandwidth.
+
+| Problem | Meaning | Codes that avoid it |
+|---|---|---|
+| DC component | The average level is not 0 | Manchester, AMI |
+| Lost timing | Long runs without a change | Manchester, RZ |
+
+**Unipolar** uses one voltage level besides 0, has a DC part and loses timing. In **NRZ-I** a 1 **does** turn the signal over.
+
+**PCM in full:** low-pass filter → sample → quantise → encode.
+
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q63; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q110, Q112, Q118.
 
 ### Analog to digital: PCM and delta modulation
 
@@ -136,6 +177,18 @@ Rounding causes **quantisation error**; more bits make it smaller, about 6 dB fo
 
 **Spread spectrum** uses more bandwidth for safety: **frequency hopping** (Bluetooth) and **direct sequence**.
 
+### TDM speed, and baud in Manchester code
+
+**Worked example.** Four channels of 50 kbps, joined by time division: output 200 kbps. If each slot holds 2 bits from each channel, a frame has 8 bits, and 25,000 frames pass each second.
+
+**Manchester:** two signal pieces for each bit, so bit rate = **half** the baud rate.
+
+**Used with light:** wavelength division. **Digital:** time division. **Analogue:** frequency division.
+
+**Real throughput** = frames per second × bits per frame. Example: 6000 frames a minute of 5000 bits: 500,000 bps.
+
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q56; [November 2021](../../previous-papers/2021.md?id=november-2021) Q94, Q98; [December 2023](../../previous-papers/2023.md?id=december-2023) Q33.
+
 ### Transmission media
 
 ```mermaid
@@ -166,59 +219,6 @@ flowchart LR
 **Single-bit error:** one bit. **Burst error:** several near each other. **Handling:** detect and resend (**ARQ**), or send enough extra to repair (**forward error correction**).
 
 **Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q110.
-
-### Frequency and period
-
-f = 1/T. Example: A period of 20 ms: f = 1/0.02 = **50 Hz** = 0.05 kHz.
-
-| Unit | Seconds | Partner |
-|---|---|---|
-| ms | 10⁻³ | kHz |
-| µs | 10⁻⁶ | MHz |
-| ns | 10⁻⁹ | GHz |
-
-**Noiseless channel (Nyquist):** = B = 4 kHz, 8 levels: 2 × 4000 × 3 = **24 kbps**.
-
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q42; [November 2020](../../previous-papers/2020.md?id=november-2020) Q34.
-
-### RZ coding and choosing a line code
-
-**RZ (return to zero):** the signal returns to 0 in the middle of each bit. It gives the timing, but needs three levels and more bandwidth.
-
-| Problem | Meaning | Codes that avoid it |
-|---|---|---|
-| DC component | The average level is not 0 | Manchester, AMI |
-| Lost timing | Long runs without a change | Manchester, RZ |
-
-**Unipolar** uses one voltage level besides 0, has a DC part and loses timing. In **NRZ-I** a 1 **does** turn the signal over.
-
-**PCM in full:** low-pass filter → sample → quantise → encode.
-
-**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q63; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q110, Q112, Q118.
-
-### TDM speed, and baud in Manchester code
-
-**Worked example.** Four channels of 50 kbps, joined by time division: output 200 kbps. If each slot holds 2 bits from each channel, a frame has 8 bits, and 25,000 frames pass each second.
-
-**Manchester:** two signal pieces for each bit, so bit rate = **half** the baud rate.
-
-**Used with light:** wavelength division. **Digital:** time division. **Analogue:** frequency division.
-
-**Real throughput** = frames per second × bits per frame. Example: 6000 frames a minute of 5000 bits: 500,000 bps.
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q56; [November 2021](../../previous-papers/2021.md?id=november-2021) Q94, Q98; [December 2023](../../previous-papers/2023.md?id=december-2023) Q33.
-
-### How much bandwidth does a website need?
-
-**Worked example.** 6000 users each ask for a page of 5000 bytes once a minute.
-
-1. Requests a second: 6000/60 = 100.
-2. Bits for each page: 5000 × 8 = 40,000.
-3. Together: 100 × 40,000 = **4 Mbps**.
-
-**Traps:** bytes against bits (× 8), and minutes against seconds (÷ 60).
-
-**Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q49.
 
 ## Exam notes
 

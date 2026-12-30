@@ -58,6 +58,20 @@
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q63, Q70; [December 2023](../../previous-papers/2023.md?id=december-2023) Q76.
 
+### Modular powers, worked; parallel transpose
+
+**Worked example.** 5¹³ mod 23. 13 = 8 + 4 + 1. 5² = 25 → 2. 5⁴ → 4. 5⁸ → 16. 5¹³ → 16 × 4 × 5 = 320 → 320 − 299 = **21**.
+
+**Work** = all steps together. **Span** = steps on the longest chain. **Parallelism** = work ÷ span.
+
+**Worked example.** Transpose an n × n matrix by splitting into 4 quarters at the same time: work Θ(n²), span Θ(log n), parallelism **Θ(n²/log n)**.
+
+**Vertex cover** has an easy method that gives at most twice the best size.
+
+**Rabin-Karp** compares hash values first: worst case Θ((n − m + 1)m).
+
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q35, Q75; [September 2022](../../previous-papers/2022.md?id=september-2022) Q86, Q87; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q89.
+
 ### Polynomials and the FFT
 
 A polynomial can be stored by its **coefficients** or by its **values** at enough points. Multiplying values is easy: point by point.
@@ -152,20 +166,6 @@ Output 1, 2, 3, 3: four codes in place of six letters. The receiver rebuilds the
 **Run-length coding:** aaaabb → 4a2b. **Huffman:** short codes for common letters. These are **lossless**. JPEG and MP3 are **lossy**.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q67.
-
-### Modular powers, worked; parallel transpose
-
-**Worked example.** 5¹³ mod 23. 13 = 8 + 4 + 1. 5² = 25 → 2. 5⁴ → 4. 5⁸ → 16. 5¹³ → 16 × 4 × 5 = 320 → 320 − 299 = **21**.
-
-**Work** = all steps together. **Span** = steps on the longest chain. **Parallelism** = work ÷ span.
-
-**Worked example.** Transpose an n × n matrix by splitting into 4 quarters at the same time: work Θ(n²), span Θ(log n), parallelism **Θ(n²/log n)**.
-
-**Vertex cover** has an easy method that gives at most twice the best size.
-
-**Rabin-Karp** compares hash values first: worst case Θ((n − m + 1)m).
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q35, Q75; [September 2022](../../previous-papers/2022.md?id=september-2022) Q86, Q87; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q89.
 
 ## Exam notes
 

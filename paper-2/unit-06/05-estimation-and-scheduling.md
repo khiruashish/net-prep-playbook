@@ -46,6 +46,20 @@ Function points.
 
 **Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q22.
 
+### Size-oriented metrics
+
+Divide a measure by the size of the software (in KLOC), so that projects can be compared.
+
+**Worked example.** Project A: 20 KLOC, 40 errors, 10 person-months, ₹8 lakh.
+
+- Errors per KLOC: 40/20 = **2**
+- KLOC per person-month: 20/10 = **2**
+- Cost per KLOC: 8/20 = **₹0.4 lakh**
+
+**Weak point:** they depend on the programming language, because one line of Python may do the work of five lines of C. **Function-oriented metrics** divide by function points instead, which do not depend on the language.
+
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q41.
+
 ### Function points, worked
 
 | Item | Count | Average weight | Total |
@@ -85,6 +99,21 @@ flowchart LR
 
 **Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q32.
 
+### COCOMO with a schedule limit, worked
+
+**Worked example.** Size 40 KLOC. Simplified numbers: effort = 3 × KLOC, time = 2.5 × √effort.
+
+1. Effort = 120 person-months.
+2. With 10% spare: 132.
+3. Time from 120: 2.5 × 10.95 ≈ **27.4 months**.
+4. Average team = 120/27.4 ≈ 4.4 people.
+5. If only 3 people may work: 132/3 = **44 months**.
+6. Cost at ₹80,000 a person-month: 132 × 80,000 = ₹1.056 crore.
+
+**Hours:** = 1200 person-hours with 5 people at 8 hours a day: 1200/40 = 30 days.
+
+**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q66; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q141, Q142, Q143, Q144, Q145.
+
 ### Other estimation models
 
 **Putnam (software equation)** links size, effort and time. Shortening the time raises the effort very steeply. **Halstead** counts operators and operands: with n₁, n₂ different ones and N₁, N₂ in total, **length** N = N₁ + N₂, **vocabulary** n = n₁ + n₂, **volume** V = N log₂ n.
@@ -94,6 +123,18 @@ flowchart LR
 **Expert judgement (Delphi):** experts guess alone, compare and guess again. **Decomposition:** split and add up.
 
 **Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q13.
+
+### Cost and team-size questions, worked
+
+**Worked example.** 24,000 LOC at 600 LOC per person-month = 40 person-months. With 5 developers: 8 months. At ₹60,000 each per month: 40 × 60,000 = **₹24 lakh**.
+
+**Worked example.** 240 FP at 6 FP per person-month = 40 person-months. A team of 4 needs **10 months**.
+
+**Worked example.** FP to LOC: 200 FP × 50 LOC per FP = 10,000 LOC = 10 KLOC. Put 10 in COCOMO.
+
+**Always:** effort = size ÷ productivity; time = effort ÷ people; cost = effort × monthly rate.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q46, Q48; [July 2018](../../previous-papers/july-2018-paper-2.md) Q11; [November 2020](../../previous-papers/2020.md?id=november-2020) Q21, Q22; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q25, Q89.
 
 ### Scheduling, staffing and timeline charts
 
@@ -121,47 +162,6 @@ This is a **timeline (Gantt) chart**: easy to read, but it does not clearly show
 **Worked example.** PV ₹100, EV ₹80, AC ₹90 (thousands): SPI = 0.8 (late), CPI = 0.89 (over the budget).
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q6.
-
-### Cost and team-size questions, worked
-
-**Worked example.** 24,000 LOC at 600 LOC per person-month = 40 person-months. With 5 developers: 8 months. At ₹60,000 each per month: 40 × 60,000 = **₹24 lakh**.
-
-**Worked example.** 240 FP at 6 FP per person-month = 40 person-months. A team of 4 needs **10 months**.
-
-**Worked example.** FP to LOC: 200 FP × 50 LOC per FP = 10,000 LOC = 10 KLOC. Put 10 in COCOMO.
-
-**Always:** effort = size ÷ productivity; time = effort ÷ people; cost = effort × monthly rate.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q46, Q48; [July 2018](../../previous-papers/july-2018-paper-2.md) Q11; [November 2020](../../previous-papers/2020.md?id=november-2020) Q21, Q22; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q25, Q89.
-
-### COCOMO with a schedule limit, worked
-
-**Worked example.** Size 40 KLOC. Simplified numbers: effort = 3 × KLOC, time = 2.5 × √effort.
-
-1. Effort = 120 person-months.
-2. With 10% spare: 132.
-3. Time from 120: 2.5 × 10.95 ≈ **27.4 months**.
-4. Average team = 120/27.4 ≈ 4.4 people.
-5. If only 3 people may work: 132/3 = **44 months**.
-6. Cost at ₹80,000 a person-month: 132 × 80,000 = ₹1.056 crore.
-
-**Hours:** = 1200 person-hours with 5 people at 8 hours a day: 1200/40 = 30 days.
-
-**Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q66; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q141, Q142, Q143, Q144, Q145.
-
-### Size-oriented metrics
-
-Divide a measure by the size of the software (in KLOC), so that projects can be compared.
-
-**Worked example.** Project A: 20 KLOC, 40 errors, 10 person-months, ₹8 lakh.
-
-- Errors per KLOC: 40/20 = **2**
-- KLOC per person-month: 20/10 = **2**
-- Cost per KLOC: 8/20 = **₹0.4 lakh**
-
-**Weak point:** they depend on the programming language, because one line of Python may do the work of five lines of C. **Function-oriented metrics** divide by function points instead, which do not depend on the language.
-
-**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q41.
 
 ## Exam notes
 

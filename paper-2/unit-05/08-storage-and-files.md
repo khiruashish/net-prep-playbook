@@ -90,19 +90,23 @@ C-SCAN and C-LOOK here count the return jump.
 
 **Worked example.** Parity is XOR. Data 1011 and 0110 give parity 1101. If the first disk is lost: 0110 ⊕ 1101 = 1011. It is back.
 
-### Directories, mounting and sharing
+### RAID levels to match; SCAN and LOOK
 
-**Single-level:** one list; names clash. **Two-level:** one list for each user. **Tree:** folders in folders. **Acyclic graph:** one file in two folders through **links**. A **hard link** is another name for the same file. A **soft link** is a note saying where it is; if the file is deleted, the note leads nowhere.
+| Level | Key phrase |
+|---|---|
+| 0 | Striping only |
+| 1 | Mirror; good for log files |
+| 2 | Memory-style error-correcting code |
+| 3 | Bit-interleaved parity |
+| 4 | Block-interleaved parity, one parity disk |
+| 5 | Block-interleaved, **distributed** parity |
+| 6 | P + Q, survives two failures |
 
-```mermaid
-flowchart TD
-  N0["Root"] --> N1
-  N1["home"] --> N2
-  N2["ashish"] --> N3
-  N3["notes.txt"]
-```
+**Worked example.** Head 50, moving up, tracks 0–199, requests 10, 40, 70, 120. **C-LOOK:** 50 → 120, jump to 10, → 40: 70 + 110 + 30 = 210. **C-SCAN:** 50 → 199, 0, → 40: 149 + 199 + 40 = 388.
 
-**Mounting** joins a disk to a folder of the tree, such as a pen drive at /media/usb. **Sharing** needs an owner, a group and permissions.
+Some books do not count the jump: read the question.
+
+**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q15, Q80; [June 2023](../../previous-papers/2023.md?id=june-2023) Q46; [December 2024](../../previous-papers/2024.md?id=december-2024) Q41; [June 2025](../../previous-papers/2025.md?id=june-2025) Q64, Q96, Q97.
 
 ### Allocation methods, worked
 
@@ -120,6 +124,42 @@ flowchart TD
 | Waste | External gaps | Pointers | Index block |
 
 **Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q72; [December 2023](../../previous-papers/2023.md?id=december-2023) Q52.
+
+### Linked allocation and seek facts
+
+**Linked allocation:** no external gaps; a file can grow; but jumping to block n means reading all before it, so **random access is slow**. The pointer takes a few bytes, so the data in a block is not a power of 2. A **FAT** in memory cures the slow jumps.
+
+**SSTF with ties:** follow the rule in the question.
+
+**Worked example.** Head 20; requests 6, 30, 22, 14. SSTF: 22 (2), then 14 and 30 are both 8 away. If you go up first: 30 (8), 14 (16), 6 (8): total 34.
+
+**Seek time** depends on how far the arm must move and on its inertia: it has to start and stop.
+
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q16; [June 2025](../../previous-papers/2025.md?id=june-2025) Q99; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q83; [June 2026](../../previous-papers/2026.md?id=june-2026) Q86, Q93.
+
+### Layers of a file system; largest file; tape
+
+**From program to device:** application → logical file system (names, rights) → file organisation module (logical to physical blocks) → basic file system (commands) → I/O control (drivers) → device.
+
+**Largest file with an inode, worked:** blocks of 1 KB, addresses of 4 bytes, so 256 addresses in a block. 12 direct: 12 KB. Single indirect: 256 KB. Double indirect: 256 × 256 KB = 64 MB. Total about **64.3 MB**.
+
+**Tape, worked:** 100 inches/s, 1000 bytes/inch, 50,000 bytes in blocks of 1000 with a gap of 0.5 inch. Data 50 inches, 50 gaps 25 inches: 75 inches: **0.75 s**. A larger blocking factor means fewer gaps.
+
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q17; [September 2022](../../previous-papers/2022.md?id=september-2022) Q64; [June 2025](../../previous-papers/2025.md?id=june-2025) Q19.
+
+### Directories, mounting and sharing
+
+**Single-level:** one list; names clash. **Two-level:** one list for each user. **Tree:** folders in folders. **Acyclic graph:** one file in two folders through **links**. A **hard link** is another name for the same file. A **soft link** is a note saying where it is; if the file is deleted, the note leads nowhere.
+
+```mermaid
+flowchart TD
+  N0["Root"] --> N1
+  N1["home"] --> N2
+  N2["ashish"] --> N3
+  N3["notes.txt"]
+```
+
+**Mounting** joins a disk to a folder of the tree, such as a pen drive at /media/usb. **Sharing** needs an owner, a group and permissions.
 
 ### Free space, efficiency and recovery
 
@@ -155,46 +195,6 @@ If they are used with different chances, sort by length ÷ chance, smallest firs
 **C-SCAN** goes to the end and returns **without** serving on the way back.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q50; [November 2017](../../previous-papers/november-2017-paper-2.md) Q37, Q38.
-
-### Linked allocation and seek facts
-
-**Linked allocation:** no external gaps; a file can grow; but jumping to block n means reading all before it, so **random access is slow**. The pointer takes a few bytes, so the data in a block is not a power of 2. A **FAT** in memory cures the slow jumps.
-
-**SSTF with ties:** follow the rule in the question.
-
-**Worked example.** Head 20; requests 6, 30, 22, 14. SSTF: 22 (2), then 14 and 30 are both 8 away. If you go up first: 30 (8), 14 (16), 6 (8): total 34.
-
-**Seek time** depends on how far the arm must move and on its inertia: it has to start and stop.
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q16; [June 2025](../../previous-papers/2025.md?id=june-2025) Q99; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q83; [June 2026](../../previous-papers/2026.md?id=june-2026) Q86, Q93.
-
-### Layers of a file system; largest file; tape
-
-**From program to device:** application → logical file system (names, rights) → file organisation module (logical to physical blocks) → basic file system (commands) → I/O control (drivers) → device.
-
-**Largest file with an inode, worked:** blocks of 1 KB, addresses of 4 bytes, so 256 addresses in a block. 12 direct: 12 KB. Single indirect: 256 KB. Double indirect: 256 × 256 KB = 64 MB. Total about **64.3 MB**.
-
-**Tape, worked:** 100 inches/s, 1000 bytes/inch, 50,000 bytes in blocks of 1000 with a gap of 0.5 inch. Data 50 inches, 50 gaps 25 inches: 75 inches: **0.75 s**. A larger blocking factor means fewer gaps.
-
-**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q17; [September 2022](../../previous-papers/2022.md?id=september-2022) Q64; [June 2025](../../previous-papers/2025.md?id=june-2025) Q19.
-
-### RAID levels to match; SCAN and LOOK
-
-| Level | Key phrase |
-|---|---|
-| 0 | Striping only |
-| 1 | Mirror; good for log files |
-| 2 | Memory-style error-correcting code |
-| 3 | Bit-interleaved parity |
-| 4 | Block-interleaved parity, one parity disk |
-| 5 | Block-interleaved, **distributed** parity |
-| 6 | P + Q, survives two failures |
-
-**Worked example.** Head 50, moving up, tracks 0–199, requests 10, 40, 70, 120. **C-LOOK:** 50 → 120, jump to 10, → 40: 70 + 110 + 30 = 210. **C-SCAN:** 50 → 199, 0, → 40: 149 + 199 + 40 = 388.
-
-Some books do not count the jump: read the question.
-
-**Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q15, Q80; [June 2023](../../previous-papers/2023.md?id=june-2023) Q46; [December 2024](../../previous-papers/2024.md?id=december-2024) Q41; [June 2025](../../previous-papers/2025.md?id=june-2025) Q64, Q96, Q97.
 
 ## Exam notes
 

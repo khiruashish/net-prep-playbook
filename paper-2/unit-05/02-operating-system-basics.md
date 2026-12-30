@@ -59,27 +59,6 @@ You reach it through a **command line**, a **graphical screen** or, for programs
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q42; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q57; [June 2026](../../previous-papers/2026.md?id=june-2026) Q98.
 
-### System calls, step by step
-
-```mermaid
-sequenceDiagram
-  Program->>Library: printf("Hi")
-  Library->>Kernel: write() - trap, switch to kernel mode
-  Kernel->>Screen: show the text
-  Kernel->>Program: return, back to user mode
-```
-
-| Group | Linux examples |
-|---|---|
-| Processes | fork, exec, wait, exit |
-| Files | open, read, write, close |
-| Devices | ioctl |
-| Information | getpid, time |
-| Communication | pipe, socket |
-| Protection | chmod |
-
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q86.
-
 ### Structures compared
 
 ```mermaid
@@ -101,6 +80,37 @@ flowchart LR
 ### Policy and mechanism
 
 **Mechanism** is how; **policy** is what. A timer is a mechanism. "Each program gets 10 ms" is a policy. Keeping them apart lets you change the rule without rewriting the machine.
+
+### System calls, step by step
+
+```mermaid
+sequenceDiagram
+  Program->>Library: printf("Hi")
+  Library->>Kernel: write() - trap, switch to kernel mode
+  Kernel->>Screen: show the text
+  Kernel->>Program: return, back to user mode
+```
+
+| Group | Linux examples |
+|---|---|
+| Processes | fork, exec, wait, exit |
+| Files | open, read, write, close |
+| Devices | ioctl |
+| Information | getpid, time |
+| Communication | pipe, socket |
+| Protection | chmod |
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q86.
+
+### Passing values to a system call, and layers
+
+**Three ways:** in **registers** (few values); in a **block in memory**, giving its address; on the **stack**. The last two allow any number of values.
+
+**Starting a computer:** power on → self-test → BIOS or UEFI finds the disk → boot loader → kernel → first process → login.
+
+**Microkernel:** keeps only messages, basic scheduling and memory in the kernel. It lets **client** programs talk to **services** that run as ordinary programs.
+
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q31; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q18, Q80.
 
 ### System boot
 
@@ -135,16 +145,6 @@ An **RTOS** must answer within a fixed time. It has several tasks with **priorit
 **Library call or system call?** strlen works in user mode only. read enters the kernel. printf is a library function that calls write inside.
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q9; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q84, Q86.
-
-### Passing values to a system call, and layers
-
-**Three ways:** in **registers** (few values); in a **block in memory**, giving its address; on the **stack**. The last two allow any number of values.
-
-**Starting a computer:** power on → self-test → BIOS or UEFI finds the disk → boot loader → kernel → first process → login.
-
-**Microkernel:** keeps only messages, basic scheduling and memory in the kernel. It lets **client** programs talk to **services** that run as ordinary programs.
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q31; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q18, Q80.
 
 ## Exam notes
 

@@ -53,6 +53,14 @@ DMA.
 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q87.
 
+### Direction words: read and write
+
+"Read" and "write" are seen from the **CPU**. An **input** (I/O read) brings data from a device towards memory. An **output** (I/O write) sends data from memory to the device.
+
+**I/O components:** the **interface** changes signals and data forms, the **controller** runs one device, the **channel** or **I/O processor** runs whole programs of transfers.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q38; [June 2025](../../previous-papers/2025.md?id=june-2025) Q46.
+
 ### Asynchronous transfer: strobe and handshake
 
 Two devices with different clocks need a signal to agree.
@@ -67,6 +75,14 @@ sequenceDiagram
   Sender->>Receiver: valid = 0
   Receiver->>Sender: accepted = 0 (ready again)
 ```
+
+### Synchronous bus, and growing I/O helpers
+
+**Synchronous bus:** both sides follow one clock, so each item moves in a time slot known in advance. **Asynchronous bus:** the sides use **handshake** signals instead.
+
+**From simple to clever:** I/O module (CPU does the moving) → DMA (moves a block alone) → I/O channel (runs its own I/O program) → I/O processor (has its own memory, nearly a small computer).
+
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q65; [November 2021](../../previous-papers/2021.md?id=november-2021) Q86; [December 2023](../../previous-papers/2023.md?id=december-2023) Q15.
 
 ### Three modes of transfer compared
 
@@ -87,6 +103,18 @@ flowchart TD
 
 **Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q65; [June 2025](../../previous-papers/2025.md?id=june-2025) Q89.
 
+### Programmed I/O against DMA, worked
+
+**Worked example.** Move 1000 bytes. Programmed I/O needs 8 CPU cycles a byte: **8000** cycles. DMA needs 150 cycles to set up, and then the controller moves the data itself: the CPU spends about **150**. At 2 GHz, 8000 cycles take 4 µs.
+
+Read the question: "total DMA time" includes the transfer, while "CPU time used" is only the set-up and the final interrupt.
+
+**Double buffered:** an **asynchronous serial interface** has two registers in each direction. One is being filled while the other is being read, so no character is lost.
+
+**Which bus master next?** With 16 processors, parallel arbitration uses a 16-to-4 priority encoder and a 4-to-16 decoder.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q146, Q147, Q148, Q149, Q150; [June 2026](../../previous-papers/2026.md?id=june-2026) Q75.
+
 ### Priority interrupt
 
 ![Daisy chain: the acknowledge signal passes from device 1 to device 2 to device 3 until one keeps it](../../assets/diagrams/daisy-chain.svg)
@@ -94,28 +122,6 @@ flowchart TD
 - **Software polling:** ask each device in order. Cheap but slow.
 - **Daisy chain (serial):** the "OK" signal passes from device to device. The first one that called keeps it.
 - **Parallel priority:** a register shows all calls together and a priority encoder picks the highest at once. A **mask register** can block chosen devices.
-
-### DMA in detail
-
-The CPU gives the DMA controller four facts: the start address, the word count, read or write, and "go". The controller asks for the bus with **bus request**, and the CPU answers with **bus grant**.
-
-![DMA: the CPU starts the controller, the controller takes the bus and moves data between the device and memory](../../assets/diagrams/dma-transfer.svg)
-
-*The data goes from the device to memory without passing through the CPU.*
-
-**Worked example.** Cycle stealing: a device sends 1 byte every 10 µs and a memory cycle takes 1 µs. The CPU loses 1 cycle in 10, so it slows by 10%.
-
-**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q44; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q85.
-
-### Serial communication and the I/O processor
-
-**Asynchronous serial:** the line rests at 1. A **start bit** (0) wakes the receiver; then come the data bits, perhaps a parity bit, and **stop bits** (1).
-
-**Worked example.** 8 data bits, 1 start, 1 parity, 2 stop: 12 bits per character. At 2400 bps that is 200 characters per second. Efficiency 8/12 = 66.7%.
-
-An **I/O processor (channel)** is a small CPU only for input and output. It runs its own channel program, so the main CPU only starts it and hears when it is done.
-
-**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q75.
 
 ### Kinds of interrupts
 
@@ -143,33 +149,27 @@ flowchart LR
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q1; [July 2018](../../previous-papers/july-2018-paper-2.md) Q97; [November 2021](../../previous-papers/2021.md?id=november-2021) Q73; [December 2024](../../previous-papers/2024.md?id=december-2024) Q76.
 
-### Direction words: read and write
+### DMA in detail
 
-"Read" and "write" are seen from the **CPU**. An **input** (I/O read) brings data from a device towards memory. An **output** (I/O write) sends data from memory to the device.
+The CPU gives the DMA controller four facts: the start address, the word count, read or write, and "go". The controller asks for the bus with **bus request**, and the CPU answers with **bus grant**.
 
-**I/O components:** the **interface** changes signals and data forms, the **controller** runs one device, the **channel** or **I/O processor** runs whole programs of transfers.
+![DMA: the CPU starts the controller, the controller takes the bus and moves data between the device and memory](../../assets/diagrams/dma-transfer.svg)
 
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q38; [June 2025](../../previous-papers/2025.md?id=june-2025) Q46.
+*The data goes from the device to memory without passing through the CPU.*
 
-### Programmed I/O against DMA, worked
+**Worked example.** Cycle stealing: a device sends 1 byte every 10 µs and a memory cycle takes 1 µs. The CPU loses 1 cycle in 10, so it slows by 10%.
 
-**Worked example.** Move 1000 bytes. Programmed I/O needs 8 CPU cycles a byte: **8000** cycles. DMA needs 150 cycles to set up, and then the controller moves the data itself: the CPU spends about **150**. At 2 GHz, 8000 cycles take 4 µs.
+**Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q44; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q85.
 
-Read the question: "total DMA time" includes the transfer, while "CPU time used" is only the set-up and the final interrupt.
+### Serial communication and the I/O processor
 
-**Double buffered:** an **asynchronous serial interface** has two registers in each direction. One is being filled while the other is being read, so no character is lost.
+**Asynchronous serial:** the line rests at 1. A **start bit** (0) wakes the receiver; then come the data bits, perhaps a parity bit, and **stop bits** (1).
 
-**Which bus master next?** With 16 processors, parallel arbitration uses a 16-to-4 priority encoder and a 4-to-16 decoder.
+**Worked example.** 8 data bits, 1 start, 1 parity, 2 stop: 12 bits per character. At 2400 bps that is 200 characters per second. Efficiency 8/12 = 66.7%.
 
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q146, Q147, Q148, Q149, Q150; [June 2026](../../previous-papers/2026.md?id=june-2026) Q75.
+An **I/O processor (channel)** is a small CPU only for input and output. It runs its own channel program, so the main CPU only starts it and hears when it is done.
 
-### Synchronous bus, and growing I/O helpers
-
-**Synchronous bus:** both sides follow one clock, so each item moves in a time slot known in advance. **Asynchronous bus:** the sides use **handshake** signals instead.
-
-**From simple to clever:** I/O module (CPU does the moving) → DMA (moves a block alone) → I/O channel (runs its own I/O program) → I/O processor (has its own memory, nearly a small computer).
-
-**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q65; [November 2021](../../previous-papers/2021.md?id=november-2021) Q86; [December 2023](../../previous-papers/2023.md?id=december-2023) Q15.
+**Asked in:** [June 2026](../../previous-papers/2026.md?id=june-2026) Q75.
 
 ## Exam notes
 

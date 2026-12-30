@@ -111,6 +111,19 @@ Look through a small window at a few machine instructions.
 - Code after an unconditional jump with no label: remove it.
 - ADD R, #1 becomes INC R.
 
+### Kinds of peephole optimisation
+
+In the order often listed in books:
+
+1. **Redundant instructions:** a load right after a store of the same value.
+2. **Flow of control:** jumps to jumps.
+3. **Algebraic simplification:** x + 0, x × 1.
+4. **Machine idioms:** use special instructions, such as auto-increment for i = i + 1.
+
+**Machine-independent** optimisation works on intermediate code (common subexpressions, loops). **Machine-dependent** works on registers and special instructions.
+
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q31.
+
 ### Global data-flow analysis
 
 | Analysis | Asks | Direction | Joins by |
@@ -145,19 +158,6 @@ ADD  R4, R3, 1        ADD  R4, R3, 1
 ```
 
 After the change, each ADD has had time to get its loaded value. **List scheduling** draws the dependencies and picks ready instructions by priority. It must respect RAW, WAR and WAW.
-
-### Kinds of peephole optimisation
-
-In the order often listed in books:
-
-1. **Redundant instructions:** a load right after a store of the same value.
-2. **Flow of control:** jumps to jumps.
-3. **Algebraic simplification:** x + 0, x × 1.
-4. **Machine idioms:** use special instructions, such as auto-increment for i = i + 1.
-
-**Machine-independent** optimisation works on intermediate code (common subexpressions, loops). **Machine-dependent** works on registers and special instructions.
-
-**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q31.
 
 ### Trees and optimisation, short facts
 

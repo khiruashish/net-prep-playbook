@@ -70,6 +70,18 @@ A **weak entity** has no key of its own. "Room 5" means nothing without the host
 
 **Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q67.
 
+### Specialisation and generalisation, in exam words
+
+**Specialisation:** start with Employee and define **subclasses** such as Engineer, each with its own extra attributes and relationships. **Generalisation:** start with Car and Truck and define a **general** type, Vehicle. Making a general type is therefore not specialisation.
+
+**Constraints:** **disjoint** (one subclass at most) or **overlapping**; **total** (must be in one) or **partial**.
+
+A relationship set is a subset of the **Cartesian product** of the entity sets.
+
+**ON DELETE CASCADE, worked:** R(A, C), where C refers to A: (2,4), (3,4), (4,3), (5,2), (7,2). Delete (2,4). Then rows with C = 2 go: (5,2), (7,2). Then rows with C = 5 or 7: none. In all, **3** rows go.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q71; [June 2026](../../previous-papers/2026.md?id=june-2026) Q89.
+
 ### From ER diagram to tables, worked
 
 ```mermaid
@@ -103,6 +115,25 @@ If you delete a department that still has students, the DBMS may **restrict** (r
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q35, Q39; [November 2021](../../previous-papers/2021.md?id=november-2021) Q64; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q14, Q15; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q31; [June 2025](../../previous-papers/2025.md?id=june-2025) Q70.
 
+### How the kinds of keys relate
+
+Every **primary** key is a **candidate** key, and every candidate key is a **super** key. **Alternate keys** are candidate keys not chosen. A **composite** key has several columns. A **surrogate** key is an invented number.
+
+```mermaid
+flowchart TD
+  N0["Super key: identifies a row"] --> N1
+  N1["Candidate key: no extra column"] --> N2
+  N2["Primary key: the chosen one"]
+```
+
+**A many-to-one relationship as a rule:** if many rows of R1 go with one row of R2, then pk(R1) → pk(R2). One-to-one gives arrows both ways.
+
+**Kinds of integrity:** **entity** (no duplicate or empty key), **domain** (allowed values), **referential** (links are valid), **user-defined** (business rules).
+
+**When can a foreign key from R1 to R2 break?** On **insert into R1**, **delete from R2**, and updates of these columns. Delete from R1 and insert into R2 are always safe.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q8, Q9; [December 2016](../../previous-papers/december-2016-paper-2.md) Q17; [November 2017](../../previous-papers/november-2017-paper-2.md) Q18; [July 2018](../../previous-papers/july-2018-paper-2.md) Q67, Q69; [June 2019](../../previous-papers/2019.md?id=june-2019) Q36; [June 2026](../../previous-papers/2026.md?id=june-2026) Q87.
+
 ### Counting super keys
 
 **Worked example.** R(A, B, C, D) with one candidate key A. A super key is A plus any of the other 3 columns: 2³ = **8**.
@@ -126,44 +157,22 @@ Student: (1, Asha, CS), (2, Ravi, IT), (3, Meena, CS). Marks: (1, 80), (3, 65).
 
 **Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q31, Q32, Q33, Q34, Q35; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q50; [June 2025](../../previous-papers/2025.md?id=june-2025) Q17; [June 2026](../../previous-papers/2026.md?id=june-2026) Q84.
 
-### Relational calculus and Codd's rules
+### Kinds of join
 
-**Tuple calculus:** { t.name ∣ Student(t) ∧ t.dept = 'CS' } means "names of all rows t in Student whose dept is CS". A **safe** expression gives a finite answer. Safe calculus and relational algebra have equal power.
+| Join | Keeps |
+|---|---|
+| Theta join | Pairs that meet any condition, such as A.x > B.y |
+| Equi join | Pairs with equal values; both columns stay |
+| Natural join | Like equi join on all columns with the same name; the repeated column is dropped |
+| Semi join | Rows of A that have a partner in B, only the columns of A |
+| Anti join | Rows of A that have **no** partner in B |
+| Outer joins | Also the rows without a partner, filled with NULL |
 
-**Codd's rules** (numbered 0 to 12) say what a truly relational system must do. Key ones: all data is in tables (information rule), every value can be reached by table, column and key (guaranteed access), NULL is handled in one way, the catalogue is itself in tables, views that can be updated in theory must be updatable, and physical and logical data independence.
+Every join can be made from a Cartesian product followed by a selection.
 
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q31; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q87; [June 2026](../../previous-papers/2026.md?id=june-2026) Q85.
+**Set operations** from mathematics (union, intersection, difference, product) are also part of relational algebra. The first three need tables with matching columns.
 
-### How the kinds of keys relate
-
-Every **primary** key is a **candidate** key, and every candidate key is a **super** key. **Alternate keys** are candidate keys not chosen. A **composite** key has several columns. A **surrogate** key is an invented number.
-
-```mermaid
-flowchart TD
-  N0["Super key: identifies a row"] --> N1
-  N1["Candidate key: no extra column"] --> N2
-  N2["Primary key: the chosen one"]
-```
-
-**A many-to-one relationship as a rule:** if many rows of R1 go with one row of R2, then pk(R1) → pk(R2). One-to-one gives arrows both ways.
-
-**Kinds of integrity:** **entity** (no duplicate or empty key), **domain** (allowed values), **referential** (links are valid), **user-defined** (business rules).
-
-**When can a foreign key from R1 to R2 break?** On **insert into R1**, **delete from R2**, and updates of these columns. Delete from R1 and insert into R2 are always safe.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q8, Q9; [December 2016](../../previous-papers/december-2016-paper-2.md) Q17; [November 2017](../../previous-papers/november-2017-paper-2.md) Q18; [July 2018](../../previous-papers/july-2018-paper-2.md) Q67, Q69; [June 2019](../../previous-papers/2019.md?id=june-2019) Q36; [June 2026](../../previous-papers/2026.md?id=june-2026) Q87.
-
-### Specialisation and generalisation, in exam words
-
-**Specialisation:** start with Employee and define **subclasses** such as Engineer, each with its own extra attributes and relationships. **Generalisation:** start with Car and Truck and define a **general** type, Vehicle. Making a general type is therefore not specialisation.
-
-**Constraints:** **disjoint** (one subclass at most) or **overlapping**; **total** (must be in one) or **partial**.
-
-A relationship set is a subset of the **Cartesian product** of the entity sets.
-
-**ON DELETE CASCADE, worked:** R(A, C), where C refers to A: (2,4), (3,4), (4,3), (5,2), (7,2). Delete (2,4). Then rows with C = 2 go: (5,2), (7,2). Then rows with C = 5 or 7: none. In all, **3** rows go.
-
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q71; [June 2026](../../previous-papers/2026.md?id=june-2026) Q89.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q33; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q13.
 
 ### Kinds of attributes, and counting join rows
 
@@ -185,22 +194,13 @@ A relationship set is a subset of the **Cartesian product** of the entity sets.
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q32; [December 2019](../../previous-papers/2019.md?id=december-2019) Q21; [November 2021](../../previous-papers/2021.md?id=november-2021) Q62; [September 2022](../../previous-papers/2022.md?id=september-2022) Q89; [December 2023](../../previous-papers/2023.md?id=december-2023) Q96, Q97, Q98, Q99, Q100; [December 2024](../../previous-papers/2024.md?id=december-2024) Q11, Q65.
 
-### Kinds of join
+### Relational calculus and Codd's rules
 
-| Join | Keeps |
-|---|---|
-| Theta join | Pairs that meet any condition, such as A.x > B.y |
-| Equi join | Pairs with equal values; both columns stay |
-| Natural join | Like equi join on all columns with the same name; the repeated column is dropped |
-| Semi join | Rows of A that have a partner in B, only the columns of A |
-| Anti join | Rows of A that have **no** partner in B |
-| Outer joins | Also the rows without a partner, filled with NULL |
+**Tuple calculus:** { t.name ∣ Student(t) ∧ t.dept = 'CS' } means "names of all rows t in Student whose dept is CS". A **safe** expression gives a finite answer. Safe calculus and relational algebra have equal power.
 
-Every join can be made from a Cartesian product followed by a selection.
+**Codd's rules** (numbered 0 to 12) say what a truly relational system must do. Key ones: all data is in tables (information rule), every value can be reached by table, column and key (guaranteed access), NULL is handled in one way, the catalogue is itself in tables, views that can be updated in theory must be updatable, and physical and logical data independence.
 
-**Set operations** from mathematics (union, intersection, difference, product) are also part of relational algebra. The first three need tables with matching columns.
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q33; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q13.
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q31; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q87; [June 2026](../../previous-papers/2026.md?id=june-2026) Q85.
 
 ## Exam notes
 

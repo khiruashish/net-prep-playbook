@@ -105,15 +105,6 @@ Safe order: **P1, P3, P4, P0, P2**. There may be others. Needs = maximum − has
 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q28.
 
-### Detection
-
-With one copy of each resource, draw a **wait-for graph** (only processes) and look for a loop. With many copies, run a check like the Banker's, using the actual requests instead of the maximum needs. Run it often to find deadlock early, or seldom to save time.
-
-### Recovery
-
-- **Stop processes:** all of them, or one at a time until the loop breaks. Choose by priority, time already spent and resources held.
-- **Take resources:** choose a victim, return it to a safe earlier point (**rollback**), and do not choose the same victim for ever (**starvation**).
-
 ### Questions about the Banker's algorithm
 
 - **It needs to know:** what is free, what each has, and the **maximum** each may want.
@@ -124,6 +115,15 @@ With one copy of each resource, draw a **wait-for graph** (only processes) and l
 **How many processes are safe?** With R copies and each needing m: n(m − 1) + 1 ≤ R. Example: 9 drives, each process needs 3: 2n + 1 ≤ 9, so n ≤ 4.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q70; [June 2019](../../previous-papers/2019.md?id=june-2019) Q48; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q96, Q97, Q98, Q99, Q100.
+
+### Detection
+
+With one copy of each resource, draw a **wait-for graph** (only processes) and look for a loop. With many copies, run a check like the Banker's, using the actual requests instead of the maximum needs. Run it often to find deadlock early, or seldom to save time.
+
+### Recovery
+
+- **Stop processes:** all of them, or one at a time until the loop breaks. Choose by priority, time already spent and resources held.
+- **Take resources:** choose a victim, return it to a safe earlier point (**rollback**), and do not choose the same victim for ever (**starvation**).
 
 ## Exam notes
 

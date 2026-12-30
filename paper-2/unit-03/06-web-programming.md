@@ -72,6 +72,15 @@ The browser turns the page into a tree, the **DOM** (document object model). Jav
 
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q48.
 
+### HTML alignment, and CSS and XML facts
+
+- In a table cell: **align** = left, center, right; **valign** = top, middle, bottom. Modern pages use CSS (text-align, vertical-align).
+- **colspan** joins columns, **rowspan** joins rows.
+- **CSS** is not a programming language; it describes looks. **XML** has no ready-made tags. **JavaScript** is not a short form of Java.
+- **Well-formed** = correct syntax. **Valid** = well-formed and follows its DTD or schema.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q41, Q42; [July 2018](../../previous-papers/july-2018-paper-2.md) Q1; [December 2018](../../previous-papers/2018.md?id=december-2018) Q50.
+
 ### XML, DTD and schema
 
 ```mermaid
@@ -109,26 +118,6 @@ A **cookie** is a small note saved in your browser. A **session** keeps your dat
 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q16; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q52.
 
-### Java, applets and servlets
-
-Java code is compiled to **bytecode**, which the **JVM** runs on any system: "write once, run anywhere". Java has automatic **garbage collection** and no pointers for the programmer.
-
-```mermaid
-flowchart TD
-  N0["Browser sends a request"] --> N1
-  N1["Web server"] --> N2
-  N2["Servlet runs Java code"] --> N3
-  N3["Database"] --> N4
-  N4["Servlet makes HTML"] --> N5
-  N5["Browser shows it"]
-```
-
-**Applet life:** init() once, start() each time it is shown, paint() to draw, stop() when hidden, destroy() at the end. Modern browsers no longer support applets.
-
-**Servlet life:** init() once, service() for each request (it calls doGet or doPost), destroy() at the end. One servlet object serves many users with threads.
-
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q66.
-
 ### JavaScript scope and closures
 
 ```html
@@ -148,14 +137,25 @@ A function remembers the variables around the place where it was **written**. Th
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q2; [June 2019](../../previous-papers/2019.md?id=june-2019) Q25.
 
-### HTML alignment, and CSS and XML facts
+### Java, applets and servlets
 
-- In a table cell: **align** = left, center, right; **valign** = top, middle, bottom. Modern pages use CSS (text-align, vertical-align).
-- **colspan** joins columns, **rowspan** joins rows.
-- **CSS** is not a programming language; it describes looks. **XML** has no ready-made tags. **JavaScript** is not a short form of Java.
-- **Well-formed** = correct syntax. **Valid** = well-formed and follows its DTD or schema.
+Java code is compiled to **bytecode**, which the **JVM** runs on any system: "write once, run anywhere". Java has automatic **garbage collection** and no pointers for the programmer.
 
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q41, Q42; [July 2018](../../previous-papers/july-2018-paper-2.md) Q1; [December 2018](../../previous-papers/2018.md?id=december-2018) Q50.
+```mermaid
+flowchart TD
+  N0["Browser sends a request"] --> N1
+  N1["Web server"] --> N2
+  N2["Servlet runs Java code"] --> N3
+  N3["Database"] --> N4
+  N4["Servlet makes HTML"] --> N5
+  N5["Browser shows it"]
+```
+
+**Applet life:** init() once, start() each time it is shown, paint() to draw, stop() when hidden, destroy() at the end. Modern browsers no longer support applets.
+
+**Servlet life:** init() once, service() for each request (it calls doGet or doPost), destroy() at the end. One servlet object serves many users with threads.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q66.
 
 ### Java web names and useful HTML tags
 

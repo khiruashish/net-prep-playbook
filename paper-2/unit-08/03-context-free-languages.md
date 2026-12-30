@@ -57,6 +57,18 @@ A **context-free grammar (CFG)** makes strings using rules. S → aSb | ε means
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q78; [December 2019](../../previous-papers/2019.md?id=december-2019) Q43, Q44; [November 2021](../../previous-papers/2021.md?id=november-2021) Q32; [September 2022](../../previous-papers/2022.md?id=september-2022) Q13; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q73.
 
+### Height and steps of a derivation
+
+If each rule puts at most K symbols on the right, a tree of height h has at most Kʰ leaves. So for a string w: h ≥ log_K |w|. If each step adds exactly K − 1 symbols, h ≤ (|w| − 1)/(K − 1).
+
+**Worked example.** K = 2, |w| = 8: the height lies between 3 and 7.
+
+**CNF:** a string of n letters needs exactly 2n − 1 steps: n − 1 to make pairs and n for letters.
+
+**Recognising ambiguity:** find one string with two trees. S → SbS ∣ a gives two for ababa.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q22; [November 2017](../../previous-papers/november-2017-paper-2.md) Q34; [July 2018](../../previous-papers/july-2018-paper-2.md) Q35, Q36.
+
 ### Ambiguity and how to remove it
 
 E → E + E ∣ E × E ∣ a gives two trees for a + a × a. Fix it by layers: the operator that binds tighter goes lower.
@@ -80,6 +92,20 @@ Do it in this order:
 3. **Remove useless symbols:** those that never give a string, then those never reached from S.
 
 **Worked example.** S → AB ∣ a, A → b, B → B. B never ends, so remove it and S → AB. Then A is not reached. What is left: S → a.
+
+### Cleaning a grammar in the safe order
+
+**Order:** remove ε-rules → remove unit rules (A → B) → remove useless symbols.
+
+**Useless symbols:** first drop those that never end in a word, then those that cannot be reached from S.
+
+**Worked example.** S → AB ∣ a, A → a, B → bB. B never ends, so drop B and S → AB. Then A cannot be reached. Left: S → a.
+
+**In Chomsky normal form,** a word of length n needs exactly 2n − 1 steps. A tree of height h has at most 2^(h − 1) leaves. Example: Height 4: 8 leaves.
+
+**CNF** rules: A → BC or A → a. **GNF** rules: A → a followed by variables.
+
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q49; [November 2021](../../previous-papers/2021.md?id=november-2021) Q38; [September 2022](../../previous-papers/2022.md?id=september-2022) Q12; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q81; [December 2024](../../previous-papers/2024.md?id=december-2024) Q66.
 
 ### Chomsky and Greibach forms, worked
 
@@ -117,23 +143,6 @@ A PDA accepts by **final state** or by **empty stack**; for non-deterministic on
 
 **Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q37; [September 2022](../../previous-papers/2022.md?id=september-2022) Q16.
 
-### Properties and the pumping lemma
-
-| Operation | CFL | Deterministic CFL |
-|---|---|---|
-| Union | Yes | No |
-| Concatenation | Yes | No |
-| Star | Yes | No |
-| Intersection | No | No |
-| Complement | No | Yes |
-| With a regular language (∩) | Yes | Yes |
-
-**Worked example.** aⁿbⁿcᵐ and aᵐbⁿcⁿ are context-free. Their intersection aⁿbⁿcⁿ is not.
-
-**Pumping lemma for CFLs:** a long string is uvwxy, with |vwx| ≤ p and v, x not both empty, and uvⁱwxⁱy stays in the language for every i. In aᵖbᵖcᵖ, v and x can touch at most two kinds of letters, so pumping breaks the balance.
-
-**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q27; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q29.
-
 ### Linear and deterministic context-free languages
 
 **Linear grammar:** at most one variable on the right side. S → aSb ∣ ab is linear.
@@ -143,18 +152,6 @@ Regular ⊂ linear ⊂ context-free.
 **Deterministic CFLs** can be read by a DPDA, with no guessing. aⁿbⁿ is one. {aⁿbⁿ} ∪ {aⁿb²ⁿ} is **not**: the machine must guess whether to pop once or twice. "Equal numbers of a and b" is deterministic but **not linear**.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q23, Q61; [July 2018](../../previous-papers/july-2018-paper-2.md) Q34, Q38; [December 2019](../../previous-papers/2019.md?id=december-2019) Q47; [November 2020](../../previous-papers/2020.md?id=november-2020) Q29; [November 2021](../../previous-papers/2021.md?id=november-2021) Q34; [September 2022](../../previous-papers/2022.md?id=september-2022) Q92; [June 2023](../../previous-papers/2023.md?id=june-2023) Q40; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q49; [June 2026](../../previous-papers/2026.md?id=june-2026) Q117.
-
-### Height and steps of a derivation
-
-If each rule puts at most K symbols on the right, a tree of height h has at most Kʰ leaves. So for a string w: h ≥ log_K |w|. If each step adds exactly K − 1 symbols, h ≤ (|w| − 1)/(K − 1).
-
-**Worked example.** K = 2, |w| = 8: the height lies between 3 and 7.
-
-**CNF:** a string of n letters needs exactly 2n − 1 steps: n − 1 to make pairs and n for letters.
-
-**Recognising ambiguity:** find one string with two trees. S → SbS ∣ a gives two for ababa.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q22; [November 2017](../../previous-papers/november-2017-paper-2.md) Q34; [July 2018](../../previous-papers/july-2018-paper-2.md) Q35, Q36.
 
 ### Which counts can one stack check?
 
@@ -174,19 +171,22 @@ If each rule puts at most K symbols on the right, a tree of height h has at most
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q35, Q36; [December 2019](../../previous-papers/2019.md?id=december-2019) Q48; [November 2021](../../previous-papers/2021.md?id=november-2021) Q33; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q58; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q90; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q106, Q121; [June 2026](../../previous-papers/2026.md?id=june-2026) Q121.
 
-### Cleaning a grammar in the safe order
+### Properties and the pumping lemma
 
-**Order:** remove ε-rules → remove unit rules (A → B) → remove useless symbols.
+| Operation | CFL | Deterministic CFL |
+|---|---|---|
+| Union | Yes | No |
+| Concatenation | Yes | No |
+| Star | Yes | No |
+| Intersection | No | No |
+| Complement | No | Yes |
+| With a regular language (∩) | Yes | Yes |
 
-**Useless symbols:** first drop those that never end in a word, then those that cannot be reached from S.
+**Worked example.** aⁿbⁿcᵐ and aᵐbⁿcⁿ are context-free. Their intersection aⁿbⁿcⁿ is not.
 
-**Worked example.** S → AB ∣ a, A → a, B → bB. B never ends, so drop B and S → AB. Then A cannot be reached. Left: S → a.
+**Pumping lemma for CFLs:** a long string is uvwxy, with |vwx| ≤ p and v, x not both empty, and uvⁱwxⁱy stays in the language for every i. In aᵖbᵖcᵖ, v and x can touch at most two kinds of letters, so pumping breaks the balance.
 
-**In Chomsky normal form,** a word of length n needs exactly 2n − 1 steps. A tree of height h has at most 2^(h − 1) leaves. Example: Height 4: 8 leaves.
-
-**CNF** rules: A → BC or A → a. **GNF** rules: A → a followed by variables.
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q49; [November 2021](../../previous-papers/2021.md?id=november-2021) Q38; [September 2022](../../previous-papers/2022.md?id=september-2022) Q12; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q81; [December 2024](../../previous-papers/2024.md?id=december-2024) Q66.
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q27; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q29.
 
 ## Exam notes
 

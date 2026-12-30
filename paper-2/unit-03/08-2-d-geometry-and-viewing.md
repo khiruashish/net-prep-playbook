@@ -69,6 +69,23 @@ Without the extra 1, moving would need addition while the others need multiplica
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q79.
 
+### Recognising a transformation from its matrix
+
+Look at the pattern (points as columns):
+
+```text
+1 0 3        2 0 0        0 -1 0       1 0 0        1 2 0
+0 1 4        0 3 0        1  0 0       0 -1 0       0 1 0
+0 0 1        0 0 1        0  0 1       0 0 1        0 0 1
+move 3,4     scale 2,3    turn 90°     mirror x     shear x
+```
+
+If points are written as **rows**, the movement numbers stand in the last row and the matrices are multiplied in the other order. Check which way the question writes points.
+
+The **determinant** of the 2 × 2 part is the factor for area: a scale of 2 and 3 makes the area 6 times. A turn has 1 and a mirror −1.
+
+**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q10; [November 2020](../../previous-papers/2020.md?id=november-2020) Q66; [November 2021](../../previous-papers/2021.md?id=november-2021) Q8; [September 2022](../../previous-papers/2022.md?id=september-2022) Q24; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q46.
+
 ### Reflection and shear
 
 | Mirror line | (x, y) becomes |
@@ -103,6 +120,37 @@ Read the matrices from right to left: T(1,1) · R(90°) · T(−1,−1).
 **Which can be swapped?** Two moves, two scalings, two rotations about the same point, and rotation with **uniform** scaling. A move and a rotation cannot be swapped.
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q42.
+
+### Pivot point, fixed point and mirror line
+
+| Term | Belongs to |
+|---|---|
+| Pivot point | Rotation |
+| Fixed point | Scaling |
+| Mirror line | Reflection |
+| Distortion of shape | Shear |
+
+"Reflection about the **y-axis**" is the same as "about the line **x = 0**".
+
+**Affine transformations** keep straight lines straight and parallel lines parallel: move, scale, turn, mirror, shear, and parallel projection. Perspective is not affine.
+
+**3-D window to viewport, worked:** window from (0, 0, 0) to (4, 5, 2), viewport from (1, 1, 1) to (9, 11, 5). Scale: 8/4 = 2, 10/5 = 2, 4/2 = 2. Shift: 1 − 2 × 0 = 1 on each axis. So x′ = 2x + 1, y′ = 2y + 1, z′ = 2z + 1.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q61; [June 2026](../../previous-papers/2026.md?id=june-2026) Q76, Q82.
+
+### Scaling around a point; how many corners after clipping?
+
+**Keep one corner fixed:** new = fixed + s × (old − fixed).
+
+**Worked example.** Double the triangle (0, 0), (2, 0), (4, 6), keeping (4, 6) fixed: (0, 0) → (4 − 8, 6 − 12) = (−4, −6); (2, 0) → (0, −6).
+
+**Clipping a triangle by a rectangle:** each of the 4 edges can add one corner, so at most 3 + 4 = **7** corners.
+
+**2-D viewing, in order:** build the scene in world coordinates → convert to viewing coordinates → normalise the window → map to the device.
+
+**Same shape, new width:** = 1200 × 900 made 800 wide: 900 × 800/1200 = 600 high.
+
+**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q17, Q19; [November 2021](../../previous-papers/2021.md?id=november-2021) Q10; [December 2023](../../previous-papers/2023.md?id=december-2023) Q9; [December 2024](../../previous-papers/2024.md?id=december-2024) Q21.
 
 ### The viewing pipeline
 
@@ -148,54 +196,6 @@ Take each side of the polygon and one edge of the window. Four cases decide what
 Do this for left, right, bottom and top in turn. For a concave polygon that splits in two, it may leave an extra joining line; **Weiler-Atherton** avoids this.
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q65.
-
-### Recognising a transformation from its matrix
-
-Look at the pattern (points as columns):
-
-```text
-1 0 3        2 0 0        0 -1 0       1 0 0        1 2 0
-0 1 4        0 3 0        1  0 0       0 -1 0       0 1 0
-0 0 1        0 0 1        0  0 1       0 0 1        0 0 1
-move 3,4     scale 2,3    turn 90°     mirror x     shear x
-```
-
-If points are written as **rows**, the movement numbers stand in the last row and the matrices are multiplied in the other order. Check which way the question writes points.
-
-The **determinant** of the 2 × 2 part is the factor for area: a scale of 2 and 3 makes the area 6 times. A turn has 1 and a mirror −1.
-
-**Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q10; [November 2020](../../previous-papers/2020.md?id=november-2020) Q66; [November 2021](../../previous-papers/2021.md?id=november-2021) Q8; [September 2022](../../previous-papers/2022.md?id=september-2022) Q24; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q46.
-
-### Pivot point, fixed point and mirror line
-
-| Term | Belongs to |
-|---|---|
-| Pivot point | Rotation |
-| Fixed point | Scaling |
-| Mirror line | Reflection |
-| Distortion of shape | Shear |
-
-"Reflection about the **y-axis**" is the same as "about the line **x = 0**".
-
-**Affine transformations** keep straight lines straight and parallel lines parallel: move, scale, turn, mirror, shear, and parallel projection. Perspective is not affine.
-
-**3-D window to viewport, worked:** window from (0, 0, 0) to (4, 5, 2), viewport from (1, 1, 1) to (9, 11, 5). Scale: 8/4 = 2, 10/5 = 2, 4/2 = 2. Shift: 1 − 2 × 0 = 1 on each axis. So x′ = 2x + 1, y′ = 2y + 1, z′ = 2z + 1.
-
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q61; [June 2026](../../previous-papers/2026.md?id=june-2026) Q76, Q82.
-
-### Scaling around a point; how many corners after clipping?
-
-**Keep one corner fixed:** new = fixed + s × (old − fixed).
-
-**Worked example.** Double the triangle (0, 0), (2, 0), (4, 6), keeping (4, 6) fixed: (0, 0) → (4 − 8, 6 − 12) = (−4, −6); (2, 0) → (0, −6).
-
-**Clipping a triangle by a rectangle:** each of the 4 edges can add one corner, so at most 3 + 4 = **7** corners.
-
-**2-D viewing, in order:** build the scene in world coordinates → convert to viewing coordinates → normalise the window → map to the device.
-
-**Same shape, new width:** = 1200 × 900 made 800 wide: 900 × 800/1200 = 600 high.
-
-**Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q17, Q19; [November 2021](../../previous-papers/2021.md?id=november-2021) Q10; [December 2023](../../previous-papers/2023.md?id=december-2023) Q9; [December 2024](../../previous-papers/2024.md?id=december-2024) Q21.
 
 ### Which clipping method is for what?
 

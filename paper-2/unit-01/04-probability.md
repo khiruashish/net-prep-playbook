@@ -84,6 +84,16 @@ Positive tests in total: 0.009 + 0.0495 = 0.0585. P(ill given positive) = 0.009/
 
 **Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q2.
 
+### Bayes with rare causes, worked
+
+**Worked example.** A cold causes a cough 80% of the time. 5% of people have a cold and 10% have a cough. P(cold given cough) = 0.8 × 0.05/0.1 = **0.4**.
+
+**Drawing without putting back:** = 5 red and 3 blue balls, take 2. Same colour: (C(5,2) + C(3,2))/C(8,2) = (10 + 3)/28 = **13/28**.
+
+**Three coins, one or two heads:** 3 + 3 = 6 of 8: 3/4.
+
+**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q3; [June 2026](../../previous-papers/2026.md?id=june-2026) Q137.
+
 ### Random variables and common distributions
 
 A **random variable** is a number that depends on chance.
@@ -126,16 +136,6 @@ If p(i) is given by a rule, add p over the values you want. First check that all
 **Worked example.** p(i) = (5 − i)/15 for i = 0 to 4: 5/15, 4/15, 3/15, 2/15, 1/15, total 1. P(even) = p(0) + p(2) + p(4) = 9/15 = **0.6**.
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q84.
-
-### Bayes with rare causes, worked
-
-**Worked example.** A cold causes a cough 80% of the time. 5% of people have a cold and 10% have a cough. P(cold given cough) = 0.8 × 0.05/0.1 = **0.4**.
-
-**Drawing without putting back:** = 5 red and 3 blue balls, take 2. Same colour: (C(5,2) + C(3,2))/C(8,2) = (10 + 3)/28 = **13/28**.
-
-**Three coins, one or two heads:** 3 + 3 = 6 of 8: 3/4.
-
-**Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q3; [June 2026](../../previous-papers/2026.md?id=june-2026) Q137.
 
 ## Exam notes
 

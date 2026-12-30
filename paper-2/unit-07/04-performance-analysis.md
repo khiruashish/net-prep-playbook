@@ -88,6 +88,24 @@ Time O(n²), extra space O(1). Recursion uses stack space: a depth of n means O(
 
 **Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q9.
 
+### Largest input in a given time
+
+**Worked example.** One step takes 1 µs and we have 1 second = 10⁶ steps.
+
+| Steps needed | Largest n |
+|---|---|
+| n | 1,000,000 |
+| n² | 1000 |
+| n³ | 100 |
+| 2ⁿ | 19 |
+| n! | 9 |
+
+**Tower of Hanoi:** T(n) = 2T(n − 1) + 1 = 2ⁿ − 1 moves. Example: 5 discs: 31.
+
+**From quick to slow:** binary search, heap sort, adding two n × n matrices, Hanoi.
+
+**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q25; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q91; [June 2026](../../previous-papers/2026.md?id=june-2026) Q60.
+
 ### Little-o and little-omega
 
 - f = **O**(g): f grows no faster than g (like ≤).
@@ -122,10 +140,6 @@ Time O(n²), extra space O(1). Recursion uses stack space: a depth of n means O(
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q21; [December 2019](../../previous-papers/2019.md?id=december-2019) Q39; [September 2022](../../previous-papers/2022.md?id=september-2022) Q53; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q26; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q30, Q86; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q88.
 
-### Amortised analysis
-
-A list doubles its space when full. Most insertions cost 1, but some cost n for copying. For n insertions the copying costs 1 + 2 + 4 + … &lt; 2n, so the total is below 3n and the **average is O(1)**. Methods: **aggregate**, **accounting** (save a little each time) and **potential**.
-
 ### When the master theorem has a log below
 
 T(n) = 2T(n/2) + n/log n. Each level costs n/log(n/2ⁱ). The sum over the levels is n × (1 + 1/2 + 1/3 + …) = **Θ(n log log n)**.
@@ -142,23 +156,9 @@ T(n) = 2T(n/2) + n/log n. Each level costs n/log(n/2ⁱ). The sum over the level
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q31; [July 2018](../../previous-papers/july-2018-paper-2.md) Q21; [December 2024](../../previous-papers/2024.md?id=december-2024) Q72; [June 2025](../../previous-papers/2025.md?id=june-2025) Q82.
 
-### Largest input in a given time
+### Amortised analysis
 
-**Worked example.** One step takes 1 µs and we have 1 second = 10⁶ steps.
-
-| Steps needed | Largest n |
-|---|---|
-| n | 1,000,000 |
-| n² | 1000 |
-| n³ | 100 |
-| 2ⁿ | 19 |
-| n! | 9 |
-
-**Tower of Hanoi:** T(n) = 2T(n − 1) + 1 = 2ⁿ − 1 moves. Example: 5 discs: 31.
-
-**From quick to slow:** binary search, heap sort, adding two n × n matrices, Hanoi.
-
-**Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q25; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q91; [June 2026](../../previous-papers/2026.md?id=june-2026) Q60.
+A list doubles its space when full. Most insertions cost 1, but some cost n for copying. For n insertions the copying costs 1 + 2 + 4 + … &lt; 2n, so the total is below 3n and the **average is O(1)**. Methods: **aggregate**, **accounting** (save a little each time) and **potential**.
 
 ## Exam notes
 

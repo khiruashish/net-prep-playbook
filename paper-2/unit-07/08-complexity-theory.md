@@ -79,6 +79,14 @@ This picture assumes P ≠ NP, which most people believe but nobody has proved.
 
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q57; [June 2023](../../previous-papers/2023.md?id=june-2023) Q16.
 
+### What NP does and does not say
+
+If a problem is in NP, it can be solved in **non-deterministic polynomial** time, in **exponential** time and with **polynomial memory**. Whether it can be solved in deterministic polynomial time is **not known** in general.
+
+**co-NP** holds the opposites of NP problems. P lies inside both. If P = NP, then NP = co-NP.
+
+**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q67; [June 2026](../../previous-papers/2026.md?id=june-2026) Q115.
+
 ### Reducibility, worked
 
 **Clique to vertex cover.** A **clique** is a group where all know each other. The **complement graph** joins those who were not joined.
@@ -115,14 +123,6 @@ Deciding whether a Boolean function of n variables can be 1 needs up to 2ⁿ row
 **NP-complete and NP-hard:** every NP-complete problem is NP-hard, but not the other way round. If P = NP, all NP-complete problems are in P.
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q32; [July 2018](../../previous-papers/july-2018-paper-2.md) Q30; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q56.
-
-### What NP does and does not say
-
-If a problem is in NP, it can be solved in **non-deterministic polynomial** time, in **exponential** time and with **polynomial memory**. Whether it can be solved in deterministic polynomial time is **not known** in general.
-
-**co-NP** holds the opposites of NP problems. P lies inside both. If P = NP, then NP = co-NP.
-
-**Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q67; [June 2026](../../previous-papers/2026.md?id=june-2026) Q115.
 
 ## Exam notes
 

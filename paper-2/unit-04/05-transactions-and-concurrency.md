@@ -68,6 +68,28 @@ A **serial** schedule runs one transaction fully, then the next. A **conflict-se
 
 **Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q48; [December 2023](../../previous-papers/2023.md?id=december-2023) Q49; [June 2025](../../previous-papers/2025.md?id=june-2025) Q77.
 
+### Drawing the precedence graph, worked
+
+S: R1(X), R2(Y), W1(Y), W2(X).
+
+```mermaid
+flowchart TD
+  N0["One node for each transaction"] --> N1
+  N1["Find conflicting pairs"] --> N2
+  N2["Draw an arrow from the earlier to the later"] --> N3
+  N3["Cycle? Not serialisable"] --> N4
+  N4["No cycle? Serialisable"]
+```
+
+- R2(Y) before W1(Y): T2 → T1.
+- R1(X) before W2(X): T1 → T2.
+
+A loop: **not** conflict-serialisable.
+
+S′: R1(X), W1(X), R2(X), W2(X), R1(Y), W1(Y). The only conflicts are on X: T1 → T2. No loop: it equals T1, T2.
+
+**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q7; [July 2018](../../previous-papers/july-2018-paper-2.md) Q65; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q79; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q36.
+
 ### Recoverable, cascadeless and strict
 
 If T2 reads what T1 wrote and T1 then fails, T2 used a wrong value.
@@ -103,6 +125,28 @@ flowchart LR
 
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q69; [June 2026](../../previous-papers/2026.md?id=june-2026) Q91.
 
+### Intention locks
+
+Locking one row should warn those who want the whole table. **Intention locks** are put on the bigger item first.
+
+- **IS:** I will read some rows. **IX:** I will write some rows. **SIX:** I read all and write some.
+
+| Held → wanted | IS | IX | S | SIX | X |
+|---|---|---|---|---|---|
+| **IS** | Yes | Yes | Yes | Yes | No |
+| **IX** | Yes | Yes | No | No | No |
+| **S** | Yes | No | Yes | No | No |
+| **SIX** | Yes | No | No | No | No |
+| **X** | No | No | No | No | No |
+
+Lock from the top down (table, page, row) and release from the bottom up.
+
+**Steps of write_item(X):** find the disk block → copy it to a buffer if it is not there → change X in the buffer → write the buffer to disk, now or later.
+
+**Wait-for graph** finds deadlocks; **precedence graph** tests serialisability.
+
+**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q72, Q75; [June 2026](../../previous-papers/2026.md?id=june-2026) Q91.
+
 ### Timestamp, optimistic and multiversion methods
 
 **Timestamp ordering:** each transaction gets a number at the start. A read is refused if a younger one has already written the item. A write is refused if a younger one has already read or written it. **Thomas's write rule** simply ignores an outdated write.
@@ -110,6 +154,24 @@ flowchart LR
 **Optimistic (validation):** work freely on private copies, check for clashes at the end. Good when clashes are rare.
 
 **Multiversion (MVCC):** keep old versions, so readers never wait for writers.
+
+### The phantom problem and predicate locks
+
+T1 counts all employees with salary above 50,000. T2 adds a new one. T1 counts again and finds one more: a **phantom**. Locking the rows that exist does not help, because the new row was not there to lock.
+
+**Cures:** **predicate lock** (lock the condition "salary > 50,000"), **index locking** (lock that part of the index), or lock the whole table.
+
+**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q25.
+
+### The phantom, and Thomas's write rule
+
+**Phantom:** you count the rows with "city = Pune", another transaction **inserts** one, and your second count is different. Locking the rows you saw does not help, because the new row was not there. Lock the index range.
+
+**Timestamp ordering:** never a deadlock, because nobody waits. **Thomas's rule:** an old write that a newer write has already replaced is skipped. This allows some schedules that are not conflict serialisable.
+
+**Conservative 2PL** takes all locks at the start: no deadlock. **Strict 2PL** keeps write locks to the end.
+
+**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q88; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q69; [June 2023](../../previous-papers/2023.md?id=june-2023) Q63; [December 2024](../../previous-papers/2024.md?id=december-2024) Q25; [June 2026](../../previous-papers/2026.md?id=june-2026) Q91.
 
 ### Recovery with logs, worked
 
@@ -139,68 +201,6 @@ flowchart TD
 | Serializable | No | No | No |
 
 **Security:** **discretionary** control uses GRANT and REVOKE. **Mandatory** control gives labels such as secret and top secret: no read up, no write down (**Bell-LaPadula**). **Role-based** control gives rights to jobs, not people. **Statistical database security** stops people from working out one person's data from totals.
-
-### The phantom problem and predicate locks
-
-T1 counts all employees with salary above 50,000. T2 adds a new one. T1 counts again and finds one more: a **phantom**. Locking the rows that exist does not help, because the new row was not there to lock.
-
-**Cures:** **predicate lock** (lock the condition "salary > 50,000"), **index locking** (lock that part of the index), or lock the whole table.
-
-**Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q25.
-
-### Drawing the precedence graph, worked
-
-S: R1(X), R2(Y), W1(Y), W2(X).
-
-```mermaid
-flowchart TD
-  N0["One node for each transaction"] --> N1
-  N1["Find conflicting pairs"] --> N2
-  N2["Draw an arrow from the earlier to the later"] --> N3
-  N3["Cycle? Not serialisable"] --> N4
-  N4["No cycle? Serialisable"]
-```
-
-- R2(Y) before W1(Y): T2 → T1.
-- R1(X) before W2(X): T1 → T2.
-
-A loop: **not** conflict-serialisable.
-
-S′: R1(X), W1(X), R2(X), W2(X), R1(Y), W1(Y). The only conflicts are on X: T1 → T2. No loop: it equals T1, T2.
-
-**Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q7; [July 2018](../../previous-papers/july-2018-paper-2.md) Q65; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q79; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q36.
-
-### Intention locks
-
-Locking one row should warn those who want the whole table. **Intention locks** are put on the bigger item first.
-
-- **IS:** I will read some rows. **IX:** I will write some rows. **SIX:** I read all and write some.
-
-| Held → wanted | IS | IX | S | SIX | X |
-|---|---|---|---|---|---|
-| **IS** | Yes | Yes | Yes | Yes | No |
-| **IX** | Yes | Yes | No | No | No |
-| **S** | Yes | No | Yes | No | No |
-| **SIX** | Yes | No | No | No | No |
-| **X** | No | No | No | No | No |
-
-Lock from the top down (table, page, row) and release from the bottom up.
-
-**Steps of write_item(X):** find the disk block → copy it to a buffer if it is not there → change X in the buffer → write the buffer to disk, now or later.
-
-**Wait-for graph** finds deadlocks; **precedence graph** tests serialisability.
-
-**Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q72, Q75; [June 2026](../../previous-papers/2026.md?id=june-2026) Q91.
-
-### The phantom, and Thomas's write rule
-
-**Phantom:** you count the rows with "city = Pune", another transaction **inserts** one, and your second count is different. Locking the rows you saw does not help, because the new row was not there. Lock the index range.
-
-**Timestamp ordering:** never a deadlock, because nobody waits. **Thomas's rule:** an old write that a newer write has already replaced is skipped. This allows some schedules that are not conflict serialisable.
-
-**Conservative 2PL** takes all locks at the start: no deadlock. **Strict 2PL** keeps write locks to the end.
-
-**Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q88; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q69; [June 2023](../../previous-papers/2023.md?id=june-2023) Q63; [December 2024](../../previous-papers/2024.md?id=december-2024) Q25; [June 2026](../../previous-papers/2026.md?id=june-2026) Q91.
 
 ## Exam notes
 

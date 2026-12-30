@@ -72,6 +72,32 @@ A **task set** is the real list of small jobs for one project. A **process patte
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q57; [November 2021](../../previous-papers/2021.md?id=november-2021) Q17; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q81; [December 2023](../../previous-papers/2023.md?id=december-2023) Q60.
 
+### More process models by key phrase
+
+| Model | Key phrase |
+|---|---|
+| RAD | Very short cycle, built from parts, several teams at once |
+| Incremental | First delivery is the **core product** |
+| V-model | Each design step has a matching test |
+| Concurrent | Activities change **state** when events trigger them |
+| Reuse-oriented | Find parts → change the needs → design with reuse → join |
+| Fourth generation (4GT) | Describe **what** you want; a tool makes the code |
+| Cleanroom | Prove it correct, test with statistics |
+
+**Prototype, in order:** quick talk about needs → quick design → build → customer tries it → improve.
+
+**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q17; [September 2022](../../previous-papers/2022.md?id=september-2022) Q25, Q42, Q68; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q81; [December 2023](../../previous-papers/2023.md?id=december-2023) Q82, Q89; [December 2024](../../previous-papers/2024.md?id=december-2024) Q1; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q140.
+
+### Cleanroom, spiral anchor points and why software declines
+
+**Cleanroom:** formal specification, incremental work, **static** checking by proof, and statistical testing. There is no unit testing by the author.
+
+**Spiral, anchor point milestones** (Boehm's WINWIN version): **LCO** life-cycle objectives, **LCA** life-cycle architecture, **IOC** initial operational capability.
+
+**Software does not wear out; it deteriorates** because of repeated changes, each of which may add faults.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q41, Q44; [November 2017](../../previous-papers/november-2017-paper-2.md) Q41, Q43; [July 2018](../../previous-papers/july-2018-paper-2.md) Q19; [December 2018](../../previous-papers/2018.md?id=december-2018) Q55; [November 2021](../../previous-papers/2021.md?id=november-2021) Q19; [December 2024](../../previous-papers/2024.md?id=december-2024) Q39; [June 2025](../../previous-papers/2025.md?id=june-2025) Q20.
+
 ### Component-based, aspect-oriented and formal methods
 
 **Component-based development:** build by joining ready parts, as with LEGO. Steps: find the parts, check them, adapt them, join, test.
@@ -120,46 +146,6 @@ flowchart LR
 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q84; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q15, Q22.
 
-### Project management: the four Ps
-
-**People** (the most important), **product** (what to build), **process** (how), **project** (the work itself). Team styles: **democratic** (equal, good for hard new problems), **chief programmer** (one leader, good for clear, quick work), and mixed.
-
-**Worked example.** Paths of communication in a team of n: n(n − 1)/2. For 5 people 10; for 10 people 45. This is why large teams slow down.
-
-**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q54; [June 2026](../../previous-papers/2026.md?id=june-2026) Q102.
-
-### Web engineering
-
-Web apps are **network-intensive**, serve unknown users, change all the time and must be safe and quick. Steps: formulate the goal, plan, analyse (content, interaction, function, configuration), design (interface, look, content, navigation, architecture), build, test. Test on many browsers, screens and load levels.
-
-### Cleanroom, spiral anchor points and why software declines
-
-**Cleanroom:** formal specification, incremental work, **static** checking by proof, and statistical testing. There is no unit testing by the author.
-
-**Spiral, anchor point milestones** (Boehm's WINWIN version): **LCO** life-cycle objectives, **LCA** life-cycle architecture, **IOC** initial operational capability.
-
-**Software does not wear out; it deteriorates** because of repeated changes, each of which may add faults.
-
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q41, Q44; [November 2017](../../previous-papers/november-2017-paper-2.md) Q41, Q43; [July 2018](../../previous-papers/july-2018-paper-2.md) Q19; [December 2018](../../previous-papers/2018.md?id=december-2018) Q55; [November 2021](../../previous-papers/2021.md?id=november-2021) Q19; [December 2024](../../previous-papers/2024.md?id=december-2024) Q39; [June 2025](../../previous-papers/2025.md?id=june-2025) Q20.
-
-### ERP and e-commerce models
-
-Older papers have a few questions on business systems.
-
-**ERP** (enterprise resource planning) joins finance, stock, staff, buying and sales in one system with shared data. It works across departments in real time but costs much to introduce.
-
-| Model | Between | Example |
-|---|---|---|
-| B2C | Business and customer | Online shop |
-| B2B | Businesses | Wholesale portal |
-| C2C | Customers | Second-hand site |
-| C2B | Customer offers, business buys | Freelancer sites |
-| G2C | Government and citizen | Tax portal |
-
-**Affiliate:** partners earn for links. **Viral:** people tell people. **Group purchase:** join to get a discount. **Barter:** exchange goods. **EDI:** standard electronic business documents. **SCM:** supply chain management. **CRM:** customer relationship management.
-
-**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q46, Q50; [November 2017](../../previous-papers/november-2017-paper-2.md) Q47.
-
 ### Test-driven development, CI and FDD steps
 
 ```mermaid
@@ -186,21 +172,35 @@ flowchart TD
 
 **Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q10; [June 2026](../../previous-papers/2026.md?id=june-2026) Q100, Q103.
 
-### More process models by key phrase
+### Project management: the four Ps
 
-| Model | Key phrase |
-|---|---|
-| RAD | Very short cycle, built from parts, several teams at once |
-| Incremental | First delivery is the **core product** |
-| V-model | Each design step has a matching test |
-| Concurrent | Activities change **state** when events trigger them |
-| Reuse-oriented | Find parts → change the needs → design with reuse → join |
-| Fourth generation (4GT) | Describe **what** you want; a tool makes the code |
-| Cleanroom | Prove it correct, test with statistics |
+**People** (the most important), **product** (what to build), **process** (how), **project** (the work itself). Team styles: **democratic** (equal, good for hard new problems), **chief programmer** (one leader, good for clear, quick work), and mixed.
 
-**Prototype, in order:** quick talk about needs → quick design → build → customer tries it → improve.
+**Worked example.** Paths of communication in a team of n: n(n − 1)/2. For 5 people 10; for 10 people 45. This is why large teams slow down.
 
-**Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q17; [September 2022](../../previous-papers/2022.md?id=september-2022) Q25, Q42, Q68; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q81; [December 2023](../../previous-papers/2023.md?id=december-2023) Q82, Q89; [December 2024](../../previous-papers/2024.md?id=december-2024) Q1; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q140.
+**Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q54; [June 2026](../../previous-papers/2026.md?id=june-2026) Q102.
+
+### Web engineering
+
+Web apps are **network-intensive**, serve unknown users, change all the time and must be safe and quick. Steps: formulate the goal, plan, analyse (content, interaction, function, configuration), design (interface, look, content, navigation, architecture), build, test. Test on many browsers, screens and load levels.
+
+### ERP and e-commerce models
+
+Older papers have a few questions on business systems.
+
+**ERP** (enterprise resource planning) joins finance, stock, staff, buying and sales in one system with shared data. It works across departments in real time but costs much to introduce.
+
+| Model | Between | Example |
+|---|---|---|
+| B2C | Business and customer | Online shop |
+| B2B | Businesses | Wholesale portal |
+| C2C | Customers | Second-hand site |
+| C2B | Customer offers, business buys | Freelancer sites |
+| G2C | Government and citizen | Tax portal |
+
+**Affiliate:** partners earn for links. **Viral:** people tell people. **Group purchase:** join to get a discount. **Barter:** exchange goods. **EDI:** standard electronic business documents. **SCM:** supply chain management. **CRM:** customer relationship management.
+
+**Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q46, Q50; [November 2017](../../previous-papers/november-2017-paper-2.md) Q47.
 
 ## Exam notes
 
