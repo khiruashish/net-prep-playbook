@@ -6,6 +6,168 @@
 
 **Exam weight:** 6 questions in 5 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You write a letter in English for a reader of French. You need a translator, someone to put in the enclosures, and someone to deliver it. System software does this for programs.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Source program** | what you write |
+| **Object program** | the machine form |
+| **Library** | ready-made code |
+| **Macro** | a short name for several lines |
+| **Relocation** | adjusting addresses |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Source program"]
+N1["Compiler or assembler"]
+N2["Object file"]
+N3["Linker"]
+N4["Loader"]
+N5["Running program"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+```
+
+### Machine, assembly and high-level languages: the basics
+
+Machine: numbers. Assembly: short words, one for each instruction. High level: near to English and mathematics.
+
+**Advantages**
+
+- **High level:** quick to write, runs on many machines
+- **Low level:** full control
+
+**Disadvantages and limits**
+
+- **High level:** must be translated
+- **Low level:** slow to write, for one machine only
+
+### Compilers
+
+Translate the whole program before running.
+
+**Advantages**
+
+- Fast running
+- Mistakes shown before running
+
+**Disadvantages and limits**
+
+- Must be compiled again after each change
+- Made for one kind of machine
+
+**Where it is used**
+
+- C, C++, Rust
+
+### Interpreters
+
+Translate and run line by line.
+
+**Advantages**
+
+- Easy to test and change
+- Works on every machine with the interpreter
+
+**Disadvantages and limits**
+
+- Slower
+- An error appears only when the line is reached
+
+**Where it is used**
+
+- Python, shell, JavaScript (modern ones also compile while running)
+
+### Loading
+
+Puts the program into memory so that it can start.
+
+**Main points**
+
+- **Absolute:** always one place
+- **Relocating:** any place
+- **Dynamic:** a part only when needed
+
+**Where it is used**
+
+- Happens each time you open a program
+
+### Linking
+
+Joins your object files with library files and fills in missing addresses.
+
+**Main points**
+
+- **Static:** a copy goes into the program
+- **Dynamic:** shared at run time
+
+```mermaid
+flowchart LR
+A[main.o] --> L[Linker]
+B[maths.o] --> L
+C[Library] --> L
+L --> E[Program file]
+```
+
+**Advantages**
+
+- **Static:** no missing files
+- **Dynamic:** small programs, shared updates
+
+**Disadvantages and limits**
+
+- **Static:** large files
+- **Dynamic:** fails if the library is missing
+
+### Relocation
+
+Every address is changed by the amount the program was moved.
+
+**Example:** Made for address 0, loaded at 5000: address 120 becomes 5120.
+
+**Advantages**
+
+- Many programs can be in memory at any place
+
+**Disadvantages and limits**
+
+- Costs time when loading, unless hardware does it
+
+### Macros: the basics
+
+The macro name is replaced by its text before translation.
+
+**Advantages**
+
+- No calling time
+
+**Disadvantages and limits**
+
+- The program grows with every use
+
+> **Common mistake:** A macro is copied in each place. A function exists once and is called.
+
+### Debuggers
+
+Tools to run step by step, stop at a breakpoint and look at values.
+
+**Where it is used**
+
+- Finding why a program gives a wrong answer
+
 ## Learn
 
 ### The basics

@@ -6,6 +6,157 @@
 
 **Exam weight:** 27 questions in 16 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You write twelve as 12, as XII or as a dozen. The amount is the same and the way of writing changes. A computer writes everything with 0 and 1.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Base** | how many different digits are used |
+| **Bit** | a binary digit |
+| **Complement** | a form used for negative numbers |
+| **Mantissa** | the main digits |
+| **Exponent** | where the point goes |
+| **Overflow** | the answer does not fit |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Data in a computer"]
+R --> A0["Whole numbers"]
+R --> A1["Real numbers"]
+R --> A2["Characters"]
+R --> A3["Error-checking bits"]
+```
+
+### Data types
+
+Bits have no meaning alone. The type tells whether 01000001 is the number 65 or the letter A.
+
+**Main points**
+
+- Integer, real, character, logical
+- **ASCII:** 7-bit code
+- **Unicode:** for all languages
+
+**Where it is used**
+
+- Choosing how a machine word is to be read
+
+### Number systems and conversion
+
+The place decides the value. To go to base 2, divide by 2 again and again and read the remainders upwards.
+
+**Main points**
+
+- One octal digit = 3 bits
+- One hexadecimal digit = 4 bits
+
+**Example:** 13: remainders 1, 0, 1, 1 read upwards give 1101.
+
+**Advantages**
+
+- Hexadecimal is short for people
+
+### Complements: the basics
+
+The 1's complement changes each bit. The 2's complement adds 1 to that. Then subtraction becomes addition.
+
+**Example:** −5 in 8 bits: 00000101 → 11111010 → 11111011.
+
+**Advantages**
+
+- One adder for plus and minus
+- Only one zero
+
+**Disadvantages and limits**
+
+- **Range is not equal on both sides:** −128 to 127
+
+### Fixed-point representation
+
+The point stays at one place, as in rupees and paise.
+
+**Advantages**
+
+- Simple, fast and exact in its range
+
+**Disadvantages and limits**
+
+- Small range
+
+**Where it is used**
+
+- Money, small controllers, signal processing
+
+### Floating-point representation
+
+Like scientific notation: sign, exponent, mantissa. The point can move.
+
+**Picture it:** 6.02 × 10²³ writes a huge number with few digits.
+
+**Example:** 0.1 cannot be stored exactly in base 2, so 0.1 + 0.2 is not exactly 0.3 in most languages.
+
+**Advantages**
+
+- Very wide range
+
+**Disadvantages and limits**
+
+- Rounding errors
+- Slower
+
+**Where it is used**
+
+- Science, graphics, machine learning
+
+### Error detection codes
+
+Extra bits show that something changed on the way. A parity bit makes the number of 1s even or odd.
+
+**Main points**
+
+- **Hamming code:** finds and corrects one wrong bit
+- **CRC:** finds bursts
+
+**Advantages**
+
+- **Parity:** only one extra bit
+
+**Disadvantages and limits**
+
+- Parity misses two wrong bits
+
+**Where it is used**
+
+- Memory, networks, discs
+
+### Computer arithmetic
+
+Addition and subtraction use the adder. Multiplication is repeated shift and add. Division is repeated shift and subtract.
+
+**Main points**
+
+- **Booth's method:** fewer additions for signed numbers
+- Restoring and non-restoring division
+
+**Advantages**
+
+- Subtraction needs no extra circuit with 2's complement
+
+**Disadvantages and limits**
+
+- Results may overflow or be rounded
+
+> **Common mistake:** Overflow in 2's complement: two numbers with the same sign give an answer with the other sign.
+
 ## Learn
 
 ### The basics

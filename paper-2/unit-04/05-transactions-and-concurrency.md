@@ -6,6 +6,153 @@
 
 **Exam weight:** 21 questions in 15 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You send ₹500 to a friend. The bank takes ₹500 from you and adds ₹500 to the friend. If power fails between the two steps, the money must not vanish. Both happen, or neither.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Transaction** | steps that count as one unit |
+| **Commit** | make permanent |
+| **Rollback** | undo |
+| **Schedule** | the order of steps of many transactions |
+| **Lock** | permission to use an item |
+| **Log** | diary of changes |
+
+### The whole picture
+
+```mermaid
+stateDiagram-v2
+[*] --> Active
+Active --> PartiallyCommitted
+PartiallyCommitted --> Committed
+Active --> Failed
+PartiallyCommitted --> Failed
+Failed --> Aborted
+```
+
+### Transaction processing and ACID
+
+Atomic: all or nothing. Consistent: rules stay true. Isolated: as if alone. Durable: stays after a crash.
+
+**Advantages**
+
+- Safe data with many users and failures
+
+**Disadvantages and limits**
+
+- Logs and locks take time
+
+**Where it is used**
+
+- Banks, ticket booking, online shops
+
+### Problems when many work together
+
+Lost update: one writes over another. Dirty read: reading what may be undone. Unrepeatable read: a second look gives another value. Phantom: new rows appear.
+
+**Where it is used**
+
+- Explains why isolation levels exist
+
+### Serialisability
+
+A mixed schedule is correct if it has the same effect as running the transactions one after another. Draw a precedence graph; no cycle means conflict serialisable.
+
+**Advantages**
+
+- A clear test for correct mixing
+
+**Disadvantages and limits**
+
+- Strict order lowers the number of transactions at one time
+
+### Lock-based control
+
+Shared lock for reading, exclusive lock for writing. Two-phase locking: first only take locks, then only release them.
+
+```mermaid
+flowchart LR
+N0["Take locks"]
+N1["Lock point: all locks held"]
+N2["Release locks"]
+N3["End"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+**Advantages**
+
+- Guarantees serialisable schedules
+
+**Disadvantages and limits**
+
+- Waiting
+- Deadlock
+
+### Timestamp and optimistic control
+
+Timestamps let the older one win and restart the loser. Optimistic control works freely and checks at the end.
+
+**Advantages**
+
+- No deadlock
+
+**Disadvantages and limits**
+
+- Restarts waste work when there are many conflicts
+
+### Database recovery
+
+The log is written before the data (write-ahead). After a crash: redo what was committed, undo what was not. A checkpoint shortens the work.
+
+**Picture it:** Saving a game, so that you need not start at level one.
+
+**Advantages**
+
+- Survives power cuts
+
+**Disadvantages and limits**
+
+- The log takes space and time
+
+### Object and object-relational databases
+
+Object databases store objects of a language directly. Object-relational ones add new types, methods and inheritance to tables.
+
+**Advantages**
+
+- Good for drawings, maps and complex parts
+
+**Disadvantages and limits**
+
+- **Object databases:** few standards and tools
+
+### Security and authorisation: the basics
+
+Who are you (authentication) and what may you do (authorisation)? GRANT gives and REVOKE takes back.
+
+**Main points**
+
+- **Discretionary:** the owner decides
+- **Mandatory:** by secrecy levels
+- **Role-based:** by job
+
+**Advantages**
+
+- Each person sees only what is needed
+
+**Disadvantages and limits**
+
+- Too many separate rights become confusing; roles help
+
 ## Learn
 
 ### The basics

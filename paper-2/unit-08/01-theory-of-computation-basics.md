@@ -6,6 +6,84 @@
 
 **Exam weight:** 0 questions in 0 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A game has pieces and rules for which arrangements are allowed. A formal language is such a game with letters. We ask: which machine can check the rules?
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Alphabet** | a set of symbols |
+| **String** | symbols in a row |
+| **Language** | a set of strings |
+| **ε** | the empty string |
+| **Countable** | can be put in a list |
+| **Decidable** | a machine always answers yes or no |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Regular"]
+N1["Context-free"]
+N2["Context-sensitive"]
+N3["Recursively enumerable"]
+N4["Everything else"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Formal language
+
+Any set of strings over an alphabet.
+
+**Example:** Alphabet {0, 1}; the strings with an even length: ε, 00, 01, 10, 11, 0000, ...
+
+**Advantages**
+
+- Exact, without double meanings
+
+**Where it is used**
+
+- Programming languages, patterns, protocols
+
+### Non-computational problems: the basics
+
+Some questions cannot be answered by any program, now or ever.
+
+**Example:** "Will this program ever stop?" for every program.
+
+**Where it is used**
+
+- Saves you from trying to write an impossible program
+
+> **Common mistake:** Not "too slow", but impossible.
+
+### Diagonal argument
+
+Cantor's trick: suppose you have a complete list. Build something that differs from item 1 in place 1, from item 2 in place 2, and so on. It is not in the list.
+
+**Where it is used**
+
+- Shows that there are more languages than programs
+
+### Russell's paradox: the basics
+
+The set of all sets that do not contain themselves: does it contain itself? Both answers lead to a contradiction.
+
+**Picture it:** A barber shaves exactly those who do not shave themselves. Who shaves the barber?
+
+**Where it is used**
+
+- Led to careful rules for sets
+
 ## Learn
 
 ### The basics

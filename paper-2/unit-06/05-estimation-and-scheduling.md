@@ -6,6 +6,147 @@
 
 **Exam weight:** 19 questions in 11 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+"How long will it take to paint the house?" You count rooms, remember the last job and add some days for rain. Software estimation does the same.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **LOC** | lines of code |
+| **Function point** | a measure of what the user gets |
+| **Effort** | person-months |
+| **Milestone** | an important date |
+| **Critical path** | the chain that fixes the end date |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Size"]
+N1["Effort"]
+N2["Time"]
+N3["People"]
+N4["Cost"]
+N5["Schedule"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+```
+
+### Software sizing
+
+First find how big it is; everything else depends on it.
+
+**Disadvantages and limits**
+
+- Wrong size, wrong everything
+
+### LOC-based estimation
+
+Count expected lines, divide by productivity.
+
+**Example:** 12,000 lines at 400 a month: 30 person-months.
+
+**Advantages**
+
+- Easy to count afterwards
+
+**Disadvantages and limits**
+
+- Depends on the language
+- Hard to know before writing
+
+### Function-point estimation
+
+Count inputs, outputs, inquiries, files and interfaces with weights: FP = count × (0.65 + 0.01 × ΣF).
+
+**Example:** Count 200, ΣF 35: 200 × 1.00 = 200 FP.
+
+**Advantages**
+
+- Possible early, independent of the language
+
+**Disadvantages and limits**
+
+- Weights are partly opinion
+
+### Estimating cost and effort
+
+Expert opinion, comparison with old projects, breaking into parts, or formulas.
+
+**Where it is used**
+
+- Offers to customers, budgets
+
+> **Common mistake:** Use at least two methods and compare.
+
+### COCOMO
+
+A formula from size: effort = a × KLOC^b. Kinds: organic (small, known), semi-detached, embedded (strict limits).
+
+```mermaid
+flowchart LR
+N0["Size in KLOC"]
+N1["Effort"]
+N2["Time"]
+N3["People"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+**Example:** Organic, 10 KLOC: 2.4 × 10^1.05 ≈ 27 person-months.
+
+**Advantages**
+
+- Quick
+
+**Disadvantages and limits**
+
+- Only as good as the size estimate
+
+### Project scheduling
+
+Divide into tasks, find the order, give people and dates.
+
+**Advantages**
+
+- Delays are seen early
+
+**Disadvantages and limits**
+
+- Must be updated all the time
+
+### Staffing
+
+People needed change over time: few, many, few.
+
+**Disadvantages and limits**
+
+- New people need teaching, which takes time from the others
+
+> **Common mistake:** Brooks: adding people to a late project makes it later.
+
+### Time-line charts
+
+A Gantt chart shows tasks as bars on a calendar.
+
+**Advantages**
+
+- Everyone understands it
+
+**Disadvantages and limits**
+
+- Links between tasks are not easy to see
+
 ## Learn
 
 ### The basics

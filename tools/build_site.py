@@ -120,7 +120,7 @@ for page in pages:
             continue
         if cur:
             cur[4] = plain('\n'.join(cur[4]))
-            if cur[3] == 'Examples': cur[4] = cur[4][:220]  # keeps the search file small
+            if cur[3] in ('Basics', 'Examples'): cur[4] = cur[4][:220]  # keeps the search file small
             if cur[4] or not cur[1]: entries.append(cur)
         lv, h = len(m[1]), m[2]
         if lv == 2: part = plain(h)

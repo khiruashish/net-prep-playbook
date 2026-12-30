@@ -4,6 +4,89 @@
 
 **Syllabus covered:** practice with passages. All passages here were written for this playbook.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You learn to swim in water, not from a book about water. The best preparation for comprehension is solving passages and then studying every mistake.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Paraphrase** | the same meaning in other words |
+| **Evidence line** | the line that proves your answer |
+| **Distractor** | a wrong option made to look right |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Solve a passage"]
+N1["Check answers"]
+N2["Find the evidence line"]
+N3["Write why the wrong option tempted you"]
+N4["Solve another"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N0
+```
+
+### How to use a solved passage
+
+Cover the answers, solve with a clock, then compare. For each question write the line number that proves the answer.
+
+**Advantages**
+
+- Trains speed and accuracy together
+- Shows your usual mistake
+
+**Disadvantages and limits**
+
+- Reading only the solutions gives false confidence
+
+### Kinds of questions you will meet
+
+Almost all questions belong to five kinds: main idea, stated fact, inference, meaning of a word, and tone or purpose.
+
+**Where it is used**
+
+- Before reading the options, name the kind of question. It tells you where to look.
+
+### Common wrong options
+
+Wrong options are built in a few ways.
+
+**Main points**
+
+- **Too wide:** says more than the text
+- **Too narrow:** only one detail
+- **Opposite:** turns the meaning round
+- **Not given:** true but absent
+- **Mixed:** joins two facts wrongly
+
+**Where it is used**
+
+- Cross out options quickly when two look right
+
+### Time plan
+
+Five questions come from one passage. About 8 to 10 minutes is a sensible limit for reading and answering.
+
+**Advantages**
+
+- You reach every question
+
+**Disadvantages and limits**
+
+- Too much speed brings careless mistakes
+
+> **Common mistake:** Do not use what you already know about the topic. The passage is the only judge.
+
 ## Learn
 
 Read each passage once, answer, and then open the explanation. Use a timer: 4, 6 and 8 minutes.

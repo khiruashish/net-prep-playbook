@@ -6,6 +6,155 @@
 
 **Exam weight:** 28 questions in 17 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A recipe on paper is a program. Cooking it now is a process. Two cooks can use the same recipe at the same time: one program, two processes.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Process** | a running program |
+| **PCB** | the record card of a process |
+| **Context switch** | changing to another process |
+| **Race condition** | result depends on who is faster |
+| **Critical section** | code that uses shared data |
+
+### The whole picture
+
+```mermaid
+stateDiagram-v2
+[*] --> New
+New --> Ready
+Ready --> Running: chosen
+Running --> Ready: time is over
+Running --> Waiting: needs input
+Waiting --> Ready: input arrived
+Running --> Terminated
+```
+
+### Process scheduling and operations
+
+Many processes wait in queues and the scheduler chooses. A process can create children (fork), change its program (exec), wait and end.
+
+**Main points**
+
+- **Long-term scheduler:** lets jobs in
+- **Short-term:** gives the CPU
+- **Medium-term:** swaps out
+
+**Disadvantages and limits**
+
+- Context switches do no useful work
+
+### Interprocess communication: the basics
+
+Processes are separated, so they need a way to talk.
+
+**Main points**
+
+- **Shared memory:** a common board; fast, needs care
+- **Message passing:** letters; safe, slower
+- **Pipe:** output of one goes into another
+
+```mermaid
+flowchart LR
+A[Process A] -->|write| S[Shared memory]
+S -->|read| B[Process B]
+A -->|send| K[Kernel queue]
+K -->|receive| B
+```
+
+**Where it is used**
+
+- Copy and paste, print service, browser tabs
+
+### Communication in client-server systems
+
+Socket: an address with a port. Remote procedure call: call a function on another machine as if it were here. Pipes also work.
+
+**Where it is used**
+
+- Every website and app
+
+### Process synchronisation
+
+Making processes wait for each other at the right moments.
+
+**Example:** Two people read a balance of 100, each adds 10 and writes 110. The right answer is 120.
+
+**Disadvantages and limits**
+
+- Too much waiting makes programs slow
+
+**Where it is used**
+
+- Bank accounts, seat booking
+
+### Critical-section problem
+
+Only one may be in the critical section. Three demands: mutual exclusion, progress, bounded waiting.
+
+**Picture it:** One bathroom with a lock: one person inside, a free room is given at once, and nobody waits for ever.
+
+**Disadvantages and limits**
+
+- A long critical section makes everyone wait
+
+**Where it is used**
+
+- Shared counters and lists
+
+### Peterson's solution
+
+For two processes: "I want to enter, but you may go first." It uses flag[2] and turn.
+
+**Advantages**
+
+- Needs no special hardware
+
+**Disadvantages and limits**
+
+- Only two processes
+- Busy waiting
+- Modern processors may change the order of memory steps
+
+### Semaphores: the basics
+
+A number with two operations: wait (take one, or wait) and signal (give one back).
+
+**Picture it:** Parking with 5 places: the display counts down to 0, and then cars wait.
+
+**Main points**
+
+- **Binary:** 0 or 1
+- **Counting:** any number
+
+**Advantages**
+
+- Solves many problems
+- No busy waiting with a queue
+
+**Disadvantages and limits**
+
+- One wrong order gives a deadlock
+
+### Classic problems and monitors
+
+Producer-consumer, readers-writers and dining philosophers are models of real situations. A monitor is a safer tool: only one process at a time can be active inside.
+
+**Advantages**
+
+- **Monitor:** harder to make mistakes
+
+**Disadvantages and limits**
+
+- **Monitor:** the language must support it
+
 ## Learn
 
 ### The basics

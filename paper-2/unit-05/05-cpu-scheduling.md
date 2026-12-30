@@ -6,6 +6,157 @@
 
 **Exam weight:** 25 questions in 15 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+One doctor and five patients. First come first served? The quickest case first? The most serious? Five minutes each by turns? Each answer is a scheduling algorithm.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Burst** | the CPU time a process needs |
+| **Turnaround** | finish − arrival |
+| **Waiting** | turnaround − burst |
+| **Preemptive** | may be interrupted |
+| **Quantum** | the length of one turn |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Ready queue"]
+N1["Scheduler chooses"]
+N2["CPU"]
+N3["Finished or back to the queue"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+### Scheduling criteria: the basics
+
+What we want: high CPU use and throughput; low turnaround, waiting and response time.
+
+**Where it is used**
+
+- **Choosing an algorithm:** phones want quick response, large computing centres want throughput
+
+> **Common mistake:** These wishes conflict. Many short turns give quick response but more switching.
+
+### First come, first served
+
+In order of arrival.
+
+**Advantages**
+
+- Simple and fair by arrival
+
+**Disadvantages and limits**
+
+- One long job makes all wait (convoy effect)
+
+### Shortest job first
+
+The shortest burst goes first. Preemptive form: shortest remaining time first.
+
+**Advantages**
+
+- Least average waiting time
+
+**Disadvantages and limits**
+
+- The length must be guessed
+- Long jobs may starve
+
+### Priority scheduling
+
+The most important goes first.
+
+**Disadvantages and limits**
+
+- Low priority may starve; ageing slowly raises the priority of waiting jobs
+
+### Round robin
+
+Everyone gets a quantum by turns.
+
+**Advantages**
+
+- Good response for all
+
+**Disadvantages and limits**
+
+- **Small quantum:** much switching
+- **Large quantum:** becomes FCFS
+
+**Where it is used**
+
+- Time-sharing systems
+
+### Multilevel queues
+
+Different queues for different kinds of jobs. With feedback, a job can move between queues.
+
+```mermaid
+flowchart TD
+Q1[Queue 1: system, first] --> C[CPU]
+Q2[Queue 2: interactive] --> C
+Q3[Queue 3: batch, last] --> C
+```
+
+**Advantages**
+
+- Flexible
+
+**Disadvantages and limits**
+
+- Many settings to choose
+
+### Thread scheduling
+
+Process contention scope: threads of one process compete. System contention scope: all threads of the system compete.
+
+**Where it is used**
+
+- Decides whether a program with many threads gets more CPU time than others
+
+### Multiple-processor scheduling
+
+Share the jobs over CPUs. Affinity keeps a job on one CPU because its data is still in the cache. Load balancing moves jobs.
+
+**Advantages**
+
+- More work at the same time
+
+**Disadvantages and limits**
+
+- Moving a job loses its cached data
+
+### Real-time scheduling: the basics
+
+The answer must come in time. Hard: a late answer is a failure (airbag). Soft: late is only bad (video).
+
+**Main points**
+
+- **Rate monotonic:** shorter period first, fixed
+- **Earliest deadline first:** changes with time
+
+**Advantages**
+
+- EDF can use the CPU fully; rate monotonic is simple
+
+**Disadvantages and limits**
+
+- Rate monotonic guarantees only about 69% use with many processes
+
+**Where it is used**
+
+- Airbags, robots, audio
+
 ## Learn
 
 ### The basics

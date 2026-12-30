@@ -6,6 +6,117 @@
 
 **Exam weight:** 21 questions in 11 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A pen of good quality writes smoothly, does not leak and lasts. Each is a separate quality. Software quality must also be divided into parts before it can be measured.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Quality** | fits the need and has few faults |
+| **Quality control** | find faults in the product |
+| **Quality assurance** | make the process good |
+| **Risk** | a possible trouble |
+| **Reliability** | works without failing |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+A[Quality assurance: good process] --> B[Product]
+B --> C[Quality control: find defects]
+C --> A
+```
+
+### McCall's quality factors
+
+Eleven factors in three groups: using it (correct, reliable, efficient, safe, usable), changing it (maintainable, flexible, testable) and moving it (portable, reusable, interoperable).
+
+**Advantages**
+
+- Turns "good" into parts that can be discussed
+
+**Disadvantages and limits**
+
+- Several are judged by opinion
+
+### ISO 9126 quality factors
+
+Six: functionality, reliability, usability, efficiency, maintainability, portability.
+
+**Where it is used**
+
+- Comparing products before buying
+
+> **Common mistake:** ISO 25010 has replaced it, but the syllabus still names ISO 9126.
+
+### Quality control and quality assurance
+
+Control checks the product, assurance checks the way of working.
+
+**Picture it:** Tasting the cake, and keeping a clean kitchen with a good recipe.
+
+**Advantages**
+
+- Assurance prevents faults; control finds the rest
+
+**Disadvantages and limits**
+
+- Control alone is late and costly
+
+### Risk management: the basics
+
+Find, judge, plan. Risk exposure = probability × cost.
+
+```mermaid
+flowchart TD
+N0["Find"]
+N1["Judge chance and cost"]
+N2["Plan"]
+N3["Watch"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N0
+```
+
+**Example:** A 20% chance of losing ₹50,000: exposure ₹10,000.
+
+**Advantages**
+
+- Fewer surprises
+
+**Disadvantages and limits**
+
+- Probabilities are guesses
+
+### RMMM
+
+Mitigation: lower the chance. Monitoring: watch for signs. Management: what to do if it happens.
+
+**Example:** Risk: people leave. Mitigate: good conditions, shared knowledge. Monitor: mood in the team. Manage: a substitute is ready.
+
+**Where it is used**
+
+- A table of the most serious risks, looked at every week
+
+### Software reliability: the basics
+
+The chance to work without failure for a given time. MTBF = MTTF + MTTR. Availability = MTTF/MTBF.
+
+**Example:** Works 95 hours, repair 5 hours: 95%.
+
+**Where it is used**
+
+- Hospitals, aircraft, banking
+
+> **Common mistake:** Software does not wear out. It fails because of mistakes that were always there.
+
 ## Learn
 
 ### The basics

@@ -4,6 +4,113 @@
 
 **Syllabus covered:** formal and informal fallacies.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+"Everyone is buying this phone, so it must be the best." It sounds right for a second, but popularity does not prove quality. A fallacy is a bad argument that looks good.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Fallacy** | a mistake in reasoning |
+| **Formal** | the shape is wrong |
+| **Informal** | the content or language is wrong |
+| **Antecedent** | the "if" part |
+| **Consequent** | the "then" part |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Fallacies"]
+R --> A0["Formal - wrong shape"]
+R --> A1["Relevance"]
+R --> A2["Weak evidence"]
+R --> A3["Ambiguous language"]
+```
+
+### Formal fallacies
+
+The mistake is in the shape, so it is wrong with any words.
+
+**Main points**
+
+- **Affirming the consequent:** if P then Q; Q; so P
+- **Denying the antecedent:** if P then Q; not P; so not Q
+- Undistributed middle
+
+**Example:** If it rains, the road is wet. The road is wet. So it rained? No, a tanker may have leaked.
+
+**Where it is used**
+
+- Can be found from the form alone, without knowing the topic
+
+### Fallacies of relevance
+
+The reason has nothing to do with the conclusion.
+
+**Main points**
+
+- **Ad hominem:** attacks the person
+- **Ad populum:** everybody thinks so
+- **Ad baculum:** threat
+- **Ad misericordiam:** pity
+- **Ad verecundiam:** wrong authority
+- **Red herring:** changes the topic
+- **Straw man:** attacks a changed version
+
+**Where it is used**
+
+- Politics, advertising, quarrels
+
+### Fallacies of weak evidence
+
+The reason is related but far too weak.
+
+**Main points**
+
+- **Hasty generalisation:** a rule from few cases
+- **False cause:** after it, so because of it
+- **Slippery slope:** one step leads to disaster
+- **Appeal to ignorance:** not proved false, so true
+
+**Where it is used**
+
+- Judging news and rumours
+
+### Fallacies of presumption and ambiguity
+
+Something is assumed without saying it, or a word changes meaning.
+
+**Main points**
+
+- **Begging the question:** the conclusion is hidden in the premise
+- **False dilemma:** only two choices are offered
+- **Equivocation:** one word with two meanings
+- **Composition:** true of parts, so true of the whole
+- **Division:** the reverse
+
+**Where it is used**
+
+- Trick questions, unclear contracts
+
+### Why learn fallacies
+
+They appear in advertising, politics, social media and even in research papers.
+
+**Advantages**
+
+- Protects you from being misled
+- Improves your own writing
+
+**Disadvantages and limits**
+
+- Naming a fallacy does not prove that the conclusion is false. It shows only that this argument fails.
+
 ## Learn
 
 ### Two families

@@ -4,6 +4,122 @@
 
 **Syllabus covered:** sources, acquisition and classification of data; quantitative and qualitative data; data and governance.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You note each rupee you spend for a month. The notes are data. When you say "half went on food", you have interpreted them.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Data** | recorded facts |
+| **Information** | data with meaning |
+| **Primary data** | collected by you |
+| **Secondary data** | collected by someone else |
+| **Class interval** | a range such as 10 to 20 |
+| **Frequency** | how many times |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Collect"]
+N1["Classify"]
+N2["Present"]
+N3["Interpret"]
+N4["Decide"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Sources of data
+
+Primary data come first-hand by observation, interview, questionnaire or experiment. Secondary data come from books, reports, websites and the census.
+
+**Advantages**
+
+- **Primary:** fits your need, fresh
+- **Secondary:** cheap and quick
+
+**Disadvantages and limits**
+
+- **Primary:** slow and costly
+- **Secondary:** may be old or made for another purpose
+
+### Acquisition of data
+
+Acquisition means getting the data into usable form: asking, measuring, scanning, or reading a sensor.
+
+**Advantages**
+
+- Own collection fits your question
+
+**Disadvantages and limits**
+
+- Costs time; careless questions give wrong data
+
+> **Common mistake:** Garbage in, garbage out. A wrong measurement cannot be cured by a beautiful chart.
+
+### Classification of data
+
+Sorting data into groups so that patterns can be seen.
+
+**Main points**
+
+- By place
+- By time
+- By quality, such as gender
+- By quantity, such as income range
+
+**Advantages**
+
+- Makes large data short and comparable
+
+**Disadvantages and limits**
+
+- Details inside a group are lost
+
+### Quantitative data
+
+Data in numbers. Discrete data are counted (number of students). Continuous data are measured (height).
+
+**Where it is used**
+
+- Averages, charts, statistics
+
+### Qualitative data
+
+Data in words or categories. Nominal has no order (blood group). Ordinal has an order (good, better, best).
+
+**Where it is used**
+
+- Opinions, interviews, types
+
+### Data and governance: the basics
+
+Governments use data to plan schools, hospitals, roads and help for people. Open data let citizens check the government.
+
+**Advantages**
+
+- Better targeting
+- Openness
+- Faster service
+
+**Disadvantages and limits**
+
+- Privacy risk
+- People without records may be left out
+
+**Where it is used**
+
+- Census, health records, direct benefit transfer
+
 ## Learn
 
 ### What is data?

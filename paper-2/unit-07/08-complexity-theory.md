@@ -6,6 +6,83 @@
 
 **Exam weight:** 9 questions in 8 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Solving a Sudoku may take an hour, but checking a finished one takes a minute. Is everything that is easy to check also easy to solve? Nobody knows. That is the P versus NP question.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Polynomial time** | n, n², n³ steps: practical |
+| **Exponential** | 2ⁿ steps: impractical for large n |
+| **Decision problem** | answer yes or no |
+| **Certificate** | a proof that is easy to check |
+| **Reduction** | turning one problem into another |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+P[P: easy to solve] --> N[NP: easy to check]
+C[NP-complete: hardest in NP] --> N
+C --> H[NP-hard: at least as hard]
+```
+
+### Class P
+
+Problems with a polynomial-time solution: sorting, shortest path, primality test.
+
+**Where it is used**
+
+- Problems that computers solve every day, even for large inputs
+
+### Class NP
+
+Problems whose yes-answer can be checked in polynomial time.
+
+**Where it is used**
+
+- Timetables, packing, routes, puzzles
+
+> **Common mistake:** NP does not mean "not polynomial". It means nondeterministic polynomial. P is inside NP.
+
+### NP-hard and NP-complete
+
+NP-hard: every NP problem can be reduced to it. NP-complete: NP-hard and also in NP.
+
+**Example:** SAT, 3-SAT, clique, vertex cover, Hamiltonian circuit, subset sum.
+
+**Advantages**
+
+- Knowing it saves you from hunting for a perfect quick method
+
+**Disadvantages and limits**
+
+- No fast exact method is known
+
+### Reducibility
+
+Show A ≤ B: change each A question into a B question. Then B is at least as hard as A.
+
+**Advantages**
+
+- One proof carries over to many problems
+
+> **Common mistake:** To prove B hard, reduce a known hard problem TO B, not from B.
+
+### What to do with hard problems
+
+Accept a nearly best answer, use randomness, solve small cases exactly, or use a special case.
+
+**Where it is used**
+
+- Airline plans, delivery routes, chip design
+
 ## Learn
 
 ### The basics

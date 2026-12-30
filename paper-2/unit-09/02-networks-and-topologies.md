@@ -6,6 +6,185 @@
 
 **Exam weight:** 6 questions in 5 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+At home one router joins your phones: a small network. Your city has a larger one, and the whole world has the internet. Size and shape decide how a network behaves.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Topology** | the shape of the connections |
+| **LAN** | one building |
+| **MAN** | a city |
+| **WAN** | countries |
+| **Node** | any device |
+| **Link** | a connection |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+S[Switch] --- A[PC 1]
+S --- B[PC 2]
+S --- C[PC 3]
+S --- D[Printer]
+S --- R[Router] --- I((Internet))
+```
+
+### Computer networks
+
+Connected devices that share data, printers, programs and internet access.
+
+**Advantages**
+
+- Sharing
+- Communication
+- Central backup
+
+**Disadvantages and limits**
+
+- Viruses travel too
+- A failure affects many
+
+### Bus topology
+
+All on one cable.
+
+```mermaid
+flowchart LR
+A[PC] --- B[PC] --- C[PC] --- D[PC]
+```
+
+**Advantages**
+
+- Cheap, little cable
+
+**Disadvantages and limits**
+
+- One break stops all
+- Slow when busy
+
+### Star topology
+
+All joined to one centre.
+
+**Advantages**
+
+- Easy to add and to find faults
+- One broken cable harms one device
+
+**Disadvantages and limits**
+
+- If the centre fails, all fail
+
+**Where it is used**
+
+- Nearly every office and home
+
+### Ring topology
+
+Each joined to two neighbours; data goes round.
+
+```mermaid
+flowchart LR
+A[PC 1] --> B[PC 2] --> C[PC 3] --> D[PC 4] --> A
+```
+
+**Advantages**
+
+- No collisions, fair turns
+
+**Disadvantages and limits**
+
+- One break may stop it (a double ring helps)
+
+### Mesh topology
+
+Every one joined to every other: n(n − 1)/2 links.
+
+```mermaid
+flowchart LR
+A[PC 1] --- B[PC 2]
+A --- C[PC 3]
+A --- D[PC 4]
+B --- C
+B --- D
+C --- D
+```
+
+**Advantages**
+
+- Very safe and fast
+
+**Disadvantages and limits**
+
+- **Costly:** 10 devices need 45 links
+
+**Where it is used**
+
+- Core of large networks
+
+### Tree and hybrid topology
+
+Stars joined in levels, or a mixture.
+
+```mermaid
+flowchart TD
+R[Main switch] --- S1[Switch 1]
+R --- S2[Switch 2]
+S1 --- A[PC]
+S1 --- B[PC]
+S2 --- C[PC]
+S2 --- D[PC]
+```
+
+**Advantages**
+
+- Grows easily
+
+**Disadvantages and limits**
+
+- The top is a weak point
+
+### LAN, MAN, WAN
+
+LAN: fast, private, small. MAN: a city, such as cable television. WAN: long distance, rented lines, slower and with more delay.
+
+**Where it is used**
+
+- **LAN:** laboratory
+- **MAN:** city offices
+- **WAN:** bank branches
+
+### Wireless networks
+
+Radio in place of cables: Bluetooth (metres), Wi-Fi (building), mobile network (country), satellite (world).
+
+**Advantages**
+
+- Freedom to move
+
+**Disadvantages and limits**
+
+- Slower, disturbed, needs encryption
+
+### The Internet
+
+A network of networks without one owner. Data travels in packets that may take different ways.
+
+**Advantages**
+
+- Knowledge and contact worldwide
+
+**Disadvantages and limits**
+
+- False news, crime, loss of privacy
+
 ## Learn
 
 ### The basics

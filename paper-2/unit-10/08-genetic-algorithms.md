@@ -6,6 +6,139 @@
 
 **Exam weight:** 12 questions in 7 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Farmers have bred better wheat for centuries: choose the best, cross them, now and then something new appears. Genetic algorithms do this with solutions.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Chromosome** | one coded solution |
+| **Gene** | one part of it |
+| **Population** | many solutions |
+| **Fitness** | how good it is |
+| **Generation** | one round |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Start population"]
+N1["Measure fitness"]
+N2["Select"]
+N3["Crossover"]
+N4["Mutation"]
+N5["New population"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+N5 --> N0
+```
+
+### What a genetic algorithm is
+
+A search that improves many solutions together by copying evolution.
+
+**Advantages**
+
+- Needs no derivative
+- Searches many places at once
+- Good for strange problems
+
+**Disadvantages and limits**
+
+- No promise of the best answer
+- Slow
+- Many settings
+
+**Where it is used**
+
+- Timetables, design, routes, tuning
+
+### Encoding strategies: the basics
+
+Write a solution as a string: binary, numbers, order (for routes) or tree (for programs).
+
+**Example:** 13 as 01101.
+
+**Disadvantages and limits**
+
+- A bad coding makes useless children
+
+### Fitness function
+
+A number for quality. It guides everything.
+
+**Disadvantages and limits**
+
+- A wrong fitness function brings a wrong winner
+
+### Selection
+
+Better ones become parents more often: roulette wheel, tournament, rank. Elitism keeps the best unchanged.
+
+**Advantages**
+
+- **Tournament:** simple, easily adjusted
+- **Elitism:** the best is never lost
+
+**Disadvantages and limits**
+
+- Too strong a choice removes variety early
+
+### Crossover
+
+Two parents exchange parts.
+
+**Example:** 110∣01 and 001∣10 give 11010 and 00101.
+
+**Advantages**
+
+- Joins good parts of two solutions
+
+**Disadvantages and limits**
+
+- For routes, simple cutting visits a city twice; special methods are needed
+
+### Mutation
+
+A small random change, seldom.
+
+**Advantages**
+
+- Brings back lost variety
+
+**Disadvantages and limits**
+
+- Too much makes it a blind search
+
+### The GA cycle: the basics
+
+Repeat until it is good enough, no longer improves, or time is over.
+
+**Where it is used**
+
+- Any problem where you can say which of two solutions is better
+
+### Problem solving using GA
+
+Decide coding, fitness, population size and rates, run, and check with several starts.
+
+**Disadvantages and limits**
+
+- Try a simple exact method first
+
+**Where it is used**
+
+- Timetables, delivery routes, antenna shapes
+
 ## Learn
 
 ### The basics

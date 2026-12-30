@@ -6,6 +6,109 @@
 
 **Exam weight:** 6 questions in 6 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+To make tea you need hot water, and for that a filled kettle. You think backwards from the goal and then act forwards. That is planning.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Goal** | what must be true at the end |
+| **Precondition** | what must be true before an action |
+| **Effect** | what the action changes |
+| **Operator** | an action with both |
+| **Plan** | actions in order |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Fill the kettle"]
+N1["Boil water"]
+N2["Put in tea"]
+N3["Pour"]
+N4["Tea is ready"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Components of a planning system
+
+Choose an action, carry it out in thought, notice success, notice dead ends, repair.
+
+**Where it is used**
+
+- Robots, factories, space missions
+
+### STRIPS: the basics
+
+Each action has three lists: precondition, add, delete.
+
+**Example:** Pick up A: needs hand empty and A free. Add: holding A. Delete: hand empty, A on the table.
+
+**Advantages**
+
+- Simple and clear
+
+**Disadvantages and limits**
+
+- Cannot express time or uncertainty
+
+### Goal stack planning: the basics
+
+Put goals on a pile and solve the top one first.
+
+**Disadvantages and limits**
+
+- Solving one goal may destroy another
+
+### Linear and non-linear planning
+
+Linear: one goal after another. Non-linear: steps of several goals are mixed.
+
+**Advantages**
+
+- **Linear:** simple, little searching
+- **Non-linear:** finds better plans
+
+**Disadvantages and limits**
+
+- **Linear:** may miss short plans
+- **Non-linear:** much larger search
+
+> **Common mistake:** The Sussman anomaly: three blocks that a linear planner cannot stack in the best way.
+
+### Hierarchical planning: the basics
+
+First the large steps, then the details.
+
+**Picture it:** Holiday: book, travel, stay. Only later: which bus to the station?
+
+**Advantages**
+
+- Less searching
+
+### Partial order planning: the basics
+
+Fix the order only where needed.
+
+**Example:** Left sock before left shoe, right sock before right shoe; left or right first does not matter.
+
+**Advantages**
+
+- Flexible; steps can run in parallel
+
+**Disadvantages and limits**
+
+- More complicated to manage
+
 ## Learn
 
 ### The basics

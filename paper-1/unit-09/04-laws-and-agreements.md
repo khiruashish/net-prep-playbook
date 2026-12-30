@@ -4,6 +4,126 @@
 
 **Syllabus covered:** Environment (Protection) Act, 1986; National Action Plan on Climate Change; international agreements and efforts: Montreal Protocol, Rio Summit, Convention on Biodiversity, Kyoto Protocol, Paris Agreement, International Solar Alliance.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+If one house in a street burns plastic, all houses breathe it. Neighbours need a rule. Countries share one sky, so they need agreements too.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Act** | a law passed by a parliament |
+| **Convention** | a general agreement between countries |
+| **Protocol** | detailed duties added to a convention |
+| **Ratify** | to accept officially |
+| **Binding** | must be obeyed |
+| **NDC** | a country's own climate plan |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Stockholm 1972"]
+N1["Montreal Protocol 1987"]
+N2["Rio Summit 1992"]
+N3["Kyoto Protocol 1997"]
+N4["Paris Agreement 2015"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Environment (Protection) Act, 1986: the basics
+
+India's umbrella law, passed after the Bhopal gas disaster of 1984. It lets the central government set standards, control industry and close polluting units.
+
+**Advantages**
+
+- One wide law for air, water and land
+
+**Disadvantages and limits**
+
+- Works only as well as it is enforced
+
+### National Action Plan on Climate Change
+
+India's plan of 2008 with eight missions: solar, energy efficiency, habitat, water, Himalaya, green India, agriculture and knowledge.
+
+**Where it is used**
+
+- Links development with climate action
+
+### Montreal Protocol (1987): the basics
+
+Stops chemicals that destroy the ozone layer, such as CFCs. The ozone layer protects us from ultraviolet rays.
+
+**Advantages**
+
+- Seen as the most successful environmental agreement
+- Joined by all UN member countries
+
+### Rio Summit (1992)
+
+The Earth Summit in Rio de Janeiro. It gave Agenda 21, the climate convention (UNFCCC) and the biodiversity convention.
+
+**Advantages**
+
+- Brought environment and development together
+
+**Disadvantages and limits**
+
+- Many of its promises are not binding
+
+### Convention on Biological Diversity: the basics
+
+Three aims: protect living variety, use it sustainably, and share its benefits fairly.
+
+**Main points**
+
+- **Cartagena Protocol:** safety of modified organisms
+- **Nagoya Protocol:** sharing of benefits
+
+**Where it is used**
+
+- Protection of species, sustainable use, fair sharing of benefits
+
+### Kyoto Protocol (1997)
+
+Gave binding targets to cut greenhouse gases, but only to developed countries. It created carbon trading.
+
+**Disadvantages and limits**
+
+- Large emitters stayed out or had no targets
+
+### Paris Agreement (2015)
+
+All countries promise their own cuts (NDCs) to hold warming well below 2 °C and to try for 1.5 °C.
+
+**Advantages**
+
+- Includes everyone
+- Reviewed every five years
+
+**Disadvantages and limits**
+
+- Each country chooses its own target
+- No punishment for missing it
+
+> **Common mistake:** Kyoto: targets given to developed countries. Paris: targets chosen by all countries.
+
+### International Solar Alliance: the basics
+
+Started by India and France in 2015 to spread solar energy, first for sunny countries between the tropics. Its headquarters are in Gurugram, India.
+
+**Advantages**
+
+- Cheaper finance and shared knowledge for sunny countries
+
 ## Learn
 
 > Facts with † change. They were checked on 26 December 2026; the sources are on the [Unit 9 page](../09-people-development-environment.md).

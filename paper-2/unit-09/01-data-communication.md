@@ -6,6 +6,192 @@
 
 **Exam weight:** 18 questions in 11 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You speak, air carries the sound, your friend hears. Data communication has the same parts: a sender, a path, a receiver, a message, and an agreed language.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Signal** | a change that carries data |
+| **Bandwidth** | the range of frequencies, or the capacity of the path |
+| **Throughput** | what really arrives |
+| **Latency** | the delay |
+| **Modulation** | putting data on a carrier wave |
+| **Noise** | unwanted signal |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Sender"]
+N1["Encoder"]
+N2["Medium"]
+N3["Decoder"]
+N4["Receiver"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Components of a data communication system
+
+Message, sender, receiver, medium, protocol. Without a protocol two people speak different languages: connected but not understood.
+
+**Where it is used**
+
+- **Phone call, television, web page:** find the five parts in each
+
+### Simplex, half-duplex, full duplex
+
+Simplex: one way (television). Half-duplex: both ways by turns (walkie-talkie). Full duplex: both at once (telephone).
+
+**Advantages**
+
+- **Full duplex:** fastest
+
+**Disadvantages and limits**
+
+- **Full duplex:** needs two paths or a divided one
+
+### Analog and digital signals: the basics
+
+Analog changes smoothly, like a voice. Digital jumps between levels, like a switch.
+
+**Advantages**
+
+- **Digital:** can be cleaned and copied exactly
+
+**Disadvantages and limits**
+
+- **Digital:** needs more bandwidth and conversion
+
+### Noiseless and noisy channels
+
+Nyquist (no noise): 2 × B × log₂L. Shannon (noise): B × log₂(1 + S/N).
+
+**Example:** 3000 Hz and 4 levels: 2 × 3000 × 2 = 12,000 bps.
+
+**Where it is used**
+
+- Planning how fast a line can be
+
+> **Common mistake:** Shannon is a limit that no clever coding can pass.
+
+### Bandwidth, throughput, latency
+
+Bandwidth is the width of the road, throughput the cars that really pass, latency the travel time of one car.
+
+**Example:** 1000 bits at 1 Mbps need 1 ms to send. Over 200 km of cable they travel another 1 ms.
+
+**Where it is used**
+
+- Films need throughput; games and calls need low latency
+
+### Digital and analog transmission
+
+Digital transmission sends pulses. Analog transmission sends a wave that is changed by the data.
+
+**Advantages**
+
+- **Digital:** repeaters remove noise
+- **Analog:** can travel by radio
+
+**Disadvantages and limits**
+
+- **Digital:** needs a wide band
+- **Analog:** noise is amplified too
+
+### Data encoding
+
+Turning bits into pulses: NRZ, Manchester, bipolar AMI.
+
+**Main points**
+
+- **Manchester:** a change in the middle of each bit
+
+**Advantages**
+
+- **Manchester:** carries its own clock
+
+**Disadvantages and limits**
+
+- **Manchester:** needs double bandwidth
+
+### Modulation techniques
+
+Change the height (ASK), the frequency (FSK) or the phase (PSK) of a wave. QAM changes height and phase.
+
+**Example:** 16-QAM: 16 points, so 4 bits at a time.
+
+**Where it is used**
+
+- Radio, modems, mobile phones
+
+### Baseband and broadband
+
+Baseband: one digital signal uses the whole cable. Broadband: many signals on different frequencies.
+
+**Where it is used**
+
+- **Baseband:** Ethernet
+- **Broadband:** cable television
+
+### Multiplexing: the basics
+
+Many users share one line. FDM: by frequency. TDM: by time. WDM: by colour of light.
+
+**Picture it:** Lanes on a road (FDM), or turns at a gate (TDM).
+
+```mermaid
+flowchart LR
+A[User 1] --> M[MUX]
+B[User 2] --> M
+C[User 3] --> M
+M ==>|one line| D[DEMUX]
+D --> E[User 1]
+D --> F[User 2]
+D --> G[User 3]
+```
+
+**Advantages**
+
+- Saves cables
+
+**Disadvantages and limits**
+
+- Needs equipment at both ends
+
+### Transmission media: the basics
+
+Guided: twisted pair, coaxial cable, optical fibre. Unguided: radio, microwave, infrared.
+
+**Advantages**
+
+- **Twisted pair:** cheap
+- **Fibre:** very fast, long distance, safe from electric noise
+- **Radio:** no cable
+
+**Disadvantages and limits**
+
+- **Twisted pair:** noise
+- **Fibre:** costly to join
+- **Radio:** others can listen
+
+### Transmission errors and handling
+
+A single bit or a burst may change. Detect with parity, checksum or CRC; then ask again (ARQ) or correct at once (FEC).
+
+**Where it is used**
+
+- FEC for space and live video, where asking again takes too long
+
 ## Learn
 
 ### The basics

@@ -6,6 +6,328 @@
 
 **Exam weight:** 35 questions in 16 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Building a kennel needs no plan. Building a hospital does. Software projects also grow, and a process model says who does what, and when.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Process** | ordered activities to make software |
+| **Stakeholder** | anyone affected |
+| **Iteration** | doing the cycle again |
+| **Increment** | a new usable part |
+| **Sprint** | a short fixed period of work |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Communication"]
+N1["Planning"]
+N2["Modelling"]
+N3["Construction"]
+N4["Deployment"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Software process and framework activities
+
+Five general activities are in all models. Around them are umbrella activities: quality, risk, configuration, measuring.
+
+**Main points**
+
+- **Task set:** the real work for one activity
+- **Process pattern:** a proven answer to a common process problem
+
+**Advantages**
+
+- Everyone knows the next step
+
+**Disadvantages and limits**
+
+- Too much process slows small teams
+
+### Life cycle and prescriptive models
+
+A prescriptive model gives a clear order of phases.
+
+**Main points**
+
+- **Waterfall:** one phase after another
+- **V-model:** a test for each phase
+- **Incremental:** parts
+- **Prototype:** a trial version
+- **Spiral:** risk in every round
+- **RAD:** quick with components
+
+**Advantages**
+
+- Order and clear results
+
+**Disadvantages and limits**
+
+- Real projects seldom follow the plan exactly
+
+### Waterfall model
+
+Requirements, design, coding, testing, maintenance, in this order.
+
+```mermaid
+flowchart LR
+N0["Requirements"]
+N1["Design"]
+N2["Coding"]
+N3["Testing"]
+N4["Maintenance"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+**Advantages**
+
+- Simple
+- Clear papers and dates
+
+**Disadvantages and limits**
+
+- Changes are costly
+- The customer sees it late
+
+**Where it is used**
+
+- Small, well-known projects
+
+### Prototype model
+
+Build a quick trial, show it, improve it.
+
+```mermaid
+flowchart TD
+N0["Ask"]
+N1["Quick design"]
+N2["Build trial"]
+N3["Customer tries it"]
+N4["Improve"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N0
+```
+
+**Advantages**
+
+- Clears up unclear wishes
+
+**Disadvantages and limits**
+
+- The customer may think that the trial is the finished product
+
+### Spiral model
+
+Each round has goals, risk analysis, building and planning.
+
+```mermaid
+flowchart TD
+N0["Set goals"]
+N1["Study risks"]
+N2["Build and test"]
+N3["Plan next round"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N0
+```
+
+**Advantages**
+
+- Best for large, risky work
+
+**Disadvantages and limits**
+
+- Costly
+- Needs risk experts
+
+### Project management: the basics
+
+The four P: people, product, process, project.
+
+**Where it is used**
+
+- Keeping cost, time and quality in balance
+
+### Component-based development
+
+Build from ready parts.
+
+**Advantages**
+
+- Fast; parts are already tested
+
+**Disadvantages and limits**
+
+- Parts may not fit exactly
+
+### Aspect-oriented development
+
+Things needed everywhere, like logging and security, are written once and woven in.
+
+**Advantages**
+
+- No repeated code
+
+**Disadvantages and limits**
+
+- The flow is harder to follow
+
+### Formal methods
+
+Describe and prove the software with mathematics.
+
+**Advantages**
+
+- Very few errors
+
+**Disadvantages and limits**
+
+- Slow, costly, needs experts
+
+**Where it is used**
+
+- Aircraft, railways, medical devices
+
+### Agile process models
+
+Short cycles, working software early, welcome to change.
+
+**Advantages**
+
+- Early value, constant feedback
+
+**Disadvantages and limits**
+
+- Less documentation
+- The customer must have time
+- Hard with very large teams
+
+### Extreme Programming
+
+Pair programming, tests first, small releases, simple design, refactoring.
+
+**Advantages**
+
+- High quality code
+
+**Disadvantages and limits**
+
+- Two people at one keyboard is not for everyone
+
+### Scrum: the basics
+
+Work in sprints of up to a month. Roles: product owner, Scrum master, developers. Daily short meeting.
+
+```mermaid
+flowchart LR
+N0["Product backlog"]
+N1["Sprint backlog"]
+N2["Sprint with daily meeting"]
+N3["Working increment"]
+N4["Review and look back"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+**Advantages**
+
+- Progress is seen in every sprint
+
+**Disadvantages and limits**
+
+- Weak if the product owner has no time or the team is not stable
+
+**Where it is used**
+
+- Products whose wishes change often
+
+### Web engineering: the basics
+
+Web applications change often, serve unknown users and must be quick, safe and easy.
+
+**Disadvantages and limits**
+
+- Must work on many browsers and devices
+
+**Where it is used**
+
+- Shops, portals, online courses
+
+### Adaptive Software Development
+
+For work full of surprises. Three phases repeat: speculate (plan, knowing it may be wrong), collaborate (work closely together), learn (review and correct).
+
+**Advantages**
+
+- Welcomes change
+
+**Disadvantages and limits**
+
+- Needs trusting, experienced teams
+
+### Dynamic Systems Development Method
+
+Time and cost are fixed, and the amount of functions may change. About 80% of the benefit is said to come from 20% of the effort. Wishes are sorted: must, should, could, won't have now (MoSCoW).
+
+**Advantages**
+
+- Always on time
+
+**Disadvantages and limits**
+
+- Less important wishes may be left out
+
+**Where it is used**
+
+- Business systems with a fixed date
+
+### Feature Driven Development
+
+Work is a list of small features that the customer understands, each finished within two weeks. Steps: overall model, list, plan, design, build.
+
+**Example:** "Calculate the total of a sale" is a feature.
+
+**Advantages**
+
+- Progress is easy to count; suits larger teams
+
+**Disadvantages and limits**
+
+- Depends on strong chief programmers
+
+### Crystal
+
+A family of methods named by colours: Clear for small teams, then Yellow, Orange, Red for larger ones. The more people and danger, the more rules.
+
+**Advantages**
+
+- Fits the method to the team
+
+**Disadvantages and limits**
+
+- Clear works best when the team sits together
+
 ## Learn
 
 ### The basics

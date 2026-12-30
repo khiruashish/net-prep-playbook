@@ -6,6 +6,181 @@
 
 **Exam weight:** 42 questions in 17 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+In a meeting, people must not speak all at once, must speak at a pace others can follow, and must repeat what was not heard. The lower layers of a network keep these rules.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Frame** | a packet of the data link layer |
+| **ACK** | "received" |
+| **Window** | how many may be on the way without ACK |
+| **Collision** | two send together |
+| **Token** | the right to speak |
+
+### The whole picture
+
+```mermaid
+sequenceDiagram
+participant S as Sender
+participant R as Receiver
+S->>R: Frame 1
+R-->>S: ACK
+S-xR: Frame 2 is lost
+Note over S: Time is over
+S->>R: Frame 2 again
+R-->>S: ACK
+```
+
+### Framing: the basics
+
+Mark where each packet begins and ends: by count, by special bytes, or by special bits.
+
+**Example:** Bit stuffing: after five 1s insert a 0, so that data never looks like the flag 01111110.
+
+**Where it is used**
+
+- Without it a receiver sees only an endless row of bits
+
+### Error detection and correction
+
+Send extra bits. Parity: one bit. Checksum: a sum. CRC: remainder of a division. Hamming: can also repair one bit.
+
+**Advantages**
+
+- **CRC:** finds nearly all bursts, quick in hardware
+- **Hamming:** no repeat needed
+
+**Disadvantages and limits**
+
+- **Parity:** misses an even number of errors
+- **Hamming:** corrects only one bit
+
+### Flow and error control: the basics
+
+Flow: do not send faster than the other can take. Error: send again what was lost.
+
+**Picture it:** Pouring water into a bottle with a narrow neck.
+
+**Where it is used**
+
+- Every link with a slow or distant receiver
+
+### Sliding window protocols
+
+Stop-and-wait: one at a time. Go-back-N: after an error, repeat everything from there. Selective repeat: repeat only the lost one.
+
+**Advantages**
+
+- **Stop-and-wait:** simple
+- **Go-back-N:** simple receiver
+- **Selective repeat:** little repetition
+
+**Disadvantages and limits**
+
+- **Stop-and-wait:** slow over long lines
+- **Go-back-N:** wastes sending
+- **Selective repeat:** needs memory at the receiver
+
+### HDLC: the basics
+
+A bit-oriented protocol with I-frames (data), S-frames (control) and U-frames (set-up).
+
+**Advantages**
+
+- Works with one line or many stations
+
+**Disadvantages and limits**
+
+- The original has no field that names the higher protocol; PPP adds one
+
+### CSMA/CD
+
+Listen before and while speaking; on a collision stop, wait a random time.
+
+**Where it is used**
+
+- Old shared Ethernet; not needed with switches
+
+### CSMA/CA
+
+Avoid collisions: listen, wait, ask permission (RTS/CTS), expect an ACK.
+
+**Where it is used**
+
+- Wi-Fi, where a sender cannot hear a collision
+
+### Reservation, polling, token passing
+
+Book a place, be asked one after another, or hold the token.
+
+**Advantages**
+
+- No collisions
+
+**Disadvantages and limits**
+
+- Waiting even if nobody else wants to send
+
+### FDMA, TDMA, CDMA
+
+Share by frequency, by time or by code.
+
+**Picture it:** Different rooms, different turns, or different languages in one room.
+
+**Advantages**
+
+- **FDMA:** simple
+- **TDMA:** flexible
+- **CDMA:** many users, hard to listen in
+
+**Disadvantages and limits**
+
+- **FDMA:** guard bands
+- **TDMA:** exact clock
+- **CDMA:** complicated
+
+### Network devices
+
+Repeater and hub: copy the signal (layer 1). Bridge and switch: look at MAC (layer 2). Router: looks at IP (layer 3). Gateway: translates between systems.
+
+**Where it is used**
+
+- **Home:** router with built-in switch
+- **Office:** many switches, one router
+
+> **Common mistake:** A hub speaks to all, a switch only to the right one.
+
+### Backbone networks
+
+A strong central network joins the LANs of a campus.
+
+**Advantages**
+
+- Traffic inside one LAN does not disturb others
+
+**Disadvantages and limits**
+
+- If the backbone fails, the LANs are cut off from each other
+
+### Virtual LANs
+
+One switch is divided by software into several separate LANs.
+
+**Advantages**
+
+- Safety, less broadcast, no new cables
+
+**Disadvantages and limits**
+
+- Must be set up with care; a router is needed between them
+
 ## Learn
 
 ### The basics

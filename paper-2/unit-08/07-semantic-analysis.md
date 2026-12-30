@@ -6,6 +6,105 @@
 
 **Exam weight:** 1 questions in 1 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+"The table drinks the colour." The grammar is right and the meaning is wrong. In a program, "text" × 5 may be such a sentence. Semantic analysis checks meaning.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Attribute** | extra information at a tree node |
+| **Synthesised** | comes from the children |
+| **Inherited** | comes from the parent or brothers |
+| **Annotated tree** | a tree with values filled in |
+
+### The whole picture
+
+```mermaid
+flowchart BT
+A["3"] --> S["+ : value 8"]
+B["5"] --> S
+```
+
+### Attribute grammar
+
+A grammar whose symbols carry values such as type or value, with rules to calculate them.
+
+**Where it is used**
+
+- Type checking, translation, calculators
+
+### Syntax-directed definitions
+
+To each production belongs a rule.
+
+**Example:** E → E₁ + T: E.val = E₁.val + T.val
+
+**Advantages**
+
+- Structure and meaning in one place
+
+### Synthesised attributes
+
+Calculated from below, like adding the bills of all children in a family.
+
+**Advantages**
+
+- Easy with bottom-up parsers
+
+### Inherited attributes
+
+Passed from above or from the side.
+
+**Example:** In "int a, b", the word int is passed on to a and b.
+
+**Advantages**
+
+- Natural for declarations
+
+**Disadvantages and limits**
+
+- Need the right order
+
+### Dependency graph and evaluation order: the basics
+
+Arrows show what must be known first. Follow a topological order.
+
+**Where it is used**
+
+- The same idea calculates the cells of a spreadsheet
+
+> **Common mistake:** A circle means that no order exists.
+
+### S-attributed and L-attributed definitions
+
+S: only synthesised; works bottom-up. L: also inherited, but only from the parent and from the left; works in one pass from left to right.
+
+**Advantages**
+
+- Values are found during parsing, with no second walk
+
+> **Common mistake:** Every S-attributed definition is also L-attributed.
+
+### Type checking: the basics
+
+Do the types fit? Static: at compile time. Dynamic: at run time.
+
+**Advantages**
+
+- **Static:** early errors, fast programs
+- **Dynamic:** flexible
+
+**Disadvantages and limits**
+
+- **Static:** more to write
+- **Dynamic:** errors appear late
+
 ## Learn
 
 ### The basics

@@ -6,6 +6,132 @@
 
 **Exam weight:** 11 questions in 7 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Is 25 °C warm? Partly. Is a man of 175 cm tall? A little. Ordinary logic knows only yes and no; fuzzy logic allows "0.6 yes".
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Crisp** | with a sharp border |
+| **Membership** | degree of belonging, 0 to 1 |
+| **Linguistic variable** | a variable with words as values |
+| **Fuzzify** | number to words |
+| **Defuzzify** | words to number |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Measured number"]
+N1["Fuzzification"]
+N2["Rules"]
+N3["Inference"]
+N4["Defuzzification"]
+N5["Control number"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+```
+
+### Notion of fuzziness
+
+Things can belong partly to a group.
+
+**Advantages**
+
+- Fits human words
+
+**Disadvantages and limits**
+
+- The borders are a matter of opinion
+
+> **Common mistake:** Fuzzy is not probability. "0.7 full" describes a glass that you can see. "70% chance" is about something you do not know.
+
+### Membership functions
+
+A curve that tells the degree: triangle, trapezium, bell.
+
+**Example:** "Warm" as triangle (15, 25, 35): 20 °C has degree 0.5.
+
+**Where it is used**
+
+- Turning expert words such as "warm" into numbers
+
+### Fuzzification and defuzzification
+
+First turn a number into degrees; at the end turn the fuzzy result into one number, usually by the centre of gravity.
+
+**Disadvantages and limits**
+
+- Defuzzifying throws away some information
+
+### Operations on fuzzy sets
+
+Union: maximum. Intersection: minimum. Complement: 1 − degree.
+
+**Example:** Degrees 0.3 and 0.8: or 0.8, and 0.3, not 0.7 and 0.2.
+
+**Where it is used**
+
+- Joining conditions in rules
+
+> **Common mistake:** A or not A need not be 1.
+
+### Fuzzy functions and linguistic variables
+
+A variable whose values are words: speed = slow, medium, fast. "Very" makes sharper (square) and "more or less" makes wider (root).
+
+**Advantages**
+
+- Rules read like normal speech
+
+### Fuzzy relations: the basics
+
+"x is much larger than y" with a degree for each pair. Relations are joined by max-min.
+
+**Where it is used**
+
+- Similarity of customers, matching patterns
+
+### Fuzzy rules and inference
+
+IF it is hot AND humid THEN fan is fast. Mamdani: the result is a fuzzy set. Sugeno: a number or formula.
+
+**Advantages**
+
+- **Mamdani:** easy to understand
+- **Sugeno:** quick to calculate
+
+**Disadvantages and limits**
+
+- Many inputs need very many rules
+
+### Fuzzy control and rule-based systems
+
+Four parts: fuzzifier, rule base, inference, defuzzifier.
+
+**Advantages**
+
+- No exact mathematical model needed
+- Smooth control
+
+**Disadvantages and limits**
+
+- Rules must be found by trial
+- Hard to prove correct
+
+**Where it is used**
+
+- Washing machines, air conditioners, trains, cameras
+
 ## Learn
 
 ### The basics

@@ -6,6 +6,139 @@
 
 **Exam weight:** 32 questions in 18 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+One notebook lists each student with the teacher's phone number. The teacher changes the number, and you must correct 60 lines. Miss one, and the notebook contradicts itself. Normalisation stores each fact once.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Redundancy** | the same fact many times |
+| **Anomaly** | trouble caused by it |
+| **X → Y** | if X is known, Y is fixed |
+| **Decompose** | split a table |
+| **Lossless** | nothing is lost when joined again |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["1NF: single values"]
+N1["2NF: whole key"]
+N2["3NF: no chain"]
+N3["BCNF: every left side is a key"]
+N4["4NF"]
+N5["5NF"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+```
+
+### Anomalies
+
+Update: must change many rows. Insert: cannot store a teacher without a student. Delete: removing the last student loses the teacher.
+
+**Where it is used**
+
+- A sign that a table should be split
+
+### Functional dependency
+
+X → Y means that two rows with the same X have the same Y.
+
+**Main points**
+
+- **Armstrong's rules:** reflexive, augmentation, transitive
+- **Closure X⁺:** all that X fixes
+
+**Example:** Roll number → name. Name does not → roll number, because two people may share a name.
+
+**Where it is used**
+
+- **Finding keys:** X is a super key if X⁺ has every attribute
+
+### First normal form
+
+One value in each cell. No lists such as "Hindi, English".
+
+**Advantages**
+
+- Every value can be searched
+
+### Second normal form
+
+No fact may depend on only a part of the key.
+
+**Example:** Key (student, course). Student name depends on student only, so move it to its own table.
+
+**Where it is used**
+
+- Tables with a key of several columns
+
+> **Common mistake:** If every key is one column, 2NF is automatic.
+
+### Third normal form
+
+No non-key column may depend on another non-key column.
+
+```mermaid
+flowchart LR
+E[Employee] --> D[Department] --> L[Location]
+```
+
+**Example:** Employee → department → location: put department and location in another table.
+
+**Advantages**
+
+- Always possible without loss and with all dependencies kept
+
+### Boyce-Codd normal form
+
+For every X → Y, X must be a super key. A little stricter than 3NF.
+
+**Advantages**
+
+- No redundancy from functional dependencies
+
+**Disadvantages and limits**
+
+- Some dependencies may be lost in the split
+
+### Fourth and fifth normal form
+
+4NF removes independent lists in one table (a person's phones and hobbies). 5NF removes redundancy that needs a split into three or more tables.
+
+**Advantages**
+
+- Removes repetition that BCNF leaves
+
+**Disadvantages and limits**
+
+- Seldom needed in practice
+
+### Is more always better?
+
+Normalisation is good for correct updates. Reading needs more joins.
+
+**Advantages**
+
+- Small, clean tables
+
+**Disadvantages and limits**
+
+- Slower reports
+
+**Where it is used**
+
+- Data warehouses often keep some repetition on purpose
+
 ## Learn
 
 ### The basics

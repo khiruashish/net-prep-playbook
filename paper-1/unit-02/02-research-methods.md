@@ -4,6 +4,138 @@
 
 **Syllabus covered:** experimental, descriptive, historical, qualitative and quantitative methods.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+To learn about tea drinking you can test two teas on two groups, ask a thousand people, read old letters, or live in a tea garden. Each is a research method.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Independent variable** | what the researcher changes |
+| **Dependent variable** | what is measured |
+| **Control group** | the group that gets no treatment |
+| **Primary source** | first-hand evidence |
+| **Secondary source** | something written about first-hand evidence |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Research methods"]
+R --> A0["Experimental"]
+R --> A1["Descriptive"]
+R --> A2["Historical"]
+R --> A3["Qualitative"]
+R --> A4["Quantitative"]
+```
+
+### Experimental method
+
+The researcher changes one thing, keeps the others the same and measures the effect. It is the best way to show cause and effect.
+
+**Example:** Two similar classes: one uses an app, one does not. The app is the independent variable and the test score is the dependent variable.
+
+**Advantages**
+
+- Shows cause and effect
+- Can be repeated
+
+**Disadvantages and limits**
+
+- Artificial setting
+- Some experiments are unethical or impossible with people
+
+**Where it is used**
+
+- Medicine, farming, psychology, teaching methods
+
+### Descriptive method
+
+It tells what exists now without changing anything. Survey, case study and correlation study are examples.
+
+**Advantages**
+
+- Natural setting
+- Can cover many people cheaply
+
+**Disadvantages and limits**
+
+- Cannot prove a cause
+- People may not answer honestly
+
+**Where it is used**
+
+- Census, opinion polls, market studies
+
+### Historical method
+
+It studies the past through sources and judges them. External criticism asks "is this document genuine?" Internal criticism asks "is what it says true?"
+
+**Advantages**
+
+- Explains how the present came about
+- No effect on the people studied
+
+**Disadvantages and limits**
+
+- Sources may be lost or one-sided
+- Cannot be repeated
+
+**Where it is used**
+
+- History of universities, laws and ideas
+
+### Quantitative research
+
+Works with numbers, large samples and statistics. It answers "how many" and "how much".
+
+**Advantages**
+
+- Exact and comparable
+- Can be generalised from a good sample
+
+**Disadvantages and limits**
+
+- Misses reasons and feelings
+- Fixed questions limit the answers
+
+**Where it is used**
+
+- Examination results, health statistics
+
+### Qualitative research
+
+Works with words, pictures and behaviour. It answers "why" and "how".
+
+**Main points**
+
+- **Ethnography:** living with a group
+- **Phenomenology:** how an experience feels
+- **Grounded theory:** building theory from data
+- **Case study:** one case in depth
+
+**Advantages**
+
+- Rich and deep
+- Can change as you learn more
+
+**Disadvantages and limits**
+
+- Small samples
+- Takes long
+- The researcher's view may enter
+
+**Where it is used**
+
+- Culture, classroom life, user interviews
+
+> **Common mistake:** Mixed methods use both. Numbers show the pattern and interviews explain it.
+
 ## Learn
 
 ### Which method?

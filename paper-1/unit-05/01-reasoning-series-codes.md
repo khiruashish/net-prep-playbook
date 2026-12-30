@@ -4,6 +4,108 @@
 
 **Syllabus covered:** types of reasoning; number series; letter series; codes; relationships.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You see 2, 4, 6 and say 8 without effort. Your mind found a pattern and used it. All series and coding questions are longer versions of this.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Series** | numbers or letters in order |
+| **Pattern** | the rule that makes the next one |
+| **Code** | a rule that changes letters or numbers |
+| **Alphabet position** | A is 1, B is 2, up to Z is 26 |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Write the items"]
+N1["Find the gaps"]
+N2["Look for a rule"]
+N3["Test the rule on all items"]
+N4["Give the next one"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Types of reasoning: the basics
+
+Deductive reasoning applies a rule to a case. Inductive reasoning finds a rule from cases. Abductive reasoning picks the best explanation. Analogical reasoning argues from likeness.
+
+**Example:** Wet road in the morning: "it probably rained" is abductive.
+
+**Where it is used**
+
+- Law, medicine, science, daily decisions
+
+### Number series: the basics
+
+Check the differences first, then ratios, then squares and cubes, and then two mixed series.
+
+**Example:** 3, 7, 15, 31: each is twice the last plus 1, so the next is 63. The gaps 4, 8, 16, 32 also show it.
+
+**Disadvantages and limits**
+
+- Several rules may fit a short series; choose the simplest that fits every term
+
+> **Common mistake:** One rule must fit every term, not only the first two.
+
+### Letter series: the basics
+
+Change letters to positions, solve as a number series and change back. After Z start again from A.
+
+**Example:** B, E, H, K are 2, 5, 8, 11. Next is 14, which is N.
+
+**Where it is used**
+
+- **Remember E J O T Y:** positions 5, 10, 15, 20, 25
+
+### Coding and decoding
+
+Compare the word with its code, letter by letter. Usual rules: shift, reverse, opposite letter, or numbers for letters.
+
+**Example:** If CAT is DBU, each letter moves 1 forward, so DOG is EPH.
+
+**Example:** The opposite of a letter: positions add up to 27, so A and Z, B and Y.
+
+**Where it is used**
+
+- The same idea, made much stronger, protects messages
+
+### Relationships: the basics
+
+For family puzzles draw a small tree. Put elders above, join a couple with a line and mark men and women.
+
+**Example:** "She is the daughter of my father's only son." The only son of my father is me (a man), so she is my daughter.
+
+**Advantages**
+
+- A small family drawing avoids confusion
+
+**Disadvantages and limits**
+
+- Never guess male or female from a name
+
+> **Common mistake:** Never decide man or woman from a name unless the question tells you.
+
+### Direction puzzles
+
+Draw north at the top and move step by step. For the final distance with a right angle, use h² = a² + b².
+
+**Example:** 3 km east and 4 km north: the distance is √(9 + 16) = 5 km.
+
+**Advantages**
+
+- Drawing the path makes most questions easy
+
 ## Learn
 
 ### Types of reasoning

@@ -6,6 +6,127 @@
 
 **Exam weight:** 18 questions in 11 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Three people edit one report by e-mail: report_final, report_final2, really_final. Nobody knows which is right. Configuration management ends this chaos.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Configuration item** | anything kept under control |
+| **Baseline** | an agreed version |
+| **Version** | one state in time |
+| **Repository** | the store of versions |
+| **Legacy** | old but still in use |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Request"]
+N1["Examine"]
+N2["Decide"]
+N3["Change"]
+N4["Test"]
+N5["New version"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+```
+
+### Software configuration management
+
+Know which parts belong to which version, control changes and report them.
+
+**Advantages**
+
+- You can always go back
+- Teamwork without loss
+
+**Disadvantages and limits**
+
+- Discipline and tools are needed
+
+### Change control
+
+A change is requested, judged for cost and effect, allowed or refused, done, checked.
+
+**Picture it:** Changing the plan of a house while building it.
+
+**Advantages**
+
+- No surprise changes
+
+**Disadvantages and limits**
+
+- Too strict a procedure slows work
+
+### Version control
+
+Tools keep every version. Centralised: one store (Subversion). Distributed: everyone has a full copy (Git).
+
+```mermaid
+flowchart LR
+V1[Version 1] --> V2[Version 2] --> V4[Version 4: merged]
+V1 --> T[Trial branch] --> V4
+```
+
+**Advantages**
+
+- Branches for safe trials
+
+**Disadvantages and limits**
+
+- Two people changing one line cause a conflict
+
+### Software reuse: the basics
+
+Use code, designs or tests again.
+
+**Advantages**
+
+- Quicker, already tested
+
+**Disadvantages and limits**
+
+- Searching and adapting takes time
+- Hidden faults come along
+
+### Software re-engineering
+
+Study an old system and rebuild it in a better form with the same function.
+
+**Advantages**
+
+- Cheaper and less risky than starting again
+
+**Disadvantages and limits**
+
+- There is a limit to improvement
+
+### Reverse engineering
+
+Go from code back to design.
+
+```mermaid
+flowchart LR
+D[Design] -->|forward| C[Code]
+C -->|reverse| D
+```
+
+**Where it is used**
+
+- Lost documents, old systems, study of malware
+
+> **Common mistake:** Forward: design → code. Reverse: code → design. Re-engineering: reverse, improve, forward.
+
 ## Learn
 
 ### The basics

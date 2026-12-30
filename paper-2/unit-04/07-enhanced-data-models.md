@@ -6,6 +6,177 @@
 
 **Exam weight:** 0 questions in 0 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Ordinary tables like names and numbers. But what about a film, a map, a history of prices, or a family rule such as "a parent's parent is a grandparent"? Enhanced models serve these.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Valid time** | when the fact was true in the world |
+| **Transaction time** | when it was stored |
+| **Fragment** | a part of a table |
+| **Replica** | a copy |
+| **Rule** | if ... then knowledge |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Enhanced databases"]
+R --> A0["Temporal"]
+R --> A1["Multimedia"]
+R --> A2["Deductive"]
+R --> A3["XML"]
+R --> A4["Mobile"]
+R --> A5["Geographic"]
+R --> A6["Genome"]
+R --> A7["Distributed"]
+```
+
+### Temporal databases
+
+Keep facts together with time, so that you can ask, "What was the salary in 2019?"
+
+**Advantages**
+
+- Full history
+
+**Disadvantages and limits**
+
+- More space and harder queries
+
+**Where it is used**
+
+- Payroll, insurance, medical history
+
+### Multimedia databases
+
+Store pictures, sound and video and search by content, such as "find similar faces".
+
+**Disadvantages and limits**
+
+- Very large data
+- Meaning is hard to search
+
+**Where it is used**
+
+- Film libraries, medical images
+
+### Deductive databases
+
+Facts plus rules. The system finds new facts. The language is Datalog.
+
+**Example:** parent(a, b), parent(b, c) and a rule give grandparent(a, c).
+
+**Advantages**
+
+- Easy recursive questions
+
+**Disadvantages and limits**
+
+- Little commercial use
+
+### XML and internet databases: the basics
+
+Store data as trees with tags; ask with XPath and XQuery.
+
+**Advantages**
+
+- Flexible structure
+- Good for exchange
+
+**Disadvantages and limits**
+
+- Long texts, slower than tables
+
+### Mobile databases
+
+Data on moving devices that are often offline; changes are matched later.
+
+**Advantages**
+
+- Work anywhere
+
+**Disadvantages and limits**
+
+- Weak battery, weak network, conflicts
+
+**Where it is used**
+
+- Delivery staff, field workers
+
+### Geographic information systems: the basics
+
+Store places and shapes: raster (small squares) or vector (points, lines, areas).
+
+**Where it is used**
+
+- Maps, farming, disaster relief, city planning
+
+### Genome data management
+
+Stores very long DNA strings and what is known about them.
+
+**Main points**
+
+- Huge
+- Changes often
+- Searched by similarity, not exact match
+
+**Where it is used**
+
+- Medicine, plant breeding
+
+### Distributed databases: the basics
+
+One database spread over many sites that looks like one.
+
+**Main points**
+
+- **Horizontal fragment:** some rows
+- **Vertical fragment:** some columns plus the key
+- **Replication:** copies
+
+```mermaid
+flowchart TD
+U[User sees one database] --> D[Distributed DBMS]
+D --> A[(Delhi: north rows)]
+D --> B[(Chennai: south rows)]
+D --> C[(Mumbai: west rows)]
+```
+
+**Advantages**
+
+- Near the users
+- Continues if one site fails
+
+**Disadvantages and limits**
+
+- Hard to keep copies equal
+- Two-phase commit needs many messages
+
+### Client-server architecture
+
+Clients ask and servers answer. Presentation, rules and data are kept apart.
+
+**Advantages**
+
+- Shared data, simple clients
+
+**Disadvantages and limits**
+
+- The server is a weak point
+
+**Where it is used**
+
+- Web shops, office systems
+
 ## Learn
 
 ### The basics

@@ -4,6 +4,109 @@
 
 **Syllabus covered:** answering questions from a given passage: method, question types and traps.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Reading a passage in an examination is like entering a shop with a list. If you know what you want, you find it faster than a person who looks at everything.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Passage** | the text given |
+| **Main idea** | what the whole text wants to say |
+| **Inference** | something not said but clearly suggested |
+| **Tone** | the writer's feeling |
+| **Context** | the words around a word |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Look at the questions"]
+N1["Read the passage once"]
+N2["Mark key words"]
+N3["Answer from the text"]
+N4["Check"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Skimming and scanning
+
+Skimming is reading quickly for the general idea. Scanning is moving the eyes to find one fact, such as a date.
+
+**Picture it:** Skimming is looking around a room. Scanning is searching for your keys.
+
+**Advantages**
+
+- Saves time
+- Tells you where the answers are
+
+**Disadvantages and limits**
+
+- Fine meaning may be missed
+- Useless without a second careful look
+
+**Where it is used**
+
+- Skimming for the title or main idea
+- Scanning for numbers and names
+
+### Finding the main idea
+
+Ask, "If I could say only one sentence about this text, what would it be?" Look at the first and last lines and at ideas that return.
+
+**Where it is used**
+
+- Title and summary questions
+
+> **Common mistake:** An option may be true and still be only a detail. The main idea covers the whole passage.
+
+### Factual questions
+
+The answer is written in the passage, often in other words. Find the line and match the meaning, not only the words.
+
+**Disadvantages and limits**
+
+- **Trap:** an option that is true in real life but is not in the passage
+
+### Inference questions
+
+The answer is not written, but the passage makes it almost certain.
+
+**Example:** "She took her umbrella and looked at the sky." You may infer that she expects rain. You may not infer that she hates rain.
+
+**Disadvantages and limits**
+
+- **Do not add your own knowledge:** the passage must support the answer
+
+### Vocabulary and tone
+
+Guess an unknown word from the words around it. For tone, ask whether the writer praises, blames, doubts, warns or only reports.
+
+**Main points**
+
+- **Common tones:** critical, neutral, hopeful, ironic, concerned
+
+**Where it is used**
+
+- Questions such as "the author's attitude is ..."
+
+### Choosing between two close options
+
+Remove options with extreme words such as always, never, only and all, unless the passage says so. Then choose the one that you can prove with a line.
+
+**Advantages**
+
+- Works even with a hard topic
+- No outside knowledge is needed
+
 ## Learn
 
 ### What the exam really tests

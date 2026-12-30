@@ -4,6 +4,103 @@
 
 **Syllabus covered:** data interpretation. All data on this page are invented for practice.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A doctor reads a report, picks the two numbers that matter and decides. In data interpretation you do the same: read less, choose the right numbers and calculate once.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Percentage change** | change divided by the old value, times 100 |
+| **Share** | part divided by total |
+| **Growth rate** | percentage change in a period |
+| **Base year** | the year used for comparison |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Read the title and units"]
+N1["Read the question"]
+N2["Pick only the needed numbers"]
+N3["Estimate"]
+N4["Calculate"]
+N5["Check the unit"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+```
+
+### Data interpretation
+
+Turning data into answers: comparing, finding shares, changes, averages and trends.
+
+**Advantages**
+
+- No theory to remember
+- Full marks possible with care
+
+**Disadvantages and limits**
+
+- One misread unit spoils a whole set
+
+### Percentage change
+
+(new − old) ÷ old × 100.
+
+**Example:** From 250 to 300: 50/250 = 20% rise.
+
+**Where it is used**
+
+- Growth of sales, students, prices
+
+> **Common mistake:** Divide by the old value, not by the new one.
+
+### Share and ratio questions
+
+Share = part ÷ total. Compare fractions by rounding before exact work.
+
+**Example:** 48 out of 160 is 30%.
+
+**Where it is used**
+
+- Pie charts and budget tables
+
+### Average questions
+
+Add the values and divide by the number of years or items. Check how many there are.
+
+**Where it is used**
+
+- Yearly figures in a table
+
+### Estimation
+
+Round the numbers and remove options that are far away. 49.7% of 812 is about 406.
+
+**Advantages**
+
+- Saves minutes in the test
+
+**Disadvantages and limits**
+
+- Not safe when two options are very close
+
+### What the data cannot tell
+
+A chart shows what happened, not always why. If the question asks for a reason that the data do not give, the right answer is "cannot be determined".
+
+**Where it is used**
+
+- Avoiding answers that sound right but are not in the table
+
 ## Learn
 
 ### Method

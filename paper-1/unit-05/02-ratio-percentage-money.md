@@ -4,6 +4,125 @@
 
 **Syllabus covered:** fraction; ratio; proportion and percentage; profit and loss; interest and discounting; averages.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Share one pizza among four people and each gets a quarter: that is a fraction, 25%, and the ratio 1 to 3 against the rest. They are three ways of saying the same thing.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Fraction** | part of a whole |
+| **Per cent** | out of 100 |
+| **Ratio** | comparison by division |
+| **Cost price** | what you paid |
+| **Selling price** | what you got |
+| **Principal** | the money lent |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["One idea in three forms"]
+R --> A0["Fraction 1/4"]
+R --> A1["Decimal 0.25"]
+R --> A2["Per cent 25%"]
+```
+
+### Fractions: the basics
+
+The lower number says into how many equal parts the whole is cut. The upper number says how many parts you take.
+
+**Example:** 1/2 + 1/3 = 3/6 + 2/6 = 5/6. Make the lower numbers equal before adding.
+
+**Where it is used**
+
+- Recipes, sharing, probability
+
+### Ratio and proportion: the basics
+
+A ratio compares two amounts. A proportion says that two ratios are equal.
+
+**Example:** Divide ₹600 in the ratio 1 : 2. There are 3 parts of ₹200, so ₹200 and ₹400.
+
+**Example:** 3 pens cost ₹45. Then 5 pens cost 45/3 × 5 = ₹75.
+
+**Where it is used**
+
+- Maps, mixtures, recipes, shares in business
+
+### Percentage: the basics
+
+Per cent means "for every hundred". To find 15% of 200, take 15 for each of two hundreds: 30.
+
+**Example:** From 80 to 100 the rise is 20 on 80, which is 25%. From 100 to 80 the fall is 20 on 100, which is 20%.
+
+**Disadvantages and limits**
+
+- Percentages of different totals cannot simply be added
+
+**Where it is used**
+
+- Marks, discounts, tax, population growth
+
+> **Common mistake:** The base changes. That is why a 25% rise needs only a 20% fall to return.
+
+### Profit and loss: the basics
+
+Profit = selling price − cost price. Profit % is always on the cost price unless the question says something else. Discount % is on the marked price.
+
+**Example:** Bought for ₹400 and sold for ₹460: profit 60, and 60/400 = 15%.
+
+**Where it is used**
+
+- Shops and business
+
+### Simple and compound interest
+
+Interest is the rent on money. In simple interest the rent is on the first sum only. In compound interest the rent itself earns rent.
+
+**Example:** ₹1000 at 10% for 2 years: simple ₹200, compound ₹210.
+
+**Advantages**
+
+- Compound interest is good for the saver
+
+**Disadvantages and limits**
+
+- It is costly for the borrower
+
+**Where it is used**
+
+- Bank deposits, loans, growth of population
+
+### Discounting: the basics
+
+Discounting asks what future money is worth today. Money today can earn interest, so money later is worth less now.
+
+**Example:** ₹1100 after one year at 10% is worth 1100/1.10 = ₹1000 today.
+
+**Where it is used**
+
+- Sales, bills paid early
+
+### Averages: the basics
+
+Average = total ÷ number of items. The total is the key: total = average × number.
+
+**Example:** Four students average 50. A fifth scores 75. New average = (200 + 75)/5 = 55.
+
+**Advantages**
+
+- One number describes many
+
+**Disadvantages and limits**
+
+- One very large value pulls the average up
+
 ## Learn
 
 ### One idea behind the whole page

@@ -2,6 +2,86 @@
 
 [Unit 5: Mathematical Reasoning and Aptitude](../05-mathematical-reasoning-aptitude.md)
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Put coins in a 3 by 3 block. You used 9 coins, and 9 is a square number because it makes a square. The side, 3, is its square root.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Square** | a number times itself |
+| **Square root** | the number that was multiplied by itself |
+| **Perfect square** | a whole number with a whole root |
+| **Cube** | a number used three times in a product |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["7"]
+N1["squared gives 49"]
+N2["square root gives 7 again"]
+N0 --> N1
+N1 --> N2
+```
+
+### Squares
+
+n² = n × n. A square number can end only in 0, 1, 4, 5, 6 or 9.
+
+**Example:** 23² = (20 + 3)² = 400 + 120 + 9 = 529.
+
+**Where it is used**
+
+- Areas, series, simplification
+
+> **Common mistake:** A number that ends in 2, 3, 7 or 8 is never a perfect square.
+
+### Quick ways to square
+
+For a number ending in 5, multiply the front part by the next number and write 25 after it.
+
+**Example:** 65²: 6 × 7 = 42, so 4225. 98² = (100 − 2)² = 10000 − 400 + 4 = 9604.
+
+**Advantages**
+
+- Saves time, since no calculator is allowed
+
+### Square roots
+
+Ask which number times itself gives this. For large numbers break into prime factors and take one from each pair.
+
+**Example:** 144 = 2 × 2 × 2 × 2 × 3 × 3, so the root is 2 × 2 × 3 = 12.
+
+**Where it is used**
+
+- Distance on a map, area, standard deviation
+
+### Difference of squares
+
+a² − b² = (a + b)(a − b). It turns hard subtraction into easy multiplication.
+
+**Example:** 51² − 49² = 100 × 2 = 200.
+
+**Where it is used**
+
+- Products such as 98 × 102
+
+### Squares in series questions
+
+When gaps grow as 3, 5, 7, 9 you are looking at squares. Sums of the first odd numbers are squares.
+
+**Example:** 1 + 3 + 5 + 7 = 16 = 4².
+
+**Where it is used**
+
+- Series whose gaps grow steadily
+
 ## Learn
 
 Fast ways to square a number without long multiplication. They help in number series, data interpretation and compound interest questions.

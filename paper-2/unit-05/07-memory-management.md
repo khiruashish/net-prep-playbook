@@ -6,6 +6,160 @@
 
 **Exam weight:** 39 questions in 17 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A theatre has 100 seats and groups of different sizes arrive. Seat groups together and gaps remain. Give every person any free seat and nothing is wasted, but you need a list of who sits where. That is paging.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Logical address** | seen by the program |
+| **Physical address** | the real place |
+| **Page** | a piece of the program |
+| **Frame** | a place of the same size in memory |
+| **Fragmentation** | wasted space |
+| **Page fault** | the page is not in memory |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Logical address: page + offset"]
+N1["Page table"]
+N2["Physical address: frame + offset"]
+N3["Memory"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+### Contiguous memory allocation
+
+Each process gets one unbroken piece. First fit: first hole. Best fit: smallest hole. Worst fit: largest hole.
+
+**Advantages**
+
+- Simple, quick addressing
+
+**Disadvantages and limits**
+
+- Gaps between pieces (external fragmentation)
+
+### Swapping
+
+A whole process goes to disk and returns later.
+
+**Advantages**
+
+- More processes than memory can hold
+
+**Disadvantages and limits**
+
+- Slow
+
+### Paging: the basics
+
+Equal pieces: pages go into any frames, and a page table remembers where.
+
+**Example:** Page size 1000, address 2345: page 2, offset 345. If page 2 is in frame 7, the address is 7345.
+
+**Advantages**
+
+- No external fragmentation
+
+**Disadvantages and limits**
+
+- Last page is partly empty (internal)
+- The table takes memory
+- An extra memory access without a TLB
+
+### Segmentation: the basics
+
+Pieces with meaning and different lengths: code, data, stack.
+
+**Advantages**
+
+- Easy to share and protect
+
+**Disadvantages and limits**
+
+- External fragmentation
+
+### Demand paging: the basics
+
+Bring a page only when it is used.
+
+```mermaid
+flowchart TD
+A[Use a page] --> Q{In memory?}
+Q -->|Yes| G[Go on]
+Q -->|No: page fault| D[Read it from disk] --> T[Correct the page table] --> G
+```
+
+**Advantages**
+
+- Quick start, less memory
+
+**Disadvantages and limits**
+
+- The first use causes a page fault, which is very slow
+
+### Page replacement: the basics
+
+Memory is full: which page must go?
+
+**Main points**
+
+- **FIFO:** the oldest; simple, may get worse with more frames (Belady)
+- **Optimal:** not used for the longest time in future; best, impossible in practice
+- **LRU:** not used for the longest time in the past; good, costly to record
+
+**Where it is used**
+
+- Whenever more programs are open than fit in memory
+
+### Allocation of frames
+
+Equal shares or by size. Global replacement may take from others; local may not.
+
+**Advantages**
+
+- **Local:** one process cannot harm others
+- **Global:** better total use
+
+**Disadvantages and limits**
+
+- **Local:** frames may lie unused
+- **Global:** running time changes with other programs
+
+### Thrashing
+
+Processes have too few frames and spend their time moving pages.
+
+**Picture it:** A tiny desk: you change books all the time and read nothing.
+
+**Where it is used**
+
+- **Cure:** fewer processes, working set model, more memory
+
+### Memory-mapped files: the basics
+
+A file is treated like a part of memory.
+
+**Advantages**
+
+- Simple reading and writing
+- Sharing between processes
+
+**Disadvantages and limits**
+
+- Not suited to every device; errors are harder to handle
+
 ## Learn
 
 ### The basics

@@ -6,6 +6,159 @@
 
 **Exam weight:** 12 questions in 11 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You arrange playing cards in your hand by putting each new card in its right place. You already know insertion sort.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Key** | the value used for comparing |
+| **Stable** | equal items keep their order |
+| **In place** | needs almost no extra memory |
+| **Pivot** | the item used to divide |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Sorting"]
+R --> A0["Simple n² - bubble selection insertion"]
+R --> A1["Fast n log n - merge quick heap"]
+R --> A2["Without comparing - counting radix bucket"]
+```
+
+### Linear search
+
+Look at each item in turn.
+
+**Advantages**
+
+- Works on any list
+
+**Disadvantages and limits**
+
+- Slow, O(n)
+
+### Binary search
+
+Look at the middle of a sorted list and throw away half.
+
+```mermaid
+flowchart LR
+N0["1 to 100: ask 50"]
+N1["Higher: ask 75"]
+N2["Lower: ask 62"]
+N3["Again until found"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+**Advantages**
+
+- **O(log n):** 1,000,000 items in at most 20 looks
+
+**Disadvantages and limits**
+
+- The list must be sorted and quick to jump in
+
+### Bubble, selection and insertion sort
+
+Bubble swaps neighbours, selection picks the smallest each time, insertion puts each into its place.
+
+**Advantages**
+
+- Easy, no extra memory
+- Insertion is quick for nearly sorted or small lists
+
+**Disadvantages and limits**
+
+- O(n²) for large lists
+
+### Merge sort
+
+Cut in halves, sort each, join them.
+
+```mermaid
+flowchart TD
+A[8 3 5 1] --> B[8 3]
+A --> C[5 1]
+B --> D[3 8]
+C --> E[1 5]
+D --> F[1 3 5 8]
+E --> F
+```
+
+**Advantages**
+
+- Always O(n log n)
+- Stable
+- Good for files on disk
+
+**Disadvantages and limits**
+
+- Needs extra memory of size n
+
+### Quick sort
+
+Choose a pivot, put smaller ones left and larger ones right, repeat.
+
+```mermaid
+flowchart TD
+A[4 7 2 9 1, pivot 4] --> B[2 1]
+A --> P[4]
+A --> C[7 9]
+```
+
+**Advantages**
+
+- Usually the quickest in practice
+- Little extra memory
+
+**Disadvantages and limits**
+
+- O(n²) with unlucky pivots
+- Not stable
+
+### Heap sort
+
+Make a heap, take the largest again and again.
+
+**Advantages**
+
+- Always O(n log n) without extra memory
+
+**Disadvantages and limits**
+
+- Not stable
+- Often slower than quick sort
+
+### Sorting without comparing
+
+Counting sort counts each value. Radix sort sorts digit by digit. Bucket sort spreads into boxes.
+
+**Advantages**
+
+- Can be linear
+
+**Disadvantages and limits**
+
+- Only for limited kinds of keys
+
+### How to choose
+
+Small list: insertion. General: quick. Must be stable or on disk: merge. Guaranteed time and little memory: heap. Small whole numbers: counting.
+
+**Where it is used**
+
+- Libraries often mix methods, for example merge with insertion for small parts
+
 ## Learn
 
 ### The basics

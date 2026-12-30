@@ -6,6 +6,209 @@
 
 **Exam weight:** 17 questions in 13 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A supermarket notices that people who buy bread often buy butter. Nobody told it so: the pattern was hidden in millions of bills. Collecting them is warehousing and finding the pattern is mining.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Warehouse** | a large store of old and new data for analysis |
+| **ETL** | extract, transform, load |
+| **Fact** | a number such as sales |
+| **Dimension** | a view such as time or place |
+| **Training data** | examples to learn from |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Daily databases"]
+N1["Clean and combine"]
+N2["Warehouse"]
+N3["OLAP and mining"]
+N4["Decision"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Data warehouse: the basics
+
+Subject-oriented, integrated, time-variant and non-volatile (Inmon): it is for study and not for daily entries.
+
+**Advantages**
+
+- One view of the whole business
+- History
+
+**Disadvantages and limits**
+
+- Costly, slow to build
+- Not up to the minute
+
+### Data modelling for warehouses
+
+Star schema: a fact table in the middle and simple dimension tables around. Snowflake: the dimensions are split further. Galaxy: several fact tables.
+
+```mermaid
+flowchart LR
+T[Time] --- F[Sales facts]
+P[Product] --- F
+F --- S[Shop]
+F --- C[Customer]
+```
+
+**Advantages**
+
+- **Star:** quick and simple
+- **Snowflake:** less repetition
+
+**Disadvantages and limits**
+
+- **Snowflake:** more joins
+
+### Concept hierarchy
+
+Levels from detailed to general: day → month → year. Roll-up goes up and drill-down goes down.
+
+```mermaid
+flowchart TD
+N0["Year"]
+N1["Quarter"]
+N2["Month"]
+N3["Day"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+**Where it is used**
+
+- Reports by day, month, year, or shop, city, state
+
+### OLTP and OLAP
+
+OLTP runs the business (many small changes). OLAP studies it (few large questions).
+
+**Example:** Booking a ticket: OLTP. "Which route earned most last year?": OLAP.
+
+**Advantages**
+
+- **OLTP:** quick and up to date
+- **OLAP:** deep answers
+
+**Disadvantages and limits**
+
+- **OLTP:** poor for analysis
+- **OLAP:** not up to the minute
+
+### Association rules: the basics
+
+Things that appear together. Support: how often. Confidence: how sure.
+
+**Example:** 100 bills, 20 with bread, 15 of them with butter: support 15%, confidence 75%.
+
+**Disadvantages and limits**
+
+- Very many useless rules
+
+**Where it is used**
+
+- Shop shelves, "bought together" lists
+
+### Classification: the basics
+
+Learn from labelled examples to give a label to new ones.
+
+**Where it is used**
+
+- Spam or not, sick or healthy
+
+### k-nearest neighbour
+
+Ask the k nearest known examples and follow the majority.
+
+**Advantages**
+
+- No training
+- Easy
+
+**Disadvantages and limits**
+
+- Slow with big data
+- Bad if the scales differ
+
+### Support vector machine
+
+Draws the widest possible street between two classes.
+
+**Advantages**
+
+- Strong with many features and few examples
+
+**Disadvantages and limits**
+
+- Slow for very large data
+- Hard to explain
+
+### Clustering: the basics
+
+Makes groups without labels: k-means, hierarchical, DBSCAN.
+
+**Disadvantages and limits**
+
+- **k-means:** you must choose k
+- Different starts, different results
+
+**Where it is used**
+
+- Kinds of customers, regions
+
+### Regression: the basics
+
+Predicts a number, for example the price of a house from its size.
+
+**Disadvantages and limits**
+
+- Dangerous outside the range of the known data
+
+**Where it is used**
+
+- Prices, demand, temperature
+
+### Hidden Markov model: the basics
+
+You see signs but not the real state.
+
+**Example:** A friend tells you only "walked" or "stayed home", and you guess the weather.
+
+**Where it is used**
+
+- Speech, handwriting, gene finding
+
+### Summarisation and dependency modelling
+
+Summarisation gives a short picture, such as averages. Dependency modelling shows which facts influence which.
+
+**Where it is used**
+
+- Reports for managers; finding what influences sales
+
+### Link, sequence and social network analysis
+
+Link analysis studies who points to whom (PageRank). Sequence analysis studies order (phone, then cover). Social network analysis finds groups and important people.
+
+**Where it is used**
+
+- Search engines, fraud, spread of news
+
 ## Learn
 
 ### The basics

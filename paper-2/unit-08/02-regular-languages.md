@@ -6,6 +6,139 @@
 
 **Exam weight:** 49 questions in 19 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A ticket gate has two states: locked and open. A coin opens it, a push locks it again. It remembers nothing else. That is a finite automaton.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **State** | the present situation |
+| **Transition** | change by an input |
+| **Final state** | accept here |
+| **Regular expression** | a short pattern for strings |
+| **`*`** | zero or more times |
+
+### The whole picture
+
+```mermaid
+stateDiagram-v2
+direction LR
+[*] --> Locked
+Locked --> Open: coin
+Open --> Locked: push
+Locked --> Locked: push
+Open --> Open: coin
+```
+
+### Deterministic finite automaton: the basics
+
+For every state and symbol there is exactly one next state.
+
+**Advantages**
+
+- **Fast:** one step for each letter
+- Very little memory
+
+**Disadvantages and limits**
+
+- Cannot count without limit
+- May need many states
+
+**Where it is used**
+
+- Lexical analysis, lifts, vending machines, text search
+
+### Non-deterministic finite automaton
+
+May have several next states or none, and ε-moves. It accepts if any way leads to a final state.
+
+**Advantages**
+
+- Small and easy to design
+
+**Disadvantages and limits**
+
+- A real machine must follow all ways or be converted
+
+### Equivalence of DFA and NFA
+
+Each NFA can be turned into a DFA by the subset method: each new state is a set of old ones.
+
+```mermaid
+flowchart LR
+N0["Regular expression"]
+N1["NFA"]
+N2["DFA"]
+N3["Smallest DFA"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+**Disadvantages and limits**
+
+- n states may become 2ⁿ
+
+### Regular expressions: the basics
+
+Patterns built with joining, choice (+) and repetition (`*`).
+
+**Example:** (0 + 1)`*`1: all binary strings that end in 1.
+
+**Where it is used**
+
+- Search in editors, checking e-mail addresses
+
+### Regular languages and grammars
+
+Regular languages are those of finite automata, regular expressions and regular grammars (A → aB or A → a). All three have equal power.
+
+**Where it is used**
+
+- **Choose the form that suits you:** pattern for writing, automaton for running
+
+### Properties of regular languages
+
+Joining, union, intersection, complement and reversal keep a language regular. Emptiness and equality can be decided.
+
+**Where it is used**
+
+- Building a large pattern from small ones; proving that a language is not regular
+
+### Pumping lemma: the basics
+
+In a long string some state must repeat, so the middle part can be repeated freely. If that breaks the rule of the language, it is not regular.
+
+**Disadvantages and limits**
+
+- Some non-regular languages also satisfy it, so it cannot always help
+
+> **Common mistake:** It proves that a language is not regular. It never proves that one is regular.
+
+### Non-regular languages
+
+They need counting or comparing without limit.
+
+**Example:** aⁿbⁿ, palindromes, balanced brackets.
+
+**Where it is used**
+
+- A sign that you need a stack, as with brackets
+
+### Lexical analysis
+
+The first step of a compiler: cut the text into words with finite automata.
+
+**Advantages**
+
+- Simple and fast, made by tools such as Lex
+
 ## Learn
 
 ### The basics

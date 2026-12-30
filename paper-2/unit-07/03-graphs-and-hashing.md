@@ -6,6 +6,122 @@
 
 **Exam weight:** 13 questions in 10 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+In a cloakroom you get a number, and the coat hangs on that hook. Nobody searches. Hashing turns a key into such a hook number.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Graph** | dots and lines |
+| **Adjacency** | being neighbours |
+| **Hash function** | turns a key into a place |
+| **Collision** | two keys, one place |
+| **Load factor** | keys divided by places |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+K[Key 27] --> H[27 mod 10 = 7] --> P[Place 7]
+```
+
+### Data structure for sets
+
+A set must answer: is x in it? Tools: bit vector (small range), hash table, balanced tree, union-find for separate groups.
+
+**Example:** Union-find: "are these two cities already connected?"
+
+**Advantages**
+
+- **Bit vector:** union and intersection in one step per word
+- **Union-find:** nearly constant time
+
+**Disadvantages and limits**
+
+- **Bit vector:** only for a small range
+
+### Graphs in memory
+
+Adjacency matrix: a table n × n. Adjacency list: for each dot, its neighbours.
+
+**Advantages**
+
+- **Matrix:** instant "is there an edge?"
+- **List:** little space for few edges
+
+**Disadvantages and limits**
+
+- **Matrix:** always n² places
+- **List:** slower check of one edge
+
+### Hashing: the basics
+
+Calculate the place from the key.
+
+**Advantages**
+
+- Search, insert, delete in O(1) on average
+
+**Disadvantages and limits**
+
+- Worst case O(n)
+- No sorted order
+- Needs free space
+
+**Where it is used**
+
+- Dictionaries, password checks, caches, symbol tables
+
+### Hash functions: the basics
+
+Division (k mod m), mid-square, folding. A good one is quick and spreads the keys evenly.
+
+**Disadvantages and limits**
+
+- A bad function puts everything into a few places
+
+> **Common mistake:** For the division method, a prime number of places is a good choice.
+
+### Collisions: chaining
+
+Every place has a small list.
+
+```mermaid
+flowchart LR
+P7[Place 7] --> A[27] --> B[37] --> C[47]
+P3[Place 3] --> D[13]
+```
+
+**Advantages**
+
+- Never full
+- Easy delete
+
+**Disadvantages and limits**
+
+- Extra memory for links
+
+### Collisions: open addressing
+
+Look for another place in the table: linear, quadratic or double hashing.
+
+**Example:** Table of 10: 27 at 7, then 37 goes to 8, then 47 to 9.
+
+**Advantages**
+
+- No links
+
+**Disadvantages and limits**
+
+- Clusters grow
+- Deleting is tricky
+
 ## Learn
 
 ### The basics

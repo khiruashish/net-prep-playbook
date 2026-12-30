@@ -6,6 +6,131 @@
 
 **Exam weight:** 8 questions in 6 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+To meet a friend you can take three roads to the same place. A route planner compares them before you start. A query optimiser does that for your SQL.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Plan** | the chosen way to get the answer |
+| **Cost** | mainly the number of disk blocks read |
+| **Index** | a quick finding list |
+| **Selectivity** | the share of rows that pass |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["SQL"]
+N1["Check and parse"]
+N2["Relational algebra"]
+N3["Optimiser"]
+N4["Best plan"]
+N5["Result"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+```
+
+### Steps of query processing: the basics
+
+Parse, translate to algebra, optimise, run.
+
+**Where it is used**
+
+- Reading the plan with EXPLAIN when a query is slow
+
+> **Common mistake:** Disk reads take most of the time, so cost counts blocks.
+
+### Selection
+
+Read the whole table, or use an index.
+
+**Advantages**
+
+- **Index:** excellent when few rows match
+
+**Disadvantages and limits**
+
+- **Index:** slower than a full read when most rows match
+
+### Sorting
+
+If the data does not fit in memory, sort pieces and merge them (external merge sort).
+
+**Where it is used**
+
+- ORDER BY, removing doubles, merge join
+
+### Join algorithms: the basics
+
+Three common ways.
+
+**Main points**
+
+- **Nested loop:** compare each with each; any condition, but slow
+- **Merge join:** both sorted, walk together
+- **Hash join:** put one in buckets, look up the other; only for equality
+
+**Advantages**
+
+- **Hash join:** quick for large tables
+- **Merge join:** excellent if already sorted
+
+**Disadvantages and limits**
+
+- **Nested loop:** slow for large tables
+- **Hash join:** needs memory
+
+### Optimisation rules
+
+Do selections and projections early, so that later steps carry less. Do the smallest joins first.
+
+**Picture it:** Throw out bad vegetables before washing the whole basket.
+
+**Advantages**
+
+- Smaller tables at each step
+
+**Disadvantages and limits**
+
+- Rules alone do not know the real sizes of the tables
+
+### Cost-based optimisation: the basics
+
+The system estimates sizes from statistics and takes the cheapest plan.
+
+**Advantages**
+
+- Adapts to the data
+
+**Disadvantages and limits**
+
+- Old statistics give bad plans
+- Trying every order takes too long
+
+### Files and indexes
+
+Primary index: on the ordering key. Clustering index: on an ordering non-key. Secondary: on any other column. B+ trees keep sorted keys; hashing finds one key at once.
+
+**Advantages**
+
+- **B+ tree:** ranges and equality
+- **Hash:** fastest equality
+
+**Disadvantages and limits**
+
+- Every index slows inserts and takes space
+- **Hash:** no ranges
+
 ## Learn
 
 ### The basics

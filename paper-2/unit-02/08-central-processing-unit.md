@@ -6,6 +6,134 @@
 
 **Exam weight:** 10 questions in 7 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A carpenter's bench has a few tools within reach and a store room far away. Registers are the tools at hand, memory is the store room, and the CPU is the carpenter.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **ALU** | the part that calculates |
+| **Control unit** | the part that directs |
+| **Operand** | the data worked on |
+| **Stack** | a pile: last in, first out |
+| **Effective address** | the final address of the operand |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["CPU"]
+R --> A0["ALU"]
+R --> A1["Control unit"]
+R --> A2["Registers"]
+```
+
+### General register organisation: the basics
+
+Several registers feed the ALU through selectors, and the result goes back to a register.
+
+**Advantages**
+
+- Fast, little use of memory
+
+**Disadvantages and limits**
+
+- Longer instructions, because registers must be named
+
+### Stack organisation: the basics
+
+Work on the top of a pile: PUSH puts, POP takes.
+
+**Example:** 3 4 + 5 × means (3 + 4) × 5 = 35.
+
+**Advantages**
+
+- Very short instructions with no addresses
+- Good for brackets and function calls
+
+**Disadvantages and limits**
+
+- Only the top can be used
+
+### Instruction formats: the basics
+
+By the number of addresses.
+
+**Main points**
+
+- **Three:** ADD R1, A, B
+- **Two:** ADD R1, B
+- **One:** ADD B (uses the accumulator)
+- **Zero:** ADD (uses the stack)
+
+**Advantages**
+
+- More addresses, shorter program
+- Fewer addresses, shorter instruction
+
+### Addressing modes: the basics
+
+Ways to say where the data is.
+
+**Picture it:** "Here is ₹10", "it is in drawer 5", "drawer 5 has a note that says where it is".
+
+**Main points**
+
+- **Immediate:** the value itself
+- **Direct:** its address
+- **Indirect:** address of the address
+- Register
+- **Indexed:** base + index, for arrays
+- **Relative:** PC + distance, for jumps
+
+**Advantages**
+
+- Short programs, easy arrays and loops
+
+**Disadvantages and limits**
+
+- Some modes need extra memory visits
+
+### RISC
+
+Few, simple instructions of one length, with only load and store touching memory.
+
+**Advantages**
+
+- Easy pipelining
+- Low power
+
+**Disadvantages and limits**
+
+- More instructions in a program
+
+**Where it is used**
+
+- Phones and tablets (ARM), RISC-V
+
+### CISC
+
+Many instructions, some very powerful and of different lengths.
+
+**Advantages**
+
+- Shorter programs
+- Old software keeps working
+
+**Disadvantages and limits**
+
+- Complex control, harder to pipeline
+
+**Where it is used**
+
+- x86 computers
+
 ## Learn
 
 ### The basics

@@ -6,6 +6,137 @@
 
 **Exam weight:** 28 questions in 18 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+To send a parcel you pack it, write an address, and hand it over; workers sort it, load it, drive it. Each does one job and trusts the next. Network layers work so.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Layer** | one job in the whole |
+| **Protocol** | rules between equal layers |
+| **Header** | extra information put in front |
+| **Encapsulation** | packing |
+| **PDU** | the packet of one layer |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Application"]
+N1["Presentation"]
+N2["Session"]
+N3["Transport"]
+N4["Network"]
+N5["Data link"]
+N6["Physical"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+N5 --> N6
+```
+
+### Layered architecture
+
+Divide the work into layers. Each uses the one below and serves the one above.
+
+**Advantages**
+
+- One layer can be changed alone
+- Easy to learn and to standardise
+
+**Disadvantages and limits**
+
+- Extra headers
+- Some work is done twice
+
+### OSI reference model
+
+Seven layers, a model for understanding.
+
+**Main points**
+
+- **7 Application:** services
+- **6 Presentation:** form, encryption
+- **5 Session:** dialogue
+- **4 Transport:** process to process
+- **3 Network:** way through networks
+- **2 Data link:** to the neighbour
+- **1 Physical:** bits
+
+**Advantages**
+
+- Clear for teaching
+
+**Disadvantages and limits**
+
+- Came late; hardly used as it is
+
+### TCP/IP protocol suite
+
+The real internet: application, transport, internet, network access.
+
+**Advantages**
+
+- Works everywhere, open
+
+**Disadvantages and limits**
+
+- Layers are less clearly separated
+
+### Four kinds of address
+
+Physical (MAC): the card, 48 bits. Logical (IP): the host. Port: the program, 16 bits. Specific: friendly names such as an e-mail address or URL.
+
+**Picture it:** Person's face, house address, room number, nickname.
+
+**Where it is used**
+
+- **Each layer finds its own target:** card, host, program, person
+
+> **Common mistake:** MAC addresses change at each hop, IP addresses stay (without NAT).
+
+### Circuit switching
+
+A path is reserved before talking, like an old phone call.
+
+**Advantages**
+
+- Steady quality
+
+**Disadvantages and limits**
+
+- The line is wasted in silence
+
+### Packet switching
+
+Data is cut into packets. Datagram: each finds its own way. Virtual circuit: all follow one agreed way.
+
+**Advantages**
+
+- Lines are well used
+- Goes round a failure
+
+**Disadvantages and limits**
+
+- Delays vary
+- Packets may come in wrong order
+
+### Message switching
+
+The whole message is stored and passed on.
+
+**Disadvantages and limits**
+
+- Long delay, large memory
+
 ## Learn
 
 ### The basics

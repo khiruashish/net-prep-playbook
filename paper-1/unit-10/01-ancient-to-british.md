@@ -4,6 +4,115 @@
 
 **Syllabus covered:** institutions of higher learning and education in ancient India; the British period as background.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Long before railways, students walked for months to reach Nalanda. India had large centres of learning more than 1,500 years ago.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Gurukul** | a school in the teacher's home |
+| **Vihara** | a Buddhist monastery |
+| **Oriental** | to do with eastern learning |
+| **Minute** | an official note |
+| **Despatch** | an official letter |
+| **Affiliating university** | one that examines the students of other colleges |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Vedic gurukuls"]
+N1["Buddhist centres"]
+N2["Medieval madrasas and tols"]
+N3["British colleges"]
+N4["First universities 1857"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Vedic education
+
+Students lived with the teacher, learnt by listening and memory, and helped in the house.
+
+**Advantages**
+
+- Close personal care
+- Built character
+
+**Disadvantages and limits**
+
+- Not open to everyone equally
+- Little writing
+
+### Buddhist education
+
+Learning moved to monasteries, open to many groups, with teaching for large classes.
+
+**Advantages**
+
+- Organised institutions
+- Foreign students
+
+**Disadvantages and limits**
+
+- Strict monastic life
+
+### Ancient centres of learning
+
+Each place had its own fame.
+
+**Main points**
+
+- **Takshashila:** medicine, law and statecraft, in today's Pakistan
+- **Nalanda:** a great library, in Bihar
+- **Vikramashila:** tantric Buddhism, in Bihar
+- **Vallabhi:** in Gujarat
+
+**Advantages**
+
+- Drew students from many lands
+
+**Disadvantages and limits**
+
+- Open to few by today's standards
+
+> **Common mistake:** Takshashila was a group of teachers and not one organised campus like Nalanda.
+
+### Medieval learning
+
+Maktabs taught children and madrasas gave higher studies; tols and pathshalas continued Sanskrit learning.
+
+**Advantages**
+
+- Schools beside mosques and temples; growth of libraries and crafts
+
+**Disadvantages and limits**
+
+- Little access for girls and the poor
+
+### Education in British times
+
+English education grew after Macaulay's Minute (1835). Wood's Despatch (1854) planned the whole system. The universities of Calcutta, Bombay and Madras began in 1857.
+
+**Advantages**
+
+- Modern science
+- Common system of degrees
+
+**Disadvantages and limits**
+
+- Neglect of Indian languages
+- Aimed at making clerks
+- Few people reached
+
 ## Learn
 
 ### Three systems

@@ -6,6 +6,126 @@
 
 **Exam weight:** 15 questions in 10 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+On a clock, 9 + 5 = 2. You always stay on the clock, there is a "do nothing" move of 0 hours, and every move can be undone. That is all a group is.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Binary operation** | joins two things into one |
+| **Closure** | the answer stays in the set |
+| **Identity** | the element that changes nothing |
+| **Inverse** | the element that undoes |
+| **Order** | number of elements |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Closed set"]
+N1["Semigroup: add associativity"]
+N2["Monoid: add identity"]
+N3["Group: add inverses"]
+N4["Abelian group: order does not matter"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Semigroup and monoid
+
+A semigroup needs closure and associativity: (a·b)·c = a·(b·c). A monoid also has an identity.
+
+**Example:** Joining strings: a monoid whose identity is the empty string. Strings cannot be un-joined, so it is not a group.
+
+**Where it is used**
+
+- Text processing, parallel adding of data
+
+### Group
+
+A monoid in which each element has an inverse.
+
+**Main points**
+
+- Closure
+- Associative
+- Identity
+- Inverse
+
+**Example:** Integers with + form a group. With × they do not, since 1/2, the inverse of 2, is not an integer.
+
+**Advantages**
+
+- One proof covers numbers, rotations and codes together
+
+**Disadvantages and limits**
+
+- The idea is abstract at first
+
+**Where it is used**
+
+- Cryptography, error-correcting codes, symmetry in graphics and chemistry
+
+### Subgroup and cosets
+
+A subgroup is a group inside a group. Adding one fixed element to it gives a coset, a shifted copy.
+
+**Example:** In the clock group of 12, {0, 3, 6, 9} is a subgroup. {1, 4, 7, 10} is a coset.
+
+**Where it is used**
+
+- Error-correcting codes
+
+> **Common mistake:** Lagrange: the size of a subgroup divides the size of the group. So a group of 10 has no subgroup of 4.
+
+### Product and quotient
+
+A product joins two groups in pairs. A quotient treats each coset of a normal subgroup as one element.
+
+**Picture it:** Forget the hour and keep only the quarter: a smaller group appears.
+
+**Where it is used**
+
+- Building large structures from small ones; clock arithmetic
+
+### Homomorphism, isomorphism, automorphism
+
+A homomorphism is a map that keeps the operation: f(a·b) = f(a)·f(b). If it is also one-one and onto, it is an isomorphism: the same group with other names. An isomorphism from a group to itself is an automorphism.
+
+**Picture it:** The same chess game played with wooden and with plastic pieces.
+
+**Advantages**
+
+- What is proved for one structure is true for its isomorphic copy
+
+### Rings
+
+A ring has two operations, + and ×. With + it is an abelian group; × is associative and spreads over +.
+
+**Example:** Integers, polynomials, square matrices.
+
+**Where it is used**
+
+- Number theory, matrices, polynomials
+
+### Integral domain and field
+
+In an integral domain ab = 0 only if a or b is 0. In a field you can also divide by everything except 0.
+
+**Example:** Integers: an integral domain, not a field. Rational numbers: a field. Clock arithmetic modulo a prime: a field.
+
+**Where it is used**
+
+- AES encryption, Reed-Solomon codes on discs
+
 ## Learn
 
 ### The basics

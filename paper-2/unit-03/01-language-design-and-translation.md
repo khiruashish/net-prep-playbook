@@ -6,6 +6,141 @@
 
 **Exam weight:** 2 questions in 2 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A letter written in Hindi must be translated for a reader who knows only Tamil. A program written by you must be translated for a machine that knows only 0 and 1.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Syntax** | the form of a sentence |
+| **Semantics** | its meaning |
+| **Token** | the smallest word of a program |
+| **Binding** | joining a name with a property |
+| **Paradigm** | a style of programming |
+| **Compiler** | translates the whole program first |
+| **Interpreter** | translates and runs step by step |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Characters"]
+N1["Tokens"]
+N2["Parse tree"]
+N3["Meaning check"]
+N4["Better code"]
+N5["Machine code"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+```
+
+### Programming language concepts
+
+A good language is clear, regular, safe and suited to its job.
+
+**Main points**
+
+- Readable
+- Easy to write
+- Reliable
+- Reasonable cost
+
+**Where it is used**
+
+- Comparing languages and learning a new one quickly
+
+> **Common mistake:** No language is best for everything. Speed, safety and ease pull in different directions.
+
+### Paradigms and models
+
+A paradigm is a way of thinking about a program.
+
+**Main points**
+
+- **Imperative:** do this, then that (C)
+- **Object-oriented:** objects that send messages (Java)
+- **Functional:** calculate with functions (Haskell)
+- **Logic:** state facts and ask (Prolog)
+
+**Where it is used**
+
+- Many modern languages, such as Python, mix several
+
+### Programming environments
+
+The tools around a language: editor, compiler, debugger, libraries, version control.
+
+**Advantages**
+
+- Finds mistakes early and saves typing
+
+**Disadvantages and limits**
+
+- Large tools can be slow to learn
+
+### Virtual computers
+
+A machine made by software on top of the real one. The Java Virtual Machine runs the same bytecode on any system.
+
+**Advantages**
+
+- Write once, run anywhere
+- Safer
+
+**Disadvantages and limits**
+
+- Some loss of speed
+
+### Binding times: the basics
+
+When a property is fixed: at language design, compile, link, load or run time.
+
+**Example:** In C, "int x" binds the type while compiling. In Python, the type is bound while running.
+
+**Advantages**
+
+- **Early binding:** fast
+- **Late binding:** flexible
+
+### Programming language syntax
+
+Rules for correct form, usually written as a grammar (BNF).
+
+**Example:** x = 5 + ; breaks the syntax. "The stone eats music" has good syntax and poor meaning.
+
+**Advantages**
+
+- **Exact grammar:** people and compilers agree
+
+**Disadvantages and limits**
+
+- Says nothing about meaning
+
+### Stages in translation: the basics
+
+Analysis reads and understands the program: lexical, syntactic, semantic. Synthesis builds the result: optimisation, code generation, linking.
+
+**Where it is used**
+
+- Explains which messages come from the scanner, the parser and the linker
+
+### Formal translation models: the basics
+
+Regular grammars describe tokens, context-free grammars describe structure, and attribute grammars add meaning.
+
+**Where it is used**
+
+- Tools that write scanners and parsers for you
+
 ## Learn
 
 ### The basics

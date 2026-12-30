@@ -6,6 +6,114 @@
 
 **Exam weight:** 16 questions in 10 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A vending machine gives a drink from the buttons pressed now. It need not remember yesterday. Circuits without memory are called combinational.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Combinational** | output depends only on the present inputs |
+| **Minterm** | one row of the truth table |
+| **K-map** | a table that puts similar rows side by side |
+| **Don't care** | a case that never happens |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Problem in words"]
+N1["Truth table"]
+N2["K-map"]
+N3["Short expression"]
+N4["Circuit"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Map simplification (K-map)
+
+Put the 1s in a grid where neighbours differ in one variable. Circle groups of 1, 2, 4 or 8. Bigger groups give shorter terms.
+
+**Advantages**
+
+- Visual and quick
+- Fewer mistakes than algebra
+
+**Disadvantages and limits**
+
+- Hard beyond 4 or 5 variables
+
+> **Common mistake:** The edges touch each other: the left column is a neighbour of the right one.
+
+### Half adder and full adder: the basics
+
+A half adder adds 2 bits: sum = A ⊕ B, carry = AB. A full adder also takes a carry from the right.
+
+**Example:** 1 + 1 = 10 in binary: sum 0, carry 1.
+
+**Disadvantages and limits**
+
+- In a chain of full adders the carry travels slowly; look-ahead carry is faster
+
+**Where it is used**
+
+- The arithmetic unit of a processor
+
+### Decoder and encoder
+
+A decoder turns an n-bit number into one active line of 2ⁿ. An encoder does the reverse.
+
+**Picture it:** A lift: you press 3 and only the lamp of floor 3 lights.
+
+**Where it is used**
+
+- Choosing a memory chip, seven-segment display, keyboards
+
+### Multiplexer and demultiplexer
+
+A multiplexer (MUX) selects one of many inputs and sends it on one line. A demultiplexer sends one input to one of many lines.
+
+**Picture it:** A television remote chooses one channel from many.
+
+```mermaid
+flowchart LR
+I0[Input 0] --> M{Multiplexer}
+I1[Input 1] --> M
+I2[Input 2] --> M
+I3[Input 3] --> M
+S[2 select lines] --> M
+M --> Y[One output]
+```
+
+**Advantages**
+
+- Saves wires
+- One MUX can make any Boolean function
+
+**Disadvantages and limits**
+
+- Adds a small delay
+
+**Where it is used**
+
+- Telephone lines, data buses
+
+### Comparator
+
+Tells whether A is greater than, equal to or less than B.
+
+**Where it is used**
+
+- Sorting hardware, temperature control
+
 ## Learn
 
 ### The basics

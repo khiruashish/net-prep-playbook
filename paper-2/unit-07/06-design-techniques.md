@@ -6,6 +6,154 @@
 
 **Exam weight:** 25 questions in 13 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+To give ₹70 back, a shopkeeper takes the biggest note first: 50, then 20. That is greedy. Not every problem can be solved so simply, so there are several ways of thinking.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Subproblem** | a smaller problem of the same kind |
+| **Overlap** | the same subproblem again |
+| **Optimal** | best possible |
+| **Prune** | cut off useless branches |
+| **Bound** | a limit that helps to cut |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Design techniques"]
+R --> A0["Divide and conquer"]
+R --> A1["Dynamic programming"]
+R --> A2["Greedy"]
+R --> A3["Backtracking"]
+R --> A4["Branch and bound"]
+```
+
+### Divide and conquer: the basics
+
+Break into parts, solve each, join the answers.
+
+**Advantages**
+
+- Often fast
+- Parts can run in parallel
+
+**Disadvantages and limits**
+
+- Recursion needs stack
+- Wasteful if parts overlap
+
+**Where it is used**
+
+- Merge sort, quick sort, binary search, Strassen
+
+### Dynamic programming: the basics
+
+Solve each small problem once and write down the answer.
+
+**Picture it:** You note that 1+1+1+1+1 = 5. Asked for one more, you say 6 without counting again.
+
+**Advantages**
+
+- Finds the true best
+- Exponential work can become polynomial
+
+**Disadvantages and limits**
+
+- Needs memory
+- Finding the formula is hard
+
+**Where it is used**
+
+- Shortest paths, knapsack, comparing texts, matrix chain
+
+### Greedy algorithms
+
+Take the best-looking choice now and never look back.
+
+**Advantages**
+
+- Simple and quick
+
+**Disadvantages and limits**
+
+- **Often wrong:** coins 1, 3, 4 and amount 6: greedy gives 4+1+1, best is 3+3
+
+**Where it is used**
+
+- Kruskal, Prim, Huffman, Dijkstra, fractional knapsack
+
+### Backtracking: the basics
+
+Try, go on, and return when it cannot work.
+
+**Picture it:** A maze: at a dead end, go back to the last crossing.
+
+```mermaid
+flowchart TD
+S[Start] --> A[Choice 1]
+S --> B[Choice 2]
+A --> X[Dead end: go back]
+B --> C[Choice 2a: dead end]
+B --> D[Choice 2b: solution]
+```
+
+**Advantages**
+
+- Finds all answers
+- Little memory
+
+**Disadvantages and limits**
+
+- Can take exponential time
+
+**Where it is used**
+
+- Sudoku, n queens, puzzles
+
+### Branch and bound: the basics
+
+Like backtracking for best-answer problems: skip a branch if even its best case is worse than what you have.
+
+**Advantages**
+
+- Exact answer, much is cut away
+
+**Disadvantages and limits**
+
+- Worst case still exponential
+
+**Where it is used**
+
+- Travelling salesman, integer programming
+
+### Lower bounds: comparison trees
+
+How good can any method be? Each comparison gives yes or no. Sorting has n! possible orders, so at least log₂(n!) questions, which is of order n log n.
+
+**Advantages**
+
+- You know when to stop searching for something better
+
+**Disadvantages and limits**
+
+- Holds only for methods that compare
+
+### Lower bounds through reductions
+
+If a hard problem can be turned quickly into yours, yours is at least as hard.
+
+**Where it is used**
+
+- Convex hull is at least as hard as sorting
+
 ## Learn
 
 ### The basics

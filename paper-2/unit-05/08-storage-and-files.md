@@ -6,6 +6,274 @@
 
 **Exam weight:** 35 questions in 15 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A disk is a warehouse with a man who walks to fetch boxes. If he plans his walk, he fetches more. If shelves are labelled, he finds boxes at once.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Track** | a circle on the disk |
+| **Sector** | a part of a track |
+| **Cylinder** | the same track on all plates |
+| **Seek** | moving the arm |
+| **Inode** | record of a file in UNIX |
+| **Mount** | attach a file system |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Application"]
+N1["File system"]
+N2["Device driver"]
+N3["Controller"]
+N4["Disk"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Mass-storage and disk structure
+
+A hard disk has turning plates and a moving arm. Time = seek + rotation + transfer. An SSD has no moving parts.
+
+**Advantages**
+
+- **Hard disk:** cheap space
+- **SSD:** very fast, silent
+
+**Disadvantages and limits**
+
+- **Hard disk:** slow arm
+- **SSD:** costs more, cells wear out
+
+### Disk scheduling: the basics
+
+The order in which requests are served.
+
+**Main points**
+
+- **FCFS:** fair, much walking
+- **SSTF:** nearest first; far ones may starve
+- **SCAN:** like a lift
+- **C-SCAN:** one direction only, equal waiting
+- **LOOK:** turns at the last request
+
+**Where it is used**
+
+- Servers with hard disks; an SSD has no arm, so order matters little
+
+### RAID structure
+
+Several disks work as one for speed, safety or both.
+
+**Main points**
+
+- **0:** striping, fast, no safety
+- **1:** mirror, safe, half the space
+- **5:** parity spread, one disk may fail
+- **6:** two may fail
+- **10:** mirror plus stripes
+
+```mermaid
+flowchart TD
+D[Data] --> A[RAID 0: parts on two disks]
+D --> B[RAID 1: same copy on two disks]
+D --> C[RAID 5: parts and parity on three or more]
+```
+
+**Advantages**
+
+- Speed and safety
+
+**Disadvantages and limits**
+
+- More disks to buy; parity slows down small writes
+
+**Where it is used**
+
+- Servers, film studios
+
+> **Common mistake:** RAID is not a backup. A deleted file is deleted on all disks.
+
+### Access methods
+
+Sequential: from the beginning, like a tape. Direct: jump to any block. Indexed: look in a list first.
+
+**Where it is used**
+
+- **Sequential:** films
+- **Direct:** databases
+- **Indexed:** large lists of records
+
+### Directory structure
+
+Single level, two levels, tree, or graph with links.
+
+```mermaid
+flowchart TD
+R[Root] --> H[home]
+R --> B[bin]
+H --> A[asha]
+H --> V[ravi]
+A --> N[notes.txt]
+```
+
+**Advantages**
+
+- **Tree:** order, equal names in different folders
+
+**Disadvantages and limits**
+
+- **Graph:** cycles make deleting difficult
+
+### Mounting and file sharing
+
+Mounting attaches another disk to a folder. Sharing needs owners, groups and rights.
+
+**Advantages**
+
+- One tree for all disks; teamwork
+
+**Disadvantages and limits**
+
+- Wrong rights open private files
+
+### Allocation methods: the basics
+
+How blocks belong to files.
+
+**Main points**
+
+- **Contiguous:** side by side; fast, but gaps and hard to grow
+- **Linked:** a chain; no gaps, but slow jumps
+- **Indexed:** a list of blocks; quick jumps, but a list for every file
+
+```mermaid
+flowchart LR
+X[Index block] --> B1[Block 9]
+X --> B2[Block 16]
+X --> B3[Block 1]
+```
+
+**Where it is used**
+
+- **Contiguous:** DVDs
+- **Linked:** FAT
+- **Indexed:** UNIX inodes
+
+### Free-space management
+
+Bitmap (one bit for a block), linked list, grouping, counting.
+
+**Example:** 1 GB disk with 4 KB blocks: 262,144 blocks, so 32 KB for the bitmap.
+
+**Advantages**
+
+- **Bitmap:** easy to find neighbouring blocks
+- **Linked list:** no extra space
+
+**Disadvantages and limits**
+
+- **Bitmap:** must be in memory to be quick
+- **Linked list:** slow to walk through
+
+### Efficiency, performance and recovery
+
+Caching keeps used blocks in memory. Journaling writes the plan first, so a crash can be repaired. Backups save the rest.
+
+**Disadvantages and limits**
+
+- Data in the cache is lost if power fails before it is written
+
+### File-system structure and implementation
+
+A file system is built in layers: logical file system (names and rights), file organisation (which blocks), basic file system (orders to the driver), I/O control. On disk it keeps a boot block, a superblock with the size and free blocks, directories, and a control block for each file.
+
+**Advantages**
+
+- The layers can serve several file systems
+
+**Disadvantages and limits**
+
+- Each layer costs a little time
+
+**Where it is used**
+
+- ext4, NTFS, FAT
+
+### Directory implementation
+
+How names are found in a folder. Linear list: read name after name. Hash table: calculate the place from the name.
+
+**Advantages**
+
+- **List:** simple
+- **Hash:** quick
+
+**Disadvantages and limits**
+
+- **List:** slow in large folders
+- **Hash:** two names may meet in one place; fixed size
+
+### I/O hardware
+
+A device is joined through a port and a bus to a controller. The processor can ask again and again (polling), be called (interrupt), or let DMA move large blocks.
+
+**Advantages**
+
+- DMA and interrupts keep the processor free
+
+**Disadvantages and limits**
+
+- Polling wastes time if the device is slow
+
+### Application I/O interface
+
+The kernel shows many devices in a few simple kinds: block (disk), character (keyboard), network (socket), clock. A call may wait (blocking) or return at once (non-blocking).
+
+**Advantages**
+
+- A program need not know the maker of the device
+
+**Disadvantages and limits**
+
+- Special abilities of a device need special calls
+
+### Kernel I/O subsystem
+
+Services for all devices: scheduling, buffering (a waiting place between fast and slow), caching (a copy of used data), spooling (a queue for a printer), error handling.
+
+> **Common mistake:** A buffer may hold the only copy of the data. A cache always holds a second copy.
+
+### Transforming I/O requests to hardware operations
+
+Follow one read: the program calls read → the kernel looks in the cache → if absent, the driver orders the controller → DMA brings the block → an interrupt reports it → the process gets its data and is ready again.
+
+```mermaid
+flowchart LR
+N0["Program"]
+N1["Kernel cache"]
+N2["Driver"]
+N3["Controller"]
+N4["Disk"]
+N5["Interrupt"]
+N6["Data to program"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+N5 --> N6
+```
+
 ## Learn
 
 ### The basics

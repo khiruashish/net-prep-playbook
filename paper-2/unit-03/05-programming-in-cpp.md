@@ -6,6 +6,180 @@
 
 **Exam weight:** 27 questions in 12 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+C++ is C with extra gears: you can still drive as in C, but you also have classes, templates and safer tools.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Constructor** | runs when an object is made |
+| **Destructor** | runs when it dies |
+| **Reference** | another name for a variable |
+| **Template** | a pattern for code with any type |
+| **Exception** | a signal that something went wrong |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Object created"]
+N1["Constructor"]
+N2["Object is used"]
+N3["Destructor"]
+N4["Memory returned"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Tokens, variables, types and operators
+
+Like C, with bool, references, new and delete, and :: for scope. const makes a value fixed.
+
+**Advantages**
+
+- Type-safe constants
+
+**Disadvantages and limits**
+
+- Many rules to learn
+
+### Control statements
+
+The same as in C, plus a range for loop: for (int x : list).
+
+**Where it is used**
+
+- Menus, repeated input, searching
+
+### Functions and parameter passing
+
+By value (copy), by reference (int &x) or by pointer. Functions may have default arguments and be inline.
+
+**Advantages**
+
+- **Reference:** no copy, simple writing
+
+> **Common mistake:** Pass large objects as const reference: quick and safe.
+
+### Classes and objects
+
+private members are for the class only, protected ones also for children, public ones for all.
+
+**Main points**
+
+- **static member:** one for the whole class
+- **friend:** an outsider with special permission
+- **this:** address of the present object
+
+**Advantages**
+
+- Data and functions stay together, protected
+
+### Constructors and destructors: the basics
+
+A constructor has the class name and no return type. Kinds: default, with parameters, copy. A destructor is ~ClassName().
+
+**Advantages**
+
+- No forgotten starting values; memory is given back by itself
+
+**Disadvantages and limits**
+
+- A missing destructor for memory taken with new causes leaks
+
+> **Common mistake:** Parents are built first and destroyed last.
+
+### Overloading: the basics
+
+The same name with different parameters, or an operator with a new meaning for your class.
+
+**Example:** + can add two complex numbers.
+
+**Disadvantages and limits**
+
+- Strange meanings confuse readers
+- :: . ?: and sizeof cannot be overloaded
+
+### Inheritance
+
+class Dog : public Animal. With virtual inheritance a shared grandparent appears only once.
+
+**Advantages**
+
+- Reuse
+
+**Disadvantages and limits**
+
+- Parent and child become tightly bound; multiple inheritance can be ambiguous
+
+### Virtual functions: the basics
+
+The object, and not the pointer type, decides which function runs.
+
+**Advantages**
+
+- Real polymorphism
+
+**Disadvantages and limits**
+
+- A hidden table (vtable) and pointer cost a little
+
+> **Common mistake:** A base class used through pointers needs a virtual destructor.
+
+### Templates
+
+Write once for any type: template &lt;class T>. The compiler makes the needed versions.
+
+**Advantages**
+
+- Reuse without loss of speed
+- Base of the STL
+
+**Disadvantages and limits**
+
+- Long error messages
+- Larger program
+
+### Exception and event handling
+
+try contains the risky work, throw reports a problem, catch deals with it. An event handler runs when something happens, such as a click.
+
+**Advantages**
+
+- Error code stays apart from normal code
+
+**Disadvantages and limits**
+
+- Some cost; can be misused
+
+### Streams and files
+
+cin >> reads and cout &lt;< writes. ifstream reads a file and ofstream writes one.
+
+**Where it is used**
+
+- Reports, settings, saved games
+
+### Multifile programs
+
+Declarations go into .h files and bodies into .cpp files. Only changed files are compiled again.
+
+**Advantages**
+
+- Teamwork, quicker building
+
+**Disadvantages and limits**
+
+- Double inclusion must be stopped with include guards
+
 ## Learn
 
 ### The basics

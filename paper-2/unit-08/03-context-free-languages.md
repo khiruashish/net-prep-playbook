@@ -6,6 +6,136 @@
 
 **Exam weight:** 42 questions in 16 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Check brackets: put each "(" on a pile, take one away for each ")". If the pile is empty at the end, all is well. A machine with a pile is a pushdown automaton.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Variable** | a symbol to be replaced |
+| **Terminal** | a final symbol |
+| **Production** | a replacement rule |
+| **Parse tree** | the picture of the replacements |
+| **Stack** | a pile |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+S1[S] --> a1["("]
+S1 --> S2[S]
+S1 --> b1[")"]
+S2 --> a2["("]
+S2 --> S3[S]
+S2 --> b2[")"]
+S3 --> e[empty]
+```
+
+### Context-free grammar
+
+Rules with one variable on the left, for example S → (S) ∣ ε.
+
+**Advantages**
+
+- Describes nested structures
+
+**Disadvantages and limits**
+
+- Cannot check that a name was declared before use
+
+**Where it is used**
+
+- Programming languages, XML, arithmetic expressions
+
+### Pushdown automaton: the basics
+
+A finite automaton with a stack.
+
+```mermaid
+flowchart LR
+I[Input] --> C[States]
+C <--> S[Stack: push, pop]
+C --> A[Accept or reject]
+```
+
+**Advantages**
+
+- Can count and match one pair
+
+**Disadvantages and limits**
+
+- Sees only the top of the stack; cannot do aⁿbⁿcⁿ
+
+### Non-deterministic pushdown automaton
+
+May guess. It is stronger than the deterministic one.
+
+**Example:** Palindromes without a middle mark need a guess of the middle.
+
+**Advantages**
+
+- Accepts all context-free languages
+
+**Disadvantages and limits**
+
+- Cannot in general be made deterministic
+
+### Parse tree and derivation
+
+The tree shows which rule made which part. Leftmost and rightmost derivations give the same tree in another order.
+
+**Where it is used**
+
+- The compiler works on this tree
+
+### Ambiguity: the basics
+
+One string has two different parse trees.
+
+**Example:** 1 − 2 − 3 with E → E − E ∣ number: (1 − 2) − 3 or 1 − (2 − 3).
+
+**Disadvantages and limits**
+
+- The compiler would not know the meaning
+
+### Chomsky normal form
+
+Rules only A → BC or A → a.
+
+**Advantages**
+
+- Parse trees become binary; needed for the CYK method
+
+### Greibach normal form
+
+Each rule begins with a terminal: A → aB...
+
+**Advantages**
+
+- Every step reads one letter
+
+### PDA and grammar are equal
+
+Every context-free grammar has a PDA and the reverse.
+
+**Where it is used**
+
+- Write a grammar for people, run an automaton in the machine
+
+### Properties of context-free languages
+
+Union, joining and star keep them context-free. Intersection and complement may not. Emptiness can be decided, ambiguity cannot.
+
+**Where it is used**
+
+- Quick decision whether a language can still be context-free
+
 ## Learn
 
 ### The basics

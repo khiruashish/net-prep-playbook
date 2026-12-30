@@ -6,6 +6,138 @@
 
 **Exam weight:** 1 questions in 1 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A building has guards (protection), a list of who may enter which room (access matrix), and thieves with tricks (threats). A computer is such a building.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Domain** | a set of rights |
+| **Access matrix** | who may do what |
+| **Authentication** | proving who you are |
+| **Malware** | harmful software |
+| **Virtual machine** | a computer made by software |
+| **Hypervisor** | the software that runs virtual machines |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+A[App] --> G1[Guest system 1]
+B[App] --> G2[Guest system 2]
+G1 --> H[Hypervisor]
+G2 --> H
+H --> HW[Hardware]
+```
+
+### Protection and security
+
+Protection is inner control: who may use what. Security also fights attackers from outside.
+
+**Where it is used**
+
+- **Rule:** give only the rights that are needed (least privilege)
+
+### Access matrix and access control
+
+Rows are users, columns are objects, cells are rights. Stored by column it is an access list; by row, a capability list.
+
+**Picture it:** Access list: a guest list at the door. Capability: a key in your pocket.
+
+**Advantages**
+
+- **Access list:** easy to take rights back
+- **Capability:** quick check
+
+### Revocation of access rights
+
+Taking rights back: at once or later, for all or some, for ever or for a time.
+
+**Disadvantages and limits**
+
+- Keys already given out are hard to collect
+
+### Program threats
+
+Virus: joins a program. Trojan: pretends to be useful. Logic bomb: waits for a condition. Trapdoor: a secret entrance. Buffer overflow: too much input breaks in.
+
+**Where it is used**
+
+- Install only from trusted places; check input lengths in your programs
+
+### System and network threats
+
+Worm: spreads alone. Port scanning: looks for open doors. Denial of service: blocks others with a flood.
+
+**Where it is used**
+
+- Close unused ports, update, watch the traffic
+
+### Cryptography as a security tool
+
+Encryption hides content, a hash shows changes, a signature shows who wrote it.
+
+**Advantages**
+
+- Protects data even if it is stolen
+
+**Disadvantages and limits**
+
+- If the key is lost, the data is lost
+
+### User authentication
+
+Something you know (password), have (phone), or are (fingerprint). Two together are much safer.
+
+**Advantages**
+
+- **Password:** cheap
+- **Fingerprint:** nothing to remember
+
+**Disadvantages and limits**
+
+- **Password:** guessed or shared
+- **Fingerprint:** cannot be changed if copied
+
+> **Common mistake:** Store salted hashes and never the passwords.
+
+### Security defences
+
+Several walls: updates, firewall, antivirus, intrusion detection, logs, training.
+
+**Disadvantages and limits**
+
+- No wall is perfect, so use several and keep backups
+
+### Virtual machines: the basics
+
+Several complete computers on one real one.
+
+**Main points**
+
+- **Type 1:** directly on the hardware (servers)
+- **Type 2:** as a program on an ordinary system (testing)
+
+**Advantages**
+
+- Separate, easy to copy and move
+- Better use of hardware
+
+**Disadvantages and limits**
+
+- Some loss of speed
+- If the host fails, all fail
+
+**Where it is used**
+
+- Cloud, trying software, old systems
+
 ## Learn
 
 ### The basics

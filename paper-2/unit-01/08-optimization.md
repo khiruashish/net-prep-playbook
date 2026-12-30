@@ -6,6 +6,164 @@
 
 **Exam weight:** 26 questions in 15 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A sweet shop has limited sugar and time. How many of each sweet should it make for the highest profit? Optimisation finds the best choice when resources are limited.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Objective** | what we want to make largest or smallest |
+| **Constraint** | a limit |
+| **Feasible** | obeys all limits |
+| **Optimal** | the best feasible answer |
+| **Slack** | the unused part of a resource |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Real problem"]
+N1["Variables"]
+N2["Objective and constraints"]
+N3["Solve"]
+N4["Check if changes matter"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Mathematical model of linear programming
+
+Write the choices as variables, the aim as a sum, and the limits as inequalities. All must be straight-line expressions.
+
+**Example:** Max 3x + 2y with x + y ≤ 4, x ≤ 3, x, y ≥ 0.
+
+**Advantages**
+
+- Clear and solved quickly even with thousands of variables
+
+**Disadvantages and limits**
+
+- Real life is often not linear
+- Fractions may come out
+
+**Where it is used**
+
+- Diet planning, transport, production, airline crews
+
+### Graphical solution: the basics
+
+With two variables, draw the lines. The allowed area is a polygon and the best answer is at a corner.
+
+**Example:** Corners (0,0), (3,0), (3,1), (0,4) give 0, 9, 11, 8. The best is (3, 1).
+
+**Disadvantages and limits**
+
+- Works only for two variables
+
+### Simplex method: the basics
+
+It walks from corner to neighbouring corner, always to a better one, until none is better.
+
+**Advantages**
+
+- Handles many variables
+- Also shows the value of each resource
+
+**Disadvantages and limits**
+
+- Many steps in rare worst cases
+
+### Dual simplex
+
+Used when the table looks optimal but breaks a limit (a negative right side). It repairs feasibility and keeps optimality.
+
+**Where it is used**
+
+- Adding a new constraint after solving
+
+### Sensitivity analysis: the basics
+
+Asks how much the numbers can change before the answer changes. The shadow price is the gain from one more unit of a resource.
+
+**Where it is used**
+
+- Deciding whether buying more material is worth it
+
+### Integer programming: the basics
+
+The variables must be whole numbers: you cannot buy 2.6 buses. Methods: branch and bound, cutting planes.
+
+**Disadvantages and limits**
+
+- Much harder than ordinary linear programming
+
+> **Common mistake:** Rounding the ordinary answer may give a wrong or impossible answer.
+
+### Transportation model
+
+Send goods from factories to shops at the lowest cost. Start with the north-west corner, least cost or Vogel method, and improve with MODI.
+
+**Where it is used**
+
+- Distribution of grain, fuel, parcels
+
+### Assignment model
+
+Give n jobs to n people, one each, at the lowest total cost. The Hungarian method is used.
+
+**Where it is used**
+
+- Drivers to buses, teachers to classes
+
+### PERT and CPM: the basics
+
+Both draw a project as a network of activities. CPM uses one known time for each activity. PERT uses three guesses: (o + 4m + p)/6.
+
+**Main points**
+
+- **CPM:** for repeated work such as building
+- **PERT:** for new, uncertain work such as research
+
+**Advantages**
+
+- Shows which tasks may not be late
+
+**Disadvantages and limits**
+
+- Large networks are hard to update
+
+### Critical path
+
+The longest path through the network. It gives the shortest time for the project. Activities on it have no float.
+
+**Example:** Paths of 9 and 12 days: the project takes 12 days, and the first path can wait 3 days.
+
+**Where it is used**
+
+- Tells the manager which tasks must not be late
+
+### Resource levelling and cost
+
+Levelling moves tasks that have float, so that daily need for people is even. Crashing spends extra money to shorten critical tasks.
+
+**Advantages**
+
+- Steady use of people and machines
+
+**Disadvantages and limits**
+
+- The project may take longer or cost more
+
+> **Common mistake:** Shortening a task that is not critical does not shorten the project.
+
 ## Learn
 
 ### The basics

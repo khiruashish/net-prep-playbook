@@ -4,6 +4,124 @@
 
 **Syllabus covered:** environmental issues: air, water, soil and noise pollution; waste: solid, liquid, biomedical, hazardous, electronic; impacts of pollutants on human health.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Add one drop of ink to a glass of water and it still looks clear. Add a spoon and it is spoilt. Pollution is adding more than nature can clean.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Pollutant** | a thing that harms when there is too much of it |
+| **Primary pollutant** | comes straight from the source |
+| **Secondary pollutant** | forms in the air |
+| **PM2.5** | very small dust, under 2.5 micrometres |
+| **BOD** | oxygen that microbes need to clean the water |
+| **Decibel** | unit of loudness |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Kinds of pollution"]
+R --> A0["Air"]
+R --> A1["Water"]
+R --> A2["Soil"]
+R --> A3["Noise"]
+```
+
+### Local, regional and global issues
+
+Size matters. Garbage in a street is local, acid rain or a dirty river is regional, and climate change and ozone loss are global.
+
+**Where it is used**
+
+- **Shows who must act:** town, neighbouring states, or all countries
+
+### Air pollution
+
+Harmful gases and dust in the air from vehicles, factories, burning and dust storms.
+
+**Main points**
+
+- Carbon monoxide blocks oxygen in the blood
+- Sulphur dioxide and nitrogen oxides cause acid rain
+- Ground-level ozone is secondary
+- PM2.5 goes deep into the lungs
+
+**Where it is used**
+
+- **Control:** clean fuel, public transport, filters, trees
+
+### Water pollution
+
+Sewage, factory waste, farm chemicals and plastic in water.
+
+**Main points**
+
+- High BOD means dirty water
+- Extra nutrients make algae grow, which use up the oxygen (eutrophication)
+
+**Where it is used**
+
+- **Control:** treatment plants, less fertiliser
+
+### Soil pollution
+
+Pesticides, plastic, heavy metals and salt harm soil and enter food.
+
+**Where it is used**
+
+- **Control:** organic manure, careful waste disposal
+
+### Noise pollution
+
+Unwanted loud sound. It harms hearing, sleep and the heart.
+
+**Where it is used**
+
+- Rules for loudspeakers, silence zones near hospitals and schools, barriers beside roads
+
+> **Common mistake:** Decibel is a logarithmic unit: 10 dB more means ten times the sound intensity.
+
+### Waste: the basics
+
+Waste is sorted by kind because each needs its own treatment.
+
+**Main points**
+
+- **Solid:** household garbage
+- **Liquid:** sewage
+- **Biomedical:** needles, dressings, burnt or sterilised
+- **Hazardous:** poisonous, burning or explosive
+- **Electronic:** old phones with lead and mercury, but also gold and copper
+
+**Where it is used**
+
+- Reduce, reuse, recycle, in this order. Wet waste can become compost.
+
+### Impact on human health
+
+Each pollutant has its typical harm.
+
+**Main points**
+
+- **Lead:** brain and nerves
+- **Mercury:** Minamata disease
+- **Cadmium:** itai-itai disease
+- **Nitrate:** blue baby syndrome
+- **Fluoride:** teeth and bones
+- **Arsenic:** skin and cancer
+- **Asbestos:** lungs
+
+**Where it is used**
+
+- Health warnings, masks, clean cooking fuel, water treatment
+
 ## Learn
 
 > Facts with † were checked on 26 December 2026. See the sources on the [Unit 9 page](../09-people-development-environment.md).

@@ -6,6 +6,187 @@
 
 **Exam weight:** 32 questions in 16 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You check a new bridge with light cars, then lorries, then more lorries than allowed. Testing tries to find faults before users do.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Error** | a human mistake |
+| **Fault or bug** | the wrong place in the code |
+| **Failure** | wrong behaviour seen by the user |
+| **Test case** | input with expected output |
+| **Coverage** | how much was tested |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Unit"]
+N1["Integration"]
+N2["Validation"]
+N3["System"]
+N4["Acceptance"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Verification and validation
+
+Verification: are we building it right? Validation: are we building the right thing?
+
+**Picture it:** The shirt has the measured size (verification). The customer likes it (validation).
+
+**Where it is used**
+
+- **Verification:** reviews, inspections
+- **Validation:** tests with users
+
+### Error, fault, bug and failure: the basics
+
+A person makes an error, it leaves a fault in the code, and the fault may cause a failure.
+
+**Where it is used**
+
+- Exact words in test reports
+
+> **Common mistake:** A fault can sleep for years if nobody uses that part.
+
+### Unit testing
+
+Each small part alone, usually by its programmer.
+
+**Advantages**
+
+- Faults are easy to find
+
+**Disadvantages and limits**
+
+- Needs drivers and stubs
+
+### Integration testing
+
+Parts together: top-down (with stubs), bottom-up (with drivers), sandwich, or all at once.
+
+```mermaid
+flowchart TD
+M[Main module] --> A[Module A]
+M --> B[Module B]
+A --> S1[Stub]
+B --> S2[Stub]
+```
+
+**Disadvantages and limits**
+
+- **All at once:** hard to find the guilty part
+
+### White-box testing: the basics
+
+You see the code and test its paths.
+
+**Advantages**
+
+- Finds hidden faults
+
+**Disadvantages and limits**
+
+- Cannot find missing functions
+
+### Black-box testing: the basics
+
+You see only inputs and outputs.
+
+**Main points**
+
+- **Equivalence classes:** one test for a group
+- **Boundary values:** test the edges
+
+**Example:** Allowed age 18 to 60: test 17, 18, 60, 61.
+
+**Advantages**
+
+- No code knowledge needed
+
+**Disadvantages and limits**
+
+- Some paths are never tried
+
+### Basis path testing: the basics
+
+Cyclomatic complexity V(G) = E − N + 2 tells how many independent paths to test.
+
+**Example:** One if in a program: V(G) = 2.
+
+**Advantages**
+
+- Every statement runs at least once
+
+**Disadvantages and limits**
+
+- Does not try all combinations
+
+### Control structure testing: the basics
+
+Test conditions, data use and loops (0, 1, many passes).
+
+**Where it is used**
+
+- Programs with many conditions and loops
+
+### Alpha and beta testing
+
+Alpha: users test at the developer's place. Beta: users test at home, before the release.
+
+**Advantages**
+
+- Real users find surprising faults
+
+**Disadvantages and limits**
+
+- **Beta:** reports may be unclear, and conditions are not under control
+
+### Regression testing
+
+Repeat old tests after a change.
+
+**Advantages**
+
+- Shows whether the change broke something
+
+**Disadvantages and limits**
+
+- Large sets take long, so they are automated
+
+### Performance and stress testing
+
+Performance: is it quick under normal load? Stress: what happens beyond the limit?
+
+**Where it is used**
+
+- Examination portals, ticket sites
+
+### Deriving test cases
+
+Steps for basis paths: draw the flow graph, calculate V(G), list the independent paths, choose an input for each. Write each case with number, input, steps and expected result.
+
+**Example:** "Is the number even?" has V(G) = 2, so two cases: 4 → yes, 7 → no.
+
+**Advantages**
+
+- Planned tests can be repeated
+
+**Disadvantages and limits**
+
+- The expected result must be known before the test
+
 ## Learn
 
 ### The basics

@@ -4,6 +4,141 @@
 
 **Syllabus covered:** steps of research, with the ideas of sampling, hypothesis and data analysis that they need.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Research is like cooking for a large feast. You choose the dish (problem), write the recipe (design), taste one spoon (sample), judge the pot (analysis) and tell others how it went (report).
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Population** | everyone you want to know about |
+| **Sample** | the part you study |
+| **Mean** | the ordinary average |
+| **Null hypothesis** | the claim that there is no effect |
+| **Significance level** | the risk of a false alarm that you accept, often 5% |
+| **Reliability** | same result again |
+| **Validity** | measures the right thing |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Problem"]
+N1["Review of literature"]
+N2["Hypothesis"]
+N3["Design"]
+N4["Collect data"]
+N5["Analyse"]
+N6["Conclude"]
+N7["Report"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+N5 --> N6
+N6 --> N7
+```
+
+### Steps of research
+
+Each step feeds the next. The question decides the design, the design decides the data, and the data decide the conclusion.
+
+**Advantages**
+
+- Order saves time and avoids missing data
+- Others can follow and check
+
+**Disadvantages and limits**
+
+- Real studies often go back a step
+
+> **Common mistake:** The review of literature comes before the hypothesis, because you must know what is already known.
+
+### Hypothesis: the basics
+
+A hypothesis is a statement that data can support or reject. The null hypothesis (H₀) says "no difference"; the alternative (H₁) says there is one.
+
+**Main points**
+
+- Clear
+- Testable
+- Links variables
+- Based on earlier knowledge
+
+**Advantages**
+
+- Gives direction and limits the data needed
+
+**Disadvantages and limits**
+
+- May make you look only for what you expect
+
+**Where it is used**
+
+- Experiments and surveys. Some qualitative studies start without one.
+
+### Sampling: the basics
+
+We study a part to know about the whole.
+
+**Picture it:** One spoon tells you about the pot, if you stir it first. Stirring is random selection.
+
+**Main points**
+
+- **Probability sampling:** simple random, systematic, stratified, cluster
+- **Non-probability sampling:** convenience, purposive, quota, snowball
+
+**Advantages**
+
+- Saves time and money
+- Often allows better control than studying everyone
+
+**Disadvantages and limits**
+
+- A biased sample gives a wrong answer, however large
+- There is always some sampling error
+
+**Where it is used**
+
+- Opinion polls, quality checks, medical trials
+
+### Descriptive and inferential statistics
+
+Descriptive statistics summarise the data you have: mean, median, mode, standard deviation. Inferential statistics judge the population from the sample: t-test, chi-square, ANOVA.
+
+**Example:** Marks 4, 6, 6, 8, 11: mean 35/5 = 7, median 6, mode 6.
+
+**Advantages**
+
+- **Descriptive:** quick picture
+- **Inferential:** a statement about many from a few
+
+**Disadvantages and limits**
+
+- **Inferential:** always carries a chance of error
+
+> **Common mistake:** A very large or small value pulls the mean but hardly moves the median.
+
+### Errors in testing a hypothesis
+
+A type I error is a false alarm: rejecting a true H₀. A type II error is a miss: not rejecting a false H₀.
+
+**Picture it:** A smoke alarm that rings with no fire is type I. An alarm that stays silent in a fire is type II.
+
+**Disadvantages and limits**
+
+- With the same sample size, making one error rarer makes the other more common
+
+**Where it is used**
+
+- **Medicine:** a useless drug accepted is Type I; a useful drug rejected is Type II
+
 ## Learn
 
 ### The steps

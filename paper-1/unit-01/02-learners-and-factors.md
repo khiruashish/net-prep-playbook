@@ -4,6 +4,145 @@
 
 **Syllabus covered:** learner's characteristics (adolescent and adult; academic, social, emotional and cognitive); individual differences; factors affecting teaching (teacher, learner, support material, facilities, learning environment, institution).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A 16-year-old and a 40-year-old join the same computer class. The first learns fast but gets bored; the second asks, "How will this help my work?" A teacher must know the learner before choosing the method.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Adolescent** | a person growing from child to adult, about 10 to 19 years |
+| **Adult learner** | a grown person who comes back to study |
+| **Individual differences** | ways in which people of the same age are not alike |
+| **Motivation** | the reason that makes a person act |
+| **Peer** | a person of the same age or position |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["What changes teaching"]
+R --> A0["Teacher"]
+R --> A1["Learner"]
+R --> A2["Support material"]
+R --> A3["Facilities"]
+R --> A4["Environment"]
+R --> A5["Institution"]
+```
+
+### Adolescent learners
+
+They are leaving childhood. The body, feelings and thinking all change quickly, so they want freedom and also need support.
+
+**Main points**
+
+- **Academic:** curious, but attention varies
+- **Social:** friends matter more than elders
+- **Emotional:** strong and changing feelings, search for identity
+- **Cognitive:** can now think about ideas and "what if" questions
+
+**Advantages**
+
+- High energy
+- Learn new things quickly
+
+**Disadvantages and limits**
+
+- Easily hurt by criticism
+- Strong peer pressure
+
+**Where it is used**
+
+- Use group work, clear rules, respect and career guidance
+
+### Adult learners
+
+Adults study by choice and want results they can use soon. The study of how adults learn is called andragogy (Knowles); teaching children is pedagogy.
+
+**Main points**
+
+- **Academic:** want practical content
+- **Social:** have family and job duties
+- **Emotional:** may fear failure after a long gap
+- **Cognitive:** link new ideas to experience
+
+**Advantages**
+
+- Self-directed and serious
+- Bring real experience to the class
+
+**Disadvantages and limits**
+
+- Little free time
+- Old habits can be hard to change
+
+**Where it is used**
+
+- Evening classes, distance courses, job training
+
+### Individual differences: the basics
+
+No two learners are the same, even twins in one class. They differ in ability, speed, interest, language, health and home background.
+
+**Picture it:** One shoe size cannot fit a whole class.
+
+**Main points**
+
+- **Causes:** heredity (what we are born with) and environment (what surrounds us)
+
+**Where it is used**
+
+- Give choices of task
+- Mix methods
+- Extra help for slow learners and extra challenge for fast ones
+
+> **Common mistake:** Different does not mean better or worse. It means a different way or pace.
+
+### Factors related to the teacher and the learner
+
+The same lesson can succeed or fail because of the two people in it.
+
+**Main points**
+
+- **Teacher:** subject knowledge, skill, attitude, clear speech, preparation
+- **Learner:** readiness, earlier knowledge, motivation, health, attention
+
+**Example:** A student who has never learnt fractions cannot follow ratios, however good the teacher is.
+
+**Disadvantages and limits**
+
+- Many factors act together, so one cause seldom explains everything
+
+**Where it is used**
+
+- **Finding out why a class does not learn:** the method, the readiness, or the interest?
+
+### Factors related to material, facilities, environment and institution
+
+Learning also depends on what is around the people.
+
+**Main points**
+
+- **Support material:** books, charts, models, videos
+- **Facilities:** library, laboratory, internet, light, seats
+- **Learning environment:** safety, respect, low noise
+- **Institution:** policy, timetable, leadership, class size
+
+**Advantages**
+
+- Good support makes hard ideas visible
+- Saves teaching time
+
+**Disadvantages and limits**
+
+- Material without a purpose only distracts
+- Unequal facilities widen gaps
+
 ## Learn
 
 ### Adolescents and adults

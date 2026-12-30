@@ -6,6 +6,120 @@
 
 **Exam weight:** 31 questions in 13 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A stone falls into water and rings spread evenly: breadth-first. You walk one path to its end before trying another: depth-first. Most graph algorithms begin with one of these.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Visit** | come to a node for the first time |
+| **Relax** | improve a distance if a shorter way is found |
+| **Capacity** | the most an edge can carry |
+| **Flow** | what it carries |
+| **Cut** | edges that separate start and end |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Which algorithm?"]
+R --> A0["Fewest edges - BFS"]
+R --> A1["Cycles or order - DFS"]
+R --> A2["Cheapest path - Dijkstra or Bellman-Ford"]
+R --> A3["Join all cheaply - Prim or Kruskal"]
+R --> A4["Most flow - Ford-Fulkerson"]
+```
+
+### Breadth-first search
+
+Visit all neighbours first, then their neighbours. Uses a queue. Time O(V + E).
+
+**Advantages**
+
+- Shortest path when all edges count equally
+
+**Disadvantages and limits**
+
+- Needs memory for a whole ring
+
+**Where it is used**
+
+- Friend suggestions, broadcasting
+
+### Depth-first search
+
+Go as deep as possible, then come back. Uses a stack or recursion. Time O(V + E).
+
+**Advantages**
+
+- Little memory
+
+**Disadvantages and limits**
+
+- The first path found may not be the shortest
+
+**Where it is used**
+
+- Finding cycles, topological order, mazes
+
+### Shortest paths: the basics
+
+Dijkstra: one start, no negative weights. Bellman-Ford: negative weights allowed, finds negative cycles. Floyd-Warshall: all pairs.
+
+**Advantages**
+
+- **Dijkstra:** fast
+- **Floyd:** very short program
+
+**Disadvantages and limits**
+
+- **Bellman-Ford:** slower
+- **Floyd:** O(V³)
+
+**Where it is used**
+
+- Maps, routers
+
+### Maximum flow: the basics
+
+How much can go from source to sink? Ford-Fulkerson adds paths until none is left. Maximum flow = minimum cut.
+
+**Picture it:** Water pipes: the narrowest place decides.
+
+```mermaid
+flowchart LR
+S((Source)) -->|10| A((A))
+S -->|5| B((B))
+A -->|4| T((Sink))
+B -->|9| T
+A -->|3| B
+```
+
+**Where it is used**
+
+- Traffic, matching workers to jobs
+
+### Minimum spanning trees: the basics
+
+Join all points at the least total cost, without circles.
+
+**Main points**
+
+- **Kruskal:** cheapest edge first, if it makes no circle
+- **Prim:** grow one tree
+
+**Where it is used**
+
+- Cables, pipes, clustering
+
+> **Common mistake:** It is not a shortest-path tree. The total is least, but single routes may be long.
+
 ## Learn
 
 ### The basics

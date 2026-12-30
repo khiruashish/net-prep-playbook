@@ -4,6 +4,165 @@
 
 **Syllabus covered:** meaning, types and characteristics of communication.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You text "Fine." to a friend. You mean "all good"; the friend reads "angry". The words arrived but the meaning did not. Communication is complete only when meaning is shared.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Sender** | the one who starts |
+| **Encode** | put an idea into words or signs |
+| **Channel** | the path, such as voice or phone |
+| **Decode** | find the meaning |
+| **Feedback** | the reply |
+| **Noise** | anything that disturbs |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Sender"]
+N1["Message"]
+N2["Channel"]
+N3["Receiver"]
+N4["Feedback"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Meaning of communication
+
+Communication is the sharing of ideas, facts and feelings so that both sides understand the same thing. The Latin word communis means common.
+
+**Advantages**
+
+- Builds relations and teamwork
+- Passes on knowledge
+- Helps decisions
+
+**Disadvantages and limits**
+
+- Can be misunderstood
+- Words cannot be taken back
+
+**Where it is used**
+
+- Teaching, management, health care, media
+
+### Characteristics of communication
+
+It is a process, it goes on all the time, and even silence says something.
+
+**Main points**
+
+- Two-way
+- Needs shared signs
+- Depends on time, place and relation
+- May be planned or not
+- Cannot be undone
+
+**Where it is used**
+
+- Explains why a message is understood differently by two people
+
+### Types by number of people
+
+The number of people changes how fast feedback comes.
+
+**Main points**
+
+- **Intrapersonal:** with yourself
+- **Interpersonal:** between two people
+- **Group:** a meeting
+- **Public:** a speech
+- **Mass:** newspaper or television
+
+**Advantages**
+
+- **Two people:** quick feedback
+- **Many people:** wide reach
+
+**Disadvantages and limits**
+
+- **Many people:** little feedback
+
+> **Common mistake:** As the audience grows, feedback becomes slower and weaker.
+
+### Oral communication
+
+Meaning is carried by spoken words.
+
+**Advantages**
+
+- Quick
+- Personal
+- Immediate reply
+
+**Disadvantages and limits**
+
+- No record unless recorded
+- Easily forgotten
+
+**Where it is used**
+
+- Class, phone call, interview
+
+### Written communication
+
+Meaning is carried by written words.
+
+**Advantages**
+
+- Permanent record
+- Can be read again
+- Same message for many
+
+**Disadvantages and limits**
+
+- Slow reply
+- Needs reading skill
+- Feeling is hard to show
+
+**Where it is used**
+
+- Letters, notices, e-mail, books
+
+### Non-verbal communication
+
+Meaning is carried without words: face, eyes, hands, distance, clothes, tone and silence.
+
+**Advantages**
+
+- Shows feelings strongly
+- Works without a common language
+
+**Disadvantages and limits**
+
+- Easily misread
+- Meaning changes between cultures
+
+### Formal and informal communication
+
+Formal communication follows the official line: down (orders), up (reports), across (colleagues). Informal communication, called the grapevine, runs freely among people.
+
+**Advantages**
+
+- **Formal:** clear and recorded
+- **Informal:** very fast and friendly
+
+**Disadvantages and limits**
+
+- **Formal:** slow
+- **Informal:** may spread rumours
+
 ## Learn
 
 ### What is communication?

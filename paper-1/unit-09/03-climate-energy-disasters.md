@@ -4,6 +4,184 @@
 
 **Syllabus covered:** climate change and its socio-economic and political dimensions; natural and energy resources: solar, wind, soil, hydro, geothermal, biomass, nuclear and forests; natural hazards and disasters: mitigation strategies.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A car standing in the sun gets hot inside because heat enters through the glass and cannot leave easily. Some gases do the same to the Earth.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Greenhouse gas** | a gas that holds heat |
+| **Mitigation** | reducing the cause |
+| **Adaptation** | living with the effect |
+| **Renewable** | comes back again, like sunlight |
+| **Hazard** | a danger |
+| **Disaster** | a hazard that harms people |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Burning fuel"]
+N1["More carbon dioxide"]
+N2["More heat held"]
+N3["Warmer Earth"]
+N4["Floods, droughts, rising sea"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Climate change
+
+A long-term change in temperature, rain and wind. Today's change is caused mainly by human burning of coal, oil and gas and by loss of forests.
+
+**Where it is used**
+
+- **Two answers:** mitigation (fewer gases) and adaptation (living with the change)
+
+> **Common mistake:** Weather is today's mood. Climate is the character over about 30 years.
+
+### Socio-economic and political dimensions
+
+Poor people suffer most though they caused the least. Farming, health, jobs and migration are affected. Countries argue about who should pay and cut more.
+
+**Main points**
+
+- Common but differentiated responsibilities
+- Climate finance
+- Climate justice
+
+**Disadvantages and limits**
+
+- Those who caused least often suffer most
+
+### Solar energy
+
+Panels turn sunlight into electricity; heaters use its warmth.
+
+**Advantages**
+
+- Clean, free fuel
+- Works on roofs
+
+**Disadvantages and limits**
+
+- Only by day
+- Needs area and storage
+
+**Where it is used**
+
+- Homes, pumps, street lights, satellites
+
+### Wind energy
+
+Moving air turns blades and a generator.
+
+**Advantages**
+
+- Clean
+- Land below can be farmed
+
+**Disadvantages and limits**
+
+- Wind is not steady
+- Noise, risk for birds
+
+### Hydro energy
+
+Falling water turns a turbine.
+
+**Advantages**
+
+- Cheap to run
+- Power can start quickly
+- Water store
+
+**Disadvantages and limits**
+
+- Large dams displace people and change rivers
+
+### Geothermal energy
+
+Heat from inside the Earth.
+
+**Advantages**
+
+- Steady, day and night
+
+**Disadvantages and limits**
+
+- Only in a few places
+- May release gases
+
+### Biomass energy
+
+Energy from plants, dung and waste, burnt or changed to biogas.
+
+**Advantages**
+
+- Uses waste
+- Works in villages
+
+**Disadvantages and limits**
+
+- Smoke if burnt openly
+- Can take land from food
+
+### Nuclear energy
+
+Splitting heavy atoms gives great heat.
+
+**Advantages**
+
+- Very much power from little fuel
+- Almost no carbon dioxide while running
+
+**Disadvantages and limits**
+
+- Radioactive waste
+- Accidents
+- High cost to build
+
+### Soil and forest resources
+
+Soil grows food and stores water. Forests clean air, hold soil, shelter animals and store carbon.
+
+**Disadvantages and limits**
+
+- Soil takes centuries to form and one flood to lose
+
+**Where it is used**
+
+- Contour ploughing, tree planting, controlled grazing
+
+### Natural hazards and disasters
+
+Earthquake, flood, cyclone, drought, landslide, tsunami. A strong earthquake in an empty desert is a hazard; in a city it is a disaster.
+
+```mermaid
+flowchart TD
+N0["Prepare"]
+N1["Respond"]
+N2["Recover"]
+N3["Reduce the risk"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N0
+```
+
+**Where it is used**
+
+- **Mitigation:** strong buildings, warning systems, drills, no building on flood land
+
 ## Learn
 
 ### The greenhouse effect

@@ -6,6 +6,120 @@
 
 **Exam weight:** 5 questions in 4 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A box for eggs and a box for shoes have different shapes. A data type tells the computer what shape of box is needed and what may be done with its content.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Data object** | a place that holds a value |
+| **Scalar** | one value |
+| **Composite** | made of several values |
+| **Scope** | where a name can be used |
+| **Lifetime** | how long the object exists |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Data types"]
+R --> A0["Scalar - number character Boolean"]
+R --> A1["Composite - array record union set"]
+```
+
+### Types and objects
+
+An object has a type, a value, a place and a lifetime. The type decides the size, the allowed values and the allowed operations.
+
+**Main points**
+
+- **Static typing:** checked before running
+- **Dynamic typing:** checked while running
+- **Strong:** few hidden conversions
+
+**Advantages**
+
+- Types catch mistakes early
+
+**Disadvantages and limits**
+
+- Strict types need more writing
+
+### Scalar data types
+
+One value at a time: integer, real, character, Boolean, enumeration, pointer.
+
+**Where it is used**
+
+- Counters, prices, yes or no answers
+
+### Composite data types
+
+Several values under one name.
+
+**Main points**
+
+- **Array:** same type, reached by number
+- **Record or structure:** different types, reached by name
+- **Union:** different types sharing one place
+- String
+- Set
+- File
+
+**Advantages**
+
+- **Array:** quick access by index
+- **Union:** saves memory
+
+**Disadvantages and limits**
+
+- **Array:** fixed size in many languages
+- **Union:** you must remember what is stored
+
+### Sequence control
+
+The order of work: sequence, selection (if, switch), repetition (for, while).
+
+**Where it is used**
+
+- Every program is built from sequence, choice and repetition
+
+> **Common mistake:** These three are enough for every program (Böhm and Jacopini).
+
+### Subprogram control
+
+Calling a function moves control there and back. Parameters carry the data.
+
+**Main points**
+
+- **Call by value:** gets a copy
+- **Call by reference:** gets the original
+- **Call by name:** the expression is used again each time
+
+**Example:** You give a photocopy of a form (value) or the form itself (reference).
+
+**Advantages**
+
+- Write once, use often
+
+**Disadvantages and limits**
+
+- Every call costs a little time and memory
+
+### Scope
+
+In static scope a name is found from the program text. In dynamic scope it is found from the chain of calls.
+
+**Advantages**
+
+- **Static:** easy to read and check
+
 ## Learn
 
 ### The basics

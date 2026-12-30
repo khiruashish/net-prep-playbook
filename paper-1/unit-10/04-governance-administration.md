@@ -4,6 +4,113 @@
 
 **Syllabus covered:** policies, governance and administration.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A college is like a small town. Someone makes the rules, someone runs daily work, and someone checks the quality. Governance means who decides and how.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Governance** | the way decisions are made and checked |
+| **Administration** | running daily work |
+| **Autonomy** | freedom |
+| **Accountability** | duty to explain your actions |
+| **Statutory body** | a body created by law |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Ministry of Education"]
+N1["Regulators such as UGC and AICTE"]
+N2["University"]
+N3["College"]
+N4["Department"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Policies
+
+A policy says what the government wants to reach and by which road. Laws and rules then make it real.
+
+**Where it is used**
+
+- Admission, reservation, research money, quality checks
+
+> **Common mistake:** A policy guides. A law must be obeyed.
+
+### Regulatory bodies
+
+They set standards, give recognition and sometimes money.
+
+**Main points**
+
+- **UGC:** universities
+- **AICTE:** technical education
+- **NCTE:** teacher education
+- **NAAC:** grades institutions
+- **NIRF:** ranks institutions
+
+**Advantages**
+
+- Common standards
+- Protects students from fake institutions
+
+**Disadvantages and limits**
+
+- Several bodies may overlap
+- Too much control limits freedom
+
+### Types of universities: the basics
+
+They differ by who creates them.
+
+**Main points**
+
+- **Central:** by Act of Parliament
+- **State:** by Act of a state
+- **Private:** by a state Act, run by a private body
+- **Deemed:** declared by the central government on UGC's advice
+- **Institutes of national importance:** IITs, AIIMS
+
+**Where it is used**
+
+- Tells you who created it, who pays, and who controls it
+
+### Officers and bodies of a university
+
+The Chancellor is the formal head and the Vice-Chancellor runs the university. The Executive Council manages, and the Academic Council decides on teaching and examinations.
+
+**Where it is used**
+
+- **Knowing whom to approach:** academic matters, money, or examinations
+
+### Good governance: the basics
+
+It is open, fair, quick, follows the rule of law and listens to people.
+
+**Advantages**
+
+- Trust
+- Better quality
+- Less misuse
+
+**Disadvantages and limits**
+
+- Needs records, time and honest leaders
+
+**Where it is used**
+
+- Students' grievance cells, audits, right to information
+
 ## Learn
 
 > Facts with † change. They were checked on 26 December 2026; the sources are on the [Unit 10 page](../10-higher-education-system.md).

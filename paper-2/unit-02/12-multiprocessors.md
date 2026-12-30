@@ -6,6 +6,136 @@
 
 **Exam weight:** 12 questions in 9 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+One cashier can only be so quick. Opening more counters helps, but the cashiers must share one stock list and not sell the same item twice. That is the multiprocessor problem.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Multiprocessor** | several CPUs that share memory |
+| **Multicore** | several CPUs on one chip |
+| **Shared memory** | memory used by all |
+| **Coherence** | all copies agree |
+| **Arbitration** | deciding who uses the bus |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+P1[CPU 1 + cache] --- B[Interconnection]
+P2[CPU 2 + cache] --- B
+P3[CPU 3 + cache] --- B
+B --- M[(Shared memory)]
+```
+
+### Characteristics of multiprocessors: the basics
+
+Two or more CPUs work under one operating system. Tightly coupled systems share memory; loosely coupled systems send messages.
+
+**Advantages**
+
+- More speed
+- Keeps working if one CPU fails
+
+**Disadvantages and limits**
+
+- Complex software
+- Speed-up is less than the number of CPUs
+
+**Where it is used**
+
+- Servers, simulation
+
+### Interconnection structures
+
+The paths between CPUs and memory.
+
+**Main points**
+
+- **Common bus:** cheap, one at a time
+- **Crossbar:** many at once, costly
+- **Multistage network:** a compromise
+- **Hypercube:** n links for each of 2ⁿ nodes
+- Multiport memory
+
+**Advantages**
+
+- **Bus:** cheap
+- **Crossbar:** no waiting for different memories
+- **Hypercube:** short ways
+
+**Disadvantages and limits**
+
+- **Bus:** crowded
+- **Crossbar:** very many switches
+- **Hypercube:** complicated wiring
+
+### Interprocessor arbitration: the basics
+
+A rule for who gets the bus: fixed priority by daisy chain, or changing priority such as rotating or first come first served.
+
+**Advantages**
+
+- **Fixed priority:** simple
+- **Rotating:** fair
+
+**Disadvantages and limits**
+
+- **Fixed priority:** the last one may wait for ever
+
+> **Common mistake:** Fixed priority may starve the last unit.
+
+### Interprocessor communication and synchronisation
+
+CPUs leave messages in shared memory and use a lock (test-and-set, semaphore) so that only one changes data at a time.
+
+**Picture it:** A key for a single bathroom.
+
+**Disadvantages and limits**
+
+- Waiting for a lock wastes time
+
+**Where it is used**
+
+- Shared counters, queues, parallel programs
+
+### Cache coherence: the basics
+
+If CPU 1 changes x in its cache, the old x in CPU 2's cache is wrong. Protocols such as MESI fix this.
+
+**Main points**
+
+- **Write-invalidate:** tell others to throw away their copy
+- **Write-update:** send the new value
+- **Snooping:** all watch the bus
+- **Directory:** a list says who has a copy
+
+**Disadvantages and limits**
+
+- Extra traffic
+
+### Multicore processors
+
+Two or more complete processors on one chip.
+
+**Advantages**
+
+- More work without a higher clock, so less heat
+
+**Disadvantages and limits**
+
+- Old one-thread programs gain nothing
+
+**Where it is used**
+
+- Phones, laptops, servers
+
 ## Learn
 
 ### The basics

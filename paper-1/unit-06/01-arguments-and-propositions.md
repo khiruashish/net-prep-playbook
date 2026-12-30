@@ -4,6 +4,146 @@
 
 **Syllabus covered:** structure of arguments; argument forms; categorical propositions; uses of language; connotation and denotation; classical square of opposition; deductive and inductive reasoning; analogies.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+"It is raining, so take an umbrella." The first part is a reason and the second is what you conclude. Logic studies whether the reason really supports the conclusion.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Premise** | a reason given |
+| **Conclusion** | what the reasons support |
+| **Proposition** | a sentence that is true or false |
+| **Valid** | the conclusion must follow |
+| **Sound** | valid and with true premises |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Premise 1"]
+N1["Premise 2"]
+N2["Conclusion"]
+N0 --> N1
+N1 --> N2
+```
+
+### Structure of an argument
+
+Find the conclusion first. Words like so, therefore and hence come before it. Words like because, since and as come before a premise.
+
+**Where it is used**
+
+- Debates, court cases, research, advertising
+
+> **Common mistake:** A quarrel is not an argument in logic. An argument needs at least one premise and one conclusion.
+
+### Deductive reasoning
+
+The premises are meant to make the conclusion certain. It is judged as valid or invalid.
+
+**Example:** All birds have feathers. A crow is a bird. So a crow has feathers.
+
+**Advantages**
+
+- Certain if valid and true
+
+**Disadvantages and limits**
+
+- Gives no information beyond the premises
+
+### Inductive reasoning
+
+The premises make the conclusion likely, not certain. It is judged as strong or weak.
+
+**Example:** I saw 200 swans and all were white, so all swans are white. One black swan breaks it.
+
+**Advantages**
+
+- Gives new knowledge and predictions
+
+**Disadvantages and limits**
+
+- Can always fail
+- Depends on the sample
+
+### Categorical propositions: the basics
+
+Four kinds of statement connect two groups.
+
+**Main points**
+
+- **A:** All S are P
+- **E:** No S is P
+- **I:** Some S are P
+- **O:** Some S are not P
+
+**Where it is used**
+
+- The building blocks of every syllogism
+
+> **Common mistake:** In logic "some" means at least one, and possibly all.
+
+### Square of opposition: the basics
+
+The square shows how the truth of A, E, I and O depend on each other for the same S and P.
+
+**Main points**
+
+- **Contradictory (A and O, E and I):** always opposite
+- **Contrary (A and E):** not both true
+- **Subcontrary (I and O):** not both false
+- **Subaltern:** if A is true then I is true
+
+**Example:** If "All cats are black" is true, "Some cats are not black" must be false.
+
+**Advantages**
+
+- From one true statement you learn about three others
+
+**Disadvantages and limits**
+
+- Some of its relations assume that the things really exist
+
+### Uses of language
+
+Language can inform (the bus is late), express feeling (what a day!) or direct (close the door). Logic deals with the informative use.
+
+**Where it is used**
+
+- Telling a fact from a feeling in news and advertisements
+
+### Connotation and denotation
+
+Denotation (extension) is the set of things a word points to. Connotation (intension) is the qualities they share.
+
+**Example:** "Planet": denotation is Mercury to Neptune; connotation is a large round body that goes round a star.
+
+**Where it is used**
+
+- Making exact definitions
+
+> **Common mistake:** When qualities increase, the number of things usually falls: "red electric car" fits fewer things than "car".
+
+### Analogy: the basics
+
+An analogy argues that two things alike in some ways are alike in another way.
+
+**Example:** The heart is like a pump: good. "Employees are like nails, they work only when hit": bad.
+
+**Advantages**
+
+- Explains new ideas by known ones
+
+**Disadvantages and limits**
+
+- Weak if the likeness is not relevant
+
 ## Learn
 
 ### What is an argument?

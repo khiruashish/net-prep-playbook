@@ -6,6 +6,170 @@
 
 **Exam weight:** 18 questions in 11 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Draw a box on flat paper so that it looks deep. You chose a viewpoint, drew far edges shorter and hid the back lines. 3D graphics does this by calculation.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Surface** | the skin of an object |
+| **Mesh** | a net of small polygons |
+| **Control point** | a point that pulls a curve |
+| **Projection** | 3D made flat |
+| **Rendering** | making the final picture |
+| **Normal** | a line standing straight on a surface |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Build the object"]
+N1["Place it"]
+N2["Set camera and light"]
+N3["Project"]
+N4["Remove hidden parts"]
+N5["Shade"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+```
+
+### Polygon surfaces
+
+The object is covered with many small flat pieces, mostly triangles.
+
+**Advantages**
+
+- Simple and quick for hardware
+
+**Disadvantages and limits**
+
+- Round things need very many pieces
+
+**Where it is used**
+
+- Games, films
+
+### Quadric surfaces
+
+Surfaces with second-degree equations, such as sphere and ellipsoid.
+
+**Advantages**
+
+- Exact with few numbers
+
+**Disadvantages and limits**
+
+- Only a few shapes
+
+### Spline representation
+
+Smooth curves made from short pieces that join without a corner.
+
+**Main points**
+
+- **C⁰:** they touch
+- **C¹:** same direction and speed
+- **C²:** same bending
+
+**Advantages**
+
+- Smooth curves from few points
+
+**Where it is used**
+
+- Car bodies, letters, animation paths
+
+### Bezier curves and surfaces
+
+Control points pull the curve. It starts at the first and ends at the last point.
+
+**Advantages**
+
+- Easy to understand
+- Stays inside the hull of its points
+
+**Disadvantages and limits**
+
+- Moving one point changes the whole curve
+- More points, higher degree
+
+**Where it is used**
+
+- Fonts, logos, car bodies
+
+### B-spline curves and surfaces
+
+Built from pieces, so the degree does not depend on the number of points.
+
+**Advantages**
+
+- Moving a point changes only the near part
+
+**Disadvantages and limits**
+
+- Harder mathematics
+
+### Illumination models
+
+Rules for the brightness of a point: ambient (everywhere), diffuse (dull surface), specular (shining spot).
+
+**Example:** Phong model = ambient + diffuse + specular.
+
+**Advantages**
+
+- Makes flat pictures look solid
+
+**Disadvantages and limits**
+
+- Simple models ignore light coming from other objects
+
+### Polygon rendering methods
+
+Flat: one shade for each piece. Gouraud: mixes corner colours. Phong: mixes the normals.
+
+**Advantages**
+
+- **Flat:** fastest
+- **Gouraud:** smooth and quick
+- **Phong:** best highlights
+
+**Disadvantages and limits**
+
+- **Flat:** visible edges
+- **Gouraud:** may miss highlights
+- **Phong:** slowest
+
+### Projection: the basics
+
+Parallel projection keeps sizes. Perspective makes far things small, as the eye does.
+
+**Advantages**
+
+- **Parallel:** can be measured
+- **Perspective:** realistic
+
+**Where it is used**
+
+- **Parallel:** engineering drawings
+- **Perspective:** games
+
+### 3D viewing and clipping
+
+The camera sees a box (parallel) or a cut pyramid called a frustum (perspective). Things outside are removed.
+
+**Where it is used**
+
+- Games, flight simulators, building plans
+
 ## Learn
 
 ### The basics

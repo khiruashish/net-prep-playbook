@@ -6,6 +6,146 @@
 
 **Exam weight:** 26 questions in 14 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+The book you use now is on your desk, others are on the shelf, and the rest are in the library. Closer means quicker but smaller. Computer memory is arranged in the same way.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Access time** | how long until data arrives |
+| **Hit** | found in the fast memory |
+| **Miss** | not found |
+| **Block** | a group of words moved together |
+| **Page** | a block in virtual memory |
+| **Volatile** | lost without power |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Registers"]
+N1["Cache"]
+N2["Main memory"]
+N3["Solid-state or hard disk"]
+N4["Tape"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Memory hierarchy: the basics
+
+Small fast memory near the CPU, large slow memory far away. It works because programs use the same places again and again (locality).
+
+**Advantages**
+
+- Speed near the fastest, cost near the cheapest
+
+**Disadvantages and limits**
+
+- Needs hardware and software to move data
+
+### Main memory
+
+RAM holds running programs. SRAM uses flip-flops; DRAM uses tiny charges that must be refreshed. ROM keeps start-up code.
+
+**Advantages**
+
+- **SRAM:** fast
+- **DRAM:** dense and cheap
+
+**Disadvantages and limits**
+
+- **SRAM:** large and costly
+- **DRAM:** refresh needed
+
+### Auxiliary memory
+
+Large permanent storage: hard disk, SSD, tape, optical disc.
+
+**Advantages**
+
+- Cheap and permanent
+
+**Disadvantages and limits**
+
+- Slow; a hard disk has moving parts
+
+### Associative memory: the basics
+
+Searched by content and not by address. All cells are compared at once.
+
+**Picture it:** Asking a hall, "Who is Asha?" in place of going seat by seat.
+
+**Advantages**
+
+- Extremely quick search
+
+**Disadvantages and limits**
+
+- Costly
+
+**Where it is used**
+
+- TLB, network switches
+
+### Cache memory
+
+A small quick memory that keeps copies of recently used blocks.
+
+**Main points**
+
+- **Direct mapping:** one fixed place
+- **Fully associative:** any place
+- **Set-associative:** any place in a small set
+
+```mermaid
+flowchart LR
+C[CPU asks] --> Q{In the cache?}
+Q -->|Yes: hit| F[Quick answer]
+Q -->|No: miss| M[Get the block from memory] --> F
+```
+
+**Example:** Cache 10 ns, memory 100 ns more on a miss, hit ratio 0.9: 10 + 0.1 × 100 = 20 ns.
+
+**Advantages**
+
+- Greatly reduces average time
+
+**Disadvantages and limits**
+
+- Copies may differ from memory
+- Misses cost time
+
+### Virtual memory: the basics
+
+Disk space makes memory look larger. Only the needed pages are in RAM.
+
+**Advantages**
+
+- Large programs can run
+- Programs are kept apart
+
+**Disadvantages and limits**
+
+- A page fault is very slow
+- **Too many faults:** thrashing
+
+### Memory management hardware
+
+The MMU changes logical addresses to physical ones and checks permission. The TLB remembers recent translations.
+
+**Where it is used**
+
+- Protection between programs
+
 ## Learn
 
 ### The basics

@@ -6,6 +6,183 @@
 
 **Exam weight:** 7 questions in 7 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You do not build a power station at home; you use electricity and pay the bill. Cloud computing gives computers in the same way. And the bulb that tells your phone it is on is the Internet of Things.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Cloud** | computing rented over the internet |
+| **On demand** | when you ask |
+| **Elastic** | grows and shrinks |
+| **SLA** | the promise of the provider |
+| **Sensor** | feels |
+| **Actuator** | acts |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["SaaS: use the program"]
+N1["PaaS: bring your code"]
+N2["IaaS: rent the machine"]
+N3["Provider's hardware"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+### SaaS, PaaS, IaaS
+
+Software: ready to use (web mail). Platform: you bring only the program. Infrastructure: you get virtual machines and storage.
+
+**Picture it:** Eating out, a meal kit, or renting a kitchen.
+
+**Advantages**
+
+- **SaaS:** no work
+- **PaaS:** no servers to care for
+- **IaaS:** full control
+
+**Disadvantages and limits**
+
+- **SaaS:** little change possible
+- **PaaS:** tied to the provider
+- **IaaS:** you look after the system
+
+### Public and private cloud
+
+Public: shared with others, pay as you go. Private: only for one organisation. Hybrid: both.
+
+**Advantages**
+
+- **Public:** cheap start
+- **Private:** control
+
+**Disadvantages and limits**
+
+- **Public:** trust and law questions
+- **Private:** high cost
+
+### Virtualisation and virtual server
+
+One real machine is divided into several virtual ones, each with its own system.
+
+```mermaid
+flowchart TD
+V1[Virtual server 1] --> H[Hypervisor]
+V2[Virtual server 2] --> H
+V3[Virtual server 3] --> H
+H --> R[One real machine]
+```
+
+**Advantages**
+
+- Better use, quick copies
+
+**Disadvantages and limits**
+
+- Many depend on one machine
+
+### Cloud storage
+
+Object storage (files with a name), block storage (like a disk), file storage (shared folders).
+
+**Advantages**
+
+- Reach it anywhere, several copies
+
+**Disadvantages and limits**
+
+- Needs internet; monthly cost
+
+### Database storage
+
+The provider runs the database: updates, backup, growth.
+
+**Advantages**
+
+- No administrator needed for routine work
+
+**Disadvantages and limits**
+
+- Cost and dependence on the provider
+
+### Resource management
+
+Sharing machines well: scheduling, load balancing, automatic growth.
+
+**Main points**
+
+- **Vertical:** a bigger machine
+- **Horizontal:** more machines
+
+**Advantages**
+
+- **Vertical:** simple
+- **Horizontal:** nearly without limit
+
+**Disadvantages and limits**
+
+- **Vertical:** has a largest size
+- **Horizontal:** programs must be made for it
+
+### Service level agreement
+
+A contract with numbers: uptime, answer time, compensation.
+
+**Example:** 99.9% uptime allows about 43 minutes of failure in 30 days.
+
+**Advantages**
+
+- Clear duties
+
+**Disadvantages and limits**
+
+- Compensation is often smaller than the real loss
+
+### Basics of the Internet of Things
+
+Things with sensors and a network connection.
+
+**Main points**
+
+- **MQTT:** publish and subscribe, light
+- **CoAP:** like small HTTP
+
+```mermaid
+flowchart LR
+N0["Sensor"]
+N1["Gateway"]
+N2["Cloud"]
+N3["Decision"]
+N4["Actuator"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+**Advantages**
+
+- Saves energy and time
+- Early warning
+
+**Disadvantages and limits**
+
+- Weak security, privacy, battery
+- Many different standards
+
+**Where it is used**
+
+- Smart meters, farming, health bands, factories
+
 ## Learn
 
 ### The basics

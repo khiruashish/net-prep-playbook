@@ -6,6 +6,129 @@
 
 **Exam weight:** 29 questions in 14 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Give a person endless paper, a pencil, an eraser and a list of rules. Everything a computer can calculate, this person can do too, only slowly. That is a Turing machine.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Tape** | endless line of cells |
+| **Head** | reads and writes one cell |
+| **Halt** | stop |
+| **Recursive** | always stops with an answer |
+| **Recursively enumerable** | stops for yes, may run for ever for no |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+T[Tape: a a b b _] --- H[Head reads one cell]
+H --> R[Rule table]
+R --> W[Write, move left or right, change state]
+W --> H
+```
+
+### Standard Turing machine
+
+One tape, one head. A rule says: in this state, with this symbol, write, move, change the state.
+
+**Advantages**
+
+- Simple but as strong as any computer
+
+**Disadvantages and limits**
+
+- Far too slow for real use; it is for thinking
+
+### Variations
+
+Several tapes, two-way tape, several heads, non-deterministic. All accept the same languages and differ only in speed.
+
+**Advantages**
+
+- Several tapes make machines easier to design and quicker
+
+**Disadvantages and limits**
+
+- They add no new power
+
+### Universal Turing machine
+
+One machine that reads the description of another and does its work.
+
+**Picture it:** A phone that becomes a camera, a map or a game, depending on the app.
+
+**Where it is used**
+
+- The idea behind the stored-program computer
+
+### Church-Turing thesis
+
+Everything that can be calculated by clear steps can be calculated by a Turing machine.
+
+**Where it is used**
+
+- Lets us say "no computer can do this"
+
+> **Common mistake:** It is a thesis and not a theorem: "clear steps" has no formal definition to prove it from.
+
+### Recursive and recursively enumerable languages
+
+Recursive: always an answer. Recursively enumerable: the yes comes, but for no you may wait for ever.
+
+**Picture it:** Waiting for a friend who may never come: how long do you wait?
+
+**Where it is used**
+
+- If a language and its complement are both recursively enumerable, both are recursive
+
+### Context-sensitive languages
+
+Rules may not make a string shorter. The machine is a linear bounded automaton: a tape only as long as the input.
+
+**Example:** aⁿbⁿcⁿ.
+
+**Advantages**
+
+- Can match three groups
+
+**Disadvantages and limits**
+
+- Recognising them can be very slow
+
+### Unrestricted grammars and the Chomsky hierarchy
+
+Type 0: any rule. Type 1: context-sensitive. Type 2: context-free. Type 3: regular. Each is inside the one before.
+
+```mermaid
+flowchart LR
+subgraph T0[Type 0: unrestricted]
+subgraph T1[Type 1: context-sensitive]
+subgraph T2[Type 2: context-free]
+R[Type 3: regular]
+end
+end
+end
+```
+
+**Where it is used**
+
+- Choosing the weakest machine that is enough
+
+### Constructing a simple machine
+
+For aⁿbⁿ: cross out one a, go right, cross out one b, go back, repeat. If all are crossed out together, accept.
+
+**Disadvantages and limits**
+
+- Even easy tasks need many small steps
+
 ## Learn
 
 ### The basics

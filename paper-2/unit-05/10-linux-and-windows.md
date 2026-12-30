@@ -6,6 +6,148 @@
 
 **Exam weight:** 14 questions in 9 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Linux and Windows are like two cities. Both have roads, police and post, but one grew from a shared public plan and the other from one company's plan.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Kernel module** | a part loaded while running |
+| **Daemon** | a service in the background |
+| **Shell** | the command program |
+| **Registry** | the settings database of Windows |
+| **HAL** | the layer that hides hardware differences |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Two systems"]
+R --> A0["Linux"]
+A0 --> B00["open source"]
+A0 --> B01["modular kernel"]
+A0 --> B02["everything is a file"]
+R --> A1["Windows"]
+A1 --> B10["one company"]
+A1 --> B11["layered kernel"]
+A1 --> B12["objects and handles"]
+```
+
+### Linux design principles
+
+Many users, many tasks, UNIX-like, free and open source.
+
+**Advantages**
+
+- Free, stable, secure, can be changed
+
+**Disadvantages and limits**
+
+- Some programs and devices are not supported
+- Many versions
+
+**Where it is used**
+
+- Servers, Android, supercomputers
+
+### Kernel modules
+
+Drivers and file systems added without restarting.
+
+**Advantages**
+
+- Small kernel, easy to extend
+
+**Disadvantages and limits**
+
+- A bad module can crash the kernel
+
+### Linux processes and scheduling: the basics
+
+fork copies, exec changes the program. Threads are tasks that share memory. The scheduler tries to give fair shares.
+
+**Advantages**
+
+- fork is cheap because of copy-on-write
+
+### Linux memory management
+
+Paging, buddy system for page frames, slab for small kernel objects, copy-on-write after fork.
+
+**Advantages**
+
+- Unused memory serves as a file cache
+
+### Linux file systems, input and output
+
+Everything looks like a file, even devices. VFS gives one interface for ext4, XFS and others. Devices are block, character or network.
+
+**Example:** chmod 754 file: owner 7 (read, write, run), group 5, others 4.
+
+**Advantages**
+
+- One set of commands for files and devices
+
+### Linux communication and networking
+
+Signals, pipes, shared memory, semaphores, sockets. The network part has layers: socket, protocol, driver.
+
+**Where it is used**
+
+- Web servers, routers, cloud machines
+
+### Windows design principles
+
+Security, reliability, old programs keep working, many languages, different hardware.
+
+**Advantages**
+
+- Easy, large choice of software
+
+**Disadvantages and limits**
+
+- Licence cost
+- Favourite target of malware
+- Closed source
+
+### Windows components
+
+HAL, kernel, executive (memory, process, I/O, security managers) and subsystems.
+
+**Advantages**
+
+- HAL lets one system run on different hardware
+
+### Terminal services and fast user switching: the basics
+
+Terminal services let you use a Windows computer from another one. Fast user switching lets a second person log in while the programs of the first stay open.
+
+**Advantages**
+
+- Work from anywhere; several users of one computer
+
+**Disadvantages and limits**
+
+- Needs a good network; an open remote door attracts attackers
+
+### Windows file system and networking
+
+NTFS has access lists, journaling, compression and encryption. SMB shares files; domains with Active Directory manage users.
+
+**Advantages**
+
+- **NTFS:** safe, large files
+
+**Disadvantages and limits**
+
+- Some other systems support NTFS only partly
+
 ## Learn
 
 ### The basics

@@ -6,6 +6,143 @@
 
 **Exam weight:** 34 questions in 11 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A child sees many cats and dogs and one day tells them apart without a rule. A neural network learns so too: from examples, by changing the strength of its connections.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Neuron** | a small calculating unit |
+| **Weight** | strength of a connection |
+| **Bias** | shifts the limit |
+| **Activation** | turns the sum into an output |
+| **Epoch** | one pass through all examples |
+| **Learning rate** | size of the steps |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+X1((x1)) -->|w1| S((sum))
+X2((x2)) -->|w2| S
+B((bias)) --> S
+S --> F[activation] --> Y((output))
+```
+
+### What a neural network is
+
+Many simple units joined in layers. Each multiplies its inputs by weights, adds, and passes on a result.
+
+**Advantages**
+
+- Learns from examples
+- Tolerates noise
+- Runs in parallel
+
+**Disadvantages and limits**
+
+- Needs much data and power
+- Hard to explain
+
+**Where it is used**
+
+- Pictures, speech, translation, forecasts
+
+### Supervised learning
+
+With a teacher: every example has the right answer.
+
+**Disadvantages and limits**
+
+- Labels cost work
+
+**Where it is used**
+
+- Recognising letters, prices
+
+### Unsupervised learning
+
+Without answers: finds groups by itself.
+
+**Where it is used**
+
+- Customer groups, compressing data
+
+### Reinforcement learning
+
+By reward and punishment, like training a dog.
+
+**Disadvantages and limits**
+
+- Many trials; reward may come late
+
+**Where it is used**
+
+- Games, robots
+
+### Single perceptron: the basics
+
+One unit that divides with a straight line.
+
+**Example:** Weights 1 and 1, limit 1.5: gives AND. Limit 0.5: gives OR.
+
+**Advantages**
+
+- Simple; surely learns if a line exists
+
+**Disadvantages and limits**
+
+- Cannot learn XOR
+
+### Multi-layer perceptron
+
+Hidden layers between input and output, trained by backpropagation: compare, send the error back, correct the weights.
+
+```mermaid
+flowchart LR
+A((x1)) --> H1((h1))
+A --> H2((h2))
+B((x2)) --> H1
+B --> H2
+H1 --> O((output))
+H2 --> O
+```
+
+**Advantages**
+
+- Can learn nearly every relation
+
+**Disadvantages and limits**
+
+- May get stuck
+- May learn by heart (overfitting)
+
+### Self-organising map
+
+Similar inputs move to neighbouring places on a map; the winner and its neighbours learn.
+
+**Picture it:** Guests at a party slowly stand near people like themselves.
+
+**Where it is used**
+
+- Showing complicated data on a flat map
+
+### Hopfield network: the basics
+
+Every unit is joined to every other. It stores patterns and completes a damaged one.
+
+**Picture it:** You hear three notes and remember the whole song.
+
+**Disadvantages and limits**
+
+- **Stores few patterns:** about 0.14 × number of units
+
 ## Learn
 
 ### The basics

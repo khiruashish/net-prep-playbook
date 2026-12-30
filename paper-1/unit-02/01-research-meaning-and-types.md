@@ -4,6 +4,172 @@
 
 **Syllabus covered:** meaning, types and characteristics of research; positivism and post-positivistic approach.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Your phone battery drains fast. You guess the cause, change one thing, watch, and decide. Research is the same careful hunt for an answer, done so that others can check it.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Theory** | a tested explanation |
+| **Variable** | something that can change |
+| **Data** | recorded facts |
+| **Hypothesis** | a guess that can be tested |
+| **Objective** | not coloured by personal wishes |
+| **Paradigm** | a basic way of seeing the world |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Question"]
+N1["Collect data"]
+N2["Analyse"]
+N3["Answer"]
+N4["New question"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N0
+```
+
+### Meaning of research
+
+Research is a systematic search for new knowledge or for a check of old knowledge. "Re-search" means to search again.
+
+**Advantages**
+
+- Solves problems and builds theory
+- Replaces guesswork with evidence
+
+**Disadvantages and limits**
+
+- Takes time and money
+- Results may be limited to the group studied
+
+**Where it is used**
+
+- New medicines, better teaching, public policy, new software
+
+### Characteristics of research
+
+A study counts as research when it follows certain rules.
+
+**Main points**
+
+- **Systematic:** planned steps
+- **Logical:** conclusions follow from data
+- **Empirical:** based on observation
+- **Replicable:** others can repeat it
+- **Objective:** free from personal bias
+- **Critical:** open to questioning
+
+**Where it is used**
+
+- Checking whether a study can be trusted
+
+> **Common mistake:** Collecting information from websites is not yet research. There must be a question and an analysis.
+
+### Types by purpose
+
+Fundamental (pure) research wants to know. Applied research wants to use. Action research wants to improve one's own practice now.
+
+**Main points**
+
+- **Fundamental:** why do people forget?
+- **Applied:** which app helps people remember medicine?
+- **Action:** my class forgets homework, what can I change?
+
+**Advantages**
+
+- Fundamental gives lasting theory
+- Applied solves real problems
+- Action gives quick local improvement
+
+**Disadvantages and limits**
+
+- Fundamental may have no direct use at first
+- Applied depends on the setting
+- Action results cannot be generalised widely
+
+### Types by approach
+
+Studies also differ in how deep they go. Exploratory looks at something little known. Descriptive tells what exists. Explanatory tells why it happens.
+
+**Picture it:** Entering a dark room, drawing a map of it, then finding why the light failed.
+
+**Advantages**
+
+- Using both numbers and words gives a fuller picture
+
+**Disadvantages and limits**
+
+- Mixed studies need more time and skill
+
+### Deductive and inductive logic
+
+Deduction goes from a general rule to one case. Induction goes from many cases to a general rule.
+
+```mermaid
+flowchart LR
+T[General rule] -->|deduction| C[Single case]
+C -->|induction| T
+```
+
+**Example:** Deduction: all metals expand when heated; iron is a metal; so iron expands. Induction: iron, copper and gold expand; so metals probably expand.
+
+**Advantages**
+
+- Deduction gives certain conclusions from true premises
+- Induction gives new ideas
+
+**Disadvantages and limits**
+
+- Deduction adds nothing beyond the premises
+- One opposite case can break an induction
+
+### Positivism
+
+Positivism says that real knowledge comes from what can be observed and measured, as in natural science. It is linked with Auguste Comte.
+
+**Advantages**
+
+- Clear, exact, repeatable
+- Allows prediction
+
+**Disadvantages and limits**
+
+- Feelings and meanings are hard to measure
+- Assumes the researcher can be fully neutral
+
+**Where it is used**
+
+- Surveys, experiments, statistics
+
+### Post-positivism
+
+Post-positivism accepts that a real world exists but says that we know it only imperfectly. The observer's ideas affect what is seen, so we use many methods and stay ready to be wrong.
+
+**Advantages**
+
+- More modest and realistic
+- Joins numbers with words (triangulation)
+
+**Disadvantages and limits**
+
+- Less certain answers
+- Takes more effort
+
+**Where it is used**
+
+- Social science, education, mixed-method studies
+
 ## Learn
 
 ### What is research?

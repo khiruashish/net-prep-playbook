@@ -6,6 +6,196 @@
 
 **Exam weight:** 28 questions in 13 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You lock a letter in a box, seal it so that opening shows, and sign it. Secrecy, integrity and identity: network security does these three things with mathematics.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Plaintext** | readable text |
+| **Ciphertext** | locked text |
+| **Key** | the secret number |
+| **Hash** | a fingerprint of data |
+| **Certificate** | proof of whose key it is |
+| **Attack** | an attempt to do harm |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Plaintext"]
+N1["Encrypt with a key"]
+N2["Ciphertext travels"]
+N3["Decrypt with a key"]
+N4["Plaintext"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Goals of security
+
+Confidentiality: only the right people read. Integrity: nothing was changed. Availability: it works when needed.
+
+**Where it is used**
+
+- **Checking any system:** who can read, who can change, does it stay up?
+
+### Malware: the basics
+
+Harmful software.
+
+**Main points**
+
+- **Virus:** joins a file
+- **Worm:** travels alone
+- **Trojan:** false friend
+- **Ransomware:** locks files for money
+- **Spyware:** watches you
+- **Botnet:** an army of captured computers
+
+**Where it is used**
+
+- **Defence:** updates, backups, care with links
+
+### Cryptography
+
+The art of hiding the meaning.
+
+**Picture it:** A secret language of two friends.
+
+**Advantages**
+
+- Safe talk over unsafe lines
+
+**Disadvantages and limits**
+
+- Weak keys or careless people make it useless
+
+**Where it is used**
+
+- Banking, messages, passwords
+
+### Steganography
+
+Hides that there is a message at all, for example in a photo.
+
+**Advantages**
+
+- Raises no suspicion
+
+**Disadvantages and limits**
+
+- Once found, it is open unless also encrypted
+
+### Secret-key algorithms
+
+The same key locks and unlocks: DES (old), AES.
+
+**Advantages**
+
+- Very fast, for large data
+
+**Disadvantages and limits**
+
+- How do you give the key to the other person safely?
+- n people need n(n − 1)/2 keys
+
+### Public-key algorithms
+
+Two keys: everybody may lock with the public one, only you unlock with the private one: RSA, ECC.
+
+**Picture it:** A letter box: everyone can put in, only the owner opens.
+
+```mermaid
+flowchart LR
+N0["Message"]
+N1["Lock with Ravi's public key"]
+N2["Unreadable text"]
+N3["Unlock with Ravi's private key"]
+N4["Message"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+**Advantages**
+
+- No secret must be sent before
+
+**Disadvantages and limits**
+
+- Slow, so it is used mainly to agree on a secret key
+
+### Digital signature
+
+Hash the message and lock the hash with your private key. Anyone can check with your public key.
+
+```mermaid
+flowchart LR
+M[Message] --> H[Hash]
+H -->|private key| S[Signature]
+S --> C{Same hash?}
+M --> C
+K[Public key] --> C
+```
+
+**Advantages**
+
+- Shows who wrote it and that nothing changed
+- The writer cannot deny it
+
+**Disadvantages and limits**
+
+- Does not hide the message
+
+### Virtual private network
+
+A protected tunnel through the public internet.
+
+**Advantages**
+
+- Safe work from home or hotel
+
+**Disadvantages and limits**
+
+- Slower; you must trust the provider
+
+### Firewalls: the basics
+
+A guard at the gate with a list of rules.
+
+**Main points**
+
+- **Packet filter:** looks at addresses and ports
+- **Stateful:** knows the open connections
+- **Proxy:** reads the content
+
+```mermaid
+flowchart LR
+N0["Internet"]
+N1["Firewall: check rules"]
+N2["Inner network"]
+N0 --> N1
+N1 --> N2
+```
+
+**Advantages**
+
+- Stops much unwanted traffic
+
+**Disadvantages and limits**
+
+- Helpless against attacks from inside or in allowed traffic
+
 ## Learn
 
 ### The basics

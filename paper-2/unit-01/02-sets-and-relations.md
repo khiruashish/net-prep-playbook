@@ -6,6 +6,138 @@
 
 **Exam weight:** 30 questions in 16 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Your cupboard has a shelf of shirts. The shelf is a set, each shirt is an element, and "is older than" is a relation between shirts.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Set** | a collection of different things |
+| **Element** | one thing in a set |
+| **∈** | belongs to |
+| **⊆** | is a subset of |
+| **Relation** | a set of ordered pairs |
+| **Function** | a relation that gives exactly one answer for each input |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Things"]
+N1["Set"]
+N2["Pairs from sets"]
+N3["Relation"]
+N4["Equivalence or order"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Sets and set operations
+
+Order and repetition do not matter: {1, 2} = {2, 1, 1}. Sets can be joined, compared and cut.
+
+**Main points**
+
+- **Union A ∪ B:** in either
+- **Intersection A ∩ B:** in both
+- **Difference A − B:** in A only
+- **Complement:** outside A
+- **Power set:** all subsets, 2ⁿ of them
+
+**Example:** A = {1, 2, 3}, B = {3, 4}: union {1, 2, 3, 4}, intersection {3}, A − B = {1, 2}.
+
+**Where it is used**
+
+- Databases, search with AND and OR, probability
+
+> **Common mistake:** ∅ is the empty set. {∅} is not empty: it has one element.
+
+### Representation of relations
+
+A relation can be shown as pairs, as an arrow picture or as a matrix of 0s and 1s.
+
+**Example:** On {1, 2}, "less than" is {(1, 2)}.
+
+**Advantages**
+
+- **Matrix:** easy for a computer
+- **Arrow picture:** easy for the eye
+
+**Disadvantages and limits**
+
+- Matrix needs n² places even if there are few pairs
+
+### Properties of relations
+
+Ask three questions. Is everything related to itself? Does it work backwards? Does it chain?
+
+**Main points**
+
+- **Reflexive:** every (a, a) is there
+- **Symmetric:** (a, b) gives (b, a)
+- **Antisymmetric:** both ways only if a = b
+- **Transitive:** (a, b), (b, c) give (a, c)
+
+**Example:** "Is a brother or sister of" is symmetric. "Is an ancestor of" is transitive.
+
+**Where it is used**
+
+- Deciding whether a relation is an equivalence or an order
+
+> **Common mistake:** Not symmetric does not mean antisymmetric.
+
+### Equivalence relations: the basics
+
+Reflexive, symmetric and transitive together. It cuts a set into separate groups called classes.
+
+**Picture it:** "Has the same birthday month as" cuts a class into at most 12 groups.
+
+**Advantages**
+
+- Lets us treat a whole group as one thing
+
+**Where it is used**
+
+- Minimising automata, modular arithmetic, sorting objects into types
+
+### Partial ordering
+
+Reflexive, antisymmetric and transitive. Some pairs can be compared and others cannot.
+
+**Picture it:** Dressing: socks before shoes, but shirt and socks have no order.
+
+**Main points**
+
+- **Hasse diagram:** draw only the necessary lines, smaller below
+- **Total order:** every pair can be compared
+- **Lattice:** each pair has a least upper and a greatest lower bound
+
+**Where it is used**
+
+- Task scheduling, version history, subset order
+
+### Functions
+
+A function gives each input exactly one output, like a vending machine button.
+
+**Main points**
+
+- **One-one:** different inputs, different outputs
+- **Onto:** every output is used
+- **Bijection:** both, so it can be reversed
+
+**Where it is used**
+
+- Hashing, encryption (needs a reversible function), programs
+
 ## Learn
 
 ### The basics

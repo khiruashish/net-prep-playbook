@@ -6,6 +6,106 @@
 
 **Exam weight:** 8 questions in 4 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Two cars meet on a narrow bridge. Neither can go on and neither wants to go back. Both wait for ever: this is a deadlock.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Resource** | a thing a process needs, such as a printer |
+| **Hold** | have it now |
+| **Safe state** | everybody can still finish in some order |
+| **Victim** | the process chosen to stop |
+| **Starvation** | waiting endlessly though others go on |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+P1((Process 1)) -->|wants| R2[Scanner]
+R2 -->|held by| P2((Process 2))
+P2 -->|wants| R1[Printer]
+R1 -->|held by| P1
+```
+
+### Deadlock characterisation
+
+Four conditions must be true together.
+
+**Main points**
+
+- **Mutual exclusion:** only one can use it
+- **Hold and wait:** keeps one, asks for another
+- **No preemption:** cannot be taken away
+- **Circular wait:** a ring of waiting
+
+**Where it is used**
+
+- If you break one condition, deadlock cannot happen
+
+> **Common mistake:** In a resource graph, a cycle means deadlock if each resource has one unit. With several units it is only possible.
+
+### Methods for handling deadlocks
+
+Prevent, avoid, detect and recover, or ignore.
+
+**Where it is used**
+
+- Most desktop systems ignore it, because it is rare and care is costly
+
+### Deadlock prevention
+
+Break one of the four conditions.
+
+**Example:** Give all resources numbers and ask only in rising order: no ring can form.
+
+**Advantages**
+
+- Deadlock is impossible
+
+**Disadvantages and limits**
+
+- Resources are poorly used
+
+### Deadlock avoidance
+
+Before giving a resource, check that the state stays safe. Banker's algorithm does so.
+
+**Picture it:** A banker lends only if enough is left to satisfy somebody completely.
+
+**Advantages**
+
+- Better use than prevention
+
+**Disadvantages and limits**
+
+- Needs the maximum need in advance
+
+> **Common mistake:** Unsafe does not mean deadlock. It means deadlock is possible.
+
+### Deadlock detection
+
+Let it happen and look for it now and then with a wait-for graph.
+
+**Disadvantages and limits**
+
+- Takes time to check
+
+### Recovery: the basics
+
+Stop processes one by one, or take resources away and go back to an earlier point.
+
+**Disadvantages and limits**
+
+- Work is lost
+- The same victim may suffer again and again
+
 ## Learn
 
 ### The basics

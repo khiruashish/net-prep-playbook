@@ -1,0 +1,1071 @@
+# 2/01/01
+A lift door says: "If the door is closed and a button is pressed, move." A machine cannot guess, so every sentence must be clearly true or false. Mathematical logic is the grammar of such sentences.
+w Proposition = a sentence that is true or false ;; T, F = true, false ;; ¬ = not ;; ∧ = and ;; ∨ = or ;; → = if ... then ;; ↔ = exactly when ;; Predicate = a sentence with a blank, such as "x is even"
+d LR Everyday sentence > Letters and symbols > Truth table or rules > Sure conclusion
+@ Propositional logic
+= We give each simple sentence a letter and join letters with symbols. "It rains" is p, "the road is wet" is q, and p → q is "if it rains, the road is wet".
+* Only two values ;; Whole sentences are the smallest parts ;; A truth table lists every case: n letters need 2ⁿ rows
++ Easy to check by machine ;; Always decidable
+- Cannot look inside a sentence ;; Cannot say "all" or "some" ;; Tables grow very fast
+> Digital circuits ;; Conditions in programs ;; Rules in expert systems
+! p → q is false only when p is true and q is false. If it does not rain, the promise is not broken.
+@ Propositional equivalences
+= Two formulas are equivalent if their truth tables match in every row, like 2 + 3 and 5.
+* De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q ;; Implication: p → q ≡ ¬p ∨ q ;; Contrapositive: p → q ≡ ¬q → ¬p ;; Tautology: always true ;; Contradiction: always false
+x "Not (tall and rich)" means "not tall or not rich". It does not mean "neither".
+> Making conditions and circuits simpler
+@ Normal forms
+= A normal form is one fixed shape for every formula. CNF is an AND of ORs. DNF is an OR of ANDs.
+~ Packing every suitcase in the same way, so that anyone can search it.
++ Easy to compare and to give to a program
+- May become very long
+> SAT solvers, circuit design, resolution
+@ Predicates and quantifiers
+= A predicate has a blank: P(x) is "x is even". Fill the blank and it becomes true or false. ∀ means "for all" and ∃ means "there exists".
+x ∀x (Student(x) → Hardworking(x)): use → with "all". ∃x (Student(x) ∧ Tall(x)): use ∧ with "some".
++ Can speak about whole groups
+- No general method can decide every such sentence
+> Database queries, program specification, AI
+@ Nested quantifiers
+= One quantifier inside another. The order matters.
+x ∀x ∃y Loves(x, y): everybody loves someone. ∃y ∀x Loves(x, y): there is one person whom everybody loves.
+- Changing the order may change the meaning
+> Exact definitions in mathematics and database rules
+! To negate, change each ∀ to ∃ and each ∃ to ∀, and negate the inside.
+@ Rules of inference
+= Small safe steps from known statements to new ones.
+* Modus ponens: p, p → q, so q ;; Modus tollens: ¬q, p → q, so ¬p ;; Hypothetical syllogism: p → q, q → r, so p → r ;; Disjunctive syllogism: p ∨ q, ¬p, so q ;; Resolution: p ∨ q, ¬p ∨ r, so q ∨ r
++ Shorter than a truth table ;; A machine can follow it
+- You must find the right order of steps
+> Proofs, Prolog, verification of programs
+# 2/01/02
+Your cupboard has a shelf of shirts. The shelf is a set, each shirt is an element, and "is older than" is a relation between shirts.
+w Set = a collection of different things ;; Element = one thing in a set ;; ∈ = belongs to ;; ⊆ = is a subset of ;; Relation = a set of ordered pairs ;; Function = a relation that gives exactly one answer for each input
+d LR Things > Set > Pairs from sets > Relation > Equivalence or order
+@ Sets and set operations
+= Order and repetition do not matter: {1, 2} = {2, 1, 1}. Sets can be joined, compared and cut.
+* Union A ∪ B: in either ;; Intersection A ∩ B: in both ;; Difference A − B: in A only ;; Complement: outside A ;; Power set: all subsets, 2ⁿ of them
+x A = {1, 2, 3}, B = {3, 4}: union {1, 2, 3, 4}, intersection {3}, A − B = {1, 2}.
+> Databases, search with AND and OR, probability
+! ∅ is the empty set. {∅} is not empty: it has one element.
+@ Representation of relations
+= A relation can be shown as pairs, as an arrow picture or as a matrix of 0s and 1s.
+x On {1, 2}, "less than" is {(1, 2)}.
++ Matrix: easy for a computer ;; Arrow picture: easy for the eye
+- Matrix needs n² places even if there are few pairs
+@ Properties of relations
+= Ask three questions. Is everything related to itself? Does it work backwards? Does it chain?
+* Reflexive: every (a, a) is there ;; Symmetric: (a, b) gives (b, a) ;; Antisymmetric: both ways only if a = b ;; Transitive: (a, b), (b, c) give (a, c)
+x "Is a brother or sister of" is symmetric. "Is an ancestor of" is transitive.
+> Deciding whether a relation is an equivalence or an order
+! Not symmetric does not mean antisymmetric.
+@ Equivalence relations
+= Reflexive, symmetric and transitive together. It cuts a set into separate groups called classes.
+~ "Has the same birthday month as" cuts a class into at most 12 groups.
++ Lets us treat a whole group as one thing
+> Minimising automata, modular arithmetic, sorting objects into types
+@ Partial ordering
+= Reflexive, antisymmetric and transitive. Some pairs can be compared and others cannot.
+~ Dressing: socks before shoes, but shirt and socks have no order.
+* Hasse diagram: draw only the necessary lines, smaller below ;; Total order: every pair can be compared ;; Lattice: each pair has a least upper and a greatest lower bound
+> Task scheduling, version history, subset order
+@ Functions
+= A function gives each input exactly one output, like a vending machine button.
+* One-one: different inputs, different outputs ;; Onto: every output is used ;; Bijection: both, so it can be reversed
+> Hashing, encryption (needs a reversible function), programs
+# 2/01/03
+A phone lock has four digits. How many codes are possible? You cannot write them all, but you can count them: 10 × 10 × 10 × 10 = 10,000.
+w Factorial n! = n × (n−1) × ... × 1 ;; Permutation = a choice where order matters ;; Combination = a choice where order does not matter ;; Induction = proof by a chain of steps
+d raw flowchart TD;Q{Does the order matter?} -->|Yes| P[Permutation];Q -->|No| C[Combination]
+@ Basics of counting
+= Two rules start everything. "And" multiplies: 3 shirts and 2 trousers give 6 sets. "Or" adds: 3 buses or 2 trains give 5 ways.
+> Passwords, number plates, size of a search
+! Add only if the cases cannot happen together.
+@ Permutations
+= The number of ways to put r of n things in order: n!/(n − r)!.
+x Gold, silver and bronze for 5 runners: 5 × 4 × 3 = 60.
+> Seating, ranking, scheduling
+@ Combinations
+= The number of ways to choose r of n things: n!/(r!(n − r)!).
+x A team of 3 from 5 people: 10. Each team was counted 3! = 6 times in the 60 ordered lists.
+> Committees, lottery, choosing samples
+@ Pigeonhole principle
+= If there are more pigeons than holes, some hole has at least two pigeons.
+x Among 13 people, two have the same birth month. Among n things in k boxes, some box has at least ⌈n/k⌉.
++ Proves that something exists without finding it
+- Does not tell you which one
+> Hash collisions, limits of data compression
+@ Inclusion-exclusion principle
+= Add the groups and take away what you counted twice.
+d LR Add both groups > Take away those counted twice > Number of different people
+x 20 play cricket, 15 football, 6 both: 20 + 15 − 6 = 29 players.
+> Survey questions, counting numbers divisible by 2 or 3
+@ Mathematical induction
+= Prove the first case. Then prove that each case pushes the next one.
+~ A row of dominoes: the first falls, and each one knocks down the next.
+* Base step ;; Hypothesis: assume it for k ;; Inductive step: show it for k + 1
++ Proves infinitely many cases at once
+- Does not help you to discover the formula
+> Correctness of loops and recursive programs
+! Without the base step, the proof is worthless.
+# 2/01/04
+A weather app says 70% chance of rain. It does not know the future. It says that on 100 days like this, about 70 were rainy.
+w Experiment = an action with an uncertain result ;; Sample space = all possible results ;; Event = the results we care about ;; Independent = one does not change the other ;; Conditional = given that something is known
+d LR Belief before > New evidence > Belief after
+@ Probability
+= Favourable results divided by all equally likely results. It lies between 0 (never) and 1 (sure).
+x Even number on a die: 3/6 = 1/2.
++ Turns uncertainty into a number
+- Needs good data or fair assumptions
+> Insurance, games, networks, machine learning
+@ Addition and complement rules
+= P(A or B) = P(A) + P(B) − P(A and B). P(not A) = 1 − P(A).
+x At least one head in 3 tosses: 1 − 1/8 = 7/8.
+> "At least one" questions: use 1 − none
+! For "at least one", the complement is nearly always quicker.
+@ Conditional probability
+= The chance of A when you already know B: P(A∣B) = P(A and B)/P(B). Knowing B makes the sample space smaller.
+x Die shows an even number. Chance that it is 2: 1/3, not 1/6.
+> Medical tests, spam filters, weather
+@ Independent events
+= Events are independent if P(A and B) = P(A) × P(B).
++ Simple multiplication
+- Often assumed when it is not true
+! Independent is not the same as mutually exclusive. Exclusive events cannot happen together, so one strongly affects the other.
+@ Bayes' theorem
+= It turns a probability round. We know how often sick people test positive; Bayes tells how likely a positive person is to be sick.
+x 1 in 100 is sick. The test finds 90% of the sick and wrongly marks 9% of the healthy. Of 10,000 people, 90 sick and 891 healthy test positive. So P(sick∣positive) = 90/981, about 9%.
++ Improves a belief as evidence arrives
+- Needs the starting probability (the prior)
+> Spam filters, medical tests, AI
+@ Random variables and expectation
+= A random variable gives a number to each result. The expected value is the long-run average.
+x One die: (1 + 2 + 3 + 4 + 5 + 6)/6 = 3.5.
+> Average running time of algorithms, risk
+# 2/01/05
+On a clock, 9 + 5 = 2. You always stay on the clock, there is a "do nothing" move of 0 hours, and every move can be undone. That is all a group is.
+w Binary operation = joins two things into one ;; Closure = the answer stays in the set ;; Identity = the element that changes nothing ;; Inverse = the element that undoes ;; Order = number of elements
+d LR Closed set > Semigroup: add associativity > Monoid: add identity > Group: add inverses > Abelian group: order does not matter
+@ Semigroup and monoid
+= A semigroup needs closure and associativity: (a·b)·c = a·(b·c). A monoid also has an identity.
+x Joining strings: a monoid whose identity is the empty string. Strings cannot be un-joined, so it is not a group.
+> Text processing, parallel adding of data
+@ Group
+= A monoid in which each element has an inverse.
+* Closure ;; Associative ;; Identity ;; Inverse
+x Integers with + form a group. With × they do not, since 1/2, the inverse of 2, is not an integer.
++ One proof covers numbers, rotations and codes together
+- The idea is abstract at first
+> Cryptography, error-correcting codes, symmetry in graphics and chemistry
+@ Subgroup and cosets
+= A subgroup is a group inside a group. Adding one fixed element to it gives a coset, a shifted copy.
+x In the clock group of 12, {0, 3, 6, 9} is a subgroup. {1, 4, 7, 10} is a coset.
+> Error-correcting codes
+! Lagrange: the size of a subgroup divides the size of the group. So a group of 10 has no subgroup of 4.
+@ Product and quotient
+= A product joins two groups in pairs. A quotient treats each coset of a normal subgroup as one element.
+~ Forget the hour and keep only the quarter: a smaller group appears.
+> Building large structures from small ones; clock arithmetic
+@ Homomorphism, isomorphism, automorphism
+= A homomorphism is a map that keeps the operation: f(a·b) = f(a)·f(b). If it is also one-one and onto, it is an isomorphism: the same group with other names. An isomorphism from a group to itself is an automorphism.
+~ The same chess game played with wooden and with plastic pieces.
++ What is proved for one structure is true for its isomorphic copy
+@ Rings
+= A ring has two operations, + and ×. With + it is an abelian group; × is associative and spreads over +.
+x Integers, polynomials, square matrices.
+> Number theory, matrices, polynomials
+@ Integral domain and field
+= In an integral domain ab = 0 only if a or b is 0. In a field you can also divide by everything except 0.
+x Integers: an integral domain, not a field. Rational numbers: a field. Clock arithmetic modulo a prime: a field.
+> AES encryption, Reed-Solomon codes on discs
+# 2/01/06
+Draw your friends as dots and join two dots if the people know each other. You have made a graph. Roads, web links and electric circuits can be drawn in the same way.
+w Vertex = a dot ;; Edge = a line ;; Degree = lines at a dot ;; Path = a walk that does not repeat a dot ;; Circuit = a walk that returns ;; Tree = a connected graph without a circuit ;; Weight = a number on an edge
+d raw flowchart LR;A((A)) ---|4| B((B));B ---|2| C((C));A ---|7| C;C ---|3| D((D))
+@ Simple graph, multigraph, weighted graph
+= A simple graph has at most one edge between two dots and no loops. A multigraph allows several edges. In a weighted graph each edge has a number such as distance.
+x In the picture, A to C costs 7 directly but only 6 through B.
+> Friends (simple), several flights between two cities (multi), road lengths (weighted)
+! The degrees always add up to twice the number of edges, because each edge has two ends.
+@ Shortest paths
+= Find the route with the least total weight. Dijkstra's method always settles the nearest unsettled dot next.
++ Exact and quick
+- Dijkstra fails with negative weights; Bellman-Ford can handle them
+> Maps, internet routing, games
+@ Eulerian paths and circuits
+= Use every edge exactly once, like drawing a figure without lifting the pen. A circuit exists if a connected graph has only even degrees; a path if exactly two are odd.
+> Postal routes, street cleaning, joining DNA pieces
+@ Hamiltonian paths and circuits
+= Visit every dot exactly once. No quick general test is known.
+> Travelling salesman, drilling circuit boards
+! Euler is about edges. Hamilton is about vertices.
+@ Planar graphs
+= A graph is planar if it can be drawn without crossing lines. Euler's formula: v − e + f = 2.
+x K₅ and K₃,₃ are not planar.
+> Circuit boards, maps
+@ Graph colouring
+= Neighbours must get different colours; use as few as possible. The least number is the chromatic number.
+x A triangle needs 3 colours. A tree needs 2.
+> Examination timetables, register allocation, mobile frequencies
+@ Bipartite graphs
+= The dots split into two sides and edges go only across, like workers and jobs. A graph is bipartite if it has no odd circuit.
+d raw flowchart LR;A1[Asha] --- B1[Typing];A1 --- B2[Accounts];A2[Ravi] --- B2;A3[Meera] --- B3[Sales]
+> Matching students to seats
+@ Trees and rooted trees
+= A tree with n dots has n − 1 edges, and there is exactly one path between two dots. A rooted tree has a top.
+> Folders, family trees, organisation charts
+@ Prefix codes
+= No code is the beginning of another, so a message can be read without gaps. A Huffman tree makes the shortest one.
+> ZIP and JPEG files
+@ Tree traversals
+= Orders of visiting: preorder (root first), inorder (left, root, right), postorder (root last).
+d raw flowchart TD;A --> B;A --> C;B --> D;B --> E
+> Copying a tree, sorted output, evaluating expressions
+@ Spanning trees and cut-sets
+= A spanning tree joins all dots with the fewest edges. A cut-set is a smallest group of edges whose removal breaks the graph.
+> Cheapest cable layout; finding weak points of a network
+# 2/01/07
+A stair light has two switches. It is on or off, nothing between. Boolean algebra is the arithmetic of such two-valued things.
+w Variable = a letter that is 0 or 1 ;; Literal = a variable or its complement ;; Complement A′ = the opposite value ;; Minterm = a product with every variable ;; Maxterm = a sum with every variable
+d LR Words > Truth table > Boolean expression > Simplify > Cheap circuit
+@ Boolean algebra
+= Three operations on 0 and 1: AND (A·B), OR (A + B) and NOT (A′). In Boolean algebra 1 + 1 = 1, because "true or true" is true.
++ Few simple laws ;; Fits circuits exactly
+- Hand work is hard beyond 4 or 5 variables
+> Circuits, search engines, program conditions
+@ Boolean functions
+= A rule that gives 0 or 1 for each combination of inputs. With n variables there are 2ⁿ rows and 2^(2ⁿ) functions.
+x With 2 variables: 4 rows and 16 functions.
+> Every digital circuit
+@ Representation of functions
+= SOP is a sum (OR) of products (AND). POS is a product (AND) of sums (OR). The canonical forms use complete minterms or maxterms.
+x F = 1 for rows 1 and 3 of A, B: F = A′B + AB, which is simply B.
++ Truth table: complete ;; Formula: short
+- Truth table: doubles with each new variable
+! Minterms come from the rows with 1. Maxterms come from the rows with 0.
+@ Simplification
+= Make the expression shorter with the same truth table, by laws, by K-map or by the Quine-McCluskey method.
+* A + A′B = A + B ;; A + AB = A ;; (AB)′ = A′ + B′
+x AB + AB′ = A(B + B′) = A.
++ Fewer gates, less cost, heat and delay
+- The shortest form need not be unique
+# 2/01/08
+A sweet shop has limited sugar and time. How many of each sweet should it make for the highest profit? Optimisation finds the best choice when resources are limited.
+w Objective = what we want to make largest or smallest ;; Constraint = a limit ;; Feasible = obeys all limits ;; Optimal = the best feasible answer ;; Slack = the unused part of a resource
+d LR Real problem > Variables > Objective and constraints > Solve > Check if changes matter
+@ Mathematical model of linear programming
+= Write the choices as variables, the aim as a sum, and the limits as inequalities. All must be straight-line expressions.
+x Max 3x + 2y with x + y ≤ 4, x ≤ 3, x, y ≥ 0.
++ Clear and solved quickly even with thousands of variables
+- Real life is often not linear ;; Fractions may come out
+> Diet planning, transport, production, airline crews
+@ Graphical solution
+= With two variables, draw the lines. The allowed area is a polygon and the best answer is at a corner.
+x Corners (0,0), (3,0), (3,1), (0,4) give 0, 9, 11, 8. The best is (3, 1).
+- Works only for two variables
+@ Simplex method
+= It walks from corner to neighbouring corner, always to a better one, until none is better.
++ Handles many variables ;; Also shows the value of each resource
+- Many steps in rare worst cases
+@ Dual simplex
+= Used when the table looks optimal but breaks a limit (a negative right side). It repairs feasibility and keeps optimality.
+> Adding a new constraint after solving
+@ Sensitivity analysis
+= Asks how much the numbers can change before the answer changes. The shadow price is the gain from one more unit of a resource.
+> Deciding whether buying more material is worth it
+@ Integer programming
+= The variables must be whole numbers: you cannot buy 2.6 buses. Methods: branch and bound, cutting planes.
+- Much harder than ordinary linear programming
+! Rounding the ordinary answer may give a wrong or impossible answer.
+@ Transportation model
+= Send goods from factories to shops at the lowest cost. Start with the north-west corner, least cost or Vogel method, and improve with MODI.
+> Distribution of grain, fuel, parcels
+@ Assignment model
+= Give n jobs to n people, one each, at the lowest total cost. The Hungarian method is used.
+> Drivers to buses, teachers to classes
+@ PERT and CPM
+= Both draw a project as a network of activities. CPM uses one known time for each activity. PERT uses three guesses: (o + 4m + p)/6.
+* CPM: for repeated work such as building ;; PERT: for new, uncertain work such as research
++ Shows which tasks may not be late
+- Large networks are hard to update
+@ Critical path
+= The longest path through the network. It gives the shortest time for the project. Activities on it have no float.
+x Paths of 9 and 12 days: the project takes 12 days, and the first path can wait 3 days.
+> Tells the manager which tasks must not be late
+@ Resource levelling and cost
+= Levelling moves tasks that have float, so that daily need for people is even. Crashing spends extra money to shorten critical tasks.
++ Steady use of people and machines
+- The project may take longer or cost more
+! Shortening a task that is not critical does not shorten the project.
+# 2/02/01
+Two switches in one line light a bulb only if both are on: that is AND. Two switches side by side light it if either is on: that is OR. A computer is billions of such switches.
+w Digital = works with separate steps, 0 and 1 ;; Voltage = electrical push; high is 1 and low is 0 ;; Gate = a small circuit with a logical rule ;; Truth table = list of all inputs with the output ;; IC = many circuits on one chip
+d tree Logic gates: Basic - AND OR NOT, Universal - NAND NOR, Special - XOR XNOR
+@ Digital computers
+= A digital computer stores and handles everything as 0 and 1: numbers, letters, pictures and sound.
++ Exact copies ;; Not much disturbed by small noise ;; Can be programmed
+- Real-world signals must be converted ;; Rounding errors
+> Phones, banking, control of machines
+@ Logic gates
+= A gate takes one or more bits and gives one bit.
+* AND: 1 if all are 1 ;; OR: 1 if any is 1 ;; NOT: opposite ;; NAND: NOT of AND ;; NOR: NOT of OR ;; XOR: 1 if the inputs differ ;; XNOR: 1 if they are equal
+> Alarm systems, adders, comparators
+@ Universal gates
+= NAND alone, or NOR alone, can build every other gate.
+x NOT from NAND: join both inputs. A NAND A = A′.
++ A factory needs only one kind of gate
+- May need more gates in total
+@ Boolean algebra in circuits
+= Each gate is an operation, so a circuit is an expression. Shorter expression, smaller circuit.
++ Fewer gates: cheaper, cooler, faster
+@ Integrated circuits
+= Many gates made together on a small piece of silicon.
+* SSI, MSI, LSI, VLSI: growing number of gates ;; TTL: common old family ;; ECL: very fast, hot ;; CMOS: low power, used today
++ Small, cheap, reliable
+- Cannot be repaired inside ;; Harmed by heat and static electricity
+# 2/02/02
+A vending machine gives a drink from the buttons pressed now. It need not remember yesterday. Circuits without memory are called combinational.
+w Combinational = output depends only on the present inputs ;; Minterm = one row of the truth table ;; K-map = a table that puts similar rows side by side ;; Don't care = a case that never happens
+d LR Problem in words > Truth table > K-map > Short expression > Circuit
+@ Map simplification (K-map)
+= Put the 1s in a grid where neighbours differ in one variable. Circle groups of 1, 2, 4 or 8. Bigger groups give shorter terms.
++ Visual and quick ;; Fewer mistakes than algebra
+- Hard beyond 4 or 5 variables
+! The edges touch each other: the left column is a neighbour of the right one.
+@ Half adder and full adder
+= A half adder adds 2 bits: sum = A ⊕ B, carry = AB. A full adder also takes a carry from the right.
+x 1 + 1 = 10 in binary: sum 0, carry 1.
+- In a chain of full adders the carry travels slowly; look-ahead carry is faster
+> The arithmetic unit of a processor
+@ Decoder and encoder
+= A decoder turns an n-bit number into one active line of 2ⁿ. An encoder does the reverse.
+~ A lift: you press 3 and only the lamp of floor 3 lights.
+> Choosing a memory chip, seven-segment display, keyboards
+@ Multiplexer and demultiplexer
+= A multiplexer (MUX) selects one of many inputs and sends it on one line. A demultiplexer sends one input to one of many lines.
+~ A television remote chooses one channel from many.
+d raw flowchart LR;I0[Input 0] --> M{Multiplexer};I1[Input 1] --> M;I2[Input 2] --> M;I3[Input 3] --> M;S[2 select lines] --> M;M --> Y[One output]
++ Saves wires ;; One MUX can make any Boolean function
+- Adds a small delay
+> Telephone lines, data buses
+@ Comparator
+= Tells whether A is greater than, equal to or less than B.
+> Sorting hardware, temperature control
+# 2/02/03
+Press a bell and it rings only while you press: no memory. Press a light switch and the light stays on: memory. A flip-flop is a switch that remembers one bit.
+w Clock = a regular beat of 0 and 1 ;; Edge = the moment of change ;; State = what is stored now ;; Latch = follows the input while enabled ;; Flip-flop = changes only at a clock edge
+d LR Input > Logic > Flip-flops > Output
+@ Sequential circuits
+= The output depends on the inputs now and on what happened before. Synchronous circuits change with a clock; asynchronous circuits change at once.
++ Can count, store and follow steps
+- Need a clock and careful timing
+> Counters, traffic lights, processors
+@ Flip-flops
+= A flip-flop stores one bit until told to change.
+* SR: set and reset; 1, 1 is forbidden ;; JK: like SR, but 1, 1 toggles ;; D: stores D ;; T: toggles when T = 1
++ JK has no forbidden input ;; D is the simplest to use
+- Each bit needs its own flip-flop ;; Setup and hold times must be obeyed
+> Registers, counters, memory
+@ Registers
+= A row of flip-flops that stores a word. A shift register moves the bits one place at each clock.
+> Serial to parallel conversion, multiply or divide by 2
+@ Counters
+= A register that goes through a fixed order of states. In a ripple counter one flip-flop drives the next. In a synchronous counter all share the clock.
+x n flip-flops count at most 2ⁿ states: 3 count 0 to 7.
++ Ripple: simple ;; Synchronous: fast
+- Ripple: delays add up ;; Synchronous: more gates
+> Digital clocks, counting events, frequency division
+@ Memory unit
+= Many registers with an address each. Give an address and say read or write.
+x 1024 words of 8 bits: 10 address lines and 8 data lines.
+> Main memory, cache, registers of small devices
+# 2/02/04
+You write twelve as 12, as XII or as a dozen. The amount is the same and the way of writing changes. A computer writes everything with 0 and 1.
+w Base = how many different digits are used ;; Bit = a binary digit ;; Complement = a form used for negative numbers ;; Mantissa = the main digits ;; Exponent = where the point goes ;; Overflow = the answer does not fit
+d tree Data in a computer: Whole numbers, Real numbers, Characters, Error-checking bits
+@ Data types
+= Bits have no meaning alone. The type tells whether 01000001 is the number 65 or the letter A.
+* Integer, real, character, logical ;; ASCII: 7-bit code ;; Unicode: for all languages
+> Choosing how a machine word is to be read
+@ Number systems and conversion
+= The place decides the value. To go to base 2, divide by 2 again and again and read the remainders upwards.
+* One octal digit = 3 bits ;; One hexadecimal digit = 4 bits
+x 13: remainders 1, 0, 1, 1 read upwards give 1101.
++ Hexadecimal is short for people
+@ Complements
+= The 1's complement changes each bit. The 2's complement adds 1 to that. Then subtraction becomes addition.
+x −5 in 8 bits: 00000101 → 11111010 → 11111011.
++ One adder for plus and minus ;; Only one zero
+- Range is not equal on both sides: −128 to 127
+@ Fixed-point representation
+= The point stays at one place, as in rupees and paise.
++ Simple, fast and exact in its range
+- Small range
+> Money, small controllers, signal processing
+@ Floating-point representation
+= Like scientific notation: sign, exponent, mantissa. The point can move.
+~ 6.02 × 10²³ writes a huge number with few digits.
+x 0.1 cannot be stored exactly in base 2, so 0.1 + 0.2 is not exactly 0.3 in most languages.
++ Very wide range
+- Rounding errors ;; Slower
+> Science, graphics, machine learning
+@ Error detection codes
+= Extra bits show that something changed on the way. A parity bit makes the number of 1s even or odd.
+* Hamming code: finds and corrects one wrong bit ;; CRC: finds bursts
++ Parity: only one extra bit
+- Parity misses two wrong bits
+> Memory, networks, discs
+@ Computer arithmetic
+= Addition and subtraction use the adder. Multiplication is repeated shift and add. Division is repeated shift and subtract.
+* Booth's method: fewer additions for signed numbers ;; Restoring and non-restoring division
++ Subtraction needs no extra circuit with 2's complement
+- Results may overflow or be rounded
+! Overflow in 2's complement: two numbers with the same sign give an answer with the other sign.
+# 2/02/05
+A clerk takes a number from box 1, adds the number in box 2 and puts the result in box 3. Written shortly: R3 ← R1 + R2. That short line is register transfer language.
+w Register = a small fast store inside the CPU ;; Micro-operation = one tiny step in one clock beat ;; Bus = shared wires ;; ← = "gets the value of" ;; Three-state = can be 0, 1 or disconnected
+d LR R1 > Common bus > R2
+@ Register transfer language
+= A shorthand that says what moves where, and when. "P: R2 ← R1" means that if P = 1, R1 is copied to R2.
++ Short and exact ;; Shows hardware needs
+- Not a program that you can run directly
+> Design of processors
+! R1 keeps its value. It is a copy, not a move.
+@ Bus and memory transfers
+= One set of shared wires joins all registers. Multiplexers or three-state buffers choose who speaks.
+* Memory read: DR ← M[AR] ;; Memory write: M[AR] ← R1
+x 8 registers of 16 bits: 16 multiplexers of size 8 × 1.
++ Far fewer wires
+- Only one sender at a time
+@ Arithmetic micro-operations
+= Add, subtract, increase by 1, decrease by 1. Subtraction is R1 + R2′ + 1.
+> Adding, counting, address calculation
+@ Logic micro-operations
+= Work on each bit alone.
+* OR: set chosen bits ;; AND: clear chosen bits (mask) ;; XOR: flip chosen bits
+x Keep the right half of 1011 0110: AND with 0000 1111 gives 0000 0110.
+> Setting flags, reading parts of a word, simple encryption
+@ Shift micro-operations
+= Move all bits one place.
+* Logical: 0 enters ;; Circular: the lost bit returns at the other end ;; Arithmetic: keeps the sign
+x Left shift of 0011 (3) gives 0110 (6): multiply by 2.
+> Quick × 2 and ÷ 2, serial transfer
+# 2/02/06
+A cook reads step 1 of a recipe, does it, reads step 2, and so on. A basic computer does the same: fetch an instruction, understand it, do it, go on.
+w Instruction = one order to the CPU ;; Opcode = what to do ;; Address = where the data is ;; Program counter = where the next instruction is ;; Accumulator = the main working register ;; Interrupt = a call for attention
+d cycle Fetch > Decode > Find the operand > Execute
+@ Stored-program organisation
+= Program and data lie in the same memory. To change the job, change the program and not the wires.
++ One machine, many jobs
+- CPU waits for memory (the von Neumann bottleneck) ;; A wrong program can damage itself
+@ Computer registers
+= Each register has one duty.
+* PC: next address ;; AR: address for memory ;; DR: data from memory ;; IR: present instruction ;; AC: accumulator ;; TR: temporary
++ Faster than memory
+- Only a few
+@ Computer instructions
+= Three kinds in the basic computer: memory-reference, register-reference and input-output.
+x A 16-bit word: 1 bit for indirect, 3 for the opcode, 12 for the address.
+> Together they must be able to move, calculate, decide and do input-output
+@ Timing and control
+= A clock gives the beat and the control unit opens the right paths in each beat.
+* Hardwired: built from gates, fast, hard to change ;; Microprogrammed: read from a small memory, slower, easy to change
++ Hardwired: fast ;; Microprogrammed: easy to change
+- Hardwired: hard to change ;; Microprogrammed: slower
+@ Instruction cycle
+= Fetch, decode, read the effective address if indirect, execute. Then again.
+~ Reading, understanding and doing each line of a list.
+> Every program, from a game to a payroll, is only this cycle repeated
+@ Memory-reference instructions
+= They use data in memory: AND, ADD, LDA (load), STA (store), BUN (jump), BSA (call), ISZ (add 1 and skip if zero).
+- Each memory visit costs time
+@ Input-output and interrupt
+= A flag shows that a device is ready. The CPU can keep asking (polling), or the device can call (interrupt).
+~ Looking at the door every minute, or fitting a doorbell.
++ Interrupt: CPU does other work meanwhile
+- Interrupt: extra hardware, and saving the present work costs time
+# 2/02/07
+A processor understands only numbers such as 2004. People prefer words such as "LDA A". Assembly language is that thin layer of words.
+w Machine language = numbers only ;; Mnemonic = a short word for an instruction ;; Label = a name for an address ;; Assembler = the program that translates ;; Microinstruction = one step of control signals
+d LR Assembly program > Assembler > Machine code > CPU
+@ Machine language
+= The only language the CPU runs directly.
++ Fastest, no translation
+- Hard to read, write and move to another machine
+@ Assembly language
+= One line for one machine instruction, with names in place of numbers.
++ Full control of the hardware ;; Small and quick programs
+- Long programs ;; Different for each processor
+> Device drivers, start-up code, tiny controllers
+@ Assembler
+= Translates assembly to machine code. The first pass collects labels and addresses; the second pass makes the code.
++ Finds addresses for you
+- Made for one kind of processor
+! Two passes are needed because a jump may name a label that comes later.
+@ Program loops
+= Repeat a group of instructions until a count reaches zero.
++ Short program for long work
+- Some time goes on counting and jumping
+@ Subroutines
+= A piece of code used from many places. The return address must be saved.
++ Write once, use often ;; Easy to test
+- Call and return take time
+@ Input-output programming
+= The program checks a flag, moves a character, and repeats, or lets an interrupt start the transfer.
++ Simple to write with flags
+- Checking a flag again and again wastes the processor's time; interrupts avoid it
+@ Control memory
+= A small memory inside the control unit. Each word (microinstruction) says which signals to switch on.
+~ A music box: the pins on the drum play the tune.
++ A change of microprogram changes the machine's instructions
+- Reading it takes time
+@ Address sequencing
+= How the next microinstruction is chosen: next in line, jump, mapping from the opcode, or return.
+> Going on, jumping, calling and returning inside a microprogram
+@ Design of the control unit
+= Horizontal microinstructions are wide and act in parallel. Vertical ones are short and need decoding.
++ Horizontal: fast ;; Vertical: small memory
+- Horizontal: much memory ;; Vertical: slower
+# 2/02/08
+A carpenter's bench has a few tools within reach and a store room far away. Registers are the tools at hand, memory is the store room, and the CPU is the carpenter.
+w ALU = the part that calculates ;; Control unit = the part that directs ;; Operand = the data worked on ;; Stack = a pile: last in, first out ;; Effective address = the final address of the operand
+d tree CPU: ALU, Control unit, Registers
+@ General register organisation
+= Several registers feed the ALU through selectors, and the result goes back to a register.
++ Fast, little use of memory
+- Longer instructions, because registers must be named
+@ Stack organisation
+= Work on the top of a pile: PUSH puts, POP takes.
+x 3 4 + 5 × means (3 + 4) × 5 = 35.
++ Very short instructions with no addresses ;; Good for brackets and function calls
+- Only the top can be used
+@ Instruction formats
+= By the number of addresses.
+* Three: ADD R1, A, B ;; Two: ADD R1, B ;; One: ADD B (uses the accumulator) ;; Zero: ADD (uses the stack)
++ More addresses, shorter program ;; Fewer addresses, shorter instruction
+@ Addressing modes
+= Ways to say where the data is.
+~ "Here is ₹10", "it is in drawer 5", "drawer 5 has a note that says where it is".
+* Immediate: the value itself ;; Direct: its address ;; Indirect: address of the address ;; Register ;; Indexed: base + index, for arrays ;; Relative: PC + distance, for jumps
++ Short programs, easy arrays and loops
+- Some modes need extra memory visits
+@ RISC
+= Few, simple instructions of one length, with only load and store touching memory.
++ Easy pipelining ;; Low power
+- More instructions in a program
+> Phones and tablets (ARM), RISC-V
+@ CISC
+= Many instructions, some very powerful and of different lengths.
++ Shorter programs ;; Old software keeps working
+- Complex control, harder to pipeline
+> x86 computers
+# 2/02/09
+One person washes, dries and packs a plate before touching the next. Three people in a line do more: while one dries, another already washes the next. That is a pipeline.
+w Stage = one part of the work ;; Latency = time for one item ;; Throughput = items finished per second ;; Hazard = a problem that stops the line ;; Vector = a row of numbers
+d raw flowchart LR;F[Fetch] --> D[Decode] --> E[Execute] --> W[Write back]
+@ Parallel processing
+= Doing several things at the same time.
+* SISD: one instruction, one data ;; SIMD: one instruction, many data ;; MISD: rare ;; MIMD: many processors, each with its own work
++ More work in the same time
+- Not every job can be split (Amdahl's law)
+@ Pipelining
+= Divide the work into stages that work together on different items. Time for n items in k stages is (k + n − 1) beats.
+x 4 stages and 100 items: 103 beats, against 400 without a pipeline.
++ Higher throughput with little extra hardware
+- One item is not quicker ;; Hazards cause stops
+@ Arithmetic pipeline
+= One long calculation is cut into stages, such as adding floating-point numbers: compare exponents, align, add, normalise.
+> Scientific calculation
+@ Instruction pipeline
+= The steps of an instruction cycle overlap.
+* Structural hazard: two need the same part ;; Data hazard: a result is not ready ;; Control hazard: a jump changes the way
+d LR Fetch > Decode > Execute > Write back
+> Cures: forwarding, stalls, branch prediction
+@ Vector processing
+= One instruction works on whole rows of numbers.
++ Few instructions, less loop work
+- Useful only for regular data
+> Weather, images, neural networks
+@ Array processors
+= Many equal calculating units do the same step on different data under one control unit.
+> Graphics cards use a related idea
+# 2/02/10
+The CPU is a very fast chef and a printer is a slow waiter. If the chef stands and waits, the kitchen stops. Input-output organisation keeps them working well together.
+w Peripheral = a device around the computer ;; Interface = a translator between device and bus ;; Handshake = "ready?" and "yes" ;; DMA = direct memory access ;; Priority = who is served first
+d LR CPU > Bus > Interface > Device
+@ Peripheral devices
+= Everything that brings data in, takes it out or stores it outside main memory.
+> Keyboard, monitor, disk, printer, network card
+@ Input-output interface
+= It sits between the bus and a device, because they differ in speed, voltage and data form.
+* Data register ;; Status register ;; Control register
+* Memory-mapped I/O: devices have memory addresses ;; Isolated I/O: separate instructions IN and OUT
+> Matches speed, signal and code of a device to the processor
+@ Asynchronous data transfer
+= Two units without a common clock use signals. A strobe says "data is here". A handshake also answers "I have it".
++ Handshake: safe
+- Handshake: more signals ;; Strobe: the sender never knows whether the data was taken
+@ Modes of transfer
+= Three ways to move data.
+* Programmed I/O: the CPU keeps asking ;; Interrupt: the device calls ;; DMA: a controller moves a whole block
+x Programmed: stand beside the washing machine. Interrupt: it beeps. DMA: someone else does the laundry.
++ Programmed: simple ;; Interrupt: processor stays free ;; DMA: best for large blocks
+- Programmed: processor waits ;; Interrupt: work for each item ;; DMA: extra hardware
+@ Priority interrupt
+= Decides who is served first when several call. A daisy chain gives priority by position. A parallel encoder is quicker.
+> Power failure first, keyboard later
+@ Direct memory access
+= The DMA controller borrows the bus and moves data between device and memory.
+d raw flowchart LR;C[CPU] -->|start, address, count| D[DMA controller];D <-->|data| M[Memory];D <-->|data| P[Disk];D -->|interrupt: finished| C
++ CPU is free ;; Very quick for large blocks
+- Needs a controller ;; CPU may wait for the bus (cycle stealing)
+> Disk, sound, network, graphics
+@ Serial communication
+= Bits go one after another on one line.
+* Simplex: one way ;; Half-duplex: both ways by turns ;; Full duplex: both at once
++ Cheap, works over long distances
+- Each bit needs its turn
+> USB, mouse, modem
+# 2/02/11
+The book you use now is on your desk, others are on the shelf, and the rest are in the library. Closer means quicker but smaller. Computer memory is arranged in the same way.
+w Access time = how long until data arrives ;; Hit = found in the fast memory ;; Miss = not found ;; Block = a group of words moved together ;; Page = a block in virtual memory ;; Volatile = lost without power
+d TD Registers > Cache > Main memory > Solid-state or hard disk > Tape
+@ Memory hierarchy
+= Small fast memory near the CPU, large slow memory far away. It works because programs use the same places again and again (locality).
++ Speed near the fastest, cost near the cheapest
+- Needs hardware and software to move data
+@ Main memory
+= RAM holds running programs. SRAM uses flip-flops; DRAM uses tiny charges that must be refreshed. ROM keeps start-up code.
++ SRAM: fast ;; DRAM: dense and cheap
+- SRAM: large and costly ;; DRAM: refresh needed
+@ Auxiliary memory
+= Large permanent storage: hard disk, SSD, tape, optical disc.
++ Cheap and permanent
+- Slow; a hard disk has moving parts
+@ Associative memory
+= Searched by content and not by address. All cells are compared at once.
+~ Asking a hall, "Who is Asha?" in place of going seat by seat.
++ Extremely quick search
+- Costly
+> TLB, network switches
+@ Cache memory
+= A small quick memory that keeps copies of recently used blocks.
+* Direct mapping: one fixed place ;; Fully associative: any place ;; Set-associative: any place in a small set
+d raw flowchart LR;C[CPU asks] --> Q{In the cache?};Q -->|Yes: hit| F[Quick answer];Q -->|No: miss| M[Get the block from memory] --> F
+x Cache 10 ns, memory 100 ns more on a miss, hit ratio 0.9: 10 + 0.1 × 100 = 20 ns.
++ Greatly reduces average time
+- Copies may differ from memory ;; Misses cost time
+@ Virtual memory
+= Disk space makes memory look larger. Only the needed pages are in RAM.
++ Large programs can run ;; Programs are kept apart
+- A page fault is very slow ;; Too many faults: thrashing
+@ Memory management hardware
+= The MMU changes logical addresses to physical ones and checks permission. The TLB remembers recent translations.
+> Protection between programs
+# 2/02/12
+One cashier can only be so quick. Opening more counters helps, but the cashiers must share one stock list and not sell the same item twice. That is the multiprocessor problem.
+w Multiprocessor = several CPUs that share memory ;; Multicore = several CPUs on one chip ;; Shared memory = memory used by all ;; Coherence = all copies agree ;; Arbitration = deciding who uses the bus
+d raw flowchart TD;P1[CPU 1 + cache] --- B[Interconnection];P2[CPU 2 + cache] --- B;P3[CPU 3 + cache] --- B;B --- M[(Shared memory)]
+@ Characteristics of multiprocessors
+= Two or more CPUs work under one operating system. Tightly coupled systems share memory; loosely coupled systems send messages.
++ More speed ;; Keeps working if one CPU fails
+- Complex software ;; Speed-up is less than the number of CPUs
+> Servers, simulation
+@ Interconnection structures
+= The paths between CPUs and memory.
+* Common bus: cheap, one at a time ;; Crossbar: many at once, costly ;; Multistage network: a compromise ;; Hypercube: n links for each of 2ⁿ nodes ;; Multiport memory
++ Bus: cheap ;; Crossbar: no waiting for different memories ;; Hypercube: short ways
+- Bus: crowded ;; Crossbar: very many switches ;; Hypercube: complicated wiring
+@ Interprocessor arbitration
+= A rule for who gets the bus: fixed priority by daisy chain, or changing priority such as rotating or first come first served.
++ Fixed priority: simple ;; Rotating: fair
+- Fixed priority: the last one may wait for ever
+! Fixed priority may starve the last unit.
+@ Interprocessor communication and synchronisation
+= CPUs leave messages in shared memory and use a lock (test-and-set, semaphore) so that only one changes data at a time.
+~ A key for a single bathroom.
+- Waiting for a lock wastes time
+> Shared counters, queues, parallel programs
+@ Cache coherence
+= If CPU 1 changes x in its cache, the old x in CPU 2's cache is wrong. Protocols such as MESI fix this.
+* Write-invalidate: tell others to throw away their copy ;; Write-update: send the new value ;; Snooping: all watch the bus ;; Directory: a list says who has a copy
+- Extra traffic
+@ Multicore processors
+= Two or more complete processors on one chip.
++ More work without a higher clock, so less heat
+- Old one-thread programs gain nothing
+> Phones, laptops, servers
+# 2/03/01
+A letter written in Hindi must be translated for a reader who knows only Tamil. A program written by you must be translated for a machine that knows only 0 and 1.
+w Syntax = the form of a sentence ;; Semantics = its meaning ;; Token = the smallest word of a program ;; Binding = joining a name with a property ;; Paradigm = a style of programming ;; Compiler = translates the whole program first ;; Interpreter = translates and runs step by step
+d LR Characters > Tokens > Parse tree > Meaning check > Better code > Machine code
+@ Programming language concepts
+= A good language is clear, regular, safe and suited to its job.
+* Readable ;; Easy to write ;; Reliable ;; Reasonable cost
+> Comparing languages and learning a new one quickly
+! No language is best for everything. Speed, safety and ease pull in different directions.
+@ Paradigms and models
+= A paradigm is a way of thinking about a program.
+* Imperative: do this, then that (C) ;; Object-oriented: objects that send messages (Java) ;; Functional: calculate with functions (Haskell) ;; Logic: state facts and ask (Prolog)
+> Many modern languages, such as Python, mix several
+@ Programming environments
+= The tools around a language: editor, compiler, debugger, libraries, version control.
++ Finds mistakes early and saves typing
+- Large tools can be slow to learn
+@ Virtual computers
+= A machine made by software on top of the real one. The Java Virtual Machine runs the same bytecode on any system.
++ Write once, run anywhere ;; Safer
+- Some loss of speed
+@ Binding times
+= When a property is fixed: at language design, compile, link, load or run time.
+x In C, "int x" binds the type while compiling. In Python, the type is bound while running.
++ Early binding: fast ;; Late binding: flexible
+@ Programming language syntax
+= Rules for correct form, usually written as a grammar (BNF).
+x x = 5 + ; breaks the syntax. "The stone eats music" has good syntax and poor meaning.
++ Exact grammar: people and compilers agree
+- Says nothing about meaning
+@ Stages in translation
+= Analysis reads and understands the program: lexical, syntactic, semantic. Synthesis builds the result: optimisation, code generation, linking.
+> Explains which messages come from the scanner, the parser and the linker
+@ Formal translation models
+= Regular grammars describe tokens, context-free grammars describe structure, and attribute grammars add meaning.
+> Tools that write scanners and parsers for you
+# 2/03/02
+A box for eggs and a box for shoes have different shapes. A data type tells the computer what shape of box is needed and what may be done with its content.
+w Data object = a place that holds a value ;; Scalar = one value ;; Composite = made of several values ;; Scope = where a name can be used ;; Lifetime = how long the object exists
+d tree Data types: Scalar - number character Boolean, Composite - array record union set
+@ Types and objects
+= An object has a type, a value, a place and a lifetime. The type decides the size, the allowed values and the allowed operations.
+* Static typing: checked before running ;; Dynamic typing: checked while running ;; Strong: few hidden conversions
++ Types catch mistakes early
+- Strict types need more writing
+@ Scalar data types
+= One value at a time: integer, real, character, Boolean, enumeration, pointer.
+> Counters, prices, yes or no answers
+@ Composite data types
+= Several values under one name.
+* Array: same type, reached by number ;; Record or structure: different types, reached by name ;; Union: different types sharing one place ;; String ;; Set ;; File
++ Array: quick access by index ;; Union: saves memory
+- Array: fixed size in many languages ;; Union: you must remember what is stored
+@ Sequence control
+= The order of work: sequence, selection (if, switch), repetition (for, while).
+> Every program is built from sequence, choice and repetition
+! These three are enough for every program (Böhm and Jacopini).
+@ Subprogram control
+= Calling a function moves control there and back. Parameters carry the data.
+* Call by value: gets a copy ;; Call by reference: gets the original ;; Call by name: the expression is used again each time
+x You give a photocopy of a form (value) or the form itself (reference).
++ Write once, use often
+- Every call costs a little time and memory
+@ Scope
+= In static scope a name is found from the program text. In dynamic scope it is found from the chain of calls.
++ Static: easy to read and check
+# 2/03/03
+C is like a manual car. It gives full control and high speed, but you must change the gears yourself. Operating systems and small machines are still written in it.
+w Token = smallest unit, such as int or + ;; Identifier = a name you choose ;; Pointer = a variable that holds an address ;; Header = a file with declarations ;; Preprocessor = works on the text before compiling
+d LR hello.c > Preprocessor > Compiler > Assembler > Linker > Program
+@ What C is
+= A small, fast, compiled language made by Dennis Ritchie in the early 1970s.
+* Procedural ;; Close to the hardware ;; Few keywords ;; Portable
++ Speed ;; Small programs ;; Basis of many later languages
+- No check of array limits ;; Memory is managed by hand ;; No classes
+> Operating systems, embedded devices, databases
+@ Tokens, identifiers and data types
+= Tokens are keywords, names, constants, strings, operators and punctuation. Names cannot begin with a digit.
+* char, int, float, double ;; short, long, signed, unsigned change size or sign
+> Good names make programs readable
+! Sizes depend on the machine. Only sizeof(char) = 1 is fixed.
+@ Sequence control
+= if, else, switch, for, while, do-while, break, continue.
+x do-while runs at least once; while may run zero times.
+- goto makes programs hard to follow
+! = puts a value and == compares.
+@ Functions and subprogram control
+= A function does one job and may return one value. C passes everything by value; to change the caller's variable, pass its address.
++ Reuse, easy testing
+- Calls cost a little time ;; Deep recursion can overflow the stack
+@ Arrays
+= Equal boxes side by side, numbered from 0.
+x int a[5]: boxes a[0] to a[4]. a[5] is outside.
++ Quick access
+- Fixed size, no limit check
+@ Structures and unions
+= A structure keeps different things together, each in its own place. A union keeps them in the same place, one at a time.
+x int 4 bytes and char 1: a union needs 4. A structure needs at least 5, usually 8 because of padding.
++ Structure: groups different facts ;; Union: saves memory
+- Union: only the last stored member is safe to read
+@ Strings
+= An array of characters that ends with '\0'.
+x "CAT" needs 4 bytes.
+- Forgetting the last byte causes strange errors
+@ Pointers
+= A pointer stores where something is, like a house address on paper.
+* & gives the address ;; `*` goes to the address
++ Dynamic memory, quick passing of large data, linked lists
+- Wild or NULL pointers crash programs
+@ File handling
+= Open, use, close: fopen, fprintf or fread, fclose.
+* "r" read ;; "w" write and erase old content ;; "a" add at the end
+> Saving data after the program ends
+@ Command-line arguments
+= Words typed after the program name reach main through argc (count) and argv (texts).
+x copy a.txt b.txt: argc = 3, argv[0] is "copy".
+> Tools such as copy programs that take file names
+@ Preprocessor
+= Lines that begin with # are handled before compiling: #include, #define, #ifdef.
+x #define SQ(x) x`*`x makes SQ(1+2) = 1+2`*`1+2 = 5, not 9. Write brackets.
++ Constants and conditional code
+- A macro is only text replacement
+# 2/03/04
+A cookie cutter is a class and each cookie is an object. One cutter makes many cookies of the same shape, each with its own topping.
+w Class = a plan ;; Object = a thing made from the plan ;; Attribute = what it knows ;; Method = what it does ;; Message = a call to a method
+d raw classDiagram;class Animal { +name; +speak() };class Dog { +speak() };class Cat { +speak() };Animal <|-- Dog;Animal <|-- Cat
+@ Object-oriented programming
+= Build a program from objects that keep their data and actions together.
++ Reuse ;; Easy to change ;; Fits the real world
+- More planning ;; Can be slower ;; Too much for tiny programs
+> Large business software, games, apps with windows
+@ Class, object and instantiation
+= Making an object from a class is called instantiation. Each object has its own data.
+x Class Car; objects myCar (red) and yourCar (blue).
+> One class Student, thousands of student objects
+@ Encapsulation
+= Data is wrapped with the methods that use it, and hidden from outside.
+~ A cash machine: you use the buttons and never touch the money box.
++ Safe data ;; The inside can change without breaking other code
+- Extra methods to read and write
+@ Inheritance
+= A new class takes over the features of an old one and adds its own. It is an "is a" relation.
+* Single, multiple, multilevel, hierarchical, hybrid
+d raw flowchart BT;D[Dog] --> A[Animal];K[Cat] --> A;P[Puppy] --> D
++ Reuse of tested code
+- Tight link: a change in the parent hits all children ;; Multiple inheritance can be ambiguous (diamond problem)
+@ Abstract class
+= A class that is only a common idea, so no object can be made from it. Children must fill in the missing methods.
+x "Shape" has area() without a body. Circle and Square give the body.
++ Forces every child to supply the promised function
+- Cannot be made into an object itself
+@ Polymorphism
+= One name, many forms. The same call behaves differently for different objects.
+* Compile time: overloading ;; Run time: overriding with virtual methods
+x speak() gives "Woof" for a dog and "Meow" for a cat.
++ New kinds can be added without changing old code
+- Run-time choice costs a little time
+# 2/03/05
+C++ is C with extra gears: you can still drive as in C, but you also have classes, templates and safer tools.
+w Constructor = runs when an object is made ;; Destructor = runs when it dies ;; Reference = another name for a variable ;; Template = a pattern for code with any type ;; Exception = a signal that something went wrong
+d LR Object created > Constructor > Object is used > Destructor > Memory returned
+@ Tokens, variables, types and operators
+= Like C, with bool, references, new and delete, and :: for scope. const makes a value fixed.
++ Type-safe constants
+- Many rules to learn
+@ Control statements
+= The same as in C, plus a range for loop: for (int x : list).
+> Menus, repeated input, searching
+@ Functions and parameter passing
+= By value (copy), by reference (int &x) or by pointer. Functions may have default arguments and be inline.
++ Reference: no copy, simple writing
+! Pass large objects as const reference: quick and safe.
+@ Classes and objects
+= private members are for the class only, protected ones also for children, public ones for all.
+* static member: one for the whole class ;; friend: an outsider with special permission ;; this: address of the present object
++ Data and functions stay together, protected
+@ Constructors and destructors
+= A constructor has the class name and no return type. Kinds: default, with parameters, copy. A destructor is ~ClassName().
++ No forgotten starting values; memory is given back by itself
+- A missing destructor for memory taken with new causes leaks
+! Parents are built first and destroyed last.
+@ Overloading
+= The same name with different parameters, or an operator with a new meaning for your class.
+x + can add two complex numbers.
+- Strange meanings confuse readers ;; :: . ?: and sizeof cannot be overloaded
+@ Inheritance
+= class Dog : public Animal. With virtual inheritance a shared grandparent appears only once.
++ Reuse
+- Parent and child become tightly bound; multiple inheritance can be ambiguous
+@ Virtual functions
+= The object, and not the pointer type, decides which function runs.
++ Real polymorphism
+- A hidden table (vtable) and pointer cost a little
+! A base class used through pointers needs a virtual destructor.
+@ Templates
+= Write once for any type: template <class T>. The compiler makes the needed versions.
++ Reuse without loss of speed ;; Base of the STL
+- Long error messages ;; Larger program
+@ Exception and event handling
+= try contains the risky work, throw reports a problem, catch deals with it. An event handler runs when something happens, such as a click.
++ Error code stays apart from normal code
+- Some cost; can be misused
+@ Streams and files
+= cin >> reads and cout << writes. ifstream reads a file and ofstream writes one.
+> Reports, settings, saved games
+@ Multifile programs
+= Declarations go into .h files and bodies into .cpp files. Only changed files are compiled again.
++ Teamwork, quicker building
+- Double inclusion must be stopped with include guards
+# 2/03/06
+A web page is like a house: HTML is the walls, CSS the paint, and JavaScript the electricity. A server far away sends it when you knock.
+w Browser = shows pages ;; Tag = a mark such as <b> ;; Client side = runs in your browser ;; Server side = runs on the server ;; DOM = the tree of a page in memory
+d raw sequenceDiagram;participant B as Browser;participant S as Web server;B->>S: Give me the page;S-->>B: HTML, CSS and JavaScript;B->>B: Draws the page and runs the script
+@ HTML
+= HyperText Markup Language gives the structure: headings, paragraphs, links, pictures, tables, forms.
++ Simple; works in every browser
+- Static: no logic of its own
+> Every web page
+! HTML is a markup language and not a programming language.
+@ DHTML
+= Not a language, but HTML + CSS + JavaScript + DOM used together, so that a page changes without loading again.
++ Quick reaction, less traffic
+- Browsers used to differ
+> Menus, checking forms, animation
+@ XML
+= A language to describe data with your own tags. It says what the data is, not how it looks.
+* Well-formed: correct tags ;; Valid: also follows a DTD or schema
+x <book><title>Logic</title></book>
++ Readable by people and machines
+- Long
+> Data exchange, settings, office files
+@ Scripting
+= Small programs that run without separate compiling. Client side: JavaScript. Server side: PHP, Python.
++ Client: fast, no trip to the server ;; Server: safe, can use the database
+- Client code can be seen and switched off by the user
+@ Java
+= An object-oriented language that compiles to bytecode for the JVM.
+* Portable ;; Safe: no direct pointers ;; Automatic garbage collection ;; Threads
++ Same program on every system
+- Needs a JVM and more memory
+> Business systems, Android, servers
+@ Servlets
+= Java programs on the server that answer web requests. Life: init once, service for each request, destroy at the end.
++ One process with many threads, so quicker than old CGI
+- Mixing HTML in Java is clumsy; JSP was made for that
+@ Applets
+= Small Java programs that ran inside the browser: init, start, paint, stop, destroy.
+- Security risks; modern browsers no longer run them
+! Still in the syllabus, but history in practice.
+# 2/03/07
+A sports crowd holds up coloured cards and together they make a picture. Each person is one dot. A computer screen does the same with millions of dots, called pixels.
+w Pixel = one dot ;; Resolution = number of dots ;; Frame buffer = memory that holds the picture ;; Refresh = drawing the picture again many times a second ;; Aliasing = stair-like edges
+d LR Program > Frame buffer > Display controller > Screen
+@ Video display devices
+= CRT shoots electrons at a coated glass. LCD opens and closes tiny light valves. LED and plasma cells give light themselves.
++ LCD: thin, low power ;; CRT: quick, good colours
+- CRT: heavy, high voltage ;; LCD: needs a light behind it
+@ Raster-scan systems
+= The beam goes row by row over the whole screen, like reading a page.
+x 1024 × 768 with 24 bits: 1024 × 768 × 3 bytes = 2.25 MB.
++ Realistic coloured areas ;; Same time for any picture
+- Large memory ;; Stairs on slanted lines
+> Televisions, monitors
+@ Random-scan systems
+= The beam draws only the lines of the picture, like a pen.
++ Smooth lines, little memory
+- No filled areas or photographs ;; Flicker with many lines
+> Old radar and engineering drawing
+@ Input devices
+= Tools that give position, choice, text or value: mouse, joystick, tablet, touch panel, scanner.
+> Mouse for pointing, tablet for drawing, scanner for pictures
+@ Points and lines
+= A line has endless points but the screen has dots. We must choose the nearest dots.
+- Slanted lines look like stairs (aliasing)
+> Everything on a screen is made of them
+@ Line drawing algorithms
+= DDA adds the slope step by step and rounds. Bresenham uses only whole numbers and a sign test.
++ DDA: simple ;; Bresenham: faster, no rounding errors
+- DDA: real numbers and rounding
+@ Midpoint circle and ellipse
+= Calculate one part and copy the rest by symmetry. A circle has 8 equal parts and an ellipse 4.
++ Only a small part is calculated
+@ Scan-line polygon fill
+= For each row find where it crosses the edges, sort the crossings and fill between pairs.
++ Quick for polygons
+- Needs edge lists
+@ Boundary fill and flood fill
+= Start at an inner point and spread to neighbours. Boundary fill stops at a border colour. Flood fill replaces one old colour.
+~ Pouring paint into a shape.
+- Deep recursion needs much stack
+> The bucket tool in drawing programs
+# 2/03/08
+When you drag, pinch and turn a photo on your phone, three operations happen: move, change size, rotate. Each is a small calculation on every point.
+w Matrix = a table of numbers ;; Homogeneous coordinates = (x, y, 1) in place of (x, y) ;; Window = the part of the world you choose ;; Viewport = the place on the screen ;; Clipping = cutting away what is outside
+d LR Model > World > Viewing window > Normalised > Screen
+@ Translation, scaling, rotation
+= Translation adds a distance. Scaling multiplies. Rotation turns by an angle.
+x Move (2, 3) by (4, 1): (6, 4). Scale by 2: (4, 6). Turn 90° to the left: (−3, 2).
+> Games, maps, drawing programs
+! Rotation and scaling are about the origin unless you first move the fixed point there.
+@ Reflection and shear
+= Reflection is a mirror image. Shear pushes the top sideways, like italic letters.
+x Mirror in the x-axis: (2, 3) becomes (2, −3).
+> Mirror pictures, slanted letters
+@ Homogeneous coordinates
+= With a third number 1, moving also becomes a matrix multiplication.
++ All changes join into one matrix
+- One more number for each point
+@ Composite transformations
+= Several changes in a row become one matrix.
+x Turn about a point P: move P to the origin, turn, move back.
++ One matrix does many steps
+- The order matters
+! The order matters: move then turn is not the same as turn then move.
+@ Transformation between coordinate systems
+= The same point is described from another corner or direction, like changing the starting point on a map.
+> Placing one drawing inside another
+@ Viewing pipeline and reference frame
+= The steps from the world to the screen. The viewing frame says where the camera stands and which way is up.
+> Moving and zooming a map
+@ Window to viewport
+= Keep the relative place: a point in the middle of the window goes to the middle of the viewport.
+- Different width-to-height ratios stretch the picture
+> Zoom and pan
+@ Line clipping
+= Keep only the part of a line inside the window.
+* Cohen-Sutherland: 4-bit codes for regions ;; Liang-Barsky: uses parameters, fewer divisions
++ No time is lost on invisible parts
+@ Polygon clipping
+= Sutherland-Hodgman cuts the polygon against one edge at a time.
+- Can give extra lines with concave shapes; Weiler-Atherton does not
+# 2/03/09
+Draw a box on flat paper so that it looks deep. You chose a viewpoint, drew far edges shorter and hid the back lines. 3D graphics does this by calculation.
+w Surface = the skin of an object ;; Mesh = a net of small polygons ;; Control point = a point that pulls a curve ;; Projection = 3D made flat ;; Rendering = making the final picture ;; Normal = a line standing straight on a surface
+d LR Build the object > Place it > Set camera and light > Project > Remove hidden parts > Shade
+@ Polygon surfaces
+= The object is covered with many small flat pieces, mostly triangles.
++ Simple and quick for hardware
+- Round things need very many pieces
+> Games, films
+@ Quadric surfaces
+= Surfaces with second-degree equations, such as sphere and ellipsoid.
++ Exact with few numbers
+- Only a few shapes
+@ Spline representation
+= Smooth curves made from short pieces that join without a corner.
+* C⁰: they touch ;; C¹: same direction and speed ;; C²: same bending
++ Smooth curves from few points
+> Car bodies, letters, animation paths
+@ Bezier curves and surfaces
+= Control points pull the curve. It starts at the first and ends at the last point.
++ Easy to understand ;; Stays inside the hull of its points
+- Moving one point changes the whole curve ;; More points, higher degree
+> Fonts, logos, car bodies
+@ B-spline curves and surfaces
+= Built from pieces, so the degree does not depend on the number of points.
++ Moving a point changes only the near part
+- Harder mathematics
+@ Illumination models
+= Rules for the brightness of a point: ambient (everywhere), diffuse (dull surface), specular (shining spot).
+x Phong model = ambient + diffuse + specular.
++ Makes flat pictures look solid
+- Simple models ignore light coming from other objects
+@ Polygon rendering methods
+= Flat: one shade for each piece. Gouraud: mixes corner colours. Phong: mixes the normals.
++ Flat: fastest ;; Gouraud: smooth and quick ;; Phong: best highlights
+- Flat: visible edges ;; Gouraud: may miss highlights ;; Phong: slowest
+@ Projection
+= Parallel projection keeps sizes. Perspective makes far things small, as the eye does.
++ Parallel: can be measured ;; Perspective: realistic
+> Parallel: engineering drawings ;; Perspective: games
+@ 3D viewing and clipping
+= The camera sees a box (parallel) or a cut pyramid called a frustum (perspective). Things outside are removed.
+> Games, flight simulators, building plans

@@ -6,6 +6,170 @@
 
 **Exam weight:** 17 questions in 11 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Plates in a pile: you take the top one. People in a queue: the first is served first. Train coaches: each is joined to the next. These are a stack, a queue and a linked list.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Data structure** | a way to arrange data |
+| **Index** | a position number |
+| **Node** | a box with data and a link |
+| **Pointer** | the address of another box |
+| **LIFO** | last in, first out |
+| **FIFO** | first in, first out |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Linear structures"]
+R --> A0["Array"]
+R --> A1["Linked list"]
+R --> A2["Stack"]
+R --> A3["Queue"]
+```
+
+### Arrays and their applications
+
+Equal boxes side by side with numbers.
+
+**Example:** Base 1000, 4-byte items, from 0: item 5 is at 1000 + 5 × 4 = 1020.
+
+**Advantages**
+
+- Any box at once, O(1)
+- Little extra memory
+
+**Disadvantages and limits**
+
+- Fixed size
+- Inserting in the middle moves the rest, O(n)
+
+**Where it is used**
+
+- Lists of marks, pictures, matrices, other structures
+
+### Sparse matrix: the basics
+
+A table that is mostly 0. Store only the others as (row, column, value).
+
+**Advantages**
+
+- Saves much memory
+
+**Disadvantages and limits**
+
+- Harder to calculate with
+
+**Where it is used**
+
+- Large networks, page links
+
+### Stacks: the basics
+
+Put (push) and take (pop) only at the top.
+
+```mermaid
+flowchart TD
+P[push: put on top] --> A[C, newest] --- B[B] --- C[A, oldest]
+A --> O[pop: C leaves first]
+```
+
+**Advantages**
+
+- Simple and fast, O(1)
+
+**Disadvantages and limits**
+
+- Only the top can be reached
+
+**Where it is used**
+
+- Undo button, function calls, checking brackets, expressions
+
+### Queues: the basics
+
+Enter at the back, leave at the front. A circular queue uses the freed places again. A deque works at both ends.
+
+```mermaid
+flowchart LR
+N0["Enter at the back"]
+N1["C"]
+N2["B"]
+N3["A"]
+N4["A leaves at the front"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+**Advantages**
+
+- Fair order
+
+**Disadvantages and limits**
+
+- A simple array queue wastes the front places
+
+**Where it is used**
+
+- Printer jobs, breadth-first search, CPU scheduling
+
+### Priority queues: the basics
+
+The most important leaves first, usually made with a heap.
+
+**Example:** Insert and remove take O(log n).
+
+**Where it is used**
+
+- Emergency ward, Dijkstra, event simulation
+
+### Linked lists: the basics
+
+Boxes anywhere in memory, each holding the address of the next.
+
+**Main points**
+
+- **Singly:** forward only
+- **Doubly:** both ways
+- **Circular:** last joins first
+
+```mermaid
+flowchart LR
+N0["Head"]
+N1["10"]
+N2["20"]
+N3["30"]
+N4["NULL"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+**Advantages**
+
+- Grows easily
+- Insert at a known place in O(1)
+
+**Disadvantages and limits**
+
+- No jump to item number 50
+- Extra memory for links
+
+**Where it is used**
+
+- Music lists, hash chains, free memory lists
+
 ## Learn
 
 ### The basics

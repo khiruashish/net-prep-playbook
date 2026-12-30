@@ -6,6 +6,117 @@
 
 **Exam weight:** 6 questions in 6 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+In a restaurant kitchen one cook cuts and another fries, using the same fridge. They are threads: workers inside one process, sharing its things.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Thread** | one line of work in a process |
+| **User thread** | managed by a library |
+| **Kernel thread** | managed by the kernel |
+| **Core** | one processing unit |
+| **Pool** | a group of waiting threads |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+subgraph Process
+C[Shared: code, data, files]
+T1[Thread 1: own stack, registers]
+T2[Thread 2: own stack, registers]
+end
+C --- T1
+C --- T2
+```
+
+### What a thread is
+
+A thread has its own stack, registers and program counter. It shares code, data and files.
+
+**Advantages**
+
+- Quick to create and switch
+- Program stays responsive
+- Easy sharing
+
+**Disadvantages and limits**
+
+- One bad thread can crash all
+- Shared data needs locks
+
+**Where it is used**
+
+- Browsers, games, web servers
+
+### Multicore programming: the basics
+
+Real parallel work on several cores.
+
+**Main points**
+
+- **Data parallelism:** same work, other data
+- **Task parallelism:** other work
+
+**Disadvantages and limits**
+
+- Hard to divide, balance and test
+
+### Multithreading models: the basics
+
+How user threads meet kernel threads.
+
+**Main points**
+
+- **Many-to-one:** cheap, but one block stops all
+- **One-to-one:** real parallelism, more cost
+- **Many-to-many:** flexible, complicated
+
+**Where it is used**
+
+- Linux and Windows use one-to-one
+
+### Thread libraries: the basics
+
+Ready functions to make and join threads: Pthreads, Windows threads, Java threads.
+
+**Advantages**
+
+- Programs are portable where the library exists
+
+### Implicit threading: the basics
+
+The compiler or library makes the threads for you: thread pools, OpenMP, Grand Central Dispatch.
+
+**Advantages**
+
+- Fewer mistakes
+
+**Disadvantages and limits**
+
+- Less control
+
+### Threading issues: the basics
+
+Does fork copy all threads or one? Which thread gets a signal? How do we stop a thread safely?
+
+**Main points**
+
+- **Asynchronous cancellation:** at once
+- **Deferred:** at a safe point
+- **Thread-local storage:** private data
+
+**Where it is used**
+
+- **Stop button in a browser:** the loading threads must be cancelled
+
 ## Learn
 
 ### The basics

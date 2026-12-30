@@ -6,6 +6,154 @@
 
 **Exam weight:** 28 questions in 12 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+How would you tell a computer that birds usually fly but penguins do not? Facts must be put into a form with which it can think. That is knowledge representation.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Fact** | a statement about the world |
+| **Rule** | if ... then |
+| **Inference** | getting new facts |
+| **Inheritance** | taking properties from above |
+| **Ontology** | agreed words and their relations |
+
+### The whole picture
+
+```mermaid
+flowchart BT
+T[Tweety] -->|is a| C[Canary]
+C -->|is a| B[Bird]
+B -->|is an| A[Animal]
+B -.->|can| F[Fly]
+```
+
+### Logic: the basics
+
+Facts as formulas: Bird(tweety).
+
+**Advantages**
+
+- Exact; safe conclusions
+
+**Disadvantages and limits**
+
+- Poor with "usually" and "perhaps"
+
+### Semantic networks
+
+A picture of things and links such as "is a" and "has".
+
+**Advantages**
+
+- Natural, easy to see
+
+**Disadvantages and limits**
+
+- Meaning of links is not fixed
+- Exceptions are difficult
+
+### Frames
+
+A form with slots: Bird: wings = 2, flies = yes (unless told otherwise).
+
+**Advantages**
+
+- Default values, everything in one place
+
+**Disadvantages and limits**
+
+- No standard way of reasoning
+
+### Rules
+
+IF fever AND cough THEN perhaps flu. Forward chaining: from facts to conclusion. Backward chaining: from a question to the facts.
+
+**Advantages**
+
+- Easy to add and to explain
+
+**Disadvantages and limits**
+
+- Many rules may conflict
+
+### Scripts
+
+The usual order of events: restaurant: enter, order, eat, pay, leave.
+
+**Advantages**
+
+- Fills in what was not said
+
+**Disadvantages and limits**
+
+- Fits only standard situations
+
+### Conceptual dependency
+
+Reduces sentences to a few basic actions, so different words with one meaning look alike.
+
+**Example:** "Give", "sell" and "present" are all a transfer of possession (ATRANS).
+
+**Disadvantages and limits**
+
+- Much work even for simple sentences
+
+### Ontologies
+
+A shared dictionary with classes, properties and relations.
+
+**Where it is used**
+
+- Medicine, Semantic Web, agents
+
+### Expert systems: the basics
+
+A program with the knowledge of an expert: knowledge base, inference engine, explanation, user interface.
+
+```mermaid
+flowchart LR
+U[User] <--> I[User interface] <--> E[Inference engine] <--> K[(Knowledge base)]
+X[Expert] --> K
+```
+
+**Advantages**
+
+- Always there, never tired, explains itself
+
+**Disadvantages and limits**
+
+- Narrow; knowledge is hard to collect
+- No common sense
+
+**Where it is used**
+
+- Diagnosis (MYCIN), repair, loans
+
+### Handling uncertainty: the basics
+
+Probability and Bayes, certainty factors, fuzzy logic, Dempster-Shafer.
+
+**Example:** "80% sure that it is flu."
+
+**Advantages**
+
+- Useful advice from incomplete facts
+
+**Disadvantages and limits**
+
+- The numbers are hard to get
+
+**Where it is used**
+
+- Diagnosis, weather, fault finding
+
 ## Learn
 
 ### The basics

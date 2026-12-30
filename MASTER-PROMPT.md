@@ -60,6 +60,7 @@ FILES
 - One page for each topic: paper-N/unit-NN/01-short-name.md, 02-short-name.md.
 - The page has these parts, as "##" headings, in this order. Leave out a part
   that has nothing in it.
+    ## Basics        every subtopic from zero: meaning, picture, features, advantages, limits, uses (made by tools/basics/build.py)
     ## Learn         the lesson, from zero, in "###" sections
     ## Exam notes    (Paper 2) the short, dense version: rules, tables, traps
     ## Practice      "### Quick check", then "### Questions"

@@ -6,6 +6,132 @@
 
 **Exam weight:** 14 questions in 9 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You tell a tailor, "Make me something nice." The result will disappoint you. "Blue cotton shirt, size 40, by Friday" works. Requirements are the clear order given to software makers.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Requirement** | what the software must do or be |
+| **Elicitation** | drawing out wishes |
+| **Actor** | someone who uses the system |
+| **Use case** | one goal of an actor |
+| **SRS** | the document with all requirements |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Elicit"]
+N1["Analyse"]
+N2["Specify"]
+N3["Review"]
+N4["Manage changes"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N0
+```
+
+### Functional requirements
+
+What the system does.
+
+**Example:** "The student can download the hall ticket."
+
+**Where it is used**
+
+- The basis for use cases and black-box tests
+
+### Non-functional requirements
+
+How well it does it: speed, safety, ease, availability.
+
+**Example:** "The page opens within 2 seconds for 1,000 users."
+
+**Disadvantages and limits**
+
+- Often forgotten, and costly to add later
+
+**Where it is used**
+
+- The basis for performance and security tests
+
+> **Common mistake:** Write numbers. "Fast" cannot be tested.
+
+### Eliciting requirements
+
+Interview, questionnaire, watching people at work, workshop, prototype.
+
+**Disadvantages and limits**
+
+- People do not always know what they want
+- Different people want different things
+
+### Developing use cases
+
+Tell a story: who, what goal, normal steps, what can go wrong.
+
+```mermaid
+flowchart LR
+S((Student)) --> A([Apply for exam])
+S --> B([Download hall ticket])
+O((Officer)) --> C([Check application])
+```
+
+**Advantages**
+
+- Easy for customers to check
+
+**Disadvantages and limits**
+
+- Does not show non-functional needs well
+
+### Requirement analysis and modelling
+
+Turn words into pictures: data flow diagram, ER diagram, class, state and activity diagrams.
+
+**Main points**
+
+- **DFD:** how data moves
+- **State diagram:** how one object changes
+
+**Advantages**
+
+- Finds gaps early
+
+### Requirements review
+
+Several people read the document to find unclear, missing or conflicting points.
+
+**Advantages**
+
+- The cheapest time to correct a mistake
+
+### SRS document
+
+The agreement between customer and developer: what is to be built, and not how.
+
+**Main points**
+
+- Correct
+- Complete
+- Clear
+- Consistent
+- Testable
+- Traceable
+
+**Where it is used**
+
+- Basis for design, testing, cost and contract
+
 ## Learn
 
 ### The basics

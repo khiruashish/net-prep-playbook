@@ -6,6 +6,120 @@
 
 **Exam weight:** 2 questions in 2 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Ten friends in ten cities write one book. They need messages, common rules, and a plan if one falls ill. A distributed system is computers in this situation.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Node** | one computer |
+| **Transparency** | the user does not notice the distribution |
+| **Fault tolerance** | working in spite of failures |
+| **Scalable** | can grow |
+| **Stateless** | the server remembers nothing about clients |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+U[User] --> N((Network))
+N --- A[Computer A]
+N --- B[Computer B]
+N --- C[Computer C]
+```
+
+### What a distributed system is
+
+Independent computers that look like one to the user.
+
+**Advantages**
+
+- Sharing
+- Speed
+- Works if one fails
+- Grows easily
+
+**Disadvantages and limits**
+
+- No common clock
+- Network trouble
+- Harder security
+
+**Where it is used**
+
+- Search engines, cloud, banking
+
+### Types of network-based operating systems
+
+Network OS: you know the other machines and log in. Distributed OS: you see one system, and it may move data, work or processes.
+
+**Advantages**
+
+- **Network OS:** simple
+- **Distributed OS:** comfortable
+
+**Disadvantages and limits**
+
+- **Network OS:** the user must know where things are
+- **Distributed OS:** hard to build
+
+### Network structure
+
+LAN: small area, fast. WAN: large area, slower. Topologies differ in cost, speed and safety.
+
+**Where it is used**
+
+- LAN inside a site, WAN between sites
+
+### Communication structure and protocols
+
+Naming, routing, connection and conflict handling. Protocols come in layers (OSI, TCP/IP).
+
+**Advantages**
+
+- Common rules let different machines work together
+
+### Robustness: the basics
+
+Detect a failure with regular "I am alive" messages, change the arrangement, and bring the machine back.
+
+**Where it is used**
+
+- Services that must run all day and night
+
+> **Common mistake:** Silence does not tell whether the machine or the line is dead.
+
+### Design issues: the basics
+
+Transparency, fault tolerance, scalability, heterogeneity, security, order of events.
+
+**Main points**
+
+- **Lamport clock:** numbers that give events an order
+
+**Disadvantages and limits**
+
+- **You cannot have everything:** more copies are safer but harder to keep equal
+
+### Distributed file systems: the basics
+
+Files on other machines look like your own: NFS, AFS.
+
+**Advantages**
+
+- Same files everywhere
+
+**Disadvantages and limits**
+
+- Copies in caches may be old
+- Stateless servers recover easily, stateful ones are quicker
+
 ## Learn
 
 ### The basics

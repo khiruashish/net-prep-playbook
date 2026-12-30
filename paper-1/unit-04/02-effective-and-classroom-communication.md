@@ -4,6 +4,153 @@
 
 **Syllabus covered:** effective communication: verbal and non-verbal, inter-cultural and group communication, classroom communication; barriers to effective communication.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A joke that makes one room laugh may insult another. Effective communication means that the message is understood as you meant it and leads to the wanted response.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Verbal** | with words |
+| **Non-verbal** | without words |
+| **Intercultural** | between people of different cultures |
+| **Barrier** | something that blocks meaning |
+| **Empathy** | feeling from the other person's side |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Think about the listener"]
+N1["Use clear words"]
+N2["Watch the reaction"]
+N3["Ask for feedback"]
+N4["Correct"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Effective communication
+
+Seven words beginning with C are a good checklist: clear, concise, concrete, correct, coherent, complete and courteous.
+
+**Advantages**
+
+- Saves time
+- Prevents conflict
+- Builds trust
+
+**Disadvantages and limits**
+
+- Needs preparation and listening, which many people skip
+
+### Verbal communication
+
+Uses language, spoken or written. Choose short, exact words that the listener already knows.
+
+**Where it is used**
+
+- Lectures, instructions, reports
+
+### Non-verbal communication: the basics
+
+Uses the body, voice, space and time.
+
+**Main points**
+
+- **Kinesics:** body movement
+- **Oculesics:** eyes
+- **Haptics:** touch
+- **Proxemics:** distance
+- **Paralanguage:** tone and speed
+- **Chronemics:** use of time
+
+**Advantages**
+
+- Supports words, works without a common language
+
+**Disadvantages and limits**
+
+- Meanings differ between cultures
+
+**Where it is used**
+
+- Teaching, interviews, sign language
+
+> **Common mistake:** If words and body disagree, people usually believe the body.
+
+### Intercultural communication
+
+People from different cultures give different meanings to the same sign. In high-context cultures much is left unsaid; in low-context cultures things are said directly.
+
+**Advantages**
+
+- Wider views
+- Needed in global work
+
+**Disadvantages and limits**
+
+- Risk of stereotypes
+- Language and custom gaps
+
+**Where it is used**
+
+- Universities, tourism, international teams
+
+### Group communication: the basics
+
+Several people share ideas for a common aim: a meeting, seminar, panel or group discussion.
+
+**Advantages**
+
+- More ideas
+- Shared decisions are accepted more easily
+
+**Disadvantages and limits**
+
+- Slow
+- A few people may dominate
+- **Groupthink:** nobody dares to disagree
+
+### Classroom communication: the basics
+
+The teacher and students exchange meaning through talk, questions, board, gestures and silence.
+
+**Main points**
+
+- Ask open questions
+- Wait a few seconds for an answer
+- Use names
+- Move and look at all parts of the room
+
+**Where it is used**
+
+- Teaching, giving feedback, keeping order without anger
+
+### Barriers to communication
+
+A barrier is anything between the meaning sent and the meaning received.
+
+**Main points**
+
+- **Physical:** noise, distance
+- **Language:** hard words
+- **Psychological:** fear, anger, prejudice
+- **Cultural:** different customs
+- **Organisational:** too many levels
+- **Technical:** poor network
+
+**Where it is used**
+
+- **Cure:** simple words, active listening, feedback, a quiet place and respect
+
 ## Learn
 
 ### What makes it effective?

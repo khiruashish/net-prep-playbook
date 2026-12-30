@@ -6,6 +6,134 @@
 
 **Exam weight:** 14 questions in 10 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A cook reads step 1 of a recipe, does it, reads step 2, and so on. A basic computer does the same: fetch an instruction, understand it, do it, go on.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Instruction** | one order to the CPU |
+| **Opcode** | what to do |
+| **Address** | where the data is |
+| **Program counter** | where the next instruction is |
+| **Accumulator** | the main working register |
+| **Interrupt** | a call for attention |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Fetch"]
+N1["Decode"]
+N2["Find the operand"]
+N3["Execute"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N0
+```
+
+### Stored-program organisation
+
+Program and data lie in the same memory. To change the job, change the program and not the wires.
+
+**Advantages**
+
+- One machine, many jobs
+
+**Disadvantages and limits**
+
+- CPU waits for memory (the von Neumann bottleneck)
+- A wrong program can damage itself
+
+### Computer registers
+
+Each register has one duty.
+
+**Main points**
+
+- **PC:** next address
+- **AR:** address for memory
+- **DR:** data from memory
+- **IR:** present instruction
+- **AC:** accumulator
+- **TR:** temporary
+
+**Advantages**
+
+- Faster than memory
+
+**Disadvantages and limits**
+
+- Only a few
+
+### Computer instructions
+
+Three kinds in the basic computer: memory-reference, register-reference and input-output.
+
+**Example:** A 16-bit word: 1 bit for indirect, 3 for the opcode, 12 for the address.
+
+**Where it is used**
+
+- Together they must be able to move, calculate, decide and do input-output
+
+### Timing and control
+
+A clock gives the beat and the control unit opens the right paths in each beat.
+
+**Main points**
+
+- **Hardwired:** built from gates, fast, hard to change
+- **Microprogrammed:** read from a small memory, slower, easy to change
+
+**Advantages**
+
+- **Hardwired:** fast
+- **Microprogrammed:** easy to change
+
+**Disadvantages and limits**
+
+- **Hardwired:** hard to change
+- **Microprogrammed:** slower
+
+### Instruction cycle: the basics
+
+Fetch, decode, read the effective address if indirect, execute. Then again.
+
+**Picture it:** Reading, understanding and doing each line of a list.
+
+**Where it is used**
+
+- Every program, from a game to a payroll, is only this cycle repeated
+
+### Memory-reference instructions
+
+They use data in memory: AND, ADD, LDA (load), STA (store), BUN (jump), BSA (call), ISZ (add 1 and skip if zero).
+
+**Disadvantages and limits**
+
+- Each memory visit costs time
+
+### Input-output and interrupt: the basics
+
+A flag shows that a device is ready. The CPU can keep asking (polling), or the device can call (interrupt).
+
+**Picture it:** Looking at the door every minute, or fitting a doorbell.
+
+**Advantages**
+
+- **Interrupt:** CPU does other work meanwhile
+
+**Disadvantages and limits**
+
+- **Interrupt:** extra hardware, and saving the present work costs time
+
 ## Learn
 
 ### The basics

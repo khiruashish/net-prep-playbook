@@ -6,6 +6,116 @@
 
 **Exam weight:** 11 questions in 7 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Press a bell and it rings only while you press: no memory. Press a light switch and the light stays on: memory. A flip-flop is a switch that remembers one bit.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Clock** | a regular beat of 0 and 1 |
+| **Edge** | the moment of change |
+| **State** | what is stored now |
+| **Latch** | follows the input while enabled |
+| **Flip-flop** | changes only at a clock edge |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Input"]
+N1["Logic"]
+N2["Flip-flops"]
+N3["Output"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+### Sequential circuits
+
+The output depends on the inputs now and on what happened before. Synchronous circuits change with a clock; asynchronous circuits change at once.
+
+**Advantages**
+
+- Can count, store and follow steps
+
+**Disadvantages and limits**
+
+- Need a clock and careful timing
+
+**Where it is used**
+
+- Counters, traffic lights, processors
+
+### Flip-flops: the basics
+
+A flip-flop stores one bit until told to change.
+
+**Main points**
+
+- **SR:** set and reset; 1, 1 is forbidden
+- **JK:** like SR, but 1, 1 toggles
+- **D:** stores D
+- **T:** toggles when T = 1
+
+**Advantages**
+
+- JK has no forbidden input
+- D is the simplest to use
+
+**Disadvantages and limits**
+
+- Each bit needs its own flip-flop
+- Setup and hold times must be obeyed
+
+**Where it is used**
+
+- Registers, counters, memory
+
+### Registers
+
+A row of flip-flops that stores a word. A shift register moves the bits one place at each clock.
+
+**Where it is used**
+
+- Serial to parallel conversion, multiply or divide by 2
+
+### Counters
+
+A register that goes through a fixed order of states. In a ripple counter one flip-flop drives the next. In a synchronous counter all share the clock.
+
+**Example:** n flip-flops count at most 2ⁿ states: 3 count 0 to 7.
+
+**Advantages**
+
+- **Ripple:** simple
+- **Synchronous:** fast
+
+**Disadvantages and limits**
+
+- **Ripple:** delays add up
+- **Synchronous:** more gates
+
+**Where it is used**
+
+- Digital clocks, counting events, frequency division
+
+### Memory unit: the basics
+
+Many registers with an address each. Give an address and say read or write.
+
+**Example:** 1024 words of 8 bits: 10 address lines and 8 data lines.
+
+**Where it is used**
+
+- Main memory, cache, registers of small devices
+
 ## Learn
 
 ### The basics

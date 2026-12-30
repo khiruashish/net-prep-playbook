@@ -4,6 +4,102 @@
 
 **Syllabus covered:** digital initiatives in higher education; ICT and governance.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A student in a village opens a phone and listens to a professor 2,000 km away, then keeps her marksheet safe online. Digital initiatives aim to make this normal.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Digital initiative** | a government programme that uses technology |
+| **Repository** | an online store of documents |
+| **Portal** | one entry page to many services |
+| **e-Governance** | government service through ICT |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Digital initiatives"]
+R --> A0["Learn - SWAYAM and SWAYAM Prabha"]
+R --> A1["Read - National Digital Library"]
+R --> A2["Research - Shodhganga"]
+R --> A3["Laboratory - Virtual Labs"]
+R --> A4["Records - DigiLocker and academic bank of credits"]
+```
+
+### Learning platforms
+
+SWAYAM gives online courses and SWAYAM Prabha gives lessons by television.
+
+**Advantages**
+
+- Free learning for everyone
+
+**Disadvantages and limits**
+
+- Needs language choice, devices and self-discipline
+
+### Digital libraries
+
+The National Digital Library of India lets you search books, papers and videos from many libraries in one place. e-ShodhSindhu gives colleges access to journals.
+
+**Advantages**
+
+- Open day and night
+- Saves space and cost
+
+**Disadvantages and limits**
+
+- Copyright limits some items
+
+### Research services
+
+Shodhganga stores Indian theses. ShodhGangotri stores research proposals. Similarity software helps to find copying.
+
+**Where it is used**
+
+- Reviewing earlier work, avoiding repeated topics
+
+### Virtual Labs
+
+Experiments done through a computer, by simulation or with real equipment at a distance.
+
+**Advantages**
+
+- Safe, cheap, repeatable
+
+**Disadvantages and limits**
+
+- No real touch or smell
+- Skills of the hand are not trained
+
+### ICT and governance
+
+Government services move online: certificates, taxes, payments, complaints. The usual groups are government to citizen (G2C), to business (G2B), to government (G2G) and to employees (G2E).
+
+**Advantages**
+
+- Speed
+- Openness
+- Less corruption
+- Service from home
+
+**Disadvantages and limits**
+
+- Digital divide
+- Data security
+- Fear of change among staff
+
+**Where it is used**
+
+- DigiLocker, UMANG, e-tendering, online RTI
+
 ## Learn
 
 > Schemes change. The list follows the [Unit 8 notes](../08-ict.md), checked on 26 December 2026. Look at [education.gov.in](https://www.education.gov.in/) again before your exam.

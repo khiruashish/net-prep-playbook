@@ -4,6 +4,133 @@
 
 **Syllabus covered:** ICT: general abbreviations and terminology.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A kitchen takes vegetables (input), cooks them (process), keeps some in the fridge (storage) and serves a dish (output). A computer does the same with data.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Hardware** | parts you can touch |
+| **Software** | instructions |
+| **CPU** | the part that carries out instructions |
+| **RAM** | quick working memory, lost when power goes |
+| **ROM** | memory that keeps its content |
+| **Bit** | 0 or 1 |
+| **Byte** | 8 bits |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Input"]
+N1["Process in the CPU"]
+N2["Output"]
+N0 --> N1
+N1 --> N2
+```
+
+### What ICT means
+
+Information and Communication Technology: all tools that store, change and send information, from radio to smartphone.
+
+**Advantages**
+
+- Speed
+- Reach
+- Easy sharing
+
+**Disadvantages and limits**
+
+- **Digital divide:** not all have access
+- Health and privacy risks
+
+**Where it is used**
+
+- Education, banking, health, government
+
+### Input and output devices
+
+Input devices bring data in: keyboard, mouse, scanner, microphone. Output devices bring results out: monitor, printer, speaker.
+
+**Where it is used**
+
+- Choosing equipment for a classroom or an office
+
+> **Common mistake:** A touch screen is both.
+
+### Memory and storage
+
+RAM is your desk: quick but cleared at the end of the day. A disk is your cupboard: slower but it keeps things.
+
+**Main points**
+
+- **Order of speed:** registers, cache, RAM, SSD, hard disk
+- **Sizes:** KB, MB, GB, TB, each about a thousand times the last
+
+**Advantages**
+
+- **RAM:** fast
+- **Disk:** large, keeps data
+
+**Disadvantages and limits**
+
+- **RAM:** empties when power goes
+- **Disk:** slower
+
+### Software: the basics
+
+System software runs the machine (Windows, Linux, Android). Application software does your work (word processor, browser).
+
+**Main points**
+
+- **Open source:** anyone can see and change the code
+- **Proprietary:** owned by a company
+
+**Where it is used**
+
+- System software runs the machine; application software does your work
+
+### Number systems: the basics
+
+Computers use base 2 because a switch has two states. Base 8 and base 16 are short ways to write base 2.
+
+**Example:** 1101 in base 2 = 8 + 4 + 0 + 1 = 13.
+
+**Where it is used**
+
+- Colours, addresses, machine code
+
+### Common abbreviations
+
+Learn the full form together with the use.
+
+**Main points**
+
+- **URL:** address of a page
+- **HTTP:** rules for sending pages
+- **PDF:** fixed-layout file
+- **OCR:** turns a picture of text into text
+- **GPS:** finds position
+- **USB:** connects devices
+
+**Advantages**
+
+- Easy marks if you learn a few each day
+
+### Security words
+
+A virus joins a file, a worm spreads alone, phishing tricks you into giving secrets, and a firewall checks traffic.
+
+**Where it is used**
+
+- Strong passwords, updates, backups and care with links
+
 ## Learn
 
 This unit will be easy for you as an engineer. The risk is in full forms and in simple definitions, so practise those.

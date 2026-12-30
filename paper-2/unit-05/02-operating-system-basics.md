@@ -6,6 +6,151 @@
 
 **Exam weight:** 12 questions in 9 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A hotel manager gives rooms, orders food, keeps guests apart and solves quarrels. The guests never see the kitchen. An operating system is the manager and programs are the guests.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Kernel** | the core that is always in memory |
+| **User mode** | limited rights |
+| **Kernel mode** | full rights |
+| **System call** | a request to the kernel |
+| **Boot** | start the computer |
+| **Shell** | the program that takes your commands |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["You"]
+N1["Application"]
+N2["System call"]
+N3["Kernel"]
+N4["Hardware"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### What an operating system does
+
+It manages the hardware and gives programs a simple, safe way to use it.
+
+**Advantages**
+
+- Easy use
+- Fair sharing
+- Protection
+
+**Disadvantages and limits**
+
+- Uses memory and time itself
+
+**Where it is used**
+
+- Windows, Linux, macOS, Android
+
+### Operations and services
+
+Running programs, input-output, files, communication, error finding, accounts, protection.
+
+**Main points**
+
+- **Multiprogramming:** keep the CPU busy with another job
+- **Time sharing:** quick turns, so that everyone feels served
+- **Real-time:** answer before a deadline
+
+**Where it is used**
+
+- Everything a program cannot or must not do itself
+
+### System calls
+
+The only official door from a program to the kernel: fork, read, write, open, exit.
+
+**Picture it:** A bank counter: you fill in a form, and staff open the vault.
+
+**Advantages**
+
+- Safe
+
+**Disadvantages and limits**
+
+- Crossing the border takes time
+
+### Operating-system structure
+
+How the inside is arranged.
+
+**Main points**
+
+- **Monolithic:** everything together; fast, but one fault may stop all
+- **Layered:** easy to test, slower
+- **Microkernel:** tiny core, others outside; safe, more messages
+- **Modules:** parts are added while running (Linux)
+
+```mermaid
+flowchart TD
+N0["Applications"]
+N1["System calls"]
+N2["Kernel: processes, memory, files"]
+N3["Drivers"]
+N4["Hardware"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+**Where it is used**
+
+- MINIX (microkernel), Linux (modules), old UNIX (monolithic)
+
+### Design and implementation
+
+Policy says what, mechanism says how. Keep them apart.
+
+**Example:** Mechanism: a timer. Policy: how many milliseconds each process gets.
+
+**Advantages**
+
+- Written in a high-level language such as C, the system can move to other machines
+
+**Disadvantages and limits**
+
+- Some small parts must still be in assembly
+
+### System boot: the basics
+
+Power on → firmware checks the parts → boot loader → kernel → first process → login.
+
+```mermaid
+flowchart LR
+N0["Power"]
+N1["Firmware check"]
+N2["Boot loader"]
+N3["Kernel"]
+N4["First process"]
+N5["Login"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+```
+
+**Where it is used**
+
+- Knowing the steps helps to find why a computer does not start
+
 ## Learn
 
 ### The basics

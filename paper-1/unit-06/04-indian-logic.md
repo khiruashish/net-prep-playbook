@@ -4,6 +4,170 @@
 
 **Syllabus covered:** means of knowledge; pramanas: pratyaksha, anumana, upamana, shabda, arthapatti, anupalabdhi; structure and kinds of anumana; vyapti; hetvabhasas.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You see smoke on a hill and say, "There is a fire." You did not see the fire. You used a known link: where there is smoke, there is fire. Indian logic studied exactly this step.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Prama** | true knowledge |
+| **Pramana** | a means of true knowledge |
+| **Paksha** | the place or thing discussed (the hill) |
+| **Sadhya** | what is to be proved (fire) |
+| **Hetu** | the reason (smoke) |
+| **Vyapti** | the unfailing link between reason and result |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Six pramanas"]
+R --> A0["Pratyaksha - seeing"]
+R --> A1["Anumana - inferring"]
+R --> A2["Upamana - comparing"]
+R --> A3["Shabda - reliable word"]
+R --> A4["Arthapatti - supposing"]
+R --> A5["Anupalabdhi - not finding"]
+```
+
+### Pratyaksha (perception)
+
+Knowledge through direct contact of the senses with a thing. It is the base of the other means.
+
+**Example:** You touch ice and know that it is cold.
+
+**Advantages**
+
+- Direct and strong
+
+**Disadvantages and limits**
+
+- **Senses can deceive:** a rope may look like a snake
+
+### Anumana (inference)
+
+Knowledge that follows from a sign. "Anu" means after: it comes after an earlier perception.
+
+**Example:** There is smoke on the hill, so there is fire on the hill.
+
+**Where it is used**
+
+- Science, medicine, detective work
+
+### Structure of anumana
+
+The Nyaya school uses five steps to convince another person.
+
+**Main points**
+
+- **Pratijna:** the hill has fire
+- **Hetu:** because it has smoke
+- **Udaharana:** whatever has smoke has fire, like a kitchen
+- **Upanaya:** this hill has such smoke
+- **Nigamana:** so the hill has fire
+
+**Where it is used**
+
+- **Clear debate:** say it, give the reason, show an example, apply it, conclude
+
+### Kinds of anumana
+
+By purpose: svartha (for oneself) and parartha (for others, with five steps). By time: purvavat (cause to effect), sheshavat (effect to cause) and samanyatodrishta (by general likeness).
+
+**Example:** Dark clouds, so it will rain: purvavat. River in flood, so it rained above: sheshavat.
+
+**Where it is used**
+
+- **Medicine:** from symptom to disease; weather: from cloud to rain
+
+### Upamana (comparison)
+
+Knowledge of a new thing through its likeness to a known one.
+
+**Example:** "A gavaya looks like a cow." In the forest you see such an animal and know its name.
+
+**Disadvantages and limits**
+
+- Weak if the likeness is only on the surface
+
+**Where it is used**
+
+- Recognising a new animal or plant from a description
+
+### Shabda (verbal testimony)
+
+Knowledge from the words of a trustworthy person or text.
+
+**Advantages**
+
+- Lets us know things we cannot check ourselves
+
+**Disadvantages and limits**
+
+- Depends on how reliable the speaker is
+
+### Arthapatti (implication)
+
+Supposing a fact because nothing else can explain what we know.
+
+**Example:** Devadatta is fat and does not eat by day. So he eats at night.
+
+**Where it is used**
+
+- Explaining facts that seem to disagree
+
+### Anupalabdhi (non-apprehension)
+
+Knowing that a thing is absent because it would be seen if it were there.
+
+**Example:** There is no pot on this table.
+
+**Disadvantages and limits**
+
+- Works only if the thing could have been noticed
+
+**Where it is used**
+
+- "There is no book on the table"
+
+### Vyapti: the basics
+
+The invariable relation between reason and result. Without vyapti there is no valid inference.
+
+**Advantages**
+
+- Makes inference trustworthy
+
+**Disadvantages and limits**
+
+- One counter-example destroys it
+
+> **Common mistake:** Smoke always has fire, but fire need not have smoke: a red-hot iron ball has none. The link has a direction.
+
+### Hetvabhasa (fallacies of inference)
+
+The reason only looks like a reason.
+
+**Main points**
+
+- **Asiddha:** the reason is not there
+- **Viruddha:** it proves the opposite
+- **Savyabhichara (anaikantika):** it is found also where the result is absent
+- **Satpratipaksha:** an equal opposite reason exists
+- **Badhita:** stronger knowledge denies it
+
+**Example:** "The sky-lotus is fragrant because it is a lotus": there is no sky-lotus, so the reason is asiddha.
+
+**Where it is used**
+
+- Testing whether a reason really proves the claim
+
 ## Learn
 
 ### The question: how do we know?

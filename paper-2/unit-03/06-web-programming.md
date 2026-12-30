@@ -6,6 +6,150 @@
 
 **Exam weight:** 21 questions in 13 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A web page is like a house: HTML is the walls, CSS the paint, and JavaScript the electricity. A server far away sends it when you knock.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Browser** | shows pages |
+| **Tag** | a mark such as &lt;b> |
+| **Client side** | runs in your browser |
+| **Server side** | runs on the server |
+| **DOM** | the tree of a page in memory |
+
+### The whole picture
+
+```mermaid
+sequenceDiagram
+participant B as Browser
+participant S as Web server
+B->>S: Give me the page
+S-->>B: HTML, CSS and JavaScript
+B->>B: Draws the page and runs the script
+```
+
+### HTML
+
+HyperText Markup Language gives the structure: headings, paragraphs, links, pictures, tables, forms.
+
+**Advantages**
+
+- Simple; works in every browser
+
+**Disadvantages and limits**
+
+- **Static:** no logic of its own
+
+**Where it is used**
+
+- Every web page
+
+> **Common mistake:** HTML is a markup language and not a programming language.
+
+### DHTML
+
+Not a language, but HTML + CSS + JavaScript + DOM used together, so that a page changes without loading again.
+
+**Advantages**
+
+- Quick reaction, less traffic
+
+**Disadvantages and limits**
+
+- Browsers used to differ
+
+**Where it is used**
+
+- Menus, checking forms, animation
+
+### XML
+
+A language to describe data with your own tags. It says what the data is, not how it looks.
+
+**Main points**
+
+- **Well-formed:** correct tags
+- **Valid:** also follows a DTD or schema
+
+**Example:** &lt;book>&lt;title>Logic&lt;/title>&lt;/book>
+
+**Advantages**
+
+- Readable by people and machines
+
+**Disadvantages and limits**
+
+- Long
+
+**Where it is used**
+
+- Data exchange, settings, office files
+
+### Scripting
+
+Small programs that run without separate compiling. Client side: JavaScript. Server side: PHP, Python.
+
+**Advantages**
+
+- **Client:** fast, no trip to the server
+- **Server:** safe, can use the database
+
+**Disadvantages and limits**
+
+- Client code can be seen and switched off by the user
+
+### Java
+
+An object-oriented language that compiles to bytecode for the JVM.
+
+**Main points**
+
+- Portable
+- **Safe:** no direct pointers
+- Automatic garbage collection
+- Threads
+
+**Advantages**
+
+- Same program on every system
+
+**Disadvantages and limits**
+
+- Needs a JVM and more memory
+
+**Where it is used**
+
+- Business systems, Android, servers
+
+### Servlets
+
+Java programs on the server that answer web requests. Life: init once, service for each request, destroy at the end.
+
+**Advantages**
+
+- One process with many threads, so quicker than old CGI
+
+**Disadvantages and limits**
+
+- Mixing HTML in Java is clumsy; JSP was made for that
+
+### Applets
+
+Small Java programs that ran inside the browser: init, start, paint, stop, destroy.
+
+**Disadvantages and limits**
+
+- Security risks; modern browsers no longer run them
+
+> **Common mistake:** Still in the syllabus, but history in practice.
+
 ## Learn
 
 ### The basics

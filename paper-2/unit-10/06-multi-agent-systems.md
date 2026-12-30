@@ -6,6 +6,130 @@
 
 **Exam weight:** 2 questions in 2 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Ants have no manager, yet they build a city. Many simple beings that talk to each other solve big tasks. Multi-agent systems copy this idea.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Agent** | a program that decides for itself |
+| **Autonomy** | acting without orders |
+| **Protocol** | rules of conversation |
+| **Negotiation** | reaching an agreement |
+| **Ontology** | shared meaning of words |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+A[Buyer agent] -->|I need 10 chairs| B[Seller agent 1]
+A -->|I need 10 chairs| C[Seller agent 2]
+B -->|offer 900| A
+C -->|offer 850| A
+```
+
+### Agents and objects
+
+An object does what it is told. An agent decides whether to do it.
+
+**Picture it:** "Objects do it for free; agents do it because they want to."
+
+**Where it is used**
+
+- Use objects for obedient parts, agents for partners with their own aims
+
+### Agents and expert systems
+
+An expert system gives advice when asked. An agent also senses, acts and talks with others.
+
+**Where it is used**
+
+- **Expert system:** advice on a disease
+- **Agent:** watches the patient and calls for help
+
+### Structure of a multi-agent system
+
+Agents, environment, a way to talk, rules and roles, and a directory: who can do what?
+
+**Advantages**
+
+- Parallel, robust, grows easily
+
+**Disadvantages and limits**
+
+- Hard to predict and test
+- Much talking
+
+**Where it is used**
+
+- Traffic, energy networks, trade, robots
+
+### Agent communication: the basics
+
+Messages with a purpose: ask, tell, offer, accept. Languages: KQML, FIPA-ACL.
+
+**Advantages**
+
+- Agents by different makers can work together
+
+**Disadvantages and limits**
+
+- Only if they also share the meaning of words
+
+### Semantic Web
+
+Web pages with meaning for machines.
+
+**Main points**
+
+- **RDF:** subject, predicate, object
+- **OWL:** describes classes
+- **SPARQL:** asks questions
+
+```mermaid
+flowchart LR
+A[Tagore] -->|wrote| B[Gitanjali]
+A -->|born in| C[Kolkata]
+```
+
+**Advantages**
+
+- Machines can combine facts from many sites
+
+**Disadvantages and limits**
+
+- Somebody must write the descriptions
+
+### Knowledge sharing with ontologies
+
+Both sides use the same word for the same thing. "Price" means with or without tax?
+
+**Advantages**
+
+- No misunderstanding
+
+**Disadvantages and limits**
+
+- Agreeing on the words takes long
+
+### Agent development tools: the basics
+
+JADE (Java), Jason, NetLogo (simulation).
+
+**Advantages**
+
+- Messages and directories are ready to use
+
+**Disadvantages and limits**
+
+- Each tool must be learned
+
 ## Learn
 
 ### The basics

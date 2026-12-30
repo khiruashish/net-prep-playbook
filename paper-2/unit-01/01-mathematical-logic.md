@@ -6,6 +6,164 @@
 
 **Exam weight:** 43 questions in 19 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A lift door says: "If the door is closed and a button is pressed, move." A machine cannot guess, so every sentence must be clearly true or false. Mathematical logic is the grammar of such sentences.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Proposition** | a sentence that is true or false |
+| **T, F** | true, false |
+| **¬** | not |
+| **∧** | and |
+| **∨** | or |
+| **→** | if ... then |
+| **↔** | exactly when |
+| **Predicate** | a sentence with a blank, such as "x is even" |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Everyday sentence"]
+N1["Letters and symbols"]
+N2["Truth table or rules"]
+N3["Sure conclusion"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+### Propositional logic
+
+We give each simple sentence a letter and join letters with symbols. "It rains" is p, "the road is wet" is q, and p → q is "if it rains, the road is wet".
+
+**Main points**
+
+- Only two values
+- Whole sentences are the smallest parts
+- **A truth table lists every case:** n letters need 2ⁿ rows
+
+**Advantages**
+
+- Easy to check by machine
+- Always decidable
+
+**Disadvantages and limits**
+
+- Cannot look inside a sentence
+- Cannot say "all" or "some"
+- Tables grow very fast
+
+**Where it is used**
+
+- Digital circuits
+- Conditions in programs
+- Rules in expert systems
+
+> **Common mistake:** p → q is false only when p is true and q is false. If it does not rain, the promise is not broken.
+
+### Propositional equivalences: the basics
+
+Two formulas are equivalent if their truth tables match in every row, like 2 + 3 and 5.
+
+**Main points**
+
+- **De Morgan:** ¬(p ∧ q) ≡ ¬p ∨ ¬q
+- **Implication:** p → q ≡ ¬p ∨ q
+- **Contrapositive:** p → q ≡ ¬q → ¬p
+- **Tautology:** always true
+- **Contradiction:** always false
+
+**Example:** "Not (tall and rich)" means "not tall or not rich". It does not mean "neither".
+
+**Where it is used**
+
+- Making conditions and circuits simpler
+
+### Normal forms: the basics
+
+A normal form is one fixed shape for every formula. CNF is an AND of ORs. DNF is an OR of ANDs.
+
+**Picture it:** Packing every suitcase in the same way, so that anyone can search it.
+
+**Advantages**
+
+- Easy to compare and to give to a program
+
+**Disadvantages and limits**
+
+- May become very long
+
+**Where it is used**
+
+- SAT solvers, circuit design, resolution
+
+### Predicates and quantifiers: the basics
+
+A predicate has a blank: P(x) is "x is even". Fill the blank and it becomes true or false. ∀ means "for all" and ∃ means "there exists".
+
+**Example:** ∀x (Student(x) → Hardworking(x)): use → with "all". ∃x (Student(x) ∧ Tall(x)): use ∧ with "some".
+
+**Advantages**
+
+- Can speak about whole groups
+
+**Disadvantages and limits**
+
+- No general method can decide every such sentence
+
+**Where it is used**
+
+- Database queries, program specification, AI
+
+### Nested quantifiers: the basics
+
+One quantifier inside another. The order matters.
+
+**Example:** ∀x ∃y Loves(x, y): everybody loves someone. ∃y ∀x Loves(x, y): there is one person whom everybody loves.
+
+**Disadvantages and limits**
+
+- Changing the order may change the meaning
+
+**Where it is used**
+
+- Exact definitions in mathematics and database rules
+
+> **Common mistake:** To negate, change each ∀ to ∃ and each ∃ to ∀, and negate the inside.
+
+### Rules of inference: the basics
+
+Small safe steps from known statements to new ones.
+
+**Main points**
+
+- **Modus ponens:** p, p → q, so q
+- **Modus tollens:** ¬q, p → q, so ¬p
+- **Hypothetical syllogism:** p → q, q → r, so p → r
+- **Disjunctive syllogism:** p ∨ q, ¬p, so q
+- **Resolution:** p ∨ q, ¬p ∨ r, so q ∨ r
+
+**Advantages**
+
+- Shorter than a truth table
+- A machine can follow it
+
+**Disadvantages and limits**
+
+- You must find the right order of steps
+
+**Where it is used**
+
+- Proofs, Prolog, verification of programs
+
 ## Learn
 
 ### The basics

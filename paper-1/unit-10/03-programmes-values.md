@@ -4,6 +4,122 @@
 
 **Syllabus covered:** oriental, conventional and non-conventional learning programmes; professional, technical and skill-based education; value education and environmental education.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+One friend studies Sanskrit texts, one goes to college each day, and one studies at night from home. All three are higher education, by different roads.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Oriental learning** | Sanskrit, Arabic, Persian and similar studies |
+| **Conventional** | regular classes on a campus |
+| **Non-conventional** | distance, open or online |
+| **Vocational** | for a trade |
+| **Value** | a belief about what is good |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Learning programmes"]
+R --> A0["Oriental"]
+R --> A1["Conventional"]
+R --> A2["Non-conventional"]
+```
+
+### Oriental programmes
+
+Study of classical languages, texts, philosophy and systems such as Ayurveda.
+
+**Advantages**
+
+- Keeps heritage and manuscripts alive
+
+**Disadvantages and limits**
+
+- Fewer jobs
+- Little modern research support
+
+### Conventional programmes
+
+Regular degrees with daily classes: BA, BSc, BCom, MA.
+
+**Advantages**
+
+- Contact with teachers and friends
+- Laboratories and libraries
+
+**Disadvantages and limits**
+
+- Fixed time and place
+- Limited seats
+
+### Non-conventional programmes
+
+Open and distance learning and online degrees, for example from IGNOU.
+
+**Advantages**
+
+- Study with a job
+- Low cost
+- Reaches remote places
+
+**Disadvantages and limits**
+
+- Less contact
+- Needs self-discipline
+
+### Professional and technical education
+
+Prepares for a profession: engineering, medicine, law, teaching, management. Councils such as AICTE, NMC and BCI set standards.
+
+**Advantages**
+
+- Direct path to work
+
+**Disadvantages and limits**
+
+- High cost
+- Must be updated often
+
+### Skill-based education
+
+Teaches what a person can do: repair, coding, nursing care, design. B.Voc. and apprenticeships belong here.
+
+**Advantages**
+
+- Quick employment
+
+**Disadvantages and limits**
+
+- Lower social status in many minds
+- Narrow skills may go out of date
+
+### Value education: the basics
+
+Helps people choose what is right: honesty, respect, duty, peace.
+
+**Where it is used**
+
+- Best taught by example, stories, service and discussion, not by lectures only
+
+### Environmental education: the basics
+
+Learning about, through and for the environment, so that people care and act.
+
+**Main points**
+
+- **Aims:** awareness, knowledge, attitude, skill, participation
+
+**Where it is used**
+
+- Field visits, tree planting, saving water at school
+
 ## Learn
 
 ### Three kinds of programmes

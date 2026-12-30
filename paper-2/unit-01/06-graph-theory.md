@@ -6,6 +6,158 @@
 
 **Exam weight:** 27 questions in 14 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Draw your friends as dots and join two dots if the people know each other. You have made a graph. Roads, web links and electric circuits can be drawn in the same way.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Vertex** | a dot |
+| **Edge** | a line |
+| **Degree** | lines at a dot |
+| **Path** | a walk that does not repeat a dot |
+| **Circuit** | a walk that returns |
+| **Tree** | a connected graph without a circuit |
+| **Weight** | a number on an edge |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+A((A)) ---|4| B((B))
+B ---|2| C((C))
+A ---|7| C
+C ---|3| D((D))
+```
+
+### Simple graph, multigraph, weighted graph
+
+A simple graph has at most one edge between two dots and no loops. A multigraph allows several edges. In a weighted graph each edge has a number such as distance.
+
+**Example:** In the picture, A to C costs 7 directly but only 6 through B.
+
+**Where it is used**
+
+- Friends (simple), several flights between two cities (multi), road lengths (weighted)
+
+> **Common mistake:** The degrees always add up to twice the number of edges, because each edge has two ends.
+
+### Shortest paths: the basics
+
+Find the route with the least total weight. Dijkstra's method always settles the nearest unsettled dot next.
+
+**Advantages**
+
+- Exact and quick
+
+**Disadvantages and limits**
+
+- Dijkstra fails with negative weights; Bellman-Ford can handle them
+
+**Where it is used**
+
+- Maps, internet routing, games
+
+### Eulerian paths and circuits
+
+Use every edge exactly once, like drawing a figure without lifting the pen. A circuit exists if a connected graph has only even degrees; a path if exactly two are odd.
+
+**Where it is used**
+
+- Postal routes, street cleaning, joining DNA pieces
+
+### Hamiltonian paths and circuits
+
+Visit every dot exactly once. No quick general test is known.
+
+**Where it is used**
+
+- Travelling salesman, drilling circuit boards
+
+> **Common mistake:** Euler is about edges. Hamilton is about vertices.
+
+### Planar graphs: the basics
+
+A graph is planar if it can be drawn without crossing lines. Euler's formula: v − e + f = 2.
+
+**Example:** K₅ and K₃,₃ are not planar.
+
+**Where it is used**
+
+- Circuit boards, maps
+
+### Graph colouring
+
+Neighbours must get different colours; use as few as possible. The least number is the chromatic number.
+
+**Example:** A triangle needs 3 colours. A tree needs 2.
+
+**Where it is used**
+
+- Examination timetables, register allocation, mobile frequencies
+
+### Bipartite graphs: the basics
+
+The dots split into two sides and edges go only across, like workers and jobs. A graph is bipartite if it has no odd circuit.
+
+```mermaid
+flowchart LR
+A1[Asha] --- B1[Typing]
+A1 --- B2[Accounts]
+A2[Ravi] --- B2
+A3[Meera] --- B3[Sales]
+```
+
+**Where it is used**
+
+- Matching students to seats
+
+### Trees and rooted trees
+
+A tree with n dots has n − 1 edges, and there is exactly one path between two dots. A rooted tree has a top.
+
+**Where it is used**
+
+- Folders, family trees, organisation charts
+
+### Prefix codes
+
+No code is the beginning of another, so a message can be read without gaps. A Huffman tree makes the shortest one.
+
+**Where it is used**
+
+- ZIP and JPEG files
+
+### Tree traversals
+
+Orders of visiting: preorder (root first), inorder (left, root, right), postorder (root last).
+
+```mermaid
+flowchart TD
+A --> B
+A --> C
+B --> D
+B --> E
+```
+
+**Where it is used**
+
+- Copying a tree, sorted output, evaluating expressions
+
+### Spanning trees and cut-sets: the basics
+
+A spanning tree joins all dots with the fewest edges. A cut-set is a smallest group of edges whose removal breaks the graph.
+
+**Where it is used**
+
+- Cheapest cable layout; finding weak points of a network
+
 ## Learn
 
 ### The basics

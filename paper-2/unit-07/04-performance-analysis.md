@@ -6,6 +6,118 @@
 
 **Exam weight:** 22 questions in 15 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+To find a name in a telephone book of 1,000 pages you could turn every page, or open the middle and halve the rest each time: about 10 looks. The method matters more than the speed of your hands.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Algorithm** | clear steps to solve a problem |
+| **n** | the size of the input |
+| **O** | grows at most like |
+| **Ω** | grows at least like |
+| **Θ** | grows exactly like |
+| **Recurrence** | a formula that uses itself |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["1"]
+N1["log n"]
+N2["n"]
+N3["n log n"]
+N4["n²"]
+N5["n³"]
+N6["2ⁿ"]
+N7["n!"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+N5 --> N6
+N6 --> N7
+```
+
+### Time complexity
+
+Not seconds, but how the number of steps grows with n.
+
+**Example:** n = 1000: log n is about 10, n² is 1,000,000.
+
+**Advantages**
+
+- Independent of the computer
+
+**Disadvantages and limits**
+
+- **Hides constants:** for small n a "worse" method may win
+
+### Space complexity
+
+Extra memory needed as n grows.
+
+**Where it is used**
+
+- Phones and small devices; you can often trade memory for time
+
+### Best, average and worst case
+
+The same algorithm may be lucky or unlucky.
+
+**Example:** Linear search: 1 look at best, n at worst, about n/2 on average.
+
+**Where it is used**
+
+- Worst case for safety systems, average for daily programs
+
+> **Common mistake:** Big O is not the same as worst case. O is an upper limit for whichever case you study.
+
+### Asymptotic notation: the basics
+
+Keep the fastest-growing part and drop constant factors.
+
+**Example:** 3n² + 10n + 7 is Θ(n²).
+
+**Advantages**
+
+- Compare methods without a computer
+
+**Disadvantages and limits**
+
+- Says nothing about constant factors
+
+### Reading loops: the basics
+
+One loop: n. A loop in a loop: n². Halving each time: log n.
+
+**Where it is used**
+
+- Estimating your own program in seconds
+
+### Recurrence relations
+
+The time of a recursive method written by itself.
+
+**Main points**
+
+- **Substitution:** guess and prove
+- **Recursion tree:** add the levels
+- **Master theorem:** compare n^(log_b a) with f(n)
+
+**Example:** Merge sort: T(n) = 2T(n/2) + n, which gives n log n.
+
+**Disadvantages and limits**
+
+- The simple master theorem does not cover every recurrence
+
 ## Learn
 
 ### The basics

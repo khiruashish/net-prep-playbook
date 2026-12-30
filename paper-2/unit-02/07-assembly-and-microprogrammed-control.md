@@ -6,6 +6,154 @@
 
 **Exam weight:** 22 questions in 13 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A processor understands only numbers such as 2004. People prefer words such as "LDA A". Assembly language is that thin layer of words.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Machine language** | numbers only |
+| **Mnemonic** | a short word for an instruction |
+| **Label** | a name for an address |
+| **Assembler** | the program that translates |
+| **Microinstruction** | one step of control signals |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Assembly program"]
+N1["Assembler"]
+N2["Machine code"]
+N3["CPU"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+### Machine language
+
+The only language the CPU runs directly.
+
+**Advantages**
+
+- Fastest, no translation
+
+**Disadvantages and limits**
+
+- Hard to read, write and move to another machine
+
+### Assembly language
+
+One line for one machine instruction, with names in place of numbers.
+
+**Advantages**
+
+- Full control of the hardware
+- Small and quick programs
+
+**Disadvantages and limits**
+
+- Long programs
+- Different for each processor
+
+**Where it is used**
+
+- Device drivers, start-up code, tiny controllers
+
+### Assembler
+
+Translates assembly to machine code. The first pass collects labels and addresses; the second pass makes the code.
+
+**Advantages**
+
+- Finds addresses for you
+
+**Disadvantages and limits**
+
+- Made for one kind of processor
+
+> **Common mistake:** Two passes are needed because a jump may name a label that comes later.
+
+### Program loops
+
+Repeat a group of instructions until a count reaches zero.
+
+**Advantages**
+
+- Short program for long work
+
+**Disadvantages and limits**
+
+- Some time goes on counting and jumping
+
+### Subroutines: the basics
+
+A piece of code used from many places. The return address must be saved.
+
+**Advantages**
+
+- Write once, use often
+- Easy to test
+
+**Disadvantages and limits**
+
+- Call and return take time
+
+### Input-output programming: the basics
+
+The program checks a flag, moves a character, and repeats, or lets an interrupt start the transfer.
+
+**Advantages**
+
+- Simple to write with flags
+
+**Disadvantages and limits**
+
+- Checking a flag again and again wastes the processor's time; interrupts avoid it
+
+### Control memory
+
+A small memory inside the control unit. Each word (microinstruction) says which signals to switch on.
+
+**Picture it:** A music box: the pins on the drum play the tune.
+
+**Advantages**
+
+- A change of microprogram changes the machine's instructions
+
+**Disadvantages and limits**
+
+- Reading it takes time
+
+### Address sequencing
+
+How the next microinstruction is chosen: next in line, jump, mapping from the opcode, or return.
+
+**Where it is used**
+
+- Going on, jumping, calling and returning inside a microprogram
+
+### Design of the control unit
+
+Horizontal microinstructions are wide and act in parallel. Vertical ones are short and need decoding.
+
+**Advantages**
+
+- **Horizontal:** fast
+- **Vertical:** small memory
+
+**Disadvantages and limits**
+
+- **Horizontal:** much memory
+- **Vertical:** slower
+
 ## Learn
 
 ### The basics

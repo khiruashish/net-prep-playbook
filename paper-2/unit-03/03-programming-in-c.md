@@ -6,6 +6,202 @@
 
 **Exam weight:** 53 questions in 17 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+C is like a manual car. It gives full control and high speed, but you must change the gears yourself. Operating systems and small machines are still written in it.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Token** | smallest unit, such as int or + |
+| **Identifier** | a name you choose |
+| **Pointer** | a variable that holds an address |
+| **Header** | a file with declarations |
+| **Preprocessor** | works on the text before compiling |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["hello.c"]
+N1["Preprocessor"]
+N2["Compiler"]
+N3["Assembler"]
+N4["Linker"]
+N5["Program"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+```
+
+### What C is
+
+A small, fast, compiled language made by Dennis Ritchie in the early 1970s.
+
+**Main points**
+
+- Procedural
+- Close to the hardware
+- Few keywords
+- Portable
+
+**Advantages**
+
+- Speed
+- Small programs
+- Basis of many later languages
+
+**Disadvantages and limits**
+
+- No check of array limits
+- Memory is managed by hand
+- No classes
+
+**Where it is used**
+
+- Operating systems, embedded devices, databases
+
+### Tokens, identifiers and data types
+
+Tokens are keywords, names, constants, strings, operators and punctuation. Names cannot begin with a digit.
+
+**Main points**
+
+- char, int, float, double
+- short, long, signed, unsigned change size or sign
+
+**Where it is used**
+
+- Good names make programs readable
+
+> **Common mistake:** Sizes depend on the machine. Only sizeof(char) = 1 is fixed.
+
+### Sequence control
+
+if, else, switch, for, while, do-while, break, continue.
+
+**Example:** do-while runs at least once; while may run zero times.
+
+**Disadvantages and limits**
+
+- goto makes programs hard to follow
+
+> **Common mistake:** = puts a value and == compares.
+
+### Functions and subprogram control
+
+A function does one job and may return one value. C passes everything by value; to change the caller's variable, pass its address.
+
+**Advantages**
+
+- Reuse, easy testing
+
+**Disadvantages and limits**
+
+- Calls cost a little time
+- Deep recursion can overflow the stack
+
+### Arrays
+
+Equal boxes side by side, numbered from 0.
+
+**Example:** int a[5]: boxes a[0] to a[4]. a[5] is outside.
+
+**Advantages**
+
+- Quick access
+
+**Disadvantages and limits**
+
+- Fixed size, no limit check
+
+### Structures and unions: the basics
+
+A structure keeps different things together, each in its own place. A union keeps them in the same place, one at a time.
+
+**Example:** int 4 bytes and char 1: a union needs 4. A structure needs at least 5, usually 8 because of padding.
+
+**Advantages**
+
+- **Structure:** groups different facts
+- **Union:** saves memory
+
+**Disadvantages and limits**
+
+- **Union:** only the last stored member is safe to read
+
+### Strings: the basics
+
+An array of characters that ends with '\0'.
+
+**Example:** "CAT" needs 4 bytes.
+
+**Disadvantages and limits**
+
+- Forgetting the last byte causes strange errors
+
+### Pointers: the basics
+
+A pointer stores where something is, like a house address on paper.
+
+**Main points**
+
+- & gives the address
+- `*` goes to the address
+
+**Advantages**
+
+- Dynamic memory, quick passing of large data, linked lists
+
+**Disadvantages and limits**
+
+- Wild or NULL pointers crash programs
+
+### File handling
+
+Open, use, close: fopen, fprintf or fread, fclose.
+
+**Main points**
+
+- "r" read
+- "w" write and erase old content
+- "a" add at the end
+
+**Where it is used**
+
+- Saving data after the program ends
+
+### Command-line arguments
+
+Words typed after the program name reach main through argc (count) and argv (texts).
+
+**Example:** copy a.txt b.txt: argc = 3, argv[0] is "copy".
+
+**Where it is used**
+
+- Tools such as copy programs that take file names
+
+### Preprocessor: the basics
+
+Lines that begin with # are handled before compiling: #include, #define, #ifdef.
+
+**Example:** #define SQ(x) x`*`x makes SQ(1+2) = 1+2`*`1+2 = 5, not 9. Write brackets.
+
+**Advantages**
+
+- Constants and conditional code
+
+**Disadvantages and limits**
+
+- A macro is only text replacement
+
 ## Learn
 
 ### The basics

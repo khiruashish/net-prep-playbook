@@ -6,6 +6,147 @@
 
 **Exam weight:** 26 questions in 13 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You ask a librarian, "All books by Tagore after 1910, newest first." You do not say which shelf to walk to. SQL is such a request written in fixed words.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Table** | rows and columns |
+| **Clause** | a part of a command |
+| **NULL** | value unknown |
+| **Join** | put matching rows together |
+| **Aggregate** | one number from many rows |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["FROM"]
+N1["WHERE"]
+N2["GROUP BY"]
+N3["HAVING"]
+N4["SELECT"]
+N5["ORDER BY"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+```
+
+### Data definition and data types
+
+CREATE makes, ALTER changes, DROP removes a table. Types: INT, DECIMAL, CHAR, VARCHAR, DATE.
+
+**Where it is used**
+
+- Making a new system or adding a column
+
+> **Common mistake:** CHAR(10) always uses 10 places. VARCHAR(10) uses only what is needed.
+
+> **Common mistake:** DROP removes the table, TRUNCATE all rows, DELETE chosen rows.
+
+### Constraints
+
+PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, CHECK, DEFAULT.
+
+**Advantages**
+
+- Wrong data is stopped at the door
+
+**Disadvantages and limits**
+
+- Each check takes a little time
+
+### Queries
+
+SELECT columns FROM table WHERE condition. GROUP BY makes groups and HAVING keeps some groups.
+
+**Example:** SELECT dept, COUNT(`*`) FROM staff GROUP BY dept HAVING COUNT(`*`) > 5
+
+**Advantages**
+
+- Short and close to English
+- The system finds the best way
+
+**Disadvantages and limits**
+
+- Large nested queries are hard to read
+- Dialects differ
+
+> **Common mistake:** Comparing with NULL gives "unknown". Use IS NULL.
+
+### Insert, delete, update
+
+INSERT INTO adds rows, UPDATE ... SET changes, DELETE FROM removes.
+
+**Where it is used**
+
+- Every form you save on a website
+
+> **Common mistake:** Without WHERE, UPDATE and DELETE touch every row.
+
+### Views: the basics
+
+A saved query that looks like a table.
+
+**Advantages**
+
+- Hides secret columns
+- Makes long queries simple
+
+**Disadvantages and limits**
+
+- Not every view can be updated
+- Slow if it is complicated
+
+### Stored procedures and functions
+
+Named programs kept inside the database. A function returns a value for use in a query; a procedure is called.
+
+**Advantages**
+
+- Less network traffic
+- One place for rules
+
+**Disadvantages and limits**
+
+- Hard to move to another database product
+
+### Database triggers
+
+Code that runs by itself when a row is inserted, changed or deleted.
+
+**Advantages**
+
+- Automatic logs and checks
+
+**Disadvantages and limits**
+
+- Hidden actions surprise people
+- May start each other in a chain
+
+**Where it is used**
+
+- Stock count goes down when a sale is stored
+
+### SQL injection: the basics
+
+An attacker types SQL into a form, and a careless program runs it.
+
+**Example:** Typing ' OR '1'='1 may make the condition always true.
+
+**Where it is used**
+
+- **Defence:** parameterised queries, input checks, few rights
+
 ## Learn
 
 ### The basics

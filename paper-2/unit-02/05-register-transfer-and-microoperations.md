@@ -6,6 +6,113 @@
 
 **Exam weight:** 2 questions in 2 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A clerk takes a number from box 1, adds the number in box 2 and puts the result in box 3. Written shortly: R3 ← R1 + R2. That short line is register transfer language.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Register** | a small fast store inside the CPU |
+| **Micro-operation** | one tiny step in one clock beat |
+| **Bus** | shared wires |
+| **←** | "gets the value of" |
+| **Three-state** | can be 0, 1 or disconnected |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["R1"]
+N1["Common bus"]
+N2["R2"]
+N0 --> N1
+N1 --> N2
+```
+
+### Register transfer language: the basics
+
+A shorthand that says what moves where, and when. "P: R2 ← R1" means that if P = 1, R1 is copied to R2.
+
+**Advantages**
+
+- Short and exact
+- Shows hardware needs
+
+**Disadvantages and limits**
+
+- Not a program that you can run directly
+
+**Where it is used**
+
+- Design of processors
+
+> **Common mistake:** R1 keeps its value. It is a copy, not a move.
+
+### Bus and memory transfers
+
+One set of shared wires joins all registers. Multiplexers or three-state buffers choose who speaks.
+
+**Main points**
+
+- **Memory read:** DR ← M[AR]
+- **Memory write:** M[AR] ← R1
+
+**Example:** 8 registers of 16 bits: 16 multiplexers of size 8 × 1.
+
+**Advantages**
+
+- Far fewer wires
+
+**Disadvantages and limits**
+
+- Only one sender at a time
+
+### Arithmetic micro-operations: the basics
+
+Add, subtract, increase by 1, decrease by 1. Subtraction is R1 + R2′ + 1.
+
+**Where it is used**
+
+- Adding, counting, address calculation
+
+### Logic micro-operations
+
+Work on each bit alone.
+
+**Main points**
+
+- **OR:** set chosen bits
+- **AND:** clear chosen bits (mask)
+- **XOR:** flip chosen bits
+
+**Example:** Keep the right half of 1011 0110: AND with 0000 1111 gives 0000 0110.
+
+**Where it is used**
+
+- Setting flags, reading parts of a word, simple encryption
+
+### Shift micro-operations
+
+Move all bits one place.
+
+**Main points**
+
+- **Logical:** 0 enters
+- **Circular:** the lost bit returns at the other end
+- **Arithmetic:** keeps the sign
+
+**Example:** Left shift of 0011 (3) gives 0110 (6): multiply by 2.
+
+**Where it is used**
+
+- Quick × 2 and ÷ 2, serial transfer
+
 ## Learn
 
 ### The basics

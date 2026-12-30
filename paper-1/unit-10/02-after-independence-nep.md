@@ -4,6 +4,99 @@
 
 **Syllabus covered:** evolution of higher learning and research in post-independence India; policies.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+In 1947 India had only about 20 universities. Today it has more than a thousand. The story since then is about growth, quality and fairness.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Commission** | a group asked to study and advise |
+| **Policy** | a plan of the government |
+| **GER** | share of young people who are in higher education |
+| **Accreditation** | an official check of quality |
+| **Autonomy** | freedom to decide |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["University Commission 1948"]
+N1["UGC Act 1956"]
+N2["Kothari Commission 1964"]
+N3["Policy 1968"]
+N4["Policy 1986"]
+N5["NEP 2020"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+```
+
+### Early commissions
+
+The Radhakrishnan Commission (1948-49) studied universities and led to the UGC. The Mudaliar Commission (1952-53) studied secondary schools. The Kothari Commission (1964-66) studied all levels.
+
+**Where it is used**
+
+- Their ideas shaped the UGC, teacher training and school years
+
+> **Common mistake:** Radhakrishnan: university. Mudaliar: secondary. Kothari: everything.
+
+### National policies of 1968 and 1986
+
+The first policy followed the Kothari report and supported the 10+2+3 pattern. The second stressed equal chances, and gave Operation Blackboard and open universities.
+
+**Advantages**
+
+- A common direction for the whole country
+
+**Disadvantages and limits**
+
+- Goals such as 6% of national income for education were not reached
+
+### Growth of research
+
+Special bodies support research: CSIR, ICMR, ICAR, ICSSR and others. IITs, IISERs and central universities train researchers.
+
+**Advantages**
+
+- Indian space, vaccine and farming success
+
+**Disadvantages and limits**
+
+- Low spending on research
+- Few posts
+
+### National Education Policy 2020
+
+A plan to change school and higher education together.
+
+**Main points**
+
+- School pattern 5+3+3+4
+- Four-year degree with several exit points
+- Academic Bank of Credits
+- Multidisciplinary study
+- Mother tongue in early classes
+- GER of 50% in higher education by 2035
+
+**Advantages**
+
+- Flexible and wide
+- Skills with knowledge
+
+**Disadvantages and limits**
+
+- Needs money, teachers and time
+- States may move at different speeds
+
 ## Learn
 
 > Facts with † change. They were checked on 26 December 2026; the sources are on the [Unit 10 page](../10-higher-education-system.md).

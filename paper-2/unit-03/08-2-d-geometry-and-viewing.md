@@ -6,6 +6,138 @@
 
 **Exam weight:** 21 questions in 14 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+When you drag, pinch and turn a photo on your phone, three operations happen: move, change size, rotate. Each is a small calculation on every point.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Matrix** | a table of numbers |
+| **Homogeneous coordinates** | (x, y, 1) in place of (x, y) |
+| **Window** | the part of the world you choose |
+| **Viewport** | the place on the screen |
+| **Clipping** | cutting away what is outside |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Model"]
+N1["World"]
+N2["Viewing window"]
+N3["Normalised"]
+N4["Screen"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Translation, scaling, rotation
+
+Translation adds a distance. Scaling multiplies. Rotation turns by an angle.
+
+**Example:** Move (2, 3) by (4, 1): (6, 4). Scale by 2: (4, 6). Turn 90° to the left: (−3, 2).
+
+**Where it is used**
+
+- Games, maps, drawing programs
+
+> **Common mistake:** Rotation and scaling are about the origin unless you first move the fixed point there.
+
+### Reflection and shear: the basics
+
+Reflection is a mirror image. Shear pushes the top sideways, like italic letters.
+
+**Example:** Mirror in the x-axis: (2, 3) becomes (2, −3).
+
+**Where it is used**
+
+- Mirror pictures, slanted letters
+
+### Homogeneous coordinates
+
+With a third number 1, moving also becomes a matrix multiplication.
+
+**Advantages**
+
+- All changes join into one matrix
+
+**Disadvantages and limits**
+
+- One more number for each point
+
+### Composite transformations
+
+Several changes in a row become one matrix.
+
+**Example:** Turn about a point P: move P to the origin, turn, move back.
+
+**Advantages**
+
+- One matrix does many steps
+
+**Disadvantages and limits**
+
+- The order matters
+
+> **Common mistake:** The order matters: move then turn is not the same as turn then move.
+
+### Transformation between coordinate systems
+
+The same point is described from another corner or direction, like changing the starting point on a map.
+
+**Where it is used**
+
+- Placing one drawing inside another
+
+### Viewing pipeline and reference frame
+
+The steps from the world to the screen. The viewing frame says where the camera stands and which way is up.
+
+**Where it is used**
+
+- Moving and zooming a map
+
+### Window to viewport: the basics
+
+Keep the relative place: a point in the middle of the window goes to the middle of the viewport.
+
+**Disadvantages and limits**
+
+- Different width-to-height ratios stretch the picture
+
+**Where it is used**
+
+- Zoom and pan
+
+### Line clipping
+
+Keep only the part of a line inside the window.
+
+**Main points**
+
+- **Cohen-Sutherland:** 4-bit codes for regions
+- **Liang-Barsky:** uses parameters, fewer divisions
+
+**Advantages**
+
+- No time is lost on invisible parts
+
+### Polygon clipping
+
+Sutherland-Hodgman cuts the polygon against one edge at a time.
+
+**Disadvantages and limits**
+
+- Can give extra lines with concave shapes; Weiler-Atherton does not
+
 ## Learn
 
 ### The basics

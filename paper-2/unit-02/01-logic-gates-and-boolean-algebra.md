@@ -6,6 +6,113 @@
 
 **Exam weight:** 12 questions in 10 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Two switches in one line light a bulb only if both are on: that is AND. Two switches side by side light it if either is on: that is OR. A computer is billions of such switches.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Digital** | works with separate steps, 0 and 1 |
+| **Voltage** | electrical push; high is 1 and low is 0 |
+| **Gate** | a small circuit with a logical rule |
+| **Truth table** | list of all inputs with the output |
+| **IC** | many circuits on one chip |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Logic gates"]
+R --> A0["Basic - AND OR NOT"]
+R --> A1["Universal - NAND NOR"]
+R --> A2["Special - XOR XNOR"]
+```
+
+### Digital computers
+
+A digital computer stores and handles everything as 0 and 1: numbers, letters, pictures and sound.
+
+**Advantages**
+
+- Exact copies
+- Not much disturbed by small noise
+- Can be programmed
+
+**Disadvantages and limits**
+
+- Real-world signals must be converted
+- Rounding errors
+
+**Where it is used**
+
+- Phones, banking, control of machines
+
+### Logic gates
+
+A gate takes one or more bits and gives one bit.
+
+**Main points**
+
+- **AND:** 1 if all are 1
+- **OR:** 1 if any is 1
+- **NOT:** opposite
+- **NAND:** NOT of AND
+- **NOR:** NOT of OR
+- **XOR:** 1 if the inputs differ
+- **XNOR:** 1 if they are equal
+
+**Where it is used**
+
+- Alarm systems, adders, comparators
+
+### Universal gates
+
+NAND alone, or NOR alone, can build every other gate.
+
+**Example:** NOT from NAND: join both inputs. A NAND A = A′.
+
+**Advantages**
+
+- A factory needs only one kind of gate
+
+**Disadvantages and limits**
+
+- May need more gates in total
+
+### Boolean algebra in circuits
+
+Each gate is an operation, so a circuit is an expression. Shorter expression, smaller circuit.
+
+**Advantages**
+
+- **Fewer gates:** cheaper, cooler, faster
+
+### Integrated circuits
+
+Many gates made together on a small piece of silicon.
+
+**Main points**
+
+- **SSI, MSI, LSI, VLSI:** growing number of gates
+- **TTL:** common old family
+- **ECL:** very fast, hot
+- **CMOS:** low power, used today
+
+**Advantages**
+
+- Small, cheap, reliable
+
+**Disadvantages and limits**
+
+- Cannot be repaired inside
+- Harmed by heat and static electricity
+
 ## Learn
 
 ### The basics

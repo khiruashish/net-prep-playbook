@@ -6,6 +6,138 @@
 
 **Exam weight:** 9 questions in 5 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A cookie cutter is a class and each cookie is an object. One cutter makes many cookies of the same shape, each with its own topping.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Class** | a plan |
+| **Object** | a thing made from the plan |
+| **Attribute** | what it knows |
+| **Method** | what it does |
+| **Message** | a call to a method |
+
+### The whole picture
+
+```mermaid
+classDiagram
+class Animal { +name
++speak() }
+class Dog { +speak() }
+class Cat { +speak() }
+Animal <|-- Dog
+Animal <|-- Cat
+```
+
+### Object-oriented programming: the basics
+
+Build a program from objects that keep their data and actions together.
+
+**Advantages**
+
+- Reuse
+- Easy to change
+- Fits the real world
+
+**Disadvantages and limits**
+
+- More planning
+- Can be slower
+- Too much for tiny programs
+
+**Where it is used**
+
+- Large business software, games, apps with windows
+
+### Class, object and instantiation: the basics
+
+Making an object from a class is called instantiation. Each object has its own data.
+
+**Example:** Class Car; objects myCar (red) and yourCar (blue).
+
+**Where it is used**
+
+- One class Student, thousands of student objects
+
+### Encapsulation
+
+Data is wrapped with the methods that use it, and hidden from outside.
+
+**Picture it:** A cash machine: you use the buttons and never touch the money box.
+
+**Advantages**
+
+- Safe data
+- The inside can change without breaking other code
+
+**Disadvantages and limits**
+
+- Extra methods to read and write
+
+### Inheritance
+
+A new class takes over the features of an old one and adds its own. It is an "is a" relation.
+
+**Main points**
+
+- Single, multiple, multilevel, hierarchical, hybrid
+
+```mermaid
+flowchart BT
+D[Dog] --> A[Animal]
+K[Cat] --> A
+P[Puppy] --> D
+```
+
+**Advantages**
+
+- Reuse of tested code
+
+**Disadvantages and limits**
+
+- **Tight link:** a change in the parent hits all children
+- Multiple inheritance can be ambiguous (diamond problem)
+
+### Abstract class
+
+A class that is only a common idea, so no object can be made from it. Children must fill in the missing methods.
+
+**Example:** "Shape" has area() without a body. Circle and Square give the body.
+
+**Advantages**
+
+- Forces every child to supply the promised function
+
+**Disadvantages and limits**
+
+- Cannot be made into an object itself
+
+### Polymorphism
+
+One name, many forms. The same call behaves differently for different objects.
+
+**Main points**
+
+- **Compile time:** overloading
+- **Run time:** overriding with virtual methods
+
+**Example:** speak() gives "Woof" for a dog and "Meow" for a cat.
+
+**Advantages**
+
+- New kinds can be added without changing old code
+
+**Disadvantages and limits**
+
+- Run-time choice costs a little time
+
 ## Learn
 
 ### The basics

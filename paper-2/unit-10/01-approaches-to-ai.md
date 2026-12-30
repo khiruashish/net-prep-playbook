@@ -6,6 +6,101 @@
 
 **Exam weight:** 15 questions in 11 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A chess program beats you but cannot make tea. Is it intelligent? AI builds machines that do things which need intelligence when people do them, and it argues about what that means.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Agent** | something that senses and acts |
+| **Rational** | does what is best with what it knows |
+| **Environment** | the world around it |
+| **Percept** | what it senses now |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+E[Environment] -->|sensors: percepts| A[Agent: thinks]
+A -->|actuators: actions| E
+```
+
+### What AI is
+
+Four views: think like people, act like people, think logically, act rationally.
+
+**Advantages**
+
+- Never tired; quick with large data
+- Dangerous work
+
+**Disadvantages and limits**
+
+- Cost
+- Copies the prejudice in its data
+- Jobs change
+- Hard to explain
+
+**Where it is used**
+
+- Translation, maps, medicine, games, search
+
+### Turing test
+
+A judge chats by text with a person and a machine. If the judge cannot tell which is which, the machine passes.
+
+**Advantages**
+
+- Simple; needs no definition of thinking
+
+**Disadvantages and limits**
+
+- Tests imitation, not understanding (Searle's Chinese room)
+
+### Rational agent approach
+
+Judge an agent by how well it reaches its goal and not by how human it is.
+
+**Example:** A vacuum cleaner is rational if it cleans well with what it can sense.
+
+**Advantages**
+
+- Can be measured; fits all kinds of machines
+
+**Disadvantages and limits**
+
+- Perfect decisions may take too long
+
+> **Common mistake:** Rational does not mean all-knowing. It may still be unlucky.
+
+### Kinds of agents
+
+Simple reflex: if this, then that. Model-based: remembers the world. Goal-based: plans. Utility-based: chooses the best. Learning: improves.
+
+**Picture it:** A thermostat is a simple reflex agent.
+
+**Where it is used**
+
+- **Reflex:** thermostat
+- **Goal-based:** route planner
+- **Learning:** recommendations
+
+### Kinds of environments
+
+Fully or partly visible, certain or uncertain, one step or many, still or changing, single or many agents.
+
+**Example:** Chess: fully visible, many agents. Driving: partly visible, changing.
+
+**Where it is used**
+
+- Shows which kind of agent is needed
+
 ## Learn
 
 ### The basics

@@ -4,6 +4,117 @@
 
 **Syllabus covered:** mood and figure; Venn diagram: simple and multiple use for establishing the validity of arguments.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+All roses are flowers. All flowers need water. So all roses need water. Three statements, three groups, one chain: this is a syllogism.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Major term** | the predicate of the conclusion |
+| **Minor term** | the subject of the conclusion |
+| **Middle term** | the one in both premises but not in the conclusion |
+| **Mood** | the letters of the three statements |
+| **Figure** | the position of the middle term |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Draw a circle for each group"]
+N1["Shade what is empty"]
+N2["Put a cross where something exists"]
+N3["See if the conclusion is already there"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+### Syllogism
+
+A syllogism has two premises and one conclusion, with exactly three terms. The middle term is the bridge.
+
+**Example:** All teachers are readers; Asha is a teacher; so Asha is a reader. "Teacher" is the bridge.
+
+**Advantages**
+
+- Simple test of an argument
+
+**Disadvantages and limits**
+
+- Handles only statements about groups
+
+### Mood
+
+Write the letter (A, E, I, O) of the major premise, the minor premise and the conclusion.
+
+**Example:** All M are P, All S are M, so All S are P: mood AAA.
+
+**Where it is used**
+
+- Together with the figure it names the form of a syllogism
+
+### Figure
+
+The figure depends on where the middle term stands in the two premises.
+
+**Main points**
+
+- **Figure 1:** M-P, S-M
+- **Figure 2:** P-M, S-M
+- **Figure 3:** M-P, M-S
+- **Figure 4:** P-M, M-S
+
+**Where it is used**
+
+- **Same mood, other figure:** the validity may change
+
+> **Common mistake:** AAA is valid in figure 1 and not in figure 2.
+
+### Rules of a valid syllogism
+
+Five rules catch almost all bad ones.
+
+**Main points**
+
+- The middle term must be distributed at least once
+- A term distributed in the conclusion must be distributed in its premise
+- Two negative premises prove nothing
+- One negative premise needs a negative conclusion
+- Two particular premises prove nothing
+
+**Advantages**
+
+- Quicker than drawing when one rule is clearly broken
+
+**Disadvantages and limits**
+
+- They must all be satisfied, so check each
+
+### Venn diagrams: the basics
+
+Each group is a circle. Shading means "nothing here". A cross means "at least one here".
+
+**Example:** In a class of 30, 18 like tea, 15 like coffee and 5 like both. Tea or coffee: 18 + 15 − 5 = 28, so 2 like neither.
+
+**Advantages**
+
+- You can see validity
+- Few rules to remember
+
+**Disadvantages and limits**
+
+- Hard with more than three groups
+
+**Where it is used**
+
+- Testing arguments, survey questions, sets
+
 ## Learn
 
 ### The syllogism

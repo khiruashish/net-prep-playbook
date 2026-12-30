@@ -4,6 +4,160 @@
 
 **Syllabus covered:** elements and types of evaluation; evaluation in the Choice Based Credit System; computer-based testing; innovations in evaluation.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A cook tastes the soup while cooking and can still add salt. The guests taste it at the table, when it is too late to change. The first is formative evaluation and the second is summative.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Test** | the tool, such as a question paper |
+| **Measurement** | giving a number (42 out of 50) |
+| **Assessment** | collecting information about learning |
+| **Evaluation** | judging the value of the result |
+| **Credit** | a unit for the amount of study |
+| **Grade** | a letter that stands for a range of marks |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Test"]
+N1["Measurement"]
+N2["Evaluation"]
+N3["Decision"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+### Elements of evaluation
+
+Evaluation joins three things: objectives (what we wanted), learning experience (what we did) and evidence (what the learner can now do). If one changes, the others must change too.
+
+**Advantages**
+
+- Shows whether teaching worked
+- Guides the next step
+
+**Disadvantages and limits**
+
+- Bad tools give false judgements
+- Fear of tests can harm learning
+
+**Where it is used**
+
+- Marks and grades
+- Improving a course
+- Selecting and guiding students
+
+### Types of evaluation
+
+Types differ by when and why we test.
+
+**Main points**
+
+- **Placement:** before the course, to find the starting level
+- **Formative:** during the course, to improve
+- **Diagnostic:** to find the cause of a repeated difficulty
+- **Summative:** at the end, to give a result
+
+**Advantages**
+
+- **Formative:** help comes in time
+- **Summative:** a clear final result
+
+**Disadvantages and limits**
+
+- **Formative:** takes the teacher's time
+- **Summative:** comes too late to help
+
+> **Common mistake:** Formative is not "easy" and summative is not "hard". The purpose makes the difference.
+
+### Norm-referenced and criterion-referenced
+
+Norm-referenced compares you with other people: you came third. Criterion-referenced compares you with a fixed standard: you passed the driving test.
+
+**Advantages**
+
+- **Norm:** good for selection when seats are few
+- **Criterion:** shows exactly what a person can do
+
+**Disadvantages and limits**
+
+- **Norm:** a weak group makes an average person look strong
+- **Criterion:** setting a fair standard is hard
+
+**Where it is used**
+
+- **Norm:** entrance tests
+- **Criterion:** licence tests, class tests on a skill
+
+### Evaluation in the Choice Based Credit System
+
+In CBCS a student chooses courses, and each course carries credits. Marks become letter grades and grade points on a 10-point scale. SGPA is the credit-weighted average for one semester and CGPA for all semesters.
+
+**Example:** Grade points 8 in a 4-credit course and 6 in a 2-credit course: (8 × 4 + 6 × 2)/6 = 44/6 = 7.33.
+
+**Advantages**
+
+- Freedom of choice
+- Credits can move between institutions
+- Continuous internal assessment, not one big test
+
+**Disadvantages and limits**
+
+- Heavy record work
+- Grading may differ between colleges
+
+### Computer-based testing: the basics
+
+The test is taken on a computer. A linear test gives everybody a fixed paper. An adaptive test chooses the next question by your last answer.
+
+**Advantages**
+
+- Quick results
+- No handwriting problem
+- Many shifts and places
+
+**Disadvantages and limits**
+
+- Needs power, machines and security
+- Hard to test long essays
+- Unfair to people who seldom use computers
+
+**Where it is used**
+
+- UGC NET itself, bank and entrance tests
+
+### Innovations in evaluation
+
+New ways test what a learner can do with knowledge, not only memory.
+
+**Main points**
+
+- **Portfolio:** a collection of work over time
+- **Rubric:** a table that says what each score means
+- Open-book test
+- Peer and self assessment
+- Question bank
+- On-demand examination
+
+**Advantages**
+
+- Closer to real life
+- Less last-day cramming
+
+**Disadvantages and limits**
+
+- Takes more teacher time
+- Marks may vary between judges
+
 ## Learn
 
 ### Three words

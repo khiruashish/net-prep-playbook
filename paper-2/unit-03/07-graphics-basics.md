@@ -6,6 +6,155 @@
 
 **Exam weight:** 20 questions in 11 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A sports crowd holds up coloured cards and together they make a picture. Each person is one dot. A computer screen does the same with millions of dots, called pixels.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Pixel** | one dot |
+| **Resolution** | number of dots |
+| **Frame buffer** | memory that holds the picture |
+| **Refresh** | drawing the picture again many times a second |
+| **Aliasing** | stair-like edges |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Program"]
+N1["Frame buffer"]
+N2["Display controller"]
+N3["Screen"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+### Video display devices
+
+CRT shoots electrons at a coated glass. LCD opens and closes tiny light valves. LED and plasma cells give light themselves.
+
+**Advantages**
+
+- **LCD:** thin, low power
+- **CRT:** quick, good colours
+
+**Disadvantages and limits**
+
+- **CRT:** heavy, high voltage
+- **LCD:** needs a light behind it
+
+### Raster-scan systems
+
+The beam goes row by row over the whole screen, like reading a page.
+
+**Example:** 1024 × 768 with 24 bits: 1024 × 768 × 3 bytes = 2.25 MB.
+
+**Advantages**
+
+- Realistic coloured areas
+- Same time for any picture
+
+**Disadvantages and limits**
+
+- Large memory
+- Stairs on slanted lines
+
+**Where it is used**
+
+- Televisions, monitors
+
+### Random-scan systems
+
+The beam draws only the lines of the picture, like a pen.
+
+**Advantages**
+
+- Smooth lines, little memory
+
+**Disadvantages and limits**
+
+- No filled areas or photographs
+- Flicker with many lines
+
+**Where it is used**
+
+- Old radar and engineering drawing
+
+### Input devices: the basics
+
+Tools that give position, choice, text or value: mouse, joystick, tablet, touch panel, scanner.
+
+**Where it is used**
+
+- Mouse for pointing, tablet for drawing, scanner for pictures
+
+### Points and lines
+
+A line has endless points but the screen has dots. We must choose the nearest dots.
+
+**Disadvantages and limits**
+
+- Slanted lines look like stairs (aliasing)
+
+**Where it is used**
+
+- Everything on a screen is made of them
+
+### Line drawing algorithms
+
+DDA adds the slope step by step and rounds. Bresenham uses only whole numbers and a sign test.
+
+**Advantages**
+
+- **DDA:** simple
+- **Bresenham:** faster, no rounding errors
+
+**Disadvantages and limits**
+
+- **DDA:** real numbers and rounding
+
+### Midpoint circle and ellipse
+
+Calculate one part and copy the rest by symmetry. A circle has 8 equal parts and an ellipse 4.
+
+**Advantages**
+
+- Only a small part is calculated
+
+### Scan-line polygon fill
+
+For each row find where it crosses the edges, sort the crossings and fill between pairs.
+
+**Advantages**
+
+- Quick for polygons
+
+**Disadvantages and limits**
+
+- Needs edge lists
+
+### Boundary fill and flood fill
+
+Start at an inner point and spread to neighbours. Boundary fill stops at a border colour. Flood fill replaces one old colour.
+
+**Picture it:** Pouring paint into a shape.
+
+**Disadvantages and limits**
+
+- Deep recursion needs much stack
+
+**Where it is used**
+
+- The bucket tool in drawing programs
+
 ## Learn
 
 ### The basics

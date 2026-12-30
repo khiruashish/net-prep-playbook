@@ -6,6 +6,142 @@
 
 **Exam weight:** 28 questions in 15 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+To understand "The cat drinks milk" you first find the words, then see who does what. A compiler does the same: lexical analysis, then syntax analysis.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Token** | a word of the program |
+| **Parser** | checks the structure |
+| **Left recursion** | a rule that begins with itself |
+| **FIRST** | symbols that can begin |
+| **FOLLOW** | symbols that can come after |
+| **Shift, reduce** | read a token, replace a group |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["x = a + 5"]
+N1["id = id + number"]
+N2["Parse tree"]
+N0 --> N1
+N1 --> N2
+```
+
+### Associativity and precedence: the basics
+
+Precedence: × before +. Associativity: which of two equal operators first.
+
+**Example:** 8 − 3 − 2 = 3 (left). 2^3^2 = 2⁹ = 512 (right).
+
+**Where it is used**
+
+- Calculators, compilers, spreadsheets
+
+### Grammar transformations
+
+Remove left recursion and take out common beginnings (left factoring), so that a top-down parser can work.
+
+**Example:** A → Ab ∣ c becomes A → cA′, A′ → bA′ ∣ ε.
+
+**Advantages**
+
+- The language stays the same
+
+**Disadvantages and limits**
+
+- The new grammar is harder to read
+
+### Top-down parsing
+
+Start with S and try to reach the text.
+
+**Advantages**
+
+- Easy to write by hand
+
+**Disadvantages and limits**
+
+- Cannot use left recursion
+
+### Recursive descent and predictive parsing
+
+One function for each variable. Predictive: looks at the next token and never goes back.
+
+**Where it is used**
+
+- Many real compilers are written so
+
+### LL(1) parsing
+
+Reads from the Left, makes a Leftmost derivation, looks 1 token ahead. A table tells the rule.
+
+**Disadvantages and limits**
+
+- **Two entries in one cell:** the grammar is not LL(1)
+
+### Bottom-up parsing: the basics
+
+Start with the text and join pieces until S is reached. It finds a rightmost derivation backwards.
+
+**Picture it:** Building a house from bricks, and not cutting a house into bricks.
+
+```mermaid
+flowchart LR
+N0["id + id"]
+N1["E + id"]
+N2["E + E"]
+N3["E"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+**Advantages**
+
+- Stronger than top-down with the same look-ahead
+
+**Disadvantages and limits**
+
+- Harder to write by hand and to explain
+
+### LR parsing
+
+A table-driven bottom-up method: LR(0), SLR, LALR, CLR.
+
+**Advantages**
+
+- Handles nearly all programming languages
+- Finds errors early
+
+**Disadvantages and limits**
+
+- Tables are too large to make by hand
+
+### LALR(1) parser
+
+Joins similar states of CLR.
+
+**Advantages**
+
+- Small table, almost the same power
+
+**Disadvantages and limits**
+
+- May create reduce-reduce conflicts
+
+**Where it is used**
+
+- The tool Yacc
+
 ## Learn
 
 ### The basics

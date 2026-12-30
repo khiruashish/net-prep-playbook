@@ -1,0 +1,717 @@
+# 2/09/01
+You speak, air carries the sound, your friend hears. Data communication has the same parts: a sender, a path, a receiver, a message, and an agreed language.
+w Signal = a change that carries data ;; Bandwidth = the range of frequencies, or the capacity of the path ;; Throughput = what really arrives ;; Latency = the delay ;; Modulation = putting data on a carrier wave ;; Noise = unwanted signal
+d LR Sender > Encoder > Medium > Decoder > Receiver
+@ Components of a data communication system
+= Message, sender, receiver, medium, protocol. Without a protocol two people speak different languages: connected but not understood.
+> Phone call, television, web page: find the five parts in each
+@ Simplex, half-duplex, full duplex
+= Simplex: one way (television). Half-duplex: both ways by turns (walkie-talkie). Full duplex: both at once (telephone).
++ Full duplex: fastest
+- Full duplex: needs two paths or a divided one
+@ Analog and digital signals
+= Analog changes smoothly, like a voice. Digital jumps between levels, like a switch.
++ Digital: can be cleaned and copied exactly
+- Digital: needs more bandwidth and conversion
+@ Noiseless and noisy channels
+= Nyquist (no noise): 2 × B × log₂L. Shannon (noise): B × log₂(1 + S/N).
+x 3000 Hz and 4 levels: 2 × 3000 × 2 = 12,000 bps.
+> Planning how fast a line can be
+! Shannon is a limit that no clever coding can pass.
+@ Bandwidth, throughput, latency
+= Bandwidth is the width of the road, throughput the cars that really pass, latency the travel time of one car.
+x 1000 bits at 1 Mbps need 1 ms to send. Over 200 km of cable they travel another 1 ms.
+> Films need throughput; games and calls need low latency
+@ Digital and analog transmission
+= Digital transmission sends pulses. Analog transmission sends a wave that is changed by the data.
++ Digital: repeaters remove noise ;; Analog: can travel by radio
+- Digital: needs a wide band ;; Analog: noise is amplified too
+@ Data encoding
+= Turning bits into pulses: NRZ, Manchester, bipolar AMI.
+* Manchester: a change in the middle of each bit
++ Manchester: carries its own clock
+- Manchester: needs double bandwidth
+@ Modulation techniques
+= Change the height (ASK), the frequency (FSK) or the phase (PSK) of a wave. QAM changes height and phase.
+x 16-QAM: 16 points, so 4 bits at a time.
+> Radio, modems, mobile phones
+@ Baseband and broadband
+= Baseband: one digital signal uses the whole cable. Broadband: many signals on different frequencies.
+> Baseband: Ethernet ;; Broadband: cable television
+@ Multiplexing
+= Many users share one line. FDM: by frequency. TDM: by time. WDM: by colour of light.
+~ Lanes on a road (FDM), or turns at a gate (TDM).
+d raw flowchart LR;A[User 1] --> M[MUX];B[User 2] --> M;C[User 3] --> M;M ==>|one line| D[DEMUX];D --> E[User 1];D --> F[User 2];D --> G[User 3]
++ Saves cables
+- Needs equipment at both ends
+@ Transmission media
+= Guided: twisted pair, coaxial cable, optical fibre. Unguided: radio, microwave, infrared.
++ Twisted pair: cheap ;; Fibre: very fast, long distance, safe from electric noise ;; Radio: no cable
+- Twisted pair: noise ;; Fibre: costly to join ;; Radio: others can listen
+@ Transmission errors and handling
+= A single bit or a burst may change. Detect with parity, checksum or CRC; then ask again (ARQ) or correct at once (FEC).
+> FEC for space and live video, where asking again takes too long
+# 2/09/02
+At home one router joins your phones: a small network. Your city has a larger one, and the whole world has the internet. Size and shape decide how a network behaves.
+w Topology = the shape of the connections ;; LAN = one building ;; MAN = a city ;; WAN = countries ;; Node = any device ;; Link = a connection
+d raw flowchart TD;S[Switch] --- A[PC 1];S --- B[PC 2];S --- C[PC 3];S --- D[Printer];S --- R[Router] --- I((Internet))
+@ Computer networks
+= Connected devices that share data, printers, programs and internet access.
++ Sharing ;; Communication ;; Central backup
+- Viruses travel too ;; A failure affects many
+@ Bus topology
+= All on one cable.
+d raw flowchart LR;A[PC] --- B[PC] --- C[PC] --- D[PC]
++ Cheap, little cable
+- One break stops all ;; Slow when busy
+@ Star topology
+= All joined to one centre.
++ Easy to add and to find faults ;; One broken cable harms one device
+- If the centre fails, all fail
+> Nearly every office and home
+@ Ring topology
+= Each joined to two neighbours; data goes round.
+d raw flowchart LR;A[PC 1] --> B[PC 2] --> C[PC 3] --> D[PC 4] --> A
++ No collisions, fair turns
+- One break may stop it (a double ring helps)
+@ Mesh topology
+= Every one joined to every other: n(n − 1)/2 links.
+d raw flowchart LR;A[PC 1] --- B[PC 2];A --- C[PC 3];A --- D[PC 4];B --- C;B --- D;C --- D
++ Very safe and fast
+- Costly: 10 devices need 45 links
+> Core of large networks
+@ Tree and hybrid topology
+= Stars joined in levels, or a mixture.
+d raw flowchart TD;R[Main switch] --- S1[Switch 1];R --- S2[Switch 2];S1 --- A[PC];S1 --- B[PC];S2 --- C[PC];S2 --- D[PC]
++ Grows easily
+- The top is a weak point
+@ LAN, MAN, WAN
+= LAN: fast, private, small. MAN: a city, such as cable television. WAN: long distance, rented lines, slower and with more delay.
+> LAN: laboratory ;; MAN: city offices ;; WAN: bank branches
+@ Wireless networks
+= Radio in place of cables: Bluetooth (metres), Wi-Fi (building), mobile network (country), satellite (world).
++ Freedom to move
+- Slower, disturbed, needs encryption
+@ The Internet
+= A network of networks without one owner. Data travels in packets that may take different ways.
++ Knowledge and contact worldwide
+- False news, crime, loss of privacy
+# 2/09/03
+To send a parcel you pack it, write an address, and hand it over; workers sort it, load it, drive it. Each does one job and trusts the next. Network layers work so.
+w Layer = one job in the whole ;; Protocol = rules between equal layers ;; Header = extra information put in front ;; Encapsulation = packing ;; PDU = the packet of one layer
+d TD Application > Presentation > Session > Transport > Network > Data link > Physical
+@ Layered architecture
+= Divide the work into layers. Each uses the one below and serves the one above.
++ One layer can be changed alone ;; Easy to learn and to standardise
+- Extra headers ;; Some work is done twice
+@ OSI reference model
+= Seven layers, a model for understanding.
+* 7 Application: services ;; 6 Presentation: form, encryption ;; 5 Session: dialogue ;; 4 Transport: process to process ;; 3 Network: way through networks ;; 2 Data link: to the neighbour ;; 1 Physical: bits
++ Clear for teaching
+- Came late; hardly used as it is
+@ TCP/IP protocol suite
+= The real internet: application, transport, internet, network access.
++ Works everywhere, open
+- Layers are less clearly separated
+@ Four kinds of address
+= Physical (MAC): the card, 48 bits. Logical (IP): the host. Port: the program, 16 bits. Specific: friendly names such as an e-mail address or URL.
+~ Person's face, house address, room number, nickname.
+> Each layer finds its own target: card, host, program, person
+! MAC addresses change at each hop, IP addresses stay (without NAT).
+@ Circuit switching
+= A path is reserved before talking, like an old phone call.
++ Steady quality
+- The line is wasted in silence
+@ Packet switching
+= Data is cut into packets. Datagram: each finds its own way. Virtual circuit: all follow one agreed way.
++ Lines are well used ;; Goes round a failure
+- Delays vary ;; Packets may come in wrong order
+@ Message switching
+= The whole message is stored and passed on.
+- Long delay, large memory
+# 2/09/04
+In a meeting, people must not speak all at once, must speak at a pace others can follow, and must repeat what was not heard. The lower layers of a network keep these rules.
+w Frame = a packet of the data link layer ;; ACK = "received" ;; Window = how many may be on the way without ACK ;; Collision = two send together ;; Token = the right to speak
+d raw sequenceDiagram;participant S as Sender;participant R as Receiver;S->>R: Frame 1;R-->>S: ACK;S-xR: Frame 2 is lost;Note over S: Time is over;S->>R: Frame 2 again;R-->>S: ACK
+@ Framing
+= Mark where each packet begins and ends: by count, by special bytes, or by special bits.
+x Bit stuffing: after five 1s insert a 0, so that data never looks like the flag 01111110.
+> Without it a receiver sees only an endless row of bits
+@ Error detection and correction
+= Send extra bits. Parity: one bit. Checksum: a sum. CRC: remainder of a division. Hamming: can also repair one bit.
++ CRC: finds nearly all bursts, quick in hardware ;; Hamming: no repeat needed
+- Parity: misses an even number of errors ;; Hamming: corrects only one bit
+@ Flow and error control
+= Flow: do not send faster than the other can take. Error: send again what was lost.
+~ Pouring water into a bottle with a narrow neck.
+> Every link with a slow or distant receiver
+@ Sliding window protocols
+= Stop-and-wait: one at a time. Go-back-N: after an error, repeat everything from there. Selective repeat: repeat only the lost one.
++ Stop-and-wait: simple ;; Go-back-N: simple receiver ;; Selective repeat: little repetition
+- Stop-and-wait: slow over long lines ;; Go-back-N: wastes sending ;; Selective repeat: needs memory at the receiver
+@ HDLC
+= A bit-oriented protocol with I-frames (data), S-frames (control) and U-frames (set-up).
++ Works with one line or many stations
+- The original has no field that names the higher protocol; PPP adds one
+@ CSMA/CD
+= Listen before and while speaking; on a collision stop, wait a random time.
+> Old shared Ethernet; not needed with switches
+@ CSMA/CA
+= Avoid collisions: listen, wait, ask permission (RTS/CTS), expect an ACK.
+> Wi-Fi, where a sender cannot hear a collision
+@ Reservation, polling, token passing
+= Book a place, be asked one after another, or hold the token.
++ No collisions
+- Waiting even if nobody else wants to send
+@ FDMA, TDMA, CDMA
+= Share by frequency, by time or by code.
+~ Different rooms, different turns, or different languages in one room.
++ FDMA: simple ;; TDMA: flexible ;; CDMA: many users, hard to listen in
+- FDMA: guard bands ;; TDMA: exact clock ;; CDMA: complicated
+@ Network devices
+= Repeater and hub: copy the signal (layer 1). Bridge and switch: look at MAC (layer 2). Router: looks at IP (layer 3). Gateway: translates between systems.
+> Home: router with built-in switch ;; Office: many switches, one router
+! A hub speaks to all, a switch only to the right one.
+@ Backbone networks
+= A strong central network joins the LANs of a campus.
++ Traffic inside one LAN does not disturb others
+- If the backbone fails, the LANs are cut off from each other
+@ Virtual LANs
+= One switch is divided by software into several separate LANs.
++ Safety, less broadcast, no new cables
+- Must be set up with care; a router is needed between them
+# 2/09/05
+A letter needs a house number, a post office that knows the way, and perhaps registered post with a receipt. IP is the address and the way; TCP is the registered post; UDP is the plain postcard.
+w IP address = number of a host ;; Mask = shows which bits are the network ;; Router = passes packets on ;; TTL = how many hops are left ;; Port = the door of a program ;; Handshake = greeting before talking
+d raw sequenceDiagram;participant C as Client;participant S as Server;C->>S: SYN: may I talk?;S-->>C: SYN + ACK: yes, and may I?;C->>S: ACK: yes;Note over C,S: Now data flows
+@ IPv4 structure and address space
+= 32 bits written as four numbers from 0 to 255, about 4.3 billion addresses.
++ Known everywhere
+- Too few addresses
+@ Classful and classless addressing
+= Classes A, B, C had fixed sizes. Classless (CIDR) lets the network part have any length.
+x 192.168.1.0/26: 32 − 26 = 6 host bits, 64 addresses, 62 for hosts.
++ CIDR: less waste, smaller routing tables
+@ Datagram, fragmentation, checksum
+= If a packet is too large for a link it is cut. The parts are joined only at the destination. The checksum guards only the header.
+- If one fragment is lost, the whole datagram is useless
+@ IPv6 packet format
+= 128-bit addresses and a simple 40-byte header; no checksum, routers do not cut packets.
++ Endless addresses, quick routers
+- Not directly compatible with IPv4
+@ ARP
+= "Who has this IP address? Tell me your MAC address." The question goes to all, the answer to one.
+- Believes every answer, so it can be deceived
+@ Direct and indirect delivery
+= Same network: straight to the host. Other network: to the router first.
+> The mask tells the host which case it is
+@ Routing algorithms
+= Distance vector: tell your neighbours all you know (RIP). Link state: tell everyone about your neighbours (OSPF). Path vector: between large networks (BGP).
++ Distance vector: simple ;; Link state: quick and exact
+- Distance vector: slow to notice failures (count to infinity) ;; Link state: more memory
+@ TCP
+= A connection with order, receipts and repeats.
++ Reliable, adapts to traffic
+- Slower start, larger header
+> Web, e-mail, files
+@ UDP
+= Just send: 8-byte header, no receipt.
++ Fast, small, also to many at once
+- May lose or reorder
+> Calls, games, DNS
+@ SCTP
+= Reliable like TCP, message-based like UDP, with several streams and several addresses.
++ One lost packet does not stop the other streams ;; Continues if one path fails
+- Little used outside telephone networks
+@ Flow and congestion control
+= Flow: protect the receiver (window size). Congestion: protect the network. TCP begins small, doubles (slow start), then grows slowly, and shrinks after a loss.
+~ Driving: speed up on a free road, brake in a jam.
++ The network does not collapse under load
+- On radio links, a loss from noise looks like a jam, and TCP slows down without need
+@ WWW and URL
+= The web is linked pages. A URL has protocol, host, port, path.
+x https://example.org:443/notes/a.html
++ Any document, one simple address
+- Links break when pages move
+@ DNS
+= The telephone book of the internet: name → address, and also back.
+d raw sequenceDiagram;participant Y as You;participant R as Resolver;participant D as DNS servers;Y->>R: Where is example.org?;R->>D: Ask root, then .org, then example.org;D-->>R: IP address;R-->>Y: IP address
++ People remember names, not numbers
+- A failure or false answer sends you nowhere or to the wrong place
+@ Electronic mail
+= SMTP sends. POP3 fetches and usually removes from the server. IMAP leaves the mail there, so that all devices see the same.
+d LR Your program > Your mail server > Friend's mail server > Friend's program
++ Cheap, quick, with files
+- Spam, false senders, viruses
+@ TELNET and FTP
+= TELNET: work on a distant machine. FTP: move files, with one connection for commands and one for data.
+- Both send passwords unprotected; use SSH and SFTP
+@ Error control in TCP and SCTP
+= Both use a checksum, receipts (ACK) and repeats. TCP repeats after a time-out or three duplicate ACKs. SCTP adds selective receipts (SACK), so that only missing pieces are sent again; TCP can use SACK as an option.
++ Data arrives complete and in order
+- Repeats cause delay, which harms live calls
+# 2/09/06
+You lock a letter in a box, seal it so that opening shows, and sign it. Secrecy, integrity and identity: network security does these three things with mathematics.
+w Plaintext = readable text ;; Ciphertext = locked text ;; Key = the secret number ;; Hash = a fingerprint of data ;; Certificate = proof of whose key it is ;; Attack = an attempt to do harm
+d LR Plaintext > Encrypt with a key > Ciphertext travels > Decrypt with a key > Plaintext
+@ Goals of security
+= Confidentiality: only the right people read. Integrity: nothing was changed. Availability: it works when needed.
+> Checking any system: who can read, who can change, does it stay up?
+@ Malware
+= Harmful software.
+* Virus: joins a file ;; Worm: travels alone ;; Trojan: false friend ;; Ransomware: locks files for money ;; Spyware: watches you ;; Botnet: an army of captured computers
+> Defence: updates, backups, care with links
+@ Cryptography
+= The art of hiding the meaning.
+~ A secret language of two friends.
++ Safe talk over unsafe lines
+- Weak keys or careless people make it useless
+> Banking, messages, passwords
+@ Steganography
+= Hides that there is a message at all, for example in a photo.
++ Raises no suspicion
+- Once found, it is open unless also encrypted
+@ Secret-key algorithms
+= The same key locks and unlocks: DES (old), AES.
++ Very fast, for large data
+- How do you give the key to the other person safely? ;; n people need n(n − 1)/2 keys
+@ Public-key algorithms
+= Two keys: everybody may lock with the public one, only you unlock with the private one: RSA, ECC.
+~ A letter box: everyone can put in, only the owner opens.
+d LR Message > Lock with Ravi's public key > Unreadable text > Unlock with Ravi's private key > Message
++ No secret must be sent before
+- Slow, so it is used mainly to agree on a secret key
+@ Digital signature
+= Hash the message and lock the hash with your private key. Anyone can check with your public key.
+d raw flowchart LR;M[Message] --> H[Hash];H -->|private key| S[Signature];S --> C{Same hash?};M --> C;K[Public key] --> C
++ Shows who wrote it and that nothing changed ;; The writer cannot deny it
+- Does not hide the message
+@ Virtual private network
+= A protected tunnel through the public internet.
++ Safe work from home or hotel
+- Slower; you must trust the provider
+@ Firewalls
+= A guard at the gate with a list of rules.
+* Packet filter: looks at addresses and ports ;; Stateful: knows the open connections ;; Proxy: reads the content
+d LR Internet > Firewall: check rules > Inner network
++ Stops much unwanted traffic
+- Helpless against attacks from inside or in allowed traffic
+# 2/09/07
+You walk through a town while calling. Your call is passed from tower to tower without a break. Mobile technology is mostly about this moving.
+w Cell = the area of one tower ;; Handoff = passing the call to the next tower ;; Roaming = using another operator's network ;; Frequency reuse = the same channels again in far cells
+d LR Phone > Tower BTS > Controller BSC > Switching centre MSC > Other networks
+@ GSM and CDMA
+= GSM: users share by time slots on frequencies, and the user is on a SIM card. CDMA: all use the same frequency with different codes.
++ GSM: worldwide, change the phone easily ;; CDMA: soft handoff, good use of frequencies
+- GSM: fixed number of slots ;; CDMA: needs exact power control
+@ Services and architecture of GSM
+= Services: calls, SMS, data, extras such as call forwarding. Parts: mobile station, base station subsystem, network subsystem with HLR (home data) and VLR (visitors).
++ One standard for many countries
+- Its old encryption is weak
+@ Mobile computing
+= Using data while moving: device, wireless link, software.
++ Work anywhere
+- Battery, weak signal, theft
+@ Middleware and gateway
+= Middleware hides differences of devices and networks. A gateway translates between two networks.
+~ An interpreter between two speakers.
++ Programs need not know each network
+- One more part that can fail
+@ Mobile IP
+= You keep your home address while travelling. A home agent sends the packets on to your present (care-of) address.
+~ The post office sends your letters to your holiday address.
+d raw flowchart LR;S[Sender] --> H[Home agent];H -->|tunnel| F[Foreign network];F --> M[Your phone];M --> S
+- Longer way (triangle routing)
+@ Mobile communication protocols
+= WAP was made for small, slow phones. TCP needs changes, because on radio a loss is often not congestion.
+> Browsing on early phones; steady downloads while moving
+@ Communication satellites
+= GEO: about 36,000 km, stands still in the sky. MEO: medium, GPS. LEO: near, many needed.
++ Reach sea and mountains
+- GEO: long delay ;; Rain weakens the signal ;; Costly
+@ Wireless networks and topologies
+= With an access point (infrastructure), without (ad hoc), or as a mesh.
++ Access point: easy to manage ;; Mesh: covers large areas
+- Access point: single weak point ;; Mesh: speed falls with each hop
+@ Cellular topology
+= A country is divided into cells. Neighbours use different channels and far cells use the same again.
++ Many users with few frequencies
+- Many towers and handoffs
+@ Mobile ad hoc networks
+= Phones or cars pass data for each other without towers.
++ Quick to set up
+- Routes change all the time, battery, security
+> Disasters, army, vehicles
+@ Wireless LAN
+= Wi-Fi (IEEE 802.11) in homes and offices.
++ No cables
+- Shared speed ;; Hidden stations may collide
+@ Wireless geolocation
+= Finding a place by satellites (GPS), towers or Wi-Fi.
+- GPS is weak indoors
+> Maps, taxis, emergency calls
+@ GPRS and SMS
+= SMS: short texts up to 160 characters, stored and passed on. GPRS: packets over GSM; you pay for data and not for time.
++ SMS: works on every phone ;; GPRS: always connected
+- SMS: short, no guarantee of time ;; GPRS: slow by today's standards
+> One-time passwords, alerts, card machines
+@ Wireless transmission
+= Data travels as electromagnetic waves. Low frequencies go far and through walls; high ones carry more but go in straight lines. Waves are reflected, bent and weakened, and arrive by several ways (multipath).
++ No cable; reaches moving users
+- Noise, weak signal, open to listeners
+> Radio, Wi-Fi, microwave links, infrared remote controls
+# 2/09/08
+You do not build a power station at home; you use electricity and pay the bill. Cloud computing gives computers in the same way. And the bulb that tells your phone it is on is the Internet of Things.
+w Cloud = computing rented over the internet ;; On demand = when you ask ;; Elastic = grows and shrinks ;; SLA = the promise of the provider ;; Sensor = feels ;; Actuator = acts
+d TD SaaS: use the program > PaaS: bring your code > IaaS: rent the machine > Provider's hardware
+@ SaaS, PaaS, IaaS
+= Software: ready to use (web mail). Platform: you bring only the program. Infrastructure: you get virtual machines and storage.
+~ Eating out, a meal kit, or renting a kitchen.
++ SaaS: no work ;; PaaS: no servers to care for ;; IaaS: full control
+- SaaS: little change possible ;; PaaS: tied to the provider ;; IaaS: you look after the system
+@ Public and private cloud
+= Public: shared with others, pay as you go. Private: only for one organisation. Hybrid: both.
++ Public: cheap start ;; Private: control
+- Public: trust and law questions ;; Private: high cost
+@ Virtualisation and virtual server
+= One real machine is divided into several virtual ones, each with its own system.
+d raw flowchart TD;V1[Virtual server 1] --> H[Hypervisor];V2[Virtual server 2] --> H;V3[Virtual server 3] --> H;H --> R[One real machine]
++ Better use, quick copies
+- Many depend on one machine
+@ Cloud storage
+= Object storage (files with a name), block storage (like a disk), file storage (shared folders).
++ Reach it anywhere, several copies
+- Needs internet; monthly cost
+@ Database storage
+= The provider runs the database: updates, backup, growth.
++ No administrator needed for routine work
+- Cost and dependence on the provider
+@ Resource management
+= Sharing machines well: scheduling, load balancing, automatic growth.
+* Vertical: a bigger machine ;; Horizontal: more machines
++ Vertical: simple ;; Horizontal: nearly without limit
+- Vertical: has a largest size ;; Horizontal: programs must be made for it
+@ Service level agreement
+= A contract with numbers: uptime, answer time, compensation.
+x 99.9% uptime allows about 43 minutes of failure in 30 days.
++ Clear duties
+- Compensation is often smaller than the real loss
+@ Basics of the Internet of Things
+= Things with sensors and a network connection.
+* MQTT: publish and subscribe, light ;; CoAP: like small HTTP
+d LR Sensor > Gateway > Cloud > Decision > Actuator
++ Saves energy and time ;; Early warning
+- Weak security, privacy, battery ;; Many different standards
+> Smart meters, farming, health bands, factories
+# 2/10/01
+A chess program beats you but cannot make tea. Is it intelligent? AI builds machines that do things which need intelligence when people do them, and it argues about what that means.
+w Agent = something that senses and acts ;; Rational = does what is best with what it knows ;; Environment = the world around it ;; Percept = what it senses now
+d raw flowchart LR;E[Environment] -->|sensors: percepts| A[Agent: thinks];A -->|actuators: actions| E
+@ What AI is
+= Four views: think like people, act like people, think logically, act rationally.
++ Never tired; quick with large data ;; Dangerous work
+- Cost ;; Copies the prejudice in its data ;; Jobs change ;; Hard to explain
+> Translation, maps, medicine, games, search
+@ Turing test
+= A judge chats by text with a person and a machine. If the judge cannot tell which is which, the machine passes.
++ Simple; needs no definition of thinking
+- Tests imitation, not understanding (Searle's Chinese room)
+@ Rational agent approach
+= Judge an agent by how well it reaches its goal and not by how human it is.
+x A vacuum cleaner is rational if it cleans well with what it can sense.
++ Can be measured; fits all kinds of machines
+- Perfect decisions may take too long
+! Rational does not mean all-knowing. It may still be unlucky.
+@ Kinds of agents
+= Simple reflex: if this, then that. Model-based: remembers the world. Goal-based: plans. Utility-based: chooses the best. Learning: improves.
+~ A thermostat is a simple reflex agent.
+> Reflex: thermostat ;; Goal-based: route planner ;; Learning: recommendations
+@ Kinds of environments
+= Fully or partly visible, certain or uncertain, one step or many, still or changing, single or many agents.
+x Chess: fully visible, many agents. Driving: partly visible, changing.
+> Shows which kind of agent is needed
+# 2/10/02
+You lost your keys. You may search room by room, or first where you usually put them. The second is heuristic search: a good hint saves work.
+w State = one situation ;; Goal = the wanted situation ;; Operator = a possible action ;; Heuristic h(n) = a guess of the remaining cost ;; g(n) = the cost so far
+d raw flowchart TD;S[Start] --> A[A: h = 4];S --> B[B: h = 2];B --> C[C: h = 1];B --> D[D: h = 3];C --> G[Goal: h = 0]
+@ State space representation
+= Describe a problem by start, actions, goal and cost. Solving means finding a way.
+x 8-puzzle: a state is one arrangement and an action moves the empty place.
++ One method for many problems
+- The number of states explodes
+@ Uninformed search
+= Without a hint: breadth-first, depth-first, iterative deepening, uniform cost.
++ Works for every problem
+- Slow
+@ Heuristic search techniques
+= Use a hint to go first where it looks good.
++ Much less searching
+- A poor hint misleads
+> Maps, puzzles, planning
+@ Greedy best-first and hill climbing
+= Greedy: go to the smallest h. Hill climbing: always to the best neighbour.
++ Quick, little memory (hill climbing)
+- May miss the best way ;; Hill climbing stops on a small hill
+@ A-star search
+= Choose the smallest f = g + h: the way so far plus the guess.
+x f of a node with g = 3 and h = 4 is 7.
++ Finds the best way if h never guesses too high (tree search)
+- Needs much memory
+> Maps, games, robots
+@ Game playing
+= Two players with opposite wishes. We draw a tree of moves and counter-moves.
+- Chess has far too many positions to look at all of them
+> Chess, draughts; also trade and defence questions with an opponent
+@ Min-max search
+= I choose the largest value; I expect my opponent to choose the smallest.
+d raw flowchart TD;A["MAX: 3"] --> B["MIN: 3"];A --> C["MIN: 2"];B --> D[3];B --> E[5];C --> F[2];C --> G[9]
+x My moves lead to (3, 5) and (2, 9). The opponent would give 3 and 2, so I take the first.
+- The tree is too large for whole games, so we stop at some depth and estimate
+@ Alpha-beta cut-off
+= Do not look at branches that cannot change the decision.
+~ One shop offers ₹100. In the second shop, once you hear "at least ₹120", you need not ask for the exact price.
++ Same answer, much less work
+- Saves most only with a good order of moves
+# 2/10/03
+How would you tell a computer that birds usually fly but penguins do not? Facts must be put into a form with which it can think. That is knowledge representation.
+w Fact = a statement about the world ;; Rule = if ... then ;; Inference = getting new facts ;; Inheritance = taking properties from above ;; Ontology = agreed words and their relations
+d raw flowchart BT;T[Tweety] -->|is a| C[Canary];C -->|is a| B[Bird];B -->|is an| A[Animal];B -.->|can| F[Fly]
+@ Logic
+= Facts as formulas: Bird(tweety).
++ Exact; safe conclusions
+- Poor with "usually" and "perhaps"
+@ Semantic networks
+= A picture of things and links such as "is a" and "has".
++ Natural, easy to see
+- Meaning of links is not fixed ;; Exceptions are difficult
+@ Frames
+= A form with slots: Bird: wings = 2, flies = yes (unless told otherwise).
++ Default values, everything in one place
+- No standard way of reasoning
+@ Rules
+= IF fever AND cough THEN perhaps flu. Forward chaining: from facts to conclusion. Backward chaining: from a question to the facts.
++ Easy to add and to explain
+- Many rules may conflict
+@ Scripts
+= The usual order of events: restaurant: enter, order, eat, pay, leave.
++ Fills in what was not said
+- Fits only standard situations
+@ Conceptual dependency
+= Reduces sentences to a few basic actions, so different words with one meaning look alike.
+x "Give", "sell" and "present" are all a transfer of possession (ATRANS).
+- Much work even for simple sentences
+@ Ontologies
+= A shared dictionary with classes, properties and relations.
+> Medicine, Semantic Web, agents
+@ Expert systems
+= A program with the knowledge of an expert: knowledge base, inference engine, explanation, user interface.
+d raw flowchart LR;U[User] <--> I[User interface] <--> E[Inference engine] <--> K[(Knowledge base)];X[Expert] --> K
++ Always there, never tired, explains itself
+- Narrow; knowledge is hard to collect ;; No common sense
+> Diagnosis (MYCIN), repair, loans
+@ Handling uncertainty
+= Probability and Bayes, certainty factors, fuzzy logic, Dempster-Shafer.
+x "80% sure that it is flu."
++ Useful advice from incomplete facts
+- The numbers are hard to get
+> Diagnosis, weather, fault finding
+# 2/10/04
+To make tea you need hot water, and for that a filled kettle. You think backwards from the goal and then act forwards. That is planning.
+w Goal = what must be true at the end ;; Precondition = what must be true before an action ;; Effect = what the action changes ;; Operator = an action with both ;; Plan = actions in order
+d LR Fill the kettle > Boil water > Put in tea > Pour > Tea is ready
+@ Components of a planning system
+= Choose an action, carry it out in thought, notice success, notice dead ends, repair.
+> Robots, factories, space missions
+@ STRIPS
+= Each action has three lists: precondition, add, delete.
+x Pick up A: needs hand empty and A free. Add: holding A. Delete: hand empty, A on the table.
++ Simple and clear
+- Cannot express time or uncertainty
+@ Goal stack planning
+= Put goals on a pile and solve the top one first.
+- Solving one goal may destroy another
+@ Linear and non-linear planning
+= Linear: one goal after another. Non-linear: steps of several goals are mixed.
++ Linear: simple, little searching ;; Non-linear: finds better plans
+- Linear: may miss short plans ;; Non-linear: much larger search
+! The Sussman anomaly: three blocks that a linear planner cannot stack in the best way.
+@ Hierarchical planning
+= First the large steps, then the details.
+~ Holiday: book, travel, stay. Only later: which bus to the station?
++ Less searching
+@ Partial order planning
+= Fix the order only where needed.
+x Left sock before left shoe, right sock before right shoe; left or right first does not matter.
++ Flexible; steps can run in parallel
+- More complicated to manage
+# 2/10/05
+"I saw the man with the telescope." Who has the telescope? You guess from the situation. A computer must learn even this. Natural language processing teaches it.
+w Corpus = a large collection of texts ;; Morphology = parts of words ;; Syntax = order of words ;; Semantics = meaning ;; Pragmatics = meaning in the situation
+d LR Sound or text > Words > Sentence structure > Meaning > Intention
+@ What NLP is
+= Computers that understand and make human language.
++ Talk to machines naturally
+- Language is ambiguous, changes, and has irony
+> Translation, chat, search, correction
+@ Grammar and language
+= A grammar says which sentences are correct: sentence → noun phrase + verb phrase.
++ Few rules describe endless sentences
+- People often speak without following the rules
+@ Parsing techniques
+= Find the structure. Top-down: from the sentence to the words. Bottom-up: from words to the sentence. Chart parsing remembers parts already found.
+d raw flowchart TD;S[Sentence] --> N[Noun phrase];S --> V[Verb phrase];N --> D[The];N --> C[cat];V --> R[drinks];V --> M[milk]
+- One sentence may have many trees
+@ Semantic analysis
+= What do the words mean together?
+x "Bank" near "river" or near "money".
+> Search engines, translation, answering questions
+@ Pragmatics
+= What does the speaker want?
+x "Can you open the window?" is a request and not a question about strength.
+- Needs knowledge of the world and the speaker
+> Voice assistants
+! Syntax: form. Semantics: literal meaning. Pragmatics: meaning in use.
+# 2/10/06
+Ants have no manager, yet they build a city. Many simple beings that talk to each other solve big tasks. Multi-agent systems copy this idea.
+w Agent = a program that decides for itself ;; Autonomy = acting without orders ;; Protocol = rules of conversation ;; Negotiation = reaching an agreement ;; Ontology = shared meaning of words
+d raw flowchart LR;A[Buyer agent] -->|I need 10 chairs| B[Seller agent 1];A -->|I need 10 chairs| C[Seller agent 2];B -->|offer 900| A;C -->|offer 850| A
+@ Agents and objects
+= An object does what it is told. An agent decides whether to do it.
+~ "Objects do it for free; agents do it because they want to."
+> Use objects for obedient parts, agents for partners with their own aims
+@ Agents and expert systems
+= An expert system gives advice when asked. An agent also senses, acts and talks with others.
+> Expert system: advice on a disease ;; Agent: watches the patient and calls for help
+@ Structure of a multi-agent system
+= Agents, environment, a way to talk, rules and roles, and a directory: who can do what?
++ Parallel, robust, grows easily
+- Hard to predict and test ;; Much talking
+> Traffic, energy networks, trade, robots
+@ Agent communication
+= Messages with a purpose: ask, tell, offer, accept. Languages: KQML, FIPA-ACL.
++ Agents by different makers can work together
+- Only if they also share the meaning of words
+@ Semantic Web
+= Web pages with meaning for machines.
+* RDF: subject, predicate, object ;; OWL: describes classes ;; SPARQL: asks questions
+d raw flowchart LR;A[Tagore] -->|wrote| B[Gitanjali];A -->|born in| C[Kolkata]
++ Machines can combine facts from many sites
+- Somebody must write the descriptions
+@ Knowledge sharing with ontologies
+= Both sides use the same word for the same thing. "Price" means with or without tax?
++ No misunderstanding
+- Agreeing on the words takes long
+@ Agent development tools
+= JADE (Java), Jason, NetLogo (simulation).
++ Messages and directories are ready to use
+- Each tool must be learned
+# 2/10/07
+Is 25 °C warm? Partly. Is a man of 175 cm tall? A little. Ordinary logic knows only yes and no; fuzzy logic allows "0.6 yes".
+w Crisp = with a sharp border ;; Membership = degree of belonging, 0 to 1 ;; Linguistic variable = a variable with words as values ;; Fuzzify = number to words ;; Defuzzify = words to number
+d LR Measured number > Fuzzification > Rules > Inference > Defuzzification > Control number
+@ Notion of fuzziness
+= Things can belong partly to a group.
++ Fits human words
+- The borders are a matter of opinion
+! Fuzzy is not probability. "0.7 full" describes a glass that you can see. "70% chance" is about something you do not know.
+@ Membership functions
+= A curve that tells the degree: triangle, trapezium, bell.
+x "Warm" as triangle (15, 25, 35): 20 °C has degree 0.5.
+> Turning expert words such as "warm" into numbers
+@ Fuzzification and defuzzification
+= First turn a number into degrees; at the end turn the fuzzy result into one number, usually by the centre of gravity.
+- Defuzzifying throws away some information
+@ Operations on fuzzy sets
+= Union: maximum. Intersection: minimum. Complement: 1 − degree.
+x Degrees 0.3 and 0.8: or 0.8, and 0.3, not 0.7 and 0.2.
+> Joining conditions in rules
+! A or not A need not be 1.
+@ Fuzzy functions and linguistic variables
+= A variable whose values are words: speed = slow, medium, fast. "Very" makes sharper (square) and "more or less" makes wider (root).
++ Rules read like normal speech
+@ Fuzzy relations
+= "x is much larger than y" with a degree for each pair. Relations are joined by max-min.
+> Similarity of customers, matching patterns
+@ Fuzzy rules and inference
+= IF it is hot AND humid THEN fan is fast. Mamdani: the result is a fuzzy set. Sugeno: a number or formula.
++ Mamdani: easy to understand ;; Sugeno: quick to calculate
+- Many inputs need very many rules
+@ Fuzzy control and rule-based systems
+= Four parts: fuzzifier, rule base, inference, defuzzifier.
++ No exact mathematical model needed ;; Smooth control
+- Rules must be found by trial ;; Hard to prove correct
+> Washing machines, air conditioners, trains, cameras
+# 2/10/08
+Farmers have bred better wheat for centuries: choose the best, cross them, now and then something new appears. Genetic algorithms do this with solutions.
+w Chromosome = one coded solution ;; Gene = one part of it ;; Population = many solutions ;; Fitness = how good it is ;; Generation = one round
+d cycle Start population > Measure fitness > Select > Crossover > Mutation > New population
+@ What a genetic algorithm is
+= A search that improves many solutions together by copying evolution.
++ Needs no derivative ;; Searches many places at once ;; Good for strange problems
+- No promise of the best answer ;; Slow ;; Many settings
+> Timetables, design, routes, tuning
+@ Encoding strategies
+= Write a solution as a string: binary, numbers, order (for routes) or tree (for programs).
+x 13 as 01101.
+- A bad coding makes useless children
+@ Fitness function
+= A number for quality. It guides everything.
+- A wrong fitness function brings a wrong winner
+@ Selection
+= Better ones become parents more often: roulette wheel, tournament, rank. Elitism keeps the best unchanged.
++ Tournament: simple, easily adjusted ;; Elitism: the best is never lost
+- Too strong a choice removes variety early
+@ Crossover
+= Two parents exchange parts.
+x 110∣01 and 001∣10 give 11010 and 00101.
++ Joins good parts of two solutions
+- For routes, simple cutting visits a city twice; special methods are needed
+@ Mutation
+= A small random change, seldom.
++ Brings back lost variety
+- Too much makes it a blind search
+@ The GA cycle
+= Repeat until it is good enough, no longer improves, or time is over.
+> Any problem where you can say which of two solutions is better
+@ Problem solving using GA
+= Decide coding, fitness, population size and rates, run, and check with several starts.
+- Try a simple exact method first
+> Timetables, delivery routes, antenna shapes
+# 2/10/09
+A child sees many cats and dogs and one day tells them apart without a rule. A neural network learns so too: from examples, by changing the strength of its connections.
+w Neuron = a small calculating unit ;; Weight = strength of a connection ;; Bias = shifts the limit ;; Activation = turns the sum into an output ;; Epoch = one pass through all examples ;; Learning rate = size of the steps
+d raw flowchart LR;X1((x1)) -->|w1| S((sum));X2((x2)) -->|w2| S;B((bias)) --> S;S --> F[activation] --> Y((output))
+@ What a neural network is
+= Many simple units joined in layers. Each multiplies its inputs by weights, adds, and passes on a result.
++ Learns from examples ;; Tolerates noise ;; Runs in parallel
+- Needs much data and power ;; Hard to explain
+> Pictures, speech, translation, forecasts
+@ Supervised learning
+= With a teacher: every example has the right answer.
+- Labels cost work
+> Recognising letters, prices
+@ Unsupervised learning
+= Without answers: finds groups by itself.
+> Customer groups, compressing data
+@ Reinforcement learning
+= By reward and punishment, like training a dog.
+- Many trials; reward may come late
+> Games, robots
+@ Single perceptron
+= One unit that divides with a straight line.
+x Weights 1 and 1, limit 1.5: gives AND. Limit 0.5: gives OR.
++ Simple; surely learns if a line exists
+- Cannot learn XOR
+@ Multi-layer perceptron
+= Hidden layers between input and output, trained by backpropagation: compare, send the error back, correct the weights.
+d raw flowchart LR;A((x1)) --> H1((h1));A --> H2((h2));B((x2)) --> H1;B --> H2;H1 --> O((output));H2 --> O
++ Can learn nearly every relation
+- May get stuck ;; May learn by heart (overfitting)
+@ Self-organising map
+= Similar inputs move to neighbouring places on a map; the winner and its neighbours learn.
+~ Guests at a party slowly stand near people like themselves.
+> Showing complicated data on a flat map
+@ Hopfield network
+= Every unit is joined to every other. It stores patterns and completes a damaged one.
+~ You hear three notes and remember the whole song.
+- Stores few patterns: about 0.14 × number of units

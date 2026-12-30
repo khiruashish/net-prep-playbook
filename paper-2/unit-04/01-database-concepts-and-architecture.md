@@ -6,6 +6,146 @@
 
 **Exam weight:** 11 questions in 8 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A shopkeeper writes sales in a notebook. When the shop grows to ten branches, notebooks get lost and do not agree. A database is one shared, careful notebook, and the DBMS is the clerk who guards it.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Data** | recorded facts |
+| **Database** | organised related data |
+| **DBMS** | the software that manages it |
+| **Schema** | the plan |
+| **Instance** | the data at this moment |
+| **Query** | a question to the database |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+U1[View of the student] --> C[Conceptual level: all tables]
+U2[View of the accounts office] --> C
+C --> I[Internal level: files and indexes]
+I --> D[(Disk)]
+```
+
+### Database system concepts
+
+A DBMS stores, finds, changes and protects data for many users at once.
+
+**Main points**
+
+- Little repetition
+- Rules for correct data
+- Many users
+- Security
+- Backup
+
+**Advantages**
+
+- One true copy of each fact
+- Quick search
+- Safe sharing
+
+**Disadvantages and limits**
+
+- Cost, trained staff
+- If it stops, everything stops
+- Too much for a tiny list
+
+**Where it is used**
+
+- Banks, railways, colleges, shops
+
+### Data models: the basics
+
+A model is a way to picture data.
+
+**Main points**
+
+- **Hierarchical:** a tree
+- **Network:** a graph
+- **Relational:** tables
+- **Entity-relationship:** a drawing for design
+- **Object-oriented:** objects
+
+**Advantages**
+
+- **Relational:** simple and flexible
+
+**Disadvantages and limits**
+
+- **Hierarchical and network:** the program must know the path
+
+### Schemas and instances
+
+The schema is the empty form and the instance is the form filled in today. The schema changes seldom and the instance all the time.
+
+**Where it is used**
+
+- Planning first, filling later
+
+### Three-schema architecture: the basics
+
+External level (what each user sees), conceptual level (the whole), internal level (how it is stored).
+
+**Advantages**
+
+- Users need not know about storage
+
+**Disadvantages and limits**
+
+- Mapping between levels takes some time
+
+### Data independence
+
+Change one level without disturbing the one above. Physical: change files or indexes. Logical: change tables.
+
+**Advantages**
+
+- Storage can be improved without rewriting programs
+
+> **Common mistake:** Logical independence is harder to get, because programs depend on tables.
+
+### Database languages and interfaces: the basics
+
+DDL defines (CREATE), DML works with data (SELECT, INSERT), DCL gives rights (GRANT), TCL ends work (COMMIT). Interfaces are menus, forms, apps or typed commands.
+
+**Where it is used**
+
+- Managers use forms, analysts type SQL, programmers call it from programs
+
+### Centralised and client/server architecture
+
+Centralised: everything on one machine. Two-tier: the client talks to the database. Three-tier: an application server stands between them.
+
+```mermaid
+flowchart LR
+N0["Client: screen"]
+N1["Application server: rules"]
+N2["Database server: data"]
+N0 --> N1
+N1 --> N2
+```
+
+**Advantages**
+
+- **Three-tier:** safer, serves many users
+
+**Disadvantages and limits**
+
+- **Three-tier:** more parts to look after
+
+**Where it is used**
+
+- Every banking app is three-tier
+
 ## Learn
 
 ### The basics

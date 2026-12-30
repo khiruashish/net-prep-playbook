@@ -6,6 +6,154 @@
 
 **Exam weight:** 29 questions in 11 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You lost your keys. You may search room by room, or first where you usually put them. The second is heuristic search: a good hint saves work.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **State** | one situation |
+| **Goal** | the wanted situation |
+| **Operator** | a possible action |
+| **Heuristic h(n)** | a guess of the remaining cost |
+| **g(n)** | the cost so far |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+S[Start] --> A[A: h = 4]
+S --> B[B: h = 2]
+B --> C[C: h = 1]
+B --> D[D: h = 3]
+C --> G[Goal: h = 0]
+```
+
+### State space representation
+
+Describe a problem by start, actions, goal and cost. Solving means finding a way.
+
+**Example:** 8-puzzle: a state is one arrangement and an action moves the empty place.
+
+**Advantages**
+
+- One method for many problems
+
+**Disadvantages and limits**
+
+- The number of states explodes
+
+### Uninformed search: the basics
+
+Without a hint: breadth-first, depth-first, iterative deepening, uniform cost.
+
+**Advantages**
+
+- Works for every problem
+
+**Disadvantages and limits**
+
+- Slow
+
+### Heuristic search techniques
+
+Use a hint to go first where it looks good.
+
+**Advantages**
+
+- Much less searching
+
+**Disadvantages and limits**
+
+- A poor hint misleads
+
+**Where it is used**
+
+- Maps, puzzles, planning
+
+### Greedy best-first and hill climbing
+
+Greedy: go to the smallest h. Hill climbing: always to the best neighbour.
+
+**Advantages**
+
+- Quick, little memory (hill climbing)
+
+**Disadvantages and limits**
+
+- May miss the best way
+- Hill climbing stops on a small hill
+
+### A-star search
+
+Choose the smallest f = g + h: the way so far plus the guess.
+
+**Example:** f of a node with g = 3 and h = 4 is 7.
+
+**Advantages**
+
+- Finds the best way if h never guesses too high (tree search)
+
+**Disadvantages and limits**
+
+- Needs much memory
+
+**Where it is used**
+
+- Maps, games, robots
+
+### Game playing
+
+Two players with opposite wishes. We draw a tree of moves and counter-moves.
+
+**Disadvantages and limits**
+
+- Chess has far too many positions to look at all of them
+
+**Where it is used**
+
+- Chess, draughts; also trade and defence questions with an opponent
+
+### Min-max search
+
+I choose the largest value; I expect my opponent to choose the smallest.
+
+```mermaid
+flowchart TD
+A["MAX: 3"] --> B["MIN: 3"]
+A --> C["MIN: 2"]
+B --> D[3]
+B --> E[5]
+C --> F[2]
+C --> G[9]
+```
+
+**Example:** My moves lead to (3, 5) and (2, 9). The opponent would give 3 and 2, so I take the first.
+
+**Disadvantages and limits**
+
+- The tree is too large for whole games, so we stop at some depth and estimate
+
+### Alpha-beta cut-off
+
+Do not look at branches that cannot change the decision.
+
+**Picture it:** One shop offers ₹100. In the second shop, once you hear "at least ₹120", you need not ask for the exact price.
+
+**Advantages**
+
+- Same answer, much less work
+
+**Disadvantages and limits**
+
+- Saves most only with a good order of moves
+
 ## Learn
 
 ### The basics

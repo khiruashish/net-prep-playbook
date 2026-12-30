@@ -83,14 +83,14 @@
   function home(art) {
     var last = load('last', ''), t = at[last] && topics[at[last].i], c = Object.keys(done).length;
     var first = NAV.papers[1].units[0].topics[0];
-    art.innerHTML = '<div class="hero"><div><h1>One page for every UGC NET topic</h1><p>Each page has the lesson, practice questions with answers and, in Paper 2, exam notes and past papers. Finish a topic and its bubble fills in.</p></div>' +
+    art.innerHTML = '<div class="hero"><div><h1>One page for every UGC NET topic</h1><p>Each page starts with the basics from zero, then has the lesson, practice questions with answers and, in Paper 2, exam notes and past papers. Finish a topic and its bubble fills in.</p></div>' +
       '<a class="btn solid" href="#' + (t ? t[1] : first[1]) + '">' + (t ? 'Continue: ' + esc(t[0]) : 'Start with ' + esc(first[0])) + '</a></div>' +
       [1, 0].map(function (i) { return '<section class="sheet"><h2>' + ['Paper 1: Teaching and Research Aptitude', 'Paper 2: Computer Science and Applications'][i] + '</h2>' + sheet(NAV.papers[i]) + '</section>'; }).join('') +
       '<h2>When you are ready to test yourself</h2><ul class="links"><li><a href="#/examples">Worked examples</a><span>Sets of 20 with hidden working, from Boolean algebra to subnets</span></li><li><a href="#/questions/README">Questions by unit</a><span>Every practice question, topic by topic</span></li><li><a href="#/mock-tests/README">Tests</a><span>20 unit tests and 3 mock tests</span></li><li><a href="#/previous-papers/README">Past papers by year</a><span>2016 to 2026, with a practice paper for each session</span></li><li><a href="#/previous-papers/most-asked-topics">Most asked topics</a><span>Counted in 19 Paper 2 papers</span></li><li><a href="#/revision/formula-sheet">Formula sheet</a><span>Every formula in one place</span></li><li><a href="#/study-plan">Study plan</a><span>90 days, or 30 days for revision</span></li></ul>';
   }
 
   /* ---- Parts of a page, shown one at a time ---- */
-  var PARTS = ['Learn', 'Examples', 'Exam notes', 'Practice', 'Past papers', 'Topics', 'Revision notes', 'Unit test'];
+  var PARTS = ['Basics', 'Learn', 'Examples', 'Exam notes', 'Practice', 'Past papers', 'Topics', 'Revision notes', 'Unit test'];
   var YEAR = /^\/previous-papers\/\d{4}$/, UNITQ = /^\/questions\/paper-/;   // a year shows one session at a time; a question page has one set for each topic
   function inPath(path, id) { return '#' + path + '?id=' + id; }
   function hashId() { var m = location.hash.match(/[?&]id=([^&]*)/); return m ? decodeURIComponent(m[1]) : ''; }
@@ -152,7 +152,7 @@
     ready = ready || new Promise(function (ok, no) {
       var s = document.createElement('script'); s.src = 'assets/mermaid.min.js'; s.onerror = no;
       s.onload = function () {
-        mermaid.initialize({ startOnLoad: false, theme: 'base', flowchart: { rankSpacing: 30, nodeSpacing: 26, padding: 11 }, fontFamily: '"Playbook Sans", "Playbook Symbols", system-ui, sans-serif', themeVariables: { primaryColor: '#fdf3f7', primaryBorderColor: '#b02a69', primaryTextColor: '#1c2552', lineColor: '#1c2552', secondaryColor: '#eef0fa', tertiaryColor: '#ffffff', edgeLabelBackground: '#ffffff', fontSize: '16px' } });
+        mermaid.initialize({ startOnLoad: false, theme: 'base', flowchart: { rankSpacing: 30, nodeSpacing: 26, padding: 11 }, fontFamily: '"Playbook Sans", "Playbook Symbols", system-ui, sans-serif', themeVariables: { pie1: '#e8a3c0', pie2: '#a9b4e0', pie3: '#f3d9a4', pie4: '#a8d5c2', pieOpacity: '1', xyChart: { backgroundColor: 'transparent', plotColorPalette: '#b0256b' }, primaryColor: '#fdf3f7', primaryBorderColor: '#b02a69', primaryTextColor: '#1c2552', lineColor: '#1c2552', secondaryColor: '#eef0fa', tertiaryColor: '#ffffff', edgeLabelBackground: '#ffffff', fontSize: '16px' } });
         ok();
       };
       document.head.appendChild(s);

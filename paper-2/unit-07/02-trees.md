@@ -6,6 +6,161 @@
 
 **Exam weight:** 43 questions in 18 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Look at the folders on your computer: one main folder, folders inside, files inside them. That shape is a tree, upside down, with the root at the top.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Root** | the top node |
+| **Child, parent** | below, above |
+| **Leaf** | a node without children |
+| **Height** | length of the longest way down |
+| **Balanced** | left and right are nearly equal in height |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+A((8)) --> B((4))
+A --> C((12))
+B --> D((2))
+B --> E((6))
+C --> F((10))
+C --> G((14))
+```
+
+### Trees and forest
+
+A tree has one root and no circles. A forest is several trees; remove the root of a tree and you get one.
+
+**Where it is used**
+
+- Folders, web pages, organisations
+
+### Binary tree
+
+Each node has at most two children. With n leaves there are n − 1 nodes with two children.
+
+**Main points**
+
+- **Full:** 0 or 2 children
+- **Complete:** filled from the left
+- **Perfect:** all levels full
+
+**Where it is used**
+
+- Expressions, decisions, heaps, search trees
+
+### Threaded binary tree: the basics
+
+Empty links are used to point to the next node in order.
+
+**Advantages**
+
+- Walks without a stack
+
+**Disadvantages and limits**
+
+- Harder insert and delete
+
+### Binary search tree
+
+Smaller to the left, larger to the right.
+
+**Example:** To find 6 in the picture: 8 → left 4 → right 6. Three looks.
+
+**Advantages**
+
+- Quick search and sorted output
+
+**Disadvantages and limits**
+
+- Sorted input makes it a long chain, O(n)
+
+### AVL tree
+
+A search tree that repairs itself with rotations: heights of the two sides differ by at most 1.
+
+```mermaid
+flowchart LR
+subgraph Before
+A1((1)) --> A2((2)) --> A3((3))
+end
+subgraph Z[After rotation]
+B2((2)) --> B1((1))
+B2 --> B3((3))
+end
+Before --> Z
+```
+
+**Advantages**
+
+- Search always O(log n)
+
+**Disadvantages and limits**
+
+- Extra work when inserting and deleting
+
+### B-tree
+
+Each node holds many keys and has many children, so the tree is very low.
+
+**Advantages**
+
+- Few disk reads
+
+**Disadvantages and limits**
+
+- Complicated splitting and joining
+
+**Where it is used**
+
+- Files and databases
+
+### B+ tree: the basics
+
+All data is in the leaves, and the leaves are linked.
+
+```mermaid
+flowchart TD
+R["Guide keys: 20 , 40"] --> L
+subgraph L[Leaves, linked in order]
+direction LR
+A["5 , 10"] --> B["20 , 30"] --> C["40 , 50"]
+end
+```
+
+**Advantages**
+
+- **Ideal for ranges:** "all from 10 to 50"
+
+**Disadvantages and limits**
+
+- Keys appear twice
+
+**Where it is used**
+
+- Indexes of nearly all databases
+
+### B-star tree
+
+A B-tree whose nodes are kept at least two thirds full by sharing with neighbours.
+
+**Advantages**
+
+- Less wasted space
+
+**Disadvantages and limits**
+
+- More work when inserting
+
 ## Learn
 
 ### The basics

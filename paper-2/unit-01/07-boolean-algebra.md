@@ -6,6 +6,103 @@
 
 **Exam weight:** 8 questions in 7 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A stair light has two switches. It is on or off, nothing between. Boolean algebra is the arithmetic of such two-valued things.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Variable** | a letter that is 0 or 1 |
+| **Literal** | a variable or its complement |
+| **Complement A′** | the opposite value |
+| **Minterm** | a product with every variable |
+| **Maxterm** | a sum with every variable |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Words"]
+N1["Truth table"]
+N2["Boolean expression"]
+N3["Simplify"]
+N4["Cheap circuit"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Boolean algebra: the basics
+
+Three operations on 0 and 1: AND (A·B), OR (A + B) and NOT (A′). In Boolean algebra 1 + 1 = 1, because "true or true" is true.
+
+**Advantages**
+
+- Few simple laws
+- Fits circuits exactly
+
+**Disadvantages and limits**
+
+- Hand work is hard beyond 4 or 5 variables
+
+**Where it is used**
+
+- Circuits, search engines, program conditions
+
+### Boolean functions: the basics
+
+A rule that gives 0 or 1 for each combination of inputs. With n variables there are 2ⁿ rows and 2^(2ⁿ) functions.
+
+**Example:** With 2 variables: 4 rows and 16 functions.
+
+**Where it is used**
+
+- Every digital circuit
+
+### Representation of functions
+
+SOP is a sum (OR) of products (AND). POS is a product (AND) of sums (OR). The canonical forms use complete minterms or maxterms.
+
+**Example:** F = 1 for rows 1 and 3 of A, B: F = A′B + AB, which is simply B.
+
+**Advantages**
+
+- **Truth table:** complete
+- **Formula:** short
+
+**Disadvantages and limits**
+
+- **Truth table:** doubles with each new variable
+
+> **Common mistake:** Minterms come from the rows with 1. Maxterms come from the rows with 0.
+
+### Simplification
+
+Make the expression shorter with the same truth table, by laws, by K-map or by the Quine-McCluskey method.
+
+**Main points**
+
+- A + A′B = A + B
+- A + AB = A
+- (AB)′ = A′ + B′
+
+**Example:** AB + AB′ = A(B + B′) = A.
+
+**Advantages**
+
+- Fewer gates, less cost, heat and delay
+
+**Disadvantages and limits**
+
+- The shortest form need not be unique
+
 ## Learn
 
 ### The basics

@@ -4,6 +4,129 @@
 
 **Syllabus covered:** basics of internet, intranet, e-mail, audio and video conferencing; safety on the internet.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+The internet is like the world's roads. The web, e-mail and video calls are different vehicles that use the same roads.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Network** | connected computers |
+| **Server** | a computer that gives a service |
+| **Client** | a computer that asks |
+| **Browser** | a program that shows web pages |
+| **Bandwidth** | how much data can pass in a second |
+| **IP address** | the number of a device on the network |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Your phone"]
+N1["Router"]
+N2["Internet service provider"]
+N3["Internet"]
+N4["Web server"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Internet
+
+A worldwide network of networks that use the same rules (TCP/IP). Nobody owns all of it.
+
+**Advantages**
+
+- Information in seconds
+- Works across the world
+
+**Disadvantages and limits**
+
+- False information
+- Security and privacy risks
+
+**Where it is used**
+
+- Web, e-mail, payments, online study
+
+> **Common mistake:** The web is only one service on the internet.
+
+### Intranet and extranet
+
+An intranet is a private network inside one organisation that uses web tools. An extranet lets chosen outsiders enter a part of it.
+
+**Advantages**
+
+- **Intranet:** safe sharing, quick notices
+
+**Disadvantages and limits**
+
+- Needs upkeep
+- No use outside without permission
+
+**Where it is used**
+
+- Staff portals, college networks
+
+### E-mail: the basics
+
+Letters sent through mail servers. SMTP sends; POP3 and IMAP bring mail to you.
+
+**Main points**
+
+- **To:** main reader
+- **CC:** copy that all can see
+- **BCC:** copy hidden from others
+- **Attachment:** a file sent along
+
+**Advantages**
+
+- Quick, cheap, with a record
+
+**Disadvantages and limits**
+
+- Spam and phishing
+- No tone of voice
+
+### Audio conferencing
+
+Several people talk together by phone or internet.
+
+**Advantages**
+
+- Needs little bandwidth
+- Simple
+
+**Disadvantages and limits**
+
+- No faces or slides
+- Hard to know who is speaking
+
+### Video conferencing
+
+People see and hear each other live and can share a screen.
+
+**Advantages**
+
+- Close to a real meeting
+- Saves travel
+
+**Disadvantages and limits**
+
+- Needs good internet
+- Tiring over long hours
+
+**Where it is used**
+
+- Online classes, interviews, telemedicine
+
 ## Learn
 
 ### Internet and Web

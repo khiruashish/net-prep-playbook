@@ -6,6 +6,231 @@
 
 **Exam weight:** 10 questions in 9 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You walk through a town while calling. Your call is passed from tower to tower without a break. Mobile technology is mostly about this moving.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Cell** | the area of one tower |
+| **Handoff** | passing the call to the next tower |
+| **Roaming** | using another operator's network |
+| **Frequency reuse** | the same channels again in far cells |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Phone"]
+N1["Tower BTS"]
+N2["Controller BSC"]
+N3["Switching centre MSC"]
+N4["Other networks"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### GSM and CDMA
+
+GSM: users share by time slots on frequencies, and the user is on a SIM card. CDMA: all use the same frequency with different codes.
+
+**Advantages**
+
+- **GSM:** worldwide, change the phone easily
+- **CDMA:** soft handoff, good use of frequencies
+
+**Disadvantages and limits**
+
+- **GSM:** fixed number of slots
+- **CDMA:** needs exact power control
+
+### Services and architecture of GSM
+
+Services: calls, SMS, data, extras such as call forwarding. Parts: mobile station, base station subsystem, network subsystem with HLR (home data) and VLR (visitors).
+
+**Advantages**
+
+- One standard for many countries
+
+**Disadvantages and limits**
+
+- Its old encryption is weak
+
+### Mobile computing: the basics
+
+Using data while moving: device, wireless link, software.
+
+**Advantages**
+
+- Work anywhere
+
+**Disadvantages and limits**
+
+- Battery, weak signal, theft
+
+### Middleware and gateway
+
+Middleware hides differences of devices and networks. A gateway translates between two networks.
+
+**Picture it:** An interpreter between two speakers.
+
+**Advantages**
+
+- Programs need not know each network
+
+**Disadvantages and limits**
+
+- One more part that can fail
+
+### Mobile IP: the basics
+
+You keep your home address while travelling. A home agent sends the packets on to your present (care-of) address.
+
+**Picture it:** The post office sends your letters to your holiday address.
+
+```mermaid
+flowchart LR
+S[Sender] --> H[Home agent]
+H -->|tunnel| F[Foreign network]
+F --> M[Your phone]
+M --> S
+```
+
+**Disadvantages and limits**
+
+- Longer way (triangle routing)
+
+### Mobile communication protocols
+
+WAP was made for small, slow phones. TCP needs changes, because on radio a loss is often not congestion.
+
+**Where it is used**
+
+- Browsing on early phones; steady downloads while moving
+
+### Communication satellites: the basics
+
+GEO: about 36,000 km, stands still in the sky. MEO: medium, GPS. LEO: near, many needed.
+
+**Advantages**
+
+- Reach sea and mountains
+
+**Disadvantages and limits**
+
+- **GEO:** long delay
+- Rain weakens the signal
+- Costly
+
+### Wireless networks and topologies
+
+With an access point (infrastructure), without (ad hoc), or as a mesh.
+
+**Advantages**
+
+- **Access point:** easy to manage
+- **Mesh:** covers large areas
+
+**Disadvantages and limits**
+
+- **Access point:** single weak point
+- **Mesh:** speed falls with each hop
+
+### Cellular topology
+
+A country is divided into cells. Neighbours use different channels and far cells use the same again.
+
+**Advantages**
+
+- Many users with few frequencies
+
+**Disadvantages and limits**
+
+- Many towers and handoffs
+
+### Mobile ad hoc networks
+
+Phones or cars pass data for each other without towers.
+
+**Advantages**
+
+- Quick to set up
+
+**Disadvantages and limits**
+
+- Routes change all the time, battery, security
+
+**Where it is used**
+
+- Disasters, army, vehicles
+
+### Wireless LAN
+
+Wi-Fi (IEEE 802.11) in homes and offices.
+
+**Advantages**
+
+- No cables
+
+**Disadvantages and limits**
+
+- Shared speed
+- Hidden stations may collide
+
+### Wireless geolocation
+
+Finding a place by satellites (GPS), towers or Wi-Fi.
+
+**Disadvantages and limits**
+
+- GPS is weak indoors
+
+**Where it is used**
+
+- Maps, taxis, emergency calls
+
+### GPRS and SMS: the basics
+
+SMS: short texts up to 160 characters, stored and passed on. GPRS: packets over GSM; you pay for data and not for time.
+
+**Advantages**
+
+- **SMS:** works on every phone
+- **GPRS:** always connected
+
+**Disadvantages and limits**
+
+- **SMS:** short, no guarantee of time
+- **GPRS:** slow by today's standards
+
+**Where it is used**
+
+- One-time passwords, alerts, card machines
+
+### Wireless transmission
+
+Data travels as electromagnetic waves. Low frequencies go far and through walls; high ones carry more but go in straight lines. Waves are reflected, bent and weakened, and arrive by several ways (multipath).
+
+**Advantages**
+
+- No cable; reaches moving users
+
+**Disadvantages and limits**
+
+- Noise, weak signal, open to listeners
+
+**Where it is used**
+
+- Radio, Wi-Fi, microwave links, infrared remote controls
+
 ## Learn
 
 ### The basics

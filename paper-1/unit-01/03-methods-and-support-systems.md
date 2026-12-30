@@ -4,6 +4,201 @@
 
 **Syllabus covered:** methods of teaching in higher learning; teacher-centred and learner-centred; offline and online (SWAYAM, SWAYAM Prabha, MOOCs); teaching support system: traditional, modern and ICT-based.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You want to teach swimming. You could give a speech about it, show it, or let people into the shallow end. Each is a method. The right one depends on the aim, the learners and the time.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Method** | the planned way of teaching |
+| **Teacher-centred** | the teacher does most of the talking and deciding |
+| **Learner-centred** | the learner does most of the doing and thinking |
+| **Offline** | in the same room |
+| **Online** | through the internet |
+| **MOOC** | Massive Open Online Course |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Methods of teaching"]
+R --> A0["Teacher-centred"]
+R --> A1["Learner-centred"]
+R --> A2["Offline"]
+R --> A3["Online"]
+```
+
+### Teacher-centred methods
+
+The teacher holds the knowledge and gives it to the class. Lecture, demonstration and team teaching belong here.
+
+**Advantages**
+
+- Covers much content in little time
+- Cheap for large classes
+- Good order and structure
+
+**Disadvantages and limits**
+
+- Learners are passive
+- Little feedback
+- One pace for all
+
+**Where it is used**
+
+- Introducing a new subject
+- Large halls
+- Showing a dangerous experiment
+
+### Learner-centred methods
+
+Learners find, discuss, make or solve, and the teacher guides. Examples are discussion, project, problem solving, role play, tutorial and assignment.
+
+**Advantages**
+
+- Deeper learning
+- Builds confidence, teamwork and thinking
+
+**Disadvantages and limits**
+
+- Slow
+- Hard in very large classes
+- Shy students may hide
+
+**Where it is used**
+
+- Laboratories, workshops, seminars, small groups
+
+### Offline teaching
+
+Teacher and learners meet in one place at one time.
+
+**Advantages**
+
+- Instant feedback
+- Social contact
+- Easy hands-on work
+
+**Disadvantages and limits**
+
+- Fixed time and place
+- Travel cost
+- Limited seats
+
+**Where it is used**
+
+- Practical subjects, young learners, counselling
+
+### Online teaching: the basics
+
+Teaching reaches the learner through the internet. In synchronous teaching all are present together (a live class). In asynchronous teaching each person learns at a chosen time (a recorded video).
+
+**Advantages**
+
+- Learn anywhere and repeat any part
+- Reaches very many people
+- Low cost for each learner
+
+**Disadvantages and limits**
+
+- Needs a device and internet
+- Less personal contact
+- Many learners do not finish
+
+**Where it is used**
+
+- Distance learners, working people, revision
+
+### SWAYAM
+
+SWAYAM is India's online platform for free courses from school to postgraduate level. A course has four parts: videos, reading material, tests and a discussion forum.
+
+**Advantages**
+
+- Free to learn
+- Credits can be transferred if the university allows it
+- Good teachers reach every region
+
+**Disadvantages and limits**
+
+- The examination and certificate carry a fee
+- Needs self-discipline
+
+**Where it is used**
+
+- Extra credit courses, refresher training for teachers
+
+> **Common mistake:** SWAYAM uses the internet. SWAYAM Prabha uses television.
+
+### SWAYAM Prabha
+
+A group of educational television channels sent by satellite, day and night. A person with a television and a free dish can learn without internet.
+
+**Advantages**
+
+- Works where internet is poor
+- Lessons are repeated during the day
+
+**Disadvantages and limits**
+
+- **One-way:** no direct questions
+- You must follow the channel's time
+
+**Where it is used**
+
+- Rural areas, homes without computers
+
+### MOOCs
+
+Massive Open Online Courses: anyone can join, and thousands may study together. SWAYAM is India's own MOOC platform.
+
+**Main points**
+
+- **Massive:** very many learners
+- **Open:** no entry barrier
+- Online
+- **Course:** has a start, an end and tests
+
+**Advantages**
+
+- Choice of world-class courses
+- Flexible
+
+**Disadvantages and limits**
+
+- High drop-out
+- Little personal help
+
+### Teaching support system
+
+Support is everything that helps teaching besides the teacher's voice.
+
+**Main points**
+
+- **Traditional:** chalkboard, textbook, chart, model
+- **Modern:** projector, television, language laboratory
+- **ICT-based:** smart board, learning management system, virtual laboratory, e-books
+
+**Advantages**
+
+- Uses more senses, so memory improves
+- Makes invisible things visible
+
+**Disadvantages and limits**
+
+- Cost and repair
+- Can replace thinking with watching
+
+**Where it is used**
+
+- Choose support after the objective, never before it
+
 ## Learn
 
 ### Choosing a method

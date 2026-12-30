@@ -4,6 +4,144 @@
 
 **Syllabus covered:** graphical representation: bar chart, histogram, pie chart, table chart and line chart; mapping of data.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A table of 100 numbers makes you tired. One picture of the same numbers shows the winner in a second. That is why we draw charts.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Axis** | a line with a scale |
+| **Scale** | how much one step means |
+| **Legend** | the key to colours |
+| **Trend** | the general direction |
+| **Bar** | a block whose length shows a value |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Which chart?"]
+R --> A0["Compare things - bar"]
+R --> A1["Parts of a whole - pie"]
+R --> A2["Change over time - line"]
+R --> A3["Spread of measurements - histogram"]
+R --> A4["Exact values - table"]
+R --> A5["Places - map"]
+```
+
+### Table chart
+
+Rows and columns with exact numbers.
+
+**Advantages**
+
+- Exact
+- Holds many facts
+
+**Disadvantages and limits**
+
+- Pattern is hard to see
+
+### Bar chart
+
+Separate bars of equal width. The height shows the value.
+
+```mermaid
+xychart-beta
+x-axis [Arts, Science, Commerce]
+y-axis "Students" 0 --> 100
+bar [60, 80, 45]
+```
+
+**Advantages**
+
+- Easy to compare
+- Works for any category
+
+**Disadvantages and limits**
+
+- A scale that does not begin at zero can mislead
+
+**Where it is used**
+
+- Sales by city, marks by subject
+
+### Histogram
+
+Bars that touch, for continuous data in class intervals.
+
+**Where it is used**
+
+- Heights, ages, marks
+
+> **Common mistake:** In a bar chart the gaps show separate things. In a histogram there are no gaps, and with unequal classes the area shows the frequency.
+
+### Pie chart: the basics
+
+A circle cut into slices. The whole is 360° = 100%, so 1% = 3.6°.
+
+```mermaid
+pie
+"Rent" : 50
+"Food" : 25
+"Travel" : 25
+```
+
+**Example:** 25% is a slice of 90°.
+
+**Advantages**
+
+- Shows shares at once
+
+**Disadvantages and limits**
+
+- Bad for many small parts
+- Hard to compare two pies of different totals
+
+### Line chart: the basics
+
+Points joined by lines, usually over time.
+
+```mermaid
+xychart-beta
+x-axis [2021, 2022, 2023, 2024]
+y-axis "Students" 0 --> 100
+line [40, 55, 50, 80]
+```
+
+**Advantages**
+
+- Shows rise, fall and trend
+- Several lines on one chart
+
+**Disadvantages and limits**
+
+- Suggests values between the points that may not be real
+
+### Mapping of data: the basics
+
+Data shown on a map by colour, dots or symbols.
+
+**Main points**
+
+- **Choropleth:** shaded areas
+- **Dot map:** one dot for a number
+- **Isoline:** lines through equal values
+
+**Disadvantages and limits**
+
+- A large empty state may look more important than a small crowded one
+
+**Where it is used**
+
+- Rainfall, population, spread of disease
+
 ## Learn
 
 ### Which chart?

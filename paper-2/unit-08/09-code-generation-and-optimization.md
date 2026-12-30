@@ -6,6 +6,147 @@
 
 **Exam weight:** 10 questions in 6 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+You have five errands. If you plan the route, you walk half as far and buy the same things. Code optimisation changes the route and never the shopping list.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Basic block** | steps without a jump in between |
+| **Flow graph** | blocks joined by arrows |
+| **Live variable** | its value will still be used |
+| **Dead code** | has no effect |
+| **Register** | fastest storage |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Intermediate code"]
+N1["Basic blocks"]
+N2["Flow graph"]
+N3["Optimise"]
+N4["Machine code"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Code generation: the basics
+
+Choose instructions, choose registers, choose the order.
+
+**Disadvantages and limits**
+
+- The perfect choice is NP-complete in general, so compilers use good rules
+
+### Control flow analysis
+
+Cut the code into blocks and find loops.
+
+**Example:** A leader: the first line, the target of a jump, the line after a jump.
+
+**Where it is used**
+
+- The first step of every optimiser
+
+### Data-flow analysis: the basics
+
+Where does each value come from and where is it used? Reaching definitions and available expressions go forward; live variables go backward.
+
+**Where it is used**
+
+- Finding unused variables and values that are used before they are set
+
+### Local optimisation
+
+Inside one block: do not calculate the same thing twice, calculate constants at once, remove dead code.
+
+**Example:** x = 2 × 3.14 becomes x = 6.28.
+
+**Advantages**
+
+- Quick and simple
+
+**Disadvantages and limits**
+
+- Sees only one block
+
+### Global optimisation
+
+Across all blocks of a function, with data-flow information.
+
+**Advantages**
+
+- Finds more
+
+**Disadvantages and limits**
+
+- Takes more compile time
+
+### Loop optimisation: the basics
+
+Most time is spent in loops.
+
+**Main points**
+
+- **Code motion:** take fixed work outside
+- **Strength reduction:** + in place of ×
+- **Unrolling:** fewer jumps
+- **Fusion:** join loops
+
+```mermaid
+flowchart LR
+N0["Loop repeats a fixed calculation"]
+N1["Move it before the loop"]
+N2["Calculated only once"]
+N0 --> N1
+N1 --> N2
+```
+
+**Advantages**
+
+- Greatest gain
+
+**Disadvantages and limits**
+
+- Unrolling makes the program longer
+
+### Peephole optimisation: the basics
+
+Look at a few neighbouring instructions and improve them.
+
+**Example:** Remove "x = x + 0"; replace × 2 by a shift.
+
+**Advantages**
+
+- Easy; works on any machine code
+
+**Disadvantages and limits**
+
+- Sees only a small window
+
+### Instruction scheduling: the basics
+
+Change the order so that the processor need not wait.
+
+**Advantages**
+
+- Better use of pipelines
+
+**Disadvantages and limits**
+
+- Moves may need more registers
+
+> **Common mistake:** Results must stay the same, so dependent steps keep their order.
+
 ## Learn
 
 ### The basics

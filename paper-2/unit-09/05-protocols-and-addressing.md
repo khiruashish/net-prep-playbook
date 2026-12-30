@@ -6,6 +6,248 @@
 
 **Exam weight:** 59 questions in 18 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A letter needs a house number, a post office that knows the way, and perhaps registered post with a receipt. IP is the address and the way; TCP is the registered post; UDP is the plain postcard.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **IP address** | number of a host |
+| **Mask** | shows which bits are the network |
+| **Router** | passes packets on |
+| **TTL** | how many hops are left |
+| **Port** | the door of a program |
+| **Handshake** | greeting before talking |
+
+### The whole picture
+
+```mermaid
+sequenceDiagram
+participant C as Client
+participant S as Server
+C->>S: SYN: may I talk?
+S-->>C: SYN + ACK: yes, and may I?
+C->>S: ACK: yes
+Note over C,S: Now data flows
+```
+
+### IPv4 structure and address space
+
+32 bits written as four numbers from 0 to 255, about 4.3 billion addresses.
+
+**Advantages**
+
+- Known everywhere
+
+**Disadvantages and limits**
+
+- Too few addresses
+
+### Classful and classless addressing
+
+Classes A, B, C had fixed sizes. Classless (CIDR) lets the network part have any length.
+
+**Example:** 192.168.1.0/26: 32 − 26 = 6 host bits, 64 addresses, 62 for hosts.
+
+**Advantages**
+
+- **CIDR:** less waste, smaller routing tables
+
+### Datagram, fragmentation, checksum
+
+If a packet is too large for a link it is cut. The parts are joined only at the destination. The checksum guards only the header.
+
+**Disadvantages and limits**
+
+- If one fragment is lost, the whole datagram is useless
+
+### IPv6 packet format
+
+128-bit addresses and a simple 40-byte header; no checksum, routers do not cut packets.
+
+**Advantages**
+
+- Endless addresses, quick routers
+
+**Disadvantages and limits**
+
+- Not directly compatible with IPv4
+
+### ARP
+
+"Who has this IP address? Tell me your MAC address." The question goes to all, the answer to one.
+
+**Disadvantages and limits**
+
+- Believes every answer, so it can be deceived
+
+### Direct and indirect delivery
+
+Same network: straight to the host. Other network: to the router first.
+
+**Where it is used**
+
+- The mask tells the host which case it is
+
+### Routing algorithms
+
+Distance vector: tell your neighbours all you know (RIP). Link state: tell everyone about your neighbours (OSPF). Path vector: between large networks (BGP).
+
+**Advantages**
+
+- **Distance vector:** simple
+- **Link state:** quick and exact
+
+**Disadvantages and limits**
+
+- **Distance vector:** slow to notice failures (count to infinity)
+- **Link state:** more memory
+
+### TCP
+
+A connection with order, receipts and repeats.
+
+**Advantages**
+
+- Reliable, adapts to traffic
+
+**Disadvantages and limits**
+
+- Slower start, larger header
+
+**Where it is used**
+
+- Web, e-mail, files
+
+### UDP
+
+Just send: 8-byte header, no receipt.
+
+**Advantages**
+
+- Fast, small, also to many at once
+
+**Disadvantages and limits**
+
+- May lose or reorder
+
+**Where it is used**
+
+- Calls, games, DNS
+
+### SCTP: the basics
+
+Reliable like TCP, message-based like UDP, with several streams and several addresses.
+
+**Advantages**
+
+- One lost packet does not stop the other streams
+- Continues if one path fails
+
+**Disadvantages and limits**
+
+- Little used outside telephone networks
+
+### Flow and congestion control
+
+Flow: protect the receiver (window size). Congestion: protect the network. TCP begins small, doubles (slow start), then grows slowly, and shrinks after a loss.
+
+**Picture it:** Driving: speed up on a free road, brake in a jam.
+
+**Advantages**
+
+- The network does not collapse under load
+
+**Disadvantages and limits**
+
+- On radio links, a loss from noise looks like a jam, and TCP slows down without need
+
+### WWW and URL
+
+The web is linked pages. A URL has protocol, host, port, path.
+
+**Example:** https://example.org:443/notes/a.html
+
+**Advantages**
+
+- Any document, one simple address
+
+**Disadvantages and limits**
+
+- Links break when pages move
+
+### DNS: the basics
+
+The telephone book of the internet: name → address, and also back.
+
+```mermaid
+sequenceDiagram
+participant Y as You
+participant R as Resolver
+participant D as DNS servers
+Y->>R: Where is example.org?
+R->>D: Ask root, then .org, then example.org
+D-->>R: IP address
+R-->>Y: IP address
+```
+
+**Advantages**
+
+- People remember names, not numbers
+
+**Disadvantages and limits**
+
+- A failure or false answer sends you nowhere or to the wrong place
+
+### Electronic mail
+
+SMTP sends. POP3 fetches and usually removes from the server. IMAP leaves the mail there, so that all devices see the same.
+
+```mermaid
+flowchart LR
+N0["Your program"]
+N1["Your mail server"]
+N2["Friend's mail server"]
+N3["Friend's program"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+**Advantages**
+
+- Cheap, quick, with files
+
+**Disadvantages and limits**
+
+- Spam, false senders, viruses
+
+### TELNET and FTP
+
+TELNET: work on a distant machine. FTP: move files, with one connection for commands and one for data.
+
+**Disadvantages and limits**
+
+- Both send passwords unprotected; use SSH and SFTP
+
+### Error control in TCP and SCTP
+
+Both use a checksum, receipts (ACK) and repeats. TCP repeats after a time-out or three duplicate ACKs. SCTP adds selective receipts (SACK), so that only missing pieces are sent again; TCP can use SACK as an option.
+
+**Advantages**
+
+- Data arrives complete and in order
+
+**Disadvantages and limits**
+
+- Repeats cause delay, which harms live calls
+
 ## Learn
 
 ### The basics

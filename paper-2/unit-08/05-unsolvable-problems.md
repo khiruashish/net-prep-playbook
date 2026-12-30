@@ -6,6 +6,87 @@
 
 **Exam weight:** 12 questions in 7 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A friend claims to own a program that tells of any program whether it will stop. Feed it a program that does the opposite of its prediction. The claim falls apart. Some problems have no solution.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Unsolvable (undecidable)** | no program can always answer |
+| **Reduction** | using one problem to solve another |
+| **Instance** | one case of a problem |
+| **Intractable** | solvable but far too slow |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["All problems"]
+R --> A0["Easy - P"]
+R --> A1["Slow - intractable"]
+R --> A2["Impossible - undecidable"]
+```
+
+### Unsolvable problems: the basics
+
+No algorithm gives the right yes or no for every input. For single inputs we may still know the answer.
+
+**Where it is used**
+
+- **Tools give partial answers:** "yes", "no" or "do not know"
+
+### Halting problem
+
+"Does program P stop with input x?" Turing proved in 1936 that no general method exists.
+
+**Where it is used**
+
+- So no tool can find every endless loop
+
+### Post correspondence problem: the basics
+
+Dominoes with a top and a bottom text. Can you put some in a row so that both texts are equal?
+
+**Example:** (a, ab) and (ba, a): together aba over aba.
+
+**Where it is used**
+
+- Used to prove that other problems are unsolvable
+
+### Unsolvable problems for context-free languages
+
+Is a grammar ambiguous? Do two grammars make the same language? Do they share a string? Does one make every string? None can be decided.
+
+**Advantages**
+
+- **Decidable:** is the language empty, is it finite, is this string in it?
+
+### Measuring and classifying complexity
+
+Count steps or cells: P, NP, PSPACE, EXPTIME.
+
+**Where it is used**
+
+- Comparing problems, not programs
+
+### Tractable and intractable problems
+
+Tractable: polynomial time. Intractable: solvable, but the time explodes.
+
+**Example:** 2ⁿ steps with n = 100 would outlast the age of the universe.
+
+**Disadvantages and limits**
+
+- A polynomial such as n¹⁰⁰ is tractable by definition but useless in practice
+
+> **Common mistake:** Intractable is not undecidable.
+
 ## Learn
 
 ### The basics

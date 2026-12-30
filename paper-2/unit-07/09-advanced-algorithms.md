@@ -6,6 +6,124 @@
 
 **Exam weight:** 13 questions in 8 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+To count a stadium you can count one block and multiply (approximation), ask random seats (randomised), or let ten people count at once (parallel).
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **gcd** | greatest common divisor |
+| **mod** | remainder |
+| **Prime** | divisible only by 1 and itself |
+| **Pattern** | the text you search for |
+| **Ratio** | how far from the best an answer may be |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["Advanced algorithms"]
+R --> A0["Numbers"]
+R --> A1["Polynomials and FFT"]
+R --> A2["String matching"]
+R --> A3["Parallel"]
+R --> A4["Approximation"]
+R --> A5["Randomised"]
+```
+
+### Number theoretic algorithms: the basics
+
+Working with whole numbers: gcd by Euclid, remainders, primes, inverses.
+
+**Example:** gcd(48, 18): 48 mod 18 = 12, 18 mod 12 = 6, 12 mod 6 = 0, so 6.
+
+**Where it is used**
+
+- Encryption, checksums
+
+### Polynomial arithmetic: the basics
+
+Adding, multiplying and evaluating expressions such as 3x² + 2x + 1. Horner: ((3)x + 2)x + 1.
+
+**Advantages**
+
+- **Horner:** n multiplications and n additions
+
+**Where it is used**
+
+- Curves, codes, hashing of strings
+
+### Fast Fourier transform: the basics
+
+Changes a signal into its frequencies, and helps to multiply polynomials in O(n log n) and not n².
+
+**Picture it:** Hearing a chord and naming the notes in it.
+
+**Where it is used**
+
+- Music, pictures, mobile phones
+
+### String matching algorithms
+
+Find a word in a text.
+
+**Main points**
+
+- **Naive:** try every place
+- **Rabin-Karp:** compare hash numbers first
+- **KMP:** never go back in the text
+- **Boyer-Moore:** start from the end of the word and jump
+
+**Where it is used**
+
+- Search box, DNA, copying checks
+
+### Parallel algorithms: the basics
+
+Many processors sort, search and merge together. Cost = processors × time.
+
+**Advantages**
+
+- Shorter time
+
+**Disadvantages and limits**
+
+- Communication and waiting
+- Some parts stay serial
+
+### Approximation algorithms: the basics
+
+Quick answers with a promise about their quality.
+
+**Example:** Vertex cover: never more than twice the best.
+
+**Disadvantages and limits**
+
+- Not exact
+
+### Randomised algorithms: the basics
+
+Use random choices.
+
+**Main points**
+
+- **Las Vegas:** always right, time varies (random quick sort)
+- **Monte Carlo:** time fixed, small chance of error (prime test)
+
+**Advantages**
+
+- Simple, no bad input can be prepared
+
+**Disadvantages and limits**
+
+- Result or time is not certain
+
 ## Learn
 
 ### The basics

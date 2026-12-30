@@ -6,6 +6,158 @@
 
 **Exam weight:** 11 questions in 6 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+When you call a friend during cooking, you put a mark in the recipe, talk, and return to the mark. A running program keeps such marks for every function call.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Activation record** | the note for one call |
+| **Stack** | grows with calls |
+| **Heap** | memory taken freely |
+| **Three-address code** | simple steps with at most one operator |
+| **Backpatching** | filling in a jump later |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Code"]
+N1["Static data"]
+N2["Heap grows down"]
+N3["Free space"]
+N4["Stack grows up"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### Storage organisation: the basics
+
+Code and static data have fixed places; the stack serves calls; the heap serves data of unknown life.
+
+**Advantages**
+
+- **Stack:** automatic and fast
+- **Heap:** flexible
+
+**Disadvantages and limits**
+
+- **Heap:** gaps, forgotten memory
+
+### Activation tree
+
+Shows who called whom. The calls alive now form one path from the root.
+
+```mermaid
+flowchart TD
+M[main] --> A["fact(3)"] --> B["fact(2)"] --> C["fact(1)"]
+```
+
+**Where it is used**
+
+- Understanding recursion
+
+### Activation record
+
+Parameters, return address, saved registers, local variables, temporary values.
+
+**Disadvantages and limits**
+
+- Too many records (endless recursion) cause a stack overflow
+
+### Stack allocation
+
+A record is pushed at the call and popped at the return.
+
+**Advantages**
+
+- Makes recursion possible
+
+**Disadvantages and limits**
+
+- Local data is lost after the return
+
+### Parameter passing
+
+By value: a copy. By reference: the address. By copy-restore: copy in, copy back. By name: the text is used.
+
+**Advantages**
+
+- **Value:** the original is safe
+- **Reference:** no copying of large data
+
+**Disadvantages and limits**
+
+- **Value:** copying takes time
+- **Reference:** the original may be changed by mistake
+
+### Symbol table: the basics
+
+A dictionary of all names with type, scope and place.
+
+**Where it is used**
+
+- Used by all phases; usually a hash table
+
+### Intermediate representations
+
+A form between source and machine: syntax tree, DAG, postfix, three-address code.
+
+**Main points**
+
+- **Quadruple:** operator, two arguments, result
+- **Triple:** without result name
+- **Indirect triple:** with a list of pointers
+
+**Advantages**
+
+- One optimiser for many languages and machines
+
+**Disadvantages and limits**
+
+- One more step
+
+### Translating declarations and assignments
+
+Declarations give each name a type and a place. Assignments become small steps.
+
+```mermaid
+flowchart TD
+N0["a = b + c × d"]
+N1["t1 = c × d"]
+N2["t2 = b + t1"]
+N3["a = t2"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+**Example:** a = b + c × d: t1 = c × d; t2 = b + t1; a = t2.
+
+**Advantages**
+
+- Small steps are easy to improve and to turn into machine code
+
+### Translating control flow, Boolean expressions and calls
+
+if and while become jumps. "a and b" need not look at b if a is false. For a call: put the parameters, call, take the result.
+
+**Advantages**
+
+- Short-circuit evaluation saves work
+
+**Disadvantages and limits**
+
+- Side effects in the skipped part do not happen
+
 ## Learn
 
 ### The basics

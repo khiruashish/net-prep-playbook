@@ -6,6 +6,122 @@
 
 **Exam weight:** 13 questions in 9 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+One person washes, dries and packs a plate before touching the next. Three people in a line do more: while one dries, another already washes the next. That is a pipeline.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Stage** | one part of the work |
+| **Latency** | time for one item |
+| **Throughput** | items finished per second |
+| **Hazard** | a problem that stops the line |
+| **Vector** | a row of numbers |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+F[Fetch] --> D[Decode] --> E[Execute] --> W[Write back]
+```
+
+### Parallel processing: the basics
+
+Doing several things at the same time.
+
+**Main points**
+
+- **SISD:** one instruction, one data
+- **SIMD:** one instruction, many data
+- **MISD:** rare
+- **MIMD:** many processors, each with its own work
+
+**Advantages**
+
+- More work in the same time
+
+**Disadvantages and limits**
+
+- Not every job can be split (Amdahl's law)
+
+### Pipelining: the basics
+
+Divide the work into stages that work together on different items. Time for n items in k stages is (k + n − 1) beats.
+
+**Example:** 4 stages and 100 items: 103 beats, against 400 without a pipeline.
+
+**Advantages**
+
+- Higher throughput with little extra hardware
+
+**Disadvantages and limits**
+
+- One item is not quicker
+- Hazards cause stops
+
+### Arithmetic pipeline: the basics
+
+One long calculation is cut into stages, such as adding floating-point numbers: compare exponents, align, add, normalise.
+
+**Where it is used**
+
+- Scientific calculation
+
+### Instruction pipeline
+
+The steps of an instruction cycle overlap.
+
+**Main points**
+
+- **Structural hazard:** two need the same part
+- **Data hazard:** a result is not ready
+- **Control hazard:** a jump changes the way
+
+```mermaid
+flowchart LR
+N0["Fetch"]
+N1["Decode"]
+N2["Execute"]
+N3["Write back"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+**Where it is used**
+
+- **Cures:** forwarding, stalls, branch prediction
+
+### Vector processing
+
+One instruction works on whole rows of numbers.
+
+**Advantages**
+
+- Few instructions, less loop work
+
+**Disadvantages and limits**
+
+- Useful only for regular data
+
+**Where it is used**
+
+- Weather, images, neural networks
+
+### Array processors
+
+Many equal calculating units do the same step on different data under one control unit.
+
+**Where it is used**
+
+- Graphics cards use a related idea
+
 ## Learn
 
 ### The basics

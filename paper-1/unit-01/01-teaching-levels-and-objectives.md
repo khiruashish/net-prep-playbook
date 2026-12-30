@@ -4,6 +4,179 @@
 
 **Syllabus covered:** teaching: concept, objectives, levels (memory, understanding, reflective), characteristics and basic requirements.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Think of someone who taught you to ride a bicycle. They held the seat, told you what to do, watched you, and slowly let go. That is teaching: planned help that leads to a change in what the learner can do.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Teacher** | the person who plans and guides |
+| **Learner** | the person who changes |
+| **Objective** | the exact thing the learner should be able to do at the end |
+| **Cognitive** | to do with thinking |
+| **Affective** | to do with feelings and values |
+| **Psychomotor** | to do with body skills |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Decide what to teach"]
+N1["Teach it"]
+N2["Check what was learnt"]
+N3["Improve"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+### Concept of teaching
+
+Teaching is a planned, two-way activity in which one person helps another to learn. It is not the same as talking: if nobody learns, only talking has happened.
+
+**Main points**
+
+- Needs a teacher, a learner and a subject
+- Has a purpose decided before it starts
+- **Goes both ways:** questions and answers
+- Is both an art (style, feeling) and a science (steps, evidence)
+
+**Advantages**
+
+- Saves the learner from finding everything alone
+- Gives order, feedback and encouragement
+
+**Disadvantages and limits**
+
+- Can become one-way telling
+- One pace may not suit every learner
+
+**Where it is used**
+
+- Schools and colleges
+- Training at work
+- Coaching in sport or music
+
+> **Common mistake:** Teaching, training and telling differ. Training builds a fixed skill; teaching also builds understanding.
+
+### Objectives of teaching
+
+An objective says what the learner will be able to do, in words that can be checked. "Know about plants" is vague. "Name four parts of a plant" can be checked.
+
+**Main points**
+
+- **Cognitive:** remember, understand, apply, analyse, evaluate, create
+- **Affective:** listen, respond, value
+- **Psychomotor:** copy, practise, do smoothly
+
+**Example:** "At the end, the student can calculate a percentage" is cognitive. "The student handles a microscope with care" is psychomotor.
+
+**Advantages**
+
+- Tells the teacher what to teach and test
+- Tells the student what is expected
+
+**Disadvantages and limits**
+
+- Not everything worth learning is easy to measure, for example honesty
+
+**Where it is used**
+
+- Lesson plans
+- Question papers
+- Course outcomes in universities
+
+### Memory level
+
+The learner stores facts and repeats them. It is the first and lowest level, linked with Herbart.
+
+**Picture it:** Learning a phone number or a multiplication table by heart.
+
+**Advantages**
+
+- Quick for facts, names and formulas
+- Gives raw material for higher levels
+
+**Disadvantages and limits**
+
+- Easily forgotten
+- Little understanding
+- Learner stays passive
+
+**Where it is used**
+
+- Vocabulary, dates, tables, definitions
+
+### Understanding level
+
+The learner sees the meaning, the reason and the link between facts, and can use them in a similar case. It is linked with Morrison.
+
+**Picture it:** Knowing why 7 × 8 is 56, so that you can also find 7 × 80.
+
+**Advantages**
+
+- Lasts longer than bare memory
+- Can be used in new examples
+
+**Disadvantages and limits**
+
+- Takes more time
+- Still mostly led by the teacher
+
+**Where it is used**
+
+- Explaining, classifying, solving known kinds of problems
+
+### Reflective level
+
+The learner faces a real problem, thinks, tests ideas and judges the answer. It is the highest level, linked with Hunt.
+
+**Picture it:** Finding out why the plants on one side of the garden keep dying.
+
+**Advantages**
+
+- Builds independent and critical thinking
+- High interest and activity
+
+**Disadvantages and limits**
+
+- Slow
+- Needs an able teacher and mature learners
+- Hard to test with short questions
+
+**Where it is used**
+
+- Projects, research, case studies, seminars
+
+### Characteristics and basic requirements
+
+Good teaching has marks you can see: clear words, planned steps, kind control and regular checking. It also needs certain things in place before it can begin.
+
+**Main points**
+
+- **Requirements:** a teacher who knows the subject, a willing learner, suitable content, a suitable place
+- **Marks:** clear, democratic, planned, flexible, encouraging, checked by feedback
+
+**Advantages**
+
+- Good preparation makes a class calm and clear
+
+**Disadvantages and limits**
+
+- Knowing the subject alone does not make a good teacher
+
+**Where it is used**
+
+- Planning a lesson; judging one's own teaching
+
+> **Common mistake:** Strict silence is not a mark of good teaching. Taking part is.
+
 ## Learn
 
 ### What is teaching?

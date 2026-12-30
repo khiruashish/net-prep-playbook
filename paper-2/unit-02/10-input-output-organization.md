@@ -6,6 +6,157 @@
 
 **Exam weight:** 19 questions in 12 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+The CPU is a very fast chef and a printer is a slow waiter. If the chef stands and waits, the kitchen stops. Input-output organisation keeps them working well together.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Peripheral** | a device around the computer |
+| **Interface** | a translator between device and bus |
+| **Handshake** | "ready?" and "yes" |
+| **DMA** | direct memory access |
+| **Priority** | who is served first |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["CPU"]
+N1["Bus"]
+N2["Interface"]
+N3["Device"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+### Peripheral devices
+
+Everything that brings data in, takes it out or stores it outside main memory.
+
+**Where it is used**
+
+- Keyboard, monitor, disk, printer, network card
+
+### Input-output interface
+
+It sits between the bus and a device, because they differ in speed, voltage and data form.
+
+**Main points**
+
+- Data register
+- Status register
+- Control register
+
+**Main points**
+
+- **Memory-mapped I/O:** devices have memory addresses
+- **Isolated I/O:** separate instructions IN and OUT
+
+**Where it is used**
+
+- Matches speed, signal and code of a device to the processor
+
+### Asynchronous data transfer
+
+Two units without a common clock use signals. A strobe says "data is here". A handshake also answers "I have it".
+
+**Advantages**
+
+- **Handshake:** safe
+
+**Disadvantages and limits**
+
+- **Handshake:** more signals
+- **Strobe:** the sender never knows whether the data was taken
+
+### Modes of transfer: the basics
+
+Three ways to move data.
+
+**Main points**
+
+- **Programmed I/O:** the CPU keeps asking
+- **Interrupt:** the device calls
+- **DMA:** a controller moves a whole block
+
+**Example:** Programmed: stand beside the washing machine. Interrupt: it beeps. DMA: someone else does the laundry.
+
+**Advantages**
+
+- **Programmed:** simple
+- **Interrupt:** processor stays free
+- **DMA:** best for large blocks
+
+**Disadvantages and limits**
+
+- **Programmed:** processor waits
+- **Interrupt:** work for each item
+- **DMA:** extra hardware
+
+### Priority interrupt: the basics
+
+Decides who is served first when several call. A daisy chain gives priority by position. A parallel encoder is quicker.
+
+**Where it is used**
+
+- Power failure first, keyboard later
+
+### Direct memory access
+
+The DMA controller borrows the bus and moves data between device and memory.
+
+```mermaid
+flowchart LR
+C[CPU] -->|start, address, count| D[DMA controller]
+D <-->|data| M[Memory]
+D <-->|data| P[Disk]
+D -->|interrupt: finished| C
+```
+
+**Advantages**
+
+- CPU is free
+- Very quick for large blocks
+
+**Disadvantages and limits**
+
+- Needs a controller
+- CPU may wait for the bus (cycle stealing)
+
+**Where it is used**
+
+- Disk, sound, network, graphics
+
+### Serial communication
+
+Bits go one after another on one line.
+
+**Main points**
+
+- **Simplex:** one way
+- **Half-duplex:** both ways by turns
+- **Full duplex:** both at once
+
+**Advantages**
+
+- Cheap, works over long distances
+
+**Disadvantages and limits**
+
+- Each bit needs its turn
+
+**Where it is used**
+
+- USB, mouse, modem
+
 ## Learn
 
 ### The basics

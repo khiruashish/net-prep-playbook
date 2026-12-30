@@ -6,6 +6,161 @@
 
 **Exam weight:** 46 questions in 18 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+Before building a house you draw a plan. Before building a database you draw things (entities), facts about them (attributes) and links between them (relationships).
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Entity** | a thing we store facts about |
+| **Attribute** | one fact |
+| **Relationship** | a link |
+| **Key** | what makes a row unique |
+| **Tuple** | a row |
+| **Constraint** | a rule for data |
+
+### The whole picture
+
+```mermaid
+erDiagram
+STUDENT ||--o{ ENROLMENT : makes
+COURSE ||--o{ ENROLMENT : has
+```
+
+### Entity-relationship diagram
+
+Rectangle: entity. Oval: attribute. Diamond: relationship. Underline: key.
+
+**Main points**
+
+- **One to one:** person and passport
+- **One to many:** department and employees
+- **Many to many:** students and courses
+- **Weak entity:** cannot be identified alone (double rectangle)
+
+**Advantages**
+
+- Easy to discuss with people who do not know computers
+
+**Disadvantages and limits**
+
+- Cannot show every rule
+
+### Relational model: the basics
+
+Everything is in tables. Rows have no order, and each cell has one value.
+
+**Advantages**
+
+- Simple
+- Strong mathematics
+- One language, SQL
+
+**Disadvantages and limits**
+
+- Joining many tables is slow
+- Not natural for pictures or graphs
+
+### Keys and constraints
+
+Super key: any set that is unique. Candidate key: a smallest one. Primary key: the chosen one. Foreign key: points to the key of another table.
+
+**Main points**
+
+- **Domain:** right kind of value
+- **Key:** no two alike
+- **Entity:** primary key is never NULL
+- **Referential:** a foreign key must match or be NULL
+
+**Example:** Roll number is a candidate key. Roll number with name is only a super key.
+
+**Advantages**
+
+- Wrong and double entries are stopped
+
+**Disadvantages and limits**
+
+- Checks slow down large loads
+
+### From diagram to tables
+
+Each entity becomes a table. One to many: put the key of the "one" side into the "many" side. Many to many: make a new table with both keys.
+
+```mermaid
+erDiagram
+DEPARTMENT ||--o{ EMPLOYEE : has
+EMPLOYEE }o--o{ PROJECT : works_on
+```
+
+**Where it is used**
+
+- The step from the plan to a real database
+
+### Update operations and violations
+
+Insert, delete and update can break rules. The system may refuse, set NULL, or cascade (change the others too).
+
+**Example:** Deleting a department that still has employees breaks referential integrity.
+
+**Advantages**
+
+- **Cascade:** nothing left hanging
+- **Refuse:** safe
+
+**Disadvantages and limits**
+
+- **Cascade:** one delete may remove much more than expected
+
+### Relational algebra: the basics
+
+Operations that take tables and give a table. It says how to get the answer.
+
+**Main points**
+
+- σ select rows
+- π select columns
+- ⋈ join
+- ∪ union
+- − difference
+- × product
+- ÷ division ("for all")
+
+**Where it is used**
+
+- Inside every query optimiser
+
+### Relational calculus: the basics
+
+Says what is wanted and not how. Tuple calculus uses rows as variables; domain calculus uses values.
+
+**Advantages**
+
+- You think about the result and not the steps
+
+**Disadvantages and limits**
+
+- Unsafe expressions could give endless answers
+
+**Where it is used**
+
+- The idea behind SQL and QBE
+
+> **Common mistake:** Algebra and safe calculus have equal power.
+
+### Codd's rules: the basics
+
+Thirteen rules, numbered 0 to 12, that say what a truly relational system must do: all data in tables, proper NULLs, one full language, independence.
+
+**Where it is used**
+
+- A yardstick; hardly any product satisfies all of them
+
 ## Learn
 
 ### The basics

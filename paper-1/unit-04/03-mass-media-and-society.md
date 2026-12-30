@@ -4,6 +4,141 @@
 
 **Syllabus covered:** mass media and society.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+One newspaper office speaks to a million homes each morning, and most readers never reply. That is mass communication: one source, a very large and unknown audience.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Mass media** | tools that reach very many people |
+| **Audience** | the people reached |
+| **Gatekeeper** | the person who decides what is published |
+| **Media literacy** | the skill of judging media |
+| **Fake news** | false information made to look like news |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Event"]
+N1["Reporter"]
+N2["Editor decides"]
+N3["Media"]
+N4["Public"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### What mass media are
+
+Mass media carry the same message to large, mixed and distant audiences.
+
+**Main points**
+
+- **Print:** newspapers, magazines
+- **Electronic:** radio, television, film
+- **New media:** websites, social media, podcasts
+
+**Advantages**
+
+- Fast and wide reach
+- Inform, teach, entertain
+
+**Disadvantages and limits**
+
+- Weak feedback
+- Can mislead many people at once
+
+### Print media
+
+Words and pictures on paper.
+
+**Advantages**
+
+- Can be kept and read slowly
+- Depth
+
+**Disadvantages and limits**
+
+- Needs reading skill
+- News is hours old
+- Uses paper
+
+### Radio and television
+
+Sound, or sound with pictures, sent to all homes at the same time.
+
+**Advantages**
+
+- Reaches people who cannot read
+- Television shows, not only tells
+
+**Disadvantages and limits**
+
+- Little choice of time
+- Television may make viewers passive
+
+**Where it is used**
+
+- Weather warnings, health campaigns, educational channels
+
+### New and social media
+
+Every user can also publish. Communication becomes many-to-many.
+
+**Advantages**
+
+- Instant
+- Two-way
+- Cheap
+- Gives a voice to small groups
+
+**Disadvantages and limits**
+
+- False news spreads fast
+- Privacy loss
+- Users may see only views like their own
+
+### Media and society
+
+Media watch those in power, set the topics people talk about and pass on culture. Agenda setting means that media tell us what to think about, more than what to think.
+
+```mermaid
+flowchart LR
+N0["Event"]
+N1["Editors choose"]
+N2["Media report"]
+N3["People discuss"]
+N4["Public opinion"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+**Advantages**
+
+- Supports democracy and awareness
+
+**Disadvantages and limits**
+
+- May serve owners or advertisers
+- Can create stereotypes
+
+**Where it is used**
+
+- Public health, elections, disaster warnings
+
+> **Common mistake:** Always ask of a message: who made it, why, and what is missing?
+
 ## Learn
 
 ### What is mass communication?

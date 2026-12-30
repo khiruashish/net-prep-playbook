@@ -6,6 +6,203 @@
 
 **Exam weight:** 8 questions in 7 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A library with one librarian works for a village. For a whole country you need thousands of rooms, copies of books and many helpers. Big data systems are that kind of library.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Cluster** | many computers that work together |
+| **Node** | one of them |
+| **Block** | a piece of a file |
+| **Replica** | a copy |
+| **Shard** | a part of the data on one node |
+| **Unstructured** | without fixed fields |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+A[Big file] --> M1[Map 1]
+A --> M2[Map 2]
+A --> M3[Map 3]
+M1 --> S[Shuffle: same keys together]
+M2 --> S
+M3 --> S
+S --> R1[Reduce]
+S --> R2[Reduce]
+```
+
+### Characteristics of big data
+
+The V words: volume (amount), velocity (speed), variety (kinds), veracity (trust), value (use).
+
+**Advantages**
+
+- Better decisions, new services
+
+**Disadvantages and limits**
+
+- Privacy
+- Cost
+- Bad data in, bad results out
+
+### Types of big data
+
+Structured: tables. Semi-structured: JSON, XML, logs. Unstructured: text, pictures, video.
+
+**Advantages**
+
+- **Structured:** easy to search
+- **Unstructured:** rich in meaning
+
+**Disadvantages and limits**
+
+- **Unstructured:** hard to search
+
+### Big data architecture
+
+Collect → store → process → analyse → show. Batch works on stored data. Stream works on data as it arrives.
+
+**Example:** Monthly bill: batch. Card fraud alarm: stream.
+
+**Advantages**
+
+- **Batch:** exact, cheap
+- **Stream:** immediate
+
+**Disadvantages and limits**
+
+- **Batch:** late
+- **Stream:** harder to build
+
+### MapReduce
+
+Map: each helper counts in its own part. Shuffle: equal keys come together. Reduce: add up.
+
+**Picture it:** Counting votes in every village and then adding the results.
+
+**Advantages**
+
+- Runs on cheap machines
+- Failed tasks are repeated
+
+**Disadvantages and limits**
+
+- Slow for repeated or immediate work, because it writes to disk
+
+### Hadoop: the basics
+
+Open-source system: HDFS stores, YARN manages the machines, MapReduce processes.
+
+```mermaid
+flowchart TD
+M[MapReduce: processes] --> Y[YARN: manages machines] --> H[HDFS: stores]
+```
+
+**Advantages**
+
+- Grows by adding machines
+
+**Disadvantages and limits**
+
+- Poor with many small files
+- Not for quick single lookups
+
+### Distributed file system and HDFS
+
+A file is cut into blocks (often 128 MB) kept in three copies. The NameNode knows where they are and the DataNodes keep them.
+
+```mermaid
+flowchart TD
+N[NameNode: knows where] --> D1[DataNode 1: blocks A, B]
+N --> D2[DataNode 2: blocks B, C]
+N --> D3[DataNode 3: blocks A, C]
+```
+
+**Advantages**
+
+- Survives failed disks
+
+**Disadvantages and limits**
+
+- Files are written once and not edited in the middle
+
+### NoSQL: the basics
+
+"Not only SQL": databases without fixed tables, made to grow over many machines.
+
+**Advantages**
+
+- Flexible
+- Fast
+- Scales out
+
+**Disadvantages and limits**
+
+- Weaker consistency in many of them
+- Few joins
+- No common language
+
+### NoSQL products
+
+Four families.
+
+**Main points**
+
+- **Key-value (Redis):** a dictionary
+- **Document (MongoDB):** JSON papers
+- **Column family (Cassandra):** wide rows
+- **Graph (Neo4j):** dots and links
+
+**Where it is used**
+
+- **Key-value:** login sessions
+- **Document:** product pages
+- **Column:** sensor data
+- **Graph:** friends
+
+### Querying and managing NoSQL
+
+Decide the questions first, then store data in the form that answers them, even with repetition.
+
+**Advantages**
+
+- Very quick for planned questions
+
+**Disadvantages and limits**
+
+- Slow or impossible for unplanned ones
+
+> **Common mistake:** CAP: when the network breaks, choose consistency or availability.
+
+### Indexing and ordering data sets
+
+A partition key says which machine. A sort key says the order inside. Secondary indexes help other questions.
+
+**Disadvantages and limits**
+
+- A bad partition key sends all work to one machine
+
+### NoSQL in the cloud
+
+The provider runs the machines and you pay for use: DynamoDB, Bigtable, Cosmos DB.
+
+**Advantages**
+
+- No machines to manage
+
+**Disadvantages and limits**
+
+- Hard to move away
+- Costs can surprise
+
 ## Learn
 
 ### The basics

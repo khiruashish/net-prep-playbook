@@ -4,6 +4,154 @@
 
 **Syllabus covered:** thesis and article writing: format and styles of referencing; application of ICT in research; research ethics.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A cook who invents a dish writes the recipe, says who gave each idea, and never pretends that someone else's dish is their own. Research writing works the same way.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Thesis** | a long report for a research degree |
+| **Article** | a short report in a journal |
+| **Abstract** | a summary at the start |
+| **Citation** | a mark in the text that names the source |
+| **Reference list** | full details of the sources used |
+| **Plagiarism** | using another's work as your own |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+N0["Title and abstract"]
+N1["Introduction"]
+N2["Review"]
+N3["Method"]
+N4["Results"]
+N5["Discussion"]
+N6["References"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+N5 --> N6
+```
+
+### Thesis writing
+
+A thesis shows that a student can do independent research. It has preliminary pages, the main chapters and end matter.
+
+**Main points**
+
+- **Preliminary:** title page, certificate, contents, lists
+- **Main:** introduction to conclusion
+- **End:** references, appendices
+
+**Advantages**
+
+- Complete record of the work
+- Room for full detail
+
+**Disadvantages and limits**
+
+- Long and slow
+- Few people read it all
+
+**Where it is used**
+
+- MPhil, PhD and master's degrees
+
+### Article writing
+
+A journal article gives one clear result in a few pages, usually in the IMRaD order: introduction, method, results and discussion. Other experts check it before printing; this is peer review.
+
+**Advantages**
+
+- Reaches readers quickly
+- Checked by experts
+
+**Disadvantages and limits**
+
+- Strict length
+- Review may take months
+
+**Where it is used**
+
+- Journals and conference papers
+
+### Styles of referencing
+
+A style is a set of rules for naming sources, so that readers can find them.
+
+**Main points**
+
+- **APA:** author and year, used in social science
+- **MLA:** author and page, used in languages
+- **Chicago:** notes or author-date, used in history
+- **IEEE:** numbers in square brackets, used in engineering
+- **Vancouver:** numbers, used in medicine
+
+**Example:** APA in the text: (Rao, 2020). IEEE in the text: [3].
+
+**Advantages**
+
+- Gives credit and lets readers find the source
+
+**Disadvantages and limits**
+
+- Many styles; follow the one your university or journal asks for
+
+> **Common mistake:** A reference list has only cited sources. A bibliography may also have other works that were read.
+
+### ICT in research: the basics
+
+Computers help at each stage: finding, collecting, storing, analysing, writing and sharing.
+
+**Main points**
+
+- **Finding:** Google Scholar, Shodhganga, JSTOR
+- **References:** Zotero, Mendeley
+- **Data:** online forms, SPSS, R, Python
+- **Checking:** similarity software
+
+**Advantages**
+
+- Fast and accurate with large data
+- Easy work with people far away
+
+**Disadvantages and limits**
+
+- Costs and training
+- Wrong input still gives wrong output
+- Copying becomes easy
+
+### Research ethics
+
+Ethics are the rules of right behaviour towards people, data and other researchers.
+
+**Main points**
+
+- **Informed consent:** people agree after knowing the facts
+- **Privacy:** names are protected
+- No harm
+- Honest data
+- Fair credit to all authors
+
+**Advantages**
+
+- Protects people and keeps trust in science
+
+**Where it is used**
+
+- Consent forms, plagiarism checks, ethics committees
+
+> **Common mistake:** Three serious faults: fabrication (inventing data), falsification (changing data) and plagiarism (stealing words or ideas).
+
 ## Learn
 
 ### The parts of a thesis

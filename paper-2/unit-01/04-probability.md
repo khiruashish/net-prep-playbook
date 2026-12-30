@@ -6,6 +6,117 @@
 
 **Exam weight:** 11 questions in 9 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A weather app says 70% chance of rain. It does not know the future. It says that on 100 days like this, about 70 were rainy.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Experiment** | an action with an uncertain result |
+| **Sample space** | all possible results |
+| **Event** | the results we care about |
+| **Independent** | one does not change the other |
+| **Conditional** | given that something is known |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Belief before"]
+N1["New evidence"]
+N2["Belief after"]
+N0 --> N1
+N1 --> N2
+```
+
+### Probability: the basics
+
+Favourable results divided by all equally likely results. It lies between 0 (never) and 1 (sure).
+
+**Example:** Even number on a die: 3/6 = 1/2.
+
+**Advantages**
+
+- Turns uncertainty into a number
+
+**Disadvantages and limits**
+
+- Needs good data or fair assumptions
+
+**Where it is used**
+
+- Insurance, games, networks, machine learning
+
+### Addition and complement rules
+
+P(A or B) = P(A) + P(B) − P(A and B). P(not A) = 1 − P(A).
+
+**Example:** At least one head in 3 tosses: 1 − 1/8 = 7/8.
+
+**Where it is used**
+
+- **"At least one" questions:** use 1 − none
+
+> **Common mistake:** For "at least one", the complement is nearly always quicker.
+
+### Conditional probability
+
+The chance of A when you already know B: P(A∣B) = P(A and B)/P(B). Knowing B makes the sample space smaller.
+
+**Example:** Die shows an even number. Chance that it is 2: 1/3, not 1/6.
+
+**Where it is used**
+
+- Medical tests, spam filters, weather
+
+### Independent events
+
+Events are independent if P(A and B) = P(A) × P(B).
+
+**Advantages**
+
+- Simple multiplication
+
+**Disadvantages and limits**
+
+- Often assumed when it is not true
+
+> **Common mistake:** Independent is not the same as mutually exclusive. Exclusive events cannot happen together, so one strongly affects the other.
+
+### Bayes' theorem: the basics
+
+It turns a probability round. We know how often sick people test positive; Bayes tells how likely a positive person is to be sick.
+
+**Example:** 1 in 100 is sick. The test finds 90% of the sick and wrongly marks 9% of the healthy. Of 10,000 people, 90 sick and 891 healthy test positive. So P(sick∣positive) = 90/981, about 9%.
+
+**Advantages**
+
+- Improves a belief as evidence arrives
+
+**Disadvantages and limits**
+
+- Needs the starting probability (the prior)
+
+**Where it is used**
+
+- Spam filters, medical tests, AI
+
+### Random variables and expectation
+
+A random variable gives a number to each result. The expected value is the long-run average.
+
+**Example:** One die: (1 + 2 + 3 + 4 + 5 + 6)/6 = 3.5.
+
+**Where it is used**
+
+- Average running time of algorithms, risk
+
 ## Learn
 
 ### The basics

@@ -6,6 +6,111 @@
 
 **Exam weight:** 4 questions in 3 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+"I saw the man with the telescope." Who has the telescope? You guess from the situation. A computer must learn even this. Natural language processing teaches it.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Corpus** | a large collection of texts |
+| **Morphology** | parts of words |
+| **Syntax** | order of words |
+| **Semantics** | meaning |
+| **Pragmatics** | meaning in the situation |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Sound or text"]
+N1["Words"]
+N2["Sentence structure"]
+N3["Meaning"]
+N4["Intention"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+```
+
+### What NLP is
+
+Computers that understand and make human language.
+
+**Advantages**
+
+- Talk to machines naturally
+
+**Disadvantages and limits**
+
+- Language is ambiguous, changes, and has irony
+
+**Where it is used**
+
+- Translation, chat, search, correction
+
+### Grammar and language
+
+A grammar says which sentences are correct: sentence → noun phrase + verb phrase.
+
+**Advantages**
+
+- Few rules describe endless sentences
+
+**Disadvantages and limits**
+
+- People often speak without following the rules
+
+### Parsing techniques: the basics
+
+Find the structure. Top-down: from the sentence to the words. Bottom-up: from words to the sentence. Chart parsing remembers parts already found.
+
+```mermaid
+flowchart TD
+S[Sentence] --> N[Noun phrase]
+S --> V[Verb phrase]
+N --> D[The]
+N --> C[cat]
+V --> R[drinks]
+V --> M[milk]
+```
+
+**Disadvantages and limits**
+
+- One sentence may have many trees
+
+### Semantic analysis: the basics
+
+What do the words mean together?
+
+**Example:** "Bank" near "river" or near "money".
+
+**Where it is used**
+
+- Search engines, translation, answering questions
+
+### Pragmatics
+
+What does the speaker want?
+
+**Example:** "Can you open the window?" is a request and not a question about strength.
+
+**Disadvantages and limits**
+
+- Needs knowledge of the world and the speaker
+
+**Where it is used**
+
+- Voice assistants
+
+> **Common mistake:** Syntax: form. Semantics: literal meaning. Pragmatics: meaning in use.
+
 ## Learn
 
 ### The basics

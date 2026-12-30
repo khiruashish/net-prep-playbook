@@ -6,6 +6,161 @@
 
 **Exam weight:** 31 questions in 16 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A good kitchen has a place for each kind of work, and you can change the stove without rebuilding the sink. Good software design has the same quality.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Module** | a separate part |
+| **Interface** | how parts talk |
+| **Cohesion** | how well things inside belong together |
+| **Coupling** | how much parts depend on each other |
+| **Pattern** | a known good solution |
+
+### The whole picture
+
+```mermaid
+flowchart LR
+N0["Data design"]
+N1["Architecture"]
+N2["Interface design"]
+N3["Component design"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+```
+
+### Abstraction
+
+Show the important, hide the detail.
+
+**Picture it:** You drive with a wheel and pedals and need not know the engine.
+
+**Advantages**
+
+- You can think about large systems
+
+**Disadvantages and limits**
+
+- Hidden details can hide slow parts
+
+### Architecture
+
+The large structure: which parts and how they are joined.
+
+**Main points**
+
+- Layered
+- Client-server
+- Pipe and filter
+- Repository
+- MVC
+
+**Advantages**
+
+- Decided early, it carries the whole system
+
+**Disadvantages and limits**
+
+- Hard to change later
+
+### Design patterns: the basics
+
+Proven answers to common problems.
+
+**Main points**
+
+- **Creational:** Singleton, Factory
+- **Structural:** Adapter, Decorator
+- **Behavioural:** Observer, Strategy
+
+**Advantages**
+
+- Experience of others
+- Common words in the team
+
+**Disadvantages and limits**
+
+- Used without need, they make simple things complicated
+
+### Separation of concerns and modularity
+
+Divide a big problem into parts, each with one job.
+
+**Advantages**
+
+- Easier to understand, test and share
+
+**Disadvantages and limits**
+
+- Too many tiny parts cost effort in joining them
+
+### Information hiding
+
+A module keeps its inside secret and shows only its interface.
+
+**Advantages**
+
+- Changes stay local
+
+### Functional independence: cohesion and coupling
+
+Aim for high cohesion and low coupling.
+
+**Picture it:** A drawer only for spoons is cohesive. A drawer for "things" is not.
+
+**Main points**
+
+- **Cohesion, best to worst:** functional, sequential, communicational, procedural, temporal, logical, coincidental
+- **Coupling, best to worst:** data, stamp, control, external, common, content
+
+**Advantages**
+
+- One change touches one module
+
+### Object-oriented design
+
+Find the classes, their duties and their links. SOLID gives five rules for good classes.
+
+**Advantages**
+
+- Close to the real world, reusable
+
+**Disadvantages and limits**
+
+- Too many classes for a small task
+
+### Data design
+
+Choose data structures and tables. A good choice makes the programs simple.
+
+**Where it is used**
+
+- **Programs that keep data for years:** data lives longer than programs
+
+### User interface design
+
+Let the user be in control, reduce what must be remembered, stay consistent.
+
+**Where it is used**
+
+- Undo button, clear messages, the same place for the same button
+
+### Component-level design
+
+The inside of each part: algorithms, data, interfaces, shown with pseudocode, flowchart or decision table.
+
+**Where it is used**
+
+- The last step before coding
+
 ## Learn
 
 ### The basics

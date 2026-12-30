@@ -1,0 +1,1126 @@
+# 2/04/01
+A shopkeeper writes sales in a notebook. When the shop grows to ten branches, notebooks get lost and do not agree. A database is one shared, careful notebook, and the DBMS is the clerk who guards it.
+w Data = recorded facts ;; Database = organised related data ;; DBMS = the software that manages it ;; Schema = the plan ;; Instance = the data at this moment ;; Query = a question to the database
+d raw flowchart TD;U1[View of the student] --> C[Conceptual level: all tables];U2[View of the accounts office] --> C;C --> I[Internal level: files and indexes];I --> D[(Disk)]
+@ Database system concepts
+= A DBMS stores, finds, changes and protects data for many users at once.
+* Little repetition ;; Rules for correct data ;; Many users ;; Security ;; Backup
++ One true copy of each fact ;; Quick search ;; Safe sharing
+- Cost, trained staff ;; If it stops, everything stops ;; Too much for a tiny list
+> Banks, railways, colleges, shops
+@ Data models
+= A model is a way to picture data.
+* Hierarchical: a tree ;; Network: a graph ;; Relational: tables ;; Entity-relationship: a drawing for design ;; Object-oriented: objects
++ Relational: simple and flexible
+- Hierarchical and network: the program must know the path
+@ Schemas and instances
+= The schema is the empty form and the instance is the form filled in today. The schema changes seldom and the instance all the time.
+> Planning first, filling later
+@ Three-schema architecture
+= External level (what each user sees), conceptual level (the whole), internal level (how it is stored).
++ Users need not know about storage
+- Mapping between levels takes some time
+@ Data independence
+= Change one level without disturbing the one above. Physical: change files or indexes. Logical: change tables.
++ Storage can be improved without rewriting programs
+! Logical independence is harder to get, because programs depend on tables.
+@ Database languages and interfaces
+= DDL defines (CREATE), DML works with data (SELECT, INSERT), DCL gives rights (GRANT), TCL ends work (COMMIT). Interfaces are menus, forms, apps or typed commands.
+> Managers use forms, analysts type SQL, programmers call it from programs
+@ Centralised and client/server architecture
+= Centralised: everything on one machine. Two-tier: the client talks to the database. Three-tier: an application server stands between them.
+d LR Client: screen > Application server: rules > Database server: data
++ Three-tier: safer, serves many users
+- Three-tier: more parts to look after
+> Every banking app is three-tier
+# 2/04/02
+Before building a house you draw a plan. Before building a database you draw things (entities), facts about them (attributes) and links between them (relationships).
+w Entity = a thing we store facts about ;; Attribute = one fact ;; Relationship = a link ;; Key = what makes a row unique ;; Tuple = a row ;; Constraint = a rule for data
+d raw erDiagram;STUDENT ||--o{ ENROLMENT : makes;COURSE ||--o{ ENROLMENT : has
+@ Entity-relationship diagram
+= Rectangle: entity. Oval: attribute. Diamond: relationship. Underline: key.
+* One to one: person and passport ;; One to many: department and employees ;; Many to many: students and courses ;; Weak entity: cannot be identified alone (double rectangle)
++ Easy to discuss with people who do not know computers
+- Cannot show every rule
+@ Relational model
+= Everything is in tables. Rows have no order, and each cell has one value.
++ Simple ;; Strong mathematics ;; One language, SQL
+- Joining many tables is slow ;; Not natural for pictures or graphs
+@ Keys and constraints
+= Super key: any set that is unique. Candidate key: a smallest one. Primary key: the chosen one. Foreign key: points to the key of another table.
+* Domain: right kind of value ;; Key: no two alike ;; Entity: primary key is never NULL ;; Referential: a foreign key must match or be NULL
+x Roll number is a candidate key. Roll number with name is only a super key.
++ Wrong and double entries are stopped
+- Checks slow down large loads
+@ From diagram to tables
+= Each entity becomes a table. One to many: put the key of the "one" side into the "many" side. Many to many: make a new table with both keys.
+d raw erDiagram;DEPARTMENT ||--o{ EMPLOYEE : has;EMPLOYEE }o--o{ PROJECT : works_on
+> The step from the plan to a real database
+@ Update operations and violations
+= Insert, delete and update can break rules. The system may refuse, set NULL, or cascade (change the others too).
+x Deleting a department that still has employees breaks referential integrity.
++ Cascade: nothing left hanging ;; Refuse: safe
+- Cascade: one delete may remove much more than expected
+@ Relational algebra
+= Operations that take tables and give a table. It says how to get the answer.
+* σ select rows ;; π select columns ;; ⋈ join ;; ∪ union ;; − difference ;; × product ;; ÷ division ("for all")
+> Inside every query optimiser
+@ Relational calculus
+= Says what is wanted and not how. Tuple calculus uses rows as variables; domain calculus uses values.
++ You think about the result and not the steps
+- Unsafe expressions could give endless answers
+> The idea behind SQL and QBE
+! Algebra and safe calculus have equal power.
+@ Codd's rules
+= Thirteen rules, numbered 0 to 12, that say what a truly relational system must do: all data in tables, proper NULLs, one full language, independence.
+> A yardstick; hardly any product satisfies all of them
+# 2/04/03
+You ask a librarian, "All books by Tagore after 1910, newest first." You do not say which shelf to walk to. SQL is such a request written in fixed words.
+w Table = rows and columns ;; Clause = a part of a command ;; NULL = value unknown ;; Join = put matching rows together ;; Aggregate = one number from many rows
+d LR FROM > WHERE > GROUP BY > HAVING > SELECT > ORDER BY
+@ Data definition and data types
+= CREATE makes, ALTER changes, DROP removes a table. Types: INT, DECIMAL, CHAR, VARCHAR, DATE.
+> Making a new system or adding a column
+! CHAR(10) always uses 10 places. VARCHAR(10) uses only what is needed.
+! DROP removes the table, TRUNCATE all rows, DELETE chosen rows.
+@ Constraints
+= PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, CHECK, DEFAULT.
++ Wrong data is stopped at the door
+- Each check takes a little time
+@ Queries
+= SELECT columns FROM table WHERE condition. GROUP BY makes groups and HAVING keeps some groups.
+x SELECT dept, COUNT(`*`) FROM staff GROUP BY dept HAVING COUNT(`*`) > 5
++ Short and close to English ;; The system finds the best way
+- Large nested queries are hard to read ;; Dialects differ
+! Comparing with NULL gives "unknown". Use IS NULL.
+@ Insert, delete, update
+= INSERT INTO adds rows, UPDATE ... SET changes, DELETE FROM removes.
+> Every form you save on a website
+! Without WHERE, UPDATE and DELETE touch every row.
+@ Views
+= A saved query that looks like a table.
++ Hides secret columns ;; Makes long queries simple
+- Not every view can be updated ;; Slow if it is complicated
+@ Stored procedures and functions
+= Named programs kept inside the database. A function returns a value for use in a query; a procedure is called.
++ Less network traffic ;; One place for rules
+- Hard to move to another database product
+@ Database triggers
+= Code that runs by itself when a row is inserted, changed or deleted.
++ Automatic logs and checks
+- Hidden actions surprise people ;; May start each other in a chain
+> Stock count goes down when a sale is stored
+@ SQL injection
+= An attacker types SQL into a form, and a careless program runs it.
+x Typing ' OR '1'='1 may make the condition always true.
+> Defence: parameterised queries, input checks, few rights
+# 2/04/04
+One notebook lists each student with the teacher's phone number. The teacher changes the number, and you must correct 60 lines. Miss one, and the notebook contradicts itself. Normalisation stores each fact once.
+w Redundancy = the same fact many times ;; Anomaly = trouble caused by it ;; X → Y = if X is known, Y is fixed ;; Decompose = split a table ;; Lossless = nothing is lost when joined again
+d LR 1NF: single values > 2NF: whole key > 3NF: no chain > BCNF: every left side is a key > 4NF > 5NF
+@ Anomalies
+= Update: must change many rows. Insert: cannot store a teacher without a student. Delete: removing the last student loses the teacher.
+> A sign that a table should be split
+@ Functional dependency
+= X → Y means that two rows with the same X have the same Y.
+* Armstrong's rules: reflexive, augmentation, transitive ;; Closure X⁺: all that X fixes
+x Roll number → name. Name does not → roll number, because two people may share a name.
+> Finding keys: X is a super key if X⁺ has every attribute
+@ First normal form
+= One value in each cell. No lists such as "Hindi, English".
++ Every value can be searched
+@ Second normal form
+= No fact may depend on only a part of the key.
+x Key (student, course). Student name depends on student only, so move it to its own table.
+> Tables with a key of several columns
+! If every key is one column, 2NF is automatic.
+@ Third normal form
+= No non-key column may depend on another non-key column.
+d raw flowchart LR;E[Employee] --> D[Department] --> L[Location]
+x Employee → department → location: put department and location in another table.
++ Always possible without loss and with all dependencies kept
+@ Boyce-Codd normal form
+= For every X → Y, X must be a super key. A little stricter than 3NF.
++ No redundancy from functional dependencies
+- Some dependencies may be lost in the split
+@ Fourth and fifth normal form
+= 4NF removes independent lists in one table (a person's phones and hobbies). 5NF removes redundancy that needs a split into three or more tables.
++ Removes repetition that BCNF leaves
+- Seldom needed in practice
+@ Is more always better?
+= Normalisation is good for correct updates. Reading needs more joins.
++ Small, clean tables
+- Slower reports
+> Data warehouses often keep some repetition on purpose
+# 2/04/05
+You send ₹500 to a friend. The bank takes ₹500 from you and adds ₹500 to the friend. If power fails between the two steps, the money must not vanish. Both happen, or neither.
+w Transaction = steps that count as one unit ;; Commit = make permanent ;; Rollback = undo ;; Schedule = the order of steps of many transactions ;; Lock = permission to use an item ;; Log = diary of changes
+d raw stateDiagram-v2;[*] --> Active;Active --> PartiallyCommitted;PartiallyCommitted --> Committed;Active --> Failed;PartiallyCommitted --> Failed;Failed --> Aborted
+@ Transaction processing and ACID
+= Atomic: all or nothing. Consistent: rules stay true. Isolated: as if alone. Durable: stays after a crash.
++ Safe data with many users and failures
+- Logs and locks take time
+> Banks, ticket booking, online shops
+@ Problems when many work together
+= Lost update: one writes over another. Dirty read: reading what may be undone. Unrepeatable read: a second look gives another value. Phantom: new rows appear.
+> Explains why isolation levels exist
+@ Serialisability
+= A mixed schedule is correct if it has the same effect as running the transactions one after another. Draw a precedence graph; no cycle means conflict serialisable.
++ A clear test for correct mixing
+- Strict order lowers the number of transactions at one time
+@ Lock-based control
+= Shared lock for reading, exclusive lock for writing. Two-phase locking: first only take locks, then only release them.
+d LR Take locks > Lock point: all locks held > Release locks > End
++ Guarantees serialisable schedules
+- Waiting ;; Deadlock
+@ Timestamp and optimistic control
+= Timestamps let the older one win and restart the loser. Optimistic control works freely and checks at the end.
++ No deadlock
+- Restarts waste work when there are many conflicts
+@ Database recovery
+= The log is written before the data (write-ahead). After a crash: redo what was committed, undo what was not. A checkpoint shortens the work.
+~ Saving a game, so that you need not start at level one.
++ Survives power cuts
+- The log takes space and time
+@ Object and object-relational databases
+= Object databases store objects of a language directly. Object-relational ones add new types, methods and inheritance to tables.
++ Good for drawings, maps and complex parts
+- Object databases: few standards and tools
+@ Security and authorisation
+= Who are you (authentication) and what may you do (authorisation)? GRANT gives and REVOKE takes back.
+* Discretionary: the owner decides ;; Mandatory: by secrecy levels ;; Role-based: by job
++ Each person sees only what is needed
+- Too many separate rights become confusing; roles help
+# 2/04/06
+To meet a friend you can take three roads to the same place. A route planner compares them before you start. A query optimiser does that for your SQL.
+w Plan = the chosen way to get the answer ;; Cost = mainly the number of disk blocks read ;; Index = a quick finding list ;; Selectivity = the share of rows that pass
+d LR SQL > Check and parse > Relational algebra > Optimiser > Best plan > Result
+@ Steps of query processing
+= Parse, translate to algebra, optimise, run.
+> Reading the plan with EXPLAIN when a query is slow
+! Disk reads take most of the time, so cost counts blocks.
+@ Selection
+= Read the whole table, or use an index.
++ Index: excellent when few rows match
+- Index: slower than a full read when most rows match
+@ Sorting
+= If the data does not fit in memory, sort pieces and merge them (external merge sort).
+> ORDER BY, removing doubles, merge join
+@ Join algorithms
+= Three common ways.
+* Nested loop: compare each with each; any condition, but slow ;; Merge join: both sorted, walk together ;; Hash join: put one in buckets, look up the other; only for equality
++ Hash join: quick for large tables ;; Merge join: excellent if already sorted
+- Nested loop: slow for large tables ;; Hash join: needs memory
+@ Optimisation rules
+= Do selections and projections early, so that later steps carry less. Do the smallest joins first.
+~ Throw out bad vegetables before washing the whole basket.
++ Smaller tables at each step
+- Rules alone do not know the real sizes of the tables
+@ Cost-based optimisation
+= The system estimates sizes from statistics and takes the cheapest plan.
++ Adapts to the data
+- Old statistics give bad plans ;; Trying every order takes too long
+@ Files and indexes
+= Primary index: on the ordering key. Clustering index: on an ordering non-key. Secondary: on any other column. B+ trees keep sorted keys; hashing finds one key at once.
++ B+ tree: ranges and equality ;; Hash: fastest equality
+- Every index slows inserts and takes space ;; Hash: no ranges
+# 2/04/07
+Ordinary tables like names and numbers. But what about a film, a map, a history of prices, or a family rule such as "a parent's parent is a grandparent"? Enhanced models serve these.
+w Valid time = when the fact was true in the world ;; Transaction time = when it was stored ;; Fragment = a part of a table ;; Replica = a copy ;; Rule = if ... then knowledge
+d tree Enhanced databases: Temporal, Multimedia, Deductive, XML, Mobile, Geographic, Genome, Distributed
+@ Temporal databases
+= Keep facts together with time, so that you can ask, "What was the salary in 2019?"
++ Full history
+- More space and harder queries
+> Payroll, insurance, medical history
+@ Multimedia databases
+= Store pictures, sound and video and search by content, such as "find similar faces".
+- Very large data ;; Meaning is hard to search
+> Film libraries, medical images
+@ Deductive databases
+= Facts plus rules. The system finds new facts. The language is Datalog.
+x parent(a, b), parent(b, c) and a rule give grandparent(a, c).
++ Easy recursive questions
+- Little commercial use
+@ XML and internet databases
+= Store data as trees with tags; ask with XPath and XQuery.
++ Flexible structure ;; Good for exchange
+- Long texts, slower than tables
+@ Mobile databases
+= Data on moving devices that are often offline; changes are matched later.
++ Work anywhere
+- Weak battery, weak network, conflicts
+> Delivery staff, field workers
+@ Geographic information systems
+= Store places and shapes: raster (small squares) or vector (points, lines, areas).
+> Maps, farming, disaster relief, city planning
+@ Genome data management
+= Stores very long DNA strings and what is known about them.
+* Huge ;; Changes often ;; Searched by similarity, not exact match
+> Medicine, plant breeding
+@ Distributed databases
+= One database spread over many sites that looks like one.
+* Horizontal fragment: some rows ;; Vertical fragment: some columns plus the key ;; Replication: copies
+d raw flowchart TD;U[User sees one database] --> D[Distributed DBMS];D --> A[(Delhi: north rows)];D --> B[(Chennai: south rows)];D --> C[(Mumbai: west rows)]
++ Near the users ;; Continues if one site fails
+- Hard to keep copies equal ;; Two-phase commit needs many messages
+@ Client-server architecture
+= Clients ask and servers answer. Presentation, rules and data are kept apart.
++ Shared data, simple clients
+- The server is a weak point
+> Web shops, office systems
+# 2/04/08
+A supermarket notices that people who buy bread often buy butter. Nobody told it so: the pattern was hidden in millions of bills. Collecting them is warehousing and finding the pattern is mining.
+w Warehouse = a large store of old and new data for analysis ;; ETL = extract, transform, load ;; Fact = a number such as sales ;; Dimension = a view such as time or place ;; Training data = examples to learn from
+d LR Daily databases > Clean and combine > Warehouse > OLAP and mining > Decision
+@ Data warehouse
+= Subject-oriented, integrated, time-variant and non-volatile (Inmon): it is for study and not for daily entries.
++ One view of the whole business ;; History
+- Costly, slow to build ;; Not up to the minute
+@ Data modelling for warehouses
+= Star schema: a fact table in the middle and simple dimension tables around. Snowflake: the dimensions are split further. Galaxy: several fact tables.
+d raw flowchart LR;T[Time] --- F[Sales facts];P[Product] --- F;F --- S[Shop];F --- C[Customer]
++ Star: quick and simple ;; Snowflake: less repetition
+- Snowflake: more joins
+@ Concept hierarchy
+= Levels from detailed to general: day → month → year. Roll-up goes up and drill-down goes down.
+d TD Year > Quarter > Month > Day
+> Reports by day, month, year, or shop, city, state
+@ OLTP and OLAP
+= OLTP runs the business (many small changes). OLAP studies it (few large questions).
+x Booking a ticket: OLTP. "Which route earned most last year?": OLAP.
++ OLTP: quick and up to date ;; OLAP: deep answers
+- OLTP: poor for analysis ;; OLAP: not up to the minute
+@ Association rules
+= Things that appear together. Support: how often. Confidence: how sure.
+x 100 bills, 20 with bread, 15 of them with butter: support 15%, confidence 75%.
+- Very many useless rules
+> Shop shelves, "bought together" lists
+@ Classification
+= Learn from labelled examples to give a label to new ones.
+> Spam or not, sick or healthy
+@ k-nearest neighbour
+= Ask the k nearest known examples and follow the majority.
++ No training ;; Easy
+- Slow with big data ;; Bad if the scales differ
+@ Support vector machine
+= Draws the widest possible street between two classes.
++ Strong with many features and few examples
+- Slow for very large data ;; Hard to explain
+@ Clustering
+= Makes groups without labels: k-means, hierarchical, DBSCAN.
+- k-means: you must choose k ;; Different starts, different results
+> Kinds of customers, regions
+@ Regression
+= Predicts a number, for example the price of a house from its size.
+- Dangerous outside the range of the known data
+> Prices, demand, temperature
+@ Hidden Markov model
+= You see signs but not the real state.
+x A friend tells you only "walked" or "stayed home", and you guess the weather.
+> Speech, handwriting, gene finding
+@ Summarisation and dependency modelling
+= Summarisation gives a short picture, such as averages. Dependency modelling shows which facts influence which.
+> Reports for managers; finding what influences sales
+@ Link, sequence and social network analysis
+= Link analysis studies who points to whom (PageRank). Sequence analysis studies order (phone, then cover). Social network analysis finds groups and important people.
+> Search engines, fraud, spread of news
+# 2/04/09
+A library with one librarian works for a village. For a whole country you need thousands of rooms, copies of books and many helpers. Big data systems are that kind of library.
+w Cluster = many computers that work together ;; Node = one of them ;; Block = a piece of a file ;; Replica = a copy ;; Shard = a part of the data on one node ;; Unstructured = without fixed fields
+d raw flowchart LR;A[Big file] --> M1[Map 1];A --> M2[Map 2];A --> M3[Map 3];M1 --> S[Shuffle: same keys together];M2 --> S;M3 --> S;S --> R1[Reduce];S --> R2[Reduce]
+@ Characteristics of big data
+= The V words: volume (amount), velocity (speed), variety (kinds), veracity (trust), value (use).
++ Better decisions, new services
+- Privacy ;; Cost ;; Bad data in, bad results out
+@ Types of big data
+= Structured: tables. Semi-structured: JSON, XML, logs. Unstructured: text, pictures, video.
++ Structured: easy to search ;; Unstructured: rich in meaning
+- Unstructured: hard to search
+@ Big data architecture
+= Collect → store → process → analyse → show. Batch works on stored data. Stream works on data as it arrives.
+x Monthly bill: batch. Card fraud alarm: stream.
++ Batch: exact, cheap ;; Stream: immediate
+- Batch: late ;; Stream: harder to build
+@ MapReduce
+= Map: each helper counts in its own part. Shuffle: equal keys come together. Reduce: add up.
+~ Counting votes in every village and then adding the results.
++ Runs on cheap machines ;; Failed tasks are repeated
+- Slow for repeated or immediate work, because it writes to disk
+@ Hadoop
+= Open-source system: HDFS stores, YARN manages the machines, MapReduce processes.
+d raw flowchart TD;M[MapReduce: processes] --> Y[YARN: manages machines] --> H[HDFS: stores]
++ Grows by adding machines
+- Poor with many small files ;; Not for quick single lookups
+@ Distributed file system and HDFS
+= A file is cut into blocks (often 128 MB) kept in three copies. The NameNode knows where they are and the DataNodes keep them.
+d raw flowchart TD;N[NameNode: knows where] --> D1[DataNode 1: blocks A, B];N --> D2[DataNode 2: blocks B, C];N --> D3[DataNode 3: blocks A, C]
++ Survives failed disks
+- Files are written once and not edited in the middle
+@ NoSQL
+= "Not only SQL": databases without fixed tables, made to grow over many machines.
++ Flexible ;; Fast ;; Scales out
+- Weaker consistency in many of them ;; Few joins ;; No common language
+@ NoSQL products
+= Four families.
+* Key-value (Redis): a dictionary ;; Document (MongoDB): JSON papers ;; Column family (Cassandra): wide rows ;; Graph (Neo4j): dots and links
+> Key-value: login sessions ;; Document: product pages ;; Column: sensor data ;; Graph: friends
+@ Querying and managing NoSQL
+= Decide the questions first, then store data in the form that answers them, even with repetition.
++ Very quick for planned questions
+- Slow or impossible for unplanned ones
+! CAP: when the network breaks, choose consistency or availability.
+@ Indexing and ordering data sets
+= A partition key says which machine. A sort key says the order inside. Secondary indexes help other questions.
+- A bad partition key sends all work to one machine
+@ NoSQL in the cloud
+= The provider runs the machines and you pay for use: DynamoDB, Bigtable, Cosmos DB.
++ No machines to manage
+- Hard to move away ;; Costs can surprise
+# 2/05/01
+You write a letter in English for a reader of French. You need a translator, someone to put in the enclosures, and someone to deliver it. System software does this for programs.
+w Source program = what you write ;; Object program = the machine form ;; Library = ready-made code ;; Macro = a short name for several lines ;; Relocation = adjusting addresses
+d LR Source program > Compiler or assembler > Object file > Linker > Loader > Running program
+@ Machine, assembly and high-level languages
+= Machine: numbers. Assembly: short words, one for each instruction. High level: near to English and mathematics.
++ High level: quick to write, runs on many machines ;; Low level: full control
+- High level: must be translated ;; Low level: slow to write, for one machine only
+@ Compilers
+= Translate the whole program before running.
++ Fast running ;; Mistakes shown before running
+- Must be compiled again after each change ;; Made for one kind of machine
+> C, C++, Rust
+@ Interpreters
+= Translate and run line by line.
++ Easy to test and change ;; Works on every machine with the interpreter
+- Slower ;; An error appears only when the line is reached
+> Python, shell, JavaScript (modern ones also compile while running)
+@ Loading
+= Puts the program into memory so that it can start.
+* Absolute: always one place ;; Relocating: any place ;; Dynamic: a part only when needed
+> Happens each time you open a program
+@ Linking
+= Joins your object files with library files and fills in missing addresses.
+* Static: a copy goes into the program ;; Dynamic: shared at run time
+d raw flowchart LR;A[main.o] --> L[Linker];B[maths.o] --> L;C[Library] --> L;L --> E[Program file]
++ Static: no missing files ;; Dynamic: small programs, shared updates
+- Static: large files ;; Dynamic: fails if the library is missing
+@ Relocation
+= Every address is changed by the amount the program was moved.
+x Made for address 0, loaded at 5000: address 120 becomes 5120.
++ Many programs can be in memory at any place
+- Costs time when loading, unless hardware does it
+@ Macros
+= The macro name is replaced by its text before translation.
++ No calling time
+- The program grows with every use
+! A macro is copied in each place. A function exists once and is called.
+@ Debuggers
+= Tools to run step by step, stop at a breakpoint and look at values.
+> Finding why a program gives a wrong answer
+# 2/05/02
+A hotel manager gives rooms, orders food, keeps guests apart and solves quarrels. The guests never see the kitchen. An operating system is the manager and programs are the guests.
+w Kernel = the core that is always in memory ;; User mode = limited rights ;; Kernel mode = full rights ;; System call = a request to the kernel ;; Boot = start the computer ;; Shell = the program that takes your commands
+d TD You > Application > System call > Kernel > Hardware
+@ What an operating system does
+= It manages the hardware and gives programs a simple, safe way to use it.
++ Easy use ;; Fair sharing ;; Protection
+- Uses memory and time itself
+> Windows, Linux, macOS, Android
+@ Operations and services
+= Running programs, input-output, files, communication, error finding, accounts, protection.
+* Multiprogramming: keep the CPU busy with another job ;; Time sharing: quick turns, so that everyone feels served ;; Real-time: answer before a deadline
+> Everything a program cannot or must not do itself
+@ System calls
+= The only official door from a program to the kernel: fork, read, write, open, exit.
+~ A bank counter: you fill in a form, and staff open the vault.
++ Safe
+- Crossing the border takes time
+@ Operating-system structure
+= How the inside is arranged.
+* Monolithic: everything together; fast, but one fault may stop all ;; Layered: easy to test, slower ;; Microkernel: tiny core, others outside; safe, more messages ;; Modules: parts are added while running (Linux)
+d TD Applications > System calls > Kernel: processes, memory, files > Drivers > Hardware
+> MINIX (microkernel), Linux (modules), old UNIX (monolithic)
+@ Design and implementation
+= Policy says what, mechanism says how. Keep them apart.
+x Mechanism: a timer. Policy: how many milliseconds each process gets.
++ Written in a high-level language such as C, the system can move to other machines
+- Some small parts must still be in assembly
+@ System boot
+= Power on → firmware checks the parts → boot loader → kernel → first process → login.
+d LR Power > Firmware check > Boot loader > Kernel > First process > Login
+> Knowing the steps helps to find why a computer does not start
+# 2/05/03
+A recipe on paper is a program. Cooking it now is a process. Two cooks can use the same recipe at the same time: one program, two processes.
+w Process = a running program ;; PCB = the record card of a process ;; Context switch = changing to another process ;; Race condition = result depends on who is faster ;; Critical section = code that uses shared data
+d raw stateDiagram-v2;[*] --> New;New --> Ready;Ready --> Running: chosen;Running --> Ready: time is over;Running --> Waiting: needs input;Waiting --> Ready: input arrived;Running --> Terminated
+@ Process scheduling and operations
+= Many processes wait in queues and the scheduler chooses. A process can create children (fork), change its program (exec), wait and end.
+* Long-term scheduler: lets jobs in ;; Short-term: gives the CPU ;; Medium-term: swaps out
+- Context switches do no useful work
+@ Interprocess communication
+= Processes are separated, so they need a way to talk.
+* Shared memory: a common board; fast, needs care ;; Message passing: letters; safe, slower ;; Pipe: output of one goes into another
+d raw flowchart LR;A[Process A] -->|write| S[Shared memory];S -->|read| B[Process B];A -->|send| K[Kernel queue];K -->|receive| B
+> Copy and paste, print service, browser tabs
+@ Communication in client-server systems
+= Socket: an address with a port. Remote procedure call: call a function on another machine as if it were here. Pipes also work.
+> Every website and app
+@ Process synchronisation
+= Making processes wait for each other at the right moments.
+x Two people read a balance of 100, each adds 10 and writes 110. The right answer is 120.
+- Too much waiting makes programs slow
+> Bank accounts, seat booking
+@ Critical-section problem
+= Only one may be in the critical section. Three demands: mutual exclusion, progress, bounded waiting.
+~ One bathroom with a lock: one person inside, a free room is given at once, and nobody waits for ever.
+- A long critical section makes everyone wait
+> Shared counters and lists
+@ Peterson's solution
+= For two processes: "I want to enter, but you may go first." It uses flag[2] and turn.
++ Needs no special hardware
+- Only two processes ;; Busy waiting ;; Modern processors may change the order of memory steps
+@ Semaphores
+= A number with two operations: wait (take one, or wait) and signal (give one back).
+~ Parking with 5 places: the display counts down to 0, and then cars wait.
+* Binary: 0 or 1 ;; Counting: any number
++ Solves many problems ;; No busy waiting with a queue
+- One wrong order gives a deadlock
+@ Classic problems and monitors
+= Producer-consumer, readers-writers and dining philosophers are models of real situations. A monitor is a safer tool: only one process at a time can be active inside.
++ Monitor: harder to make mistakes
+- Monitor: the language must support it
+# 2/05/04
+In a restaurant kitchen one cook cuts and another fries, using the same fridge. They are threads: workers inside one process, sharing its things.
+w Thread = one line of work in a process ;; User thread = managed by a library ;; Kernel thread = managed by the kernel ;; Core = one processing unit ;; Pool = a group of waiting threads
+d raw flowchart TD;subgraph Process;C[Shared: code, data, files];T1[Thread 1: own stack, registers];T2[Thread 2: own stack, registers];end;C --- T1;C --- T2
+@ What a thread is
+= A thread has its own stack, registers and program counter. It shares code, data and files.
++ Quick to create and switch ;; Program stays responsive ;; Easy sharing
+- One bad thread can crash all ;; Shared data needs locks
+> Browsers, games, web servers
+@ Multicore programming
+= Real parallel work on several cores.
+* Data parallelism: same work, other data ;; Task parallelism: other work
+- Hard to divide, balance and test
+@ Multithreading models
+= How user threads meet kernel threads.
+* Many-to-one: cheap, but one block stops all ;; One-to-one: real parallelism, more cost ;; Many-to-many: flexible, complicated
+> Linux and Windows use one-to-one
+@ Thread libraries
+= Ready functions to make and join threads: Pthreads, Windows threads, Java threads.
++ Programs are portable where the library exists
+@ Implicit threading
+= The compiler or library makes the threads for you: thread pools, OpenMP, Grand Central Dispatch.
++ Fewer mistakes
+- Less control
+@ Threading issues
+= Does fork copy all threads or one? Which thread gets a signal? How do we stop a thread safely?
+* Asynchronous cancellation: at once ;; Deferred: at a safe point ;; Thread-local storage: private data
+> Stop button in a browser: the loading threads must be cancelled
+# 2/05/05
+One doctor and five patients. First come first served? The quickest case first? The most serious? Five minutes each by turns? Each answer is a scheduling algorithm.
+w Burst = the CPU time a process needs ;; Turnaround = finish − arrival ;; Waiting = turnaround − burst ;; Preemptive = may be interrupted ;; Quantum = the length of one turn
+d LR Ready queue > Scheduler chooses > CPU > Finished or back to the queue
+@ Scheduling criteria
+= What we want: high CPU use and throughput; low turnaround, waiting and response time.
+> Choosing an algorithm: phones want quick response, large computing centres want throughput
+! These wishes conflict. Many short turns give quick response but more switching.
+@ First come, first served
+= In order of arrival.
++ Simple and fair by arrival
+- One long job makes all wait (convoy effect)
+@ Shortest job first
+= The shortest burst goes first. Preemptive form: shortest remaining time first.
++ Least average waiting time
+- The length must be guessed ;; Long jobs may starve
+@ Priority scheduling
+= The most important goes first.
+- Low priority may starve; ageing slowly raises the priority of waiting jobs
+@ Round robin
+= Everyone gets a quantum by turns.
++ Good response for all
+- Small quantum: much switching ;; Large quantum: becomes FCFS
+> Time-sharing systems
+@ Multilevel queues
+= Different queues for different kinds of jobs. With feedback, a job can move between queues.
+d raw flowchart TD;Q1[Queue 1: system, first] --> C[CPU];Q2[Queue 2: interactive] --> C;Q3[Queue 3: batch, last] --> C
++ Flexible
+- Many settings to choose
+@ Thread scheduling
+= Process contention scope: threads of one process compete. System contention scope: all threads of the system compete.
+> Decides whether a program with many threads gets more CPU time than others
+@ Multiple-processor scheduling
+= Share the jobs over CPUs. Affinity keeps a job on one CPU because its data is still in the cache. Load balancing moves jobs.
++ More work at the same time
+- Moving a job loses its cached data
+@ Real-time scheduling
+= The answer must come in time. Hard: a late answer is a failure (airbag). Soft: late is only bad (video).
+* Rate monotonic: shorter period first, fixed ;; Earliest deadline first: changes with time
++ EDF can use the CPU fully; rate monotonic is simple
+- Rate monotonic guarantees only about 69% use with many processes
+> Airbags, robots, audio
+# 2/05/06
+Two cars meet on a narrow bridge. Neither can go on and neither wants to go back. Both wait for ever: this is a deadlock.
+w Resource = a thing a process needs, such as a printer ;; Hold = have it now ;; Safe state = everybody can still finish in some order ;; Victim = the process chosen to stop ;; Starvation = waiting endlessly though others go on
+d raw flowchart LR;P1((Process 1)) -->|wants| R2[Scanner];R2 -->|held by| P2((Process 2));P2 -->|wants| R1[Printer];R1 -->|held by| P1
+@ Deadlock characterisation
+= Four conditions must be true together.
+* Mutual exclusion: only one can use it ;; Hold and wait: keeps one, asks for another ;; No preemption: cannot be taken away ;; Circular wait: a ring of waiting
+> If you break one condition, deadlock cannot happen
+! In a resource graph, a cycle means deadlock if each resource has one unit. With several units it is only possible.
+@ Methods for handling deadlocks
+= Prevent, avoid, detect and recover, or ignore.
+> Most desktop systems ignore it, because it is rare and care is costly
+@ Deadlock prevention
+= Break one of the four conditions.
+x Give all resources numbers and ask only in rising order: no ring can form.
++ Deadlock is impossible
+- Resources are poorly used
+@ Deadlock avoidance
+= Before giving a resource, check that the state stays safe. Banker's algorithm does so.
+~ A banker lends only if enough is left to satisfy somebody completely.
++ Better use than prevention
+- Needs the maximum need in advance
+! Unsafe does not mean deadlock. It means deadlock is possible.
+@ Deadlock detection
+= Let it happen and look for it now and then with a wait-for graph.
+- Takes time to check
+@ Recovery
+= Stop processes one by one, or take resources away and go back to an earlier point.
+- Work is lost ;; The same victim may suffer again and again
+# 2/05/07
+A theatre has 100 seats and groups of different sizes arrive. Seat groups together and gaps remain. Give every person any free seat and nothing is wasted, but you need a list of who sits where. That is paging.
+w Logical address = seen by the program ;; Physical address = the real place ;; Page = a piece of the program ;; Frame = a place of the same size in memory ;; Fragmentation = wasted space ;; Page fault = the page is not in memory
+d LR Logical address: page + offset > Page table > Physical address: frame + offset > Memory
+@ Contiguous memory allocation
+= Each process gets one unbroken piece. First fit: first hole. Best fit: smallest hole. Worst fit: largest hole.
++ Simple, quick addressing
+- Gaps between pieces (external fragmentation)
+@ Swapping
+= A whole process goes to disk and returns later.
++ More processes than memory can hold
+- Slow
+@ Paging
+= Equal pieces: pages go into any frames, and a page table remembers where.
+x Page size 1000, address 2345: page 2, offset 345. If page 2 is in frame 7, the address is 7345.
++ No external fragmentation
+- Last page is partly empty (internal) ;; The table takes memory ;; An extra memory access without a TLB
+@ Segmentation
+= Pieces with meaning and different lengths: code, data, stack.
++ Easy to share and protect
+- External fragmentation
+@ Demand paging
+= Bring a page only when it is used.
+d raw flowchart TD;A[Use a page] --> Q{In memory?};Q -->|Yes| G[Go on];Q -->|No: page fault| D[Read it from disk] --> T[Correct the page table] --> G
++ Quick start, less memory
+- The first use causes a page fault, which is very slow
+@ Page replacement
+= Memory is full: which page must go?
+* FIFO: the oldest; simple, may get worse with more frames (Belady) ;; Optimal: not used for the longest time in future; best, impossible in practice ;; LRU: not used for the longest time in the past; good, costly to record
+> Whenever more programs are open than fit in memory
+@ Allocation of frames
+= Equal shares or by size. Global replacement may take from others; local may not.
++ Local: one process cannot harm others ;; Global: better total use
+- Local: frames may lie unused ;; Global: running time changes with other programs
+@ Thrashing
+= Processes have too few frames and spend their time moving pages.
+~ A tiny desk: you change books all the time and read nothing.
+> Cure: fewer processes, working set model, more memory
+@ Memory-mapped files
+= A file is treated like a part of memory.
++ Simple reading and writing ;; Sharing between processes
+- Not suited to every device; errors are harder to handle
+# 2/05/08
+A disk is a warehouse with a man who walks to fetch boxes. If he plans his walk, he fetches more. If shelves are labelled, he finds boxes at once.
+w Track = a circle on the disk ;; Sector = a part of a track ;; Cylinder = the same track on all plates ;; Seek = moving the arm ;; Inode = record of a file in UNIX ;; Mount = attach a file system
+d LR Application > File system > Device driver > Controller > Disk
+@ Mass-storage and disk structure
+= A hard disk has turning plates and a moving arm. Time = seek + rotation + transfer. An SSD has no moving parts.
++ Hard disk: cheap space ;; SSD: very fast, silent
+- Hard disk: slow arm ;; SSD: costs more, cells wear out
+@ Disk scheduling
+= The order in which requests are served.
+* FCFS: fair, much walking ;; SSTF: nearest first; far ones may starve ;; SCAN: like a lift ;; C-SCAN: one direction only, equal waiting ;; LOOK: turns at the last request
+> Servers with hard disks; an SSD has no arm, so order matters little
+@ RAID structure
+= Several disks work as one for speed, safety or both.
+* 0: striping, fast, no safety ;; 1: mirror, safe, half the space ;; 5: parity spread, one disk may fail ;; 6: two may fail ;; 10: mirror plus stripes
+d raw flowchart TD;D[Data] --> A[RAID 0: parts on two disks];D --> B[RAID 1: same copy on two disks];D --> C[RAID 5: parts and parity on three or more]
++ Speed and safety
+- More disks to buy; parity slows down small writes
+> Servers, film studios
+! RAID is not a backup. A deleted file is deleted on all disks.
+@ Access methods
+= Sequential: from the beginning, like a tape. Direct: jump to any block. Indexed: look in a list first.
+> Sequential: films ;; Direct: databases ;; Indexed: large lists of records
+@ Directory structure
+= Single level, two levels, tree, or graph with links.
+d raw flowchart TD;R[Root] --> H[home];R --> B[bin];H --> A[asha];H --> V[ravi];A --> N[notes.txt]
++ Tree: order, equal names in different folders
+- Graph: cycles make deleting difficult
+@ Mounting and file sharing
+= Mounting attaches another disk to a folder. Sharing needs owners, groups and rights.
++ One tree for all disks; teamwork
+- Wrong rights open private files
+@ Allocation methods
+= How blocks belong to files.
+* Contiguous: side by side; fast, but gaps and hard to grow ;; Linked: a chain; no gaps, but slow jumps ;; Indexed: a list of blocks; quick jumps, but a list for every file
+d raw flowchart LR;X[Index block] --> B1[Block 9];X --> B2[Block 16];X --> B3[Block 1]
+> Contiguous: DVDs ;; Linked: FAT ;; Indexed: UNIX inodes
+@ Free-space management
+= Bitmap (one bit for a block), linked list, grouping, counting.
+x 1 GB disk with 4 KB blocks: 262,144 blocks, so 32 KB for the bitmap.
++ Bitmap: easy to find neighbouring blocks ;; Linked list: no extra space
+- Bitmap: must be in memory to be quick ;; Linked list: slow to walk through
+@ Efficiency, performance and recovery
+= Caching keeps used blocks in memory. Journaling writes the plan first, so a crash can be repaired. Backups save the rest.
+- Data in the cache is lost if power fails before it is written
+@ File-system structure and implementation
+= A file system is built in layers: logical file system (names and rights), file organisation (which blocks), basic file system (orders to the driver), I/O control. On disk it keeps a boot block, a superblock with the size and free blocks, directories, and a control block for each file.
++ The layers can serve several file systems
+- Each layer costs a little time
+> ext4, NTFS, FAT
+@ Directory implementation
+= How names are found in a folder. Linear list: read name after name. Hash table: calculate the place from the name.
++ List: simple ;; Hash: quick
+- List: slow in large folders ;; Hash: two names may meet in one place; fixed size
+@ I/O hardware
+= A device is joined through a port and a bus to a controller. The processor can ask again and again (polling), be called (interrupt), or let DMA move large blocks.
++ DMA and interrupts keep the processor free
+- Polling wastes time if the device is slow
+@ Application I/O interface
+= The kernel shows many devices in a few simple kinds: block (disk), character (keyboard), network (socket), clock. A call may wait (blocking) or return at once (non-blocking).
++ A program need not know the maker of the device
+- Special abilities of a device need special calls
+@ Kernel I/O subsystem
+= Services for all devices: scheduling, buffering (a waiting place between fast and slow), caching (a copy of used data), spooling (a queue for a printer), error handling.
+! A buffer may hold the only copy of the data. A cache always holds a second copy.
+@ Transforming I/O requests to hardware operations
+= Follow one read: the program calls read → the kernel looks in the cache → if absent, the driver orders the controller → DMA brings the block → an interrupt reports it → the process gets its data and is ready again.
+d LR Program > Kernel cache > Driver > Controller > Disk > Interrupt > Data to program
+# 2/05/09
+A building has guards (protection), a list of who may enter which room (access matrix), and thieves with tricks (threats). A computer is such a building.
+w Domain = a set of rights ;; Access matrix = who may do what ;; Authentication = proving who you are ;; Malware = harmful software ;; Virtual machine = a computer made by software ;; Hypervisor = the software that runs virtual machines
+d raw flowchart TD;A[App] --> G1[Guest system 1];B[App] --> G2[Guest system 2];G1 --> H[Hypervisor];G2 --> H;H --> HW[Hardware]
+@ Protection and security
+= Protection is inner control: who may use what. Security also fights attackers from outside.
+> Rule: give only the rights that are needed (least privilege)
+@ Access matrix and access control
+= Rows are users, columns are objects, cells are rights. Stored by column it is an access list; by row, a capability list.
+~ Access list: a guest list at the door. Capability: a key in your pocket.
++ Access list: easy to take rights back ;; Capability: quick check
+@ Revocation of access rights
+= Taking rights back: at once or later, for all or some, for ever or for a time.
+- Keys already given out are hard to collect
+@ Program threats
+= Virus: joins a program. Trojan: pretends to be useful. Logic bomb: waits for a condition. Trapdoor: a secret entrance. Buffer overflow: too much input breaks in.
+> Install only from trusted places; check input lengths in your programs
+@ System and network threats
+= Worm: spreads alone. Port scanning: looks for open doors. Denial of service: blocks others with a flood.
+> Close unused ports, update, watch the traffic
+@ Cryptography as a security tool
+= Encryption hides content, a hash shows changes, a signature shows who wrote it.
++ Protects data even if it is stolen
+- If the key is lost, the data is lost
+@ User authentication
+= Something you know (password), have (phone), or are (fingerprint). Two together are much safer.
++ Password: cheap ;; Fingerprint: nothing to remember
+- Password: guessed or shared ;; Fingerprint: cannot be changed if copied
+! Store salted hashes and never the passwords.
+@ Security defences
+= Several walls: updates, firewall, antivirus, intrusion detection, logs, training.
+- No wall is perfect, so use several and keep backups
+@ Virtual machines
+= Several complete computers on one real one.
+* Type 1: directly on the hardware (servers) ;; Type 2: as a program on an ordinary system (testing)
++ Separate, easy to copy and move ;; Better use of hardware
+- Some loss of speed ;; If the host fails, all fail
+> Cloud, trying software, old systems
+# 2/05/10
+Linux and Windows are like two cities. Both have roads, police and post, but one grew from a shared public plan and the other from one company's plan.
+w Kernel module = a part loaded while running ;; Daemon = a service in the background ;; Shell = the command program ;; Registry = the settings database of Windows ;; HAL = the layer that hides hardware differences
+d tree Two systems: Linux - open source, modular kernel, everything is a file ; Windows - one company, layered kernel, objects and handles
+@ Linux design principles
+= Many users, many tasks, UNIX-like, free and open source.
++ Free, stable, secure, can be changed
+- Some programs and devices are not supported ;; Many versions
+> Servers, Android, supercomputers
+@ Kernel modules
+= Drivers and file systems added without restarting.
++ Small kernel, easy to extend
+- A bad module can crash the kernel
+@ Linux processes and scheduling
+= fork copies, exec changes the program. Threads are tasks that share memory. The scheduler tries to give fair shares.
++ fork is cheap because of copy-on-write
+@ Linux memory management
+= Paging, buddy system for page frames, slab for small kernel objects, copy-on-write after fork.
++ Unused memory serves as a file cache
+@ Linux file systems, input and output
+= Everything looks like a file, even devices. VFS gives one interface for ext4, XFS and others. Devices are block, character or network.
+x chmod 754 file: owner 7 (read, write, run), group 5, others 4.
++ One set of commands for files and devices
+@ Linux communication and networking
+= Signals, pipes, shared memory, semaphores, sockets. The network part has layers: socket, protocol, driver.
+> Web servers, routers, cloud machines
+@ Windows design principles
+= Security, reliability, old programs keep working, many languages, different hardware.
++ Easy, large choice of software
+- Licence cost ;; Favourite target of malware ;; Closed source
+@ Windows components
+= HAL, kernel, executive (memory, process, I/O, security managers) and subsystems.
++ HAL lets one system run on different hardware
+@ Terminal services and fast user switching
+= Terminal services let you use a Windows computer from another one. Fast user switching lets a second person log in while the programs of the first stay open.
++ Work from anywhere; several users of one computer
+- Needs a good network; an open remote door attracts attackers
+@ Windows file system and networking
+= NTFS has access lists, journaling, compression and encryption. SMB shares files; domains with Active Directory manage users.
++ NTFS: safe, large files
+- Some other systems support NTFS only partly
+# 2/05/11
+Ten friends in ten cities write one book. They need messages, common rules, and a plan if one falls ill. A distributed system is computers in this situation.
+w Node = one computer ;; Transparency = the user does not notice the distribution ;; Fault tolerance = working in spite of failures ;; Scalable = can grow ;; Stateless = the server remembers nothing about clients
+d raw flowchart LR;U[User] --> N((Network));N --- A[Computer A];N --- B[Computer B];N --- C[Computer C]
+@ What a distributed system is
+= Independent computers that look like one to the user.
++ Sharing ;; Speed ;; Works if one fails ;; Grows easily
+- No common clock ;; Network trouble ;; Harder security
+> Search engines, cloud, banking
+@ Types of network-based operating systems
+= Network OS: you know the other machines and log in. Distributed OS: you see one system, and it may move data, work or processes.
++ Network OS: simple ;; Distributed OS: comfortable
+- Network OS: the user must know where things are ;; Distributed OS: hard to build
+@ Network structure
+= LAN: small area, fast. WAN: large area, slower. Topologies differ in cost, speed and safety.
+> LAN inside a site, WAN between sites
+@ Communication structure and protocols
+= Naming, routing, connection and conflict handling. Protocols come in layers (OSI, TCP/IP).
++ Common rules let different machines work together
+@ Robustness
+= Detect a failure with regular "I am alive" messages, change the arrangement, and bring the machine back.
+> Services that must run all day and night
+! Silence does not tell whether the machine or the line is dead.
+@ Design issues
+= Transparency, fault tolerance, scalability, heterogeneity, security, order of events.
+* Lamport clock: numbers that give events an order
+- You cannot have everything: more copies are safer but harder to keep equal
+@ Distributed file systems
+= Files on other machines look like your own: NFS, AFS.
++ Same files everywhere
+- Copies in caches may be old ;; Stateless servers recover easily, stateful ones are quicker
+# 2/06/01
+Building a kennel needs no plan. Building a hospital does. Software projects also grow, and a process model says who does what, and when.
+w Process = ordered activities to make software ;; Stakeholder = anyone affected ;; Iteration = doing the cycle again ;; Increment = a new usable part ;; Sprint = a short fixed period of work
+d LR Communication > Planning > Modelling > Construction > Deployment
+@ Software process and framework activities
+= Five general activities are in all models. Around them are umbrella activities: quality, risk, configuration, measuring.
+* Task set: the real work for one activity ;; Process pattern: a proven answer to a common process problem
++ Everyone knows the next step
+- Too much process slows small teams
+@ Life cycle and prescriptive models
+= A prescriptive model gives a clear order of phases.
+* Waterfall: one phase after another ;; V-model: a test for each phase ;; Incremental: parts ;; Prototype: a trial version ;; Spiral: risk in every round ;; RAD: quick with components
++ Order and clear results
+- Real projects seldom follow the plan exactly
+@ Waterfall model
+= Requirements, design, coding, testing, maintenance, in this order.
+d LR Requirements > Design > Coding > Testing > Maintenance
++ Simple ;; Clear papers and dates
+- Changes are costly ;; The customer sees it late
+> Small, well-known projects
+@ Prototype model
+= Build a quick trial, show it, improve it.
+d cycle Ask > Quick design > Build trial > Customer tries it > Improve
++ Clears up unclear wishes
+- The customer may think that the trial is the finished product
+@ Spiral model
+= Each round has goals, risk analysis, building and planning.
+d cycle Set goals > Study risks > Build and test > Plan next round
++ Best for large, risky work
+- Costly ;; Needs risk experts
+@ Project management
+= The four P: people, product, process, project.
+> Keeping cost, time and quality in balance
+@ Component-based development
+= Build from ready parts.
++ Fast; parts are already tested
+- Parts may not fit exactly
+@ Aspect-oriented development
+= Things needed everywhere, like logging and security, are written once and woven in.
++ No repeated code
+- The flow is harder to follow
+@ Formal methods
+= Describe and prove the software with mathematics.
++ Very few errors
+- Slow, costly, needs experts
+> Aircraft, railways, medical devices
+@ Agile process models
+= Short cycles, working software early, welcome to change.
++ Early value, constant feedback
+- Less documentation ;; The customer must have time ;; Hard with very large teams
+@ Extreme Programming
+= Pair programming, tests first, small releases, simple design, refactoring.
++ High quality code
+- Two people at one keyboard is not for everyone
+@ Scrum
+= Work in sprints of up to a month. Roles: product owner, Scrum master, developers. Daily short meeting.
+d LR Product backlog > Sprint backlog > Sprint with daily meeting > Working increment > Review and look back
++ Progress is seen in every sprint
+- Weak if the product owner has no time or the team is not stable
+> Products whose wishes change often
+@ Web engineering
+= Web applications change often, serve unknown users and must be quick, safe and easy.
+- Must work on many browsers and devices
+> Shops, portals, online courses
+@ Adaptive Software Development
+= For work full of surprises. Three phases repeat: speculate (plan, knowing it may be wrong), collaborate (work closely together), learn (review and correct).
++ Welcomes change
+- Needs trusting, experienced teams
+@ Dynamic Systems Development Method
+= Time and cost are fixed, and the amount of functions may change. About 80% of the benefit is said to come from 20% of the effort. Wishes are sorted: must, should, could, won't have now (MoSCoW).
++ Always on time
+- Less important wishes may be left out
+> Business systems with a fixed date
+@ Feature Driven Development
+= Work is a list of small features that the customer understands, each finished within two weeks. Steps: overall model, list, plan, design, build.
+x "Calculate the total of a sale" is a feature.
++ Progress is easy to count; suits larger teams
+- Depends on strong chief programmers
+@ Crystal
+= A family of methods named by colours: Clear for small teams, then Yellow, Orange, Red for larger ones. The more people and danger, the more rules.
++ Fits the method to the team
+- Clear works best when the team sits together
+# 2/06/02
+You tell a tailor, "Make me something nice." The result will disappoint you. "Blue cotton shirt, size 40, by Friday" works. Requirements are the clear order given to software makers.
+w Requirement = what the software must do or be ;; Elicitation = drawing out wishes ;; Actor = someone who uses the system ;; Use case = one goal of an actor ;; SRS = the document with all requirements
+d cycle Elicit > Analyse > Specify > Review > Manage changes
+@ Functional requirements
+= What the system does.
+x "The student can download the hall ticket."
+> The basis for use cases and black-box tests
+@ Non-functional requirements
+= How well it does it: speed, safety, ease, availability.
+x "The page opens within 2 seconds for 1,000 users."
+- Often forgotten, and costly to add later
+> The basis for performance and security tests
+! Write numbers. "Fast" cannot be tested.
+@ Eliciting requirements
+= Interview, questionnaire, watching people at work, workshop, prototype.
+- People do not always know what they want ;; Different people want different things
+@ Developing use cases
+= Tell a story: who, what goal, normal steps, what can go wrong.
+d raw flowchart LR;S((Student)) --> A([Apply for exam]);S --> B([Download hall ticket]);O((Officer)) --> C([Check application])
++ Easy for customers to check
+- Does not show non-functional needs well
+@ Requirement analysis and modelling
+= Turn words into pictures: data flow diagram, ER diagram, class, state and activity diagrams.
+* DFD: how data moves ;; State diagram: how one object changes
++ Finds gaps early
+@ Requirements review
+= Several people read the document to find unclear, missing or conflicting points.
++ The cheapest time to correct a mistake
+@ SRS document
+= The agreement between customer and developer: what is to be built, and not how.
+* Correct ;; Complete ;; Clear ;; Consistent ;; Testable ;; Traceable
+> Basis for design, testing, cost and contract
+# 2/06/03
+A good kitchen has a place for each kind of work, and you can change the stove without rebuilding the sink. Good software design has the same quality.
+w Module = a separate part ;; Interface = how parts talk ;; Cohesion = how well things inside belong together ;; Coupling = how much parts depend on each other ;; Pattern = a known good solution
+d LR Data design > Architecture > Interface design > Component design
+@ Abstraction
+= Show the important, hide the detail.
+~ You drive with a wheel and pedals and need not know the engine.
++ You can think about large systems
+- Hidden details can hide slow parts
+@ Architecture
+= The large structure: which parts and how they are joined.
+* Layered ;; Client-server ;; Pipe and filter ;; Repository ;; MVC
++ Decided early, it carries the whole system
+- Hard to change later
+@ Design patterns
+= Proven answers to common problems.
+* Creational: Singleton, Factory ;; Structural: Adapter, Decorator ;; Behavioural: Observer, Strategy
++ Experience of others ;; Common words in the team
+- Used without need, they make simple things complicated
+@ Separation of concerns and modularity
+= Divide a big problem into parts, each with one job.
++ Easier to understand, test and share
+- Too many tiny parts cost effort in joining them
+@ Information hiding
+= A module keeps its inside secret and shows only its interface.
++ Changes stay local
+@ Functional independence: cohesion and coupling
+= Aim for high cohesion and low coupling.
+~ A drawer only for spoons is cohesive. A drawer for "things" is not.
+* Cohesion, best to worst: functional, sequential, communicational, procedural, temporal, logical, coincidental ;; Coupling, best to worst: data, stamp, control, external, common, content
++ One change touches one module
+@ Object-oriented design
+= Find the classes, their duties and their links. SOLID gives five rules for good classes.
++ Close to the real world, reusable
+- Too many classes for a small task
+@ Data design
+= Choose data structures and tables. A good choice makes the programs simple.
+> Programs that keep data for years: data lives longer than programs
+@ User interface design
+= Let the user be in control, reduce what must be remembered, stay consistent.
+> Undo button, clear messages, the same place for the same button
+@ Component-level design
+= The inside of each part: algorithms, data, interfaces, shown with pseudocode, flowchart or decision table.
+> The last step before coding
+# 2/06/04
+A pen of good quality writes smoothly, does not leak and lasts. Each is a separate quality. Software quality must also be divided into parts before it can be measured.
+w Quality = fits the need and has few faults ;; Quality control = find faults in the product ;; Quality assurance = make the process good ;; Risk = a possible trouble ;; Reliability = works without failing
+d raw flowchart LR;A[Quality assurance: good process] --> B[Product];B --> C[Quality control: find defects];C --> A
+@ McCall's quality factors
+= Eleven factors in three groups: using it (correct, reliable, efficient, safe, usable), changing it (maintainable, flexible, testable) and moving it (portable, reusable, interoperable).
++ Turns "good" into parts that can be discussed
+- Several are judged by opinion
+@ ISO 9126 quality factors
+= Six: functionality, reliability, usability, efficiency, maintainability, portability.
+> Comparing products before buying
+! ISO 25010 has replaced it, but the syllabus still names ISO 9126.
+@ Quality control and quality assurance
+= Control checks the product, assurance checks the way of working.
+~ Tasting the cake, and keeping a clean kitchen with a good recipe.
++ Assurance prevents faults; control finds the rest
+- Control alone is late and costly
+@ Risk management
+= Find, judge, plan. Risk exposure = probability × cost.
+d cycle Find > Judge chance and cost > Plan > Watch
+x A 20% chance of losing ₹50,000: exposure ₹10,000.
++ Fewer surprises
+- Probabilities are guesses
+@ RMMM
+= Mitigation: lower the chance. Monitoring: watch for signs. Management: what to do if it happens.
+x Risk: people leave. Mitigate: good conditions, shared knowledge. Monitor: mood in the team. Manage: a substitute is ready.
+> A table of the most serious risks, looked at every week
+@ Software reliability
+= The chance to work without failure for a given time. MTBF = MTTF + MTTR. Availability = MTTF/MTBF.
+x Works 95 hours, repair 5 hours: 95%.
+> Hospitals, aircraft, banking
+! Software does not wear out. It fails because of mistakes that were always there.
+# 2/06/05
+"How long will it take to paint the house?" You count rooms, remember the last job and add some days for rain. Software estimation does the same.
+w LOC = lines of code ;; Function point = a measure of what the user gets ;; Effort = person-months ;; Milestone = an important date ;; Critical path = the chain that fixes the end date
+d LR Size > Effort > Time > People > Cost > Schedule
+@ Software sizing
+= First find how big it is; everything else depends on it.
+- Wrong size, wrong everything
+@ LOC-based estimation
+= Count expected lines, divide by productivity.
+x 12,000 lines at 400 a month: 30 person-months.
++ Easy to count afterwards
+- Depends on the language ;; Hard to know before writing
+@ Function-point estimation
+= Count inputs, outputs, inquiries, files and interfaces with weights: FP = count × (0.65 + 0.01 × ΣF).
+x Count 200, ΣF 35: 200 × 1.00 = 200 FP.
++ Possible early, independent of the language
+- Weights are partly opinion
+@ Estimating cost and effort
+= Expert opinion, comparison with old projects, breaking into parts, or formulas.
+> Offers to customers, budgets
+! Use at least two methods and compare.
+@ COCOMO
+= A formula from size: effort = a × KLOC^b. Kinds: organic (small, known), semi-detached, embedded (strict limits).
+d LR Size in KLOC > Effort > Time > People
+x Organic, 10 KLOC: 2.4 × 10^1.05 ≈ 27 person-months.
++ Quick
+- Only as good as the size estimate
+@ Project scheduling
+= Divide into tasks, find the order, give people and dates.
++ Delays are seen early
+- Must be updated all the time
+@ Staffing
+= People needed change over time: few, many, few.
+- New people need teaching, which takes time from the others
+! Brooks: adding people to a late project makes it later.
+@ Time-line charts
+= A Gantt chart shows tasks as bars on a calendar.
++ Everyone understands it
+- Links between tasks are not easy to see
+# 2/06/06
+You check a new bridge with light cars, then lorries, then more lorries than allowed. Testing tries to find faults before users do.
+w Error = a human mistake ;; Fault or bug = the wrong place in the code ;; Failure = wrong behaviour seen by the user ;; Test case = input with expected output ;; Coverage = how much was tested
+d LR Unit > Integration > Validation > System > Acceptance
+@ Verification and validation
+= Verification: are we building it right? Validation: are we building the right thing?
+~ The shirt has the measured size (verification). The customer likes it (validation).
+> Verification: reviews, inspections ;; Validation: tests with users
+@ Error, fault, bug and failure
+= A person makes an error, it leaves a fault in the code, and the fault may cause a failure.
+> Exact words in test reports
+! A fault can sleep for years if nobody uses that part.
+@ Unit testing
+= Each small part alone, usually by its programmer.
++ Faults are easy to find
+- Needs drivers and stubs
+@ Integration testing
+= Parts together: top-down (with stubs), bottom-up (with drivers), sandwich, or all at once.
+d raw flowchart TD;M[Main module] --> A[Module A];M --> B[Module B];A --> S1[Stub];B --> S2[Stub]
+- All at once: hard to find the guilty part
+@ White-box testing
+= You see the code and test its paths.
++ Finds hidden faults
+- Cannot find missing functions
+@ Black-box testing
+= You see only inputs and outputs.
+* Equivalence classes: one test for a group ;; Boundary values: test the edges
+x Allowed age 18 to 60: test 17, 18, 60, 61.
++ No code knowledge needed
+- Some paths are never tried
+@ Basis path testing
+= Cyclomatic complexity V(G) = E − N + 2 tells how many independent paths to test.
+x One if in a program: V(G) = 2.
++ Every statement runs at least once
+- Does not try all combinations
+@ Control structure testing
+= Test conditions, data use and loops (0, 1, many passes).
+> Programs with many conditions and loops
+@ Alpha and beta testing
+= Alpha: users test at the developer's place. Beta: users test at home, before the release.
++ Real users find surprising faults
+- Beta: reports may be unclear, and conditions are not under control
+@ Regression testing
+= Repeat old tests after a change.
++ Shows whether the change broke something
+- Large sets take long, so they are automated
+@ Performance and stress testing
+= Performance: is it quick under normal load? Stress: what happens beyond the limit?
+> Examination portals, ticket sites
+@ Deriving test cases
+= Steps for basis paths: draw the flow graph, calculate V(G), list the independent paths, choose an input for each. Write each case with number, input, steps and expected result.
+x "Is the number even?" has V(G) = 2, so two cases: 4 → yes, 7 → no.
++ Planned tests can be repeated
+- The expected result must be known before the test
+# 2/06/07
+Three people edit one report by e-mail: report_final, report_final2, really_final. Nobody knows which is right. Configuration management ends this chaos.
+w Configuration item = anything kept under control ;; Baseline = an agreed version ;; Version = one state in time ;; Repository = the store of versions ;; Legacy = old but still in use
+d LR Request > Examine > Decide > Change > Test > New version
+@ Software configuration management
+= Know which parts belong to which version, control changes and report them.
++ You can always go back ;; Teamwork without loss
+- Discipline and tools are needed
+@ Change control
+= A change is requested, judged for cost and effect, allowed or refused, done, checked.
+~ Changing the plan of a house while building it.
++ No surprise changes
+- Too strict a procedure slows work
+@ Version control
+= Tools keep every version. Centralised: one store (Subversion). Distributed: everyone has a full copy (Git).
+d raw flowchart LR;V1[Version 1] --> V2[Version 2] --> V4[Version 4: merged];V1 --> T[Trial branch] --> V4
++ Branches for safe trials
+- Two people changing one line cause a conflict
+@ Software reuse
+= Use code, designs or tests again.
++ Quicker, already tested
+- Searching and adapting takes time ;; Hidden faults come along
+@ Software re-engineering
+= Study an old system and rebuild it in a better form with the same function.
++ Cheaper and less risky than starting again
+- There is a limit to improvement
+@ Reverse engineering
+= Go from code back to design.
+d raw flowchart LR;D[Design] -->|forward| C[Code];C -->|reverse| D
+> Lost documents, old systems, study of malware
+! Forward: design → code. Reverse: code → design. Re-engineering: reverse, improve, forward.

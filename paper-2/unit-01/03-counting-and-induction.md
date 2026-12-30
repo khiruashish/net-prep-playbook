@@ -6,6 +6,124 @@
 
 **Exam weight:** 30 questions in 13 of 19 past papers ([compare topics](../../previous-papers/most-asked-topics.md)).
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A phone lock has four digits. How many codes are possible? You cannot write them all, but you can count them: 10 × 10 × 10 × 10 = 10,000.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Factorial n!** | n × (n−1) × ... × 1 |
+| **Permutation** | a choice where order matters |
+| **Combination** | a choice where order does not matter |
+| **Induction** | proof by a chain of steps |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+Q{Does the order matter?} -->|Yes| P[Permutation]
+Q -->|No| C[Combination]
+```
+
+### Basics of counting: the basics
+
+Two rules start everything. "And" multiplies: 3 shirts and 2 trousers give 6 sets. "Or" adds: 3 buses or 2 trains give 5 ways.
+
+**Where it is used**
+
+- Passwords, number plates, size of a search
+
+> **Common mistake:** Add only if the cases cannot happen together.
+
+### Permutations
+
+The number of ways to put r of n things in order: n!/(n − r)!.
+
+**Example:** Gold, silver and bronze for 5 runners: 5 × 4 × 3 = 60.
+
+**Where it is used**
+
+- Seating, ranking, scheduling
+
+### Combinations
+
+The number of ways to choose r of n things: n!/(r!(n − r)!).
+
+**Example:** A team of 3 from 5 people: 10. Each team was counted 3! = 6 times in the 60 ordered lists.
+
+**Where it is used**
+
+- Committees, lottery, choosing samples
+
+### Pigeonhole principle: the basics
+
+If there are more pigeons than holes, some hole has at least two pigeons.
+
+**Example:** Among 13 people, two have the same birth month. Among n things in k boxes, some box has at least ⌈n/k⌉.
+
+**Advantages**
+
+- Proves that something exists without finding it
+
+**Disadvantages and limits**
+
+- Does not tell you which one
+
+**Where it is used**
+
+- Hash collisions, limits of data compression
+
+### Inclusion-exclusion principle
+
+Add the groups and take away what you counted twice.
+
+```mermaid
+flowchart LR
+N0["Add both groups"]
+N1["Take away those counted twice"]
+N2["Number of different people"]
+N0 --> N1
+N1 --> N2
+```
+
+**Example:** 20 play cricket, 15 football, 6 both: 20 + 15 − 6 = 29 players.
+
+**Where it is used**
+
+- Survey questions, counting numbers divisible by 2 or 3
+
+### Mathematical induction: the basics
+
+Prove the first case. Then prove that each case pushes the next one.
+
+**Picture it:** A row of dominoes: the first falls, and each one knocks down the next.
+
+**Main points**
+
+- Base step
+- **Hypothesis:** assume it for k
+- **Inductive step:** show it for k + 1
+
+**Advantages**
+
+- Proves infinitely many cases at once
+
+**Disadvantages and limits**
+
+- Does not help you to discover the formula
+
+**Where it is used**
+
+- Correctness of loops and recursive programs
+
+> **Common mistake:** Without the base step, the proof is worthless.
+
 ## Learn
 
 ### The basics

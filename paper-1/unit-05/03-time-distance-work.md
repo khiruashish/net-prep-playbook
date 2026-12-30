@@ -4,6 +4,98 @@
 
 **Syllabus covered:** time and distance, with the closely related topics of trains, boats, work and pipes.
 
+## Basics
+
+Start here if the topic is new to you. Every subtopic is explained from zero. Then go on to **Learn** for the full lesson.
+
+### The idea in one minute
+
+A bus covers 60 km in one hour. In half an hour it covers 30 km, and for 120 km it needs two hours. You already know the main formula of this topic.
+
+### Words you need first
+
+| Word | Meaning |
+|---|---|
+| **Speed** | distance covered in one unit of time |
+| **Relative speed** | how fast the gap between two things changes |
+| **Upstream** | against the river |
+| **Downstream** | with the river |
+| **Efficiency** | work done in one day |
+
+### The whole picture
+
+```mermaid
+flowchart TD
+R["One triangle"]
+R --> A0["Distance = speed × time"]
+R --> A1["Speed = distance ÷ time"]
+R --> A2["Time = distance ÷ speed"]
+```
+
+### Speed, distance and time
+
+Keep the units the same. To change km/h to m/s multiply by 5/18. To go back multiply by 18/5.
+
+**Example:** 72 km/h = 72 × 5/18 = 20 m/s.
+
+**Where it is used**
+
+- Journeys, timetables
+
+### Average speed: the basics
+
+Average speed = total distance ÷ total time. It is not the average of the speeds.
+
+**Example:** Go 60 km at 30 km/h and return at 60 km/h: 120 km in 2 + 1 = 3 hours, so 40 km/h, not 45.
+
+**Where it is used**
+
+- Trips with parts of different speed
+
+### Relative speed and trains
+
+Moving towards each other, add the speeds. Moving the same way, subtract them. A train must also cover its own length.
+
+**Example:** A 150 m train at 15 m/s passes a pole in 10 s and a 150 m platform in 20 s.
+
+**Where it is used**
+
+- Overtaking, meeting trains
+
+### Boats and streams: the basics
+
+Downstream speed = boat + stream. Upstream speed = boat − stream.
+
+**Example:** 12 km/h down and 8 km/h up: boat = 10, stream = 2.
+
+**Where it is used**
+
+- Aeroplanes with and against wind follow the same rule
+
+### Work and time
+
+If a job takes 10 days, one day does 1/10 of it. Add the daily parts of people who work together.
+
+**Example:** A needs 6 days and B 3 days: 1/6 + 1/3 = 1/2 a day, so 2 days together.
+
+**Disadvantages and limits**
+
+- Assumes that everybody works at a steady rate
+
+**Where it is used**
+
+- Planning how many workers a job needs
+
+### Pipes and tanks
+
+Same as work. A filling pipe adds and a leak subtracts.
+
+**Example:** Fill in 4 h, leak empties in 12 h: 1/4 − 1/12 = 1/6, so 6 hours.
+
+**Where it is used**
+
+- Planning, transport, production
+
 ## Learn
 
 ### Speed, time and distance

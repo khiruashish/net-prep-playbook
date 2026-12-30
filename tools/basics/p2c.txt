@@ -1,0 +1,608 @@
+# 2/07/01
+Plates in a pile: you take the top one. People in a queue: the first is served first. Train coaches: each is joined to the next. These are a stack, a queue and a linked list.
+w Data structure = a way to arrange data ;; Index = a position number ;; Node = a box with data and a link ;; Pointer = the address of another box ;; LIFO = last in, first out ;; FIFO = first in, first out
+d tree Linear structures: Array, Linked list, Stack, Queue
+@ Arrays and their applications
+= Equal boxes side by side with numbers.
+x Base 1000, 4-byte items, from 0: item 5 is at 1000 + 5 × 4 = 1020.
++ Any box at once, O(1) ;; Little extra memory
+- Fixed size ;; Inserting in the middle moves the rest, O(n)
+> Lists of marks, pictures, matrices, other structures
+@ Sparse matrix
+= A table that is mostly 0. Store only the others as (row, column, value).
++ Saves much memory
+- Harder to calculate with
+> Large networks, page links
+@ Stacks
+= Put (push) and take (pop) only at the top.
+d raw flowchart TD;P[push: put on top] --> A[C, newest] --- B[B] --- C[A, oldest];A --> O[pop: C leaves first]
++ Simple and fast, O(1)
+- Only the top can be reached
+> Undo button, function calls, checking brackets, expressions
+@ Queues
+= Enter at the back, leave at the front. A circular queue uses the freed places again. A deque works at both ends.
+d LR Enter at the back > C > B > A > A leaves at the front
++ Fair order
+- A simple array queue wastes the front places
+> Printer jobs, breadth-first search, CPU scheduling
+@ Priority queues
+= The most important leaves first, usually made with a heap.
+x Insert and remove take O(log n).
+> Emergency ward, Dijkstra, event simulation
+@ Linked lists
+= Boxes anywhere in memory, each holding the address of the next.
+* Singly: forward only ;; Doubly: both ways ;; Circular: last joins first
+d LR Head > 10 > 20 > 30 > NULL
++ Grows easily ;; Insert at a known place in O(1)
+- No jump to item number 50 ;; Extra memory for links
+> Music lists, hash chains, free memory lists
+# 2/07/02
+Look at the folders on your computer: one main folder, folders inside, files inside them. That shape is a tree, upside down, with the root at the top.
+w Root = the top node ;; Child, parent = below, above ;; Leaf = a node without children ;; Height = length of the longest way down ;; Balanced = left and right are nearly equal in height
+d raw flowchart TD;A((8)) --> B((4));A --> C((12));B --> D((2));B --> E((6));C --> F((10));C --> G((14))
+@ Trees and forest
+= A tree has one root and no circles. A forest is several trees; remove the root of a tree and you get one.
+> Folders, web pages, organisations
+@ Binary tree
+= Each node has at most two children. With n leaves there are n − 1 nodes with two children.
+* Full: 0 or 2 children ;; Complete: filled from the left ;; Perfect: all levels full
+> Expressions, decisions, heaps, search trees
+@ Threaded binary tree
+= Empty links are used to point to the next node in order.
++ Walks without a stack
+- Harder insert and delete
+@ Binary search tree
+= Smaller to the left, larger to the right.
+x To find 6 in the picture: 8 → left 4 → right 6. Three looks.
++ Quick search and sorted output
+- Sorted input makes it a long chain, O(n)
+@ AVL tree
+= A search tree that repairs itself with rotations: heights of the two sides differ by at most 1.
+d raw flowchart LR;subgraph Before;A1((1)) --> A2((2)) --> A3((3));end;subgraph Z[After rotation];B2((2)) --> B1((1));B2 --> B3((3));end;Before --> Z
++ Search always O(log n)
+- Extra work when inserting and deleting
+@ B-tree
+= Each node holds many keys and has many children, so the tree is very low.
++ Few disk reads
+- Complicated splitting and joining
+> Files and databases
+@ B+ tree
+= All data is in the leaves, and the leaves are linked.
+d raw flowchart TD;R["Guide keys: 20 , 40"] --> L;subgraph L[Leaves, linked in order];direction LR;A["5 , 10"] --> B["20 , 30"] --> C["40 , 50"];end
++ Ideal for ranges: "all from 10 to 50"
+- Keys appear twice
+> Indexes of nearly all databases
+@ B-star tree
+= A B-tree whose nodes are kept at least two thirds full by sharing with neighbours.
++ Less wasted space
+- More work when inserting
+# 2/07/03
+In a cloakroom you get a number, and the coat hangs on that hook. Nobody searches. Hashing turns a key into such a hook number.
+w Graph = dots and lines ;; Adjacency = being neighbours ;; Hash function = turns a key into a place ;; Collision = two keys, one place ;; Load factor = keys divided by places
+d raw flowchart LR;K[Key 27] --> H[27 mod 10 = 7] --> P[Place 7]
+@ Data structure for sets
+= A set must answer: is x in it? Tools: bit vector (small range), hash table, balanced tree, union-find for separate groups.
+x Union-find: "are these two cities already connected?"
++ Bit vector: union and intersection in one step per word ;; Union-find: nearly constant time
+- Bit vector: only for a small range
+@ Graphs in memory
+= Adjacency matrix: a table n × n. Adjacency list: for each dot, its neighbours.
++ Matrix: instant "is there an edge?" ;; List: little space for few edges
+- Matrix: always n² places ;; List: slower check of one edge
+@ Hashing
+= Calculate the place from the key.
++ Search, insert, delete in O(1) on average
+- Worst case O(n) ;; No sorted order ;; Needs free space
+> Dictionaries, password checks, caches, symbol tables
+@ Hash functions
+= Division (k mod m), mid-square, folding. A good one is quick and spreads the keys evenly.
+- A bad function puts everything into a few places
+! For the division method, a prime number of places is a good choice.
+@ Collisions: chaining
+= Every place has a small list.
+d raw flowchart LR;P7[Place 7] --> A[27] --> B[37] --> C[47];P3[Place 3] --> D[13]
++ Never full ;; Easy delete
+- Extra memory for links
+@ Collisions: open addressing
+= Look for another place in the table: linear, quadratic or double hashing.
+x Table of 10: 27 at 7, then 37 goes to 8, then 47 to 9.
++ No links
+- Clusters grow ;; Deleting is tricky
+# 2/07/04
+To find a name in a telephone book of 1,000 pages you could turn every page, or open the middle and halve the rest each time: about 10 looks. The method matters more than the speed of your hands.
+w Algorithm = clear steps to solve a problem ;; n = the size of the input ;; O = grows at most like ;; Ω = grows at least like ;; Θ = grows exactly like ;; Recurrence = a formula that uses itself
+d LR 1 > log n > n > n log n > n² > n³ > 2ⁿ > n!
+@ Time complexity
+= Not seconds, but how the number of steps grows with n.
+x n = 1000: log n is about 10, n² is 1,000,000.
++ Independent of the computer
+- Hides constants: for small n a "worse" method may win
+@ Space complexity
+= Extra memory needed as n grows.
+> Phones and small devices; you can often trade memory for time
+@ Best, average and worst case
+= The same algorithm may be lucky or unlucky.
+x Linear search: 1 look at best, n at worst, about n/2 on average.
+> Worst case for safety systems, average for daily programs
+! Big O is not the same as worst case. O is an upper limit for whichever case you study.
+@ Asymptotic notation
+= Keep the fastest-growing part and drop constant factors.
+x 3n² + 10n + 7 is Θ(n²).
++ Compare methods without a computer
+- Says nothing about constant factors
+@ Reading loops
+= One loop: n. A loop in a loop: n². Halving each time: log n.
+> Estimating your own program in seconds
+@ Recurrence relations
+= The time of a recursive method written by itself.
+* Substitution: guess and prove ;; Recursion tree: add the levels ;; Master theorem: compare n^(log_b a) with f(n)
+x Merge sort: T(n) = 2T(n/2) + n, which gives n log n.
+- The simple master theorem does not cover every recurrence
+# 2/07/05
+You arrange playing cards in your hand by putting each new card in its right place. You already know insertion sort.
+w Key = the value used for comparing ;; Stable = equal items keep their order ;; In place = needs almost no extra memory ;; Pivot = the item used to divide
+d tree Sorting: Simple n² - bubble selection insertion, Fast n log n - merge quick heap, Without comparing - counting radix bucket
+@ Linear search
+= Look at each item in turn.
++ Works on any list
+- Slow, O(n)
+@ Binary search
+= Look at the middle of a sorted list and throw away half.
+d LR 1 to 100: ask 50 > Higher: ask 75 > Lower: ask 62 > Again until found
++ O(log n): 1,000,000 items in at most 20 looks
+- The list must be sorted and quick to jump in
+@ Bubble, selection and insertion sort
+= Bubble swaps neighbours, selection picks the smallest each time, insertion puts each into its place.
++ Easy, no extra memory ;; Insertion is quick for nearly sorted or small lists
+- O(n²) for large lists
+@ Merge sort
+= Cut in halves, sort each, join them.
+d raw flowchart TD;A[8 3 5 1] --> B[8 3];A --> C[5 1];B --> D[3 8];C --> E[1 5];D --> F[1 3 5 8];E --> F
++ Always O(n log n) ;; Stable ;; Good for files on disk
+- Needs extra memory of size n
+@ Quick sort
+= Choose a pivot, put smaller ones left and larger ones right, repeat.
+d raw flowchart TD;A[4 7 2 9 1, pivot 4] --> B[2 1];A --> P[4];A --> C[7 9]
++ Usually the quickest in practice ;; Little extra memory
+- O(n²) with unlucky pivots ;; Not stable
+@ Heap sort
+= Make a heap, take the largest again and again.
++ Always O(n log n) without extra memory
+- Not stable ;; Often slower than quick sort
+@ Sorting without comparing
+= Counting sort counts each value. Radix sort sorts digit by digit. Bucket sort spreads into boxes.
++ Can be linear
+- Only for limited kinds of keys
+@ How to choose
+= Small list: insertion. General: quick. Must be stable or on disk: merge. Guaranteed time and little memory: heap. Small whole numbers: counting.
+> Libraries often mix methods, for example merge with insertion for small parts
+# 2/07/06
+To give ₹70 back, a shopkeeper takes the biggest note first: 50, then 20. That is greedy. Not every problem can be solved so simply, so there are several ways of thinking.
+w Subproblem = a smaller problem of the same kind ;; Overlap = the same subproblem again ;; Optimal = best possible ;; Prune = cut off useless branches ;; Bound = a limit that helps to cut
+d tree Design techniques: Divide and conquer, Dynamic programming, Greedy, Backtracking, Branch and bound
+@ Divide and conquer
+= Break into parts, solve each, join the answers.
++ Often fast ;; Parts can run in parallel
+- Recursion needs stack ;; Wasteful if parts overlap
+> Merge sort, quick sort, binary search, Strassen
+@ Dynamic programming
+= Solve each small problem once and write down the answer.
+~ You note that 1+1+1+1+1 = 5. Asked for one more, you say 6 without counting again.
++ Finds the true best ;; Exponential work can become polynomial
+- Needs memory ;; Finding the formula is hard
+> Shortest paths, knapsack, comparing texts, matrix chain
+@ Greedy algorithms
+= Take the best-looking choice now and never look back.
++ Simple and quick
+- Often wrong: coins 1, 3, 4 and amount 6: greedy gives 4+1+1, best is 3+3
+> Kruskal, Prim, Huffman, Dijkstra, fractional knapsack
+@ Backtracking
+= Try, go on, and return when it cannot work.
+~ A maze: at a dead end, go back to the last crossing.
+d raw flowchart TD;S[Start] --> A[Choice 1];S --> B[Choice 2];A --> X[Dead end: go back];B --> C[Choice 2a: dead end];B --> D[Choice 2b: solution]
++ Finds all answers ;; Little memory
+- Can take exponential time
+> Sudoku, n queens, puzzles
+@ Branch and bound
+= Like backtracking for best-answer problems: skip a branch if even its best case is worse than what you have.
++ Exact answer, much is cut away
+- Worst case still exponential
+> Travelling salesman, integer programming
+@ Lower bounds: comparison trees
+= How good can any method be? Each comparison gives yes or no. Sorting has n! possible orders, so at least log₂(n!) questions, which is of order n log n.
++ You know when to stop searching for something better
+- Holds only for methods that compare
+@ Lower bounds through reductions
+= If a hard problem can be turned quickly into yours, yours is at least as hard.
+> Convex hull is at least as hard as sorting
+# 2/07/07
+A stone falls into water and rings spread evenly: breadth-first. You walk one path to its end before trying another: depth-first. Most graph algorithms begin with one of these.
+w Visit = come to a node for the first time ;; Relax = improve a distance if a shorter way is found ;; Capacity = the most an edge can carry ;; Flow = what it carries ;; Cut = edges that separate start and end
+d tree Which algorithm?: Fewest edges - BFS, Cycles or order - DFS, Cheapest path - Dijkstra or Bellman-Ford, Join all cheaply - Prim or Kruskal, Most flow - Ford-Fulkerson
+@ Breadth-first search
+= Visit all neighbours first, then their neighbours. Uses a queue. Time O(V + E).
++ Shortest path when all edges count equally
+- Needs memory for a whole ring
+> Friend suggestions, broadcasting
+@ Depth-first search
+= Go as deep as possible, then come back. Uses a stack or recursion. Time O(V + E).
++ Little memory
+- The first path found may not be the shortest
+> Finding cycles, topological order, mazes
+@ Shortest paths
+= Dijkstra: one start, no negative weights. Bellman-Ford: negative weights allowed, finds negative cycles. Floyd-Warshall: all pairs.
++ Dijkstra: fast ;; Floyd: very short program
+- Bellman-Ford: slower ;; Floyd: O(V³)
+> Maps, routers
+@ Maximum flow
+= How much can go from source to sink? Ford-Fulkerson adds paths until none is left. Maximum flow = minimum cut.
+~ Water pipes: the narrowest place decides.
+d raw flowchart LR;S((Source)) -->|10| A((A));S -->|5| B((B));A -->|4| T((Sink));B -->|9| T;A -->|3| B
+> Traffic, matching workers to jobs
+@ Minimum spanning trees
+= Join all points at the least total cost, without circles.
+* Kruskal: cheapest edge first, if it makes no circle ;; Prim: grow one tree
+> Cables, pipes, clustering
+! It is not a shortest-path tree. The total is least, but single routes may be long.
+# 2/07/08
+Solving a Sudoku may take an hour, but checking a finished one takes a minute. Is everything that is easy to check also easy to solve? Nobody knows. That is the P versus NP question.
+w Polynomial time = n, n², n³ steps: practical ;; Exponential = 2ⁿ steps: impractical for large n ;; Decision problem = answer yes or no ;; Certificate = a proof that is easy to check ;; Reduction = turning one problem into another
+d raw flowchart LR;P[P: easy to solve] --> N[NP: easy to check];C[NP-complete: hardest in NP] --> N;C --> H[NP-hard: at least as hard]
+@ Class P
+= Problems with a polynomial-time solution: sorting, shortest path, primality test.
+> Problems that computers solve every day, even for large inputs
+@ Class NP
+= Problems whose yes-answer can be checked in polynomial time.
+> Timetables, packing, routes, puzzles
+! NP does not mean "not polynomial". It means nondeterministic polynomial. P is inside NP.
+@ NP-hard and NP-complete
+= NP-hard: every NP problem can be reduced to it. NP-complete: NP-hard and also in NP.
+x SAT, 3-SAT, clique, vertex cover, Hamiltonian circuit, subset sum.
++ Knowing it saves you from hunting for a perfect quick method
+- No fast exact method is known
+@ Reducibility
+= Show A ≤ B: change each A question into a B question. Then B is at least as hard as A.
++ One proof carries over to many problems
+! To prove B hard, reduce a known hard problem TO B, not from B.
+@ What to do with hard problems
+= Accept a nearly best answer, use randomness, solve small cases exactly, or use a special case.
+> Airline plans, delivery routes, chip design
+# 2/07/09
+To count a stadium you can count one block and multiply (approximation), ask random seats (randomised), or let ten people count at once (parallel).
+w gcd = greatest common divisor ;; mod = remainder ;; Prime = divisible only by 1 and itself ;; Pattern = the text you search for ;; Ratio = how far from the best an answer may be
+d tree Advanced algorithms: Numbers, Polynomials and FFT, String matching, Parallel, Approximation, Randomised
+@ Number theoretic algorithms
+= Working with whole numbers: gcd by Euclid, remainders, primes, inverses.
+x gcd(48, 18): 48 mod 18 = 12, 18 mod 12 = 6, 12 mod 6 = 0, so 6.
+> Encryption, checksums
+@ Polynomial arithmetic
+= Adding, multiplying and evaluating expressions such as 3x² + 2x + 1. Horner: ((3)x + 2)x + 1.
++ Horner: n multiplications and n additions
+> Curves, codes, hashing of strings
+@ Fast Fourier transform
+= Changes a signal into its frequencies, and helps to multiply polynomials in O(n log n) and not n².
+~ Hearing a chord and naming the notes in it.
+> Music, pictures, mobile phones
+@ String matching algorithms
+= Find a word in a text.
+* Naive: try every place ;; Rabin-Karp: compare hash numbers first ;; KMP: never go back in the text ;; Boyer-Moore: start from the end of the word and jump
+> Search box, DNA, copying checks
+@ Parallel algorithms
+= Many processors sort, search and merge together. Cost = processors × time.
++ Shorter time
+- Communication and waiting ;; Some parts stay serial
+@ Approximation algorithms
+= Quick answers with a promise about their quality.
+x Vertex cover: never more than twice the best.
+- Not exact
+@ Randomised algorithms
+= Use random choices.
+* Las Vegas: always right, time varies (random quick sort) ;; Monte Carlo: time fixed, small chance of error (prime test)
++ Simple, no bad input can be prepared
+- Result or time is not certain
+# 2/08/01
+A game has pieces and rules for which arrangements are allowed. A formal language is such a game with letters. We ask: which machine can check the rules?
+w Alphabet = a set of symbols ;; String = symbols in a row ;; Language = a set of strings ;; ε = the empty string ;; Countable = can be put in a list ;; Decidable = a machine always answers yes or no
+d LR Regular > Context-free > Context-sensitive > Recursively enumerable > Everything else
+@ Formal language
+= Any set of strings over an alphabet.
+x Alphabet {0, 1}; the strings with an even length: ε, 00, 01, 10, 11, 0000, ...
++ Exact, without double meanings
+> Programming languages, patterns, protocols
+@ Non-computational problems
+= Some questions cannot be answered by any program, now or ever.
+x "Will this program ever stop?" for every program.
+> Saves you from trying to write an impossible program
+! Not "too slow", but impossible.
+@ Diagonal argument
+= Cantor's trick: suppose you have a complete list. Build something that differs from item 1 in place 1, from item 2 in place 2, and so on. It is not in the list.
+> Shows that there are more languages than programs
+@ Russell's paradox
+= The set of all sets that do not contain themselves: does it contain itself? Both answers lead to a contradiction.
+~ A barber shaves exactly those who do not shave themselves. Who shaves the barber?
+> Led to careful rules for sets
+# 2/08/02
+A ticket gate has two states: locked and open. A coin opens it, a push locks it again. It remembers nothing else. That is a finite automaton.
+w State = the present situation ;; Transition = change by an input ;; Final state = accept here ;; Regular expression = a short pattern for strings ;; `*` = zero or more times
+d raw stateDiagram-v2;direction LR;[*] --> Locked;Locked --> Open: coin;Open --> Locked: push;Locked --> Locked: push;Open --> Open: coin
+@ Deterministic finite automaton
+= For every state and symbol there is exactly one next state.
++ Fast: one step for each letter ;; Very little memory
+- Cannot count without limit ;; May need many states
+> Lexical analysis, lifts, vending machines, text search
+@ Non-deterministic finite automaton
+= May have several next states or none, and ε-moves. It accepts if any way leads to a final state.
++ Small and easy to design
+- A real machine must follow all ways or be converted
+@ Equivalence of DFA and NFA
+= Each NFA can be turned into a DFA by the subset method: each new state is a set of old ones.
+d LR Regular expression > NFA > DFA > Smallest DFA
+- n states may become 2ⁿ
+@ Regular expressions
+= Patterns built with joining, choice (+) and repetition (`*`).
+x (0 + 1)`*`1: all binary strings that end in 1.
+> Search in editors, checking e-mail addresses
+@ Regular languages and grammars
+= Regular languages are those of finite automata, regular expressions and regular grammars (A → aB or A → a). All three have equal power.
+> Choose the form that suits you: pattern for writing, automaton for running
+@ Properties of regular languages
+= Joining, union, intersection, complement and reversal keep a language regular. Emptiness and equality can be decided.
+> Building a large pattern from small ones; proving that a language is not regular
+@ Pumping lemma
+= In a long string some state must repeat, so the middle part can be repeated freely. If that breaks the rule of the language, it is not regular.
+- Some non-regular languages also satisfy it, so it cannot always help
+! It proves that a language is not regular. It never proves that one is regular.
+@ Non-regular languages
+= They need counting or comparing without limit.
+x aⁿbⁿ, palindromes, balanced brackets.
+> A sign that you need a stack, as with brackets
+@ Lexical analysis
+= The first step of a compiler: cut the text into words with finite automata.
++ Simple and fast, made by tools such as Lex
+# 2/08/03
+Check brackets: put each "(" on a pile, take one away for each ")". If the pile is empty at the end, all is well. A machine with a pile is a pushdown automaton.
+w Variable = a symbol to be replaced ;; Terminal = a final symbol ;; Production = a replacement rule ;; Parse tree = the picture of the replacements ;; Stack = a pile
+d raw flowchart TD;S1[S] --> a1["("];S1 --> S2[S];S1 --> b1[")"];S2 --> a2["("];S2 --> S3[S];S2 --> b2[")"];S3 --> e[empty]
+@ Context-free grammar
+= Rules with one variable on the left, for example S → (S) ∣ ε.
++ Describes nested structures
+- Cannot check that a name was declared before use
+> Programming languages, XML, arithmetic expressions
+@ Pushdown automaton
+= A finite automaton with a stack.
+d raw flowchart LR;I[Input] --> C[States] ;C <--> S[Stack: push, pop];C --> A[Accept or reject]
++ Can count and match one pair
+- Sees only the top of the stack; cannot do aⁿbⁿcⁿ
+@ Non-deterministic pushdown automaton
+= May guess. It is stronger than the deterministic one.
+x Palindromes without a middle mark need a guess of the middle.
++ Accepts all context-free languages
+- Cannot in general be made deterministic
+@ Parse tree and derivation
+= The tree shows which rule made which part. Leftmost and rightmost derivations give the same tree in another order.
+> The compiler works on this tree
+@ Ambiguity
+= One string has two different parse trees.
+x 1 − 2 − 3 with E → E − E ∣ number: (1 − 2) − 3 or 1 − (2 − 3).
+- The compiler would not know the meaning
+@ Chomsky normal form
+= Rules only A → BC or A → a.
++ Parse trees become binary; needed for the CYK method
+@ Greibach normal form
+= Each rule begins with a terminal: A → aB...
++ Every step reads one letter
+@ PDA and grammar are equal
+= Every context-free grammar has a PDA and the reverse.
+> Write a grammar for people, run an automaton in the machine
+@ Properties of context-free languages
+= Union, joining and star keep them context-free. Intersection and complement may not. Emptiness can be decided, ambiguity cannot.
+> Quick decision whether a language can still be context-free
+# 2/08/04
+Give a person endless paper, a pencil, an eraser and a list of rules. Everything a computer can calculate, this person can do too, only slowly. That is a Turing machine.
+w Tape = endless line of cells ;; Head = reads and writes one cell ;; Halt = stop ;; Recursive = always stops with an answer ;; Recursively enumerable = stops for yes, may run for ever for no
+d raw flowchart LR;T[Tape: a a b b _] --- H[Head reads one cell];H --> R[Rule table];R --> W[Write, move left or right, change state];W --> H
+@ Standard Turing machine
+= One tape, one head. A rule says: in this state, with this symbol, write, move, change the state.
++ Simple but as strong as any computer
+- Far too slow for real use; it is for thinking
+@ Variations
+= Several tapes, two-way tape, several heads, non-deterministic. All accept the same languages and differ only in speed.
++ Several tapes make machines easier to design and quicker
+- They add no new power
+@ Universal Turing machine
+= One machine that reads the description of another and does its work.
+~ A phone that becomes a camera, a map or a game, depending on the app.
+> The idea behind the stored-program computer
+@ Church-Turing thesis
+= Everything that can be calculated by clear steps can be calculated by a Turing machine.
+> Lets us say "no computer can do this"
+! It is a thesis and not a theorem: "clear steps" has no formal definition to prove it from.
+@ Recursive and recursively enumerable languages
+= Recursive: always an answer. Recursively enumerable: the yes comes, but for no you may wait for ever.
+~ Waiting for a friend who may never come: how long do you wait?
+> If a language and its complement are both recursively enumerable, both are recursive
+@ Context-sensitive languages
+= Rules may not make a string shorter. The machine is a linear bounded automaton: a tape only as long as the input.
+x aⁿbⁿcⁿ.
++ Can match three groups
+- Recognising them can be very slow
+@ Unrestricted grammars and the Chomsky hierarchy
+= Type 0: any rule. Type 1: context-sensitive. Type 2: context-free. Type 3: regular. Each is inside the one before.
+d raw flowchart LR;subgraph T0[Type 0: unrestricted];subgraph T1[Type 1: context-sensitive];subgraph T2[Type 2: context-free];R[Type 3: regular];end;end;end
+> Choosing the weakest machine that is enough
+@ Constructing a simple machine
+= For aⁿbⁿ: cross out one a, go right, cross out one b, go back, repeat. If all are crossed out together, accept.
+- Even easy tasks need many small steps
+# 2/08/05
+A friend claims to own a program that tells of any program whether it will stop. Feed it a program that does the opposite of its prediction. The claim falls apart. Some problems have no solution.
+w Unsolvable (undecidable) = no program can always answer ;; Reduction = using one problem to solve another ;; Instance = one case of a problem ;; Intractable = solvable but far too slow
+d tree All problems: Easy - P, Slow - intractable, Impossible - undecidable
+@ Unsolvable problems
+= No algorithm gives the right yes or no for every input. For single inputs we may still know the answer.
+> Tools give partial answers: "yes", "no" or "do not know"
+@ Halting problem
+= "Does program P stop with input x?" Turing proved in 1936 that no general method exists.
+> So no tool can find every endless loop
+@ Post correspondence problem
+= Dominoes with a top and a bottom text. Can you put some in a row so that both texts are equal?
+x (a, ab) and (ba, a): together aba over aba.
+> Used to prove that other problems are unsolvable
+@ Unsolvable problems for context-free languages
+= Is a grammar ambiguous? Do two grammars make the same language? Do they share a string? Does one make every string? None can be decided.
++ Decidable: is the language empty, is it finite, is this string in it?
+@ Measuring and classifying complexity
+= Count steps or cells: P, NP, PSPACE, EXPTIME.
+> Comparing problems, not programs
+@ Tractable and intractable problems
+= Tractable: polynomial time. Intractable: solvable, but the time explodes.
+x 2ⁿ steps with n = 100 would outlast the age of the universe.
+- A polynomial such as n¹⁰⁰ is tractable by definition but useless in practice
+! Intractable is not undecidable.
+# 2/08/06
+To understand "The cat drinks milk" you first find the words, then see who does what. A compiler does the same: lexical analysis, then syntax analysis.
+w Token = a word of the program ;; Parser = checks the structure ;; Left recursion = a rule that begins with itself ;; FIRST = symbols that can begin ;; FOLLOW = symbols that can come after ;; Shift, reduce = read a token, replace a group
+d LR x = a + 5 > id = id + number > Parse tree
+@ Associativity and precedence
+= Precedence: × before +. Associativity: which of two equal operators first.
+x 8 − 3 − 2 = 3 (left). 2^3^2 = 2⁹ = 512 (right).
+> Calculators, compilers, spreadsheets
+@ Grammar transformations
+= Remove left recursion and take out common beginnings (left factoring), so that a top-down parser can work.
+x A → Ab ∣ c becomes A → cA′, A′ → bA′ ∣ ε.
++ The language stays the same
+- The new grammar is harder to read
+@ Top-down parsing
+= Start with S and try to reach the text.
++ Easy to write by hand
+- Cannot use left recursion
+@ Recursive descent and predictive parsing
+= One function for each variable. Predictive: looks at the next token and never goes back.
+> Many real compilers are written so
+@ LL(1) parsing
+= Reads from the Left, makes a Leftmost derivation, looks 1 token ahead. A table tells the rule.
+- Two entries in one cell: the grammar is not LL(1)
+@ Bottom-up parsing
+= Start with the text and join pieces until S is reached. It finds a rightmost derivation backwards.
+~ Building a house from bricks, and not cutting a house into bricks.
+d LR id + id > E + id > E + E > E
++ Stronger than top-down with the same look-ahead
+- Harder to write by hand and to explain
+@ LR parsing
+= A table-driven bottom-up method: LR(0), SLR, LALR, CLR.
++ Handles nearly all programming languages ;; Finds errors early
+- Tables are too large to make by hand
+@ LALR(1) parser
+= Joins similar states of CLR.
++ Small table, almost the same power
+- May create reduce-reduce conflicts
+> The tool Yacc
+# 2/08/07
+"The table drinks the colour." The grammar is right and the meaning is wrong. In a program, "text" × 5 may be such a sentence. Semantic analysis checks meaning.
+w Attribute = extra information at a tree node ;; Synthesised = comes from the children ;; Inherited = comes from the parent or brothers ;; Annotated tree = a tree with values filled in
+d raw flowchart BT;A["3"] --> S["+ : value 8"];B["5"] --> S
+@ Attribute grammar
+= A grammar whose symbols carry values such as type or value, with rules to calculate them.
+> Type checking, translation, calculators
+@ Syntax-directed definitions
+= To each production belongs a rule.
+x E → E₁ + T: E.val = E₁.val + T.val
++ Structure and meaning in one place
+@ Synthesised attributes
+= Calculated from below, like adding the bills of all children in a family.
++ Easy with bottom-up parsers
+@ Inherited attributes
+= Passed from above or from the side.
+x In "int a, b", the word int is passed on to a and b.
++ Natural for declarations
+- Need the right order
+@ Dependency graph and evaluation order
+= Arrows show what must be known first. Follow a topological order.
+> The same idea calculates the cells of a spreadsheet
+! A circle means that no order exists.
+@ S-attributed and L-attributed definitions
+= S: only synthesised; works bottom-up. L: also inherited, but only from the parent and from the left; works in one pass from left to right.
++ Values are found during parsing, with no second walk
+! Every S-attributed definition is also L-attributed.
+@ Type checking
+= Do the types fit? Static: at compile time. Dynamic: at run time.
++ Static: early errors, fast programs ;; Dynamic: flexible
+- Static: more to write ;; Dynamic: errors appear late
+# 2/08/08
+When you call a friend during cooking, you put a mark in the recipe, talk, and return to the mark. A running program keeps such marks for every function call.
+w Activation record = the note for one call ;; Stack = grows with calls ;; Heap = memory taken freely ;; Three-address code = simple steps with at most one operator ;; Backpatching = filling in a jump later
+d TD Code > Static data > Heap grows down > Free space > Stack grows up
+@ Storage organisation
+= Code and static data have fixed places; the stack serves calls; the heap serves data of unknown life.
++ Stack: automatic and fast ;; Heap: flexible
+- Heap: gaps, forgotten memory
+@ Activation tree
+= Shows who called whom. The calls alive now form one path from the root.
+d raw flowchart TD;M[main] --> A["fact(3)"] --> B["fact(2)"] --> C["fact(1)"]
+> Understanding recursion
+@ Activation record
+= Parameters, return address, saved registers, local variables, temporary values.
+- Too many records (endless recursion) cause a stack overflow
+@ Stack allocation
+= A record is pushed at the call and popped at the return.
++ Makes recursion possible
+- Local data is lost after the return
+@ Parameter passing
+= By value: a copy. By reference: the address. By copy-restore: copy in, copy back. By name: the text is used.
++ Value: the original is safe ;; Reference: no copying of large data
+- Value: copying takes time ;; Reference: the original may be changed by mistake
+@ Symbol table
+= A dictionary of all names with type, scope and place.
+> Used by all phases; usually a hash table
+@ Intermediate representations
+= A form between source and machine: syntax tree, DAG, postfix, three-address code.
+* Quadruple: operator, two arguments, result ;; Triple: without result name ;; Indirect triple: with a list of pointers
++ One optimiser for many languages and machines
+- One more step
+@ Translating declarations and assignments
+= Declarations give each name a type and a place. Assignments become small steps.
+d TD a = b + c × d > t1 = c × d > t2 = b + t1 > a = t2
+x a = b + c × d: t1 = c × d; t2 = b + t1; a = t2.
++ Small steps are easy to improve and to turn into machine code
+@ Translating control flow, Boolean expressions and calls
+= if and while become jumps. "a and b" need not look at b if a is false. For a call: put the parameters, call, take the result.
++ Short-circuit evaluation saves work
+- Side effects in the skipped part do not happen
+# 2/08/09
+You have five errands. If you plan the route, you walk half as far and buy the same things. Code optimisation changes the route and never the shopping list.
+w Basic block = steps without a jump in between ;; Flow graph = blocks joined by arrows ;; Live variable = its value will still be used ;; Dead code = has no effect ;; Register = fastest storage
+d LR Intermediate code > Basic blocks > Flow graph > Optimise > Machine code
+@ Code generation
+= Choose instructions, choose registers, choose the order.
+- The perfect choice is NP-complete in general, so compilers use good rules
+@ Control flow analysis
+= Cut the code into blocks and find loops.
+x A leader: the first line, the target of a jump, the line after a jump.
+> The first step of every optimiser
+@ Data-flow analysis
+= Where does each value come from and where is it used? Reaching definitions and available expressions go forward; live variables go backward.
+> Finding unused variables and values that are used before they are set
+@ Local optimisation
+= Inside one block: do not calculate the same thing twice, calculate constants at once, remove dead code.
+x x = 2 × 3.14 becomes x = 6.28.
++ Quick and simple
+- Sees only one block
+@ Global optimisation
+= Across all blocks of a function, with data-flow information.
++ Finds more
+- Takes more compile time
+@ Loop optimisation
+= Most time is spent in loops.
+* Code motion: take fixed work outside ;; Strength reduction: + in place of × ;; Unrolling: fewer jumps ;; Fusion: join loops
+d LR Loop repeats a fixed calculation > Move it before the loop > Calculated only once
++ Greatest gain
+- Unrolling makes the program longer
+@ Peephole optimisation
+= Look at a few neighbouring instructions and improve them.
+x Remove "x = x + 0"; replace × 2 by a shift.
++ Easy; works on any machine code
+- Sees only a small window
+@ Instruction scheduling
+= Change the order so that the processor need not wait.
++ Better use of pipelines
+- Moves may need more registers
+! Results must stay the same, so dependent steps keep their order.
