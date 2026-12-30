@@ -62,6 +62,54 @@ Its instruction has 1 bit I (direct or indirect), 3 bits of opcode and a 12-bit 
 
 **Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q82.
 
+### CPU registers, one by one
+
+A **register** is a tiny, very fast store inside the CPU. Each special register has one job.
+
+![CPU registers and memory: PC to MAR, MAR to memory, memory to MDR, MDR to IR or AC, and the ALU with AC](../../assets/diagrams/cpu-registers.svg)
+
+*The numbers 1 to 4 show the path of a fetch.*
+
+| Register | Full name | Its job |
+|---|---|---|
+| **PC** | Program counter | Holds the address of the **next** instruction |
+| **AR** or MAR | (Memory) address register | Holds the address of the memory box to read or write |
+| **DR**, MDR or MBR | (Memory) data or buffer register | Holds the word that is coming from memory or going to it |
+| **IR** | Instruction register | Holds the instruction that is being carried out **now** |
+| **AC** | Accumulator | Holds one number for the ALU, and then the result |
+| **XR** or IX | Index register | Holds a number that is added to an address, useful for arrays |
+| **SP** | Stack pointer | Holds the address of the top of the stack |
+
+- **MDR and MBR are the same register.** Two books give it two names.
+- **AR and MAR** also do the same job.
+- **AC is the busiest register** in a one-address machine. ADD 500 means AC ← AC + M[500]. AC is never written in the instruction.
+
+**Exam trap.** Some slides expand IR as "index register". In most textbooks and exam questions **IR is the instruction register**, and the index register is XR or IX. Read the options carefully.
+
+**Size rule.** The size of AR and PC decides how many boxes can be named: 12 bits give 2¹² = 4096. The size of DR and AC is the word size.
+
+### Fetch, decode and execute, step by step
+
+- **Fetch:** copy the instruction from memory into IR. PC then moves to the next instruction.
+- **Decode:** the control unit reads the opcode and finds what to do and which data it needs.
+- **Execute:** get the data if needed, do the work in the ALU, and keep the result in AC, in another register or in memory.
+
+Then the loop starts again. It goes on until a HALT.
+
+**Worked example.** Box 200 holds the instruction **ADD 500**. Box 500 holds 7. AC holds 5 and PC holds 200.
+
+| Step | What happens | Registers after it |
+|---|---|---|
+| Fetch 1 | AR ← PC | AR = 200 |
+| Fetch 2 | IR ← M[AR], PC ← PC + 1 | IR = ADD 500, PC = 201 |
+| Decode | The opcode says ADD; AR ← 500 | AR = 500 |
+| Execute 1 | DR ← M[AR] | DR = 7 |
+| Execute 2 | AC ← AC + DR | AC = **12** |
+
+Memory was read **twice**: once for the instruction and once for the number.
+
+**Exam trap.** PC goes up during the **fetch**. So while an instruction is being executed, PC already points to the next one.
+
 ### Three kinds of instructions
 
 - **Memory-reference:** use an address. AND, ADD, LDA (load), STA (store), BUN (jump), BSA (jump and save the return address), ISZ (add 1 and skip if zero).
@@ -294,6 +342,66 @@ This is the idea of the stored-program (von Neumann) computer.
 **(A)** easier to change but slower
 
 Its control signals are read from a control memory, and this costs time.
+
+</details>
+
+**Q5.** *Which register.* Which register holds the address of the instruction that will be fetched next?
+
+- (A) IR
+- (B) AC
+- (C) PC
+- (D) MDR
+
+<details><summary>Show answer</summary>
+
+**(C)** PC
+
+IR holds the present instruction, and PC points to the next one.
+
+</details>
+
+**Q6.** *Names.* Which pair is two names for the same register?
+
+- (A) PC and SP
+- (B) MDR and MBR
+- (C) IR and PC
+- (D) AC and AR
+
+<details><summary>Show answer</summary>
+
+**(B)** MDR and MBR
+
+Memory data register and memory buffer register are the same.
+
+</details>
+
+**Q7.** *Trace.* PC = 300. Box 300 holds LDA 600 (load AC from 600) and box 600 holds 25. Each instruction takes one box. What are PC and AC after this instruction?
+
+- (A) PC = 301, AC = 25
+- (B) PC = 300, AC = 600
+- (C) PC = 601, AC = 25
+- (D) PC = 301, AC = 600
+
+<details><summary>Show answer</summary>
+
+**(A)** PC = 301, AC = 25
+
+The fetch adds 1 to PC. The execute step puts the contents of box 600 in AC.
+
+</details>
+
+**Q8.** *Decode.* What happens in the decode step?
+
+- (A) The result is written to memory
+- (B) The next instruction is copied to IR
+- (C) The ALU adds two numbers
+- (D) The control unit works out which operation the opcode asks for
+
+<details><summary>Show answer</summary>
+
+**(D)** The control unit works out which operation the opcode asks for
+
+Copying to IR is the fetch. The ALU works in the execute step.
 
 </details>
 

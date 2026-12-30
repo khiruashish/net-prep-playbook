@@ -8,6 +8,15 @@
 
 ### Three kinds of programmes
 
+```mermaid
+flowchart TD
+  P["Programmes of study"] --> O["Oriental: classical learning"]
+  P --> C["Conventional: face to face"]
+  P --> N["Non-conventional: any place or time"]
+  N --> D["Distance: a method"]
+  N --> E["Open: a policy"]
+```
+
 | | Oriental | Conventional | Non-conventional |
 |---|---|---|---|
 | Is | Classical learning of the East | Regular, face to face | Any place, time or speed |

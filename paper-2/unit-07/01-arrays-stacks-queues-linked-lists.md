@@ -12,6 +12,8 @@
 
 A **data structure** is a way of arranging data so that it is easy to use.
 
+![Array, stack, queue and linked list drawn side by side](../../assets/diagrams/array-stack-queue-list.svg)
+
 - **Array:** boxes in a row, numbered from 0. Jump to any box at once, but inserting in the middle means shifting others.
 
 **Worked example.** Address of a[i] = base + i × size. Base 1000, size 4: a[5] is at 1020.

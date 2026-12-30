@@ -65,6 +65,8 @@ A **data object** is a place that holds a value while the program runs. A **vari
 
 A **composite** type is built from others.
 
+![A 3 by 4 array stored row by row and column by column; a[1][2] is at place 6 or place 7](../../assets/diagrams/array-storage-order.svg)
+
 - **Array:** same type, reached by number.
 - **Record (struct):** different types, reached by name.
 - **Union:** one place, several possible types, one at a time.

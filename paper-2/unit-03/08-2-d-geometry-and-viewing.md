@@ -105,6 +105,8 @@ If sx and sy differ, circles look like ellipses.
 
 Each end gets 4 bits: top, bottom, right, left.
 
+![Cohen-Sutherland region codes around the window, with one line accepted, one rejected and one to be cut](../../assets/diagrams/cohen-sutherland-regions.svg)
+
 | 1001 | 1000 | 1010 |
 |---|---|---|
 | 0001 | **0000** window | 0010 |

@@ -44,6 +44,8 @@ Yes. The reverse is not true.
 
 Add 1 to a binary number: go to the right end, then change 1s to 0 while moving left; when you meet 0 or a blank, write 1 and stop.
 
+![Turing machine adding 1 to 1011: the tape and head after each step](../../assets/diagrams/turing-machine-tape.svg)
+
 **Worked example.** 1011: last 1 → 0, next 1 → 0, then 0 → 1. Result 1100. (11 + 1 = 12.)
 
 | State | Read | Write | Move | Next |

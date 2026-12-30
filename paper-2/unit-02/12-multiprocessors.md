@@ -60,6 +60,18 @@ Sharing work gives speed, and if one processor fails the others can go on. Work 
 
 ### Interconnection structures compared
 
+![Crossbar: every processor can reach every memory through its own crosspoint](../../assets/diagrams/crossbar-switch.svg)
+
+*Crossbar: pink points are switched on. Four transfers run together.*
+
+![Omega network for 8 processors: 3 stages of four 2 × 2 switches, joined by perfect shuffles](../../assets/diagrams/omega-network.svg)
+
+*Omega network.*
+
+![Hypercube of 8 nodes: neighbours differ in exactly one bit](../../assets/diagrams/hypercube.svg)
+
+*Hypercube with 2³ nodes.*
+
 | Structure | Cost | Weak point |
 |---|---|---|
 | Common bus | Lowest | One transfer at a time |

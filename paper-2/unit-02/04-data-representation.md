@@ -65,6 +65,10 @@ Some fractions never end in binary. 0.1 is one of them, so computers store it on
 
 For base r there are two complements: **(r − 1)'s** and **r's**. In decimal they are 9's and 10's; in binary 1's and 2's.
 
+![4-bit numbers on a wheel: 0000 to 0111 are 0 to 7, and 1000 to 1111 are −8 to −1](../../assets/diagrams/twos-complement-wheel.svg)
+
+*After 0111 (7) comes 1000 (−8): that step is overflow.*
+
 **Worked example.** 7 − 5 in 4 bits: 7 = 0111, −5 = 1011. Add: 1 0010. Drop the extra carry: 0010 = **2**.
 
 **Worked example.** 5 − 7: 0101 + 1001 = 1110. There is no carry and the first bit is 1, so it is negative. Flip and add 1: 0010, so the answer is **−2**.
@@ -80,6 +84,8 @@ For base r there are two complements: **(r − 1)'s** and **r's**. In decimal th
 ### Floating point (IEEE 754), worked
 
 A number is stored as sign, exponent and fraction: value = (−1)ˢ × 1.fraction × 2^(exponent − bias).
+
+![IEEE 754 single precision: 1 sign bit, 8 exponent bits, 23 fraction bits, filled in for −6.5](../../assets/diagrams/ieee-754-single.svg)
 
 **Worked example.** Store −6.5 in single precision.
 
@@ -124,6 +130,10 @@ Computers divide like long division: shift, try to subtract, note 1 or 0.
 ### Error-detecting and error-correcting codes
 
 **Parity:** add a bit so that the count of 1s is even. It misses two wrong bits.
+
+![Hamming code 0110011: which places each check bit covers](../../assets/diagrams/hamming-7-4.svg)
+
+*Each row has an even number of 1s under its dots.*
 
 **Hamming code:** put check bits at places 1, 2, 4, 8. Each checks certain places, and together they point to the wrong bit. For m data bits you need r check bits with 2ʳ ≥ m + r + 1.
 

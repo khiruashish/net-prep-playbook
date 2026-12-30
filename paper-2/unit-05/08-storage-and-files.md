@@ -59,6 +59,10 @@ Contiguous.
 
 Requests 98, 183, 37, 122, 14, 124, 65, 67. Head at 53. Tracks 0 to 199.
 
+![Head movement for FCFS, SSTF and LOOK on the same requests, starting at track 53](../../assets/diagrams/disk-scheduling.svg)
+
+*Read from top to bottom. A long sideways line is a long head movement.*
+
 | Method | Path | Movement |
 |---|---|---|
 | FCFS | In the order given | 640 |
@@ -73,6 +77,8 @@ C-SCAN and C-LOOK here count the return jump.
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q41; [November 2020](../../previous-papers/2020.md?id=november-2020) Q16; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q19; [June 2023](../../previous-papers/2023.md?id=june-2023) Q78; [December 2023](../../previous-papers/2023.md?id=december-2023) Q17; [December 2024](../../previous-papers/2024.md?id=december-2024) Q27; [June 2025](../../previous-papers/2025.md?id=june-2025) Q98, Q100; [June 2026](../../previous-papers/2026.md?id=june-2026) Q93.
 
 ### RAID levels
+
+![RAID 0, 1 and 5: where the data and parity blocks go](../../assets/diagrams/raid-levels.svg)
 
 | Level | Idea | Disks for 4 disks of data | Survives |
 |---|---|---|---|

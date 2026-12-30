@@ -47,9 +47,15 @@ Indexed. You only change the index.
 
 The CPU has several registers joined to the ALU by two input buses and one output bus. A **control word** says which registers feed the ALU, where the answer goes and what to do.
 
+![General register organisation: registers feed two multiplexers, the ALU, and the result goes back through a decoder](../../assets/diagrams/register-organisation.svg)
+
 **Worked example.** With 8 registers and 32 ALU operations, the control word needs 3 + 3 + 3 + 5 = **14 bits**.
 
 ### Stack organisation
+
+![Memory stack that grows down: PUSH lowers the stack pointer and writes, POP reads and raises it](../../assets/diagrams/memory-stack.svg)
+
+*After POP, C is still in memory, but the stack no longer counts it.*
 
 A **stack pointer (SP)** shows the top. In a memory stack that grows downwards:
 
@@ -82,6 +88,15 @@ Fewer addresses make each instruction shorter but the program longer.
 ### All addressing modes, worked
 
 The instruction holds the number 500. PC = 202 after fetching, R1 = 400, index register = 100. Memory: M[500] = 800, M[400] = 700.
+
+```mermaid
+flowchart TD
+  I["Address field: 500"] --> A["Immediate: 500 is the data"]
+  I --> B["Direct: the data is in box 500"]
+  I --> C["Indirect: box 500 holds the address"]
+  I --> D["Indexed: add the index register, 600"]
+  I --> E["Relative: add PC, 702"]
+```
 
 | Mode | Effective address | Value used |
 |---|---|---|

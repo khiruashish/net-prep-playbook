@@ -57,6 +57,14 @@ Let L = {a, ab} and M = {b, ε}. LM joins every pair: ab, a, abb, ab. Without th
 
 Some things can be asked but not computed. There are more questions (languages) than programs. Programs are finite texts, so they can be listed. Languages cannot. So most languages have no program.
 
+```mermaid
+flowchart TD
+  A["All problems with a yes or no answer"] --> B["Decidable: a program always answers"]
+  A --> C["Undecidable: no program can always answer"]
+  B --> D["Is n even? Is this list sorted?"]
+  C --> E["Halting problem, Post correspondence problem"]
+```
+
 Do not confuse **"nobody has found a method"** with **"no method can exist"**. The halting problem is of the second kind.
 
 ### The diagonal argument

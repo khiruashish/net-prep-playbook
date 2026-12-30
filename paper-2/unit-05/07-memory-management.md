@@ -71,6 +71,8 @@ Paging, in the last page.
 
 ### Segmentation, worked
 
+![Segments 0, 1 and 2 of a program placed at 1400, 6300 and 4300 in memory](../../assets/diagrams/segmentation-map.svg)
+
 | Segment | Base | Limit |
 |---|---|---|
 | 0 | 1400 | 1000 |

@@ -48,11 +48,28 @@ Yes. That is decidable.
 
 Suppose a perfect checker H tells for any program whether it stops. Write a program D that takes a program P, asks H about P running on itself, and does the **opposite**. Now run D on D. If H says "stops", D runs for ever. If H says "runs for ever", D stops. H is wrong either way. So H cannot exist.
 
+```mermaid
+flowchart TD
+  D["Run D on itself"] --> H{"Checker H: does D stop?"}
+  H -->|"says: stops"| L["D loops: H is wrong"]
+  H -->|"says: loops"| S["D stops: H is wrong"]
+```
+
 You can still prove for many particular programs that they stop. What is impossible is one method for **all**.
 
 ### Proving a problem undecidable by reduction
 
 **Does program P ever print "hello"?** Suppose a checker C could tell. Take any program M with input w. Build P: run M on w silently, then print "hello". P prints it exactly when M stops. So C would solve the halting problem. Impossible, so C does not exist.
+
+```mermaid
+flowchart TD
+  M["Any program M and input w"] --> P["Build P: run M on w, then print hello"]
+  P --> C["Checker C: does P print hello?"]
+  C -->|Yes| Y["M stops on w"]
+  C -->|No| N["M runs for ever"]
+```
+
+*If C existed, this chart would solve the halting problem.*
 
 **Direction:** halting → new problem.
 
@@ -70,6 +87,8 @@ One solution is easy to check, but no method can always tell whether a solution 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q52; [September 2022](../../previous-papers/2022.md?id=september-2022) Q65.
 
 ### What is decidable? A table
+
+![Language classes inside each other: regular, context-free, context-sensitive, recursive, recursively enumerable](../../assets/diagrams/language-classes.svg)
 
 | Question | Regular | CFL | CSL | RE |
 |---|---|---|---|---|

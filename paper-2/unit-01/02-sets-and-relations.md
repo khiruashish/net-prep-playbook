@@ -45,6 +45,8 @@ No. It is not reflexive (nobody is taller than themselves) and not symmetric.
 
 Take U = {1, …, 8}, A = {1, 2, 3, 4}, B = {3, 4, 5}.
 
+![Venn diagrams of union, intersection, difference and symmetric difference](../../assets/diagrams/set-operations.svg)
+
 - A ∪ B = {1, 2, 3, 4, 5}
 - A ∩ B = {3, 4}
 - A − B = {1, 2}
@@ -143,6 +145,8 @@ flowchart BT
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q86.
 
 ### Functions: one-one, onto, inverse and composition
+
+![One-one, onto and bijective functions drawn with arrows](../../assets/diagrams/function-kinds.svg)
 
 | Kind | Test | Example |
 |---|---|---|

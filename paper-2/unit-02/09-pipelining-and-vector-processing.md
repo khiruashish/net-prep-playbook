@@ -56,6 +56,8 @@ Data hazards have three names: **RAW** (read after write, a true dependency), **
 
 Four stages: fetch (F), decode (D), execute (E), write (W).
 
+![Four-stage pipeline: three instructions overlap and finish in 6 clock ticks](../../assets/diagrams/pipeline-timing.svg)
+
 | Instruction | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
 | I1 | F | D | E | W | | |

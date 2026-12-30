@@ -82,6 +82,8 @@ sequenceDiagram
 
 ### Priority interrupt
 
+![Daisy chain: the acknowledge signal passes from device 1 to device 2 to device 3 until one keeps it](../../assets/diagrams/daisy-chain.svg)
+
 - **Software polling:** ask each device in order. Cheap but slow.
 - **Daisy chain (serial):** the "OK" signal passes from device to device. The first one that called keeps it.
 - **Parallel priority:** a register shows all calls together and a priority encoder picks the highest at once. A **mask register** can block chosen devices.
@@ -89,6 +91,10 @@ sequenceDiagram
 ### DMA in detail
 
 The CPU gives the DMA controller four facts: the start address, the word count, read or write, and "go". The controller asks for the bus with **bus request**, and the CPU answers with **bus grant**.
+
+![DMA: the CPU starts the controller, the controller takes the bus and moves data between the device and memory](../../assets/diagrams/dma-transfer.svg)
+
+*The data goes from the device to memory without passing through the CPU.*
 
 **Worked example.** Cycle stealing: a device sends 1 byte every 10 µs and a memory cycle takes 1 µs. The CPU loses 1 cycle in 10, so it slows by 10%.
 

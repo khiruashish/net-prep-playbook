@@ -12,6 +12,10 @@
 
 Before making tables, we draw a plan called an **ER diagram** (entity-relationship).
 
+![ER diagram: Student enrols in Course, many to many, with attributes](../../assets/diagrams/er-diagram.svg)
+
+*Underline = key. Double oval = multivalued. Dashed oval = derived.*
+
 - **Entity** (rectangle): a thing, such as Student.
 - **Attribute** (oval): a fact about it, such as name. **Multivalued** (double oval): several phone numbers. **Derived** (dashed oval): age from birth date.
 - **Relationship** (diamond): a link, such as "enrols in".

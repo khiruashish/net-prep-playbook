@@ -110,6 +110,10 @@ These are the axioms and theorems that define a Boolean algebra. Proofs and pict
 
 ### Which lattices are Boolean algebras?
 
+![Hasse diagram of the subsets of {a, b, c}: the Boolean algebra with 8 elements](../../assets/diagrams/hasse-boolean-8.svg)
+
+*2³ = 8 elements. {a} and {b, c} are complements.*
+
 - A finite Boolean algebra has 2ⁿ elements. So none has 5 or 6 elements.
 - Every element has exactly **one** complement.
 - It is distributive and complemented, and also relatively complemented.
