@@ -137,8 +137,14 @@
 
   /* Docsify measures a heading before the parts are made, so this file does all the scrolling. */
   var go = window.scrollTo.bind(window); window.scrollTo = function () {};
+  /* A clicked link without a heading starts at the top; Back keeps the browser's own place.
+     Docsify's auto2top must stay off: it runs after land() and would undo it. */
+  var clicked = false;
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[href]'); if (a && a.hash && !a.target) clicked = true; }, true);
   function land() {
-    var id = hashId(), el = id && $(id); if (!el) return;
+    var id = hashId(), el = id && $(id), top = clicked && !id; clicked = false;
+    if (top) go(0, 0);
+    if (!el) return;
     if (el.parentNode.classList.contains('part') && el.tagName === 'H2') {
       var bar = document.querySelector('.parts'), y = el.parentNode.getBoundingClientRect().top + window.pageYOffset - 56 - bar.offsetHeight - 24;
       if (window.pageYOffset > y) go(0, y);
@@ -369,7 +375,7 @@
     var p = norm(location.hash.slice(1).split('?')[0]); if (p === here) { showPart(p); land(); }
   });
   window.$docsify = {
-    name: 'UGC NET Playbook', homepage: 'home.md', hideSidebar: true, loadSidebar: false, loadNavbar: false, relativePath: true, auto2top: true, noEmoji: true, maxLevel: 5,
+    name: 'UGC NET Playbook', homepage: 'home.md', hideSidebar: true, loadSidebar: false, loadNavbar: false, relativePath: true, auto2top: false, noEmoji: true, maxLevel: 5,
     notFoundPage: false,
     markdown: { renderer: { code: function (code, lang) {
       if (lang === 'mermaid') { var d = document.createElement('div'); d.textContent = code; return '<div class="mermaid">' + d.innerHTML + '</div>'; }
