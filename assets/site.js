@@ -188,7 +188,7 @@
       [].forEach.call(nodes, function (n) { var v = n.querySelector('svg'), w = natural(n); if (w && w * .78 > n.clientWidth * 1.13) v.style.minWidth = Math.round(w * .78) + 'px'; });
       [].forEach.call(nodes, function (n) { n.style.minHeight = ''; });
       if (still && !stay) land();
-    });
+    }).catch(function (e) { if ([].some.call(nodes, function (n) { return n.isConnected; })) throw e; });   // the reader moved on before the drawing was ready
   }
 
   /* ---- Designs: the looks a reader can choose (assets/designs.css) ---- */
@@ -287,7 +287,7 @@
       art.insertBefore(c, h1);
     } else if (h1 && h1.nextElementSibling && /^Back to/.test(h1.nextElementSibling.textContent)) h1.nextElementSibling.remove();
     var film = NAV.videos && NAV.videos[path];
-    if (film && h1) h1.insertAdjacentHTML('afterend', '<p class="watch"><a href="#' + film[0] + '?t=' + film[1] + '">Watch the video</a> ' + film[2] + ' min</p>');
+    if (film && h1) h1.insertAdjacentHTML('afterend', '<p class="watch"><a href="#' + film[0] + '?topic=' + film[1] + '">Watch the video</a> ' + film[2] + ' min</p>');
     makeParts(art, path); cinema(art);
     art.querySelectorAll('.part').forEach(function (p) {
       var name = p.querySelector('h2').textContent.trim(), n = 0;
@@ -307,14 +307,14 @@
     if (me) ending(art, path, me);
     showPart(path); land();
   }
-  /* A video page: ?t=95 starts at 95 seconds, and the list below the player marks the topic that is playing. */
+  /* A video page: the player (assets/lesson.js) loads only here. ?topic=3 opens the third topic. */
   function cinema(art) {
-    var v = art.querySelector('video'); if (!v) return;
-    var links = [].filter.call(art.querySelectorAll('li a'), function (a) { return /[?&]t=/.test(a.hash); }), at = links.map(function (a) { return +a.hash.split('t=')[1]; });
-    function jump(t) { var f = function () { v.currentTime = t + .05; }; if (v.readyState) f(); else v.addEventListener('loadedmetadata', f, { once: true }); }
-    links.forEach(function (a, i) { a.onclick = function (e) { e.preventDefault(); jump(at[i]); v.play(); v.scrollIntoView({ block: 'center' }); }; });
-    v.ontimeupdate = function () { links.forEach(function (a, i) { a.parentNode.classList.toggle('playing', v.currentTime >= at[i] && !(v.currentTime >= at[i + 1])); }); };
-    var m = location.hash.match(/[?&]t=([\d.]+)/); if (m) jump(+m[1]);
+    var box = art.querySelector('.lesson'); if (!box) return;
+    var start = function () { if (box.isConnected) window.playLesson(box, { diagrams: diagrams, load: load, save: save, scroll: go }); };
+    if (window.playLesson) return start();
+    var s = document.createElement('script'); s.src = 'assets/lesson.js'; s.onload = start;
+    s.onerror = function () { box.textContent = 'The player did not load. Check the internet connection and open the page again.'; s.remove(); };
+    document.head.appendChild(s);
   }
   function ending(art, path, me) {
     var e = document.createElement('div'); e.className = 'end'; var b = '', prev, next;

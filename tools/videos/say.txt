@@ -41,3 +41,45 @@ P(A or B) = P(A) + P(B) − P(A and B). P(not A) = 1 − P(A). => The probabilit
 Count inputs, outputs, inquiries, files and interfaces with weights: FP = count × (0.65 + 0.01 × ΣF). => Count inputs, outputs, inquiries, files and interfaces with weights. F P equals the count, times the sum of 0.65 and 0.01 times sigma F.
 A formula from size: effort = a × KLOC^b. Kinds: organic (small, known), semi-detached, embedded (strict limits). => A formula from size: effort equals a, times the size in K LOC to the power b. Kinds: organic, which is small and known, semi-detached, and embedded, with strict limits.
 Organic, 10 KLOC: 2.4 × 10^1.05 ≈ 27 person-months. => Organic, 10 thousand lines: 2.4 times 10 to the power 1.05 is about 27 person-months.
+3 km east and 4 km north: the distance is √(9 + 16) = 5 km. => Go 3 kilometres east and then 4 kilometres north. 9 plus 16 is 25, and the square root of 25 is 5. So the distance is 5 kilometres.
+1/2 + 1/3 = 3/6 + 2/6 = 5/6. Make the lower numbers equal before adding. => To add one half and one third, make the lower numbers equal first. One half is three sixths, and one third is two sixths. Together they make five sixths.
+Divide ₹600 in the ratio 1 : 2. There are 3 parts of ₹200, so ₹200 and ₹400. => Divide 600 rupees in the ratio 1 to 2. There are 3 parts, and each part is 200 rupees. So the shares are 200 rupees and 400 rupees.
+3 pens cost ₹45. Then 5 pens cost 45/3 × 5 = ₹75. => 3 pens cost 45 rupees, so one pen costs 15 rupees. Then 5 pens cost 75 rupees.
+Profit = selling price − cost price. Profit % is always on the cost price unless the question says something else. Discount % is on the marked price. => Profit is the selling price minus the cost price. Profit per cent is always on the cost price, unless the question says something else. Discount per cent is on the marked price.
+Bought for ₹400 and sold for ₹460: profit 60, and 60/400 = 15%. => A thing is bought for 400 rupees and sold for 460 rupees. The profit is 60 rupees. 60 out of 400 is 15 per cent.
+₹1000 at 10% for 2 years: simple ₹200, compound ₹210. => Put 1000 rupees at 10 per cent for 2 years. Simple interest gives 200 rupees. Compound interest gives 210 rupees.
+₹1100 after one year at 10% is worth 1100/1.10 = ₹1000 today. => You will get 1100 rupees after one year, and the rate is 10 per cent. Divide 1100 by 1.10. It is worth 1000 rupees today.
+Average = total ÷ number of items. The total is the key: total = average × number. => The average is the total divided by the number of items. The total is the key: it is the average times the number.
+Four students average 50. A fifth scores 75. New average = (200 + 75)/5 = 55. => Four students have an average of 50, so their total is 200. A fifth student scores 75, and the total becomes 275. Divide by 5: the new average is 55.
+Keep the units the same. To change km/h to m/s multiply by 5/18. To go back multiply by 18/5. => Keep the units the same. To change kilometres per hour to metres per second, multiply by 5 and divide by 18. To go back, multiply by 18 and divide by 5.
+72 km/h = 72 × 5/18 = 20 m/s. => Take 72 kilometres per hour. 72 divided by 18 is 4, and 4 times 5 is 20. So it is 20 metres per second.
+Average speed = total distance ÷ total time. It is not the average of the speeds. => Average speed is the total distance divided by the total time. It is not the average of the speeds.
+Go 60 km at 30 km/h and return at 60 km/h: 120 km in 2 + 1 = 3 hours, so 40 km/h, not 45. => Go 60 kilometres at 30 kilometres per hour, and return at 60 kilometres per hour. That is 120 kilometres in 2 plus 1, which is 3 hours. So the average speed is 40 kilometres per hour, not 45.
+A 150 m train at 15 m/s passes a pole in 10 s and a 150 m platform in 20 s. => A train is 150 metres long and moves at 15 metres per second. It passes a pole in 10 seconds. It passes a platform of 150 metres in 20 seconds.
+Downstream speed = boat + stream. Upstream speed = boat − stream. => Downstream, add the speed of the stream to the speed of the boat. Upstream, take the speed of the stream away from the speed of the boat.
+12 km/h down and 8 km/h up: boat = 10, stream = 2. => A boat goes 12 kilometres per hour downstream and 8 upstream. The boat's own speed is 10, and the stream's speed is 2.
+If a job takes 10 days, one day does 1/10 of it. Add the daily parts of people who work together. => If a job takes 10 days, one day does one tenth of it. Add the daily parts of people who work together.
+A needs 6 days and B 3 days: 1/6 + 1/3 = 1/2 a day, so 2 days together. => One worker needs 6 days and another needs 3 days. In one day they do one sixth and one third of the job. Together that is one half, so they need 2 days.
+Fill in 4 h, leak empties in 12 h: 1/4 − 1/12 = 1/6, so 6 hours. => A pipe fills a tank in 4 hours, and a leak empties it in 12 hours. One quarter minus one twelfth is one sixth. So the tank fills in 6 hours.
+n² = n × n. A square number can end only in 0, 1, 4, 5, 6 or 9. => The square of a number is the number times itself. A square number can end only in 0, 1, 4, 5, 6 or 9.
+23² = (20 + 3)² = 400 + 120 + 9 = 529. => To square 23, split it into 20 and 3. The square of 20 is 400. Twice 20 times 3 is 120. The square of 3 is 9. The total is 529.
+65²: 6 × 7 = 42, so 4225. 98² = (100 − 2)² = 10000 − 400 + 4 = 9604. => To square 65, multiply 6 by 7 to get 42, and write 25 after it: 4225. To square 98, think of 100 minus 2. 10000 minus 400, plus 4, is 9604.
+144 = 2 × 2 × 2 × 2 × 3 × 3, so the root is 2 × 2 × 3 = 12. => 144 is four 2s and two 3s multiplied together. Take one from each pair: 2 times 2 times 3 is 12. So the root is 12.
+a² − b² = (a + b)(a − b). It turns hard subtraction into easy multiplication. => The difference of two squares is the sum of the two numbers times their difference. It turns hard subtraction into easy multiplication.
+51² − 49² = 100 × 2 = 200. => Take the square of 51 minus the square of 49. The sum of the numbers is 100 and the difference is 2. So the answer is 200.
+Products such as 98 × 102 => Products such as 98 times 102.
+1 + 3 + 5 + 7 = 16 = 4². => 1 plus 3 plus 5 plus 7 is 16, which is the square of 4.
+In a class of 30, 18 like tea, 15 like coffee and 5 like both. Tea or coffee: 18 + 15 − 5 = 28, so 2 like neither. => In a class of 30, 18 like tea, 15 like coffee, and 5 like both. Add 18 and 15, then take away the 5 who were counted twice. 28 like tea or coffee, so 2 like neither.
+A circle cut into slices. The whole is 360° = 100%, so 1% = 3.6°. => A circle cut into slices. The whole circle is 360 degrees, and it stands for 100 per cent. So 1 per cent is 3.6 degrees.
+(new − old) ÷ old × 100. => Take the new value minus the old value. Divide by the old value, and multiply by 100.
+From 250 to 300: 50/250 = 20% rise. => From 250 to 300 the rise is 50. 50 out of 250 is a rise of 20 per cent.
+Share = part ÷ total. Compare fractions by rounding before exact work. => A share is the part divided by the total. Compare fractions by rounding before exact work.
+Remember EJOTY: positions 5, 10, 15, 20, 25 => Remember the letters E, J, O, T and Y. Their positions are 5, 10, 15, 20 and 25.
+Grade points 8 in a 4-credit course and 6 in a 2-credit course: (8 × 4 + 6 × 2)/6 = 44/6 = 7.33. => A student gets grade point 8 in a course of 4 credits, and 6 in a course of 2 credits. 8 times 4 is 32, and 6 times 2 is 12. The total is 44. Divide by the 6 credits: the result is about 7.33.
+Marks 4, 6, 6, 8, 11: mean 35/5 = 7, median 6, mode 6. => The marks are 4, 6, 6, 8 and 11. They add up to 35, and 35 divided by 5 is 7, so the mean is 7. The median is 6 and the mode is 6.
+1101 in base 2 = 8 + 4 + 0 + 1 = 13. => The binary number 1 1 0 1 is 8 plus 4 plus 0 plus 1, which is 13.
+Draw north at the top and move step by step. For the final distance with a right angle, use h² = a² + b². => Draw north at the top and move step by step. When the path makes a right angle, square the two sides, add them, and take the square root. That is the final distance.
+Figure 1: M-P, S-M => Figure 1: M then P in the first statement, S then M in the second.
+Figure 2: P-M, S-M => Figure 2: P then M, and S then M.
+Figure 3: M-P, M-S => Figure 3: M then P, and M then S.
+Figure 4: P-M, M-S => Figure 4: P then M, and M then S.

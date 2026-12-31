@@ -83,8 +83,34 @@ details { margin: 0 0 16px; } summary { cursor: pointer; color: var(--rose); pad
 .crumb { margin: 0 0 6px; font-size: .97rem; color: var(--soft); } .crumb a { color: var(--soft); } .crumb a:hover { color: var(--rose); }
 .task-list-item { list-style: none; margin-left: -1.2em !important; }
 
-/* Videos */
-.markdown-section video { display: block; width: 100%; max-width: 60rem; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--print); margin: 0 0 24px; }
+/* Videos: the lesson player (assets/lesson.js) */
+.lesson { max-width: 60rem; margin: 0 0 28px; border: 1px solid var(--print); background: var(--paper); color: var(--text); display: flex; flex-direction: column; }
+.lesson .top { display: flex; justify-content: space-between; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--print); color: var(--soft); font-size: .9rem; }
+.lesson .stage { position: relative; height: min(32rem, calc(100vh - 21rem)); min-height: 15rem; overflow: auto; padding: 20px 28px 40px; font-size: 1.2rem; line-height: 1.45; }
+.lesson .stage h2 { margin: 0 0 14px; padding: 0; border: 0; font: 700 1.6rem/1.25 var(--slab); color: var(--ink); }
+.lesson .open { min-height: 100%; display: flex; flex-direction: column; justify-content: center; } .lesson .open h2 { font-size: 2.1rem; } .lesson .open p { max-width: 46rem; margin: 0; }
+.lesson .kick { color: var(--rose); font-weight: 600; margin: 0 0 4px; }
+.lesson .wait { visibility: hidden; }
+.lesson .bl { margin: 0 0 14px; } .lesson .bl > b { display: block; color: var(--rose); font-size: 1rem; margin-bottom: 2px; }
+.lesson .bl.box { background: var(--tint); padding: 10px 16px; } .lesson .bl.def { color: var(--ink); font-size: 1.3rem; }
+.lesson .it { padding: 3px 10px; margin: 0 -10px; border-radius: 4px; } .lesson .li { position: relative; padding-left: 28px; } .lesson .li::before { content: ""; position: absolute; left: 10px; top: .78em; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
+.lesson .it.now { background: var(--tint); } .lesson .it strong { color: var(--ink); font-weight: 650; }
+.lesson .word { display: grid; grid-template-columns: 14rem 1fr; gap: 18px; padding: 7px 10px; border-bottom: 1px solid var(--print); border-radius: 0; }
+.lesson .pics { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; } .lesson .pics img { flex: 0 1 34rem; min-width: 0; max-width: 100%; max-height: 25rem; object-fit: contain; background: #fff; margin: 0; }
+.lesson .mermaid { margin: 0; text-align: center; overflow-x: auto; } .lesson .mermaid svg { max-height: 25rem; }
+.lesson .cap { min-height: 4.6em; margin: 0; padding: 10px 28px; border-top: 1px solid var(--print); background: var(--tint); color: var(--ink); font-size: 1.05rem; line-height: 1.45; display: flex; align-items: center; }
+.lesson .line { display: block; height: 5px; background: var(--print); } .lesson .line i { display: block; height: 100%; width: 0; background: var(--rose); }
+.lesson .ctl { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; align-items: center; }
+.lesson .ctl button, .lesson .ctl select { font: inherit; font-size: 1rem; min-height: 44px; padding: 4px 14px; border: 1px solid var(--rose); border-radius: 4px; background: var(--paper); color: var(--ink); cursor: pointer; } .lesson .ctl button:disabled { opacity: .45; cursor: default; }
+.lesson .ctl .play { background: var(--rose); color: var(--paper); font-weight: 600; min-width: 6.5rem; }
+.lesson .ctl label { display: flex; align-items: center; gap: 6px; color: var(--soft); min-width: 0; } .lesson .ctl select { max-width: 11.5rem; min-width: 0; padding: 4px 8px; }
+.lesson .note { margin: 0; padding: 0 16px 12px; color: var(--soft); font-size: .95rem; } .lesson .note:empty { display: none; }
+.lesson.full { position: fixed; inset: 0; z-index: 1000; max-width: none; margin: 0; border: 0; } .lesson.full .stage { flex: 1; height: auto; min-height: 0; } body.cinema { overflow: hidden; }
+@media (max-width: 640px) {
+  .lesson { margin-left: -4px; margin-right: -4px; } .lesson .stage { height: calc(100vh - 27.5rem); padding: 16px 16px 32px; font-size: 1.1rem; } .lesson .stage h2 { font-size: 1.35rem; } .lesson .open h2 { font-size: 1.6rem; } .lesson .bl.def { font-size: 1.15rem; }
+  .lesson .word { grid-template-columns: 1fr; gap: 0; } .lesson .cap { padding: 10px 16px; font-size: 1rem; } .lesson .ctl { padding: 10px; } .lesson .ctl .play { flex: 1; } .lesson .ctl { gap: 6px; } .lesson .ctl .play { min-width: 0; } .lesson .ctl button { padding: 4px 10px; } .lesson .ctl label { flex: 1 1 100%; } .lesson .ctl select { flex: 1; max-width: none; }
+}
+@media print { .lesson { display: none; } }
 .watch { color: var(--soft); } .watch a { font-weight: 600; } .playing > a:first-child { font-weight: 700; }
 
 /* Parts of a topic */

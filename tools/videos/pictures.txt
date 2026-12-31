@@ -52,3 +52,12 @@
 09/03|Layered architecture|encapsulation|Going down, each layer adds its own header. The data link layer also adds a trailer.
 10/07|Membership functions|fuzzy-membership|Triangles and trapeziums for cold, warm and hot. They overlap, so one temperature can be partly warm and partly hot.
 10/09|Single perceptron|and-xor|One straight line can separate the results of and. No single line can do it for ex-or.
+# Paper 1: paper/unit/topic|subtopic|file(s)|what the voice says
+1/02/03|Descriptive and inferential statistics|normal-curve|The normal curve is shaped like a bell. About 68% of the values lie within one standard deviation of the mean, 95% within two, and 99.7% within three.
+1/05/02|Simple and compound interest|simple-vs-compound|Simple interest grows in a straight line. Compound interest curves upwards, because interest is also paid on earlier interest.
+1/05/03|Speed, distance and time|distance-time|On a distance-time graph, a steeper line means a higher speed. A flat line means a stop.
+1/05/04|Quick ways to square|square-of-a-sum|The square of 43 is cut into four parts: 1600, 120, 120 and 9. Together they make 1849.
+1/06/01|Square of opposition|square-of-opposition|The four statements stand at the corners of the square. The lines between them show the relations.
+1/06/02|Venn diagrams|venn-syllogism|The drawing on the left shows a valid argument: the conclusion can be seen. The drawing on the right shows an invalid one: the cross stands on a line, so the conclusion is not certain.
+1/07/02|Mapping of data|chart-types|Here are four chart types side by side. Choose the one that fits the question.
+1/07/03|Percentage change|income-expenditure|This line chart shows income and expenditure for five years. The gap between the lines is the profit.
