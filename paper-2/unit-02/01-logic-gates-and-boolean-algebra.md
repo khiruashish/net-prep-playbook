@@ -573,7 +573,463 @@ Write the result on the wire after each gate. Then simplify. These pairs are ask
 3. The lower gate gives (Y + X′Y′)′ = (Y + X′)′ = XY′.
 4. The OR gate gives X′Y + XY′ = **X ⊕ Y**.
 
+The next section opens each of these four lines and names every law.
+
 **Short way in the exam.** Do not simplify. Put in 00, 01, 10 and 11 and compare the four outputs with the tables you know. Here you get 0, 1, 1, 0: XOR.
+
+### The same circuit, every law explained
+
+Four gates, so four parts. In each part the first line only copies the gate. After that, one law is used in each line.
+
+**Part 1: the middle NOR gate.** Its inputs are X and Y.
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | (X + Y)′ | Rule of the gate: NOR is OR with a bar over everything |
+| 2 | **X′·Y′** | De Morgan: break the bar, change the sign, so + becomes · |
+
+**Part 2: the upper NOR gate.** Its inputs are X and the result of part 1, X′Y′.
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | (X + X′Y′)′ | Rule of the gate: NOR |
+| 2 | ((X + X′)·(X + Y′))′ | Distributive, second form: P + QR = (P + Q)(P + R), with P = X, Q = X′ and R = Y′ |
+| 3 | (1·(X + Y′))′ | Complement: X + X′ = 1, because one of the two is always 1 |
+| 4 | (X + Y′)′ | Identity: 1·P = P |
+| 5 | X′·(Y′)′ | De Morgan: break the bar, change the sign |
+| 6 | **X′Y** | Involution: two bars cancel, so (Y′)′ = Y |
+
+Steps 2 to 4 together are the **redundant literal** law: P + P′Q = P + Q. Once you know it, do them in one line: X + X′Y′ = X + Y′.
+
+**Part 3: the lower NOR gate.** Its inputs are Y and X′Y′. It is part 2 with the letters exchanged.
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | (Y + X′Y′)′ | Rule of the gate: NOR |
+| 2 | ((Y + X′)·(Y + Y′))′ | Distributive, second form |
+| 3 | ((Y + X′)·1)′ | Complement: Y + Y′ = 1 |
+| 4 | (Y + X′)′ | Identity: P·1 = P |
+| 5 | Y′·(X′)′ | De Morgan: break the bar, change the sign |
+| 6 | Y′X | Involution: two bars cancel |
+| 7 | **XY′** | Commutative: the order in AND does not matter |
+
+**Part 4: the OR gate.** Its inputs are X′Y and XY′.
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | X′Y + XY′ | Rule of the gate: OR joins the two results |
+| 2 | **X ⊕ Y** | Definition of XOR: exactly one of the two is 1 |
+
+**Check every wire with numbers.** A table catches any mistake in the algebra.
+
+| X | Y | Middle (X + Y)′ | Upper | Lower | Output |
+|---|---|---|---|---|---|
+| 0 | 0 | 1 | 0 | 0 | **0** |
+| 0 | 1 | 0 | 1 | 0 | **1** |
+| 1 | 0 | 0 | 0 | 1 | **1** |
+| 1 | 1 | 0 | 0 | 0 | **0** |
+
+**A second way for part 2.** Use De Morgan first, and the distributive law after it. The answer must be the same.
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | (X + X′Y′)′ | Rule of the gate: NOR |
+| 2 | X′·(X′Y′)′ | De Morgan: break the bar, change the sign |
+| 3 | X′·(X + Y) | De Morgan inside, then involution |
+| 4 | X′X + X′Y | Distributive, first form: open the bracket |
+| 5 | 0 + X′Y | Complement: X′X = 0 |
+| 6 | **X′Y** | Identity: 0 + P = P |
+
+### How an expert chooses the next law
+
+Look at the expression from top to bottom of this list. Use the first line that fits, then start again.
+
+| What you see | Do this | Law |
+|---|---|---|
+| A long bar over + or · | Break it first | De Morgan |
+| Two bars on the same thing | Remove both | Involution |
+| P next to P′ | Write 1 for +, 0 for · | Complement |
+| 1 or 0 in the expression | Remove it, or let it win | Identity, domination |
+| The same term twice | Keep one | Idempotent |
+| P + PQ | Write P | Absorption |
+| P + P′Q | Write P + Q | Redundant literal |
+| PQ + PQ′ | Write P | Combining |
+| PQ + P′R + QR | Remove QR | Consensus |
+| (P + Q)(P + R) | Write P + QR | Distributive, second form |
+| P′Q + PQ′, or PQ + P′Q′ | Write P ⊕ Q, or P ⊙ Q | Definition of XOR, XNOR |
+
+**Mistakes that cost marks**
+
+- (A + B)′ is **not** A′ + B′. The sign must change too.
+- A bar over a group is not the same as a bar over each letter: (AB)′ = A′ + B′, but A′B′ = (A + B)′.
+- A + A = A, not 2A. A·A = A, not A².
+- You may not "cancel" a letter from both sides as in school algebra.
+
+### Four more circuits, law by law
+
+**Circuit 1: four NAND gates.** G1 has inputs A and B. G2 has A and G1. G3 has B and G1. G4 joins G2 and G3.
+
+![XOR gate built from four NAND gates](../../assets/diagrams/nand-xor.svg)
+
+Call the output of G1 "N", so N = (AB)′. Keep N as one letter for as long as you can.
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | ((A·(AB)′)′·(B·(AB)′)′)′ | The four gates, with N = (AB)′ written out |
+| 2 | A·(AB)′ + B·(AB)′ | De Morgan on the outer bar, then involution on both parts |
+| 3 | (A + B)·(AB)′ | Distributive: take N = (AB)′ out |
+| 4 | (A + B)·(A′ + B′) | De Morgan on (AB)′ |
+| 5 | AA′ + AB′ + BA′ + BB′ | Distributive: open both brackets |
+| 6 | 0 + AB′ + A′B + 0 | Complement: AA′ = 0 and BB′ = 0 |
+| 7 | AB′ + A′B | Identity: drop each 0 |
+| 8 | **A ⊕ B** | Definition of XOR |
+
+**Circuit 2: four NOR gates in the same shape.** G1 has A and B. G2 has A and G1. G3 has B and G1. G4 is a NOR of G2 and G3.
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | ((A + (A + B)′)′ + (B + (A + B)′)′)′ | The four gates |
+| 2 | (A + (A + B)′)·(B + (A + B)′) | De Morgan on the outer bar, then involution on both parts |
+| 3 | AB + (A + B)′ | Distributive, second form backwards: (P + R)(Q + R) = PQ + R |
+| 4 | AB + A′B′ | De Morgan |
+| 5 | **A ⊙ B** | Definition of XNOR |
+
+So four NANDs in this shape give **XOR**, and four NORs give **XNOR**.
+
+**Circuit 3: two NAND gates feed a third.** The inputs are A, B and C, D.
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | ((AB)′·(CD)′)′ | The three gates |
+| 2 | ((AB)′)′ + ((CD)′)′ | De Morgan: break the bar, change the sign |
+| 3 | **AB + CD** | Involution: two bars cancel |
+
+**Rule:** a NAND–NAND circuit is the same as **AND–OR**. In the same way, NOR–NOR is the same as **OR–AND**.
+
+**Circuit 4: an AND gate joins an OR gate and a NAND gate.** Both have the inputs A and B.
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | (A + B)·(AB)′ | The three gates |
+| 2 | (A + B)·(A′ + B′) | De Morgan |
+| 3 | AA′ + AB′ + A′B + BB′ | Distributive |
+| 4 | AB′ + A′B | Complement, then identity |
+| 5 | **A ⊕ B** | Definition of XOR |
+
+In words: "at least one, but not both". That is exactly XOR.
+
+### Practise: 20 circuits with full solutions
+
+Cover the answer. Write one law beside each line. Then open the solution and compare. Your steps may be in another order; only the last line must agree.
+
+#### Easy: one or two laws
+
+**1.** A NOR gate with inputs A and B, then a NOT gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | ((A + B)′)′ | The two gates |
+| 2 | **A + B** | Involution: two bars cancel |
+
+It is an OR gate.
+
+</details>
+
+**2.** A and B each go through a NOT gate, then into a NOR gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | (A′ + B′)′ | The gates |
+| 2 | (A′)′·(B′)′ | De Morgan: break the bar, change the sign |
+| 3 | **AB** | Involution: two bars cancel |
+
+It is an AND gate.
+
+</details>
+
+**3.** A and B each go through a NOT gate, then into a NAND gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | (A′B′)′ | The gates |
+| 2 | (A′)′ + (B′)′ | De Morgan: break the bar, change the sign |
+| 3 | **A + B** | Involution: two bars cancel |
+
+It is an OR gate.
+
+</details>
+
+**4.** B goes through a NOT gate. A and B′ enter a NAND gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | (AB′)′ | The gates |
+| 2 | A′ + (B′)′ | De Morgan: break the bar, change the sign |
+| 3 | **A′ + B** | Involution: two bars cancel |
+
+It is 0 only for A = 1, B = 0. In logic this is "A implies B".
+
+</details>
+
+**5.** A NOR of A and B, and a NOR of A and B′, are joined by an OR gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | (A + B)′ + (A + B′)′ | The gates |
+| 2 | A′B′ + A′B | De Morgan on both, then involution |
+| 3 | A′(B′ + B) | Distributive: take A′ out |
+| 4 | A′·1 | Complement: B′ + B = 1 |
+| 5 | **A′** | Identity: P·1 = P |
+
+B is not needed at all. One NOT gate does the work.
+
+</details>
+
+#### Middle: three or four laws
+
+**6.** AB and AB′ are joined by an OR gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | AB + AB′ | The gates |
+| 2 | A(B + B′) | Distributive |
+| 3 | A·1 | Complement |
+| 4 | **A** | Identity |
+
+This is the combining law, used in every K-map.
+
+</details>
+
+**7.** (A + B) and (A + B′) are joined by an AND gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | (A + B)(A + B′) | The gates |
+| 2 | A + BB′ | Distributive, second form: P + QR = (P + Q)(P + R) |
+| 3 | A + 0 | Complement: BB′ = 0 |
+| 4 | **A** | Identity |
+
+It is the dual of the problem before: exchange + and ·, and the answer keeps its shape.
+
+</details>
+
+**8.** A NAND of A and B, then a NOR of that result with C.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | ((AB)′ + C)′ | The gates |
+| 2 | ((AB)′)′·C′ | De Morgan: break the bar, change the sign |
+| 3 | **ABC′** | Involution: two bars cancel |
+
+The output is 1 for one row only: 110.
+
+</details>
+
+**9.** A NOR of A and B, and a NOR of A and C, enter a third NOR gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | ((A + B)′ + (A + C)′)′ | The gates |
+| 2 | (A + B)(A + C) | De Morgan, then involution twice |
+| 3 | **A + BC** | Distributive, second form |
+
+NOR–NOR is OR–AND.
+
+</details>
+
+**10.** A multiplexer with the select line A has I₀ = B and I₁ = 1.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | A′·B + A·1 | Rule of a 2-to-1 multiplexer: A′·I₀ + A·I₁ |
+| 2 | A′B + A | Identity |
+| 3 | **A + B** | Redundant literal: P + P′Q = P + Q |
+
+The multiplexer works as an OR gate.
+
+</details>
+
+**11.** An XOR of A and B is joined with AB by an OR gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | (A ⊕ B) + AB | The gates |
+| 2 | A′B + AB′ + AB | Definition of XOR |
+| 3 | A′B + A(B′ + B) | Distributive |
+| 4 | A′B + A | Complement, then identity |
+| 5 | **A + B** | Redundant literal: P + P′Q = P + Q |
+
+"Exactly one" or "both" means "at least one".
+
+</details>
+
+**12.** A and (A′ + B) enter an AND gate, and AB′ is added by an OR gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | A(A′ + B) + AB′ | The gates |
+| 2 | AA′ + AB + AB′ | Distributive |
+| 3 | AB + AB′ | Complement: AA′ = 0, then identity |
+| 4 | **A** | Combining |
+
+Three gates and two NOTs do the work of one wire.
+
+</details>
+
+**13.** A NOT of A enters an XOR gate with B.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | A′ ⊕ B | The gates |
+| 2 | (A′)′B + A′B′ | Definition of XOR, with A′ as the first input |
+| 3 | AB + A′B′ | Involution: two bars cancel |
+| 4 | **A ⊙ B** | Definition of XNOR |
+
+A bar on one input of XOR turns it into XNOR.
+
+</details>
+
+#### Expert: longer chains
+
+**14.** A and AB enter an XOR gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | A ⊕ AB | The gates |
+| 2 | A′·AB + A·(AB)′ | Definition of XOR: P′Q + PQ′ with P = A and Q = AB |
+| 3 | 0·B + A·(AB)′ | Complement: A′A = 0 |
+| 4 | A·(AB)′ | Domination: 0·B = 0, then identity |
+| 5 | A(A′ + B′) | De Morgan |
+| 6 | AA′ + AB′ | Distributive |
+| 7 | **AB′** | Complement, then identity |
+
+It is 1 only for A = 1, B = 0.
+
+</details>
+
+**15.** A NAND of A and B, and a NAND of A′ and B′, enter a third NAND gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | ((AB)′·(A′B′)′)′ | The gates |
+| 2 | AB + A′B′ | De Morgan, then involution on both |
+| 3 | **A ⊙ B** | Definition of XNOR |
+
+Use the rule NAND–NAND = AND–OR and you finish in one line.
+
+</details>
+
+**16.** (A′ + B) and (A + B′) enter an AND gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | (A′ + B)(A + B′) | The gates |
+| 2 | A′A + A′B′ + BA + BB′ | Distributive |
+| 3 | A′B′ + AB | Complement twice, identity twice, commutative |
+| 4 | **A ⊙ B** | Definition of XNOR |
+
+"A implies B" and "B implies A" together mean that A equals B.
+
+</details>
+
+**17.** AB, A′C and BC are joined by an OR gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | AB + A′C + BC | The gates |
+| 2 | AB + A′C + BC(A + A′) | Identity and complement: multiply BC by 1 |
+| 3 | AB + A′C + ABC + A′BC | Distributive, then commutative |
+| 4 | (AB + ABC) + (A′C + A′BC) | Commutative and associative: put like terms together |
+| 5 | **AB + A′C** | Absorption, twice |
+
+This is the proof of the consensus law. BC was never needed.
+
+</details>
+
+**18.** (A + B) and (A′ + C) enter an AND gate. Write it as a sum of products.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | (A + B)(A′ + C) | The gates |
+| 2 | AA′ + AC + A′B + BC | Distributive |
+| 3 | AC + A′B + BC | Complement, then identity |
+| 4 | **AC + A′B** | Consensus: BC follows from AC and A′B |
+
+Notice the exchange: C stays with A, and B goes with A′. Learn it as a shortcut.
+
+</details>
+
+**19.** ABC, ABC′ and AB′C are joined by an OR gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | ABC + ABC′ + AB′C | The gates |
+| 2 | ABC + ABC′ + ABC + AB′C | Idempotent: write ABC twice, so that it can be used twice |
+| 3 | AB(C + C′) + AC(B + B′) | Distributive, twice |
+| 4 | AB + AC | Complement, then identity |
+| 5 | **A(B + C)** | Distributive |
+
+Copying a term is allowed, and it is the secret of overlapping K-map groups.
+
+</details>
+
+**20.** A NOR of A and B, and a NOR of A and C, enter a third NOR gate. Call its output P. P and C′ enter a NAND gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | (((A + B)′ + (A + C)′)′·C′)′ | The gates |
+| 2 | ((A + B)(A + C)·C′)′ | De Morgan and involution on P |
+| 3 | ((A + BC)·C′)′ | Distributive, second form |
+| 4 | (AC′ + BCC′)′ | Distributive |
+| 5 | (AC′ + 0)′ | Complement: CC′ = 0, then domination |
+| 6 | (AC′)′ | Identity |
+| 7 | **A′ + C** | De Morgan, then involution |
+
+B disappears. Always simplify the inside before you break the outer bar.
+
+</details>
+
+**To become quick:** do five a day. First with the laws, then with 0s and 1s. When both ways agree, you can trust your answer in the exam.
 
 ### Naming a gate from its waves
 
