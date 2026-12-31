@@ -144,6 +144,8 @@ Many gates made together on a small piece of silicon.
 
 ## Learn
 
+**On this page too:** [Digital computers and types of computers](01-logic-gates-and-boolean-algebra.md?id=digital-computers-and-types-of-computers), with a picture of each type: analog, digital, hybrid, micro, mini, mainframe, super, general and special purpose.
+
 ### The basics
 
 A computer is made of millions of tiny switches. Each switch is off or on. We write off as **0** and on as **1**. One 0 or 1 is a **bit**. Numbers, letters, photos and songs are all stored as long rows of bits.
@@ -1492,6 +1494,280 @@ The three checks in step 6:
 - **ERC** (electrical rule check): are there short circuits or loose wires?
 
 A mistake found on paper is cheap. A mistake found after fabrication costs a lot, so most of the time goes into checking.
+
+### Digital computers and types of computers
+
+**How this topic joins digital logic.** A digital computer is built from the gates on this page, step by step:
+
+```mermaid
+flowchart LR
+  T["Transistor: a switch"] --> G["Logic gate"]
+  G --> B["Adder, multiplexer, flip-flop"]
+  B --> R["ALU, registers, control unit"]
+  R --> C["CPU"]
+  C --> D["Digital computer"]
+```
+
+Micro, mini, mainframe and supercomputers are all digital. They use the same kinds of gates. What changes is how many processors and how much memory they have, and how many people they serve.
+
+Computers are grouped in three ways: by **how they work**, by **size and power**, and by **purpose**. The sheet shows every type. Each one is explained with its own picture below.
+
+![Types of computer in one picture. By working: analog, digital, hybrid. By size: micro, mini, mainframe, super. By purpose: general, special. Other names: workstation, server, embedded](../../assets/diagrams/computer-types-sheet.svg)
+
+```mermaid
+flowchart LR
+  C["Computers"] --> W["By working"]
+  C --> S["By size"]
+  C --> P["By purpose"]
+  W --> W1["Analog, digital, hybrid"]
+  S --> S1["Micro, mini, mainframe, super"]
+  P --> P1["General, special"]
+```
+
+**1. By how they work**
+
+| | Analog | Digital | Hybrid |
+|---|---|---|---|
+| Handles | Values that change smoothly: speed, pressure, temperature | Separate values, 0 and 1 | Both |
+| Main job | **Measures** | **Counts** and calculates | Measures, then calculates |
+| Accuracy | Lower | High | High |
+| Memory | Little or none | Large | Yes |
+| Examples | Needle speedometer, slide rule | Laptop, phone, calculator | Patient monitor in a hospital, petrol pump, flight simulator, factory process control |
+
+*Picture it.* A clock with moving hands shows time smoothly: analog. A clock with number digits jumps from 10:41 to 10:42: digital.
+
+*Hybrid example.* A hospital monitor picks up the heartbeat as a smooth signal, changes it to numbers, and sounds an alarm if the rate is unsafe.
+
+**2. By size and power**
+
+| Type | Users | Where it is used | Examples |
+|---|---|---|---|
+| **Microcomputer** (personal computer) | Usually one | Home, office, classroom | Desktop, laptop, tablet, phone |
+| **Minicomputer** (midrange) | Tens to a few hundred | Small and medium firms, laboratories | DEC PDP-8 and PDP-11, IBM AS/400 |
+| **Mainframe** | Thousands at the same time | Banks, railway booking, insurance, census | IBM Z series |
+| **Supercomputer** | A few very large jobs | Weather forecast, space, nuclear and medical research | PARAM (India, C-DAC), Cray, Frontier |
+
+**Order of power:** micro < mini < mainframe < super.
+
+**Mainframe or supercomputer?** A mainframe does **very many small jobs** together, such as bank payments. A supercomputer does **one huge calculation** as fast as possible. Its speed is given in **FLOPS** (floating-point operations per second); a mainframe's is often given in **MIPS** (million instructions per second).
+
+**Other names you will meet**
+
+- **Workstation:** a strong single-user computer for design, engineering and film work.
+- **Server:** a computer that gives a service (files, web pages, mail) to other computers.
+- **Embedded computer:** a small computer inside another machine, such as a washing machine or a car.
+
+**3. By purpose**
+
+- **General purpose:** does many jobs when you change the program, like a laptop.
+- **Special purpose:** made for one job, like a cash machine or a traffic-light controller. It is quick at that job but cannot easily do another.
+
+**Exam trap.** "Mini" does not mean the smallest. A **micro**computer is smaller than a **mini**computer.
+
+### Analog computer
+
+![Analog computer: a needle speedometer, a thermometer and a smooth signal](../../assets/diagrams/computer-analog.svg)
+
+An **analog computer** works with values that change smoothly, such as speed, heat, pressure or voltage. It does not count. It **measures**, and shows the result on a dial or a scale.
+
+- **Features:** works with a continuous signal, gives the result at once, has little or no memory
+- **Advantages:** very fast for the one job it does; good for things that change all the time; no need to turn the signal into numbers
+- **Disadvantages:** less exact, because you read a needle; hard to store results; each machine does only one kind of work
+- **Uses:** measuring in vehicles, laboratories and factories
+- **Examples:** needle speedometer, mercury thermometer, slide rule, planimeter, and the differential analyser of the 1930s, which solved equations with turning wheels
+
+**Exam note.** Books give the thermometer and the speedometer as examples of analog computers. Strictly, they are analog **measuring instruments**. Choose them if the question asks for an analog example. A thermometer with a number display is digital.
+
+### Digital computer
+
+![Digital computer: a calculator, and a signal that is only 0 or 1](../../assets/diagrams/computer-digital.svg)
+
+A **digital computer** turns everything into the two digits **0 and 1**. It **counts** and calculates with them. Almost every computer you use is digital.
+
+- **Features:** works with separate values, follows a stored program, has a large memory
+- **Advantages:** exact; stores a lot; one machine can do many jobs; data can be copied without loss
+- **Disadvantages:** a real signal such as sound must first be changed into numbers; it needs programs; a very small rounding error is possible
+- **Uses:** office work, banking, teaching, internet, science
+- **Examples:** laptop, desktop, phone, calculator, digital watch, mainframe
+
+**Main parts of a digital computer**
+
+```mermaid
+flowchart LR
+  I["Input: keyboard, mouse"] --> C["CPU: control unit and ALU"]
+  C --> O["Output: screen, printer"]
+  C <--> M["Memory: RAM"]
+  M <--> S["Storage: SSD, hard disk"]
+```
+
+**Micro, mini, mainframe and super are all sizes of digital computer.** So one machine can have three names: a laptop is digital by working, micro by size and general by purpose.
+
+### Hybrid computer
+
+![Hybrid computer: a hospital patient monitor that shows a smooth heartbeat wave and exact numbers](../../assets/diagrams/computer-hybrid.svg)
+
+A **hybrid computer** has both parts. The analog part **measures** a smooth signal. The digital part **calculates**, stores and shows numbers.
+
+- **Features:** takes in a smooth signal and gives an exact number; works at the same moment as the event (real time)
+- **Advantages:** joins the speed of analog with the accuracy and memory of digital
+- **Disadvantages:** costly; harder to build and repair; usually made for one job
+- **Uses:** hospitals, aircraft, petrol stations, factories, weather and defence
+- **Examples:** patient monitor in intensive care, petrol pump, flight simulator, control of a chemical plant
+
+**How the two parts meet**
+
+```mermaid
+flowchart LR
+  A["Heartbeat: smooth signal"] --> B["ADC: analog to digital"]
+  B --> C["Digital part calculates"]
+  C --> D["72 beats a minute"]
+  C --> E["DAC: digital to analog"]
+  E --> F["Alarm sound"]
+```
+
+**ADC** is an analog-to-digital converter. **DAC** does the reverse.
+
+**Three questions to find the type**
+
+| Ask | Yes means |
+|---|---|
+| Does it only show a needle or a level? | Analog |
+| Does it work only with numbers? | Digital |
+| Does it sense a smooth signal **and** calculate with numbers? | Hybrid |
+
+### Microcomputer
+
+![Microcomputers: a desktop, a laptop, a tablet and a phone](../../assets/diagrams/computer-micro.svg)
+
+A **microcomputer** is small and has a **microprocessor**, a whole CPU on one chip. It is also called a personal computer (PC).
+
+- **Features:** usually one user at a time; fits on a desk, in a bag or in a hand
+- **Advantages:** cheap, small, easy to use
+- **Disadvantages:** less power and storage than the larger types
+- **Uses:** home, school, office, shops
+- **Examples:** desktop, laptop, tablet, smartphone; early ones are the Altair 8800, the Apple II and the IBM PC
+
+### Minicomputer
+
+![Minicomputer: one cabinet with lights, switches and tape reels, beside a person](../../assets/diagrams/computer-mini.svg)
+
+A **minicomputer** stands between the micro and the mainframe. Tens to a few hundred people can use it together. It is also called a **midrange** computer.
+
+- **Features:** many users, as large as a cupboard
+- **Advantages:** costs much less than a mainframe; many people share it
+- **Disadvantages:** less power than a mainframe; mostly replaced by servers today
+- **Uses:** laboratories, factories, smaller firms
+- **Examples:** DEC PDP-8, PDP-11 and VAX, IBM AS/400
+
+**Do not be misled by the name.** Some charts show a tiny laptop above the word "minicomputer". That is wrong: a tiny laptop is a **micro**computer. The first minicomputers were "mini" only beside the room-sized machines of the 1960s.
+
+### Mainframe computer
+
+![Mainframe: a row of tall cabinets beside a person](../../assets/diagrams/computer-mainframe.svg)
+
+A **mainframe** serves thousands of users and handles a very large number of small jobs together. It is built to run without a stop.
+
+- **Features:** very large memory, many users, very high reliability
+- **Advantages:** handles huge amounts of data safely; parts can often be changed while it runs
+- **Disadvantages:** very costly; needs a cooled room and trained staff
+- **Uses:** banks, railway and airline booking, insurance, census
+- **Examples:** IBM System/360 (1964), IBM Z series
+
+### Supercomputer
+
+![Supercomputer: many rows of cabinets that fill a hall; a person looks small beside them](../../assets/diagrams/computer-super.svg)
+
+A **supercomputer** is the fastest type. Many thousands of processors work on **one** huge problem together. This is called parallel processing.
+
+- **Features:** speed measured in FLOPS; fills a hall
+- **Advantages:** solves problems that would take other computers years
+- **Disadvantages:** extremely costly; uses a great deal of electricity and cooling; needs special programs
+- **Uses:** weather and climate, space, nuclear research, new medicines, training AI
+- **Examples:** Cray-1 (1976), Frontier and El Capitan (USA), Fugaku (Japan); in India the **PARAM** series of C-DAC, starting with PARAM 8000 in 1991, and Pratyush for weather
+
+**Check the news before the exam.** The list of the fastest supercomputers, **TOP500**, is made twice a year, in June and November, so the first place can change.
+
+### Micro, mini, mainframe and super: the difference
+
+| Point | Micro | Mini | Mainframe | Super |
+|---|---|---|---|---|
+| Size | Desk, bag or hand | A cupboard | A row of cabinets | A hall |
+| Users | Usually one | Tens to a few hundred | Thousands | A few very large jobs |
+| Power | Lowest | Medium | High | Highest |
+| Cost | Lowest | Medium | High | Highest |
+| Best at | Personal work | Work of one department | Very many small jobs | One huge calculation |
+| Speed often given in | GHz of the processor | MIPS | MIPS | FLOPS |
+| Example | Laptop | PDP-11 | IBM Z | PARAM |
+
+### Workstation, server and embedded computer
+
+These names tell you the **job**. They are not steps in the order of size.
+
+**Workstation**
+
+![Workstation: a strong tower with two screens showing a 3D shape and a graph](../../assets/diagrams/computer-workstation.svg)
+
+A strong computer for one person who does heavy work: engineering drawings, film editing, science. **Examples:** Dell Precision, HP Z series.
+
+**Server**
+
+![Servers: racks of many thin computers beside a person](../../assets/diagrams/computer-server.svg)
+
+A computer that gives a service to other computers, which are called **clients**. It stays on day and night. **Examples:** web server, mail server, file server, database server.
+
+**Embedded computer**
+
+![Embedded computer: a small chip inside a washing machine](../../assets/diagrams/computer-embedded.svg)
+
+A small computer hidden inside another machine. It runs one fixed program. **Examples:** washing machine, microwave oven, car brakes, smart meter, traffic light.
+
+### General-purpose and special-purpose computers
+
+**General purpose**
+
+![General-purpose computer: one laptop that runs many different programs](../../assets/diagrams/computer-general.svg)
+
+A **general-purpose computer** is one machine for many jobs. Change the program and it does other work.
+
+- **Features:** runs many different programs; you can add and remove them
+- **Advantages:** one machine is enough for writing, sums, films and mail; new work needs only new software
+- **Disadvantages:** not the best at any single job; needs more memory and power than a machine with one job
+- **Uses:** home, school, office, research
+- **Examples:** laptop, desktop, phone; most mainframes too
+
+**Special purpose**
+
+![Special-purpose computer: a cash machine](../../assets/diagrams/computer-special.svg)
+
+A **special-purpose computer** is made for one job. Its program is usually fixed inside it.
+
+- **Features:** one task, fixed program, only the parts that the task needs
+- **Advantages:** quick and reliable at its job; simple to use; can be small and use little power
+- **Disadvantages:** cannot easily do other work; a new job often needs a new machine
+- **Uses:** banks, stations, roads, hospitals, home machines
+- **Examples:** cash machine (ATM), ticket machine, traffic-light controller, washing-machine controller
+
+| Point | General purpose | Special purpose |
+|---|---|---|
+| Jobs | Many | One |
+| Program | You can change it | Usually fixed |
+| Speed for that job | Good | Very good |
+| Cost of a change | Low: new software | High: often a new machine |
+
+### All types on one page
+
+| Type | Remember it as | Example |
+|---|---|---|
+| Analog | Measures | Needle speedometer |
+| Digital | Counts | Laptop |
+| Hybrid | Measures and counts | Patient monitor |
+| Micro | One person | Phone |
+| Mini | One department | PDP-11 |
+| Mainframe | A whole bank | IBM Z |
+| Super | One huge sum | PARAM |
+| Workstation | One expert | 3D design computer |
+| Server | Serves others | Web server |
+| Embedded | Hidden inside | Washing machine |
 
 ## Examples
 
