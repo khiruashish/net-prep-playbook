@@ -5,6 +5,7 @@ import os, re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 exec(open('circuits.py').read())
 exec(open('others.py').read())
+exec(open('blocks.py').read())
 exec(open('practice.py').read())
 exec(open('kmap_practice.py').read())
 for d in D.all: d.save()

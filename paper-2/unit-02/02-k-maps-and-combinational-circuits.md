@@ -330,11 +330,61 @@ flowchart TD
 
 The last row is 1 + 1 = 10 in binary: write 0, carry 1. Sum is XOR and Carry is AND. A **full adder** adds the incoming carry too: S = A ⊕ B ⊕ C, carry out = AB + C(A ⊕ B).
 
-Join 4 full adders in a row to add 4-bit numbers. This **ripple-carry adder** is slow because each stage waits for the one before. A **carry look-ahead adder** works out the carries together.
+**Full adder: logic table**
 
-A **subtractor** uses the same adder: A − B = A + B′ + 1.
+| A | B | Cin | How many 1s | Sum | Cout |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 1 | 0 |
+| 0 | 1 | 1 | 2 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 2 | 0 | 1 |
+| 1 | 1 | 0 | 2 | 0 | 1 |
+| 1 | 1 | 1 | 3 | 1 | 1 |
+
+Read "how many 1s" in binary: 0 = 00, 1 = 01, 2 = 10, 3 = 11. The left bit is Cout and the right bit is Sum. So the sum is 1 for an **odd** number of 1s, and the carry is 1 for **two or more**.
 
 **Asked in:** [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q38.
+
+### Binary adder: 4 bits
+
+A half adder and a full adder work on **one column**. A **binary adder** adds two whole numbers. Put one full adder on each column, and send each carry to the next column on the left.
+
+![4-bit binary adder: four full adders in a row, each carry goes to the next adder on the left](../../assets/diagrams/binary-adder-4-bit.svg)
+
+*FA is a full adder. The first carry is 0, so the adder on the right could also be a half adder.*
+
+**Worked example.** 6 + 7: A = 0110 and B = 0111. Start at column 0, on the right.
+
+| Column | A | B | Carry in | Total | S | Carry out |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 1 | 0 | 1 | 1 | 0 |
+| 1 | 1 | 1 | 0 | 2 | 0 | 1 |
+| 2 | 1 | 1 | 1 | 3 | 1 | 1 |
+| 3 | 0 | 0 | 1 | 1 | 1 | 0 |
+
+Read S from column 3 down to column 0: **1101**, which is 13. The last carry C₄ is 0. It would be 1 for a sum above 15.
+
+- **Ripple-carry adder:** the circuit above. It is simple but slow, because each column waits for the carry of the column before.
+- **Carry look-ahead adder:** works out all the carries together. It is faster, but needs more gates.
+
+### Half adder, full adder and binary adder: the difference
+
+| Point | Half adder | Full adder | 4-bit binary adder |
+|---|---|---|---|
+| Adds | 2 bits | 3 bits | Two 4-bit numbers |
+| Carry from the right | No | Yes, Cin | Yes, C₀ |
+| Inputs | 2: A, B | 3: A, B, Cin | 9: four A, four B, C₀ |
+| Outputs | 2: Sum, Carry | 2: Sum, Cout | 5: four S, C₄ |
+| Rows in the table | 2² = 4 | 2³ = 8 | 2⁹ = 512, so nobody writes it |
+| Sum | A ⊕ B | A ⊕ B ⊕ Cin | One full adder for each column |
+| Carry | AB | AB + Cin(A ⊕ B) | Passed to the left |
+| Made of | 1 XOR, 1 AND | 2 XOR, 2 AND, 1 OR | 4 full adders |
+| Same thing from | Only gates | 2 half adders and 1 OR | 3 full adders and 1 half adder, if C₀ is 0 |
+| NAND gates only | 5 | 9 | 36 |
+
+**Remember:** half = no carry comes in. Full = a carry comes in. Binary adder = many full adders in a row.
 
 ### Half subtractor and full subtractor
 
@@ -384,6 +434,43 @@ A **full subtractor** also takes the borrow from the column before, called Z:
 
 **One circuit for both jobs.** Computers rarely build a separate subtractor. They pass each bit of B through an XOR gate with a control line M, and also send M into the first carry. M = 0 gives A + B. M = 1 gives A + B′ + 1, which is A − B in 2's complement.
 
+### Binary subtractor: 4 bits
+
+A **binary subtractor** finds A − B for two whole numbers. There are two ways to build it.
+
+**Way 1: a chain of full subtractors.** Each borrow goes to the next column on the left.
+
+![4-bit binary subtractor: four full subtractors in a row, each borrow goes to the next one on the left](../../assets/diagrams/binary-subtractor-4-bit.svg)
+
+*FS is a full subtractor. Z is the borrow.*
+
+**Worked example.** 9 − 3: A = 1001 and B = 0011. If a total is below 0, write it with a borrow: −1 gives difference 1, −2 gives 0, and both borrow 1.
+
+| Column | A | B | Borrow in | A − B − borrow | D | Borrow out |
+|---|---|---|---|---|---|---|
+| 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 0 | −1 | 1 | 1 |
+| 2 | 0 | 0 | 1 | −1 | 1 | 1 |
+| 3 | 1 | 0 | 1 | 0 | 0 | 0 |
+
+D from column 3 to column 0 is **0110**, which is 6. A last borrow of 1 would mean that A is smaller than B.
+
+**Way 2: the adder with 2's complement.** A − B = A + B′ + 1. This is what computers do, because one circuit then adds and subtracts: the adder-subtractor above.
+
+### Half, full and binary subtractor: the difference
+
+| Point | Half subtractor | Full subtractor | 4-bit binary subtractor |
+|---|---|---|---|
+| Finds | A − B | A − B − Z | One 4-bit number minus another |
+| Borrow from the right | No | Yes, Z | Yes, along the chain |
+| Inputs | 2 | 3 | 9 |
+| Outputs | 2: D, Borrow | 2: D, Borrow | 5: four D, last borrow |
+| Difference | A ⊕ B | A ⊕ B ⊕ Z | One full subtractor for each column |
+| Borrow | A′B | A′B + (A ⊕ B)′Z | Passed to the left |
+| Made of | 1 XOR, 1 AND, 1 NOT | 2 XOR, 2 AND, 1 OR, 2 NOT | 4 full subtractors, or 4 full adders and 4 NOT gates |
+
+**Adder against subtractor.** The sum and the difference use the **same** XOR gates. Only the second output is different: carry = AB, but borrow = **A′B**.
+
 ### Controlled inverter
 
 A **controlled inverter** passes a word unchanged or flips every bit, as one control line C says. It is a row of XOR gates, because A ⊕ 0 = A and A ⊕ 1 = A′.
@@ -415,6 +502,34 @@ A **2-to-4 decoder** has 2 inputs and 4 outputs. For input 10 only output number
 
 *Exactly one output is 1 for each input pair.*
 
+**2-to-4 decoder: logic table**
+
+| A | B | D₀ | D₁ | D₂ | D₃ | Gate |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 1 | 0 | 0 | 0 | A′B′ |
+| 0 | 1 | 0 | 1 | 0 | 0 | A′B |
+| 1 | 0 | 0 | 0 | 1 | 0 | AB′ |
+| 1 | 1 | 0 | 0 | 0 | 1 | AB |
+
+**3-to-8 decoder**
+
+![3-to-8 decoder: three NOT gates and eight 3-input AND gates, one for each input pattern](../../assets/diagrams/decoder-3-to-8.svg)
+
+| A | B | C | Output on | D₀ | D₁ | D₂ | D₃ | D₄ | D₅ | D₆ | D₇ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | **D₀** | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | **D₁** | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | 0 | **D₂** | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | **D₃** | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 0 | **D₄** | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 1 | 0 | 1 | **D₅** | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 1 | 1 | 0 | **D₆** | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 1 | 1 | 1 | **D₇** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+
+The 1s make a diagonal line: input number k turns on output k and nothing else. A 3-to-8 decoder is also called **binary to octal**, and the 74138 is a well-known chip. The outputs of the 74138 are active low, so its chosen line is 0.
+
+**Enable input E.** With E = 0 every output is 0. With E = 1 the decoder works. Enable lines let you join small decoders: two 3-to-8 decoders and one NOT gate make a 4-to-16 decoder.
+
 **Worked example.** Build F(A, B) = Σ(1, 2) with a 2-to-4 decoder: OR outputs 1 and 2. This is XOR.
 
 **Worked example.** An 8-to-1 multiplexer from 2-to-1 ones needs 4 + 2 + 1 = **7**.
@@ -441,6 +556,55 @@ Y₁ is 1 for lines 2 and 3, so Y₁ = D₂ + D₃. Y₀ is 1 for lines 1 and 3,
 - **Two lines are on.** D₁ and D₂ together give 11, which means line 3: wrong. A **priority encoder** looks only at the highest active line, so it gives 10.
 - **No line is on.** The output is 00, the same as for D₀. A **valid** bit V = D₀ + D₁ + D₂ + D₃ tells the two cases apart.
 
+**Priority encoder: 4 lines to 2**
+
+D₃ is the most important line. Lower lines are not even looked at when a higher one is on.
+
+![4-to-2 priority encoder: Y1 is D3 or D2, Y0 is D3 or D1 with D2 inverted, and V is the OR of all four lines](../../assets/diagrams/priority-encoder-4-to-2.svg)
+
+| D₃ | D₂ | D₁ | D₀ | Y₁ | Y₀ | V |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | X | X | 0 |
+| 0 | 0 | 0 | 1 | 0 | 0 | 1 |
+| 0 | 0 | 1 | X | 0 | 1 | 1 |
+| 0 | 1 | X | X | 1 | 0 | 1 |
+| 1 | X | X | X | 1 | 1 | 1 |
+
+- X on the left means "0 or 1, it does not matter".
+- **Y₁ = D₃ + D₂.** **Y₀ = D₃ + D₁D₂′.** The part D₂′ stops D₁ when D₂ is on.
+- **V = D₃ + D₂ + D₁ + D₀.** If V = 0, no line is on, so do not read Y.
+
+**Encoder: 8 lines to 3**
+
+![8-to-3 encoder: three 4-input OR gates; Y2 takes lines 4 to 7, Y1 takes 2, 3, 6, 7 and Y0 takes 1, 3, 5, 7](../../assets/diagrams/encoder-8-to-3.svg)
+
+| Active line | Y₂ | Y₁ | Y₀ |
+|---|---|---|---|
+| D₀ | 0 | 0 | 0 |
+| D₁ | 0 | 0 | 1 |
+| D₂ | 0 | 1 | 0 |
+| D₃ | 0 | 1 | 1 |
+| D₄ | 1 | 0 | 0 |
+| D₅ | 1 | 0 | 1 |
+| D₆ | 1 | 1 | 0 |
+| D₇ | 1 | 1 | 1 |
+
+- Y₂ = D₄ + D₅ + D₆ + D₇
+- Y₁ = D₂ + D₃ + D₆ + D₇
+- Y₀ = D₁ + D₃ + D₅ + D₇
+
+To find each OR gate, read down one column of the table and take the lines with a 1.
+
+**Encoder against decoder**
+
+| Point | Encoder | Decoder |
+|---|---|---|
+| Inputs | 2ⁿ | n |
+| Outputs | n | 2ⁿ |
+| Job | Line to number | Number to line |
+| Gates inside | OR | AND, and NOT |
+| Example | Keyboard | Choosing a memory chip |
+
 **Sizes to remember:** octal to binary is 8-to-3. Decimal to BCD is 10-to-4, as in a calculator keyboard.
 
 ### Comparator, worked
@@ -459,6 +623,25 @@ A **magnitude comparator** compares two numbers and turns on one of three output
 - A < B is A′B. A > B is AB′. A = B is XNOR.
 - **Longer numbers:** start at the highest bit. The first place where the bits differ decides. This is how you compare 5,812 and 5,790 too.
 - **Two-bit equal:** (A₁ ⊙ B₁)·(A₀ ⊙ B₀). All places must match.
+
+**2-bit comparator: logic table.** The row is A, the column is B, and the cell is the output that is 1.
+
+| A₁A₀ \\ B₁B₀ | 00 | 01 | 10 | 11 |
+|---|---|---|---|---|
+| **00** | A = B | A < B | A < B | A < B |
+| **01** | A > B | A = B | A < B | A < B |
+| **10** | A > B | A > B | A = B | A < B |
+| **11** | A > B | A > B | A > B | A = B |
+
+- **A > B** = A₁B₁′ + (A₁ ⊙ B₁)A₀B₀′. The high bits win. If they are equal, the low bits decide.
+- **A < B** = A₁′B₁ + (A₁ ⊙ B₁)A₀′B₀
+- **A = B** = (A₁ ⊙ B₁)(A₀ ⊙ B₀)
+
+![The "greater than" part of a 2-bit comparator: an XNOR gate, two AND gates and an OR gate](../../assets/diagrams/kmap-practice-19.svg)
+
+*The A > B part. Here the first number is AB and the second is CD.*
+
+**Build only two outputs.** If A > B and A = B are both 0, then A < B must be 1. So A < B is the NOR of the other two.
 
 **Counting rows.** Two n-bit numbers have 2²ⁿ pairs. In 2ⁿ of them A = B, and the rest are shared equally. For n = 2: 16 pairs, 4 equal, 6 with A < B and 6 with A > B.
 
@@ -491,6 +674,8 @@ Many chips also have an **enable** (strobe) input. If it is off, the output does
 | 8‑to‑1 | 8 | 3 | 74151 |
 | 16‑to‑1 | 16 | 4 | 74150 |
 | 32‑to‑1 | 32 | 5 | Built from smaller ones |
+
+**Count all the lines.** A 4-to-1 MUX has 4 data inputs and 2 selection lines, so 6 inputs in all and 1 output. An 8-to-1 MUX has 8 + 3 = 11 inputs and 1 output.
 
 Every size has **one** output. Inside, there is one AND gate for each data input, and one OR gate. The 74157 holds four multiplexers in one chip, and the 74153 holds two.
 
@@ -572,6 +757,40 @@ Small ones choose first, and another one chooses among the winners, like a knock
 | Place | At the sender | At the receiver |
 
 **Exam trap.** An **encoder** also has 2ⁿ inputs, but it has n outputs and no selection lines. It gives the **number** of the active input. A multiplexer gives the **data** on the chosen input.
+
+### Demultiplexer: what it is and how it works
+
+A **demultiplexer (DEMUX)** has **one** data input D and many outputs. The selection lines decide which output gets D. All the other outputs stay 0. Another name is **data distributor**.
+
+A post office is a good picture: one bag of letters comes in, and the address decides the street.
+
+![1-to-4 demultiplexer: the data line D goes to four 3-input AND gates, and S1 and S0 open one of them](../../assets/diagrams/demux-1-to-4.svg)
+
+**1-to-4 demultiplexer: logic table**
+
+| S₁ | S₀ | Y₀ | Y₁ | Y₂ | Y₃ | Equation |
+|---|---|---|---|---|---|---|
+| 0 | 0 | **D** | 0 | 0 | 0 | Y₀ = S₁′S₀′D |
+| 0 | 1 | 0 | **D** | 0 | 0 | Y₁ = S₁′S₀D |
+| 1 | 0 | 0 | 0 | **D** | 0 | Y₂ = S₁S₀′D |
+| 1 | 1 | 0 | 0 | 0 | **D** | Y₃ = S₁S₀D |
+
+**Sizes**
+
+| DEMUX | Data input | Selection lines | Outputs |
+|---|---|---|---|
+| 1-to-2 | 1 | 1 | 2 |
+| 1-to-4 | 1 | 2 | 4 |
+| 1-to-8 | 1 | 3 | 8 |
+| 1-to-16 | 1 | 4 | 16 |
+
+**Worked example.** D = 1 and S₁S₀ = 10. The number is 2, so Y₂ = 1 and Y₀ = Y₁ = Y₃ = 0. If D changes to 0, all four outputs are 0.
+
+**DEMUX and decoder are the same gates.** Put D = 1 all the time, and the circuit is a 2-to-4 decoder. Use the enable input of a decoder as D, and it is a demultiplexer.
+
+**Good points:** one line serves many places, and it is easy to build. **Weak points:** only one output works at a time, and it needs the same selection number as the sender.
+
+**Uses:** the receiving end of a shared line, sending data to one of many devices, serial to parallel conversion with a register.
 
 ### Selection lines from a number
 
