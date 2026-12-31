@@ -452,6 +452,31 @@ flowchart TD
 
 The kernel offers: **scheduling** (order), **buffering** (hold data between fast and slow), **caching** (keep a copy), **spooling** (queue print jobs on disk) and error handling.
 
+### Buffer and spooling: the difference
+
+A **buffer** is a small area of memory, in RAM or on disk, that holds data on its way in or out. A **spool** is a queue of whole jobs, usually on disk, for a device that can serve only one job at a time.
+
+A buffer is like a bucket under a slow tap. A spool is like a tray of papers waiting for one clerk.
+
+```mermaid
+flowchart LR
+  A["Program 1"] --> S["Spool on disk: job 1, job 2, job 3"]
+  B["Program 2"] --> S
+  C["Program 3"] --> S
+  S --> P["Printer: one job at a time"]
+```
+
+| Point | Buffer | Spool |
+|---|---|---|
+| Holds | A part of the data | Whole jobs |
+| Place | Usually RAM | Usually disk |
+| Main reason | The two sides have different speeds | The device cannot be shared by two jobs at once |
+| Example | Keys you type, a video that loads ahead | Print queue |
+
+**Advantage of spooling:** you can send a document to the printer and go on working. **Disadvantage:** it needs disk space, and a job may wait long.
+
+**Exam note.** Some questions describe spooling as "placing items in a buffer so that a device can take them when it is ready". Accept that as true. A statement that a buffer is **not** an area in RAM or on disk is false.
+
 ### Files on tape: the best order
 
 On a tape you must pass all earlier files. If all are used equally often, store them **shortest first**.
@@ -1236,6 +1261,21 @@ Both are true. The real reason for A is that a tape has to be wound past all the
 <details><summary>Show answer</summary>
 
 **(D)** Under UNIX semantics, in contrast, writes are visible at once.
+
+</details>
+
+**Q10.** *Buffer and spool.* Read the two statements. **I.** A buffer can be an area of RAM that holds data between a fast part and a slow part. **II.** Spooling lets several programs print to the same printer page by page at the same moment.
+
+- (A) Both are true
+- (B) Only I is true
+- (C) Only II is true
+- (D) Both are false
+
+<details><summary>Show answer</summary>
+
+**(B)** Only I is true
+
+The spool keeps whole jobs in a queue. The printer still prints one job at a time.
 
 </details>
 

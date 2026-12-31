@@ -2,7 +2,7 @@
 
 [All question pages](README.md)
 
-66 original practice questions, topic by topic in syllabus order. They are not previous-year questions. Then take the [25-question unit test](../paper-2/05-system-software-operating-system.md?id=unit-test).
+67 original practice questions, topic by topic in syllabus order. They are not previous-year questions. Then take the [25-question unit test](../paper-2/05-system-software-operating-system.md?id=unit-test).
 
 ## 1. System software
 
@@ -815,7 +815,7 @@ CPU use falls further. The cure is to run fewer processes or add memory.
 
 ## 8. Storage and files
 
-[Read this topic](../paper-2/unit-05/08-storage-and-files.md) before you try questions 43 to 51.
+[Read this topic](../paper-2/unit-05/08-storage-and-files.md) before you try questions 43 to 52.
 
 **Q43.** *FCFS.* The head is at track 40. Requests in order: 60, 20, 90. How far does the head move with FCFS?
 
@@ -971,11 +971,26 @@ Both are true. The real reason for A is that a tape has to be wound past all the
 
 </details>
 
+**Q52.** *Buffer and spool.* Read the two statements. **I.** A buffer can be an area of RAM that holds data between a fast part and a slow part. **II.** Spooling lets several programs print to the same printer page by page at the same moment.
+
+- (A) Both are true
+- (B) Only I is true
+- (C) Only II is true
+- (D) Both are false
+
+<details><summary>Show answer</summary>
+
+**(B)** Only I is true
+
+The spool keeps whole jobs in a queue. The printer still prints one job at a time.
+
+</details>
+
 ## 9. Security and virtual machines
 
-[Read this topic](../paper-2/unit-05/09-security-and-virtual-machines.md) before you try questions 52 to 57.
+[Read this topic](../paper-2/unit-05/09-security-and-virtual-machines.md) before you try questions 53 to 58.
 
-**Q52.** *Access list.* In an access matrix the rows are users and the columns are files. Storing it by **rows** gives
+**Q53.** *Access list.* In an access matrix the rows are users and the columns are files. Storing it by **rows** gives
 
 - (A) capability lists
 - (B) log files
@@ -990,7 +1005,7 @@ By columns, each file has its access control list.
 
 </details>
 
-**Q53.** *Threats.* Match each threat with its idea.
+**Q54.** *Threats.* Match each threat with its idea.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -1014,7 +1029,7 @@ A buffer overflow can overwrite the return address.
 
 </details>
 
-**Q54.** *Passwords.* Which are good ideas?
+**Q55.** *Passwords.* Which are good ideas?
 
 - **A.** Store only a hash with a random salt
 - **B.** Use a second factor, such as a code on the phone
@@ -1036,7 +1051,7 @@ The salt makes ready-made tables of hashes useless.
 
 </details>
 
-**Q55.** *Virtual machines.* Match each word with its meaning.
+**Q56.** *Virtual machines.* Match each word with its meaning.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -1060,7 +1075,7 @@ Containers share the kernel of the host and are lighter.
 
 </details>
 
-**Q56.** *Access rights.* Revoking a right is generally harder with capability lists than with access lists because
+**Q57.** *Access rights.* Revoking a right is generally harder with capability lists than with access lists because
 
 - (A) Capabilities cannot be protected
 - (B) Access lists are kept with each user
@@ -1073,7 +1088,7 @@ Containers share the kernel of the host and are lighter.
 
 </details>
 
-**Q57.** *User authentication.* The main purpose of adding a random salt to each password before hashing is to
+**Q58.** *User authentication.* The main purpose of adding a random salt to each password before hashing is to
 
 - (A) Remove the need to protect the password file
 - (B) Make the hash shorter
@@ -1088,9 +1103,9 @@ Containers share the kernel of the host and are lighter.
 
 ## 10. Linux and Windows
 
-[Read this topic](../paper-2/unit-05/10-linux-and-windows.md) before you try questions 58 to 61.
+[Read this topic](../paper-2/unit-05/10-linux-and-windows.md) before you try questions 59 to 62.
 
-**Q58.** *chmod.* What does chmod 640 file allow?
+**Q59.** *chmod.* What does chmod 640 file allow?
 
 - (A) Owner reads, group writes, others run
 - (B) Owner reads and writes, group reads, others nothing
@@ -1105,7 +1120,7 @@ Containers share the kernel of the host and are lighter.
 
 </details>
 
-**Q59.** *Commands.* Match each UNIX command with its use.
+**Q60.** *Commands.* Match each UNIX command with its use.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -1129,7 +1144,7 @@ cat shows a file and cp copies one.
 
 </details>
 
-**Q60.** *Pipe.* What does the command line ls ∣ wc -l give?
+**Q61.** *Pipe.* What does the command line ls ∣ wc -l give?
 
 - (A) The longest file name
 - (B) The size of the folder in bytes
@@ -1144,7 +1159,7 @@ ls writes one name on each line, and wc -l counts lines.
 
 </details>
 
-**Q61.** *Linux.* Which are true?
+**Q62.** *Linux.* Which are true?
 
 - **A.** The kernel can load modules while running
 - **B.** Devices appear as files in /dev
@@ -1168,9 +1183,9 @@ fork copies the process. exec loads a new program.
 
 ## 11. Distributed systems
 
-[Read this topic](../paper-2/unit-05/11-distributed-systems.md) before you try questions 62 to 66.
+[Read this topic](../paper-2/unit-05/11-distributed-systems.md) before you try questions 63 to 67.
 
-**Q62.** *Distributed words.* Match each word with its meaning.
+**Q63.** *Distributed words.* Match each word with its meaning.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -1194,7 +1209,7 @@ Copies help against failures, but they must be kept equal.
 
 </details>
 
-**Q63.** *Lamport clock.* A process has the clock value 7 and receives a message with the time stamp 12. What is its new value?
+**Q64.** *Lamport clock.* A process has the clock value 7 and receives a message with the time stamp 12. What is its new value?
 
 - (A) 8
 - (B) 12
@@ -1209,7 +1224,7 @@ max(7, 12) + 1 = 13.
 
 </details>
 
-**Q64.** *Mutual exclusion.* How many messages does Ricart-Agrawala need for one entry with 8 processes?
+**Q65.** *Mutual exclusion.* How many messages does Ricart-Agrawala need for one entry with 8 processes?
 
 - (A) 21
 - (B) 16
@@ -1224,7 +1239,7 @@ max(7, 12) + 1 = 13.
 
 </details>
 
-**Q65.** *Stateless servers.* Read the assertion and the reason, then choose.
+**Q66.** *Stateless servers.* Read the assertion and the reason, then choose.
 
 - **Assertion A:** A stateless file server recovers easily after a crash.
 - **Reason R:** It keeps no facts about its clients between two requests.
@@ -1244,7 +1259,7 @@ Each request brings everything that is needed. NFS worked in this way for a long
 
 </details>
 
-**Q66.** *Distributed file systems.* A file keeps the same name when it is moved to another server. This property is
+**Q67.** *Distributed file systems.* A file keeps the same name when it is moved to another server. This property is
 
 - (A) Statelessness
 - (B) Location independence

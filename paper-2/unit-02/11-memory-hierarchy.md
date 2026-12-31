@@ -428,6 +428,7 @@ If the block does not start at 0: last = first + size − 1. An 8K block that st
 - **Advantage:** very cheap for each bit, holds many terabytes, and lasts for years.
 - **Disadvantage:** slow to find one item, because the tape must be wound to it.
 - **Used in:** backup and archives of banks and data centres.
+- **Size in class notes:** 12.5 mm to 25 mm wide and 500 m to 1200 m long. Audio and video cassettes are also magnetic tape.
 
 #### Floppy disk
 
@@ -435,6 +436,14 @@ If the block does not start at 0: last = first + size − 1. An 8K block that st
 - **Advantage:** was cheap and easy to carry.
 - **Disadvantage:** very small, slow and easily damaged. It is out of use now.
 - **Used in:** old PCs.
+
+| Floppy size | Capacity often given |
+|---|---|
+| 8 inch | 80 KB to 242 KB (early disks) |
+| 5.25 inch | 1.2 MB (high density) |
+| 3.5 inch | 1.44 MB (high density) |
+
+The disk became smaller, but it held more.
 
 **Worked example.** 2 sides × 80 tracks × 18 sectors × 512 bytes = 1,474,560 bytes, which is sold as 1.44 MB.
 
@@ -459,6 +468,8 @@ An **optical disc** is read with a **laser**. The surface has tiny **pits** and 
 | **DVD** | Digital versatile disc | Red, 650 nm | 4.7 GB (one layer), 8.5 GB (two) |
 | **BD** | Blu-ray disc | Blue-violet, 405 nm | 25 GB (one layer), 50 GB (two) |
 | **HVD** | Holographic versatile disc | Green and red together | Planned for terabytes; never sold widely |
+
+**HVD in class notes:** the figures often given are up to **3.9 TB** and about 1 gigabit per second.
 
 **Why does Blu-ray hold more?** Its laser has a **shorter wavelength**, so it can read smaller pits that are closer together.
 
@@ -1864,6 +1875,21 @@ TB to PB to EB is 2 steps of 2¹⁰ each, so 2²⁰.
 **(D)** Word, block, page
 
 The unit grows as you go down: word, then block, then page.
+
+</details>
+
+**Q23.** *Order of size.* Which order goes from the smallest to the largest usual capacity?
+
+- (A) CD, 3.5-inch floppy, DVD, Blu-ray
+- (B) 3.5-inch floppy, CD, DVD, Blu-ray
+- (C) 3.5-inch floppy, DVD, CD, Blu-ray
+- (D) CD, DVD, Blu-ray, 3.5-inch floppy
+
+<details><summary>Show answer</summary>
+
+**(B)** 3.5-inch floppy, CD, DVD, Blu-ray
+
+1.44 MB, 700 MB, 4.7 GB and 25 GB.
 
 </details>
 

@@ -4,7 +4,7 @@ A workbook for UGC NET **Paper 1** and **Paper 2, Computer Science and Applicati
 
 - **127 topic pages.** Each one holds the lesson and its practice questions. Paper 2 topics also have exam notes and the past-paper questions on the topic. Paper 2 starts from zero, so no computer background is needed.
 - **20 unit pages.** Each one has the topic list, short revision notes and a 25-question test.
-- **818 practice questions** inside the topics, 500 in the unit tests, and three mock tests.
+- **834 practice questions** inside the topics, 500 in the unit tests, and three mock tests.
 
 ## Paper 1
 

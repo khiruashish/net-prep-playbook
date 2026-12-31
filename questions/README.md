@@ -24,10 +24,10 @@ For past papers, open [past papers by year](../previous-papers/README.md).
 | Unit | Topics | Questions | Unit test |
 |---|---|---|---|
 | [1. Discrete Structures and Optimization](paper-2-unit-01.md) | 8 | 54 | [25 questions](../paper-2/01-discrete-structures-optimization.md?id=unit-test) |
-| [2. Computer System Architecture](paper-2-unit-02.md) | 13 | 147 | [25 questions](../paper-2/02-computer-system-architecture.md?id=unit-test) |
+| [2. Computer System Architecture](paper-2-unit-02.md) | 13 | 162 | [25 questions](../paper-2/02-computer-system-architecture.md?id=unit-test) |
 | [3. Programming Languages and Computer Graphics](paper-2-unit-03.md) | 9 | 50 | [25 questions](../paper-2/03-programming-languages-graphics.md?id=unit-test) |
 | [4. Database Management Systems](paper-2-unit-04.md) | 9 | 58 | [25 questions](../paper-2/04-database-management-systems.md?id=unit-test) |
-| [5. System Software and Operating System](paper-2-unit-05.md) | 11 | 66 | [25 questions](../paper-2/05-system-software-operating-system.md?id=unit-test) |
+| [5. System Software and Operating System](paper-2-unit-05.md) | 11 | 67 | [25 questions](../paper-2/05-system-software-operating-system.md?id=unit-test) |
 | [6. Software Engineering](paper-2-unit-06.md) | 7 | 50 | [25 questions](../paper-2/06-software-engineering.md?id=unit-test) |
 | [7. Data Structures and Algorithms](paper-2-unit-07.md) | 9 | 54 | [25 questions](../paper-2/07-data-structures-algorithms.md?id=unit-test) |
 | [8. Theory of Computation and Compilers](paper-2-unit-08.md) | 9 | 62 | [25 questions](../paper-2/08-theory-of-computation-compilers.md?id=unit-test) |

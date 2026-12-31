@@ -387,6 +387,16 @@ Each one is given in the same way: purpose, feature, good point, limit and use.
 - **Limit:** too many pushes cause **stack overflow**. One wrong change to SP can crash the program.
 - **Used in:** function calls, interrupts, expression evaluation.
 
+**Intel names and sizes.** BP (base pointer) works with SP: it stays at a fixed place, so the program can find the values of the present function.
+
+| CPU | Names | Size of each |
+|---|---|---|
+| 8086 | SP, BP, SI, DI | 16 bits, 2 bytes |
+| 80386 | ESP, EBP, ESI, EDI | 32 bits, 4 bytes |
+| 64-bit PC | RSP, RBP, RSI, RDI | 64 bits, 8 bytes |
+
+SP and BP are for the stack. SI (source index) and DI (destination index) are for arrays and copying.
+
 #### Condition code or flag register
 
 ![Flags after 127 + 1 in 8 bits: sign and overflow are 1; zero, carry and parity are 0](../../assets/diagrams/reg-flags-example.svg)
@@ -1133,6 +1143,21 @@ The start of the array stays the same. The index grows by 1 each time.
 **(B)** MDR is joined to the data bus
 
 MAR sends the address on the address bus. MDR carries the word on the data bus.
+
+</details>
+
+**Q17.** *Sizes.* How many bytes does each of the registers ESP and SI hold?
+
+- (A) 4 and 2
+- (B) 2 and 4
+- (C) 4 and 4
+- (D) 8 and 2
+
+<details><summary>Show answer</summary>
+
+**(A)** 4 and 2
+
+The E marks the 32-bit form, so ESP has 4 bytes. SI has 16 bits, which is 2 bytes.
 
 </details>
 

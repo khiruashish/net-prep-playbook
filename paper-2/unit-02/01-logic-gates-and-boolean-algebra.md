@@ -1199,7 +1199,22 @@ flowchart LR
 | Uses little power and is fast, because the wires are short | Can handle only limited power and heat |
 | Reliable: no hand-made joints inside | Large capacitors and coils are hard to put inside |
 
+**More limits**
+
+- A coil (inductor) can hardly be made inside an ordinary chip. It is joined outside.
+- Resistors inside a chip change their value with heat more than good separate ones do.
+- An ordinary logic chip works at a low voltage, such as 5 V or less, and high voltage destroys it.
+- Some class notes say that a chip can handle only about **10 W**. This is an old figure for small chips. Many desktop processors today use more than 50 W, and they need a metal cooler and a fan.
+
 **Applications:** computers, phones, TVs, cars, medical machines, bank cards.
+
+| Chip | Its job |
+|---|---|
+| Logic gate chip | Gives an output from its inputs, such as AND or NAND |
+| Timer | Makes a delay or a steady wave |
+| Op-amp | Makes a small signal larger |
+| Voltage regulator | Gives a steady DC voltage |
+| Memory, processor | Stores data and runs programs |
 
 **How it began**
 
@@ -1382,6 +1397,10 @@ An **op-amp** is a linear chip that makes the **difference** between its two inp
 - **Advantage:** one cheap chip can do many jobs; two resistors set the gain exactly.
 - **Disadvantage:** the output cannot go beyond the supply voltage, and the gain falls at high frequency.
 - **Used in:** microphones, sensors, medical machines, filters, comparing two voltages.
+
+**Inside, in order:** a **differential amplifier** (finds the difference) → a **gain stage** (makes it larger) → a **level shifter** (brings the middle voltage back to 0) → an **output stage** (gives the current). The stages are joined directly, without capacitors, so it can amplify both AC and DC.
+
+**Where the name comes from:** John R. Ragazzini and others used it in a 1947 paper, for amplifiers that did mathematical **operations** such as adding.
 
 **Ideal op-amp:** gain, input resistance and bandwidth are infinite, and output resistance is zero. A real one only comes near this.
 

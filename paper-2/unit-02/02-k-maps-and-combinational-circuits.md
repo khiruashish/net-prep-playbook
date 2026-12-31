@@ -235,7 +235,9 @@ With n inputs there are 2ⁿ input rows, and each row always gives the same outp
 
 Most real machines use both. In a CPU, registers (sequential) hold the numbers, the ALU (combinational) adds them, and another register stores the answer. Read about the other kind in [Flip-flops and sequential circuits](03-flip-flops-and-sequential-circuits.md?id=what-is-a-sequential-circuit).
 
-### Where combinational circuits are used
+### Applications of combinational circuits
+
+A combinational circuit is used wherever the answer can be worked out **at once from the present inputs**.
 
 | Circuit | In a computer | In daily life |
 |---|---|---|
@@ -246,7 +248,51 @@ Most real machines use both. In a CPU, registers (sequential) hold the numbers, 
 | Multiplexer | Choosing which register goes to the ALU or bus | Choosing one of many cameras or sensors |
 | Demultiplexer | Sending data to one of many places | Sending one signal to a chosen speaker |
 | Parity generator | Finding a single-bit error in data | Checking data on a serial line |
+| Code converter | Binary to Gray, BCD to 7-segment | Digital meter |
+| ROM | Fixed tables | Letter shapes in an old display |
 | XOR gate | Adding bits, comparing bits | A stair light with two switches |
+
+#### 1. Arithmetic: adder and subtractor
+
+The ALU adds two numbers with a row of full adders. The same adder also finds an address, for example base + index.
+
+**Worked example.** An array starts at address 1000 and each item takes 4 bytes. Item 5 is at 1000 + 5 × 4 = **1020**. An adder does the last step.
+
+#### 2. Making a decision: comparator
+
+`if (marks >= 40)` needs a comparison. The CPU compares the two numbers, and the result decides where the program goes next.
+
+#### 3. Showing a digit: decoder
+
+![A decoder changes the BCD code 0101 into the seven segment lines of a display that shows 5](../../assets/diagrams/seven-segment.svg)
+
+The number 5 is stored as 0101. The decoder turns it into seven lines, one for each part of the display. For 5, the parts a, c, d, f and g light up.
+
+#### 4. Choosing a memory chip: decoder
+
+**Worked example.** A memory has 4 chips of 16 KB, so 64 KB in all, and the address has 16 bits. The lower 14 bits go to every chip, because 16 KB = 2¹⁴ bytes. The top 2 bits go to a **2-to-4 decoder**, which turns on one chip.
+
+Address C000 starts with 11 in binary, so the decoder turns on chip **3**, the last one.
+
+#### 5. Reading keys and interrupts: encoder
+
+A keypad has one wire for each key. An encoder turns "key 6 is pressed" into 110. A **priority encoder** is used for interrupts: if two devices ask together, the more important one is served first.
+
+#### 6. Choosing and sending: multiplexer and demultiplexer
+
+A multiplexer picks one register for the bus. A demultiplexer sends one line to the right place. Together they let many signals share one wire. See [Multiplexer: advantages, disadvantages and uses](02-k-maps-and-combinational-circuits.md?id=multiplexer-advantages-disadvantages-and-uses).
+
+#### 7. Finding errors: parity circuit
+
+XOR gates count whether the number of 1s is odd or even.
+
+**Worked example.** The data is 1011 and even parity is used. 1 ⊕ 0 ⊕ 1 ⊕ 1 = 1, so the parity bit is **1** and 10111 is sent. If one bit changes on the way, the count of 1s becomes odd and the error is seen. Two changed bits are not seen.
+
+#### 8. Working together with sequential circuits
+
+![Inside a CPU: registers in pink are sequential, the multiplexer and the ALU in blue are combinational, and the result returns to a register at the clock](../../assets/diagrams/cpu-both-kinds.svg)
+
+For A ← A + B, the registers give the numbers, the blue parts work out the sum, and the clock edge stores it back in A. The other kind is in [Applications of sequential circuits](03-flip-flops-and-sequential-circuits.md?id=applications-of-sequential-circuits).
 
 **Exam trap.** A **ROM** is built as a decoder followed by OR gates, so digital logic books treat it as a combinational circuit: the same address always gives the same word. A **RAM** cell stores a changing bit, so RAM is sequential.
 
@@ -701,6 +747,34 @@ Its gates are drawn in [the comparison below](02-k-maps-and-combinational-circui
 
 **Worked example.** I₀ I₁ I₂ I₃ = 1 0 0 1 and S₁ S₀ = 1 1. The number is 3, so Y = I₃ = **1**. With S₁ S₀ = 0 1, Y = I₁ = **0**.
 
+**8-to-1 multiplexer.** Three selection lines, because 2³ = 8.
+
+| S₂ | S₁ | S₀ | Y |
+|---|---|---|---|
+| 0 | 0 | 0 | I₀ |
+| 0 | 0 | 1 | I₁ |
+| 0 | 1 | 0 | I₂ |
+| 0 | 1 | 1 | I₃ |
+| 1 | 0 | 0 | I₄ |
+| 1 | 0 | 1 | I₅ |
+| 1 | 1 | 0 | I₆ |
+| 1 | 1 | 1 | I₇ |
+
+Y = S₂′S₁′S₀′·I₀ + S₂′S₁′S₀·I₁ + … + S₂S₁S₀·I₇: eight AND terms joined by one OR gate.
+
+**16-to-1 multiplexer.** Four selection lines, because 2⁴ = 16. S₃ picks the half, and S₂ S₁ S₀ pick one input in that half.
+
+| S₂ S₁ S₀ | Y if S₃ = 0 | Y if S₃ = 1 |
+|---|---|---|
+| 0 0 0 | I₀ | I₈ |
+| 0 0 1 | I₁ | I₉ |
+| 0 1 0 | I₂ | I₁₀ |
+| 0 1 1 | I₃ | I₁₁ |
+| 1 0 0 | I₄ | I₁₂ |
+| 1 0 1 | I₅ | I₁₃ |
+| 1 1 0 | I₆ | I₁₄ |
+| 1 1 1 | I₇ | I₁₅ |
+
 ### Building a large multiplexer from small ones
 
 Small ones choose first, and another one chooses among the winners, like a knockout tournament.
@@ -708,6 +782,12 @@ Small ones choose first, and another one chooses among the winners, like a knock
 ![8-to-1 multiplexer built from two 4-to-1 multiplexers and one 2-to-1 multiplexer](../../assets/diagrams/mux-8-from-4.svg)
 
 **Worked example.** I₆ is wanted. 6 = 110, so S₂ = 1 picks the lower half, and S₁ S₀ = 10 picks its third input, which is I₆.
+
+**16-to-1 from two 8-to-1 and one 2-to-1.** The three lower lines go to both large ones. The highest line, S₃, goes to the last one.
+
+![16-to-1 multiplexer built from two 8-to-1 multiplexers and one 2-to-1 multiplexer; S3 chooses the half](../../assets/diagrams/mux-16-from-8.svg)
+
+**Worked example.** I₁₃ is wanted. 13 = 1101. S₃ = 1 picks the lower box, and 101 = 5 picks its pin number 5. The lower box starts at I₈, so that pin is I₈₊₅ = I₁₃.
 
 | Build | From | How many |
 |---|---|---|
@@ -740,6 +820,13 @@ Small ones choose first, and another one chooses among the winners, like a knock
 - **ALU input:** chooses between a register and a number in the instruction.
 - **DRAM address pins:** row and column addresses use the same pins in turn.
 - **Parallel to serial:** a counter on the selection lines sends I₀, I₁, I₂, … one after another.
+
+- **Making a logic function:** put the output column of the truth table on the data inputs. See [Making any function with a multiplexer](02-k-maps-and-combinational-circuits.md?id=making-any-function-with-a-multiplexer).
+- **Making a wave:** put fixed bits on the inputs and a counter on the selection lines.
+
+![A 3-bit counter on the selection lines of an 8-to-1 multiplexer sends the stored bits 1 1 0 1 0 0 1 0 out one after another as a wave](../../assets/diagrams/mux-waveform.svg)
+
+**Worked example.** The inputs I₀ to I₇ are 1 1 0 1 0 0 1 0, and the counter goes 0, 1, 2, … 7 and starts again. Y gives these bits in this order, again and again. With a 1 kHz counter each bit lasts 1 ms, so the wave repeats after **8 ms**. The same circuit turns a byte into serial form.
 
 **Uses in daily life:** security cameras on one screen, telephone lines, and sensors that share one ADC.
 
@@ -2896,6 +2983,81 @@ Y₁ = 1 because of D₂, and Y₀ = 1 because of D₁. It looks like line 3. A 
 **(B)** 1-to-4 demultiplexer
 
 One data input is sent to one of four outputs. The select pins choose which one.
+
+</details>
+
+**Q23.** *Large multiplexer.* A 16-to-1 multiplexer is made from two 8-to-1 multiplexers and one 2-to-1 multiplexer. S₃ drives the 2-to-1. For S₃ S₂ S₁ S₀ = 1 0 1 1, which input goes to Y?
+
+- (A) I₃
+- (B) I₁₁
+- (C) I₁₃
+- (D) I₁₄
+
+<details><summary>Show answer</summary>
+
+**(B)** I₁₁
+
+1011 is 11. The second 8-to-1 is used, and 011 picks its pin 3, which is I₈₊₃.
+
+</details>
+
+**Q24.** *Making a wave.* A 2-bit counter drives the selection lines of a 4-to-1 multiplexer and changes every 1 ms. The inputs I₀ to I₃ are 0, 1, 1, 0. After how long does the output wave repeat?
+
+- (A) 1 ms
+- (B) 2 ms
+- (C) 4 ms
+- (D) 8 ms
+
+<details><summary>Show answer</summary>
+
+**(C)** 4 ms
+
+The counter needs 4 steps to come back to 0: 4 × 1 ms.
+
+</details>
+
+**Q25.** *Seven segments.* The segments are named a (top), b (upper right), c (lower right), d (bottom), e, f and g. In the usual shape, which segments light up for the digit 1?
+
+- (A) a and b
+- (B) b and c
+- (C) e and f
+- (D) a, b and c
+
+<details><summary>Show answer</summary>
+
+**(B)** b and c
+
+The digit 1 is the two parts on the right side. Adding a gives 7.
+
+</details>
+
+**Q26.** *Choosing a chip.* A 32 KB memory is made from 8 chips of 4 KB. Which decoder picks the chip?
+
+- (A) 2-to-4
+- (B) 3-to-8
+- (C) 4-to-16
+- (D) 8-to-3
+
+<details><summary>Show answer</summary>
+
+**(B)** 3-to-8
+
+8 = 2³ chips need 3 address bits and 8 output lines.
+
+</details>
+
+**Q27.** *Application.* A bus must take data from one of several registers at a time. Which circuit makes this choice?
+
+- (A) Half adder
+- (B) Comparator
+- (C) Multiplexer
+- (D) Parity generator
+
+<details><summary>Show answer</summary>
+
+**(C)** Multiplexer
+
+A multiplexer connects one chosen input to its single output.
 
 </details>
 

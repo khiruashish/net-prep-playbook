@@ -191,6 +191,34 @@ A **synchronous** circuit changes state only at a clock pulse, like a school whe
 
 **Exam trap.** A **ripple counter** is called asynchronous because its flip-flops do not share one clock: each one clocks the next.
 
+### Working without a clock: request, acknowledge and the C-element
+
+An asynchronous circuit has no clock to say "now". So its parts tell each other with two wires. This is a **handshake**.
+
+![Handshake: the sender raises Request, the receiver raises Acknowledge, then both fall again](../../assets/diagrams/request-acknowledge.svg)
+
+1. The sender puts the data on the wires and raises **Request**.
+2. The receiver takes the data and raises **Acknowledge**.
+3. The sender lowers Request.
+4. The receiver lowers Acknowledge. Now both are ready for the next data.
+
+This is the **four-phase** handshake. It is safe at any speed, because each side waits for the other.
+
+A gate that is often used here is the **Muller C-element**. It waits until its inputs **agree**.
+
+![Muller C-element: the output becomes 1 only when A and B are both 1, becomes 0 only when both are 0, and otherwise keeps its value](../../assets/diagrams/c-element.svg)
+
+| A | B | Next Y |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | Y (keep) |
+| 1 | 0 | Y (keep) |
+| 1 | 1 | 1 |
+
+**Next Y = AB + Y(A + B).** The Y on the right side shows that it remembers, so the C-element is a **sequential** part, although its sign looks like a gate.
+
+**Worked example.** Y = 1, then A falls to 0 and B stays at 1. Next Y = 0·1 + 1·(0 + 1) = **1**: it keeps. When B also falls, Y = 0.
+
 ### Advantages and disadvantages
 
 | Type | Advantages | Disadvantages |
@@ -221,6 +249,56 @@ A **latch** listens the whole time its control is on, like an open window. A **f
 | 1 | 1 | ? | Not allowed |
 
 **Asked in:** [December 2023](../../previous-papers/2023.md?id=december-2023) Q5.
+
+### Clock signal and triggering
+
+A **clock signal** is a wave that goes 0, 1, 0, 1 at a steady speed. It tells every flip-flop when to look at its input, like a drum that keeps marchers in step.
+
+![Clock signal: a square wave with its rising edge, falling edge, high time, low time and period marked](../../assets/diagrams/clock-signal.svg)
+
+| Word | Meaning |
+|---|---|
+| **Rising edge** | The moment the clock goes from 0 to 1. Also called the positive or leading edge |
+| **Falling edge** | The moment it goes from 1 to 0. Also called the negative or trailing edge |
+| **Period, T** | Time of one full cycle, from one rising edge to the next |
+| **Frequency, f** | Cycles in one second. **f = 1 ÷ T** |
+| **Duty cycle** | High time ÷ period, as a percentage. Equal high and low times give 50% |
+
+**Worked example.** The clock is 50 MHz, and it is high for 5 ns in each cycle.
+
+1. T = 1 ÷ (50 × 10⁶) = **20 ns**
+2. Duty cycle = 5 ÷ 20 = **25%**
+
+**Triggering** means the way the clock makes the circuit change its state. There are two main types, and each has two forms.
+
+![Four kinds of triggering: positive level, negative level, positive edge and negative edge, each with the active part of the clock in pink and its symbol](../../assets/diagrams/trigger-types.svg)
+
+*A small triangle means edge. A small circle means the negative form.*
+
+| Type | The circuit can change | Used in |
+|---|---|---|
+| **Positive level** | The whole time the clock is 1 | Latch |
+| **Negative level** | The whole time the clock is 0 | Latch |
+| **Positive edge** | Only at the moment 0 → 1 | Flip-flop, register |
+| **Negative edge** | Only at the moment 1 → 0 | Flip-flop, many ripple counters |
+
+**The same D, four different answers.** Follow each pink line with the dashed clock edges.
+
+![The same D and clock give four different outputs Q for positive level, negative level, positive edge and negative edge](../../assets/diagrams/trigger-outputs.svg)
+
+- **Positive level:** Q copies D while the clock is 1, and keeps the last value while it is 0.
+- **Positive edge:** at the four rising edges D is 1, 1, 0, 1. So Q becomes 1, stays 1, becomes 0, then becomes 1.
+- **Negative edge:** at the three falling edges D is 0, 1, 1. So Q stays 0, then becomes 1 and stays 1.
+
+| Point | Level triggering | Edge triggering |
+|---|---|---|
+| Open for | Half the cycle or so | One short moment |
+| Changes in one cycle | Many are possible | One at most |
+| Race-around in a JK | Can happen | Cannot happen |
+| Advantage | Simple, few gates | Safe and easy to predict |
+| Disadvantage | A short wrong input can pass through | Needs more gates, and correct set-up and hold time |
+
+**Exam trap.** "Edge" means the change, not the level. A positive-edge flip-flop does nothing while the clock stays at 1.
 
 ### Excitation tables and conversion
 
@@ -398,31 +476,76 @@ Memory is a long row of numbered boxes. With k **address lines** you can name 2�
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q19, Q49; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q6.
 
-### Where sequential circuits are used
+### Applications of sequential circuits
 
-**Counters** count pulses.
+A sequential circuit is needed wherever a machine must **remember, count, wait or follow steps**.
 
-- **Digital clock:** a watch crystal ticks 32,768 times a second. As 32,768 = 2¹⁵, a chain of 15 flip-flops turns it into one tick a second. Then mod-60 counters give the seconds and minutes.
+| Application | Circuit used | Where you meet it |
+|---|---|---|
+| Counting | Counter | Digital clock, visitor counter, frequency counter |
+| Holding data | Register | CPU, printer, display |
+| Moving bits | Shift register | Serial port, USB, modem |
+| Storing | Latch, flip-flop, memory cell | Cache, RAM |
+| Following steps | State machine | Traffic light, lift, control unit |
+| Measuring time | Timer | Microwave oven, operating system |
+| Lowering a frequency | Frequency divider | Watch, processor clock |
+| Finding a pattern | Sequence detector | Start of a network message |
+
+#### 1. Processors
+
+![Inside a CPU: registers in pink are sequential, the multiplexer and the ALU in blue are combinational, and the result returns to a register at the clock](../../assets/diagrams/cpu-both-kinds.svg)
+
+- **Registers** hold the numbers that the CPU is working on.
+- The **program counter** holds the address of the next instruction.
+- The **control unit** goes through fetch, decode and execute, one state after another.
+
+**Exam trap.** Some notes put the ALU in the list of sequential circuits. The adder and the logic part of an ALU are **combinational**. The registers around it are sequential.
+
+#### 2. Memory
+
+- **SRAM** keeps each bit in a cell that works like a latch. It is used for cache.
+- **RAM** and cache hold running programs. They lose the data when the power goes off.
+- **Latches** hold an address steady on a shared bus.
+
+**Exam trap.** Some notes also list ROM here. A basic ROM gives the same word for the same address each time and has no state to change, so digital logic books treat it as **combinational**.
+
+#### 3. Counters and clocks
+
+![Digital clock: 32,768 ticks a second go through 15 flip-flops to give 1 tick a second, then counters for seconds, minutes and hours](../../assets/diagrams/digital-clock-chain.svg)
+
+- **Digital clock:** a watch crystal ticks 32,768 times a second. As 32,768 = 2¹⁵, a chain of 15 flip-flops turns it into one tick a second. Then counters give seconds, minutes and hours.
 - **Event counter:** people through a gate, items on a factory belt.
 - **Frequency counter:** counts the pulses in a known time. 500 pulses in 0.1 second means 5,000 a second, or 5 kHz.
-- **In a CPU:** the program counter, which holds the address of the next instruction.
+- **Frequency divider:** each T flip-flop with T = 1 halves the frequency. n of them divide it by 2ⁿ.
 
-**Registers** hold a group of bits.
+**Worked example.** A 16 MHz clock goes through 4 such flip-flops: 16 ÷ 2⁴ = **1 MHz**.
+
+#### 4. Registers
 
 - **Store:** the numbers that the CPU is working on.
 - **Transfer:** copy data from one register to another over the bus.
 - **Change:** a shift register moves the bits. One place left multiplies an unsigned number by 2, if no 1 falls off the end.
 
-**Memory elements** keep bits for a while.
+#### 5. Communication
 
-- **RAM** and cache hold running programs. They lose the data when the power goes off.
-- **Latches** hold an address steady on a shared bus.
+![Two shift registers: the sender turns eight bits side by side into a line of bits, and the receiver puts them side by side again](../../assets/diagrams/serial-link.svg)
 
-**State machines** follow steps and make decisions.
+- **Serial port:** one shift register sends the bits one after another, and another collects them.
+- **Modem:** in **FSK** (frequency shift keying), one tone means 0 and another tone means 1. A counter can tell them apart by counting the pulses in a fixed time.
+- **Protocol:** it waits, sends, waits for the reply, then sends again. Each of these is a state.
 
-- **Control systems:** traffic lights, lifts, washing machines, vending machines.
-- **Communication:** a protocol waits, sends, waits for the reply, then sends again. Each of these is a state.
-- **In a CPU:** the control unit.
+**Worked example.** A shift register with a 1 MHz clock moves one bit each 1 µs. One byte takes **8 µs**. A real serial port adds extra bits to mark the start and the end.
+
+#### 6. Microcontrollers and control systems
+
+- A **microcontroller** has timers, counters, registers and a serial port on its chip. All of them are sequential.
+- **State machines** run traffic lights, lifts, washing machines and vending machines.
+
+#### 7. State machines for finding a pattern
+
+A **Moore** or **Mealy** machine reads bits one by one and gives 1 when it has seen a certain pattern. Network receivers use this to find where a message starts. One is designed step by step in [Sequence detector, worked](03-flip-flops-and-sequential-circuits.md?id=sequence-detector-worked).
+
+#### 8. Timers
 
 **Timers** measure time, make a delay or start work at a fixed moment. A timer is a counter fed by a clock of known speed.
 
@@ -432,7 +555,11 @@ Memory is a long row of numbered boxes. With k **address lines** you can name 2�
 
 **Worked example.** A 16-bit timer counts a 1 MHz clock, so each tick is 1 µs. It overflows after 2¹⁶ = 65,536 ticks, which is about **65.5 ms**.
 
-**Asynchronous circuits** are used for handshakes between devices of different speeds, and for removing the bounce of a push button.
+#### 9. Asynchronous circuits
+
+They are used for handshakes between devices of different speeds, and for removing the bounce of a push button.
+
+The other kind is in [Applications of combinational circuits](02-k-maps-and-combinational-circuits.md?id=applications-of-combinational-circuits).
 
 ## Examples
 
@@ -1413,6 +1540,126 @@ It needs 2¹⁰ = 1,024 ticks of 1 ms each.
 **(A)** lock-out
 
 A self-starting counter avoids it: every unused state leads back to the count.
+
+</details>
+
+**Q13.** *Triggering.* A flip-flop box has a small triangle and a small circle at its clock input. When can its output change?
+
+- (A) While the clock is 1
+- (B) While the clock is 0
+- (C) When the clock goes from 0 to 1
+- (D) When the clock goes from 1 to 0
+
+<details><summary>Show answer</summary>
+
+**(D)** When the clock goes from 1 to 0
+
+The triangle means edge. The circle means negative, so it is the falling edge.
+
+</details>
+
+**Q14.** *Clock.* What is the period of a 25 MHz clock?
+
+- (A) 4 ns
+- (B) 25 ns
+- (C) 40 ns
+- (D) 400 ns
+
+<details><summary>Show answer</summary>
+
+**(C)** 40 ns
+
+T = 1 ÷ (25 × 10⁶) second = 40 ns.
+
+</details>
+
+**Q15.** *Level and edge.* D changes three times while the clock stays at 1. How many of these changes can pass to the output of a positive-edge D flip-flop?
+
+- (A) 0
+- (B) 1
+- (C) 2
+- (D) 3
+
+<details><summary>Show answer</summary>
+
+**(A)** 0
+
+The edge is already over. A positive-level latch would pass all three.
+
+</details>
+
+**Q16.** *C-element.* The output of a Muller C-element is 1. Now A = 0 and B = 1. What is the output?
+
+- (A) 0
+- (B) 1
+- (C) It keeps changing
+- (D) It is not allowed
+
+<details><summary>Show answer</summary>
+
+**(B)** 1
+
+The inputs do not agree, so it keeps its old value: 0·1 + 1·(0 + 1) = 1.
+
+</details>
+
+**Q17.** *Handshake.* What is the right order in a four-phase handshake?
+
+- (A) Request rises, Request falls, Acknowledge rises, Acknowledge falls
+- (B) Acknowledge rises, Request rises, Request falls, Acknowledge falls
+- (C) Request rises, Acknowledge rises, Request falls, Acknowledge falls
+- (D) Request rises, Acknowledge rises, Acknowledge falls, Request falls
+
+<details><summary>Show answer</summary>
+
+**(C)** Request rises, Acknowledge rises, Request falls, Acknowledge falls
+
+Request falls only after the receiver has said that it took the data. Then Acknowledge falls.
+
+</details>
+
+**Q18.** *Frequency divider.* A 1.024 MHz clock goes through 10 T flip-flops in a chain, all with T = 1. What frequency comes out?
+
+- (A) 102.4 kHz
+- (B) 1 kHz
+- (C) 10.24 kHz
+- (D) 512 kHz
+
+<details><summary>Show answer</summary>
+
+**(B)** 1 kHz
+
+Ten flip-flops divide by 2¹⁰ = 1024. 1,024,000 ÷ 1024 = 1000 Hz.
+
+</details>
+
+**Q19.** *Application.* Which part of a CPU is a sequential circuit?
+
+- (A) The adder in the ALU
+- (B) The opcode decoder
+- (C) The multiplexer at the ALU input
+- (D) The program counter
+
+<details><summary>Show answer</summary>
+
+**(D)** The program counter
+
+The program counter remembers an address. The other three give an output from their present inputs only.
+
+</details>
+
+**Q20.** *Shift register.* An 8-bit shift register sends one byte over one wire with a 2 MHz clock and no extra bits. How long does it take?
+
+- (A) 4 µs
+- (B) 8 µs
+- (C) 16 µs
+- (D) 0.5 µs
+
+<details><summary>Show answer</summary>
+
+**(A)** 4 µs
+
+One tick is 0.5 µs, and 8 ticks are needed.
 
 </details>
 
