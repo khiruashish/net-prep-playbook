@@ -347,6 +347,18 @@ A **supercomputer** is the fastest type. Many thousands of processors work on **
 
 **Check the news before the exam.** The list of the fastest supercomputers, **TOP500**, is made twice a year, in June and November, so the first place can change.
 
+### Micro, mini, mainframe and super: the difference
+
+| Point | Micro | Mini | Mainframe | Super |
+|---|---|---|---|---|
+| Size | Desk, bag or hand | A cupboard | A row of cabinets | A hall |
+| Users | Usually one | Tens to a few hundred | Thousands | A few very large jobs |
+| Power | Lowest | Medium | High | Highest |
+| Cost | Lowest | Medium | High | Highest |
+| Best at | Personal work | Work of one department | Very many small jobs | One huge calculation |
+| Speed often given in | GHz of the processor | MIPS | MIPS | FLOPS |
+| Example | Laptop | PDP-11 | IBM Z | PARAM |
+
 ### Workstation, server and embedded computer
 
 These names tell you the **job**. They are not steps in the order of size.
@@ -375,13 +387,25 @@ A small computer hidden inside another machine. It runs one fixed program. **Exa
 
 ![General-purpose computer: one laptop that runs many different programs](../../assets/diagrams/computer-general.svg)
 
-One machine, many jobs. Change the program and it does other work. **Examples:** laptop, desktop, phone.
+A **general-purpose computer** is one machine for many jobs. Change the program and it does other work.
+
+- **Features:** runs many different programs; you can add and remove them
+- **Advantages:** one machine is enough for writing, sums, films and mail; new work needs only new software
+- **Disadvantages:** not the best at any single job; needs more memory and power than a machine with one job
+- **Uses:** home, school, office, research
+- **Examples:** laptop, desktop, phone; most mainframes too
 
 **Special purpose**
 
 ![Special-purpose computer: a cash machine](../../assets/diagrams/computer-special.svg)
 
-Made for one job. **Examples:** cash machine (ATM), ticket machine, traffic-light controller, washing-machine controller.
+A **special-purpose computer** is made for one job. Its program is usually fixed inside it.
+
+- **Features:** one task, fixed program, only the parts that the task needs
+- **Advantages:** quick and reliable at its job; simple to use; can be small and use little power
+- **Disadvantages:** cannot easily do other work; a new job often needs a new machine
+- **Uses:** banks, stations, roads, hospitals, home machines
+- **Examples:** cash machine (ATM), ticket machine, traffic-light controller, washing-machine controller
 
 | Point | General purpose | Special purpose |
 |---|---|---|
