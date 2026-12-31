@@ -580,6 +580,214 @@ Without interrupts the CPU would ask a slow keyboard "anything yet?" millions of
 
 **Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q81.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Decoding and running one instruction
+
+All numbers are hexadecimal. Bit 15 is I, bits 14 to 12 are the opcode, and the rest is the address. Opcodes 0 to 6 are AND, ADD, LDA, STA, BUN, BSA and ISZ.
+
+**1.** What does the instruction 7001 do in the basic computer?
+
+<details><summary>Show the working</summary>
+
+- 7001 = 0111000000000001
+- The opcode is 111 and I = 0, so it is a register instruction.
+- **HLT**: the computer stops
+
+</details>
+
+**2.** PC = 021 and AC = 0888. The instruction there is 1AE2. M[AE2] = 0EAA. What does it do?
+
+<details><summary>Show the working</summary>
+
+- First hexadecimal digit 1 = 0001: I = 0, opcode 001 = ADD
+- I = 0, so it is direct: the effective address is AE2
+- **AC = 0888 + 0EAA = 1732**
+
+</details>
+
+**3.** PC = 05A and AC = 08E6. The instruction there is 5142. M[142] = 0708. What does it do?
+
+<details><summary>Show the working</summary>
+
+- First hexadecimal digit 5 = 0101: I = 0, opcode 101 = BSA
+- I = 0, so it is direct: the effective address is 142
+- **M[142] = 005B and PC = 143**
+
+</details>
+
+**4.** PC = 073 and AC = 0C64. The instruction there is 2C45. M[C45] = 059E. What does it do?
+
+<details><summary>Show the working</summary>
+
+- First hexadecimal digit 2 = 0010: I = 0, opcode 010 = LDA
+- I = 0, so it is direct: the effective address is C45
+- **AC = 059E**
+
+</details>
+
+**5.** What does the instruction F800 do in the basic computer?
+
+<details><summary>Show the working</summary>
+
+- F800 = 1111100000000000
+- The opcode is 111 and I = 1, so it is an input-output instruction.
+- **INP**: a character comes into AC
+
+</details>
+
+**6.** PC = 031 and AC = 03E5. The instruction there is AB46. M[B46] = 0C72 and M[C72] = 0BC6. What does it do?
+
+<details><summary>Show the working</summary>
+
+- First hexadecimal digit A = 1010: I = 1, opcode 010 = LDA
+- I = 1, so it is indirect: the effective address is M[B46] = C72
+- **AC = 0BC6**
+
+</details>
+
+**7.** PC = 05E and AC = 0612. The instruction there is B391. M[391] = 0EC6 and M[EC6] = 0622. What does it do?
+
+<details><summary>Show the working</summary>
+
+- First hexadecimal digit B = 1011: I = 1, opcode 011 = STA
+- I = 1, so it is indirect: the effective address is M[391] = EC6
+- **M[EC6] = 0612**
+
+</details>
+
+**8.** PC = 02F and AC = 0A6C. The instruction there is 449B. M[49B] = 0CB3. What does it do?
+
+<details><summary>Show the working</summary>
+
+- First hexadecimal digit 4 = 0100: I = 0, opcode 100 = BUN
+- I = 0, so it is direct: the effective address is 49B
+- **PC = 49B**
+
+</details>
+
+**9.** PC = 05C and AC = 056A. The instruction there is 4C04. M[C04] = 0FC7. What does it do?
+
+<details><summary>Show the working</summary>
+
+- First hexadecimal digit 4 = 0100: I = 0, opcode 100 = BUN
+- I = 0, so it is direct: the effective address is C04
+- **PC = C04**
+
+</details>
+
+**10.** PC = 048 and AC = 0652. The instruction there is A474. M[474] = 02B0 and M[2B0] = 0B77. What does it do?
+
+<details><summary>Show the working</summary>
+
+- First hexadecimal digit A = 1010: I = 1, opcode 010 = LDA
+- I = 1, so it is indirect: the effective address is M[474] = 2B0
+- **AC = 0B77**
+
+</details>
+
+**11.** PC = 061 and AC = 083C. The instruction there is 8E35. M[E35] = 0E07 and M[E07] = 0B6F. What does it do?
+
+<details><summary>Show the working</summary>
+
+- First hexadecimal digit 8 = 1000: I = 1, opcode 000 = AND
+- I = 1, so it is indirect: the effective address is M[E35] = E07
+- **AC = 083C AND 0B6F = 082C**
+
+</details>
+
+**12.** PC = 076 and AC = 09D9. The instruction there is 1976. M[976] = 0B5D. What does it do?
+
+<details><summary>Show the working</summary>
+
+- First hexadecimal digit 1 = 0001: I = 0, opcode 001 = ADD
+- I = 0, so it is direct: the effective address is 976
+- **AC = 09D9 + 0B5D = 1536**
+
+</details>
+
+**13.** What does the instruction F400 do in the basic computer?
+
+<details><summary>Show the working</summary>
+
+- F400 = 1111010000000000
+- The opcode is 111 and I = 1, so it is an input-output instruction.
+- **OUT**: a character goes out from AC
+
+</details>
+
+**14.** PC = 08E and AC = 085F. The instruction there is A137. M[137] = 0D25 and M[D25] = 0A52. What does it do?
+
+<details><summary>Show the working</summary>
+
+- First hexadecimal digit A = 1010: I = 1, opcode 010 = LDA
+- I = 1, so it is indirect: the effective address is M[137] = D25
+- **AC = 0A52**
+
+</details>
+
+**15.** PC = 05D and AC = 0DBA. The instruction there is 117E. M[17E] = 0365. What does it do?
+
+<details><summary>Show the working</summary>
+
+- First hexadecimal digit 1 = 0001: I = 0, opcode 001 = ADD
+- I = 0, so it is direct: the effective address is 17E
+- **AC = 0DBA + 0365 = 111F**
+
+</details>
+
+**16.** PC = 028 and AC = 0E5C. The instruction there is 0431. M[431] = 0DDD. What does it do?
+
+<details><summary>Show the working</summary>
+
+- First hexadecimal digit 0 = 0000: I = 0, opcode 000 = AND
+- I = 0, so it is direct: the effective address is 431
+- **AC = 0E5C AND 0DDD = 0C5C**
+
+</details>
+
+**17.** PC = 085 and AC = 00CC. The instruction there is D747. M[747] = 01A2 and M[1A2] = 0038. What does it do?
+
+<details><summary>Show the working</summary>
+
+- First hexadecimal digit D = 1101: I = 1, opcode 101 = BSA
+- I = 1, so it is indirect: the effective address is M[747] = 1A2
+- **M[1A2] = 0086 and PC = 1A3**
+
+</details>
+
+**18.** PC = 085 and AC = 0823. The instruction there is CDCA. M[DCA] = 01CB and M[1CB] = 024D. What does it do?
+
+<details><summary>Show the working</summary>
+
+- First hexadecimal digit C = 1100: I = 1, opcode 100 = BUN
+- I = 1, so it is indirect: the effective address is M[DCA] = 1CB
+- **PC = 1CB**
+
+</details>
+
+**19.** What does the instruction 7800 do in the basic computer?
+
+<details><summary>Show the working</summary>
+
+- 7800 = 0111100000000000
+- The opcode is 111 and I = 0, so it is a register instruction.
+- **CLA**: AC becomes 0
+
+</details>
+
+**20.** PC = 05A and AC = 087F. The instruction there is 9179. M[179] = 07A3 and M[7A3] = 0394. What does it do?
+
+<details><summary>Show the working</summary>
+
+- First hexadecimal digit 9 = 1001: I = 1, opcode 001 = ADD
+- I = 1, so it is indirect: the effective address is M[179] = 7A3
+- **AC = 087F + 0394 = 0C13**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

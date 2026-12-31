@@ -342,6 +342,194 @@ A **sensor** measures; an **actuator** acts. **RFID** tags identify things witho
 
 **MQTT:** devices **publish** to a topic such as farm/moisture, and others **subscribe**, through a **broker**. **CoAP** is like a small HTTP over UDP.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Name the cloud or IoT idea
+
+For cloud services, ask: what does the provider manage?
+
+**1.** You rent a virtual server and install everything yourself.
+
+<details><summary>Show the working</summary>
+
+- The provider manages only the machines and network.
+- **IaaS**
+
+</details>
+
+**2.** You upload your code, and the provider runs it.
+
+<details><summary>Show the working</summary>
+
+- You manage only the program and data.
+- **PaaS**
+
+</details>
+
+**3.** You use email in the browser.
+
+<details><summary>Show the working</summary>
+
+- The provider manages everything.
+- **SaaS**
+
+</details>
+
+**4.** Google App Engine.
+
+<details><summary>Show the working</summary>
+
+- It is a place to run your program.
+- **PaaS**
+
+</details>
+
+**5.** Amazon EC2.
+
+<details><summary>Show the working</summary>
+
+- It gives virtual servers.
+- **IaaS**
+
+</details>
+
+**6.** A company keeps a cloud only for itself.
+
+<details><summary>Show the working</summary>
+
+- One organisation uses it.
+- **Private cloud**
+
+</details>
+
+**7.** Hospitals with the same rules share one cloud.
+
+<details><summary>Show the working</summary>
+
+- Several organisations with a common need.
+- **Community cloud**
+
+</details>
+
+**8.** Secret data stays at home, and the website runs in a public cloud.
+
+<details><summary>Show the working</summary>
+
+- Two kinds are joined.
+- **Hybrid cloud**
+
+</details>
+
+**9.** Servers are added by themselves at sale time and removed later.
+
+<details><summary>Show the working</summary>
+
+- Resources follow the need.
+- **Rapid elasticity**
+
+</details>
+
+**10.** You pay only for the hours you used.
+
+<details><summary>Show the working</summary>
+
+- It is like an electricity bill.
+- **Measured service**
+
+</details>
+
+**11.** One big machine is divided among many customers.
+
+<details><summary>Show the working</summary>
+
+- Customers do not see each other.
+- **Resource pooling (multi-tenancy)**
+
+</details>
+
+**12.** You replace a server with a bigger one.
+
+<details><summary>Show the working</summary>
+
+- One stronger machine.
+- **Vertical scaling (scale up)**
+
+</details>
+
+**13.** You add three more servers.
+
+<details><summary>Show the working</summary>
+
+- More machines share the work.
+- **Horizontal scaling (scale out)**
+
+</details>
+
+**14.** A service promises 99.9% uptime. How much may it be down in a year of 365 days?
+
+<details><summary>Show the working</summary>
+
+- 365 × 24 × 0.001.
+- **8.76 hours**
+
+</details>
+
+**15.** A promise of 99.99% uptime. How much down time in a year of 365 days?
+
+<details><summary>Show the working</summary>
+
+- 365 × 24 × 60 × 0.0001.
+- **About 52.6 minutes**
+
+</details>
+
+**16.** A small function runs only when an event comes, and you see no server.
+
+<details><summary>Show the working</summary>
+
+- You pay for each run.
+- **Serverless (function as a service)**
+
+</details>
+
+**17.** A device measures soil water.
+
+<details><summary>Show the working</summary>
+
+- It changes a real thing into data.
+- **Sensor**
+
+</details>
+
+**18.** A device opens the water valve.
+
+<details><summary>Show the working</summary>
+
+- It changes data into an action.
+- **Actuator**
+
+</details>
+
+**19.** Sensors send short messages through a broker by topic.
+
+<details><summary>Show the working</summary>
+
+- It is light, so it suits small devices.
+- **MQTT (publish and subscribe)**
+
+</details>
+
+**20.** Data is worked on near the sensors, before the cloud.
+
+<details><summary>Show the working</summary>
+
+- The answer is quicker, and less data is sent.
+- **Edge or fog computing**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

@@ -291,6 +291,194 @@ An **RTOS** must answer within a fixed time. It has several tasks with **priorit
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q9; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q84, Q86.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Name the OS idea
+
+Kinds of systems, kernels, modes and calls.
+
+**1.** Jobs of the same kind are run together without a user.
+
+<details><summary>Show the working</summary>
+
+- The user is not there while it runs.
+- **Batch system**
+
+</details>
+
+**2.** Another job runs while one job waits for the disk.
+
+<details><summary>Show the working</summary>
+
+- It keeps the CPU busy.
+- **Multiprogramming**
+
+</details>
+
+**3.** Many users each get a small slice of time in turn.
+
+<details><summary>Show the working</summary>
+
+- The aim is quick response.
+- **Time-sharing (multitasking)**
+
+</details>
+
+**4.** An airbag must open within a fixed time.
+
+<details><summary>Show the working</summary>
+
+- A late answer is a failure.
+- **Hard real-time system**
+
+</details>
+
+**5.** A video loses a frame but goes on.
+
+<details><summary>Show the working</summary>
+
+- A late answer only lowers the quality.
+- **Soft real-time system**
+
+</details>
+
+**6.** Two CPUs share one memory and one clock.
+
+<details><summary>Show the working</summary>
+
+- They work inside one computer.
+- **Multiprocessor (tightly coupled) system**
+
+</details>
+
+**7.** All parts of the OS run together in kernel mode.
+
+<details><summary>Show the working</summary>
+
+- Quick, but one fault can stop all. Linux has this form, with modules.
+- **Monolithic kernel**
+
+</details>
+
+**8.** Only the basic parts are in the kernel, and the rest are user programs.
+
+<details><summary>Show the working</summary>
+
+- Safer, but with more message passing. Mach is an example.
+- **Microkernel**
+
+</details>
+
+**9.** The OS is built in levels, and each uses only the level below.
+
+<details><summary>Show the working</summary>
+
+- It is easy to test, one level at a time.
+- **Layered structure**
+
+</details>
+
+**10.** A program asks the OS to open a file.
+
+<details><summary>Show the working</summary>
+
+- The mode changes from user to kernel.
+- **System call**
+
+</details>
+
+**11.** Mode bit 0 in the usual textbook.
+
+<details><summary>Show the working</summary>
+
+- Mode bit 1 is user mode.
+- **Kernel mode**
+
+</details>
+
+**12.** A program divides by zero.
+
+<details><summary>Show the working</summary>
+
+- It comes from the running program itself.
+- **Trap (exception)**
+
+</details>
+
+**13.** A key is pressed on the keyboard.
+
+<details><summary>Show the working</summary>
+
+- It comes from a device.
+- **Hardware interrupt**
+
+</details>
+
+**14.** The table that holds the addresses of the interrupt programs.
+
+<details><summary>Show the working</summary>
+
+- The interrupt number picks the row.
+- **Interrupt vector**
+
+</details>
+
+**15.** The first program when the power comes on.
+
+<details><summary>Show the working</summary>
+
+- It is kept in ROM or flash, and it loads the kernel.
+- **Bootstrap program**
+
+</details>
+
+**16.** Which of these may run only in kernel mode: add, read the clock, turn off interrupts?
+
+<details><summary>Show the working</summary>
+
+- It is a privileged instruction.
+- **Turn off interrupts**
+
+</details>
+
+**17.** "Give each process 10 ms": is it policy or mechanism?
+
+<details><summary>Show the working</summary>
+
+- It says what to do.
+- **Policy**
+
+</details>
+
+**18.** "A timer that can stop a process": is it policy or mechanism?
+
+<details><summary>Show the working</summary>
+
+- It says how it can be done.
+- **Mechanism**
+
+</details>
+
+**19.** The part of the OS that reads your typed commands.
+
+<details><summary>Show the working</summary>
+
+- bash is an example.
+- **Shell (command interpreter)**
+
+</details>
+
+**20.** Print jobs wait on the disk while the printer is busy.
+
+<details><summary>Show the working</summary>
+
+- The disk works as a large buffer.
+- **Spooling**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

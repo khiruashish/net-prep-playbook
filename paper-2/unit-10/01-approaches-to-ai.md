@@ -242,6 +242,194 @@ It is **uncertain** if it is **not fully observable** or **not deterministic**. 
 
 **Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q36; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q65; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q38.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Name the approach, agent or environment
+
+Four views of AI, kinds of agent, and features of the world around them.
+
+**1.** A program is good if you cannot tell it from a person in a chat.
+
+<details><summary>Show the working</summary>
+
+- Turing proposed it in 1950.
+- **Acting humanly (Turing test)**
+
+</details>
+
+**2.** A program copies the steps of human thought.
+
+<details><summary>Show the working</summary>
+
+- It is compared with how people solve problems.
+- **Thinking humanly (cognitive modelling)**
+
+</details>
+
+**3.** A program uses correct logic to reach conclusions.
+
+<details><summary>Show the working</summary>
+
+- It is about correct reasoning.
+- **Thinking rationally (laws of thought)**
+
+</details>
+
+**4.** A program does what gives the best expected result.
+
+<details><summary>Show the working</summary>
+
+- This is the most used view today.
+- **Acting rationally (rational agent)**
+
+</details>
+
+**5.** A light goes on when it is dark, with no memory.
+
+<details><summary>Show the working</summary>
+
+- Only the present input matters.
+- **Simple reflex agent**
+
+</details>
+
+**6.** A cleaning robot remembers which rooms are done.
+
+<details><summary>Show the working</summary>
+
+- It keeps a picture of the world.
+- **Model-based reflex agent**
+
+</details>
+
+**7.** A map program looks for a way to reach the airport.
+
+<details><summary>Show the working</summary>
+
+- It thinks about what will happen.
+- **Goal-based agent**
+
+</details>
+
+**8.** A taxi weighs speed, cost and safety.
+
+<details><summary>Show the working</summary>
+
+- It chooses the best among many ways.
+- **Utility-based agent**
+
+</details>
+
+**9.** A program gets better at games by playing.
+
+<details><summary>Show the working</summary>
+
+- It uses feedback.
+- **Learning agent**
+
+</details>
+
+**10.** Chess without a clock: is the board fully seen?
+
+<details><summary>Show the working</summary>
+
+- Both players see all the pieces.
+- **Fully observable**
+
+</details>
+
+**11.** Card games: is everything seen?
+
+<details><summary>Show the working</summary>
+
+- You do not see the other hands.
+- **Partially observable**
+
+</details>
+
+**12.** Throwing dice: is the result fixed?
+
+<details><summary>Show the working</summary>
+
+- Chance is part of it.
+- **Stochastic**
+
+</details>
+
+**13.** A crossword: does it change while you think?
+
+<details><summary>Show the working</summary>
+
+- It waits for you.
+- **Static**
+
+</details>
+
+**14.** Driving a taxi: does the world change while you think?
+
+<details><summary>Show the working</summary>
+
+- Other cars move.
+- **Dynamic**
+
+</details>
+
+**15.** Chess: discrete or continuous?
+
+<details><summary>Show the working</summary>
+
+- There is a finite number of moves in each position.
+- **Discrete**
+
+</details>
+
+**16.** Driving: discrete or continuous?
+
+<details><summary>Show the working</summary>
+
+- Speed and place change smoothly.
+- **Continuous**
+
+</details>
+
+**17.** Sorting faulty parts, one by one, with no effect on the next.
+
+<details><summary>Show the working</summary>
+
+- Each part is a separate case.
+- **Episodic**
+
+</details>
+
+**18.** Chess: episodic or sequential?
+
+<details><summary>Show the working</summary>
+
+- A move affects all later moves.
+- **Sequential**
+
+</details>
+
+**19.** In PEAS for a taxi, what are the brakes and steering?
+
+<details><summary>Show the working</summary>
+
+- P is performance, E environment, A actuators, S sensors.
+- **Actuators**
+
+</details>
+
+**20.** In PEAS for a taxi, what are the cameras and GPS?
+
+<details><summary>Show the working</summary>
+
+- They bring in what is seen.
+- **Sensors**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

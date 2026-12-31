@@ -387,6 +387,383 @@ flowchart LR
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q100; [December 2019](../../previous-papers/2019.md?id=december-2019) Q58; [November 2021](../../previous-papers/2021.md?id=november-2021) Q56, Q57, Q58, Q59, Q60; [December 2024](../../previous-papers/2024.md?id=december-2024) Q44, Q45; [June 2025](../../previous-papers/2025.md?id=june-2025) Q7.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 40 examples in 2 sets. They are original, not from past papers.
+
+### 20 examples: Does the conclusion follow?
+
+Look for one case where all the known facts are true and the conclusion is false. If there is none, it follows.
+
+**1.** We know: p → q; p. Does q follow?
+
+<details><summary>Show the working</summary>
+
+- Modus ponens.
+- In every case where all that we know is true, the conclusion is also true.
+- **Yes, it follows**
+
+</details>
+
+**2.** We know: p → q; q. Does p follow?
+
+<details><summary>Show the working</summary>
+
+- Affirming the consequent (a mistake).
+- **No.** All that we know is true, but the conclusion is false, when p is false, q is true.
+
+</details>
+
+**3.** We know: p → q; ¬q. Does ¬p follow?
+
+<details><summary>Show the working</summary>
+
+- Modus tollens.
+- In every case where all that we know is true, the conclusion is also true.
+- **Yes, it follows**
+
+</details>
+
+**4.** We know: p → q; ¬p. Does ¬q follow?
+
+<details><summary>Show the working</summary>
+
+- Denying the antecedent (a mistake).
+- **No.** All that we know is true, but the conclusion is false, when p is false, q is true.
+
+</details>
+
+**5.** We know: p ∨ q; ¬p. Does q follow?
+
+<details><summary>Show the working</summary>
+
+- Disjunctive syllogism.
+- In every case where all that we know is true, the conclusion is also true.
+- **Yes, it follows**
+
+</details>
+
+**6.** We know: p → q; q → r. Does p → r follow?
+
+<details><summary>Show the working</summary>
+
+- Hypothetical syllogism.
+- In every case where all that we know is true, the conclusion is also true.
+- **Yes, it follows**
+
+</details>
+
+**7.** We know: p ∧ q. Does p follow?
+
+<details><summary>Show the working</summary>
+
+- Simplification.
+- In every case where all that we know is true, the conclusion is also true.
+- **Yes, it follows**
+
+</details>
+
+**8.** We know: p ∨ q. Does p follow?
+
+<details><summary>Show the working</summary>
+
+- **No.** All that we know is true, but the conclusion is false, when p is false, q is true.
+
+</details>
+
+**9.** We know: p ∨ q; p → r; q → r. Does r follow?
+
+<details><summary>Show the working</summary>
+
+- Proof by cases.
+- In every case where all that we know is true, the conclusion is also true.
+- **Yes, it follows**
+
+</details>
+
+**10.** We know: p ↔ q; ¬p. Does ¬q follow?
+
+<details><summary>Show the working</summary>
+
+- In every case where all that we know is true, the conclusion is also true.
+- **Yes, it follows**
+
+</details>
+
+**11.** We know: p → q; r → q. Does p → r follow?
+
+<details><summary>Show the working</summary>
+
+- **No.** All that we know is true, but the conclusion is false, when p is true, q is true, r is false.
+
+</details>
+
+**12.** We know: p; ¬p. Does q follow?
+
+<details><summary>Show the working</summary>
+
+- Anything follows from facts that contradict each other.
+- In every case where all that we know is true, the conclusion is also true.
+- **Yes, it follows**
+
+</details>
+
+**13.** We know: ¬(p ∧ q); p. Does ¬q follow?
+
+<details><summary>Show the working</summary>
+
+- In every case where all that we know is true, the conclusion is also true.
+- **Yes, it follows**
+
+</details>
+
+**14.** We know: p → (q → r); p; q. Does r follow?
+
+<details><summary>Show the working</summary>
+
+- In every case where all that we know is true, the conclusion is also true.
+- **Yes, it follows**
+
+</details>
+
+**15.** We know: p → q; r → s; p ∨ r. Does q ∨ s follow?
+
+<details><summary>Show the working</summary>
+
+- Constructive dilemma.
+- In every case where all that we know is true, the conclusion is also true.
+- **Yes, it follows**
+
+</details>
+
+**16.** We know: p ∨ q; ¬q ∨ r. Does p ∨ r follow?
+
+<details><summary>Show the working</summary>
+
+- Resolution.
+- In every case where all that we know is true, the conclusion is also true.
+- **Yes, it follows**
+
+</details>
+
+**17.** We know: p → q. Does ¬p → ¬q follow?
+
+<details><summary>Show the working</summary>
+
+- **No.** All that we know is true, but the conclusion is false, when p is false, q is true.
+
+</details>
+
+**18.** We know: ¬(p ∨ q). Does ¬p follow?
+
+<details><summary>Show the working</summary>
+
+- In every case where all that we know is true, the conclusion is also true.
+- **Yes, it follows**
+
+</details>
+
+**19.** We know: p → r; q → r. Does (p ∧ q) → r follow?
+
+<details><summary>Show the working</summary>
+
+- In every case where all that we know is true, the conclusion is also true.
+- **Yes, it follows**
+
+</details>
+
+**20.** We know: (p ∧ q) → r. Does p → r follow?
+
+<details><summary>Show the working</summary>
+
+- **No.** All that we know is true, but the conclusion is false, when p is true, q is false, r is false.
+
+</details>
+
+### 20 examples: Unification
+
+Small letters x, y, z, u are variables. Words with a capital letter are fixed. A variable gets the same value everywhere.
+
+**1.** Unify P(x) and P(Asha).
+
+<details><summary>Show the working</summary>
+
+- Use x = Asha
+- **Both become P(Asha)**
+
+</details>
+
+**2.** Unify Likes(x, Tea) and Likes(Ravi, y).
+
+<details><summary>Show the working</summary>
+
+- Use x = Ravi, y = Tea
+- **Both become Likes(Ravi, Tea)**
+
+</details>
+
+**3.** Unify P(x, x) and P(A, B).
+
+<details><summary>Show the working</summary>
+
+- A and B are different, and neither is a variable.
+- **They cannot be unified**
+
+</details>
+
+**4.** Unify P(x, y) and P(y, A).
+
+<details><summary>Show the working</summary>
+
+- Use x = A, y = A
+- **Both become P(A, A)**
+
+</details>
+
+**5.** Unify Knows(John, x) and Knows(y, Mother(y)).
+
+<details><summary>Show the working</summary>
+
+- Use y = John, x = Mother(John)
+- **Both become Knows(John, Mother(John))**
+
+</details>
+
+**6.** Unify P(x) and P(F(x)).
+
+<details><summary>Show the working</summary>
+
+- x would have to stand for F(x), which has x inside it (occurs check).
+- **They cannot be unified**
+
+</details>
+
+**7.** Unify P(F(x), y) and P(F(A), B).
+
+<details><summary>Show the working</summary>
+
+- Use x = A, y = B
+- **Both become P(F(A), B)**
+
+</details>
+
+**8.** Unify Q(x, G(x)) and Q(A, y).
+
+<details><summary>Show the working</summary>
+
+- Use x = A, y = G(A)
+- **Both become Q(A, G(A))**
+
+</details>
+
+**9.** Unify P(x) and Q(x).
+
+<details><summary>Show the working</summary>
+
+- P(x) and Q(x) are different, and neither is a variable.
+- **They cannot be unified**
+
+</details>
+
+**10.** Unify P(x, A) and P(B, y).
+
+<details><summary>Show the working</summary>
+
+- Use x = B, y = A
+- **Both become P(B, A)**
+
+</details>
+
+**11.** Unify P(A, x) and P(B, y).
+
+<details><summary>Show the working</summary>
+
+- A and B are different, and neither is a variable.
+- **They cannot be unified**
+
+</details>
+
+**12.** Unify P(x, F(y)) and P(G(z), F(A)).
+
+<details><summary>Show the working</summary>
+
+- Use x = G(z), y = A
+- **Both become P(G(z), F(A))**
+
+</details>
+
+**13.** Unify Older(Father(y), y) and Older(Father(x), John).
+
+<details><summary>Show the working</summary>
+
+- Use y = John, x = John
+- **Both become Older(Father(John), John)**
+
+</details>
+
+**14.** Unify P(x, y, z) and P(A, x, y).
+
+<details><summary>Show the working</summary>
+
+- Use x = A, y = A, z = A
+- **Both become P(A, A, A)**
+
+</details>
+
+**15.** Unify P(F(x), x) and P(y, A).
+
+<details><summary>Show the working</summary>
+
+- Use y = F(A), x = A
+- **Both become P(F(A), A)**
+
+</details>
+
+**16.** Unify P(x, F(x)) and P(y, y).
+
+<details><summary>Show the working</summary>
+
+- y would have to stand for F(y), which has y inside it (occurs check).
+- **They cannot be unified**
+
+</details>
+
+**17.** Unify P(x) and P(x).
+
+<details><summary>Show the working</summary>
+
+- They are already the same, so nothing has to change.
+- **Both become P(x)**
+
+</details>
+
+**18.** Unify P(F(G(x))) and P(F(y)).
+
+<details><summary>Show the working</summary>
+
+- Use y = G(x)
+- **Both become P(F(G(x)))**
+
+</details>
+
+**19.** Unify R(x, B) and R(A, x).
+
+<details><summary>Show the working</summary>
+
+- B and A are different, and neither is a variable.
+- **They cannot be unified**
+
+</details>
+
+**20.** Unify P(A, y, F(y)) and P(z, z, u).
+
+<details><summary>Show the working</summary>
+
+- Use z = A, y = A, u = F(A)
+- **Both become P(A, A, F(A))**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

@@ -199,6 +199,194 @@ One solution is easy to check, but no method can always tell whether a solution 
 
 P ⊆ NP ⊆ PSPACE ⊆ EXPTIME, and P ≠ EXPTIME is proved. **Savitch:** non-determinism saves little memory, so NPSPACE = PSPACE.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Decidable or not?
+
+For machines with less power, more questions can be decided.
+
+**1.** Does a given DFA accept a given string?
+
+<details><summary>Show the working</summary>
+
+- Run it. It stops after the last letter.
+- **Decidable**
+
+</details>
+
+**2.** Is the language of a given DFA empty?
+
+<details><summary>Show the working</summary>
+
+- See if a final state can be reached.
+- **Decidable**
+
+</details>
+
+**3.** Do two given DFAs accept the same language?
+
+<details><summary>Show the working</summary>
+
+- Make both smallest and compare them.
+- **Decidable**
+
+</details>
+
+**4.** Does a given context-free grammar make a given string?
+
+<details><summary>Show the working</summary>
+
+- The CYK method answers it.
+- **Decidable**
+
+</details>
+
+**5.** Is the language of a given context-free grammar empty?
+
+<details><summary>Show the working</summary>
+
+- Mark the symbols that can give a string of terminals.
+- **Decidable**
+
+</details>
+
+**6.** Is the language of a given context-free grammar finite?
+
+<details><summary>Show the working</summary>
+
+- Look for a loop among useful symbols.
+- **Decidable**
+
+</details>
+
+**7.** Is a given context-free grammar ambiguous?
+
+<details><summary>Show the working</summary>
+
+- No method works for all grammars.
+- **Undecidable**
+
+</details>
+
+**8.** Do two given context-free grammars make the same language?
+
+<details><summary>Show the working</summary>
+
+- This is true even though emptiness is decidable.
+- **Undecidable**
+
+</details>
+
+**9.** Does a context-free grammar make all strings over its alphabet?
+
+<details><summary>Show the working</summary>
+
+- This is the universality question.
+- **Undecidable**
+
+</details>
+
+**10.** Does a given Turing machine stop on a given input?
+
+<details><summary>Show the working</summary>
+
+- You can run it and say yes if it stops, but you may wait for ever.
+- **Undecidable, but recursively enumerable**
+
+</details>
+
+**11.** Does a given Turing machine never stop on a given input?
+
+<details><summary>Show the working</summary>
+
+- It is the complement of the halting problem.
+- **Not even recursively enumerable**
+
+</details>
+
+**12.** Does a given Turing machine accept the empty string?
+
+<details><summary>Show the working</summary>
+
+- By Rice’s theorem.
+- **Undecidable**
+
+</details>
+
+**13.** Is the language of a given Turing machine regular?
+
+<details><summary>Show the working</summary>
+
+- By Rice’s theorem: it is a property of the language.
+- **Undecidable**
+
+</details>
+
+**14.** Does a given Turing machine have more than 5 states?
+
+<details><summary>Show the working</summary>
+
+- Count them. It is about the machine, not its language.
+- **Decidable**
+
+</details>
+
+**15.** Does a given Turing machine stop on this input within 100 steps?
+
+<details><summary>Show the working</summary>
+
+- Run it for 100 steps and look.
+- **Decidable**
+
+</details>
+
+**16.** Does a given linear bounded automaton accept a given string?
+
+<details><summary>Show the working</summary>
+
+- It has only a finite number of configurations.
+- **Decidable**
+
+</details>
+
+**17.** Is the language of a given linear bounded automaton empty?
+
+<details><summary>Show the working</summary>
+
+- Acceptance can be decided, but emptiness cannot.
+- **Undecidable**
+
+</details>
+
+**18.** The Post correspondence problem with two or more letters.
+
+<details><summary>Show the working</summary>
+
+- There is no general method to find a match.
+- **Undecidable**
+
+</details>
+
+**19.** L and its complement are both recursively enumerable. What is L?
+
+<details><summary>Show the working</summary>
+
+- Run both machines together. One of them must stop.
+- **Recursive (decidable)**
+
+</details>
+
+**20.** L is undecidable and L reduces to M. What is M?
+
+<details><summary>Show the working</summary>
+
+- If M were decidable, L would be too.
+- **Undecidable**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

@@ -1,0 +1,441 @@
+@2/unit-03/01-language-design-and-translation|When does the binding happen?|Binding means fixing a property to a name. Ask: at what moment is this decided?
+The meaning of + for whole numbers is fixed.|Language design time|The designers of the language chose it.
+The number of bytes in an int is fixed on one compiler.|Language implementation time|The maker of the compiler decides, within the limits of the language.
+In C, the type of x in int x; is fixed.|Compile time|The compiler reads the declaration.
+A call to printf is joined to its library code (static linking).|Link time|The linker joins separate object files.
+A C global variable gets its place in memory when the program is put in memory.|Load time|The loader places it, before the program starts to run.
+x gets the value 5 in x = 5;|Run time|Values are given while the program runs.
+In Python, x becomes a string after x = "hi".|Run time|Python has dynamic typing: the type goes with the value.
+A local variable of a C function gets its place on the stack.|Run time|Its place is made each time the function is called.
+A virtual function call in C++ picks its body.|Run time|It depends on the real object. This is late binding.
+An overloaded C++ function is chosen by its argument types.|Compile time|The compiler knows the types. This is early binding.
+A C macro such as #define N 10 is replaced.|Before compile time proper, in the preprocessor|The compiler itself never sees the name N.
+The word while is made a keyword.|Language design time|It is part of the language itself.
+The largest value of int on a machine is chosen.|Language implementation time|It follows from the size that the compiler maker chose.
+A Java method that is not static, final or private picks its body.|Run time|Java looks at the real object.
+The memory for malloc(100) is found.|Run time|The heap is used while the program runs.
+The value of const int N = 10; in C++ is known to the compiler.|Compile time|It is a constant given in the program.
+A shared library (.so or .dll) is opened by the program when it asks for it.|Run time|This is dynamic loading.
+A static local variable of C gets its fixed place.|Load time, before main runs|It keeps one place for the whole run.
+The name of a C++ template type T becomes int in big(3, 9).|Compile time|The compiler makes a version for int.
+The operator precedence, × before +, is fixed.|Language design time|It is a rule of the language grammar.
+@2/unit-03/02-data-types-and-control|Name the type or control idea|Match the short story to the right term.
+One variable holds roll number, name and marks together.|Record (structure)|Different types under one name.
+One name holds 50 marks, reached by a number.|Array|The same type, reached by an index.
+int, float or char share the same bytes, and only one is valid at a time.|Union|All members begin at the same address.
+A type whose values are only RED, GREEN and BLUE.|Enumeration|You list all the values yourself.
+A type that takes only 1 to 31 from the integers.|Subrange|A part of another ordered type.
+A variable that holds the address of another variable.|Pointer|It points to a place in memory.
+2 + 3.5 works because 2 becomes 2.0 without being asked.|Coercion|The language changes the type by itself.
+(int) 3.7 gives 3 because the programmer asked.|Casting (explicit conversion)|The programmer writes the change.
+A pointer still holds an address after free(p).|Dangling pointer|The memory is gone but the address stays.
+Memory was taken with malloc, but no pointer to it is left.|Memory leak (garbage)|Nobody can use it or free it.
+In C, a = b = 5 gives 5 to b first.|Right associativity|The = operator groups from the right.
+In p != 0 && *p > 3, the second part is skipped if p is 0.|Short-circuit evaluation|The answer is already known from the first part.
+The compiler reports int x = "hi"; before running.|Static type checking|Types are checked while compiling.
+Python stops with a type error only when the line runs.|Dynamic type checking|Types are checked at run time.
+A function gets a copy, so the caller’s variable stays the same.|Call by value|Only the value is passed.
+A function changes the caller’s variable through its address.|Call by reference|The two names share one place.
+A value is copied in at the call and copied back at the end.|Call by value-result (copy-in copy-out)|The caller sees the change only at the end.
+A name used in a function is looked for in the block around it in the program text.|Static (lexical) scope|You can find it by reading the text.
+A name used in a function is looked for in the function that called it.|Dynamic scope|It depends on the order of calls.
+Two functions take turns, and each goes on from where it stopped.|Coroutines|Neither one is only the caller.
+@2/unit-03/04-object-oriented-programming|Which OOP idea is this?|Look for the key sign in each story.
+Car is a general plan, and your red car is one real thing made from it.|Class and object|The class is the plan. The object is made from it.
+Balance is private and changes only through deposit() and withdraw().|Encapsulation|Data and its methods are kept together, and the data is guarded.
+You press the brake without knowing how it works inside.|Abstraction|Only what you need is shown.
+Student and Teacher both take name and age from Person.|Inheritance|The children get the parent’s members.
+draw() makes a circle for Circle and a square for Square.|Polymorphism (overriding)|One name, and the real object decides the action.
+add(int, int) and add(double, double) are in one class.|Method overloading|The same name with different parameters.
+A child class writes its own body for the parent’s method, with the same parameters.|Method overriding|The child replaces the parent’s version.
+Dog is a child of Animal, and Animal is a child of LivingThing.|Multilevel inheritance|A chain of parents.
+Cat, Dog and Cow are all children of Animal.|Hierarchical inheritance|One parent with many children.
+Class C has two parents, A and B.|Multiple inheritance|C++ allows it. Java classes do not.
+D gets two copies of A, through B and through C.|Diamond problem|In C++, virtual inheritance keeps only one copy.
+A class has a method without a body, so no object can be made from it.|Abstract class|A child must fill in the method.
+A Java type lists methods that a class promises to provide.|Interface|A class may follow many interfaces.
+A method runs by itself when an object is made.|Constructor|It has the same name as the class in C++ and Java.
+A C++ method runs by itself when an object ends.|Destructor|It is written ~Name().
+One count is shared by all objects of a class.|Static member|It belongs to the class, not to an object.
+A car has an engine, and the engine is built and ends with the car.|Composition|A strong "has a" link: the part does not live alone.
+A team has players, and the players remain if the team ends.|Aggregation|A weak "has a" link.
+A member can be used in the class and its children, but not outside.|Protected access|It lies between private and public (this is the C++ rule).
+A C++ function outside the class may still read its private data.|Friend function|The class itself gives this permission.
+@2/unit-04/01-database-concepts-and-architecture|Name the database idea|Schema levels, independence, languages and people.
+You add an index, and no program has to change.|Physical data independence|The internal level changed, but the conceptual level did not.
+You add a column to a table, and old programs still work.|Logical data independence|The conceptual level changed, but the external views did not.
+A clerk sees names and marks but not phone numbers.|External level (view)|Each user group sees its own part.
+The description of all tables and links for the whole college.|Conceptual level|It has one description for the whole database.
+Records are kept in blocks and reached by a B⁺ tree.|Internal level|It says how data is stored.
+CREATE TABLE and ALTER TABLE.|DDL (data definition language)|They change the structure.
+SELECT, INSERT, UPDATE and DELETE.|DML (data manipulation language)|They work on the data.
+GRANT and REVOKE.|DCL (data control language)|They give and take rights.
+COMMIT and ROLLBACK.|TCL (transaction control language)|They end a transaction.
+The design of the tables, which rarely changes.|Schema (intension)|It is the plan.
+The rows that are in the tables right now.|Instance (extension)|It changes with each insert.
+The person who gives rights, takes backups and tunes the system.|Database administrator (DBA)|The DBA is responsible for the whole system.
+A bank clerk who uses only ready-made screens.|Naive (parametric) user|No query is written.
+Data about data: names of tables, columns and types.|Metadata, kept in the catalog (data dictionary)|The DBMS reads it for each query.
+Data is a tree, and each child has only one parent.|Hierarchical model|IBM’s IMS is an example.
+Data is a graph, and a record may have many owners.|Network model|The CODASYL group described it.
+Data is in tables, linked by matching values.|Relational model|E. F. Codd proposed it in 1970.
+The screen program talks straight to the database server.|Two-tier architecture|Client and server only.
+Browser, web server with the rules, and database server.|Three-tier architecture|The middle layer holds the business rules.
+The same address is kept in two files, and only one is updated.|Inconsistency caused by redundancy|A DBMS tries to keep each fact once.
+@2/unit-04/02-data-modelling|From an ER story to a design|Decide the kind of attribute, link or entity, or the number of tables.
+Age can be found from the date of birth.|Derived attribute (dashed oval)|It need not be stored.
+A person can have many phone numbers.|Multivalued attribute (double oval)|It needs its own table.
+Name is made of first name and last name.|Composite attribute|It can be split into parts.
+Roll number tells one student from another.|Key attribute (underlined)|Its value is different for each one.
+A room number has meaning only inside its hostel.|Weak entity (double rectangle)|It needs the key of its owner.
+Every loan must belong to a customer.|Total participation of loan (double line)|No loan can be alone.
+Some employees manage a department, but most do not.|Partial participation of employee (single line)|Taking part is not a must.
+One country has one capital, and a capital belongs to one country.|1 : 1|At most one on each side.
+One department has many employees, and each employee has one department.|1 : N|The foreign key goes on the N side, in Employee.
+Students take many courses, and a course has many students.|M : N|It needs a third table with both keys.
+How many tables for M : N between Student and Course, with no multivalued attributes?|3 tables|Student, Course, and one for the link.
+What is the smallest number of tables for 1 : N between Department and Employee?|2 tables|The link becomes a foreign key in Employee.
+What is the smallest number of tables for 1 : 1 when both sides take part totally?|1 table|Both can be joined in one.
+Entity Student has one multivalued attribute, phone. How many tables?|2 tables|Student, and (roll number, phone).
+What is the key of the table for a weak entity Room (room number) owned by Hostel (hostel id)?|(hostel id, room number)|The owner’s key and the partial key together.
+Car and Truck have common features, so you make Vehicle above them.|Generalisation|From below to above.
+You split Employee into Engineer and Clerk.|Specialisation|From above to below.
+A person can be both a student and an employee in the college.|Overlapping specialisation (o)|One member may be in two subclasses.
+Every account is either savings or current, never both.|Disjoint specialisation (d), total|Exactly one of the two.
+The link "works on" between Employee and Project has its own link to Manager.|Aggregation|A link is treated as one entity.
+@2/unit-04/07-enhanced-data-models|Which kind of database fits?|Look at what is special in the data.
+A map system asks for all hospitals within 5 km.|Spatial database|It searches by place, often with an R-tree.
+An R-tree is used here in place of a B⁺ tree. Why?|Data has two or more dimensions|A B⁺ tree orders along one line only.
+An office wants the salary that was true on 1 May 2020.|Temporal database, valid time|Valid time is when the fact is true in the real world.
+An auditor asks what the system believed on 1 May 2020.|Transaction time|It is when the fact was stored in the database.
+A table keeps both kinds of time.|Bitemporal table|Valid time and transaction time together.
+A police system searches for pictures like this one.|Multimedia database, content-based search|It compares colour, shape and texture.
+Rows can hold types and methods made by the user, and SQL still works.|Object-relational database|It adds object ideas to tables.
+Java objects are stored as they are, with their links.|Object-oriented database|No change into tables is needed.
+An object keeps one identity even if all its values change.|Object identifier (OID)|It is not the same as a key.
+ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).|Deductive database (Datalog)|New facts come from rules, also by recursion.
+parent(ravi, asha). in Datalog.|Fact|It has no body and is always true.
+"When stock goes below 10, order more" runs by itself.|Active database (trigger)|Event, condition, action.
+Tags such as <name>Asha</name> describe the data.|XML, semi-structured data|The structure travels with the data.
+You want all book titles from an XML file.|XPath or XQuery|They search inside XML trees.
+The rows of a table are split between Delhi and Pune by city.|Horizontal fragmentation|Each part has some rows. Join them again with union.
+Some columns are at one site and the rest at another, both with the key.|Vertical fragmentation|Join them again on the key.
+The same table is kept at three sites.|Replication|Reading is quick, but each update must reach all copies.
+Users do not know where the data is kept.|Location transparency|The query is the same as for one database.
+All sites must agree to commit, in two steps.|Two-phase commit|First vote, then decide.
+A phone works without a network and sends its changes later.|Mobile database|It needs a local copy and later synchronisation.
+@2/unit-04/09-big-data-and-nosql|Big data: name it or work it out|Vs of big data, HDFS numbers, MapReduce and NoSQL types.
+A site gets 10,000 posts each second.|Velocity|The speed at which data comes.
+Data comes as tables, videos, emails and sensor logs.|Variety|Many forms.
+A company has 5 petabytes of logs.|Volume|The size.
+Many reviews are false, so you cannot fully trust the data.|Veracity|How true the data is.
+A 1 GB file is stored in HDFS with 128 MB blocks. How many blocks?|8 blocks|1024 ÷ 128 = 8.
+A 300 MB file is stored with 128 MB blocks. How many blocks?|3 blocks: 128, 128 and 44 MB|The last block uses only the space it needs.
+A 300 MB file is stored with replication 3. How much disk space is used?|900 MB|300 × 3.
+With replication 3, how many copies of a block can be lost without losing data?|2 copies|One good copy is enough.
+Which HDFS node keeps the names and places of the blocks?|NameNode|It holds the metadata.
+Which HDFS node keeps the blocks themselves?|DataNode|It also sends a heartbeat to the NameNode.
+Map output for "to be or not to be".|(to,1) (be,1) (or,1) (not,1) (to,1) (be,1)|Map makes one pair for each word.
+Reduce output for "to be or not to be".|(be,2) (not,1) (or,1) (to,2)|Pairs with the same key are added.
+What happens between map and reduce?|Shuffle and sort|Pairs with the same key are brought together.
+A shopping basket is stored and read only by user id.|Key-value store, such as Redis|One key, one value, very quick.
+Each product has different fields, kept as JSON.|Document store, such as MongoDB|The shape can change from one document to the next.
+Billions of rows, and queries read only a few columns.|Column-family store, such as Cassandra or HBase|Columns that are used together are kept together.
+You ask for friends of friends of friends.|Graph database, such as Neo4j|The links are stored directly.
+During a network split, a shop keeps selling even if the counts differ for a while.|AP in the CAP theorem|It chooses availability over consistency.
+During a network split, a bank refuses to answer rather than show a wrong balance.|CP in the CAP theorem|It chooses consistency over availability.
+Copies differ for a moment but become the same later.|Eventual consistency (the E of BASE)|BASE is the softer rule set beside ACID.
+@2/unit-05/01-system-software|Which system program does this?|Compiler, assembler, linker, loader and friends.
+It changes MOV and ADD into machine code.|Assembler|Its input is assembly language.
+It changes the whole C program at once, before running.|Compiler|You run the result later without the compiler.
+It reads one statement, runs it, and goes to the next.|Interpreter|It stops at the first line with an error that it meets.
+It joins your object file with library code.|Linker|It fills in addresses of outside names.
+It puts the program in memory and starts it.|Loader|It is the last step before running.
+It replaces #include and #define lines.|Preprocessor (macro processor)|It works before the compiler.
+It lets you stop at a line and look at the variables.|Debugger|A stopping place is a breakpoint.
+It checks if a C program is written in correct form and makes a parse tree.|Parser, a part of the compiler|This is syntax analysis.
+A program on one machine makes code for another machine.|Cross compiler|It is used for phones and small devices.
+Java source becomes bytecode, and the JVM runs it.|Both compiler and interpreter|javac compiles, and the JVM interprets or uses JIT.
+Parts of bytecode are changed to machine code while the program runs.|Just-in-time (JIT) compiler|Parts that run often become fast.
+A symbol is used before it is defined in assembly.|Forward reference|A two-pass assembler solves it.
+What does pass 1 of an assembler make?|The symbol table|It gives an address to each label.
+What does pass 2 of an assembler make?|The machine code|It uses the symbol table from pass 1.
+A short name is replaced by its full lines at each use.|Macro|No jump is made, but the program gets longer.
+One copy of code is reached by a jump from many places.|Subroutine|It saves space but costs a call and a return.
+Library code is joined only when the program runs.|Dynamic linking|Many programs share one copy.
+START, END and DS in an assembly program.|Assembler directives (pseudo-instructions)|They guide the assembler. START and END make no machine code.
+Addresses in a program are changed because it is loaded at another place.|Relocation|The loader or linker adds the new start.
+It keeps the versions of your source files.|Version control tool, such as Git|It is a development tool, not a translator.
+@2/unit-05/02-operating-system-basics|Name the OS idea|Kinds of systems, kernels, modes and calls.
+Jobs of the same kind are run together without a user.|Batch system|The user is not there while it runs.
+Another job runs while one job waits for the disk.|Multiprogramming|It keeps the CPU busy.
+Many users each get a small slice of time in turn.|Time-sharing (multitasking)|The aim is quick response.
+An airbag must open within a fixed time.|Hard real-time system|A late answer is a failure.
+A video loses a frame but goes on.|Soft real-time system|A late answer only lowers the quality.
+Two CPUs share one memory and one clock.|Multiprocessor (tightly coupled) system|They work inside one computer.
+All parts of the OS run together in kernel mode.|Monolithic kernel|Quick, but one fault can stop all. Linux has this form, with modules.
+Only the basic parts are in the kernel, and the rest are user programs.|Microkernel|Safer, but with more message passing. Mach is an example.
+The OS is built in levels, and each uses only the level below.|Layered structure|It is easy to test, one level at a time.
+A program asks the OS to open a file.|System call|The mode changes from user to kernel.
+Mode bit 0 in the usual textbook.|Kernel mode|Mode bit 1 is user mode.
+A program divides by zero.|Trap (exception)|It comes from the running program itself.
+A key is pressed on the keyboard.|Hardware interrupt|It comes from a device.
+The table that holds the addresses of the interrupt programs.|Interrupt vector|The interrupt number picks the row.
+The first program when the power comes on.|Bootstrap program|It is kept in ROM or flash, and it loads the kernel.
+Which of these may run only in kernel mode: add, read the clock, turn off interrupts?|Turn off interrupts|It is a privileged instruction.
+"Give each process 10 ms": is it policy or mechanism?|Policy|It says what to do.
+"A timer that can stop a process": is it policy or mechanism?|Mechanism|It says how it can be done.
+The part of the OS that reads your typed commands.|Shell (command interpreter)|bash is an example.
+Print jobs wait on the disk while the printer is busy.|Spooling|The disk works as a large buffer.
+@2/unit-05/09-security-and-virtual-machines|Name the threat, defence or machine|Read what the program or person does.
+A free game secretly sends your files to someone.|Trojan horse|It looks useful but does harm.
+Bad code joins itself to other programs and spreads when they run.|Virus|It needs a host program.
+A program copies itself over the network without help.|Worm|It needs no host program.
+Harmful code waits for a certain date.|Logic bomb|It starts when a condition becomes true.
+The programmer left a secret way to enter.|Trap door (back door)|It goes round the normal checks.
+Too much input runs over the end of an array and changes the return address.|Buffer overflow attack|The program must check the length of input.
+Thousands of machines flood one server.|Distributed denial of service (DDoS)|It attacks availability.
+A false bank page asks for your password.|Phishing|It tricks the person, not the machine.
+Someone acts as another user.|Masquerading|It breaks authentication.
+An old valid message is sent again to repeat a payment.|Replay attack|Time stamps or one-time numbers stop it.
+Password and then a code on your phone.|Two-factor authentication|Something you know and something you have.
+Random text is added to a password before hashing.|Salt|Two equal passwords then have different hashes.
+Each program gets only the rights it needs.|Principle of least privilege|Damage stays small.
+Rows are users, columns are files, and cells are rights.|Access matrix|It is a picture of all the rights.
+Each file has a list of who may do what.|Access control list (ACL)|It is one column of the matrix.
+Each user holds tickets that say what they may do.|Capability list|It is one row of the matrix.
+A VM manager runs straight on the hardware.|Type 1 hypervisor|Examples are VMware ESXi and Xen.
+A VM manager runs as a program on Windows.|Type 2 hypervisor|VirtualBox is an example.
+The guest OS is changed to work with the VM manager.|Paravirtualisation|The guest knows that it is a guest.
+A running VM moves to another server without stopping.|Live migration|Memory pages are copied while it works.
+@2/unit-06/01-software-process-models|Which process model fits?|Look for the key sign: fixed needs, risk, quick parts, or changing needs.
+All needs are clear and will not change.|Waterfall model|Each stage is finished before the next.
+The customer cannot say what is wanted.|Prototyping|A quick model helps to find the needs.
+A large project with high risk.|Spiral model|Each round includes risk analysis. Boehm proposed it.
+Basic parts are given first, and more parts come later.|Incremental model|Each part works by itself.
+The work must finish in 60 to 90 days with ready-made parts and several teams.|RAD model|Rapid application development.
+Each stage of building has its own test stage.|V-model|Unit test goes with detailed design.
+In the V-model, which test matches the requirements?|Acceptance testing|The customer’s needs are checked at the end.
+In the V-model, which test matches the architecture design?|Integration testing|It checks how the parts work together.
+Working software every 2 to 4 weeks, with a daily short meeting.|Scrum|One round is a sprint.
+Two people write code together at one computer.|Extreme programming (XP)|This is pair programming.
+The list of all wanted work in Scrum.|Product backlog|The product owner puts it in order.
+Who removes problems for the Scrum team?|Scrum master|The Scrum master is not the boss of the team.
+Tests are written before the code.|Test-driven development|It is common in XP.
+Ready-made parts are searched for and joined.|Component-based development|Reuse saves time.
+Mathematics is used to prove that the program is right.|Formal methods|They are used where life is at risk.
+Inception, elaboration, construction, transition.|Unified Process|These are its four phases.
+Which model gives the customer working software only at the end?|Waterfall model|This is its main weak point.
+Which agile idea limits the work in progress on a board?|Kanban|Cards move from left to right.
+Risk management, quality checks and reviews go on through the whole project.|Umbrella activities|They cover all stages.
+A team follows a repeated, measured process with numbers for quality. Which CMM level?|Level 4, managed|Level 5 (optimising) also keeps improving.
+@2/unit-06/02-requirements|What kind of requirement or step is it?|Functional says what the system does. Non-functional says how well.
+The system shall print a receipt.|Functional|It is an action of the system.
+A page shall open within 2 seconds.|Non-functional (performance)|It says how fast.
+A student can search for a book by its title.|Functional|It is a service to the user.
+The system shall work 99.9% of the time.|Non-functional (reliability, availability)|It is a quality.
+Passwords shall be stored as hashes.|Non-functional (security)|It is about safety, not about a service.
+The system shall be written in Java.|Non-functional (constraint)|It limits how you build.
+The system shall follow the data protection law.|Non-functional (external)|It comes from outside the project.
+The bank charges a fee when the balance goes below ₹1,000.|Domain requirement|It comes from the field of work.
+"The system shall be easy to use." What is wrong?|It cannot be tested|Better: "A new user can book a ticket in 3 minutes."
+"The report shall be fast and small." What is wrong?|It is not clear|Give numbers for time and size.
+One line says "log out after 5 minutes" and another says "never log out".|Not consistent|The two lines cannot both be true.
+The analyst sits in the office and watches people work.|Ethnography (observation)|It finds needs that people forget to say.
+Users, developers and managers meet in one workshop.|JAD (joint application development)|Problems are solved together.
+The same questions go to 500 users.|Questionnaire|It is good for many people far apart.
+A picture shows actors and what they want to do.|Use case diagram|An actor can also be another system.
+A picture shows how data moves between processes and stores.|Data flow diagram (DFD)|It does not show the order of steps.
+Which DFD level shows the system as one circle?|Level 0, the context diagram|Some books give this name to the next level, so check.
+The document that lists all agreed needs.|SRS (software requirements specification)|It is the base for design and testing.
+Checking that these are the needs that the customer really has.|Requirements validation|"Are we building the right product?"
+A table links each need to its design, code and test.|Traceability matrix|It shows what a change will touch.
+@2/unit-06/03-software-design|Which cohesion or coupling is it?|Cohesion is inside one module (high is good). Coupling is between modules (low is good).
+A module only finds the square root.|Functional cohesion (best)|All parts serve one task.
+The output of one part is the input of the next: read, then sort, then print.|Sequential cohesion|Data passes along the parts.
+All parts work on the same student record.|Communicational cohesion|They share the same data.
+Parts are together because they are done in a fixed order.|Procedural cohesion|The order of steps joins them.
+A module opens files, clears totals and sets the date at the start.|Temporal cohesion|They happen at the same time.
+A module does all input: from keyboard, file or network, chosen by a flag.|Logical cohesion|The jobs are of a similar kind.
+A module holds unrelated functions put together by chance.|Coincidental cohesion (worst)|There is no reason to be together.
+Modules pass only simple values that are needed.|Data coupling (low, good)|Each value is used.
+A whole record is passed, but only one field is used.|Stamp coupling|More is passed than needed.
+A flag tells the other module what to do.|Control coupling|One module controls the inside of the other.
+Two modules use the same global variable.|Common coupling|A change by one affects the other.
+One module changes the inside data of another directly.|Content coupling (worst)|It breaks information hiding.
+Two modules depend on the same file format from outside.|External coupling|A change in the format touches both.
+A module hides its data and shows only its functions.|Information hiding|Parnas proposed the idea.
+You first write big steps, and then make each one smaller and clearer.|Stepwise refinement|Wirth proposed it. It goes from top to bottom.
+How many modules call this one?|Fan-in|High fan-in shows good reuse.
+How many modules does this one call?|Fan-out|Very high fan-out makes a module hard to understand.
+Model, view and controller are kept apart.|MVC pattern|The look can change without the data.
+Data passes through a row of filters, as in a compiler.|Pipe-and-filter architecture|Each filter changes the data a little.
+Which pair is wanted in a good design?|High cohesion and low coupling|Modules are then easy to change and reuse.
+@2/unit-06/07-configuration-management|Name the configuration idea|Versions, baselines, change control and maintenance.
+An agreed version that can change only by a formal process.|Baseline|It is a fixed point to build on.
+The SRS, the code and the test plan are each put under control.|Software configuration items (SCI)|Anything that can change and matters.
+The group that says yes or no to a change.|Change control board (CCB)|It looks at the cost and effect.
+You take a file out, change it, and put it back.|Check-out and check-in|Others then get the new version.
+Two people changed the same line.|Merge conflict|A person must choose.
+A separate line of work for a new feature.|Branch|The main line stays safe.
+The version that is given to customers.|Release|Not every version is a release.
+The same product is made for Windows and for Linux.|Variants|They exist at the same time.
+Version 1.1 follows version 1.0.|Revision|It replaces the older one.
+Someone checks that the change was made as agreed.|Configuration audit|It comes after the change.
+A report tells who changed what and when.|Status accounting (status reporting)|It keeps the history.
+In version 2.4.1, a small fix is made. What is the next number in semantic versioning?|2.4.2|Only the last part (patch) grows.
+In version 2.4.1, a new feature is added, and old programs still work.|2.5.0|The middle part (minor) grows, and the patch goes to 0.
+In version 2.4.1, a change breaks old programs.|3.0.0|The first part (major) grows.
+A bug found by a user is repaired.|Corrective maintenance|It fixes a fault.
+The program is changed to work on a new operating system.|Adaptive maintenance|The surroundings changed.
+A new report is added because users asked for it.|Perfective maintenance|It improves the product.
+Code is cleaned so that later problems do not come.|Preventive maintenance|It acts before a fault.
+The design is found again from the old code.|Reverse engineering|From low level to high level.
+The code is made cleaner, but its behaviour stays the same.|Refactoring (restructuring)|Users see no difference.
+@2/unit-07/08-complexity-theory|Which class, and what follows?|P: solved quickly. NP: a given answer is checked quickly. NP-complete: the hardest in NP.
+Sorting a list.|P|O(n log n) is polynomial.
+Finding the shortest path with weights that are not negative.|P|Dijkstra’s method is polynomial.
+Finding an Euler circuit.|P|Check that the graph is connected and all degrees are even.
+Is there a Hamiltonian cycle?|NP-complete|No polynomial method is known.
+2-SAT.|P|It is solved with strongly connected components.
+3-SAT.|NP-complete|SAT stays hard even with 3 letters in each clause.
+Can the graph be coloured with 2 colours?|P|It is the same as testing for a bipartite graph.
+Can the graph be coloured with 3 colours?|NP-complete|One more colour makes it hard.
+The halting problem.|NP-hard, but not in NP|It cannot be decided at all.
+Is this number prime?|P|The AKS test of 2002 is polynomial.
+Travelling salesman: is there a tour of length at most k?|NP-complete|This is the yes-or-no form.
+Travelling salesman: find the shortest tour.|NP-hard|It is not a yes-or-no problem, so it is not itself in NP.
+Minimum spanning tree.|P|Kruskal and Prim are polynomial.
+0/1 knapsack, yes-or-no form.|NP-complete|O(nW) is only pseudo-polynomial, because W is written in few bits.
+A is in P, and B reduces to A in polynomial time. What about B?|B is in P|Change B to A, then solve A.
+A is NP-complete, and A reduces to B in polynomial time. What about B?|B is NP-hard|B is at least as hard as A.
+A is NP-complete and is solved in polynomial time. What follows?|P = NP|Every problem in NP reduces to A.
+B is NP-hard and is in NP. What is B?|NP-complete|This is the definition.
+A graph with 10 vertices has a largest clique of 4. What is the largest independent set of its complement?|4|A clique in G is an independent set in the complement.
+A graph with 10 vertices has a smallest vertex cover of 6. What is its largest independent set?|4|The two sizes add up to the number of vertices.
+@2/unit-08/05-unsolvable-problems|Decidable or not?|For machines with less power, more questions can be decided.
+Does a given DFA accept a given string?|Decidable|Run it. It stops after the last letter.
+Is the language of a given DFA empty?|Decidable|See if a final state can be reached.
+Do two given DFAs accept the same language?|Decidable|Make both smallest and compare them.
+Does a given context-free grammar make a given string?|Decidable|The CYK method answers it.
+Is the language of a given context-free grammar empty?|Decidable|Mark the symbols that can give a string of terminals.
+Is the language of a given context-free grammar finite?|Decidable|Look for a loop among useful symbols.
+Is a given context-free grammar ambiguous?|Undecidable|No method works for all grammars.
+Do two given context-free grammars make the same language?|Undecidable|This is true even though emptiness is decidable.
+Does a context-free grammar make all strings over its alphabet?|Undecidable|This is the universality question.
+Does a given Turing machine stop on a given input?|Undecidable, but recursively enumerable|You can run it and say yes if it stops, but you may wait for ever.
+Does a given Turing machine never stop on a given input?|Not even recursively enumerable|It is the complement of the halting problem.
+Does a given Turing machine accept the empty string?|Undecidable|By Rice’s theorem.
+Is the language of a given Turing machine regular?|Undecidable|By Rice’s theorem: it is a property of the language.
+Does a given Turing machine have more than 5 states?|Decidable|Count them. It is about the machine, not its language.
+Does a given Turing machine stop on this input within 100 steps?|Decidable|Run it for 100 steps and look.
+Does a given linear bounded automaton accept a given string?|Decidable|It has only a finite number of configurations.
+Is the language of a given linear bounded automaton empty?|Undecidable|Acceptance can be decided, but emptiness cannot.
+The Post correspondence problem with two or more letters.|Undecidable|There is no general method to find a match.
+L and its complement are both recursively enumerable. What is L?|Recursive (decidable)|Run both machines together. One of them must stop.
+L is undecidable and L reduces to M. What is M?|Undecidable|If M were decidable, L would be too.
+@2/unit-08/09-code-generation-and-optimization|Which optimisation is it?|Compare the code before and after.
+x = 4 * 5 becomes x = 20.|Constant folding|The compiler does the sum.
+x = 5; y = x + 2 becomes y = 5 + 2.|Constant propagation|The known value is put in.
+y = x; z = y + 1 becomes z = x + 1.|Copy propagation|The copy is replaced by the first name.
+a = b * c; d = b * c + 1 becomes a = b * c; d = a + 1.|Common subexpression elimination|The value is found only once.
+A value is stored in t but never used, so the line is removed.|Dead code elimination|Nobody reads it.
+Code after return is removed.|Unreachable code elimination|It can never run.
+x * 2 becomes x + x.|Strength reduction|A cheaper operation gives the same result.
+x * 8 becomes x << 3.|Strength reduction|A shift costs less than multiplying.
+x + 0 becomes x.|Algebraic simplification|The operation does nothing.
+n * 2 inside a loop, where n never changes, is moved before the loop.|Loop-invariant code motion|It is done once, not each time.
+In a loop, t = 4 * i becomes t = t + 4.|Strength reduction on an induction variable|i grows by 1, so t grows by 4.
+A loop of 100 rounds becomes 50 rounds with the body written twice.|Loop unrolling|There are fewer tests and jumps.
+Two loops with the same range become one loop.|Loop fusion (jamming)|There is less loop control.
+A test inside a loop that never changes is moved outside, giving two loops.|Loop unswitching|The test is done only once.
+A small function’s body is put in place of the call.|Inline expansion|The cost of call and return is saved.
+MOV R1, a and then MOV a, R1: the second is removed.|Peephole optimisation|It looks at a few instructions at a time.
+A jump to a jump becomes one direct jump.|Peephole optimisation (flow of control)|The middle step is saved.
+Two variables that are never alive at the same time share one register.|Register allocation by graph colouring|They have no edge between them in the graph.
+Leaders: the first line, targets of jumps, and lines after jumps. What do they begin?|Basic blocks|Control enters only at the top of a block.
+Code: 1: i = 1, 2: t = i * 2, 3: i = i + 1, 4: if i < 9 goto 2, 5: x = t. How many basic blocks?|3 blocks: 1, 2 to 4, and 5|Leaders are 1 (first), 2 (target) and 5 (after a jump).
+@2/unit-09/03-network-models|Which layer does this work?|OSI from the bottom: Physical, Data link, Network, Transport, Session, Presentation, Application.
+It changes bits into electric signals.|Physical (1)|It deals with voltage, cable and pins.
+It adds a MAC address and a check for errors to a frame.|Data link (2)|It works between two neighbours.
+It chooses the path through many networks.|Network (3)|Routers work here.
+It gives a port number and joins the segments in order.|Transport (4)|It works from program to program.
+It puts checkpoints in a long transfer.|Session (5)|After a break, it goes on from the last checkpoint.
+It encrypts, compresses or changes the form of data.|Presentation (6)|It looks after the form of the data.
+It gives email and web services to the user’s program.|Application (7)|HTTP and SMTP work here.
+A repeater or a hub.|Physical (1)|They only repeat bits.
+A switch or a bridge.|Data link (2)|They read MAC addresses.
+A router.|Network (3)|It reads IP addresses.
+TCP and UDP.|Transport (4)|TCP is reliable, and UDP is quick.
+IP and ICMP.|Network (3)|ping uses ICMP.
+What is the unit of data at the transport layer?|Segment (for UDP, datagram)|Network: packet. Data link: frame. Physical: bit.
+Which OSI layers does the TCP/IP application layer cover?|Session, presentation and application|TCP/IP joins 5, 6 and 7.
+Who controls the flow between two neighbours, and who controls it from end to end?|Data link, and transport|Both layers have flow control.
+A 100-byte message gets headers of 20, 20 and 18 bytes and a trailer of 4. How big is the frame?|162 bytes|100 + 20 + 20 + 18 + 4.
+For the same frame, what share is the message itself?|About 61.7%|100 ÷ 162.
+Each layer adds its own header on the way down.|Encapsulation|It is removed on the way up.
+Which address changes at each router: MAC or IP?|MAC address|The IP address stays the same, if there is no NAT.
+Which protocol finds the MAC address from an IP address?|ARP|It asks everybody on the local network.
+@2/unit-09/08-cloud-and-internet-of-things|Name the cloud or IoT idea|For cloud services, ask: what does the provider manage?
+You rent a virtual server and install everything yourself.|IaaS|The provider manages only the machines and network.
+You upload your code, and the provider runs it.|PaaS|You manage only the program and data.
+You use email in the browser.|SaaS|The provider manages everything.
+Google App Engine.|PaaS|It is a place to run your program.
+Amazon EC2.|IaaS|It gives virtual servers.
+A company keeps a cloud only for itself.|Private cloud|One organisation uses it.
+Hospitals with the same rules share one cloud.|Community cloud|Several organisations with a common need.
+Secret data stays at home, and the website runs in a public cloud.|Hybrid cloud|Two kinds are joined.
+Servers are added by themselves at sale time and removed later.|Rapid elasticity|Resources follow the need.
+You pay only for the hours you used.|Measured service|It is like an electricity bill.
+One big machine is divided among many customers.|Resource pooling (multi-tenancy)|Customers do not see each other.
+You replace a server with a bigger one.|Vertical scaling (scale up)|One stronger machine.
+You add three more servers.|Horizontal scaling (scale out)|More machines share the work.
+A service promises 99.9% uptime. How much may it be down in a year of 365 days?|8.76 hours|365 × 24 × 0.001.
+A promise of 99.99% uptime. How much down time in a year of 365 days?|About 52.6 minutes|365 × 24 × 60 × 0.0001.
+A small function runs only when an event comes, and you see no server.|Serverless (function as a service)|You pay for each run.
+A device measures soil water.|Sensor|It changes a real thing into data.
+A device opens the water valve.|Actuator|It changes data into an action.
+Sensors send short messages through a broker by topic.|MQTT (publish and subscribe)|It is light, so it suits small devices.
+Data is worked on near the sensors, before the cloud.|Edge or fog computing|The answer is quicker, and less data is sent.
+@2/unit-10/01-approaches-to-ai|Name the approach, agent or environment|Four views of AI, kinds of agent, and features of the world around them.
+A program is good if you cannot tell it from a person in a chat.|Acting humanly (Turing test)|Turing proposed it in 1950.
+A program copies the steps of human thought.|Thinking humanly (cognitive modelling)|It is compared with how people solve problems.
+A program uses correct logic to reach conclusions.|Thinking rationally (laws of thought)|It is about correct reasoning.
+A program does what gives the best expected result.|Acting rationally (rational agent)|This is the most used view today.
+A light goes on when it is dark, with no memory.|Simple reflex agent|Only the present input matters.
+A cleaning robot remembers which rooms are done.|Model-based reflex agent|It keeps a picture of the world.
+A map program looks for a way to reach the airport.|Goal-based agent|It thinks about what will happen.
+A taxi weighs speed, cost and safety.|Utility-based agent|It chooses the best among many ways.
+A program gets better at games by playing.|Learning agent|It uses feedback.
+Chess without a clock: is the board fully seen?|Fully observable|Both players see all the pieces.
+Card games: is everything seen?|Partially observable|You do not see the other hands.
+Throwing dice: is the result fixed?|Stochastic|Chance is part of it.
+A crossword: does it change while you think?|Static|It waits for you.
+Driving a taxi: does the world change while you think?|Dynamic|Other cars move.
+Chess: discrete or continuous?|Discrete|There is a finite number of moves in each position.
+Driving: discrete or continuous?|Continuous|Speed and place change smoothly.
+Sorting faulty parts, one by one, with no effect on the next.|Episodic|Each part is a separate case.
+Chess: episodic or sequential?|Sequential|A move affects all later moves.
+In PEAS for a taxi, what are the brakes and steering?|Actuators|P is performance, E environment, A actuators, S sensors.
+In PEAS for a taxi, what are the cameras and GPS?|Sensors|They bring in what is seen.
+@2/unit-10/06-multi-agent-systems|Name the agent idea|Features of agents, how they talk and how they agree.
+An agent works without being told each step.|Autonomy|It controls its own actions.
+An agent notices a change and answers in time.|Reactivity|It responds to its surroundings.
+An agent acts first to reach its goal.|Pro-activeness|It does not only wait.
+An agent talks and works with other agents.|Social ability|It uses a common language.
+An agent moves from one computer to another with its state.|Mobile agent|It can save network traffic.
+What do B, D and I stand for in a BDI agent?|Belief, desire and intention|What it knows, what it wants, and what it has decided to do.
+"The road is blocked", inside a BDI agent.|Belief|It is information about the world.
+"I will take the bridge", chosen by a BDI agent.|Intention|It has decided on this plan.
+A manager agent announces a task, others bid, and the best one gets it.|Contract net protocol|Announce, bid, award.
+Price starts low, and the highest bid wins.|English auction|Everybody hears the bids.
+Price starts high and falls until someone says yes.|Dutch auction|It is quick.
+Bids are secret, and the winner pays the second highest bid.|Vickrey auction|Telling your true value is the best plan.
+In a Vickrey auction the bids are 50, 70 and 65. Who wins, and at what price?|The bidder of 70, who pays 65|The price is the second highest bid.
+In a first-price sealed auction the bids are 50, 70 and 65. What is the price?|70|The winner pays the winning bid.
+What does an agent write in the performative of an FIPA ACL message?|The kind of act, such as inform or request|It says what the message is for.
+"inform", "request" and "propose".|Performatives|Each is a kind of speech act.
+A shared description of words and their meaning for all agents.|Ontology|Both sides then mean the same thing.
+Agents write partial answers on a common board.|Blackboard system|They talk through shared data.
+Agents share a goal and help each other.|Cooperation|Their aims are the same.
+Agents have different aims and look for an agreement.|Negotiation|Each gives up something.

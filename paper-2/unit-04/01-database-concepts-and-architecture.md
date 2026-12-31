@@ -267,6 +267,194 @@ Conceptual design does not depend on any DBMS. Logical design depends on the **k
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q63, Q68; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q67; [December 2024](../../previous-papers/2024.md?id=december-2024) Q10; [June 2026](../../previous-papers/2026.md?id=june-2026) Q90.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Name the database idea
+
+Schema levels, independence, languages and people.
+
+**1.** You add an index, and no program has to change.
+
+<details><summary>Show the working</summary>
+
+- The internal level changed, but the conceptual level did not.
+- **Physical data independence**
+
+</details>
+
+**2.** You add a column to a table, and old programs still work.
+
+<details><summary>Show the working</summary>
+
+- The conceptual level changed, but the external views did not.
+- **Logical data independence**
+
+</details>
+
+**3.** A clerk sees names and marks but not phone numbers.
+
+<details><summary>Show the working</summary>
+
+- Each user group sees its own part.
+- **External level (view)**
+
+</details>
+
+**4.** The description of all tables and links for the whole college.
+
+<details><summary>Show the working</summary>
+
+- It has one description for the whole database.
+- **Conceptual level**
+
+</details>
+
+**5.** Records are kept in blocks and reached by a B⁺ tree.
+
+<details><summary>Show the working</summary>
+
+- It says how data is stored.
+- **Internal level**
+
+</details>
+
+**6.** CREATE TABLE and ALTER TABLE.
+
+<details><summary>Show the working</summary>
+
+- They change the structure.
+- **DDL (data definition language)**
+
+</details>
+
+**7.** SELECT, INSERT, UPDATE and DELETE.
+
+<details><summary>Show the working</summary>
+
+- They work on the data.
+- **DML (data manipulation language)**
+
+</details>
+
+**8.** GRANT and REVOKE.
+
+<details><summary>Show the working</summary>
+
+- They give and take rights.
+- **DCL (data control language)**
+
+</details>
+
+**9.** COMMIT and ROLLBACK.
+
+<details><summary>Show the working</summary>
+
+- They end a transaction.
+- **TCL (transaction control language)**
+
+</details>
+
+**10.** The design of the tables, which rarely changes.
+
+<details><summary>Show the working</summary>
+
+- It is the plan.
+- **Schema (intension)**
+
+</details>
+
+**11.** The rows that are in the tables right now.
+
+<details><summary>Show the working</summary>
+
+- It changes with each insert.
+- **Instance (extension)**
+
+</details>
+
+**12.** The person who gives rights, takes backups and tunes the system.
+
+<details><summary>Show the working</summary>
+
+- The DBA is responsible for the whole system.
+- **Database administrator (DBA)**
+
+</details>
+
+**13.** A bank clerk who uses only ready-made screens.
+
+<details><summary>Show the working</summary>
+
+- No query is written.
+- **Naive (parametric) user**
+
+</details>
+
+**14.** Data about data: names of tables, columns and types.
+
+<details><summary>Show the working</summary>
+
+- The DBMS reads it for each query.
+- **Metadata, kept in the catalog (data dictionary)**
+
+</details>
+
+**15.** Data is a tree, and each child has only one parent.
+
+<details><summary>Show the working</summary>
+
+- IBM’s IMS is an example.
+- **Hierarchical model**
+
+</details>
+
+**16.** Data is a graph, and a record may have many owners.
+
+<details><summary>Show the working</summary>
+
+- The CODASYL group described it.
+- **Network model**
+
+</details>
+
+**17.** Data is in tables, linked by matching values.
+
+<details><summary>Show the working</summary>
+
+- E. F. Codd proposed it in 1970.
+- **Relational model**
+
+</details>
+
+**18.** The screen program talks straight to the database server.
+
+<details><summary>Show the working</summary>
+
+- Client and server only.
+- **Two-tier architecture**
+
+</details>
+
+**19.** Browser, web server with the rules, and database server.
+
+<details><summary>Show the working</summary>
+
+- The middle layer holds the business rules.
+- **Three-tier architecture**
+
+</details>
+
+**20.** The same address is kept in two files, and only one is updated.
+
+<details><summary>Show the working</summary>
+
+- A DBMS tries to keep each fact once.
+- **Inconsistency caused by redundancy**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

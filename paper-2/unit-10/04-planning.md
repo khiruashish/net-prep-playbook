@@ -250,6 +250,248 @@ flowchart LR
 
 **Asked in:** [December 2024](../../previous-papers/2024.md?id=december-2024) Q73; [June 2025](../../previous-papers/2025.md?id=june-2025) Q81; [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q119.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Plans in the blocks world
+
+Pickup takes a block from the table, and Unstack takes it from another block. Each plan is a shortest one, found by searching all states. Another plan of the same length may also be correct.
+
+**1.** Start: B on the table; A on C on the table. Goal: A on the table; C on B on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(A, C), then Putdown(A)
+- Pickup(C), then Stack(C, B)
+- **4 actions**, that is 2 moves
+
+</details>
+
+**2.** Start: C on A on B on the table. Goal: B on A on the table; C on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(C, A), then Putdown(C)
+- Unstack(A, B), then Putdown(A)
+- Pickup(B), then Stack(B, A)
+- **6 actions**, that is 3 moves
+
+</details>
+
+**3.** Start: A on the table; C on the table; B on D on the table. Goal: C on D on A on the table; B on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(B, D), then Putdown(B)
+- Pickup(D), then Stack(D, A)
+- Pickup(C), then Stack(C, D)
+- **6 actions**, that is 3 moves
+
+</details>
+
+**4.** Start: C on A on the table; B on the table; D on the table. Goal: B on A on the table; C on the table; D on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(C, A), then Putdown(C)
+- Pickup(B), then Stack(B, A)
+- **4 actions**, that is 2 moves
+
+</details>
+
+**5.** Start: A on B on C on the table. Goal: A on the table; B on the table; C on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(A, B), then Putdown(A)
+- Unstack(B, C), then Putdown(B)
+- **4 actions**, that is 2 moves
+
+</details>
+
+**6.** Start: A on B on C on the table. Goal: B on C on A on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(A, B), then Putdown(A)
+- Unstack(B, C), then Putdown(B)
+- Pickup(C), then Stack(C, A)
+- Pickup(B), then Stack(B, C)
+- **8 actions**, that is 4 moves
+
+</details>
+
+**7.** Start: B on the table; A on C on the table. Goal: C on A on B on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(A, C), then Stack(A, B)
+- Pickup(C), then Stack(C, A)
+- **4 actions**, that is 2 moves
+
+</details>
+
+**8.** Start: A on C on B on the table. Goal: B on A on the table; C on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(A, C), then Putdown(A)
+- Unstack(C, B), then Putdown(C)
+- Pickup(B), then Stack(B, A)
+- **6 actions**, that is 3 moves
+
+</details>
+
+**9.** Start: B on A on the table; C on the table; D on the table. Goal: A on B on the table; C on the table; D on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(B, A), then Putdown(B)
+- Pickup(A), then Stack(A, B)
+- **4 actions**, that is 2 moves
+
+</details>
+
+**10.** Start: B on the table; A on C on the table. Goal: C on A on the table; B on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(A, C), then Putdown(A)
+- Pickup(C), then Stack(C, A)
+- **4 actions**, that is 2 moves
+
+</details>
+
+**11.** Start: B on the table; A on C on the table; D on the table. Goal: B on the table; A on C on D on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(A, C), then Putdown(A)
+- Pickup(C), then Stack(C, D)
+- Pickup(A), then Stack(A, C)
+- **6 actions**, that is 3 moves
+
+</details>
+
+**12.** Start: D on A on B on the table; C on the table. Goal: A on the table; B on D on C on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(D, A), then Stack(D, C)
+- Unstack(A, B), then Putdown(A)
+- Pickup(B), then Stack(B, D)
+- **6 actions**, that is 3 moves
+
+</details>
+
+**13.** Start: B on A on the table; C on the table; D on the table. Goal: D on A on the table; B on C on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(B, A), then Stack(B, C)
+- Pickup(D), then Stack(D, A)
+- **4 actions**, that is 2 moves
+
+</details>
+
+**14.** Start: A on C on B on the table. Goal: A on B on the table; C on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(A, C), then Putdown(A)
+- Unstack(C, B), then Putdown(C)
+- Pickup(A), then Stack(A, B)
+- **6 actions**, that is 3 moves
+
+</details>
+
+**15.** Start: A on C on B on the table. Goal: A on B on C on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(A, C), then Putdown(A)
+- Unstack(C, B), then Putdown(C)
+- Pickup(B), then Stack(B, C)
+- Pickup(A), then Stack(A, B)
+- **8 actions**, that is 4 moves
+
+</details>
+
+**16.** Start: A on B on C on the table. Goal: C on A on the table; B on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(A, B), then Putdown(A)
+- Unstack(B, C), then Putdown(B)
+- Pickup(C), then Stack(C, A)
+- **6 actions**, that is 3 moves
+
+</details>
+
+**17.** Start: C on A on the table; B on the table. Goal: A on B on the table; C on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(C, A), then Putdown(C)
+- Pickup(A), then Stack(A, B)
+- **4 actions**, that is 2 moves
+
+</details>
+
+**18.** Start: B on A on the table; C on the table. Goal: B on C on A on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(B, A), then Putdown(B)
+- Pickup(C), then Stack(C, A)
+- Pickup(B), then Stack(B, C)
+- **6 actions**, that is 3 moves
+
+</details>
+
+**19.** Start: B on the table; C on the table; A on D on the table. Goal: C on the table; A on B on D on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(A, D), then Putdown(A)
+- Pickup(B), then Stack(B, D)
+- Pickup(A), then Stack(A, B)
+- **6 actions**, that is 3 moves
+
+</details>
+
+**20.** Start: B on C on A on the table. Goal: A on the table; B on C on the table. Find a shortest plan.
+
+<details><summary>Show the working</summary>
+
+- One arm moves one clear block at a time.
+- Unstack(B, C), then Putdown(B)
+- Unstack(C, A), then Putdown(C)
+- Pickup(B), then Stack(B, C)
+- **6 actions**, that is 3 moves
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

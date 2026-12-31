@@ -306,6 +306,194 @@ A **syntax tree** helps with type checking, optimisation and code generation. **
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q73; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q51.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Which optimisation is it?
+
+Compare the code before and after.
+
+**1.** x = 4 &#42; 5 becomes x = 20.
+
+<details><summary>Show the working</summary>
+
+- The compiler does the sum.
+- **Constant folding**
+
+</details>
+
+**2.** x = 5; y = x + 2 becomes y = 5 + 2.
+
+<details><summary>Show the working</summary>
+
+- The known value is put in.
+- **Constant propagation**
+
+</details>
+
+**3.** y = x; z = y + 1 becomes z = x + 1.
+
+<details><summary>Show the working</summary>
+
+- The copy is replaced by the first name.
+- **Copy propagation**
+
+</details>
+
+**4.** a = b &#42; c; d = b &#42; c + 1 becomes a = b &#42; c; d = a + 1.
+
+<details><summary>Show the working</summary>
+
+- The value is found only once.
+- **Common subexpression elimination**
+
+</details>
+
+**5.** A value is stored in t but never used, so the line is removed.
+
+<details><summary>Show the working</summary>
+
+- Nobody reads it.
+- **Dead code elimination**
+
+</details>
+
+**6.** Code after return is removed.
+
+<details><summary>Show the working</summary>
+
+- It can never run.
+- **Unreachable code elimination**
+
+</details>
+
+**7.** x &#42; 2 becomes x + x.
+
+<details><summary>Show the working</summary>
+
+- A cheaper operation gives the same result.
+- **Strength reduction**
+
+</details>
+
+**8.** x &#42; 8 becomes x &lt;&lt; 3.
+
+<details><summary>Show the working</summary>
+
+- A shift costs less than multiplying.
+- **Strength reduction**
+
+</details>
+
+**9.** x + 0 becomes x.
+
+<details><summary>Show the working</summary>
+
+- The operation does nothing.
+- **Algebraic simplification**
+
+</details>
+
+**10.** n &#42; 2 inside a loop, where n never changes, is moved before the loop.
+
+<details><summary>Show the working</summary>
+
+- It is done once, not each time.
+- **Loop-invariant code motion**
+
+</details>
+
+**11.** In a loop, t = 4 &#42; i becomes t = t + 4.
+
+<details><summary>Show the working</summary>
+
+- i grows by 1, so t grows by 4.
+- **Strength reduction on an induction variable**
+
+</details>
+
+**12.** A loop of 100 rounds becomes 50 rounds with the body written twice.
+
+<details><summary>Show the working</summary>
+
+- There are fewer tests and jumps.
+- **Loop unrolling**
+
+</details>
+
+**13.** Two loops with the same range become one loop.
+
+<details><summary>Show the working</summary>
+
+- There is less loop control.
+- **Loop fusion (jamming)**
+
+</details>
+
+**14.** A test inside a loop that never changes is moved outside, giving two loops.
+
+<details><summary>Show the working</summary>
+
+- The test is done only once.
+- **Loop unswitching**
+
+</details>
+
+**15.** A small function’s body is put in place of the call.
+
+<details><summary>Show the working</summary>
+
+- The cost of call and return is saved.
+- **Inline expansion**
+
+</details>
+
+**16.** MOV R1, a and then MOV a, R1: the second is removed.
+
+<details><summary>Show the working</summary>
+
+- It looks at a few instructions at a time.
+- **Peephole optimisation**
+
+</details>
+
+**17.** A jump to a jump becomes one direct jump.
+
+<details><summary>Show the working</summary>
+
+- The middle step is saved.
+- **Peephole optimisation (flow of control)**
+
+</details>
+
+**18.** Two variables that are never alive at the same time share one register.
+
+<details><summary>Show the working</summary>
+
+- They have no edge between them in the graph.
+- **Register allocation by graph colouring**
+
+</details>
+
+**19.** Leaders: the first line, targets of jumps, and lines after jumps. What do they begin?
+
+<details><summary>Show the working</summary>
+
+- Control enters only at the top of a block.
+- **Basic blocks**
+
+</details>
+
+**20.** Code: 1: i = 1, 2: t = i &#42; 2, 3: i = i + 1, 4: if i &lt; 9 goto 2, 5: x = t. How many basic blocks?
+
+<details><summary>Show the working</summary>
+
+- Leaders are 1 (first), 2 (target) and 5 (after a jump).
+- **3 blocks: 1, 2 to 4, and 5**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

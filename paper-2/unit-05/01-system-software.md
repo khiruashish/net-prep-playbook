@@ -311,6 +311,194 @@ It writes the machine code **straight into memory** and starts it. No object fil
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q90; [June 2026](../../previous-papers/2026.md?id=june-2026) Q96.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Which system program does this?
+
+Compiler, assembler, linker, loader and friends.
+
+**1.** It changes MOV and ADD into machine code.
+
+<details><summary>Show the working</summary>
+
+- Its input is assembly language.
+- **Assembler**
+
+</details>
+
+**2.** It changes the whole C program at once, before running.
+
+<details><summary>Show the working</summary>
+
+- You run the result later without the compiler.
+- **Compiler**
+
+</details>
+
+**3.** It reads one statement, runs it, and goes to the next.
+
+<details><summary>Show the working</summary>
+
+- It stops at the first line with an error that it meets.
+- **Interpreter**
+
+</details>
+
+**4.** It joins your object file with library code.
+
+<details><summary>Show the working</summary>
+
+- It fills in addresses of outside names.
+- **Linker**
+
+</details>
+
+**5.** It puts the program in memory and starts it.
+
+<details><summary>Show the working</summary>
+
+- It is the last step before running.
+- **Loader**
+
+</details>
+
+**6.** It replaces #include and #define lines.
+
+<details><summary>Show the working</summary>
+
+- It works before the compiler.
+- **Preprocessor (macro processor)**
+
+</details>
+
+**7.** It lets you stop at a line and look at the variables.
+
+<details><summary>Show the working</summary>
+
+- A stopping place is a breakpoint.
+- **Debugger**
+
+</details>
+
+**8.** It checks if a C program is written in correct form and makes a parse tree.
+
+<details><summary>Show the working</summary>
+
+- This is syntax analysis.
+- **Parser, a part of the compiler**
+
+</details>
+
+**9.** A program on one machine makes code for another machine.
+
+<details><summary>Show the working</summary>
+
+- It is used for phones and small devices.
+- **Cross compiler**
+
+</details>
+
+**10.** Java source becomes bytecode, and the JVM runs it.
+
+<details><summary>Show the working</summary>
+
+- javac compiles, and the JVM interprets or uses JIT.
+- **Both compiler and interpreter**
+
+</details>
+
+**11.** Parts of bytecode are changed to machine code while the program runs.
+
+<details><summary>Show the working</summary>
+
+- Parts that run often become fast.
+- **Just-in-time (JIT) compiler**
+
+</details>
+
+**12.** A symbol is used before it is defined in assembly.
+
+<details><summary>Show the working</summary>
+
+- A two-pass assembler solves it.
+- **Forward reference**
+
+</details>
+
+**13.** What does pass 1 of an assembler make?
+
+<details><summary>Show the working</summary>
+
+- It gives an address to each label.
+- **The symbol table**
+
+</details>
+
+**14.** What does pass 2 of an assembler make?
+
+<details><summary>Show the working</summary>
+
+- It uses the symbol table from pass 1.
+- **The machine code**
+
+</details>
+
+**15.** A short name is replaced by its full lines at each use.
+
+<details><summary>Show the working</summary>
+
+- No jump is made, but the program gets longer.
+- **Macro**
+
+</details>
+
+**16.** One copy of code is reached by a jump from many places.
+
+<details><summary>Show the working</summary>
+
+- It saves space but costs a call and a return.
+- **Subroutine**
+
+</details>
+
+**17.** Library code is joined only when the program runs.
+
+<details><summary>Show the working</summary>
+
+- Many programs share one copy.
+- **Dynamic linking**
+
+</details>
+
+**18.** START, END and DS in an assembly program.
+
+<details><summary>Show the working</summary>
+
+- They guide the assembler. START and END make no machine code.
+- **Assembler directives (pseudo-instructions)**
+
+</details>
+
+**19.** Addresses in a program are changed because it is loaded at another place.
+
+<details><summary>Show the working</summary>
+
+- The loader or linker adds the new start.
+- **Relocation**
+
+</details>
+
+**20.** It keeps the versions of your source files.
+
+<details><summary>Show the working</summary>
+
+- It is a development tool, not a translator.
+- **Version control tool, such as Git**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

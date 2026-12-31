@@ -296,6 +296,194 @@ flowchart LR
 
 **Asked in:** [November 2021](../../previous-papers/2021.md?id=november-2021) Q93; [December 2024](../../previous-papers/2024.md?id=december-2024) Q70; [June 2025](../../previous-papers/2025.md?id=june-2025) Q61.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Which layer does this work?
+
+OSI from the bottom: Physical, Data link, Network, Transport, Session, Presentation, Application.
+
+**1.** It changes bits into electric signals.
+
+<details><summary>Show the working</summary>
+
+- It deals with voltage, cable and pins.
+- **Physical (1)**
+
+</details>
+
+**2.** It adds a MAC address and a check for errors to a frame.
+
+<details><summary>Show the working</summary>
+
+- It works between two neighbours.
+- **Data link (2)**
+
+</details>
+
+**3.** It chooses the path through many networks.
+
+<details><summary>Show the working</summary>
+
+- Routers work here.
+- **Network (3)**
+
+</details>
+
+**4.** It gives a port number and joins the segments in order.
+
+<details><summary>Show the working</summary>
+
+- It works from program to program.
+- **Transport (4)**
+
+</details>
+
+**5.** It puts checkpoints in a long transfer.
+
+<details><summary>Show the working</summary>
+
+- After a break, it goes on from the last checkpoint.
+- **Session (5)**
+
+</details>
+
+**6.** It encrypts, compresses or changes the form of data.
+
+<details><summary>Show the working</summary>
+
+- It looks after the form of the data.
+- **Presentation (6)**
+
+</details>
+
+**7.** It gives email and web services to the user’s program.
+
+<details><summary>Show the working</summary>
+
+- HTTP and SMTP work here.
+- **Application (7)**
+
+</details>
+
+**8.** A repeater or a hub.
+
+<details><summary>Show the working</summary>
+
+- They only repeat bits.
+- **Physical (1)**
+
+</details>
+
+**9.** A switch or a bridge.
+
+<details><summary>Show the working</summary>
+
+- They read MAC addresses.
+- **Data link (2)**
+
+</details>
+
+**10.** A router.
+
+<details><summary>Show the working</summary>
+
+- It reads IP addresses.
+- **Network (3)**
+
+</details>
+
+**11.** TCP and UDP.
+
+<details><summary>Show the working</summary>
+
+- TCP is reliable, and UDP is quick.
+- **Transport (4)**
+
+</details>
+
+**12.** IP and ICMP.
+
+<details><summary>Show the working</summary>
+
+- ping uses ICMP.
+- **Network (3)**
+
+</details>
+
+**13.** What is the unit of data at the transport layer?
+
+<details><summary>Show the working</summary>
+
+- Network: packet. Data link: frame. Physical: bit.
+- **Segment (for UDP, datagram)**
+
+</details>
+
+**14.** Which OSI layers does the TCP/IP application layer cover?
+
+<details><summary>Show the working</summary>
+
+- TCP/IP joins 5, 6 and 7.
+- **Session, presentation and application**
+
+</details>
+
+**15.** Who controls the flow between two neighbours, and who controls it from end to end?
+
+<details><summary>Show the working</summary>
+
+- Both layers have flow control.
+- **Data link, and transport**
+
+</details>
+
+**16.** A 100-byte message gets headers of 20, 20 and 18 bytes and a trailer of 4. How big is the frame?
+
+<details><summary>Show the working</summary>
+
+- 100 + 20 + 20 + 18 + 4.
+- **162 bytes**
+
+</details>
+
+**17.** For the same frame, what share is the message itself?
+
+<details><summary>Show the working</summary>
+
+- 100 ÷ 162.
+- **About 61.7%**
+
+</details>
+
+**18.** Each layer adds its own header on the way down.
+
+<details><summary>Show the working</summary>
+
+- It is removed on the way up.
+- **Encapsulation**
+
+</details>
+
+**19.** Which address changes at each router: MAC or IP?
+
+<details><summary>Show the working</summary>
+
+- The IP address stays the same, if there is no NAT.
+- **MAC address**
+
+</details>
+
+**20.** Which protocol finds the MAC address from an IP address?
+
+<details><summary>Show the working</summary>
+
+- It asks everybody on the local network.
+- **ARP**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

@@ -268,6 +268,194 @@ a.equals(b)     // true: same letters
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q23.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Which OOP idea is this?
+
+Look for the key sign in each story.
+
+**1.** Car is a general plan, and your red car is one real thing made from it.
+
+<details><summary>Show the working</summary>
+
+- The class is the plan. The object is made from it.
+- **Class and object**
+
+</details>
+
+**2.** Balance is private and changes only through deposit() and withdraw().
+
+<details><summary>Show the working</summary>
+
+- Data and its methods are kept together, and the data is guarded.
+- **Encapsulation**
+
+</details>
+
+**3.** You press the brake without knowing how it works inside.
+
+<details><summary>Show the working</summary>
+
+- Only what you need is shown.
+- **Abstraction**
+
+</details>
+
+**4.** Student and Teacher both take name and age from Person.
+
+<details><summary>Show the working</summary>
+
+- The children get the parent’s members.
+- **Inheritance**
+
+</details>
+
+**5.** draw() makes a circle for Circle and a square for Square.
+
+<details><summary>Show the working</summary>
+
+- One name, and the real object decides the action.
+- **Polymorphism (overriding)**
+
+</details>
+
+**6.** add(int, int) and add(double, double) are in one class.
+
+<details><summary>Show the working</summary>
+
+- The same name with different parameters.
+- **Method overloading**
+
+</details>
+
+**7.** A child class writes its own body for the parent’s method, with the same parameters.
+
+<details><summary>Show the working</summary>
+
+- The child replaces the parent’s version.
+- **Method overriding**
+
+</details>
+
+**8.** Dog is a child of Animal, and Animal is a child of LivingThing.
+
+<details><summary>Show the working</summary>
+
+- A chain of parents.
+- **Multilevel inheritance**
+
+</details>
+
+**9.** Cat, Dog and Cow are all children of Animal.
+
+<details><summary>Show the working</summary>
+
+- One parent with many children.
+- **Hierarchical inheritance**
+
+</details>
+
+**10.** Class C has two parents, A and B.
+
+<details><summary>Show the working</summary>
+
+- C++ allows it. Java classes do not.
+- **Multiple inheritance**
+
+</details>
+
+**11.** D gets two copies of A, through B and through C.
+
+<details><summary>Show the working</summary>
+
+- In C++, virtual inheritance keeps only one copy.
+- **Diamond problem**
+
+</details>
+
+**12.** A class has a method without a body, so no object can be made from it.
+
+<details><summary>Show the working</summary>
+
+- A child must fill in the method.
+- **Abstract class**
+
+</details>
+
+**13.** A Java type lists methods that a class promises to provide.
+
+<details><summary>Show the working</summary>
+
+- A class may follow many interfaces.
+- **Interface**
+
+</details>
+
+**14.** A method runs by itself when an object is made.
+
+<details><summary>Show the working</summary>
+
+- It has the same name as the class in C++ and Java.
+- **Constructor**
+
+</details>
+
+**15.** A C++ method runs by itself when an object ends.
+
+<details><summary>Show the working</summary>
+
+- It is written ~Name().
+- **Destructor**
+
+</details>
+
+**16.** One count is shared by all objects of a class.
+
+<details><summary>Show the working</summary>
+
+- It belongs to the class, not to an object.
+- **Static member**
+
+</details>
+
+**17.** A car has an engine, and the engine is built and ends with the car.
+
+<details><summary>Show the working</summary>
+
+- A strong "has a" link: the part does not live alone.
+- **Composition**
+
+</details>
+
+**18.** A team has players, and the players remain if the team ends.
+
+<details><summary>Show the working</summary>
+
+- A weak "has a" link.
+- **Aggregation**
+
+</details>
+
+**19.** A member can be used in the class and its children, but not outside.
+
+<details><summary>Show the working</summary>
+
+- It lies between private and public (this is the C++ rule).
+- **Protected access**
+
+</details>
+
+**20.** A C++ function outside the class may still read its private data.
+
+<details><summary>Show the working</summary>
+
+- The class itself gives this permission.
+- **Friend function**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

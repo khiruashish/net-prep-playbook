@@ -355,6 +355,194 @@ Light on a surface has three parts:
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q30; [November 2020](../../previous-papers/2020.md?id=november-2020) Q47.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: 3-D transformations and projection
+
+In a rotation about an axis, the value on that axis stays the same.
+
+**1.** Reflect (7, 1, 5) in the yz-plane.
+
+<details><summary>Show the working</summary>
+
+- Only the x value changes its sign.
+- **(−7, 1, 5)**
+
+</details>
+
+**2.** Reflect (8, −2, −2) in the xy-plane.
+
+<details><summary>Show the working</summary>
+
+- Only the z value changes its sign.
+- **(8, −2, 2)**
+
+</details>
+
+**3.** Reflect (1, 2, 8) in the xy-plane.
+
+<details><summary>Show the working</summary>
+
+- Only the z value changes its sign.
+- **(1, 2, −8)**
+
+</details>
+
+**4.** Scale (9, 3, 0) by (3, 4, 3) about the origin.
+
+<details><summary>Show the working</summary>
+
+- Multiply the numbers one by one.
+- **(27, 12, 0)**
+
+</details>
+
+**5.** Reflect (8, 1, 0) in the xy-plane.
+
+<details><summary>Show the working</summary>
+
+- Only the z value changes its sign.
+- **(8, 1, 0)**
+
+</details>
+
+**6.** Translate (1, 2, 6) by (3, −2, −1).
+
+<details><summary>Show the working</summary>
+
+- Add the numbers one by one.
+- **(4, 0, 5)**
+
+</details>
+
+**7.** Reflect (2, 2, 8) in the yz-plane.
+
+<details><summary>Show the working</summary>
+
+- Only the x value changes its sign.
+- **(−2, 2, 8)**
+
+</details>
+
+**8.** Scale (−5, 9, 9) by (2, 2, 4) about the origin.
+
+<details><summary>Show the working</summary>
+
+- Multiply the numbers one by one.
+- **(−10, 18, 36)**
+
+</details>
+
+**9.** Scale (−1, −5, −3) by (3, 2, 1/2) about the origin.
+
+<details><summary>Show the working</summary>
+
+- Multiply the numbers one by one.
+- **(−3, −10, −3/2)**
+
+</details>
+
+**10.** Scale (−3, 9, −2) by (4, 3, 1/2) about the origin.
+
+<details><summary>Show the working</summary>
+
+- Multiply the numbers one by one.
+- **(−12, 27, −1)**
+
+</details>
+
+**11.** Scale (9, 5, 0) by (1/2, 1/2, 1/2) about the origin.
+
+<details><summary>Show the working</summary>
+
+- Multiply the numbers one by one.
+- **(9/2, 5/2, 0)**
+
+</details>
+
+**12.** Scale (8, 2, 7) by (1/2, 2, 3) about the origin.
+
+<details><summary>Show the working</summary>
+
+- Multiply the numbers one by one.
+- **(4, 4, 21)**
+
+</details>
+
+**13.** The eye is at the origin and the screen is the plane z = 5. Where does the point (7, 1, 20) appear (perspective)?
+
+<details><summary>Show the working</summary>
+
+- Multiply x and y by d ÷ z = 5 ÷ 20 = 1/4
+- **(7/4, 1/4)** on the screen
+
+</details>
+
+**14.** Scale (0, 1, −3) by (1/2, 1/2, 2) about the origin.
+
+<details><summary>Show the working</summary>
+
+- Multiply the numbers one by one.
+- **(0, 1/2, −6)**
+
+</details>
+
+**15.** Translate (−2, 4, 0) by (−4, 5, 3).
+
+<details><summary>Show the working</summary>
+
+- Add the numbers one by one.
+- **(−6, 9, 3)**
+
+</details>
+
+**16.** Translate (1, 4, 0) by (−1, 6, −3).
+
+<details><summary>Show the working</summary>
+
+- Add the numbers one by one.
+- **(0, 10, −3)**
+
+</details>
+
+**17.** Reflect (−1, 8, 4) in the zx-plane.
+
+<details><summary>Show the working</summary>
+
+- Only the y value changes its sign.
+- **(−1, −8, 4)**
+
+</details>
+
+**18.** Scale (−1, 5, 5) by (3, 4, 3) about the origin.
+
+<details><summary>Show the working</summary>
+
+- Multiply the numbers one by one.
+- **(−3, 20, 15)**
+
+</details>
+
+**19.** Translate (2, −5, 9) by (−3, 0, 6).
+
+<details><summary>Show the working</summary>
+
+- Add the numbers one by one.
+- **(−1, −5, 15)**
+
+</details>
+
+**20.** The eye is at the origin and the screen is the plane z = 2. Where does the point (5, 2, 4) appear (perspective)?
+
+<details><summary>Show the working</summary>
+
+- Multiply x and y by d ÷ z = 2 ÷ 4 = 1/2
+- **(5/2, 1)** on the screen
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

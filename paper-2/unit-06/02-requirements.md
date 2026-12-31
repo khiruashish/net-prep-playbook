@@ -286,6 +286,194 @@ Michael Jackson says a description of needs contains **designations** (what our 
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q52; [November 2021](../../previous-papers/2021.md?id=november-2021) Q14; [September 2022](../../previous-papers/2022.md?id=september-2022) Q26, Q94; [December 2024](../../previous-papers/2024.md?id=december-2024) Q6, Q57.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: What kind of requirement or step is it?
+
+Functional says what the system does. Non-functional says how well.
+
+**1.** The system shall print a receipt.
+
+<details><summary>Show the working</summary>
+
+- It is an action of the system.
+- **Functional**
+
+</details>
+
+**2.** A page shall open within 2 seconds.
+
+<details><summary>Show the working</summary>
+
+- It says how fast.
+- **Non-functional (performance)**
+
+</details>
+
+**3.** A student can search for a book by its title.
+
+<details><summary>Show the working</summary>
+
+- It is a service to the user.
+- **Functional**
+
+</details>
+
+**4.** The system shall work 99.9% of the time.
+
+<details><summary>Show the working</summary>
+
+- It is a quality.
+- **Non-functional (reliability, availability)**
+
+</details>
+
+**5.** Passwords shall be stored as hashes.
+
+<details><summary>Show the working</summary>
+
+- It is about safety, not about a service.
+- **Non-functional (security)**
+
+</details>
+
+**6.** The system shall be written in Java.
+
+<details><summary>Show the working</summary>
+
+- It limits how you build.
+- **Non-functional (constraint)**
+
+</details>
+
+**7.** The system shall follow the data protection law.
+
+<details><summary>Show the working</summary>
+
+- It comes from outside the project.
+- **Non-functional (external)**
+
+</details>
+
+**8.** The bank charges a fee when the balance goes below ₹1,000.
+
+<details><summary>Show the working</summary>
+
+- It comes from the field of work.
+- **Domain requirement**
+
+</details>
+
+**9.** "The system shall be easy to use." What is wrong?
+
+<details><summary>Show the working</summary>
+
+- Better: "A new user can book a ticket in 3 minutes."
+- **It cannot be tested**
+
+</details>
+
+**10.** "The report shall be fast and small." What is wrong?
+
+<details><summary>Show the working</summary>
+
+- Give numbers for time and size.
+- **It is not clear**
+
+</details>
+
+**11.** One line says "log out after 5 minutes" and another says "never log out".
+
+<details><summary>Show the working</summary>
+
+- The two lines cannot both be true.
+- **Not consistent**
+
+</details>
+
+**12.** The analyst sits in the office and watches people work.
+
+<details><summary>Show the working</summary>
+
+- It finds needs that people forget to say.
+- **Ethnography (observation)**
+
+</details>
+
+**13.** Users, developers and managers meet in one workshop.
+
+<details><summary>Show the working</summary>
+
+- Problems are solved together.
+- **JAD (joint application development)**
+
+</details>
+
+**14.** The same questions go to 500 users.
+
+<details><summary>Show the working</summary>
+
+- It is good for many people far apart.
+- **Questionnaire**
+
+</details>
+
+**15.** A picture shows actors and what they want to do.
+
+<details><summary>Show the working</summary>
+
+- An actor can also be another system.
+- **Use case diagram**
+
+</details>
+
+**16.** A picture shows how data moves between processes and stores.
+
+<details><summary>Show the working</summary>
+
+- It does not show the order of steps.
+- **Data flow diagram (DFD)**
+
+</details>
+
+**17.** Which DFD level shows the system as one circle?
+
+<details><summary>Show the working</summary>
+
+- Some books give this name to the next level, so check.
+- **Level 0, the context diagram**
+
+</details>
+
+**18.** The document that lists all agreed needs.
+
+<details><summary>Show the working</summary>
+
+- It is the base for design and testing.
+- **SRS (software requirements specification)**
+
+</details>
+
+**19.** Checking that these are the needs that the customer really has.
+
+<details><summary>Show the working</summary>
+
+- "Are we building the right product?"
+- **Requirements validation**
+
+</details>
+
+**20.** A table links each need to its design, code and test.
+
+<details><summary>Show the working</summary>
+
+- It shows what a change will touch.
+- **Traceability matrix**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

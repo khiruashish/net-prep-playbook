@@ -201,6 +201,194 @@ Deciding whether a Boolean function of n variables can be 1 needs up to 2ⁿ row
 
 **Asked in:** [December 2016 Paper 3](../../previous-papers/december-2016-paper-3.md) Q32; [July 2018](../../previous-papers/july-2018-paper-2.md) Q30; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q56.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Which class, and what follows?
+
+P: solved quickly. NP: a given answer is checked quickly. NP-complete: the hardest in NP.
+
+**1.** Sorting a list.
+
+<details><summary>Show the working</summary>
+
+- O(n log n) is polynomial.
+- **P**
+
+</details>
+
+**2.** Finding the shortest path with weights that are not negative.
+
+<details><summary>Show the working</summary>
+
+- Dijkstra’s method is polynomial.
+- **P**
+
+</details>
+
+**3.** Finding an Euler circuit.
+
+<details><summary>Show the working</summary>
+
+- Check that the graph is connected and all degrees are even.
+- **P**
+
+</details>
+
+**4.** Is there a Hamiltonian cycle?
+
+<details><summary>Show the working</summary>
+
+- No polynomial method is known.
+- **NP-complete**
+
+</details>
+
+**5.** 2-SAT.
+
+<details><summary>Show the working</summary>
+
+- It is solved with strongly connected components.
+- **P**
+
+</details>
+
+**6.** 3-SAT.
+
+<details><summary>Show the working</summary>
+
+- SAT stays hard even with 3 letters in each clause.
+- **NP-complete**
+
+</details>
+
+**7.** Can the graph be coloured with 2 colours?
+
+<details><summary>Show the working</summary>
+
+- It is the same as testing for a bipartite graph.
+- **P**
+
+</details>
+
+**8.** Can the graph be coloured with 3 colours?
+
+<details><summary>Show the working</summary>
+
+- One more colour makes it hard.
+- **NP-complete**
+
+</details>
+
+**9.** The halting problem.
+
+<details><summary>Show the working</summary>
+
+- It cannot be decided at all.
+- **NP-hard, but not in NP**
+
+</details>
+
+**10.** Is this number prime?
+
+<details><summary>Show the working</summary>
+
+- The AKS test of 2002 is polynomial.
+- **P**
+
+</details>
+
+**11.** Travelling salesman: is there a tour of length at most k?
+
+<details><summary>Show the working</summary>
+
+- This is the yes-or-no form.
+- **NP-complete**
+
+</details>
+
+**12.** Travelling salesman: find the shortest tour.
+
+<details><summary>Show the working</summary>
+
+- It is not a yes-or-no problem, so it is not itself in NP.
+- **NP-hard**
+
+</details>
+
+**13.** Minimum spanning tree.
+
+<details><summary>Show the working</summary>
+
+- Kruskal and Prim are polynomial.
+- **P**
+
+</details>
+
+**14.** 0/1 knapsack, yes-or-no form.
+
+<details><summary>Show the working</summary>
+
+- O(nW) is only pseudo-polynomial, because W is written in few bits.
+- **NP-complete**
+
+</details>
+
+**15.** A is in P, and B reduces to A in polynomial time. What about B?
+
+<details><summary>Show the working</summary>
+
+- Change B to A, then solve A.
+- **B is in P**
+
+</details>
+
+**16.** A is NP-complete, and A reduces to B in polynomial time. What about B?
+
+<details><summary>Show the working</summary>
+
+- B is at least as hard as A.
+- **B is NP-hard**
+
+</details>
+
+**17.** A is NP-complete and is solved in polynomial time. What follows?
+
+<details><summary>Show the working</summary>
+
+- Every problem in NP reduces to A.
+- **P = NP**
+
+</details>
+
+**18.** B is NP-hard and is in NP. What is B?
+
+<details><summary>Show the working</summary>
+
+- This is the definition.
+- **NP-complete**
+
+</details>
+
+**19.** A graph with 10 vertices has a largest clique of 4. What is the largest independent set of its complement?
+
+<details><summary>Show the working</summary>
+
+- A clique in G is an independent set in the complement.
+- **4**
+
+</details>
+
+**20.** A graph with 10 vertices has a smallest vertex cover of 6. What is its largest independent set?
+
+<details><summary>Show the working</summary>
+
+- The two sizes add up to the number of vertices.
+- **4**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

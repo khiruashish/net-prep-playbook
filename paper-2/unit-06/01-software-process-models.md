@@ -524,6 +524,194 @@ Older papers have a few questions on business systems.
 
 **Asked in:** [December 2016](../../previous-papers/december-2016-paper-2.md) Q46, Q50; [November 2017](../../previous-papers/november-2017-paper-2.md) Q47.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Which process model fits?
+
+Look for the key sign: fixed needs, risk, quick parts, or changing needs.
+
+**1.** All needs are clear and will not change.
+
+<details><summary>Show the working</summary>
+
+- Each stage is finished before the next.
+- **Waterfall model**
+
+</details>
+
+**2.** The customer cannot say what is wanted.
+
+<details><summary>Show the working</summary>
+
+- A quick model helps to find the needs.
+- **Prototyping**
+
+</details>
+
+**3.** A large project with high risk.
+
+<details><summary>Show the working</summary>
+
+- Each round includes risk analysis. Boehm proposed it.
+- **Spiral model**
+
+</details>
+
+**4.** Basic parts are given first, and more parts come later.
+
+<details><summary>Show the working</summary>
+
+- Each part works by itself.
+- **Incremental model**
+
+</details>
+
+**5.** The work must finish in 60 to 90 days with ready-made parts and several teams.
+
+<details><summary>Show the working</summary>
+
+- Rapid application development.
+- **RAD model**
+
+</details>
+
+**6.** Each stage of building has its own test stage.
+
+<details><summary>Show the working</summary>
+
+- Unit test goes with detailed design.
+- **V-model**
+
+</details>
+
+**7.** In the V-model, which test matches the requirements?
+
+<details><summary>Show the working</summary>
+
+- The customer’s needs are checked at the end.
+- **Acceptance testing**
+
+</details>
+
+**8.** In the V-model, which test matches the architecture design?
+
+<details><summary>Show the working</summary>
+
+- It checks how the parts work together.
+- **Integration testing**
+
+</details>
+
+**9.** Working software every 2 to 4 weeks, with a daily short meeting.
+
+<details><summary>Show the working</summary>
+
+- One round is a sprint.
+- **Scrum**
+
+</details>
+
+**10.** Two people write code together at one computer.
+
+<details><summary>Show the working</summary>
+
+- This is pair programming.
+- **Extreme programming (XP)**
+
+</details>
+
+**11.** The list of all wanted work in Scrum.
+
+<details><summary>Show the working</summary>
+
+- The product owner puts it in order.
+- **Product backlog**
+
+</details>
+
+**12.** Who removes problems for the Scrum team?
+
+<details><summary>Show the working</summary>
+
+- The Scrum master is not the boss of the team.
+- **Scrum master**
+
+</details>
+
+**13.** Tests are written before the code.
+
+<details><summary>Show the working</summary>
+
+- It is common in XP.
+- **Test-driven development**
+
+</details>
+
+**14.** Ready-made parts are searched for and joined.
+
+<details><summary>Show the working</summary>
+
+- Reuse saves time.
+- **Component-based development**
+
+</details>
+
+**15.** Mathematics is used to prove that the program is right.
+
+<details><summary>Show the working</summary>
+
+- They are used where life is at risk.
+- **Formal methods**
+
+</details>
+
+**16.** Inception, elaboration, construction, transition.
+
+<details><summary>Show the working</summary>
+
+- These are its four phases.
+- **Unified Process**
+
+</details>
+
+**17.** Which model gives the customer working software only at the end?
+
+<details><summary>Show the working</summary>
+
+- This is its main weak point.
+- **Waterfall model**
+
+</details>
+
+**18.** Which agile idea limits the work in progress on a board?
+
+<details><summary>Show the working</summary>
+
+- Cards move from left to right.
+- **Kanban**
+
+</details>
+
+**19.** Risk management, quality checks and reviews go on through the whole project.
+
+<details><summary>Show the working</summary>
+
+- They cover all stages.
+- **Umbrella activities**
+
+</details>
+
+**20.** A team follows a repeated, measured process with numbers for quality. Which CMM level?
+
+<details><summary>Show the working</summary>
+
+- Level 5 (optimising) also keeps improving.
+- **Level 4, managed**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

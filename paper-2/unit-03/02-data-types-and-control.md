@@ -267,6 +267,194 @@ swap(i, A[i])
 - **By reference:** i = 2 and A[1] = 1.
 - **By name:** t = i = 1; i = A[1] = 2; then A[i] is now A[2], so A[2] = 1. The final values are i = 2, A[1] = 2, A[2] = 1. The swap fails, because A[i] is worked out again each time.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Name the type or control idea
+
+Match the short story to the right term.
+
+**1.** One variable holds roll number, name and marks together.
+
+<details><summary>Show the working</summary>
+
+- Different types under one name.
+- **Record (structure)**
+
+</details>
+
+**2.** One name holds 50 marks, reached by a number.
+
+<details><summary>Show the working</summary>
+
+- The same type, reached by an index.
+- **Array**
+
+</details>
+
+**3.** int, float or char share the same bytes, and only one is valid at a time.
+
+<details><summary>Show the working</summary>
+
+- All members begin at the same address.
+- **Union**
+
+</details>
+
+**4.** A type whose values are only RED, GREEN and BLUE.
+
+<details><summary>Show the working</summary>
+
+- You list all the values yourself.
+- **Enumeration**
+
+</details>
+
+**5.** A type that takes only 1 to 31 from the integers.
+
+<details><summary>Show the working</summary>
+
+- A part of another ordered type.
+- **Subrange**
+
+</details>
+
+**6.** A variable that holds the address of another variable.
+
+<details><summary>Show the working</summary>
+
+- It points to a place in memory.
+- **Pointer**
+
+</details>
+
+**7.** 2 + 3.5 works because 2 becomes 2.0 without being asked.
+
+<details><summary>Show the working</summary>
+
+- The language changes the type by itself.
+- **Coercion**
+
+</details>
+
+**8.** (int) 3.7 gives 3 because the programmer asked.
+
+<details><summary>Show the working</summary>
+
+- The programmer writes the change.
+- **Casting (explicit conversion)**
+
+</details>
+
+**9.** A pointer still holds an address after free(p).
+
+<details><summary>Show the working</summary>
+
+- The memory is gone but the address stays.
+- **Dangling pointer**
+
+</details>
+
+**10.** Memory was taken with malloc, but no pointer to it is left.
+
+<details><summary>Show the working</summary>
+
+- Nobody can use it or free it.
+- **Memory leak (garbage)**
+
+</details>
+
+**11.** In C, a = b = 5 gives 5 to b first.
+
+<details><summary>Show the working</summary>
+
+- The = operator groups from the right.
+- **Right associativity**
+
+</details>
+
+**12.** In p != 0 && &#42;p > 3, the second part is skipped if p is 0.
+
+<details><summary>Show the working</summary>
+
+- The answer is already known from the first part.
+- **Short-circuit evaluation**
+
+</details>
+
+**13.** The compiler reports int x = "hi"; before running.
+
+<details><summary>Show the working</summary>
+
+- Types are checked while compiling.
+- **Static type checking**
+
+</details>
+
+**14.** Python stops with a type error only when the line runs.
+
+<details><summary>Show the working</summary>
+
+- Types are checked at run time.
+- **Dynamic type checking**
+
+</details>
+
+**15.** A function gets a copy, so the caller’s variable stays the same.
+
+<details><summary>Show the working</summary>
+
+- Only the value is passed.
+- **Call by value**
+
+</details>
+
+**16.** A function changes the caller’s variable through its address.
+
+<details><summary>Show the working</summary>
+
+- The two names share one place.
+- **Call by reference**
+
+</details>
+
+**17.** A value is copied in at the call and copied back at the end.
+
+<details><summary>Show the working</summary>
+
+- The caller sees the change only at the end.
+- **Call by value-result (copy-in copy-out)**
+
+</details>
+
+**18.** A name used in a function is looked for in the block around it in the program text.
+
+<details><summary>Show the working</summary>
+
+- You can find it by reading the text.
+- **Static (lexical) scope**
+
+</details>
+
+**19.** A name used in a function is looked for in the function that called it.
+
+<details><summary>Show the working</summary>
+
+- It depends on the order of calls.
+- **Dynamic scope**
+
+</details>
+
+**20.** Two functions take turns, and each goes on from where it stopped.
+
+<details><summary>Show the working</summary>
+
+- Neither one is only the caller.
+- **Coroutines**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.
