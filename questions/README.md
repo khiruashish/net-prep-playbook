@@ -2,6 +2,8 @@
 
 Each page has all practice questions of one unit, topic by topic in syllabus order. The same questions are on the topic pages, and your answers are shared between the two.
 
+**From class:** [57 class questions on digital logic, registers and memory](../class-questions.md), with slide numbers.
+
 For past papers, open [past papers by year](../previous-papers/README.md).
 
 ## Paper 1

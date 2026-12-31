@@ -125,7 +125,8 @@
     if (!html || document.body.classList.contains('bare')) return;
     var d = document.createElement('details'); d.className = 'toc-m'; d.innerHTML = '<summary>On this page: ' + hs.length + ' headings</summary>' + html;
     d.onclick = function (e) { if (e.target.tagName === 'A') d.open = false; };
-    box.insertBefore(d, box.classList.contains('part') ? box.children[1] : hs[0]);
+    var at0 = box.classList.contains('part') ? box.children[1] : hs[0]; while (at0.parentNode !== box) at0 = at0.parentNode;   // on question pages a heading sits inside its set
+    box.insertBefore(d, at0);
   }
   var tick; window.addEventListener('scroll', function () {
     if (tick) return; tick = requestAnimationFrame(function () {
@@ -305,10 +306,11 @@
       var ses = [].slice.call(art.querySelectorAll('.part')); if (!ses.length) questions(art, path, false);
       ses.forEach(function (p) { questions(p, path + '/' + p.querySelector('h2').id, false); });
     }
-    if (UNITQ.test(path)) [].filter.call(art.children, function (e) { return e.tagName === 'H2'; }).forEach(function (h) {
+    var cls = path === '/class-questions';
+    if (UNITQ.test(path) || cls) [].filter.call(art.children, function (e) { return e.tagName === 'H2'; }).forEach(function (h) {
       var s = document.createElement('section'), nx; art.insertBefore(s, h);
       do { nx = h.nextSibling; s.appendChild(h); h = nx; } while (h && h.tagName !== 'H2');
-      var a = s.querySelector('p a'); if (a) questions(s, norm(a.hash.slice(1).split('?')[0]), false);
+      var a = s.querySelector('p a'); if (cls) questions(s, path + '/' + s.querySelector('h2').id, false); else if (a) questions(s, norm(a.hash.slice(1).split('?')[0]), false);
     });
     if (me) ending(art, path, me);
     showPart(path); land();

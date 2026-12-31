@@ -60,6 +60,7 @@ for p, paper in enumerate(papers, 1):
 with open('questions/README.md', 'w', encoding='utf-8') as h:
     h.write('# Questions by unit and topic\n\nEach page has all practice questions of one unit, topic by topic in syllabus order. '
             'The same questions are on the topic pages, and your answers are shared between the two.\n\n'
+            '**From class:** [57 class questions on digital logic, registers and memory](../class-questions.md), with slide numbers.\n\n'
             'For past papers, open [past papers by year](../previous-papers/README.md).\n\n' + '\n'.join(index))
 
 # ---- videos/: one page for each unit lesson, played by assets/lesson.js (data made by tools/videos/script.py)
@@ -91,7 +92,7 @@ drills = [(f, title(f).split(': practice')[0]) for f in sorted(glob.glob('previo
 official = [(f, title(f).split(':')[0].replace(' Computer Science', '')) for f in sorted(glob.glob('previous-papers/*-paper-[0-9].md'), key=lambda f: (-int(re.search(r'\d{4}', f)[0]), f[-4]))]
 
 sections = [
-    {'t': 'Questions', 'g': [['', group(('questions/README.md', 'All question pages'))]] + qgroups},
+    {'t': 'Questions', 'g': [['', group(('questions/README.md', 'All question pages'), ('class-questions.md', 'Class questions: digital logic'))]] + qgroups},
     {'t': 'Tests', 'g': [['', group(('mock-tests/README.md', 'All tests'), ('mock-tests/mock-test-1.md', 'Mock test 1'), ('mock-tests/mock-test-2.md', 'Mock test 2'), ('mock-tests/mock-test-3.md', 'Mock test 3: Paper 2 only'))]]},
     {'t': 'Past papers', 'g': [
         ['', group(('previous-papers/README.md', 'Papers and official links'), ('previous-papers/most-asked-topics.md', 'Most asked topics'))],

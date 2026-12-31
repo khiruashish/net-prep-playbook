@@ -1520,6 +1520,8 @@ Answer aloud or on paper, then open the answers.
 
 ### Questions
 
+**More to practise:** [class questions on memory and units](../../class-questions.md?id=class-2-memory-and-units).
+
 Original practice questions, not previous-year questions.
 
 **Q1.** *Average time.* A cache answers in 4 ns with a hit rate of 95%. A miss costs 60 ns more. What is the average time?

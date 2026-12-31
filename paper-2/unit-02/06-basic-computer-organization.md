@@ -882,6 +882,8 @@ Answer aloud or on paper, then open the answers.
 
 ### Questions
 
+**More to practise:** [class questions on registers and multiplexers](../../class-questions.md?id=class-2-circuits-registers-and-multiplexers).
+
 Original practice questions, not previous-year questions.
 
 **Q1.** *Registers.* Match each register with its content.

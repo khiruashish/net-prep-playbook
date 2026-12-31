@@ -43,6 +43,7 @@ A workbook for UGC NET **Paper 1** and **Paper 2, Computer Science and Applicati
 | [Videos for both papers](videos/README.md) | One lesson for each unit: every subtopic from zero, with pictures, captions and your device's voice |
 | [Worked examples](examples.md) | Sets of 20 examples with hidden working |
 | [Questions by unit](questions/README.md) | Every practice question, topic by topic |
+| [Class questions](class-questions.md) | 57 questions on digital logic, registers and memory, with slide numbers |
 | [Tests](mock-tests/README.md) | Unit tests and mock tests |
 | [Past papers](previous-papers/README.md) | Year by year, 2016 to 2026: the topic of every question, official papers with explained answers, and a practice paper for each session |
 | [Formula sheet](revision/formula-sheet.md) and [important facts](revision/important-facts.md) | Daily in the last month |

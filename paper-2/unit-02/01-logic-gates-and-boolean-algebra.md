@@ -2656,6 +2656,8 @@ Families: **TTL** (standard), **ECL** (fastest, uses most power), **MOS** (dense
 
 ### Questions
 
+**More to practise:** [class questions on gates and Boolean algebra](../../class-questions.md?id=class-1-logic-gates).
+
 Original practice questions, not previous-year questions.
 
 **Q1.** *Gates.* Match each gate with its rule.

@@ -2645,6 +2645,8 @@ Answer aloud or on paper, then open the answers.
 
 ### Questions
 
+**More to practise:** [class questions on circuits and multiplexers](../../class-questions.md?id=class-1-circuits-and-computers).
+
 Original practice questions, not previous-year questions.
 
 **Q1.** *Full adder.* In a full adder the inputs are 1, 1 and 1. What are sum and carry?
