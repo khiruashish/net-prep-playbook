@@ -2,11 +2,11 @@
 
 [All question pages](README.md)
 
-14 original practice questions, topic by topic in syllabus order. They are not previous-year questions. Then take the [25-question unit test](../paper-1/08-ict.md?id=unit-test).
+18 original practice questions, topic by topic in syllabus order. They are not previous-year questions. Then take the [25-question unit test](../paper-1/08-ict.md?id=unit-test).
 
 ## 1. Computer basics and terminology
 
-[Read this topic](../paper-1/unit-08/01-computer-basics.md) before you try questions 1 to 5.
+[Read this topic](../paper-1/unit-08/01-computer-basics.md) before you try questions 1 to 9.
 
 **Q1.** *Memory units.* Match each unit with its size.
 
@@ -110,11 +110,80 @@ It shows a picture and accepts touches.
 
 </details>
 
+**Q6.** *Types of computers.* Match each computer with its use.
+
+| List I | List II |
+|---|---|
+| A. Supercomputer | I. One person’s daily work |
+| B. Mainframe | II. Weather forecast |
+| C. Microcomputer | III. Lakhs of bank payments a day |
+| D. Embedded computer | IV. Inside a washing machine |
+
+Options:
+
+- (A) A-II, B-III, C-I, D-IV
+- (B) A-III, B-II, C-I, D-IV
+- (C) A-II, B-I, C-III, D-IV
+- (D) A-IV, B-III, C-I, D-II
+
+<details><summary>Show answer</summary>
+
+**(A)** A-II, B-III, C-I, D-IV
+
+One huge calculation needs a supercomputer; very many small jobs need a mainframe.
+
+</details>
+
+**Q7.** *Hybrid.* A machine measures blood pressure as a smooth signal, changes it to digits and stores the readings. It is best described as
+
+- (A) An analog computer
+- (B) A digital computer
+- (C) A hybrid computer
+- (D) A mainframe
+
+<details><summary>Show answer</summary>
+
+**(C)** A hybrid computer
+
+It joins the measuring part of an analog computer with the calculating and storing part of a digital one.
+
+</details>
+
+**Q8.** *Order.* Which list goes from least to most powerful?
+
+- (A) Mini, micro, mainframe, super
+- (B) Micro, mini, mainframe, super
+- (C) Micro, mainframe, mini, super
+- (D) Micro, mini, super, mainframe
+
+<details><summary>Show answer</summary>
+
+**(B)** Micro, mini, mainframe, super
+
+Micro is smaller than mini, although "mini" sounds small.
+
+</details>
+
+**Q9.** *Speed unit.* The speed of a supercomputer is usually given in
+
+- (A) DPI
+- (B) FLOPS
+- (C) Baud
+- (D) RPM
+
+<details><summary>Show answer</summary>
+
+**(B)** FLOPS
+
+FLOPS counts floating-point operations per second. DPI is for printers, baud for signals and RPM for disks.
+
+</details>
+
 ## 2. Internet, e-mail and conferencing
 
-[Read this topic](../paper-1/unit-08/02-internet-email-conferencing.md) before you try questions 6 to 10.
+[Read this topic](../paper-1/unit-08/02-internet-email-conferencing.md) before you try questions 10 to 14.
 
-**Q6.** *Internet words.* Match each word with its meaning.
+**Q10.** *Internet words.* Match each word with its meaning.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -138,7 +207,7 @@ Chrome and Firefox are browsers. Google is a search engine.
 
 </details>
 
-**Q7.** *E-mail.* In which field do addresses stay hidden from the other receivers?
+**Q11.** *E-mail.* In which field do addresses stay hidden from the other receivers?
 
 - (A) Cc
 - (B) Bcc
@@ -153,7 +222,7 @@ Bcc means blind carbon copy.
 
 </details>
 
-**Q8.** *Synchronous.* Which are synchronous (at the same time)?
+**Q12.** *Synchronous.* Which are synchronous (at the same time)?
 
 - **A.** Video conference
 - **B.** Discussion forum
@@ -175,7 +244,7 @@ Forums and recordings can be used at any time: asynchronous.
 
 </details>
 
-**Q9.** *Networks.* A network that covers one building is a
+**Q13.** *Networks.* A network that covers one building is a
 
 - (A) MAN
 - (B) WAN
@@ -190,7 +259,7 @@ From small to large: PAN, LAN, MAN, WAN.
 
 </details>
 
-**Q10.** *Safe address.* Read the assertion and the reason, then choose.
+**Q14.** *Safe address.* Read the assertion and the reason, then choose.
 
 - **Assertion A:** The s in https shows that the connection is encrypted.
 - **Reason R:** Every website whose address begins with https is honest.
@@ -212,9 +281,9 @@ Encryption protects the way, not the intention. A false shop can also use https.
 
 ## 3. Digital initiatives and ICT in governance
 
-[Read this topic](../paper-1/unit-08/03-digital-initiatives-governance.md) before you try questions 11 to 14.
+[Read this topic](../paper-1/unit-08/03-digital-initiatives-governance.md) before you try questions 15 to 18.
 
-**Q11.** *Initiatives.* Match each initiative with its purpose.
+**Q15.** *Initiatives.* Match each initiative with its purpose.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -238,7 +307,7 @@ Shodh Shuddhi offers software that finds copied text.
 
 </details>
 
-**Q12.** *E-governance.* Match each short form with its partners.
+**Q16.** *E-governance.* Match each short form with its partners.
 
 | | List I | | List II |
 |---|---|---|---|
@@ -262,7 +331,7 @@ Paying a tax online is G2C. An online tender is G2B.
 
 </details>
 
-**Q13.** *Virtual Labs.* The Virtual Labs project mainly offers
+**Q17.** *Virtual Labs.* The Virtual Labs project mainly offers
 
 - (A) money for new buildings
 - (B) entrance examinations
@@ -277,7 +346,7 @@ Students of science and engineering can practise without a real laboratory.
 
 </details>
 
-**Q14.** *Benefits.* Which are benefits of e-governance?
+**Q18.** *Benefits.* Which are benefits of e-governance?
 
 - **A.** Services at any time
 - **B.** Less travelling for citizens

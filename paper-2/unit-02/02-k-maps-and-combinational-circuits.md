@@ -114,6 +114,16 @@ Tells whether A is greater than, equal to or less than B.
 
 - Sorting hardware, temperature control
 
+### Controlled inverter: the basics
+
+A row of XOR gates with one control line. Control 0 passes the word; control 1 flips every bit.
+
+**Example:** Word 1010 with control 1 gives 0101.
+
+**Where it is used**
+
+- The adder-subtractor in a processor
+
 ## Learn
 
 ### The basics
@@ -353,7 +363,39 @@ A **full subtractor** also takes the borrow from the column before, called Z:
 - D = A ⊕ B ⊕ Z
 - Next borrow = A′B + A′Z + BZ
 
+**Names.** In 9 − 4 = 5, the 9 is the **minuend**, the 4 is the **subtrahend** and the 5 is the **difference**.
+
+![Full subtractor: two half subtractors and an OR gate that joins the two borrows](../../assets/diagrams/full-subtractor.svg)
+
+*Full subtractor: two half subtractors and an OR gate. Compare it with the full adder: only the two NOT gates are new.*
+
+| A | B | Z | D | Next borrow |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 1 |
+| 0 | 1 | 0 | 1 | 1 |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 |
+| 1 | 0 | 1 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 0 |
+| 1 | 1 | 1 | 1 | 1 |
+
+**Read one row.** A B Z = 0 1 1: 0 − 1 − 1 = −2. Borrow 2 from the next column: 2 − 2 = 0. So D = 0 and the next borrow is 1.
+
 **One circuit for both jobs.** Computers rarely build a separate subtractor. They pass each bit of B through an XOR gate with a control line M, and also send M into the first carry. M = 0 gives A + B. M = 1 gives A + B′ + 1, which is A − B in 2's complement.
+
+### Controlled inverter
+
+A **controlled inverter** passes a word unchanged or flips every bit, as one control line C says. It is a row of XOR gates, because A ⊕ 0 = A and A ⊕ 1 = A′.
+
+![Controlled inverter: four XOR gates share one control line C; C = 0 passes the word and C = 1 gives its 1’s complement](../../assets/diagrams/controlled-inverter.svg)
+
+| C | Output for the word 1010 |
+|---|---|
+| 0 | 1010, the same word |
+| 1 | 0101, its **1's complement** |
+
+This is the part in front of the adder in the adder-subtractor above. Add 1 more, through the first carry, and you have the 2's complement.
 
 ### BCD adder
 
@@ -378,6 +420,47 @@ A **2-to-4 decoder** has 2 inputs and 4 outputs. For input 10 only output number
 **Worked example.** An 8-to-1 multiplexer from 2-to-1 ones needs 4 + 2 + 1 = **7**.
 
 **Other blocks:** a **priority encoder** reports the most important active input. A **code converter** changes binary to Gray or BCD to seven-segment (the digits on a calculator). A **parity generator** uses XOR gates.
+
+### Encoder: 4 lines to 2
+
+An **encoder** is the reverse of a decoder. One of its input lines is 1, and it gives the **number** of that line in binary.
+
+![4-to-2 encoder: one OR gate joins D2 and D3 to give Y1, another joins D1 and D3 to give Y0](../../assets/diagrams/encoder-4-to-2.svg)
+
+| Active line | Y₁ | Y₀ |
+|---|---|---|
+| D₀ | 0 | 0 |
+| D₁ | 0 | 1 |
+| D₂ | 1 | 0 |
+| D₃ | 1 | 1 |
+
+Y₁ is 1 for lines 2 and 3, so Y₁ = D₂ + D₃. Y₀ is 1 for lines 1 and 3, so Y₀ = D₁ + D₃.
+
+**Two problems of the simple encoder**
+
+- **Two lines are on.** D₁ and D₂ together give 11, which means line 3: wrong. A **priority encoder** looks only at the highest active line, so it gives 10.
+- **No line is on.** The output is 00, the same as for D₀. A **valid** bit V = D₀ + D₁ + D₂ + D₃ tells the two cases apart.
+
+**Sizes to remember:** octal to binary is 8-to-3. Decimal to BCD is 10-to-4, as in a calculator keyboard.
+
+### Comparator, worked
+
+A **magnitude comparator** compares two numbers and turns on one of three outputs. For one bit each:
+
+![1-bit comparator: an AND gate for A less than B, an XNOR gate for A equal to B, an AND gate for A greater than B](../../assets/diagrams/comparator-1-bit.svg)
+
+| A | B | A < B | A = B | A > B |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 | 0 |
+| 1 | 0 | 0 | 0 | 1 |
+| 1 | 1 | 0 | 1 | 0 |
+
+- A < B is A′B. A > B is AB′. A = B is XNOR.
+- **Longer numbers:** start at the highest bit. The first place where the bits differ decides. This is how you compare 5,812 and 5,790 too.
+- **Two-bit equal:** (A₁ ⊙ B₁)·(A₀ ⊙ B₀). All places must match.
+
+**Counting rows.** Two n-bit numbers have 2²ⁿ pairs. In 2ⁿ of them A = B, and the rest are shared equally. For n = 2: 16 pairs, 4 equal, 6 with A < B and 6 with A > B.
 
 ### Multiplexer: what it is and how it works
 
@@ -533,6 +616,20 @@ A multiplexer can replace a whole group of gates. For 3 letters, use a **4-to-1*
 | Demultiplexer | 1 data and n select | 2ⁿ |
 
 A decoder with an **enable** input works as a demultiplexer: send the data to the enable.
+
+**Which device is it?** Look at the labels in the question.
+
+| You see | It is |
+|---|---|
+| Many data inputs, some select lines, one output | Multiplexer |
+| **One** data input D, select lines, many outputs | Demultiplexer |
+| No data input, n inputs, 2ⁿ outputs | Decoder |
+| XOR gates with one common control line | Controlled inverter |
+| Two bits in, sum and carry out | Half adder |
+| Three bits in, sum and carry out | Full adder |
+| Two whole numbers in, a number out | Binary adder |
+
+**Small circles on the outputs** mean **active low**: the chosen line is 0 and all the others are 1. The device keeps its name.
 
 **ROM as logic:** a ROM with n address lines and m outputs can store any m functions of n inputs. **PLA:** AND and OR parts both programmable. **PAL:** only the AND part.
 
@@ -1995,6 +2092,81 @@ If A = 0, Y = 0. If A = 1, Y = B. That is AND.
 **(C)** 16 multiplexers of size 8-to-1
 
 One multiplexer for each bit line (16), and each one chooses among 8 registers.
+
+</details>
+
+**Q18.** *Full subtractor.* In a full subtractor A = 0, B = 0 and the borrow in is 1. What are the difference and the next borrow?
+
+- (A) 0 and 1
+- (B) 1 and 0
+- (C) 1 and 1
+- (D) 0 and 0
+
+<details><summary>Show answer</summary>
+
+**(C)** 1 and 1
+
+0 − 0 − 1 = −1. Borrow 2: the difference is 1, and the next column must pay, so the borrow is 1.
+
+</details>
+
+**Q19.** *Controlled inverter.* The word 1100 and the control line C = 1 enter a controlled inverter. The output is
+
+- (A) 1100
+- (B) 0011
+- (C) 0100
+- (D) 1101
+
+<details><summary>Show answer</summary>
+
+**(B)** 0011
+
+Each bit is XORed with 1, so each bit flips. This is the 1’s complement. 0100 is the 2’s complement.
+
+</details>
+
+**Q20.** *Comparator.* Two 3-bit numbers A and B are compared. In how many of the input pairs is A > B?
+
+- (A) 8
+- (B) 28
+- (C) 32
+- (D) 36
+
+<details><summary>Show answer</summary>
+
+**(B)** 28
+
+There are 2⁶ = 64 pairs. In 8 of them A = B. Half of the other 56 have A > B: 28.
+
+</details>
+
+**Q21.** *Encoder.* A simple 4-to-2 encoder has Y₁ = D₂ + D₃ and Y₀ = D₁ + D₃. By mistake D₁ and D₂ are both 1. The output is
+
+- (A) 00
+- (B) 01
+- (C) 10
+- (D) 11
+
+<details><summary>Show answer</summary>
+
+**(D)** 11
+
+Y₁ = 1 because of D₂, and Y₀ = 1 because of D₁. It looks like line 3. A priority encoder avoids this.
+
+</details>
+
+**Q22.** *Name the device.* A chip has one data pin D, select pins S₁ and S₀, an enable pin and four outputs. It is a
+
+- (A) 4-to-1 multiplexer
+- (B) 1-to-4 demultiplexer
+- (C) 4-to-2 encoder
+- (D) 2-bit comparator
+
+<details><summary>Show answer</summary>
+
+**(B)** 1-to-4 demultiplexer
+
+One data input is sent to one of four outputs. The select pins choose which one.
 
 </details>
 

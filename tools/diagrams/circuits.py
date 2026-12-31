@@ -211,3 +211,68 @@ for i,t in enumerate(('C','C′','0','1')):
     y=42+38*i;d.line((70,y),(120,y),arrow=1);d.text(62,y+5,t,'end',b=1,c=ROSE);d.text(126,y+5,'I'+'₀₁₂₃'[i],'start',size=13)
 d.line((220,100),(268,100),arrow=1);d.text(275,105,'F','start',b=1)
 for x,t,y in((150,'A',173),(190,'B',163)):d.line((x,200),(x,y),arrow=1);d.text(x+12,204,t,b=1)
+# 24 XOR from three NOR gates and an OR gate
+d=D('nor-xor',430,190,'XOR made from three NOR gates and one OR gate')
+M,m=d.gate('NOR',110,77);P,p=d.gate('NOR',225,20);R,r=d.gate('NOR',225,134);O,q=d.gate('OR',330,77)
+d.inp('X',30,P[0][1]);d.inp('Y',30,R[1][1])
+d.wire((30,P[0][1]),P[0]);d.wire((30,R[1][1]),R[1])
+d.dot(75,P[0][1]);d.wire((75,P[0][1]),(75,M[0][1]),M[0]);d.dot(75,R[1][1]);d.wire((75,R[1][1]),(75,M[1][1]),M[1])
+d.wire(m,(195,m[1]));d.dot(195,m[1]);d.wire((195,m[1]),(195,P[1][1]),P[1]);d.wire((195,m[1]),(195,R[0][1]),R[0])
+d.wire(p,(305,p[1]),(305,O[0][1]),O[0]);d.wire(r,(305,r[1]),(305,O[1][1]),O[1]);d.wire(q,(390,q[1]));d.out('F',390,q[1])
+d.text(200,100,'(X + Y)′','start',size=13,c=ROSE);d.text(290,28,'X′Y',size=13,c=ROSE);d.text(290,172,'XY′',size=13,c=ROSE)
+chk(d,'XY',lambda a,b:dict(F=a^b))
+# 25 full subtractor
+d=D('full-subtractor',430,225,'Full subtractor: two half subtractors and an OR gate that joins the two borrows')
+P,o=d.gate('XOR',95,20);R,r=d.gate('XOR',240,29);A,a=d.gate('AND',240,98);B,b=d.gate('AND',150,165);O,q=d.gate('OR',340,130)
+cz=R[1][1]+20
+d.inp('A',30,P[0][1]);d.inp('B',30,P[1][1]);d.inp('Z',30,cz)
+d.wire((30,P[0][1]),P[0]);d.wire((30,P[1][1]),P[1])
+d.wire(o,(150,o[1]),(150,R[0][1]),R[0]);d.dot(170,R[0][1]);N,n=d.gate('NOT',185,A[0][1])
+d.wire((170,R[0][1]),(170,A[0][1]),N[0]);d.wire(n,A[0])
+d.wire((30,cz),(225,cz),(225,R[1][1]),R[1]);d.dot(225,cz);d.wire((225,cz),(225,A[1][1]),A[1])
+d.dot(70,P[0][1]);K,k=d.gate('NOT',90,B[0][1]);d.wire((70,P[0][1]),(70,B[0][1]),K[0]);d.wire(k,B[0])
+d.dot(48,P[1][1]);d.wire((48,P[1][1]),(48,B[1][1]),B[1])
+d.wire(a,(315,a[1]),(315,O[0][1]),O[0]);d.wire(b,(315,b[1]),(315,O[1][1]),O[1])
+d.wire(r,(395,r[1]));d.wire(q,(395,q[1]));d.out('S',395,r[1],'D');d.out('Bo',395,q[1],'Bor')
+chk(d,'ABZ',lambda a,b,z:dict(S=(a-b-z)&1,Bo=int(a-b-z<0)))
+# 26 one-bit comparator
+d=D('comparator-1-bit',400,215,'1-bit comparator: an AND gate for A less than B, an XNOR gate for A equal to B, an AND gate for A greater than B')
+L,l=d.gate('AND',210,20);E_,e=d.gate('XNOR',210,85);G_,g=d.gate('AND',210,150)
+d.inp('A',30,E_[0][1]);d.inp('B',30,E_[1][1])
+d.wire((30,E_[0][1]),E_[0]);d.wire((30,E_[1][1]),E_[1])
+N,n=d.gate('NOT',130,L[0][1]);d.dot(100,E_[0][1]);d.wire((100,E_[0][1]),(100,L[0][1]),N[0]);d.wire(n,L[0])
+d.dot(120,E_[1][1]);d.wire((120,E_[1][1]),(120,L[1][1]),L[1])
+d.wire((100,E_[0][1]),(100,G_[0][1]),G_[0]);d.dot(60,E_[1][1]);K,k=d.gate('NOT',130,G_[1][1]);d.wire((60,E_[1][1]),(60,G_[1][1]),K[0]);d.wire(k,G_[1])
+for nm,o,t in(('L',l,'A < B'),('E',e,'A = B'),('G',g,'A > B')):d.wire(o,(310,o[1]));d.out(nm,310,o[1],t)
+chk(d,'AB',lambda a,b:dict(L=int(a<b),E=int(a==b),G=int(a>b)))
+# 27 4-to-2 encoder
+d=D('encoder-4-to-2',360,190,'4-to-2 encoder: one OR gate joins D2 and D3 to give Y1, another joins D1 and D3 to give Y0')
+P,p=d.gate('OR',190,30);Q,q=d.gate('OR',190,115)
+ys=dict(D3=P[0][1],D2=P[1][1],D1=Q[1][1]);
+d.inp('D3',45,P[0][1],'D₃');d.inp('D2',45,P[1][1],'D₂');d.inp('D1',45,Q[1][1],'D₁')
+d.wire((45,P[0][1]),P[0]);d.wire((45,P[1][1]),P[1]);d.wire((45,Q[1][1]),Q[1])
+d.dot(120,P[0][1]);d.wire((120,P[0][1]),(120,Q[0][1]),Q[0])
+d.text(38,179,'D₀','end',b=1);d.line((45,174),(110,174),dash='4 4');d.text(118,179,'not joined to any gate','start',size=13)
+d.wire(p,(290,p[1]));d.wire(q,(290,q[1]));d.out('Y1',290,p[1],'Y₁');d.out('Y0',290,q[1],'Y₀')
+for i in range(1,4):
+    v=d.sim({f'D{j}':int(i==j) for j in(1,2,3)});assert v=={'Y1':i>>1,'Y0':i&1}
+# 28 controlled inverter
+d=D('controlled-inverter',420,190,'Controlled inverter: four XOR gates share one control line C; C = 0 passes the word and C = 1 gives its 1’s complement')
+G=[d.gate('XOR',70+92*i,95) for i in range(4)]
+d.io['in']={'C':(25,160)};d.text(18,165,'C','end',b=1)
+d.wire((25,160),(334,160))
+for i,((P,o),b) in enumerate(zip(G,'1010')):
+    x=58+92*i;t='A'+'₃₂₁₀'[i];d.text(x,24,t,b=1);d.io['in'][f'A{3-i}']=(x,32);d.wire((x,32),(x,P[0][1]),P[0])
+    if i<3:d.dot(x,160)
+    d.wire((x,160),(x,P[1][1]),P[1])
+    d.wire(o,(o[0]+8,o[1]),(o[0]+8,60));d.io.setdefault('out',{})[f'Y{3-i}']=(o[0]+8,60);d.text(o[0]+8,52,'Y'+'₃₂₁₀'[i],b=1)
+from itertools import product as _p
+for t in _p((0,1),repeat=5):
+    v=dict(zip(('C','A3','A2','A1','A0'),t));r=d.sim(v);assert all(r[f'Y{i}']==v[f'A{i}']^v['C'] for i in range(4))
+# 29 name the gate from its waves
+d=D('gate-from-waves',420,175,'Waves of A, B and Y: Y is low only while A and B are both high, so the gate is NAND')
+A_=[0,0,1,1,0,1];B_=[0,1,0,1,1,1];Y_=[1-(a&b) for a,b in zip(A_,B_)]
+for i in(3,5):d.raw(f'<rect x="{70+54*i}" y="8" width="54" height="142" fill="{TINT}"/>')
+for y,t,b,c in((40,'A',A_,INK),(90,'B',B_,INK),(140,'Y',Y_,ROSE)):
+    d.text(58,y-6,t,'end',b=1,c=c);wave(d,70,y,26,b,54,c)
+for i in range(6):d.text(97+54*i,167,i+1,size=13)

@@ -84,3 +84,5 @@ Figure 2: P-M, S-M => Figure 2: P then M, and S then M.
 Figure 3: M-P, M-S => Figure 3: M then P, and M then S.
 Figure 4: P-M, M-S => Figure 4: P then M, and M then S.
 Is decimal 746 written as 2EA or 2EB? 746 divided by 16 leaves 10, which is A. So it is 2EA. => Is decimal 746 written as 2 E A or 2 E B? 746 divided by 16 leaves 10, which is A. So it is 2 E A.
+Word 1010 with control 1 gives 0101. => The word 1 0 1 0 with control 1 gives 0 1 0 1.
+16K × 8 from 4K × 4 chips: 4 rows of 2 chips = 8 chips. => To make 16 K by 8 from chips of 4 K by 4, use 4 rows of 2 chips. That is 8 chips.

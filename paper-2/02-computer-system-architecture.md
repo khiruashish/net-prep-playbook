@@ -6,8 +6,8 @@
 
 | Topic | Practice questions | Asked in past papers |
 |---|---|---|
-| [1. Logic gates and Boolean algebra](unit-02/01-logic-gates-and-boolean-algebra.md) | 14 | 12 |
-| [2. K-maps and combinational circuits](unit-02/02-k-maps-and-combinational-circuits.md) | 17 | 16 |
+| [1. Logic gates and Boolean algebra](unit-02/01-logic-gates-and-boolean-algebra.md) | 20 | 12 |
+| [2. K-maps and combinational circuits](unit-02/02-k-maps-and-combinational-circuits.md) | 22 | 16 |
 | [3. Flip-flops and sequential circuits](unit-02/03-flip-flops-and-sequential-circuits.md) | 12 | 11 |
 | [4. Data representation](unit-02/04-data-representation.md) | 11 | 27 |
 | [5. Register transfer and microoperations](unit-02/05-register-transfer-and-microoperations.md) | 5 | 2 |
@@ -16,7 +16,7 @@
 | [8. Central processing unit](unit-02/08-central-processing-unit.md) | 4 | 10 |
 | [9. Pipelining and vector processing](unit-02/09-pipelining-and-vector-processing.md) | 6 | 13 |
 | [10. Input-output organization](unit-02/10-input-output-organization.md) | 6 | 19 |
-| [11. Memory hierarchy](unit-02/11-memory-hierarchy.md) | 17 | 26 |
+| [11. Memory hierarchy](unit-02/11-memory-hierarchy.md) | 22 | 26 |
 | [12. Multiprocessors](unit-02/12-multiprocessors.md) | 4 | 12 |
 | [13. Number system conversions and exam shortcuts](unit-02/13-number-system-conversions.md) | 12 | in topic 4 |
 

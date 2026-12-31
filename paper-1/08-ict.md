@@ -6,7 +6,7 @@
 
 | Topic | Practice questions |
 |---|---|
-| [1. Computer basics and terminology](unit-08/01-computer-basics.md) | 5 |
+| [1. Computer basics and terminology](unit-08/01-computer-basics.md) | 9 |
 | [2. Internet, e-mail and conferencing](unit-08/02-internet-email-conferencing.md) | 5 |
 | [3. Digital initiatives and ICT in governance](unit-08/03-digital-initiatives-governance.md) | 4 |
 

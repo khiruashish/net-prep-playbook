@@ -315,6 +315,16 @@ d tree Logic gates: Basic - AND OR NOT, Universal - NAND NOR, Special - XOR XNOR
 x NOT from NAND: join both inputs. A NAND A = A′.
 + A factory needs only one kind of gate
 - May need more gates in total
+@ Buffer
+= A gate that gives out the same bit it gets: Y = A. It makes the signal stronger, not different.
+~ A loudspeaker: the same words, but louder.
+* A three-state buffer can also switch itself off the wire
+> Feeding many gates, long wires, a shared bus
+! A buffer has no small circle. With the circle it is a NOT gate.
+@ Reading a circuit
+= Write the result after each gate, or try all inputs and compare with the tables you know.
+x A NAND gate followed by a NOT gate gives AND.
+! Do not guess from the shape. Try 00, 01, 10 and 11.
 @ Boolean algebra in circuits
 = Each gate is an operation, so a circuit is an expression. Shorter expression, smaller circuit.
 + Fewer gates: cheaper, cooler, faster
@@ -351,6 +361,10 @@ d raw flowchart LR;I0[Input 0] --> M{Multiplexer};I1[Input 1] --> M;I2[Input 2] 
 @ Comparator
 = Tells whether A is greater than, equal to or less than B.
 > Sorting hardware, temperature control
+@ Controlled inverter
+= A row of XOR gates with one control line. Control 0 passes the word; control 1 flips every bit.
+x Word 1010 with control 1 gives 0101.
+> The adder-subtractor in a processor
 # 2/02/03
 Press a bell and it rings only while you press: no memory. Press a light switch and the light stays on: memory. A flip-flop is a switch that remembers one bit.
 w Clock = a regular beat of 0 and 1 ;; Edge = the moment of change ;; State = what is stored now ;; Latch = follows the input while enabled ;; Flip-flop = changes only at a clock edge
@@ -662,6 +676,10 @@ x Cache 10 ns, memory 100 ns more on a miss, hit ratio 0.9: 10 + 0.1 × 100 = 20
 @ Memory management hardware
 = The MMU changes logical addresses to physical ones and checks permission. The TLB remembers recent translations.
 > Protection between programs
+@ Memory size sums
+= Boxes = 2 to the power of the address lines. Chips needed = total bits ÷ bits in one chip.
+x 16K × 8 from 4K × 4 chips: 4 rows of 2 chips = 8 chips.
+! One byte is 8 bits. Many wrong answers forget it.
 # 2/02/12
 One cashier can only be so quick. Opening more counters helps, but the cashiers must share one stock list and not sell the same item twice. That is the multiprocessor problem.
 w Multiprocessor = several CPUs that share memory ;; Multicore = several CPUs on one chip ;; Shared memory = memory used by all ;; Coherence = all copies agree ;; Arbitration = deciding who uses the bus

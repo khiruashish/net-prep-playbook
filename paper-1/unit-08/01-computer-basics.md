@@ -54,6 +54,20 @@ Information and Communication Technology: all tools that store, change and send 
 
 - Education, banking, health, government
 
+### Types of computers: the basics
+
+By working: analog measures, digital counts, hybrid does both. By size: micro, mini, mainframe, super. By purpose: general or special.
+
+**Example:** A petrol pump measures the flow and calculates the price: hybrid.
+
+**Where it is used**
+
+- **Bank payments:** mainframe
+- **Weather forecast:** supercomputer
+- **Your work:** microcomputer
+
+> **Common mistake:** A microcomputer is smaller than a minicomputer.
+
 ### Input and output devices
 
 Input devices bring data in: keyboard, mouse, scanner, microphone. Output devices bring results out: monitor, printer, speaker.
@@ -153,6 +167,60 @@ flowchart LR
 | 3 | Integrated circuit | 1964–71 |
 | 4 | Microprocessor (VLSI) | 1971 on |
 | 5 | Artificial intelligence | Present and future |
+
+### Types of computers
+
+Computers are grouped in three ways: by **how they work**, by **size and power**, and by **purpose**.
+
+```mermaid
+flowchart LR
+  C["Computers"] --> W["By working"]
+  C --> S["By size"]
+  C --> P["By purpose"]
+  W --> W1["Analog, digital, hybrid"]
+  S --> S1["Micro, mini, mainframe, super"]
+  P --> P1["General, special"]
+```
+
+**1. By how they work**
+
+| | Analog | Digital | Hybrid |
+|---|---|---|---|
+| Handles | Values that change smoothly: speed, pressure, temperature | Separate values, 0 and 1 | Both |
+| Main job | **Measures** | **Counts** and calculates | Measures, then calculates |
+| Accuracy | Lower | High | High |
+| Memory | Little or none | Large | Yes |
+| Examples | Needle speedometer, slide rule | Laptop, phone, calculator | Patient monitor in a hospital, petrol pump, flight simulator, factory process control |
+
+*Picture it.* A clock with moving hands shows time smoothly: analog. A clock with number digits jumps from 10:41 to 10:42: digital.
+
+*Hybrid example.* A hospital monitor picks up the heartbeat as a smooth signal, changes it to numbers, and sounds an alarm if the rate is unsafe.
+
+**2. By size and power**
+
+| Type | Users | Where it is used | Examples |
+|---|---|---|---|
+| **Microcomputer** (personal computer) | Usually one | Home, office, classroom | Desktop, laptop, tablet, phone |
+| **Minicomputer** (midrange) | Tens to a few hundred | Small and medium firms, laboratories | DEC PDP-8 and PDP-11, IBM AS/400 |
+| **Mainframe** | Thousands at the same time | Banks, railway booking, insurance, census | IBM Z series |
+| **Supercomputer** | A few very large jobs | Weather forecast, space, nuclear and medical research | PARAM (India, C-DAC), Cray, Frontier |
+
+**Order of power:** micro < mini < mainframe < super.
+
+**Mainframe or supercomputer?** A mainframe does **very many small jobs** together, such as bank payments. A supercomputer does **one huge calculation** as fast as possible. Its speed is given in **FLOPS** (floating-point operations per second); a mainframe's is often given in **MIPS** (million instructions per second).
+
+**Other names you will meet**
+
+- **Workstation:** a strong single-user computer for design, engineering and film work.
+- **Server:** a computer that gives a service (files, web pages, mail) to other computers.
+- **Embedded computer:** a small computer inside another machine, such as a washing machine or a car.
+
+**3. By purpose**
+
+- **General purpose:** does many jobs when you change the program, like a laptop.
+- **Special purpose:** made for one job, like a cash machine or a traffic-light controller. It is quick at that job but cannot easily do another.
+
+**Exam trap.** "Mini" does not mean the smallest. A **micro**computer is smaller than a **mini**computer.
 
 ### Memory
 
@@ -395,5 +463,74 @@ RAM is random access memory and loses its content without power.
 **(A)** Touch screen
 
 It shows a picture and accepts touches.
+
+</details>
+
+**Q6.** *Types of computers.* Match each computer with its use.
+
+| List I | List II |
+|---|---|
+| A. Supercomputer | I. One person’s daily work |
+| B. Mainframe | II. Weather forecast |
+| C. Microcomputer | III. Lakhs of bank payments a day |
+| D. Embedded computer | IV. Inside a washing machine |
+
+Options:
+
+- (A) A-II, B-III, C-I, D-IV
+- (B) A-III, B-II, C-I, D-IV
+- (C) A-II, B-I, C-III, D-IV
+- (D) A-IV, B-III, C-I, D-II
+
+<details><summary>Show answer</summary>
+
+**(A)** A-II, B-III, C-I, D-IV
+
+One huge calculation needs a supercomputer; very many small jobs need a mainframe.
+
+</details>
+
+**Q7.** *Hybrid.* A machine measures blood pressure as a smooth signal, changes it to digits and stores the readings. It is best described as
+
+- (A) An analog computer
+- (B) A digital computer
+- (C) A hybrid computer
+- (D) A mainframe
+
+<details><summary>Show answer</summary>
+
+**(C)** A hybrid computer
+
+It joins the measuring part of an analog computer with the calculating and storing part of a digital one.
+
+</details>
+
+**Q8.** *Order.* Which list goes from least to most powerful?
+
+- (A) Mini, micro, mainframe, super
+- (B) Micro, mini, mainframe, super
+- (C) Micro, mainframe, mini, super
+- (D) Micro, mini, super, mainframe
+
+<details><summary>Show answer</summary>
+
+**(B)** Micro, mini, mainframe, super
+
+Micro is smaller than mini, although "mini" sounds small.
+
+</details>
+
+**Q9.** *Speed unit.* The speed of a supercomputer is usually given in
+
+- (A) DPI
+- (B) FLOPS
+- (C) Baud
+- (D) RPM
+
+<details><summary>Show answer</summary>
+
+**(B)** FLOPS
+
+FLOPS counts floating-point operations per second. DPI is for printers, baud for signals and RPM for disks.
 
 </details>

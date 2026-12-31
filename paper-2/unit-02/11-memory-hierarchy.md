@@ -146,6 +146,14 @@ The MMU changes logical addresses to physical ones and checks permission. The TL
 
 - Protection between programs
 
+### Memory size sums
+
+Boxes = 2 to the power of the address lines. Chips needed = total bits ÷ bits in one chip.
+
+**Example:** 16K × 8 from 4K × 4 chips: 4 rows of 2 chips = 8 chips.
+
+> **Common mistake:** One byte is 8 bits. Many wrong answers forget it.
+
 ## Learn
 
 ### The basics
@@ -307,6 +315,59 @@ Access time, size and cheapness all **grow** downwards.
 **Interleaving** spreads addresses over several modules. In **low-order interleaving** neighbouring words lie in different modules, so they can be read almost together.
 
 **Asked in:** [September 2022](../../previous-papers/2022.md?id=september-2022) Q3; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q44; [June 2026](../../previous-papers/2026.md?id=june-2026) Q71.
+
+### Memory size sums, all in one place
+
+**1. How big is the memory?** With k address lines, size = 2ᵏ × size of one box.
+
+- 14 address lines and 2-byte words: 2¹⁴ × 2 = 2¹⁵ bytes = **32 KB**.
+- The other way: a 16 KB chip with 1-byte boxes has 2⁴ × 2¹⁰ = 2¹⁴ boxes, so **14 address lines** and 8 data lines.
+
+**2. How many chips?** Number of chips = total bits ÷ bits in one chip.
+
+![A 16K by 8 memory made from eight 4K by 4 chips: four rows of two chips, and a 2-to-4 decoder that picks the row](../../assets/diagrams/memory-from-chips.svg)
+
+- 16K × 8 from 4K × 4 chips: rows 16 ÷ 4 = 4, and chips in a row 8 ÷ 4 = 2. So 4 × 2 = **8 chips**.
+- 128 KB from 16K × 1 chips: 128K × 8 ÷ 16K = **64 chips**.
+- **Trap:** "bytes" hides a factor of 8. Change bytes to bits when the chip is given in bits.
+- **Trap:** a wide data bus does not change the number of chips for a given total size. It changes only how many work side by side.
+
+**3. What is the last address?** Last address = number of boxes − 1, because counting starts at 0.
+
+| Size | Boxes | Last address |
+|---|---|---|
+| 1K | 2¹⁰ | 03FF |
+| 4K | 2¹² | 0FFF |
+| 16K | 2¹⁴ | 3FFF |
+| 32K | 2¹⁵ | 7FFF |
+| 64K | 2¹⁶ | **FFFF** |
+
+If the block does not start at 0: last = first + size − 1. An 8K block that starts at 4000 ends at 4000 + 1FFF = **5FFF**.
+
+**4. Large units.** Two systems are in use, so look at the options.
+
+| Unit | In most computer sums | SI (disk makers) |
+|---|---|---|
+| Kilobyte, KB | 2¹⁰ bytes | 10³ bytes |
+| Megabyte, MB | 2²⁰ | 10⁶ |
+| Gigabyte, GB | 2³⁰ | 10⁹ |
+| Terabyte, TB | 2⁴⁰ | 10¹² |
+| Petabyte, PB | 2⁵⁰ | 10¹⁵ |
+| Exabyte, EB | 2⁶⁰ | 10¹⁸ |
+| Zettabyte, ZB | 2⁷⁰ | 10²¹ |
+| Yottabyte, YB | 2⁸⁰ | 10²⁴ |
+
+- Moving k steps up the list means 2 to the power 10k. From MB to PB is 3 steps, so 1 PB = 2³⁰ MB.
+- The exact names for the powers of 2 are **kibibyte (KiB)**, mebibyte (MiB), gibibyte (GiB) and so on.
+- "Brontobyte" and "geopbyte" appear in some notes, but they are **not** official units. The official steps after yotta, added in 2022, are **ronna** (10²⁷) and **quetta** (10³⁰).
+
+**5. What moves between the levels?**
+
+| Between | Unit moved | Who does it |
+|---|---|---|
+| CPU registers and cache | **Word** | The program's instructions |
+| Cache and main memory | **Block** (line) | Hardware |
+| Main memory and disk | **Page** | Operating system, with the MMU |
 
 ### Secondary memory: auxiliary memory and backing store
 
@@ -491,6 +552,21 @@ The **CMOS** chip on a motherboard is a small RAM kept alive by a battery; it ho
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q52, Q91, Q98; [December 2018](../../previous-papers/2018.md?id=december-2018) Q19; [December 2023](../../previous-papers/2023.md?id=december-2023) Q29; [December 2024](../../previous-papers/2024.md?id=december-2024) Q12; [June 2026](../../previous-papers/2026.md?id=june-2026) Q66.
 
+### Working backwards from the average time
+
+Some questions give the average and ask for the cache time or the hit ratio. Write the same formula and solve it.
+
+**Worked example.** The average must be 28 ns. A miss takes 200 ns in total and the hit ratio is 0.9. How fast must the cache be?
+
+1. 28 = 0.9 × Tc + 0.1 × 200
+2. 28 − 20 = 8 = 0.9 × Tc
+3. Tc = 8 ÷ 0.9 = **8.9 ns** (about)
+
+**Worked example.** Cache 10 ns, a miss 110 ns in total, average 20 ns. What is the hit ratio?
+
+1. 20 = 10h + 110(1 − h) = 110 − 100h
+2. 100h = 90, so h = **0.9**
+
 ### Virtual memory and memory management hardware
 
 The program uses **virtual addresses**. The **MMU** changes them to real ones with a **page table**, and the **TLB** remembers recent answers.
@@ -505,6 +581,13 @@ flowchart TD
 ```
 
 **Worked example.** Virtual address 32 bits, page 4 KB = 2¹². Pages = 2²⁰. With 4-byte entries the page table is 4 MB for each process. This is why **multilevel** page tables are used.
+
+**Tag bits of a TLB, worked.** Virtual address 32 bits, page 8 KB, TLB with 64 entries, 4-way set associative.
+
+1. Offset: 8 KB = 2¹³, so 13 bits. The offset never goes into the TLB.
+2. Page number: 32 − 13 = 19 bits.
+3. Sets: 64 ÷ 4 = 16 = 2⁴, so 4 bits.
+4. Tag: 19 − 4 = **15 bits**.
 
 Protection bits in each entry say read, write or execute, so one program cannot spoil another.
 
@@ -1706,6 +1789,81 @@ R means recordable once, RW means rewritable, and ROM is written in the factory.
 **(C)** Magnetic tape
 
 To reach an item, the tape must pass all the items before it.
+
+</details>
+
+**Q18.** *Last address.* A memory has 48K boxes, and the first address is 0000. What is the last address in hexadecimal?
+
+- (A) BFFF
+- (B) C000
+- (C) 4800
+- (D) FFFF
+
+<details><summary>Show answer</summary>
+
+**(A)** BFFF
+
+48K = 3 × 16K = 3 × 4000 = C000 in hexadecimal. The last address is one less: BFFF.
+
+</details>
+
+**Q19.** *Chips.* How many 64K × 1 chips are needed for 512 KB?
+
+- (A) 8
+- (B) 16
+- (C) 64
+- (D) 128
+
+<details><summary>Show answer</summary>
+
+**(C)** 64
+
+512K × 8 bits ÷ 64K bits = 8 × 8 = 64. The answer 8 forgets that a byte has 8 bits.
+
+</details>
+
+**Q20.** *TLB tag.* Virtual addresses have 36 bits, a page is 4 KB, and the TLB has 128 entries and is 2-way set associative. How many tag bits are there?
+
+- (A) 24
+- (B) 18
+- (C) 17
+- (D) 12
+
+<details><summary>Show answer</summary>
+
+**(B)** 18
+
+Offset 12, so the page number has 24 bits. Sets: 128 ÷ 2 = 64 = 2⁶. Tag = 24 − 6 = 18.
+
+</details>
+
+**Q21.** *Units.* Using powers of 2, one exabyte is how many terabytes?
+
+- (A) 2¹⁰
+- (B) 2²⁰
+- (C) 2³⁰
+- (D) 2⁴⁰
+
+<details><summary>Show answer</summary>
+
+**(B)** 2²⁰
+
+TB to PB to EB is 2 steps of 2¹⁰ each, so 2²⁰.
+
+</details>
+
+**Q22.** *What moves.* Which match is right for register–cache, cache–main memory and main memory–disk?
+
+- (A) Page, block, word
+- (B) Block, word, page
+- (C) Word, page, block
+- (D) Word, block, page
+
+<details><summary>Show answer</summary>
+
+**(D)** Word, block, page
+
+The unit grows as you go down: word, then block, then page.
 
 </details>
 

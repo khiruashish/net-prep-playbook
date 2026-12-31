@@ -85,6 +85,30 @@ NAND alone, or NOR alone, can build every other gate.
 
 - May need more gates in total
 
+### Buffer
+
+A gate that gives out the same bit it gets: Y = A. It makes the signal stronger, not different.
+
+**Picture it:** A loudspeaker: the same words, but louder.
+
+**Main points**
+
+- A three-state buffer can also switch itself off the wire
+
+**Where it is used**
+
+- Feeding many gates, long wires, a shared bus
+
+> **Common mistake:** A buffer has no small circle. With the circle it is a NOT gate.
+
+### Reading a circuit
+
+Write the result after each gate, or try all inputs and compare with the tables you know.
+
+**Example:** A NAND gate followed by a NOT gate gives AND.
+
+> **Common mistake:** Do not guess from the shape. Try 00, 01, 10 and 11.
+
 ### Boolean algebra in circuits
 
 Each gate is an operation, so a circuit is an expression. Shorter expression, smaller circuit.
@@ -265,6 +289,54 @@ XOR.
 
 **Asked in:** [June 2025](../../previous-papers/2025.md?id=june-2025) Q51.
 
+### Buffer: the gate that changes nothing
+
+A **buffer** gives out the same bit that comes in: **Y = A**. Its symbol is the NOT triangle **without** the small circle.
+
+![Buffer: a triangle without a circle, output Y = A. Three-state buffer: the same triangle with an enable input E on top](../../assets/diagrams/buffer-gates.svg)
+
+| A | Y |
+|---|---|
+| 0 | **0** |
+| 1 | **1** |
+
+If nothing changes, why use it? Think of a loudspeaker: it says the same words, but louder.
+
+- **Drive many loads:** one gate can feed only a few inputs (its fan-out). A buffer can feed more.
+- **Keep two parts separate:** trouble on one side does not pull down the other side.
+- **Repair a weak signal** on a long wire.
+- **Add a small delay** when a signal must arrive a little later.
+
+A **three-state buffer** also has an enable input E. With E = 1, Y = A. With E = 0 the output is **disconnected** (called Z, high impedance), as if the wire were cut. So many devices can share one [bus](05-register-transfer-and-microoperations.md?id=common-bus-with-multiplexers-and-three-state-buffers), one at a time.
+
+**Remember:** two NOT gates in a row also make a buffer, because (A′)′ = A.
+
+### Signs and other names of the gates
+
+Books use different signs for the same gate. All of these can appear in a question.
+
+| Gate | Signs | Other name |
+|---|---|---|
+| AND | A·B, AB, A ∧ B | Conjunction |
+| OR | A + B, A ∨ B | Disjunction |
+| NOT | A′, Ā, ¬A, ~A | Inverter, complement |
+| NAND | (AB)′, A ↑ B | Sheffer stroke |
+| NOR | (A + B)′, A ↓ B | Peirce arrow |
+| XOR | A ⊕ B | Inequality gate |
+| XNOR | A ⊙ B, A ↔ B | **Equivalence** or coincidence gate |
+
+**Exam trap.** Some notes print the two arrows the wrong way round. The usual rule is **↑ for NAND** and **↓ for NOR**.
+
+### How many rows, how many functions?
+
+Each new input doubles the table.
+
+| Inputs n | 1 | 2 | 3 | 4 | 5 | 8 | 10 |
+|---|---|---|---|---|---|---|---|
+| Rows 2ⁿ | 2 | 4 | 8 | 16 | 32 | 256 | 1024 |
+
+Each row can have the output 0 or 1. So n inputs have 2 raised to the power 2ⁿ different functions: 4 for one input, **16** for two inputs and **256** for three.
+
 ### Gates with more than two inputs
 
 AND, OR, NAND and NOR extend easily: a 3-input AND gives 1 only when all three are 1. A 3-input **XOR** gives 1 when the number of 1s is **odd**. This is why XOR is used for parity checks.
@@ -425,6 +497,92 @@ With NOR gates, swap the pairs: OR needs 2, AND needs 3, NAND needs 4, XNOR need
 
 **Asked in:** [December 2018](../../previous-papers/2018.md?id=december-2018) Q17.
 
+### Finding what a circuit does
+
+Write the result on the wire after each gate. Then simplify. These pairs are asked often:
+
+| First gate | Then | Result |
+|---|---|---|
+| NAND | NOT (or a NAND with joined inputs) | AND |
+| NOR | NOT (or a NOR with joined inputs) | OR |
+| AND | NOT | NAND |
+| Two NOTs on the inputs | NAND | OR |
+| Two NOTs on the inputs | NOR | AND |
+
+**Worked example.** What does this circuit do?
+
+![XOR made from three NOR gates and one OR gate](../../assets/diagrams/nor-xor.svg)
+
+1. The middle gate gives (X + Y)′ = X′Y′.
+2. The upper gate gives (X + X′Y′)′ = (X + Y′)′ = X′Y.
+3. The lower gate gives (Y + X′Y′)′ = (Y + X′)′ = XY′.
+4. The OR gate gives X′Y + XY′ = **X ⊕ Y**.
+
+**Short way in the exam.** Do not simplify. Put in 00, 01, 10 and 11 and compare the four outputs with the tables you know. Here you get 0, 1, 1, 0: XOR.
+
+### Naming a gate from its waves
+
+Some questions show no table, only signals that go up (1) and down (0) in time. Cut the picture into equal steps and read one step at a time.
+
+![Waves of A, B and Y: Y is low only while A and B are both high, so the gate is NAND](../../assets/diagrams/gate-from-waves.svg)
+
+| Step | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| A | 0 | 0 | 1 | 1 | 0 | 1 |
+| B | 0 | 1 | 0 | 1 | 1 | 1 |
+| Y | 1 | 1 | 1 | **0** | 1 | **0** |
+
+Y is 0 only when both are 1, so it is a **NAND** gate. Ask "when is the output different from the rest?":
+
+| The output is | Gate |
+|---|---|
+| 1 only when both are 1 | AND |
+| 0 only when both are 0 | OR |
+| 0 only when both are 1 | NAND |
+| 1 only when both are 0 | NOR |
+| 1 when they differ | XOR |
+| 1 when they are equal | XNOR |
+
+### From a truth table to an expression
+
+1. Take only the rows with output **1**.
+2. In each row write a letter as it is for 1, and with a bar for 0. Join them with AND.
+3. Join the rows with OR. This is the **sum of products (SOP)**.
+
+**Worked example.** The output is 1 only for xyz = 001, 100 and 110.
+
+- 001 gives x′y′z, 100 gives xy′z′, and 110 gives xyz′.
+- F = x′y′z + xy′z′ + xyz′. The last two join: F = **x′y′z + xz′**.
+
+### Does the answer need every letter?
+
+Sometimes a letter disappears. Then the output is **independent of** that letter: changing it changes nothing.
+
+**Worked example.** F = PQ + P′R + PQ′ + QR.
+
+1. PQ + PQ′ = P, so F = P + P′R + QR.
+2. P + P′R = P + R, so F = P + R + QR.
+3. R swallows QR. F = **P + R**, independent of Q.
+
+An expression that is always 1 is a **tautology**: for example A + B + A′ = 1 + B = 1. One that is always 0 is a **contradiction**: A·B·A′ = 0.
+
+**Quick test:** if a sum holds both a letter and its opposite, each standing alone, the answer is 1 at once.
+
+### XOR of hexadecimal numbers
+
+Work digit by digit. Each hexadecimal digit is 4 bits, and there is no carry.
+
+**Worked example.** 3A7C ⊕ 5F81.
+
+| | 3 | A | 7 | C |
+|---|---|---|---|---|
+| First | 0011 | 1010 | 0111 | 1100 |
+| Second (5F81) | 0101 | 1111 | 1000 | 0001 |
+| XOR | 0110 | 0101 | 1111 | 1101 |
+| Answer | **6** | **5** | **F** | **D** |
+
+**Shortcuts:** a digit ⊕ 0 stays the same, a digit ⊕ itself is 0, and a digit ⊕ F is **15 minus the digit** (all 4 bits flip). So if the answer is FFFF, each pair of digits adds to 15: 27B4 ⊕ D84B = FFFF.
+
 ### What is an integrated circuit?
 
 An **integrated circuit (IC)**, or **chip**, is a whole circuit made on one small piece of **silicon**. Transistors, diodes, resistors and their wires are made together, not joined one by one.
@@ -446,6 +604,15 @@ flowchart LR
 | Reliable: no hand-made joints inside | Large capacitors and coils are hard to put inside |
 
 **Applications:** computers, phones, TVs, cars, medical machines, bank cards.
+
+**How it began**
+
+| Year | Step |
+|---|---|
+| 1947 | First transistor at Bell Labs, by John Bardeen and Walter Brattain in William Shockley's group. The three shared the 1956 Nobel Prize in Physics |
+| 1958 | Jack Kilby (Texas Instruments) shows the first working integrated circuit |
+| 1959 | Robert Noyce (Fairchild) designs a silicon chip with its wiring on the surface, which is easy to make in large numbers |
+| 1971 | Intel 4004, the first microprocessor sold as one chip |
 
 ### Parts inside a chip: transistor, diode, capacitor, resistor
 
@@ -1825,6 +1992,96 @@ The other three are good points of through-hole parts.
 **(A)** A small change does not turn a 0 into a 1
 
 Only two levels are used, so a small disturbance is ignored.
+
+</details>
+
+**Q15.** *Buffer.* Which statement about a buffer is **wrong**?
+
+- (A) Its output is equal to its input
+- (B) It can feed more gate inputs than a normal gate
+- (C) Its symbol has a small circle at the output
+- (D) Two NOT gates in a row do the same logic
+
+<details><summary>Show answer</summary>
+
+**(C)** Its symbol has a small circle at the output
+
+The circle means NOT. A triangle with a circle is an inverter; a buffer has no circle.
+
+</details>
+
+**Q16.** *Waves.* In five equal steps A = 0 1 0 1 1, B = 0 0 1 1 0 and the output is Y = 1 0 0 1 0. Which gate is it?
+
+- (A) XOR
+- (B) XNOR
+- (C) NOR
+- (D) NAND
+
+<details><summary>Show answer</summary>
+
+**(B)** XNOR
+
+Y is 1 in steps 1 and 4, where A and B are equal. NOR would give 0 in step 4.
+
+</details>
+
+**Q17.** *Circuit.* Inputs A and B go through one NOT gate each, and the two results enter a NAND gate. The output is
+
+- (A) AB
+- (B) A + B
+- (C) (A + B)′
+- (D) A ⊕ B
+
+<details><summary>Show answer</summary>
+
+**(B)** A + B
+
+(A′·B′)′ = A + B by De Morgan.
+
+</details>
+
+**Q18.** *Independent letter.* F = XY + X′Z + XY′ + YZ does not depend on
+
+- (A) X
+- (B) Y
+- (C) Z
+- (D) It depends on all three
+
+<details><summary>Show answer</summary>
+
+**(B)** Y
+
+XY + XY′ = X. X + X′Z = X + Z, and Z swallows YZ. So F = X + Z.
+
+</details>
+
+**Q19.** *Hexadecimal XOR.* 9C3 ⊕ F0A in hexadecimal is
+
+- (A) 6C9
+- (B) 18CD
+- (C) 9CB
+- (D) 6CB
+
+<details><summary>Show answer</summary>
+
+**(A)** 6C9
+
+9 ⊕ F = 6, C ⊕ 0 = C, and 3 ⊕ A = 0011 ⊕ 1010 = 1001 = 9. There is no carry, so 18CD (the ordinary sum) is wrong.
+
+</details>
+
+**Q20.** *Number of functions.* How many different Boolean functions of 2 inputs exist?
+
+- (A) 4
+- (B) 8
+- (C) 16
+- (D) 32
+
+<details><summary>Show answer</summary>
+
+**(C)** 16
+
+2 inputs give 4 rows. Each row can be 0 or 1, so there are 2⁴ = 16.
 
 </details>
 

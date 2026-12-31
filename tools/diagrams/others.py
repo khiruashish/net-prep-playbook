@@ -587,3 +587,19 @@ d=D('fraction-by-two',410,212,'0.6875 multiplied by 2 four times gives the whole
 d.text(110,24,'Multiply by 2',b=1);d.text(250,24,'Whole part',b=1,c=ROSE);x=0.6875;r=''
 for i in range(4): y=36+33*i;d.text(110,y+20,f'{x:g} × 2 = {x*2:g}',size=16);w=int(x*2);d.box(230,y,40,28,w,fill='#fbd9e6',c=ROSE,size=16);r+=str(w);x=x*2-w
 d.line((298,40),(298,162),c=ROSE,w=3,arrow=1);d.text(312,98,'Read','start',b=1,c=ROSE);d.text(312,118,'downwards','start',b=1,c=ROSE);d.text(205,200,'0.6875 = 0.1011 in binary',b=1,size=17);assert r=='1011' and x==0
+# buffer and three-state buffer
+d=D('buffer-gates',430,150,'Buffer: a triangle without a circle, output Y = A. Three-state buffer: the same triangle with an enable input E on top')
+for x,t in((60,'Buffer'),(275,'Three-state buffer')):
+    d.path(f'M{x} 47L{x+50} 72L{x} 97Z',fill=TINT);d.line((x-35,72),(x,72));d.line((x+50,72),(x+88,72))
+    d.text(x-42,77,'A','end',b=1);d.text(x+95,77,'Y','start',b=1);d.text(x+25,136,t,b=1,c=ROSE)
+d.line((300,30),(300,59.5));d.text(300,22,'E',b=1)
+# building a memory from chips
+d=D('memory-from-chips',420,300,'A 16K by 8 memory made from eight 4K by 4 chips: four rows of two chips, and a 2-to-4 decoder that picks the row')
+d.box(80,40,70,205,'2-to-4','decoder',fill=BLUE)
+for i in range(4):
+    y=40+54*i;d.line((150,y+21),(190,y+21),arrow=1)
+    for j in range(2):d.box(190+100*j,y,90,43,'4K × 4',size=14)
+    d.text(390,y+26,str(i),'start',size=14,c=ROSE,b=1)
+d.line((30,120),(80,120),arrow=1);d.line((30,160),(80,160),arrow=1);d.text(52,110,'A13',size=13);d.text(52,150,'A12',size=13)
+d.text(235,22,'4 bits',size=13,c=ROSE);d.text(335,22,'4 bits',size=13,c=ROSE);d.text(397,22,'Row',size=13,c=ROSE)
+d.text(210,280,'A11 to A0 go to every chip',size=14)

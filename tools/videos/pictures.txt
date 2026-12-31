@@ -7,12 +7,16 @@
 01/08|Graphical solution|lp-feasible-region|The shaded area holds all allowed solutions. We test only its corners.
 02/01|Logic gates|gate-and gate-or gate-not gate-nand gate-nor gate-xor gate-xnor|These are the symbols of the seven gates. A small circle at the output means not. Learn to recognise each shape.
 02/01|Universal gates|nand-universal|Here are not, and, and or, each built only from nand gates.
+02/01|Buffer|buffer-gates|A buffer is a triangle without the small circle. The three-state buffer has one more input on top, which switches it off the wire.
+02/01|Reading a circuit|nor-xor|Three nor gates and one or gate. The first gate feeds the other two nor gates. Try all four inputs: the output is 1 only when X and Y differ, so together they work as an ex-or gate.
 02/01|Digital computers|analog-and-digital-signal|An analog signal can take any value. A digital signal takes only two levels, 1 and 0.
 02/01|Boolean algebra in circuits|circuit-ab-or-not-c|In this circuit A and B enter an and gate, C enters a not gate, and an or gate joins both results to give Y.
 02/02|Map simplification (K-map)|k-map-groups|This map has two groups. The four ones in the middle form one group, and the four corners form the other, because the edges touch.
 02/02|Half adder and full adder|half-adder full-adder|On the first drawing, a half adder: an ex-or gate gives the sum and an and gate gives the carry. The second is a full adder: two half adders and one or gate.
+02/02|Comparator|comparator-1-bit|A one bit comparator. The top gate says A is less than B, the middle gate says they are equal, and the bottom gate says A is greater.
 02/02|Decoder and encoder|decoder-2-to-4|A 2 to 4 decoder. Two input bits choose exactly one of four and gates.
 02/02|Multiplexer and demultiplexer|mux-as-switch|You can think of a multiplexer as a switch. The select bits 1 0 connect input 2 to the output.
+02/02|Controlled inverter|controlled-inverter|Four ex-or gates share one control line. With 0 the word passes. With 1 every bit is flipped.
 02/03|Flip-flops|latch-against-flip-flop|A latch follows D for the whole time while the clock is high. A flip-flop copies D only at the rising edge.
 02/03|Registers|shift-register|A 4-bit shift register: the output of each flip-flop goes to the next one, and all share one clock.
 02/03|Counters|ripple-counter|A 3-bit ripple counter. Each flip-flop is clocked by the one before it, so each output changes half as often.
@@ -31,6 +35,7 @@
 02/11|Main memory|sram-and-dram-cell|An S-ram cell holds a bit in two inverters. A D-ram cell holds it as a charge on a tiny capacitor, which leaks away.
 02/11|Auxiliary memory|hard-disk-parts|A hard disk from above and from the side: tracks, sectors, platters, heads and a cylinder.
 02/11|Cache memory|cache-mapping|Where may memory block 12 go? Direct mapping allows one line, set associative mapping one set, and fully associative mapping any line.
+02/11|Memory size sums|memory-from-chips|Eight small chips make one larger memory. The decoder picks one of the four rows, and the two chips in that row give four bits each.
 02/12|Interconnection structures|crossbar-switch hypercube|On the first drawing, a crossbar: every processor can reach every memory. The second is a hypercube: neighbours differ in exactly one bit.
 03/07|Line drawing algorithms|bresenham-line|The line is ideal. The algorithm chooses the pixels that lie nearest to it.
 03/07|Scan-line polygon fill|scan-line-fill|On each row the crossings are sorted, and the space between each pair is filled.

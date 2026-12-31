@@ -4,7 +4,7 @@ A workbook for UGC NET **Paper 1** and **Paper 2, Computer Science and Applicati
 
 - **127 topic pages.** Each one holds the lesson and its practice questions. Paper 2 topics also have exam notes and the past-paper questions on the topic. Paper 2 starts from zero, so no computer background is needed.
 - **20 unit pages.** Each one has the topic list, short revision notes and a 25-question test.
-- **796 practice questions** inside the topics, 500 in the unit tests, and three mock tests.
+- **816 practice questions** inside the topics, 500 in the unit tests, and three mock tests.
 
 ## Paper 1
 
@@ -17,7 +17,7 @@ A workbook for UGC NET **Paper 1** and **Paper 2, Computer Science and Applicati
 | [5. Mathematical Reasoning and Aptitude](paper-1/05-mathematical-reasoning-aptitude.md) | 4 | 19 |
 | [6. Logical Reasoning](paper-1/06-logical-reasoning.md) | 4 | 16 |
 | [7. Data Interpretation](paper-1/07-data-interpretation.md) | 3 | 15 |
-| [8. Information and Communication Technology (ICT)](paper-1/08-ict.md) | 3 | 14 |
+| [8. Information and Communication Technology (ICT)](paper-1/08-ict.md) | 3 | 18 |
 | [9. People, Development and Environment](paper-1/09-people-development-environment.md) | 4 | 18 |
 | [10. Higher Education System](paper-1/10-higher-education-system.md) | 4 | 16 |
 
@@ -26,7 +26,7 @@ A workbook for UGC NET **Paper 1** and **Paper 2, Computer Science and Applicati
 | Unit | Topics | Practice questions |
 |---|---|---|
 | [1. Discrete Structures and Optimization](paper-2/01-discrete-structures-optimization.md) | 8 | 54 |
-| [2. Computer System Architecture](paper-2/02-computer-system-architecture.md) | 13 | 129 |
+| [2. Computer System Architecture](paper-2/02-computer-system-architecture.md) | 13 | 145 |
 | [3. Programming Languages and Computer Graphics](paper-2/03-programming-languages-graphics.md) | 9 | 50 |
 | [4. Database Management Systems](paper-2/04-database-management-systems.md) | 9 | 58 |
 | [5. System Software and Operating System](paper-2/05-system-software-operating-system.md) | 11 | 66 |

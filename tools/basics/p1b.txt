@@ -366,6 +366,11 @@ d LR Input > Process in the CPU > Output
 + Speed ;; Reach ;; Easy sharing
 - Digital divide: not all have access ;; Health and privacy risks
 > Education, banking, health, government
+@ Types of computers
+= By working: analog measures, digital counts, hybrid does both. By size: micro, mini, mainframe, super. By purpose: general or special.
+x A petrol pump measures the flow and calculates the price: hybrid.
+> Bank payments: mainframe ;; Weather forecast: supercomputer ;; Your work: microcomputer
+! A microcomputer is smaller than a minicomputer.
 @ Input and output devices
 = Input devices bring data in: keyboard, mouse, scanner, microphone. Output devices bring results out: monitor, printer, speaker.
 > Choosing equipment for a classroom or an office
