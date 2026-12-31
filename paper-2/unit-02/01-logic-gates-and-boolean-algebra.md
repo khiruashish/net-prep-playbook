@@ -720,11 +720,18 @@ In words: "at least one, but not both". That is exactly XOR.
 
 ### Practise: 20 circuits with full solutions
 
-Cover the answer. Write one law beside each line. Then open the solution and compare. Your steps may be in another order; only the last line must agree.
+1. **Read the circuit.** Start at the inputs and write the result beside each gate. A dot means that two wires are joined. Wires that cross without a dot do not touch.
+2. **Write F**, the expression at the output.
+3. **Simplify it**, with one law beside each line.
+4. **Open the solution** and compare. Your steps may be in another order; only the last line must agree.
 
 #### Easy: one or two laws
 
-**1.** A NOR gate with inputs A and B, then a NOT gate.
+**Circuit 1**
+
+![Practice circuit 1: a NOR gate followed by a NOT gate](../../assets/diagrams/practice-circuit-01.svg)
+
+**In words:** A NOR gate with inputs A and B, then a NOT gate.
 
 <details><summary>Show the solution</summary>
 
@@ -737,7 +744,11 @@ It is an OR gate.
 
 </details>
 
-**2.** A and B each go through a NOT gate, then into a NOR gate.
+**Circuit 2**
+
+![Practice circuit 2: two NOT gates feed a NOR gate](../../assets/diagrams/practice-circuit-02.svg)
+
+**In words:** A and B each go through a NOT gate, then into a NOR gate.
 
 <details><summary>Show the solution</summary>
 
@@ -751,7 +762,11 @@ It is an AND gate.
 
 </details>
 
-**3.** A and B each go through a NOT gate, then into a NAND gate.
+**Circuit 3**
+
+![Practice circuit 3: two NOT gates feed a NAND gate](../../assets/diagrams/practice-circuit-03.svg)
+
+**In words:** A and B each go through a NOT gate, then into a NAND gate.
 
 <details><summary>Show the solution</summary>
 
@@ -765,7 +780,11 @@ It is an OR gate.
 
 </details>
 
-**4.** B goes through a NOT gate. A and B′ enter a NAND gate.
+**Circuit 4**
+
+![Practice circuit 4: A and inverted B feed a NAND gate](../../assets/diagrams/practice-circuit-04.svg)
+
+**In words:** B goes through a NOT gate. A and B′ enter a NAND gate.
 
 <details><summary>Show the solution</summary>
 
@@ -779,7 +798,11 @@ It is 0 only for A = 1, B = 0. In logic this is "A implies B".
 
 </details>
 
-**5.** A NOR of A and B, and a NOR of A and B′, are joined by an OR gate.
+**Circuit 5**
+
+![Practice circuit 5: two NOR gates feed an OR gate](../../assets/diagrams/practice-circuit-05.svg)
+
+**In words:** A NOR of A and B, and a NOR of A and B′, are joined by an OR gate.
 
 <details><summary>Show the solution</summary>
 
@@ -797,7 +820,11 @@ B is not needed at all. One NOT gate does the work.
 
 #### Middle: three or four laws
 
-**6.** AB and AB′ are joined by an OR gate.
+**Circuit 6**
+
+![Practice circuit 6: two AND gates feed an OR gate](../../assets/diagrams/practice-circuit-06.svg)
+
+**In words:** AB and AB′ are joined by an OR gate.
 
 <details><summary>Show the solution</summary>
 
@@ -812,7 +839,11 @@ This is the combining law, used in every K-map.
 
 </details>
 
-**7.** (A + B) and (A + B′) are joined by an AND gate.
+**Circuit 7**
+
+![Practice circuit 7: two OR gates feed an AND gate](../../assets/diagrams/practice-circuit-07.svg)
+
+**In words:** (A + B) and (A + B′) are joined by an AND gate.
 
 <details><summary>Show the solution</summary>
 
@@ -827,7 +858,11 @@ It is the dual of the problem before: exchange + and ·, and the answer keeps it
 
 </details>
 
-**8.** A NAND of A and B, then a NOR of that result with C.
+**Circuit 8**
+
+![Practice circuit 8: a NAND gate and C feed a NOR gate](../../assets/diagrams/practice-circuit-08.svg)
+
+**In words:** A NAND of A and B, then a NOR of that result with C.
 
 <details><summary>Show the solution</summary>
 
@@ -841,7 +876,11 @@ The output is 1 for one row only: 110.
 
 </details>
 
-**9.** A NOR of A and B, and a NOR of A and C, enter a third NOR gate.
+**Circuit 9**
+
+![Practice circuit 9: two NOR gates feed a third NOR gate](../../assets/diagrams/practice-circuit-09.svg)
+
+**In words:** A NOR of A and B, and a NOR of A and C, enter a third NOR gate.
 
 <details><summary>Show the solution</summary>
 
@@ -855,7 +894,11 @@ NOR–NOR is OR–AND.
 
 </details>
 
-**10.** A multiplexer with the select line A has I₀ = B and I₁ = 1.
+**Circuit 10**
+
+![Practice circuit 10: a 2-to-1 multiplexer with B on input 0, the constant 1 on input 1 and A on the select line](../../assets/diagrams/practice-circuit-10.svg)
+
+**In words:** A multiplexer with the select line A has I₀ = B and I₁ = 1.
 
 <details><summary>Show the solution</summary>
 
@@ -869,7 +912,11 @@ The multiplexer works as an OR gate.
 
 </details>
 
-**11.** An XOR of A and B is joined with AB by an OR gate.
+**Circuit 11**
+
+![Practice circuit 11: an XOR gate and an AND gate feed an OR gate](../../assets/diagrams/practice-circuit-11.svg)
+
+**In words:** An XOR of A and B is joined with AB by an OR gate.
 
 <details><summary>Show the solution</summary>
 
@@ -885,7 +932,11 @@ The multiplexer works as an OR gate.
 
 </details>
 
-**12.** A and (A′ + B) enter an AND gate, and AB′ is added by an OR gate.
+**Circuit 12**
+
+![Practice circuit 12: an OR gate and two AND gates feed a last OR gate](../../assets/diagrams/practice-circuit-12.svg)
+
+**In words:** A and (A′ + B) enter an AND gate, and AB′ is added by an OR gate.
 
 <details><summary>Show the solution</summary>
 
@@ -900,7 +951,11 @@ Three gates and two NOTs do the work of one wire.
 
 </details>
 
-**13.** A NOT of A enters an XOR gate with B.
+**Circuit 13**
+
+![Practice circuit 13: inverted A and B feed an XOR gate](../../assets/diagrams/practice-circuit-13.svg)
+
+**In words:** A NOT of A enters an XOR gate with B.
 
 <details><summary>Show the solution</summary>
 
@@ -917,7 +972,11 @@ A bar on one input of XOR turns it into XNOR.
 
 #### Expert: longer chains
 
-**14.** A and AB enter an XOR gate.
+**Circuit 14**
+
+![Practice circuit 14: A and an AND gate feed an XOR gate](../../assets/diagrams/practice-circuit-14.svg)
+
+**In words:** A and AB enter an XOR gate.
 
 <details><summary>Show the solution</summary>
 
@@ -935,7 +994,11 @@ It is 1 only for A = 1, B = 0.
 
 </details>
 
-**15.** A NAND of A and B, and a NAND of A′ and B′, enter a third NAND gate.
+**Circuit 15**
+
+![Practice circuit 15: two NAND gates feed a third NAND gate](../../assets/diagrams/practice-circuit-15.svg)
+
+**In words:** A NAND of A and B, and a NAND of A′ and B′, enter a third NAND gate.
 
 <details><summary>Show the solution</summary>
 
@@ -949,7 +1012,11 @@ Use the rule NAND–NAND = AND–OR and you finish in one line.
 
 </details>
 
-**16.** (A′ + B) and (A + B′) enter an AND gate.
+**Circuit 16**
+
+![Practice circuit 16: two OR gates feed an AND gate](../../assets/diagrams/practice-circuit-16.svg)
+
+**In words:** (A′ + B) and (A + B′) enter an AND gate.
 
 <details><summary>Show the solution</summary>
 
@@ -964,7 +1031,11 @@ Use the rule NAND–NAND = AND–OR and you finish in one line.
 
 </details>
 
-**17.** AB, A′C and BC are joined by an OR gate.
+**Circuit 17**
+
+![Practice circuit 17: three AND gates feed an OR gate](../../assets/diagrams/practice-circuit-17.svg)
+
+**In words:** AB, A′C and BC are joined by an OR gate.
 
 <details><summary>Show the solution</summary>
 
@@ -980,7 +1051,11 @@ This is the proof of the consensus law. BC was never needed.
 
 </details>
 
-**18.** (A + B) and (A′ + C) enter an AND gate. Write it as a sum of products.
+**Circuit 18**
+
+![Practice circuit 18: two OR gates feed an AND gate](../../assets/diagrams/practice-circuit-18.svg)
+
+**In words:** (A + B) and (A′ + C) enter an AND gate. Write it as a sum of products.
 
 <details><summary>Show the solution</summary>
 
@@ -995,7 +1070,11 @@ Notice the exchange: C stays with A, and B goes with A′. Learn it as a shortcu
 
 </details>
 
-**19.** ABC, ABC′ and AB′C are joined by an OR gate.
+**Circuit 19**
+
+![Practice circuit 19: three 3-input AND gates feed an OR gate](../../assets/diagrams/practice-circuit-19.svg)
+
+**In words:** ABC, ABC′ and AB′C are joined by an OR gate.
 
 <details><summary>Show the solution</summary>
 
@@ -1011,7 +1090,11 @@ Copying a term is allowed, and it is the secret of overlapping K-map groups.
 
 </details>
 
-**20.** A NOR of A and B, and a NOR of A and C, enter a third NOR gate. Call its output P. P and C′ enter a NAND gate.
+**Circuit 20**
+
+![Practice circuit 20: three NOR gates and a NOT gate feed a NAND gate](../../assets/diagrams/practice-circuit-20.svg)
+
+**In words:** A NOR of A and B, and a NOR of A and C, enter a third NOR gate. Call its output P. P and C′ enter a NAND gate.
 
 <details><summary>Show the solution</summary>
 
