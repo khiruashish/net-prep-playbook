@@ -118,6 +118,8 @@ Many registers with an address each. Give an address and say read or write.
 
 ## Learn
 
+**On this page too:** [Clock signal and triggering](03-flip-flops-and-sequential-circuits.md?id=clock-signal-and-triggering) (positive and negative level, positive and negative edge) and [Applications of sequential circuits](03-flip-flops-and-sequential-circuits.md?id=applications-of-sequential-circuits) (counters, registers, memory elements, state machines, timers).
+
 ### The basics
 
 **Sequential circuits** remember the past, like a lift that knows its floor. A **flip-flop** keeps one bit, called Q, until a clock pulse tells it to change. The **clock** is a steady tick that keeps every part in step.
@@ -269,18 +271,40 @@ A **clock signal** is a wave that goes 0, 1, 0, 1 at a steady speed. It tells ev
 1. T = 1 ÷ (50 × 10⁶) = **20 ns**
 2. Duty cycle = 5 ÷ 20 = **25%**
 
+#### Triggering
+
 **Triggering** means the way the clock makes the circuit change its state. There are two main types, and each has two forms.
 
 ![Four kinds of triggering: positive level, negative level, positive edge and negative edge, each with the active part of the clock in pink and its symbol](../../assets/diagrams/trigger-types.svg)
 
 *A small triangle means edge. A small circle means the negative form.*
 
+#### Level triggering
+
+The circuit is open the **whole time** the clock stays at one level. A latch works this way, like a door that is held open.
+
+- **Positive level triggering:** open while the clock is **1** (high). When the clock is 0, the output keeps its last value.
+- **Negative level triggering:** open while the clock is **0** (low). When the clock is 1, the output keeps its last value. The sign has a small circle.
+
+**Example.** The clock is 1 for 10 ns, and D changes 3 times in that time. A positive level latch passes all 3 changes. A negative level latch passes none of them.
+
+#### Edge triggering
+
+The circuit looks at its input only at the **moment the clock changes**. A flip-flop works this way, like a camera that takes one photo at each click.
+
+- **Positive edge triggering:** acts when the clock goes **0 → 1** (rising edge). The sign has a small triangle.
+- **Negative edge triggering:** acts when the clock goes **1 → 0** (falling edge). The sign has a small triangle and a small circle.
+
+**Example.** The clock is 10 MHz, so there are 10 million rising edges in a second. A positive edge flip-flop can change at most **10 million times** a second: once in each cycle.
+
 | Type | The circuit can change | Used in |
 |---|---|---|
-| **Positive level** | The whole time the clock is 1 | Latch |
-| **Negative level** | The whole time the clock is 0 | Latch |
-| **Positive edge** | Only at the moment 0 → 1 | Flip-flop, register |
-| **Negative edge** | Only at the moment 1 → 0 | Flip-flop, many ripple counters |
+| **Positive level** | While the clock is 1 | Latch |
+| **Negative level** | While the clock is 0 | Latch |
+| **Positive edge** | Only at 0 → 1 | Flip-flop, register |
+| **Negative edge** | Only at 1 → 0 | Flip-flop, many ripple counters |
+
+#### All four compared
 
 **The same D, four different answers.** Follow each pink line with the dashed clock edges.
 
@@ -480,36 +504,19 @@ Memory is a long row of numbered boxes. With k **address lines** you can name 2�
 
 A sequential circuit is needed wherever a machine must **remember, count, wait or follow steps**.
 
-| Application | Circuit used | Where you meet it |
-|---|---|---|
-| Counting | Counter | Digital clock, visitor counter, frequency counter |
-| Holding data | Register | CPU, printer, display |
-| Moving bits | Shift register | Serial port, USB, modem |
-| Storing | Latch, flip-flop, memory cell | Cache, RAM |
-| Following steps | State machine | Traffic light, lift, control unit |
-| Measuring time | Timer | Microwave oven, operating system |
-| Lowering a frequency | Frequency divider | Watch, processor clock |
-| Finding a pattern | Sequence detector | Start of a network message |
+The five main uses are **counters, registers, memory elements, state machines and timers**.
 
-#### 1. Processors
+| Application | What it does | Where you meet it | Usual triggering |
+|---|---|---|---|
+| **Counter** | Counts clock pulses | Digital clock, visitor counter | Edge |
+| **Register** | Holds and moves a group of bits | CPU, serial port, printer | Edge |
+| **Memory element** | Keeps one bit | Latch, flip-flop, cache cell | Latch: level. Flip-flop: edge |
+| **State machine** | Follows steps in order | Traffic light, lift, control unit | Edge |
+| **Timer** | Measures time | Microwave oven, operating system | Edge |
 
-![Inside a CPU: registers in pink are sequential, the multiplexer and the ALU in blue are combinational, and the result returns to a register at the clock](../../assets/diagrams/cpu-both-kinds.svg)
+The four kinds of triggering are explained in [Clock signal and triggering](03-flip-flops-and-sequential-circuits.md?id=clock-signal-and-triggering).
 
-- **Registers** hold the numbers that the CPU is working on.
-- The **program counter** holds the address of the next instruction.
-- The **control unit** goes through fetch, decode and execute, one state after another.
-
-**Exam trap.** Some notes put the ALU in the list of sequential circuits. The adder and the logic part of an ALU are **combinational**. The registers around it are sequential.
-
-#### 2. Memory
-
-- **SRAM** keeps each bit in a cell that works like a latch. It is used for cache.
-- **RAM** and cache hold running programs. They lose the data when the power goes off.
-- **Latches** hold an address steady on a shared bus.
-
-**Exam trap.** Some notes also list ROM here. A basic ROM gives the same word for the same address each time and has no state to change, so digital logic books treat it as **combinational**.
-
-#### 3. Counters and clocks
+#### 1. Counters
 
 ![Digital clock: 32,768 ticks a second go through 15 flip-flops to give 1 tick a second, then counters for seconds, minutes and hours](../../assets/diagrams/digital-clock-chain.svg)
 
@@ -520,32 +527,47 @@ A sequential circuit is needed wherever a machine must **remember, count, wait o
 
 **Worked example.** A 16 MHz clock goes through 4 such flip-flops: 16 ÷ 2⁴ = **1 MHz**.
 
-#### 4. Registers
+#### 2. Registers
+
+![8-bit register: eight D flip-flops with one shared clock, holding 10110101](../../assets/diagrams/register-8-bit.svg)
 
 - **Store:** the numbers that the CPU is working on.
 - **Transfer:** copy data from one register to another over the bus.
 - **Change:** a shift register moves the bits. One place left multiplies an unsigned number by 2, if no 1 falls off the end.
 
-#### 5. Communication
+#### 3. Memory elements
 
-![Two shift registers: the sender turns eight bits side by side into a line of bits, and the receiver puts them side by side again](../../assets/diagrams/serial-link.svg)
+A **memory element** is the smallest part that keeps a bit. It has two steady states, 0 and 1.
 
-- **Serial port:** one shift register sends the bits one after another, and another collects them.
-- **Modem:** in **FSK** (frequency shift keying), one tone means 0 and another tone means 1. A counter can tell them apart by counting the pulses in a fixed time.
-- **Protocol:** it waits, sends, waits for the reply, then sends again. Each of these is a state.
+| Memory element | Keeps a bit | Triggering | Used in |
+|---|---|---|---|
+| Latch | While its control is off | Level | Holding an address steady on a bus |
+| Flip-flop | Until the next clock edge | Edge | Registers, counters |
+| SRAM cell | While the power is on | Opened by its row line | Cache |
 
-**Worked example.** A shift register with a 1 MHz clock moves one bit each 1 µs. One byte takes **8 µs**. A real serial port adds extra bits to mark the start and the end.
+**RAM** and cache hold running programs. They lose the data when the power goes off.
 
-#### 6. Microcontrollers and control systems
+**Exam trap.** Some notes also list ROM here. A basic ROM gives the same word for the same address each time and has no state to change, so digital logic books treat it as **combinational**.
 
-- A **microcontroller** has timers, counters, registers and a serial port on its chip. All of them are sequential.
-- **State machines** run traffic lights, lifts, washing machines and vending machines.
+#### 4. State machines
 
-#### 7. State machines for finding a pattern
+A **state machine** has a fixed set of states and moves from one to the next by rules. Flip-flops hold the present state, and gates work out the next one.
 
-A **Moore** or **Mealy** machine reads bits one by one and gives 1 when it has seen a certain pattern. Network receivers use this to find where a message starts. One is designed step by step in [Sequence detector, worked](03-flip-flops-and-sequential-circuits.md?id=sequence-detector-worked).
+```mermaid
+flowchart LR
+  R["Red: stop"] -->|"time is over"| G["Green: go"]
+  G -->|"time is over"| Y["Yellow: get ready to stop"]
+  Y -->|"time is over"| R
+```
 
-#### 8. Timers
+**Worked example.** This traffic light has 3 states. One flip-flop gives only 2 states, and two give 4. So it needs **2 flip-flops**, and one state is not used.
+
+- **Control systems:** traffic lights, lifts, washing machines, vending machines.
+- **Communication:** a protocol waits, sends, waits for the reply, then sends again. Each of these is a state.
+- **In a CPU:** the control unit goes through fetch, decode and execute.
+- **Finding a pattern:** a **Moore** or **Mealy** machine reads bits one by one and gives 1 when it has seen a certain pattern. One is designed in [Sequence detector, worked](03-flip-flops-and-sequential-circuits.md?id=sequence-detector-worked).
+
+#### 5. Timers
 
 **Timers** measure time, make a delay or start work at a fixed moment. A timer is a counter fed by a clock of known speed.
 
@@ -554,6 +576,29 @@ A **Moore** or **Mealy** machine reads bits one by one and gives 1 when it has s
 - **Watchdog timer:** restarts a machine if its program hangs.
 
 **Worked example.** A 16-bit timer counts a 1 MHz clock, so each tick is 1 µs. It overflows after 2¹⁶ = 65,536 ticks, which is about **65.5 ms**.
+
+#### 6. Processors: all of them together
+
+![Inside a CPU: registers in pink are sequential, the multiplexer and the ALU in blue are combinational, and the result returns to a register at the clock](../../assets/diagrams/cpu-both-kinds.svg)
+
+- **Registers** hold the numbers that the CPU is working on.
+- The **program counter** holds the address of the next instruction.
+- The **control unit** goes through fetch, decode and execute, one state after another.
+
+**Exam trap.** Some notes put the ALU in the list of sequential circuits. The adder and the logic part of an ALU are **combinational**. The registers around it are sequential.
+
+#### 7. Communication
+
+![Two shift registers: the sender turns eight bits side by side into a line of bits, and the receiver puts them side by side again](../../assets/diagrams/serial-link.svg)
+
+- **Serial port:** one shift register sends the bits one after another, and another collects them.
+- **Modem:** in **FSK** (frequency shift keying), one tone means 0 and another tone means 1. A counter can tell them apart by counting the pulses in a fixed time.
+
+**Worked example.** A shift register with a 1 MHz clock moves one bit each 1 µs. One byte takes **8 µs**. A real serial port adds extra bits to mark the start and the end.
+
+#### 8. Microcontrollers
+
+A **microcontroller** has timers, counters, registers and a serial port on its chip. All of them are sequential.
 
 #### 9. Asynchronous circuits
 
