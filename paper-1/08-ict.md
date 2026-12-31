@@ -46,7 +46,7 @@ Compared with the official UGC NET syllabus PDF (code 00) on 26 December 2026. I
 
 #### Number systems
 
-Binary (2), octal (8), decimal (10), hexadecimal (16; A = 10 to F = 15). One octal digit = 3 bits and one hexadecimal digit = 4 bits.
+Binary (2), octal (8), decimal (10), hexadecimal (16; A = 10 to F = 15). One octal digit = 3 bits and one hexadecimal digit = 4 bits. Quick methods: [Number system conversions](../paper-2/unit-02/13-number-system-conversions.md).
 
 #### Internet
 

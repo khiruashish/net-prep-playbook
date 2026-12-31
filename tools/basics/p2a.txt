@@ -695,6 +695,44 @@ d raw flowchart TD;P1[CPU 1 + cache] --- B[Interconnection];P2[CPU 2 + cache] --
 + More work without a higher clock, so less heat
 - Old one-thread programs gain nothing
 > Phones, laptops, servers
+# 2/02/13
+Count the fingers on both hands and you write 10. A computer has only two "fingers", 0 and 1, so it writes the same amount as 1010. The amount never changes. Only the way of writing changes.
+w Base = how many different digits a system has ;; Bit = one binary digit, 0 or 1 ;; Place value = what a digit is worth because of its place ;; Remainder = what is left after a division ;; Group = bits taken together, 3 for octal and 4 for hexadecimal
+d tree Number systems: Binary - 0 and 1, Octal - 0 to 7, Decimal - 0 to 9, Hexadecimal - 0 to 9 and A to F
+@ The four number systems
+= Each system has its own number of digits, called the base. Binary has 2, octal has 8, decimal has 10 and hexadecimal has 16. After 9, hexadecimal uses letters: A is 10, B is 11, C is 12, D is 13, E is 14 and F is 15.
+~ A clock with 12 hours goes back to the start after 12. Each number system goes back to 0 after its last digit, and carries 1 to the next place.
++ Binary fits electric switches ;; Octal and hexadecimal are short forms of binary that people can read
+- Binary numbers are long ;; The same digits mean different amounts in different bases
+> Memory addresses, web colours, network addresses, file permissions
+! A digit is always smaller than its base. Octal never has 8 or 9.
+@ Decimal to any base
+= Divide by the new base again and again. Write down each remainder. Then read the remainders upwards.
+x Change 200 to hexadecimal. 200 divided by 16 is 12, and 8 is left. 12 is written as C. So the answer is C8.
+! Do not read the remainders downwards. The first remainder is the last digit.
+@ Any base to decimal
+= Multiply each digit by its place value and add. Binary places are 1, 2, 4, 8 and 16. Octal places are 1, 8 and 64. Hexadecimal places are 1, 16 and 256.
+x Octal 310 is 3 times 64, plus 1 times 8. That is 192 plus 8, which is 200.
+@ Binary and octal
+= One octal digit is exactly three bits. From binary, group the bits in threes, starting from the right. From octal, write three bits for each digit.
+x Binary 10111010 is grouped as 010, 111 and 010. That gives octal 272.
+@ Binary and hexadecimal
+= One hexadecimal digit is exactly four bits. The four places are worth 8, 4, 2 and 1. Group in fours from the right.
+x Binary 10111010 is grouped as 1011 and 1010. That gives B and A.
+! Keep the zeros inside a number. The digit 5 is 0101 in hexadecimal, not 101.
+@ Octal and hexadecimal
+= Go through binary. Write the bits of each digit, and then group them again in the new size.
+x Octal 57 is 101 and 111. Grouped in fours it is 0010 and 1111. That gives hexadecimal 2F.
+- Going through decimal also works, but it is slower and brings more mistakes
+@ Numbers with a point
+= Change the two sides separately. After the point, multiply by the new base and read the whole parts downwards.
+x Change 0.625 to binary. Twice 0.625 is 1.25, so take 1. Twice 0.25 is 0.5, so take 0. Twice 0.5 is 1, so take 1. The answer is 0.101.
+! Some fractions never end in binary, for example 0.1.
+@ Shortcuts for the exam
+= You choose from four options, so you often need only one digit. The last digit is the remainder after dividing by the base.
+* Between binary, octal and hexadecimal, group the bits and never use decimal ;; For large decimal numbers, change to hexadecimal first and then to binary ;; A row of ones is one less than the next power of 2, so eight ones make 255 ;; Each zero at the end of a binary number doubles it
+x Is decimal 746 written as 2EA or 2EB? 746 divided by 16 leaves 10, which is A. So it is 2EA.
+
 # 2/03/01
 A letter written in Hindi must be translated for a reader who knows only Tamil. A program written by you must be translated for a machine that knows only 0 and 1.
 w Syntax = the form of a sentence ;; Semantics = its meaning ;; Token = the smallest word of a program ;; Binding = joining a name with a property ;; Paradigm = a style of programming ;; Compiler = translates the whole program first ;; Interpreter = translates and runs step by step

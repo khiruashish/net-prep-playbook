@@ -135,3 +135,59 @@ def f(r):
     if n < 3: return
     return f'How many stages and 2×2 switches does an {N}×{N} omega network need?'.replace('an 1', 'a 1' if N < 18 or N > 100 else 'an 1').replace('an 32', 'a 32').replace('an 64', 'a 64'), [f'Stages = log₂ {N} = **{n}**', f'Switches in each stage = {N} ÷ 2 = {N//2}', f'{n} × {N//2} = **{n*N//2} switches**']
 S(MP, 'Hypercube, crossbar and omega network', 'Count nodes, links and switches from the size.', gen(39, f))
+# ---- number system conversions, one set for each kind of change
+N = '2/unit-02/13-number-system-conversions'; NAME = {2: 'binary', 8: 'octal', 10: 'decimal', 16: 'hexadecimal'}; WID = {2: 1, 8: 3, 16: 4}
+def divs(n, b):
+    o = []
+    while n: d = n % b; o.append(f'{n} ÷ {b} = {n//b}, remainder {d}' + (f' = {base(d, 16)}' if d > 9 else '')); n //= b
+    return o + (['Read the remainders from bottom to top.'] if len(o) > 1 else [])
+def places(s, b): return [' + '.join(f'{int(c, 16)} × {b**(len(s)-1-i)}' for i, c in enumerate(s)), ' + '.join(str(int(c, 16) * b**(len(s)-1-i)) for i, c in enumerate(s))]
+def cut(t, w): t = t.zfill(-(-len(t)//w)*w); return ' '.join(t[i:i+w] for i in range(0, len(t), w))
+def bitsof(s, b): return ' '.join(format(int(c, 16), f'0{WID[b]}b') for c in s)
+def both(b, lo, hi):
+    def f(r):
+        n = r.randint(lo, hi); s = base(n, b)
+        if r.random() < .5: return f'Change decimal {n} to {NAME[b]}.', divs(n, b) + [f'**{s}**']
+        return f'Change {NAME[b]} {s} to decimal.', places(s, b) + [f'**{n}**']
+    return f
+S(N, 'Decimal to octal and back', 'To octal: divide by 8, remainders upwards. To decimal: the places are 512, 64, 8 and 1.', gen(401, both(8, 20, 2500)))
+S(N, 'Decimal to hexadecimal and back', 'To hexadecimal: divide by 16, remainders upwards, and 10 to 15 become A to F. To decimal: the places are 256, 16 and 1.', gen(402, both(16, 30, 4095)))
+def group(b):
+    def f(r):
+        n = r.randint(40, 4095); s = base(n, b); w = WID[b]
+        if r.random() < .5: return f'Change binary {n:b} to {NAME[b]}.', [f'Group in {w}s from the right: {cut(f"{n:b}", w)}', f'**{s}**']
+        return f'Change {NAME[b]} {s} to binary.', [f'Write {w} bits for each digit: {bitsof(s, b)}', f'**{n:b}**'] + (['The zeros at the front are left out.'] if bitsof(s, b)[0] == '0' else [])
+    return f
+S(N, 'Binary to octal and back', 'One octal digit is 3 bits, worth 4, 2 and 1.', gen(403, group(8)))
+S(N, 'Binary to hexadecimal and back', 'One hexadecimal digit is 4 bits, worth 8, 4, 2 and 1.', gen(404, group(16)))
+def f(r):
+    n = r.randint(64, 4095); a, b = r.choice([(8, 16), (16, 8)]); s = base(n, a)
+    return f'Change {NAME[a]} {s} to {NAME[b]}.', [f'Write {WID[a]} bits for each digit: {bitsof(s, a)}', f'Group again in {WID[b]}s from the right: {cut(f"{n:b}", WID[b])}', f'**{base(n, b)}**']
+S(N, 'Octal to hexadecimal and back', 'Go through binary. Do not go through decimal.', gen(405, f))
+def f(r):
+    k = r.randint(3, 6); m = r.randrange(1, 2**k, 2); w = r.randint(1, 40); b = r.choice([8, 16]); z = format(m, f'0{k}b'); g = WID[b]; p = z.ljust(-(-k//g)*g, '0'); h = ''.join(base(int(p[i:i+g], 2), 16) for i in range(0, len(p), g)); x = F(m, 2**k)
+    assert sum(F(int(c, 16), b**(i+1)) for i, c in enumerate(h)) == x; dec = f'{w}' + f'{float(x):.10f}'.rstrip('0')[1:]; assert F(dec) == w + x
+    if r.random() < .5: return f'Change binary {w:b}.{z} to {NAME[b]}.', [f'Before the point, group from the right: {cut(f"{w:b}", g)} = {base(w, b)}', f'After the point, group from the left' + (' and add zeros at the end' if len(p) > k else '') + f': {" ".join(p[i:i+g] for i in range(0, len(p), g))} = {h}', f'**{base(w, b)}.{h}**']
+    return f'Change {NAME[b]} {base(w, b)}.{h} to decimal.', [f'Before the point: {w}', 'After the point: ' + ' + '.join(f'{int(c, 16)}/{b**(i+1)}' for i, c in enumerate(h)) + ' = ' + f'{float(x):.10f}'.rstrip('0'), f'**{dec}**']
+S(N, 'Octal and hexadecimal numbers with a point', 'Start at the point and move away from it on both sides.', gen(406, f))
+def f(r):
+    b = r.choice([8, 16]); lo, hi = (30, 500) if b == 8 else (40, 1000); x, y = r.randint(lo, hi), r.randint(lo, hi)
+    if r.random() < .5:
+        A, B = base(x, b), base(y, b); L = max(len(A), len(B)); c = 0; o = []
+        for p, q in zip(reversed(A.zfill(L)), reversed(B.zfill(L))):
+            t = int(p, 16) + int(q, 16) + c; o.append(f'{int(p, 16)} + {int(q, 16)}' + (f' + {c}' if c else '') + f' = {t}: write {base(t % b, 16)}' + (', carry 1' if t >= b else '')); c = t // b
+        return f'Add {A} and {B} in {NAME[b]}.', o + ([f'Write the last carry in front.'] if c else []) + [f'**{base(x+y, b)}**', f'Check in decimal: {x} + {y} = {x+y}']
+    x, y = max(x, y), min(x, y); A, B = base(x, b), base(y, b)
+    if x == y: return
+    c = 0; o = []
+    for p, q in zip(reversed(A), reversed(B.zfill(len(A)))):
+        i, j = int(p, 16) - c, int(q, 16); w = f'{int(p, 16)}' + (' − 1' if c else ''); c = int(i < j); o.append((f'{w} is smaller than {j}, so borrow {b}: {w} + {b} − {j} = {i+b-j}' if c else f'{w} − {j} = {i-j}') + (f', write {base(i + b*c - j, 16)}' if i + b*c - j > 9 else ''))
+    return f'Take {B} from {A} in {NAME[b]}.', o + [f'**{base(x-y, b)}**', f'Check in decimal: {x} − {y} = {x-y}']
+S(N, 'Adding and subtracting in octal and hexadecimal', 'Carry when you reach the base. A borrow brings 8 in octal and 16 in hexadecimal.', gen(407, f))
+def f(r):
+    b = r.choice([8, 16]); n = r.randint(300, 4000); s = base(n, b); D16 = '0123456789ABCDEF'[:b]; L = len(s)
+    wrong = {s[:-1] + D16[(int(s[-1], 16) + r.randint(1, b-1)) % b], s[:-1] + D16[(int(s[-1], 16) + r.randint(1, b-1)) % b], s[:-2] + D16[(int(s[-2], 16) + r.randint(1, b-1)) % b] + s[-1]}
+    if len(wrong) != 3 or s in wrong: return
+    op = [s, *sorted(wrong)]; r.shuffle(op); d = n % b; left = [x for x in op if int(x[-1], 16) == d]; q = n // b
+    return f'Which is decimal {n} in {NAME[b]}: {op[0]}, {op[1]}, {op[2]} or {op[3]}?', [f'Last digit: {n} ÷ {b} = {q}, remainder {d}' + (f' = {base(d, 16)}' if d > 9 else ''), f'Only {left[0]} and {left[1]} end in {base(d, 16)}.', f'Next digit: {q} ÷ {b} = {q//b}, remainder {q % b}' + (f' = {base(q % b, 16)}' if q % b > 9 else ''), f'**{s}**']
+S(N, 'Choosing the right option quickly', 'Find the last digit first. It is the remainder, and it removes most options.', gen(408, f))

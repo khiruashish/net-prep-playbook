@@ -2,9 +2,9 @@
 
 A workbook for UGC NET **Paper 1** and **Paper 2, Computer Science and Applications (code 87)**. Read it as a website: **https://khiruashish.github.io/net-prep-playbook/**
 
-- **126 topic pages.** Each one holds the lesson and its practice questions. Paper 2 topics also have exam notes and the past-paper questions on the topic. Paper 2 starts from zero, so no computer background is needed.
+- **127 topic pages.** Each one holds the lesson and its practice questions. Paper 2 topics also have exam notes and the past-paper questions on the topic. Paper 2 starts from zero, so no computer background is needed.
 - **20 unit pages.** Each one has the topic list, short revision notes and a 25-question test.
-- **784 practice questions** inside the topics, 500 in the unit tests, and three mock tests.
+- **796 practice questions** inside the topics, 500 in the unit tests, and three mock tests.
 
 ## Paper 1
 
@@ -26,7 +26,7 @@ A workbook for UGC NET **Paper 1** and **Paper 2, Computer Science and Applicati
 | Unit | Topics | Practice questions |
 |---|---|---|
 | [1. Discrete Structures and Optimization](paper-2/01-discrete-structures-optimization.md) | 8 | 54 |
-| [2. Computer System Architecture](paper-2/02-computer-system-architecture.md) | 12 | 117 |
+| [2. Computer System Architecture](paper-2/02-computer-system-architecture.md) | 13 | 129 |
 | [3. Programming Languages and Computer Graphics](paper-2/03-programming-languages-graphics.md) | 9 | 50 |
 | [4. Database Management Systems](paper-2/04-database-management-systems.md) | 9 | 58 |
 | [5. System Software and Operating System](paper-2/05-system-software-operating-system.md) | 11 | 66 |

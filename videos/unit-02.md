@@ -2,7 +2,7 @@
 
 [All videos](README.md)
 
-About 41 minutes, 12 topics, from zero. Press Play, or choose a topic below.
+About 47 minutes, 13 topics, from zero. Press Play, or choose a topic below.
 
 <div class="lesson" data-src="videos/data/p2-02.json"></div>
 
@@ -20,5 +20,6 @@ About 41 minutes, 12 topics, from zero. Press Play, or choose a topic below.
 10. [Input-output organization](../videos/unit-02.md?topic=10) 4 min · [read the page](../paper-2/unit-02/10-input-output-organization.md)
 11. [Memory hierarchy](../videos/unit-02.md?topic=11) 4 min · [read the page](../paper-2/unit-02/11-memory-hierarchy.md)
 12. [Multiprocessors](../videos/unit-02.md?topic=12) 3 min · [read the page](../paper-2/unit-02/12-multiprocessors.md)
+13. [Number system conversions and exam shortcuts](../videos/unit-02.md?topic=13) 6 min · [read the page](../paper-2/unit-02/13-number-system-conversions.md)
 
 Your own device speaks the words, so the voice differs from one device to another. Choose another one under **Voice**. The words come from the **Basics** part of each topic.

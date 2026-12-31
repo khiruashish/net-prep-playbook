@@ -18,8 +18,9 @@
 | [10. Input-output organization](unit-02/10-input-output-organization.md) | 6 | 19 |
 | [11. Memory hierarchy](unit-02/11-memory-hierarchy.md) | 17 | 26 |
 | [12. Multiprocessors](unit-02/12-multiprocessors.md) | 4 | 12 |
+| [13. Number system conversions and exam shortcuts](unit-02/13-number-system-conversions.md) | 12 | in topic 4 |
 
-**Order:** go from 1 to 12. This is the order of the official syllabus. If binary numbers are new to you, first read "The basics" and "Changing between number systems" in [topic 4](unit-02/04-data-representation.md), then start with topic 1.
+**Order:** go from 1 to 12. This is the order of the official syllabus. Topic 13 is extra practice for topic 4, so read it right after topic 4. If binary numbers are new to you, read [topic 13](unit-02/13-number-system-conversions.md) before topic 1.
 
 The last column counts questions in 19 papers, December 2016 to June 2026.
 

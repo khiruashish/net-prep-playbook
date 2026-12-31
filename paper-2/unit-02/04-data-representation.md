@@ -194,6 +194,8 @@ With n bits, 2's complement covers −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1. For 8 bits t
 
 ### Changing between number systems
 
+For every change in both directions, exam shortcuts and 160 more examples, open [Number system conversions and exam shortcuts](13-number-system-conversions.md).
+
 ```mermaid
 flowchart TD
   D["Decimal"] -->|"divide by 2, read remainders up"| B["Binary"]

@@ -2,7 +2,7 @@
 
 [Back to index](README.md)
 
-3,900 original examples in 195 sets, always 20 in a set. Each one has hidden working. Answers to calculated examples were worked out by code. Answers to "name the idea" examples were written by hand.
+4,060 original examples in 203 sets, always 20 in a set. Each one has hidden working. Answers to calculated examples were worked out by code. Answers to "name the idea" examples were written by hand.
 
 ## Paper 1
 
@@ -177,6 +177,17 @@
 **Multiprocessors**
 
 - [Hypercube, crossbar and omega network](paper-2/unit-02/12-multiprocessors.md?id=_20-examples-hypercube-crossbar-and-omega-network)
+
+**Number system conversions and exam shortcuts**
+
+- [Decimal to octal and back](paper-2/unit-02/13-number-system-conversions.md?id=_20-examples-decimal-to-octal-and-back)
+- [Decimal to hexadecimal and back](paper-2/unit-02/13-number-system-conversions.md?id=_20-examples-decimal-to-hexadecimal-and-back)
+- [Binary to octal and back](paper-2/unit-02/13-number-system-conversions.md?id=_20-examples-binary-to-octal-and-back)
+- [Binary to hexadecimal and back](paper-2/unit-02/13-number-system-conversions.md?id=_20-examples-binary-to-hexadecimal-and-back)
+- [Octal to hexadecimal and back](paper-2/unit-02/13-number-system-conversions.md?id=_20-examples-octal-to-hexadecimal-and-back)
+- [Octal and hexadecimal numbers with a point](paper-2/unit-02/13-number-system-conversions.md?id=_20-examples-octal-and-hexadecimal-numbers-with-a-point)
+- [Adding and subtracting in octal and hexadecimal](paper-2/unit-02/13-number-system-conversions.md?id=_20-examples-adding-and-subtracting-in-octal-and-hexadecimal)
+- [Choosing the right option quickly](paper-2/unit-02/13-number-system-conversions.md?id=_20-examples-choosing-the-right-option-quickly)
 
 ### Unit 3
 

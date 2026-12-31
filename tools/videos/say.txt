@@ -83,3 +83,4 @@ Figure 1: M-P, S-M => Figure 1: M then P in the first statement, S then M in the
 Figure 2: P-M, S-M => Figure 2: P then M, and S then M.
 Figure 3: M-P, M-S => Figure 3: M then P, and M then S.
 Figure 4: P-M, M-S => Figure 4: P then M, and M then S.
+Is decimal 746 written as 2EA or 2EB? 746 divided by 16 leaves 10, which is A. So it is 2EA. => Is decimal 746 written as 2 E A or 2 E B? 746 divided by 16 leaves 10, which is A. So it is 2 E A.

@@ -570,3 +570,20 @@ d.text(100,20,'Hard disk (HDD)',b=1);d.box(14,32,172,140,'',fill='#f6f7fb');d.ci
 d.text(318,20,'Solid state drive (SSD)',b=1);d.box(224,32,192,140,'',fill='#f6f7fb');d.box(230,48,74,108,'Controller',size=13);
 for i in range(4):d.box(310+50*(i%2),48+58*(i//2),44,50,'Flash',fill=PK,size=12)
 d.text(320,194,'no moving parts',size=13,c=ROSE);d.text(320,212,'about 100 microseconds',size=13)
+# ---- number systems
+d=D('regroup-bits',470,236,'The bits 100111101011 in groups of three give octal 4753, and in groups of four give hexadecimal 9EB')
+for i,v in enumerate('100111101011'): d.box(12+37*i,96,33,40,v,fill='#fff',size=19)
+for i,v in enumerate('4753'): x=12+111*i;d.path(f'M{x} 88V76H{x+107}V88',c=ROSE);d.text(x+53,66,v,b=1,size=24,c=ROSE)
+for i,v in enumerate('9EB'): x=12+148*i;d.path(f'M{x} 144V156H{x+144}V144');d.text(x+72,184,v,b=1,size=24);d.text(x+72,204,['8 + 1','8 + 4 + 2','8 + 2 + 1'][i],size=13)
+d.text(12,24,'Groups of 3 bits: octal','start',b=1,c=ROSE);d.text(12,228,'Groups of 4 bits: hexadecimal','start',b=1);assert 0b100111101011==0o4753==0x9EB==2539
+d=D('bit-weights',430,170,'The place values 128, 64, 32, 16, 8, 4, 2, 1 above the bits 10110101, which add up to 181')
+for i,v in enumerate('10110101'): x=15+51*i;d.text(x+20,24,128>>i,b=1,c=ROSE if v=='1' else '#5b6078');d.box(x,36,42,48,v,fill='#fbd9e6' if v=='1' else '#fff',size=20)
+d.text(215,116,'Add the places that have a 1:',size=14);d.text(215,146,'128 + 32 + 16 + 4 + 1 = 181',b=1,size=18,c=ROSE);assert int('10110101',2)==181==128+32+16+4+1
+d=D('divide-by-two',390,330,'156 divided by 2 again and again gives the remainders 0, 0, 1, 1, 1, 0, 0, 1; read upwards they give 10011100')
+d.text(100,24,'Divide by 2',b=1);d.text(232,24,'Remainder',b=1,c=ROSE);n=156;r=''
+for i in range(8): y=36+31*i;d.text(100,y+20,f'{n} ÷ 2 = {n//2}',size=16);d.box(212,y,40,27,n%2,fill='#fbd9e6',c=ROSE,size=16);r=str(n%2)+r;n//=2
+d.line((282,278),(282,42),c=ROSE,w=3,arrow=1);d.text(296,152,'Read','start',b=1,c=ROSE);d.text(296,172,'upwards','start',b=1,c=ROSE);d.text(195,316,'156 = 10011100 in binary',b=1,size=17);assert r=='10011100'
+d=D('fraction-by-two',410,212,'0.6875 multiplied by 2 four times gives the whole parts 1, 0, 1, 1, read downwards as 0.1011')
+d.text(110,24,'Multiply by 2',b=1);d.text(250,24,'Whole part',b=1,c=ROSE);x=0.6875;r=''
+for i in range(4): y=36+33*i;d.text(110,y+20,f'{x:g} × 2 = {x*2:g}',size=16);w=int(x*2);d.box(230,y,40,28,w,fill='#fbd9e6',c=ROSE,size=16);r+=str(w);x=x*2-w
+d.line((298,40),(298,162),c=ROSE,w=3,arrow=1);d.text(312,98,'Read','start',b=1,c=ROSE);d.text(312,118,'downwards','start',b=1,c=ROSE);d.text(205,200,'0.6875 = 0.1011 in binary',b=1,size=17);assert r=='1011' and x==0

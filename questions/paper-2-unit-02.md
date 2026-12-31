@@ -2,7 +2,7 @@
 
 [All question pages](README.md)
 
-117 original practice questions, topic by topic in syllabus order. They are not previous-year questions. Then take the [25-question unit test](../paper-2/02-computer-system-architecture.md?id=unit-test).
+129 original practice questions, topic by topic in syllabus order. They are not previous-year questions. Then take the [25-question unit test](../paper-2/02-computer-system-architecture.md?id=unit-test).
 
 ## 1. Logic gates and Boolean algebra
 
@@ -1966,5 +1966,189 @@ Loosely coupled processors have their own memory and send messages.
 **(C)** So that two processors cannot both see the lock free
 
 Between a separate test and a separate set, another processor could slip in.
+
+</details>
+
+## 13. Number system conversions and exam shortcuts
+
+[Read this topic](../paper-2/unit-02/13-number-system-conversions.md) before you try questions 118 to 129.
+
+**Q118.** *Binary to octal.* The binary number 11010110 in octal is
+
+- (A) 326
+- (B) 653
+- (C) D6
+- (D) 316
+
+<details><summary>Show answer</summary>
+
+**(A)** 326
+
+Group in 3s from the right: 011 010 110 = 3 2 6. D6 is the hexadecimal form.
+
+</details>
+
+**Q119.** *Decimal to hexadecimal.* The decimal number 1000 in hexadecimal is
+
+- (A) 3E0
+- (B) 3D8
+- (C) 3E8
+- (D) 4E8
+
+<details><summary>Show answer</summary>
+
+**(C)** 3E8
+
+1000 ÷ 16 = 62, remainder 8. So it ends in 8. 62 ÷ 16 = 3, remainder 14 = E. The answer is 3E8.
+
+</details>
+
+**Q120.** *Hexadecimal to octal.* The hexadecimal number 2BC in octal is
+
+- (A) 1274
+- (B) 700
+- (C) 1264
+- (D) 2574
+
+<details><summary>Show answer</summary>
+
+**(A)** 1274
+
+0010 1011 1100 = 001 010 111 100 = 1 2 7 4. 700 is the decimal value.
+
+</details>
+
+**Q121.** *Last digit.* The octal form of the decimal number 98,765 ends in
+
+- (A) 7
+- (B) 5
+- (C) 3
+- (D) 1
+
+<details><summary>Show answer</summary>
+
+**(B)** 5
+
+Only the last three digits matter: 765 ÷ 8 = 95, remainder 5.
+
+</details>
+
+**Q122.** *Fraction.* The decimal number 0.40625 in binary is
+
+- (A) 0.01011
+- (B) 0.01101
+- (C) 0.10110
+- (D) 0.01001
+
+<details><summary>Show answer</summary>
+
+**(B)** 0.01101
+
+0.40625 = 13/32 = 8/32 + 4/32 + 1/32 = 1/4 + 1/8 + 1/32. So the 2nd, 3rd and 5th places are 1.
+
+</details>
+
+**Q123.** *Grouping after the point.* The binary number 0.11 in hexadecimal is
+
+- (A) 0.3
+- (B) 0.6
+- (C) 0.C
+- (D) 0.B
+
+<details><summary>Show answer</summary>
+
+**(C)** 0.C
+
+After the point add zeros on the right: 0.1100 = 0.C. In decimal it is 0.75 = 12/16.
+
+</details>
+
+**Q124.** *Unknown base.* (123) in base b equals 38 in decimal. What is b?
+
+- (A) 4
+- (B) 6
+- (C) 7
+- (D) 5
+
+<details><summary>Show answer</summary>
+
+**(D)** 5
+
+b² + 2b + 3 = 38, so b² + 2b = 35 and b = 5. All the digits are below 5.
+
+</details>
+
+**Q125.** *Largest number.* Which number is the largest?
+
+- (A) 1011010 in base 2
+- (B) 133 in base 8
+- (C) 5C in base 16
+- (D) 90 in base 10
+
+<details><summary>Show answer</summary>
+
+**(C)** 5C in base 16
+
+In decimal they are 90, 91, 92 and 90.
+
+</details>
+
+**Q126.** *Endless fraction.* Which decimal fraction has an endless binary form?
+
+- (A) 0.625
+- (B) 0.2
+- (C) 0.75
+- (D) 0.03125
+
+<details><summary>Show answer</summary>
+
+**(B)** 0.2
+
+0.2 = 1/5, and 5 is not a power of 2. The others are 5/8, 3/4 and 1/32.
+
+</details>
+
+**Q127.** *Hexadecimal addition.* In hexadecimal, 7B + 4E is
+
+- (A) C9
+- (B) BA
+- (C) B9
+- (D) CA
+
+<details><summary>Show answer</summary>
+
+**(A)** C9
+
+B + E = 11 + 14 = 25 = 16 + 9: write 9, carry 1. 7 + 4 + 1 = 12 = C. Check: 123 + 78 = 201.
+
+</details>
+
+**Q128.** *Zeros at the end.* A binary number ends in exactly four zeros. Which statement is always true?
+
+- (A) Its last octal digit is 4
+- (B) It divides by 32
+- (C) Its last hexadecimal digit is 8
+- (D) It divides by 16 but not by 32
+
+<details><summary>Show answer</summary>
+
+**(D)** It divides by 16 but not by 32
+
+The last four bits are 0, so it divides by 2⁴. The fifth bit from the right is 1, so it does not divide by 2⁵. Its last octal and hexadecimal digits are both 0.
+
+</details>
+
+**Q129.** *Statements.* Statement I: Every octal digit can be written in three bits. Statement II: To change octal to hexadecimal, two bits can be grouped at a time.
+
+- (A) Both are true
+- (B) I is true, II is false
+- (C) I is false, II is true
+- (D) Both are false
+
+<details><summary>Show answer</summary>
+
+**(B)** I is true, II is false
+
+One hexadecimal digit needs four bits, so the bits must be grouped in fours.
 
 </details>

@@ -199,7 +199,7 @@ flowchart TD
 | Decimal | 10 | 0–9 | – |
 | Hexadecimal | 16 | 0–9, A–F | 4 bits |
 
-*Example.* 45 = 101101₂ = 55₈ = 2D₁₆. More in [Data representation](../../paper-2/unit-02/04-data-representation.md).
+*Example.* 45 = 101101₂ = 55₈ = 2D₁₆. All the methods and shortcuts, with examples: [Number system conversions](../../paper-2/unit-02/13-number-system-conversions.md).
 
 **Codes:** ASCII (7 bits, 128 characters), Extended ASCII (8 bits), **Unicode** (all scripts; UTF-8 is the common form).
 
