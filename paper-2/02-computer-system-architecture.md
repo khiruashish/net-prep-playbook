@@ -6,7 +6,7 @@
 
 | Topic | Practice questions | Asked in past papers |
 |---|---|---|
-| [1. Logic gates and Boolean algebra](unit-02/01-logic-gates-and-boolean-algebra.md) | 20 | 12 |
+| [1. Logic gates and Boolean algebra](unit-02/01-logic-gates-and-boolean-algebra.md) | 22 | 12 |
 | [2. K-maps and combinational circuits](unit-02/02-k-maps-and-combinational-circuits.md) | 22 | 16 |
 | [3. Flip-flops and sequential circuits](unit-02/03-flip-flops-and-sequential-circuits.md) | 12 | 11 |
 | [4. Data representation](unit-02/04-data-representation.md) | 11 | 27 |

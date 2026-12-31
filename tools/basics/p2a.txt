@@ -309,7 +309,7 @@ d tree Logic gates: Basic - AND OR NOT, Universal - NAND NOR, Special - XOR XNOR
 @ Logic gates
 = A gate takes one or more bits and gives one bit.
 * AND: 1 if all are 1 ;; OR: 1 if any is 1 ;; NOT: opposite ;; NAND: NOT of AND ;; NOR: NOT of OR ;; XOR: 1 if the inputs differ ;; XNOR: 1 if they are equal
-> Alarm systems, adders, comparators
+> AND: a machine that starts only when it is safe ;; OR: an alarm on many doors ;; NOT: a lamp that lights in the dark ;; XOR: adders and parity checks ;; XNOR: checking that two codes match ;; NAND and NOR: latches and memory
 @ Universal gates
 = NAND alone, or NOR alone, can build every other gate.
 x NOT from NAND: join both inputs. A NAND A = A′.

@@ -69,7 +69,12 @@ A gate takes one or more bits and gives one bit.
 
 **Where it is used**
 
-- Alarm systems, adders, comparators
+- **AND:** a machine that starts only when it is safe
+- **OR:** an alarm on many doors
+- **NOT:** a lamp that lights in the dark
+- **XOR:** adders and parity checks
+- **XNOR:** checking that two codes match
+- **NAND and NOR:** latches and memory
 
 ### Universal gates
 
@@ -310,6 +315,56 @@ If nothing changes, why use it? Think of a loudspeaker: it says the same words, 
 A **three-state buffer** also has an enable input E. With E = 1, Y = A. With E = 0 the output is **disconnected** (called Z, high impedance), as if the wire were cut. So many devices can share one [bus](05-register-transfer-and-microoperations.md?id=common-bus-with-multiplexers-and-three-state-buffers), one at a time.
 
 **Remember:** two NOT gates in a row also make a buffer, because (A′)′ = A.
+
+### Applications of logic gates
+
+**Each gate and its usual job**
+
+| Gate | In daily life | In a computer |
+|---|---|---|
+| AND | A machine that starts only if the guard is closed **and** the button is pressed | Enable: lets a signal pass only when a control line is 1; multiplication of bits; carry of a half adder |
+| OR | An alarm that rings if **any** door or window opens | Joins several requests into one, such as interrupt lines |
+| NOT | A street light that comes on when there is **no** daylight | Makes the complement; active-low signals |
+| NAND | A warning lamp that is off only when all the doors are shut | Universal gate, latches, flash memory (NAND flash) |
+| NOR | A "room free" sign, on only when nobody is inside | Universal gate, SR latch, testing whether a result is zero |
+| XOR | A stair light with two switches | Sum of an adder, parity, 1's complement, simple encryption |
+| XNOR | Checking that two codes match | Equality comparator, parity checking |
+| Buffer | A loudspeaker: same words, louder | Driving a long wire or a shared bus |
+
+**What gates build**
+
+```mermaid
+flowchart LR
+  G["Logic gates"] --> C["Combinational: no memory"]
+  G --> S["Sequential: with memory"]
+  C --> C1["Adder, subtractor, comparator"]
+  C --> C2["Multiplexer, decoder, encoder"]
+  S --> S1["Latch, flip-flop"]
+  S1 --> S2["Register, counter, SRAM"]
+```
+
+Together these blocks make the **ALU**, the **control unit** and the memory of a processor.
+
+**Worked example: a seat-belt alarm.** The alarm A must ring when the engine is on (E = 1) and the belt is not fastened (B = 0). So **A = E·B′**: one NOT gate and one AND gate.
+
+| E | B | A = E·B′ |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 0 |
+| 1 | 0 | **1** |
+| 1 | 1 | 0 |
+
+**Worked example: changing chosen bits.** Programs use gates on whole words. The second number is called a **mask**. Take 1011 0110 with the mask 0000 1111.
+
+| Job | Gate | Result |
+|---|---|---|
+| Keep the last 4 bits, clear the rest | AND | 0000 0110 |
+| Set the last 4 bits to 1 | OR | 1011 1111 |
+| Flip the last 4 bits | XOR | 1011 1001 |
+
+**Remember:** AND clears, OR sets, XOR flips.
+
+**Worked example: parity.** The sender adds one bit so that the number of 1s is even. For the data 1011 the bit is 1 ⊕ 0 ⊕ 1 ⊕ 1 = **1**, so 10111 is sent. The receiver takes the XOR of all five bits. 0 means that no error was found, and 1 means that a bit changed. Two changed bits cancel out, so parity misses them.
 
 ### Signs and other names of the gates
 
@@ -2082,6 +2137,36 @@ XY + XY′ = X. X + X′Z = X + Z, and Z swallows YZ. So F = X + Z.
 **(C)** 16
 
 2 inputs give 4 rows. Each row can be 0 or 1, so there are 2⁴ = 16.
+
+</details>
+
+**Q21.** *Applications.* A bank locker opens only when the customer’s key **and** the bank’s key are both used, and it stays shut when a holiday lock H is 1. With keys C and B, the rule is
+
+- (A) C + B + H
+- (B) C·B·H
+- (C) C·B·H′
+- (D) (C + B)·H′
+
+<details><summary>Show answer</summary>
+
+**(C)** C·B·H′
+
+Both keys are needed, so C AND B. The holiday lock must be 0, so H goes through a NOT gate.
+
+</details>
+
+**Q22.** *Masking.* A program must flip bits 7 to 4 of an 8-bit word and leave the others unchanged. Which operation does it?
+
+- (A) AND with 1111 0000
+- (B) OR with 1111 0000
+- (C) XOR with 0000 1111
+- (D) XOR with 1111 0000
+
+<details><summary>Show answer</summary>
+
+**(D)** XOR with 1111 0000
+
+XOR with 1 flips a bit and XOR with 0 leaves it. The 1s must stand where bits should flip.
 
 </details>
 

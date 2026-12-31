@@ -1,11 +1,11 @@
 # Paper 2: Computer Science and Applications
 
-Ten units, 92 topics and 655 practice questions. Every topic page has the lesson, exam notes and its practice questions, and lists the past-paper questions on it. Every unit also has revision notes and a 25-question test.
+Ten units, 92 topics and 657 practice questions. Every topic page has the lesson, exam notes and its practice questions, and lists the past-paper questions on it. Every unit also has revision notes and a 25-question test.
 
 | Unit | Topics | Practice questions |
 |---|---|---|
 | [1. Discrete Structures and Optimization](01-discrete-structures-optimization.md) | 8 | 54 |
-| [2. Computer System Architecture](02-computer-system-architecture.md) | 13 | 145 |
+| [2. Computer System Architecture](02-computer-system-architecture.md) | 13 | 147 |
 | [3. Programming Languages and Computer Graphics](03-programming-languages-graphics.md) | 9 | 50 |
 | [4. Database Management Systems](04-database-management-systems.md) | 9 | 58 |
 | [5. System Software and Operating System](05-system-software-operating-system.md) | 11 | 66 |
