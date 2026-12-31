@@ -357,6 +357,194 @@ Every join can be made from a Cartesian product followed by a selection.
 
 **Asked in:** [June 2019](../../previous-papers/2019.md?id=june-2019) Q31; [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q87; [June 2026](../../previous-papers/2026.md?id=june-2026) Q85.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: From an ER story to a design
+
+Decide the kind of attribute, link or entity, or the number of tables.
+
+**1.** Age can be found from the date of birth.
+
+<details><summary>Show the working</summary>
+
+- It need not be stored.
+- **Derived attribute (dashed oval)**
+
+</details>
+
+**2.** A person can have many phone numbers.
+
+<details><summary>Show the working</summary>
+
+- It needs its own table.
+- **Multivalued attribute (double oval)**
+
+</details>
+
+**3.** Name is made of first name and last name.
+
+<details><summary>Show the working</summary>
+
+- It can be split into parts.
+- **Composite attribute**
+
+</details>
+
+**4.** Roll number tells one student from another.
+
+<details><summary>Show the working</summary>
+
+- Its value is different for each one.
+- **Key attribute (underlined)**
+
+</details>
+
+**5.** A room number has meaning only inside its hostel.
+
+<details><summary>Show the working</summary>
+
+- It needs the key of its owner.
+- **Weak entity (double rectangle)**
+
+</details>
+
+**6.** Every loan must belong to a customer.
+
+<details><summary>Show the working</summary>
+
+- No loan can be alone.
+- **Total participation of loan (double line)**
+
+</details>
+
+**7.** Some employees manage a department, but most do not.
+
+<details><summary>Show the working</summary>
+
+- Taking part is not a must.
+- **Partial participation of employee (single line)**
+
+</details>
+
+**8.** One country has one capital, and a capital belongs to one country.
+
+<details><summary>Show the working</summary>
+
+- At most one on each side.
+- **1 : 1**
+
+</details>
+
+**9.** One department has many employees, and each employee has one department.
+
+<details><summary>Show the working</summary>
+
+- The foreign key goes on the N side, in Employee.
+- **1 : N**
+
+</details>
+
+**10.** Students take many courses, and a course has many students.
+
+<details><summary>Show the working</summary>
+
+- It needs a third table with both keys.
+- **M : N**
+
+</details>
+
+**11.** How many tables for M : N between Student and Course, with no multivalued attributes?
+
+<details><summary>Show the working</summary>
+
+- Student, Course, and one for the link.
+- **3 tables**
+
+</details>
+
+**12.** What is the smallest number of tables for 1 : N between Department and Employee?
+
+<details><summary>Show the working</summary>
+
+- The link becomes a foreign key in Employee.
+- **2 tables**
+
+</details>
+
+**13.** What is the smallest number of tables for 1 : 1 when both sides take part totally?
+
+<details><summary>Show the working</summary>
+
+- Both can be joined in one.
+- **1 table**
+
+</details>
+
+**14.** Entity Student has one multivalued attribute, phone. How many tables?
+
+<details><summary>Show the working</summary>
+
+- Student, and (roll number, phone).
+- **2 tables**
+
+</details>
+
+**15.** What is the key of the table for a weak entity Room (room number) owned by Hostel (hostel id)?
+
+<details><summary>Show the working</summary>
+
+- The owner’s key and the partial key together.
+- **(hostel id, room number)**
+
+</details>
+
+**16.** Car and Truck have common features, so you make Vehicle above them.
+
+<details><summary>Show the working</summary>
+
+- From below to above.
+- **Generalisation**
+
+</details>
+
+**17.** You split Employee into Engineer and Clerk.
+
+<details><summary>Show the working</summary>
+
+- From above to below.
+- **Specialisation**
+
+</details>
+
+**18.** A person can be both a student and an employee in the college.
+
+<details><summary>Show the working</summary>
+
+- One member may be in two subclasses.
+- **Overlapping specialisation (o)**
+
+</details>
+
+**19.** Every account is either savings or current, never both.
+
+<details><summary>Show the working</summary>
+
+- Exactly one of the two.
+- **Disjoint specialisation (d), total**
+
+</details>
+
+**20.** The link "works on" between Employee and Project has its own link to Manager.
+
+<details><summary>Show the working</summary>
+
+- A link is treated as one entity.
+- **Aggregation**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

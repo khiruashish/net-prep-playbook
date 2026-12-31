@@ -371,6 +371,194 @@ flowchart TD
 
 **Asked in:** [November 2020](../../previous-papers/2020.md?id=november-2020) Q13; [September 2022](../../previous-papers/2022.md?id=september-2022) Q75; [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q69; [December 2024](../../previous-papers/2024.md?id=december-2024) Q61.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Big data: name it or work it out
+
+Vs of big data, HDFS numbers, MapReduce and NoSQL types.
+
+**1.** A site gets 10,000 posts each second.
+
+<details><summary>Show the working</summary>
+
+- The speed at which data comes.
+- **Velocity**
+
+</details>
+
+**2.** Data comes as tables, videos, emails and sensor logs.
+
+<details><summary>Show the working</summary>
+
+- Many forms.
+- **Variety**
+
+</details>
+
+**3.** A company has 5 petabytes of logs.
+
+<details><summary>Show the working</summary>
+
+- The size.
+- **Volume**
+
+</details>
+
+**4.** Many reviews are false, so you cannot fully trust the data.
+
+<details><summary>Show the working</summary>
+
+- How true the data is.
+- **Veracity**
+
+</details>
+
+**5.** A 1 GB file is stored in HDFS with 128 MB blocks. How many blocks?
+
+<details><summary>Show the working</summary>
+
+- 1024 ÷ 128 = 8.
+- **8 blocks**
+
+</details>
+
+**6.** A 300 MB file is stored with 128 MB blocks. How many blocks?
+
+<details><summary>Show the working</summary>
+
+- The last block uses only the space it needs.
+- **3 blocks: 128, 128 and 44 MB**
+
+</details>
+
+**7.** A 300 MB file is stored with replication 3. How much disk space is used?
+
+<details><summary>Show the working</summary>
+
+- 300 × 3.
+- **900 MB**
+
+</details>
+
+**8.** With replication 3, how many copies of a block can be lost without losing data?
+
+<details><summary>Show the working</summary>
+
+- One good copy is enough.
+- **2 copies**
+
+</details>
+
+**9.** Which HDFS node keeps the names and places of the blocks?
+
+<details><summary>Show the working</summary>
+
+- It holds the metadata.
+- **NameNode**
+
+</details>
+
+**10.** Which HDFS node keeps the blocks themselves?
+
+<details><summary>Show the working</summary>
+
+- It also sends a heartbeat to the NameNode.
+- **DataNode**
+
+</details>
+
+**11.** Map output for "to be or not to be".
+
+<details><summary>Show the working</summary>
+
+- Map makes one pair for each word.
+- **(to,1) (be,1) (or,1) (not,1) (to,1) (be,1)**
+
+</details>
+
+**12.** Reduce output for "to be or not to be".
+
+<details><summary>Show the working</summary>
+
+- Pairs with the same key are added.
+- **(be,2) (not,1) (or,1) (to,2)**
+
+</details>
+
+**13.** What happens between map and reduce?
+
+<details><summary>Show the working</summary>
+
+- Pairs with the same key are brought together.
+- **Shuffle and sort**
+
+</details>
+
+**14.** A shopping basket is stored and read only by user id.
+
+<details><summary>Show the working</summary>
+
+- One key, one value, very quick.
+- **Key-value store, such as Redis**
+
+</details>
+
+**15.** Each product has different fields, kept as JSON.
+
+<details><summary>Show the working</summary>
+
+- The shape can change from one document to the next.
+- **Document store, such as MongoDB**
+
+</details>
+
+**16.** Billions of rows, and queries read only a few columns.
+
+<details><summary>Show the working</summary>
+
+- Columns that are used together are kept together.
+- **Column-family store, such as Cassandra or HBase**
+
+</details>
+
+**17.** You ask for friends of friends of friends.
+
+<details><summary>Show the working</summary>
+
+- The links are stored directly.
+- **Graph database, such as Neo4j**
+
+</details>
+
+**18.** During a network split, a shop keeps selling even if the counts differ for a while.
+
+<details><summary>Show the working</summary>
+
+- It chooses availability over consistency.
+- **AP in the CAP theorem**
+
+</details>
+
+**19.** During a network split, a bank refuses to answer rather than show a wrong balance.
+
+<details><summary>Show the working</summary>
+
+- It chooses consistency over availability.
+- **CP in the CAP theorem**
+
+</details>
+
+**20.** Copies differ for a moment but become the same later.
+
+<details><summary>Show the working</summary>
+
+- BASE is the softer rule set beside ACID.
+- **Eventual consistency (the E of BASE)**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

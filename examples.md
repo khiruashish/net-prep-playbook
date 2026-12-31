@@ -2,7 +2,7 @@
 
 [Back to index](README.md)
 
-3,320 original examples in 166 sets, always 20 in a set. Each one has hidden working. The answers were worked out by code, not by hand.
+3,900 original examples in 195 sets, always 20 in a set. Each one has hidden working. Answers to calculated examples were worked out by code. Answers to "name the idea" examples were written by hand.
 
 ## Paper 1
 
@@ -145,6 +145,14 @@
 - [Shift micro-operations](paper-2/unit-02/05-register-transfer-and-microoperations.md?id=_20-examples-shift-micro-operations)
 - [Logic micro-operations](paper-2/unit-02/05-register-transfer-and-microoperations.md?id=_20-examples-logic-micro-operations)
 
+**Basic computer organization**
+
+- [Decoding and running one instruction](paper-2/unit-02/06-basic-computer-organization.md?id=_20-examples-decoding-and-running-one-instruction)
+
+**Assembly and microprogrammed control**
+
+- [Two passes of the assembler](paper-2/unit-02/07-assembly-and-microprogrammed-control.md?id=_20-examples-two-passes-of-the-assembler)
+
 **Central processing unit**
 
 - [Effective address in each addressing mode](paper-2/unit-02/08-central-processing-unit.md?id=_20-examples-effective-address-in-each-addressing-mode)
@@ -172,11 +180,23 @@
 
 ### Unit 3
 
+**Language design and translation**
+
+- [When does the binding happen?](paper-2/unit-03/01-language-design-and-translation.md?id=_20-examples-when-does-the-binding-happen)
+
+**Data types and control**
+
+- [Name the type or control idea](paper-2/unit-03/02-data-types-and-control.md?id=_20-examples-name-the-type-or-control-idea)
+
 **Programming in C**
 
 - [Output of C: operators](paper-2/unit-03/03-programming-in-c.md?id=_20-examples-output-of-c-operators)
 - [Output of C: loops and conditions](paper-2/unit-03/03-programming-in-c.md?id=_20-examples-output-of-c-loops-and-conditions)
 - [Output of C: pointers, arrays, strings and functions](paper-2/unit-03/03-programming-in-c.md?id=_20-examples-output-of-c-pointers-arrays-strings-and-functions)
+
+**Object-oriented programming**
+
+- [Which OOP idea is this?](paper-2/unit-03/04-object-oriented-programming.md?id=_20-examples-which-oop-idea-is-this)
 
 **Programming in C++**
 
@@ -197,7 +217,19 @@
 - [Window to viewport](paper-2/unit-03/08-2-d-geometry-and-viewing.md?id=_20-examples-window-to-viewport)
 - [Region codes in Cohen–Sutherland clipping](paper-2/unit-03/08-2-d-geometry-and-viewing.md?id=_20-examples-region-codes-in-cohensutherland-clipping)
 
+**3-D graphics**
+
+- [3-D transformations and projection](paper-2/unit-03/09-3-d-graphics.md?id=_20-examples-3-d-transformations-and-projection)
+
 ### Unit 4
+
+**Database concepts and architecture**
+
+- [Name the database idea](paper-2/unit-04/01-database-concepts-and-architecture.md?id=_20-examples-name-the-database-idea)
+
+**Data modelling**
+
+- [From an ER story to a design](paper-2/unit-04/02-data-modelling.md?id=_20-examples-from-an-er-story-to-a-design)
 
 **SQL**
 
@@ -217,12 +249,28 @@
 
 - [B⁺ tree order and index size](paper-2/unit-04/06-query-processing-and-optimization.md?id=_20-examples-b⁺-tree-order-and-index-size)
 
+**Enhanced data models**
+
+- [Which kind of database fits?](paper-2/unit-04/07-enhanced-data-models.md?id=_20-examples-which-kind-of-database-fits)
+
 **Data warehousing and mining**
 
 - [Support, confidence and lift](paper-2/unit-04/08-data-warehousing-and-mining.md?id=_20-examples-support-confidence-and-lift)
 - [k-means clustering](paper-2/unit-04/08-data-warehousing-and-mining.md?id=_20-examples-k-means-clustering)
 
+**Big data and NoSQL**
+
+- [Big data: name it or work it out](paper-2/unit-04/09-big-data-and-nosql.md?id=_20-examples-big-data-name-it-or-work-it-out)
+
 ### Unit 5
+
+**System software**
+
+- [Which system program does this?](paper-2/unit-05/01-system-software.md?id=_20-examples-which-system-program-does-this)
+
+**Operating system basics**
+
+- [Name the OS idea](paper-2/unit-05/02-operating-system-basics.md?id=_20-examples-name-the-os-idea)
 
 **Process management**
 
@@ -259,6 +307,10 @@
 - [Disk scheduling: FCFS and SSTF](paper-2/unit-05/08-storage-and-files.md?id=_20-examples-disk-scheduling-fcfs-and-sstf)
 - [Disk scheduling: SCAN, C-SCAN, LOOK and C-LOOK](paper-2/unit-05/08-storage-and-files.md?id=_20-examples-disk-scheduling-scan-c-scan-look-and-c-look)
 
+**Security and virtual machines**
+
+- [Name the threat, defence or machine](paper-2/unit-05/09-security-and-virtual-machines.md?id=_20-examples-name-the-threat-defence-or-machine)
+
 **Linux and Windows**
 
 - [Linux file permissions](paper-2/unit-05/10-linux-and-windows.md?id=_20-examples-linux-file-permissions)
@@ -268,6 +320,18 @@
 - [Lamport logical clocks](paper-2/unit-05/11-distributed-systems.md?id=_20-examples-lamport-logical-clocks)
 
 ### Unit 6
+
+**Software process models**
+
+- [Which process model fits?](paper-2/unit-06/01-software-process-models.md?id=_20-examples-which-process-model-fits)
+
+**Requirements**
+
+- [What kind of requirement or step is it?](paper-2/unit-06/02-requirements.md?id=_20-examples-what-kind-of-requirement-or-step-is-it)
+
+**Software design**
+
+- [Which cohesion or coupling is it?](paper-2/unit-06/03-software-design.md?id=_20-examples-which-cohesion-or-coupling-is-it)
 
 **Software quality**
 
@@ -282,6 +346,10 @@
 **Testing**
 
 - [Cyclomatic complexity and test values](paper-2/unit-06/06-testing.md?id=_20-examples-cyclomatic-complexity-and-test-values)
+
+**Configuration management**
+
+- [Name the configuration idea](paper-2/unit-06/07-configuration-management.md?id=_20-examples-name-the-configuration-idea)
 
 ### Unit 7
 
@@ -327,6 +395,10 @@
 - [Minimum spanning tree](paper-2/unit-07/07-graph-algorithms.md?id=_20-examples-minimum-spanning-tree)
 - [BFS and DFS orders](paper-2/unit-07/07-graph-algorithms.md?id=_20-examples-bfs-and-dfs-orders)
 
+**Complexity theory**
+
+- [Which class, and what follows?](paper-2/unit-07/08-complexity-theory.md?id=_20-examples-which-class-and-what-follows)
+
 **Advanced algorithms**
 
 - [Euclid’s algorithm](paper-2/unit-07/09-advanced-algorithms.md?id=_20-examples-euclids-algorithm)
@@ -348,14 +420,30 @@
 
 - [From a grammar to its language](paper-2/unit-08/03-context-free-languages.md?id=_20-examples-from-a-grammar-to-its-language)
 
+**Turing machines**
+
+- [Running a Turing machine](paper-2/unit-08/04-turing-machines.md?id=_20-examples-running-a-turing-machine)
+
+**Unsolvable problems**
+
+- [Decidable or not?](paper-2/unit-08/05-unsolvable-problems.md?id=_20-examples-decidable-or-not)
+
 **Lexical and syntax analysis**
 
 - [Counting tokens](paper-2/unit-08/06-lexical-and-syntax-analysis.md?id=_20-examples-counting-tokens)
 - [FIRST, FOLLOW and LL(1)](paper-2/unit-08/06-lexical-and-syntax-analysis.md?id=_20-examples-first-follow-and-ll1)
 
+**Semantic analysis**
+
+- [Attributes and types](paper-2/unit-08/07-semantic-analysis.md?id=_20-examples-attributes-and-types)
+
 **Run-time system and intermediate code**
 
 - [Three-address code](paper-2/unit-08/08-run-time-system-and-intermediate-code.md?id=_20-examples-three-address-code)
+
+**Code generation and optimization**
+
+- [Which optimisation is it?](paper-2/unit-08/09-code-generation-and-optimization.md?id=_20-examples-which-optimisation-is-it)
 
 ### Unit 9
 
@@ -366,6 +454,10 @@
 **Networks and topologies**
 
 - [Counting cables and finding delay](paper-2/unit-09/02-networks-and-topologies.md?id=_20-examples-counting-cables-and-finding-delay)
+
+**Network models**
+
+- [Which layer does this work?](paper-2/unit-09/03-network-models.md?id=_20-examples-which-layer-does-this-work)
 
 **Functions of the layers**
 
@@ -389,15 +481,36 @@
 
 - [Cells, clusters and reuse distance](paper-2/unit-09/07-mobile-technology.md?id=_20-examples-cells-clusters-and-reuse-distance)
 
+**Cloud and Internet of Things**
+
+- [Name the cloud or IoT idea](paper-2/unit-09/08-cloud-and-internet-of-things.md?id=_20-examples-name-the-cloud-or-iot-idea)
+
 ### Unit 10
+
+**Approaches to AI**
+
+- [Name the approach, agent or environment](paper-2/unit-10/01-approaches-to-ai.md?id=_20-examples-name-the-approach-agent-or-environment)
 
 **Problem solving and search**
 
 - [Minimax and alpha–beta](paper-2/unit-10/02-problem-solving-and-search.md?id=_20-examples-minimax-and-alphabeta)
 
+**Knowledge representation**
+
+- [Does the conclusion follow?](paper-2/unit-10/03-knowledge-representation.md?id=_20-examples-does-the-conclusion-follow)
+- [Unification](paper-2/unit-10/03-knowledge-representation.md?id=_20-examples-unification)
+
+**Planning**
+
+- [Plans in the blocks world](paper-2/unit-10/04-planning.md?id=_20-examples-plans-in-the-blocks-world)
+
 **Natural language processing**
 
 - [Bigram probabilities](paper-2/unit-10/05-natural-language-processing.md?id=_20-examples-bigram-probabilities)
+
+**Multi-agent systems**
+
+- [Name the agent idea](paper-2/unit-10/06-multi-agent-systems.md?id=_20-examples-name-the-agent-idea)
 
 **Fuzzy sets**
 

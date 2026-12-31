@@ -277,6 +277,214 @@ In the same way pred gives subtraction, and mul gives powers. All of them stop f
 
 **Asked in:** [June 2023](../../previous-papers/2023.md?id=june-2023) Q73; [June 2024 (re-exam, August)](../../previous-papers/2024.md?id=june-2024-re-exam-august) Q63; [June 2026](../../previous-papers/2026.md?id=june-2026) Q116, Q118.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Running a Turing machine
+
+The state in brackets stands just before the letter that is being read. Each rule says: state, letter read → new state, letter written, move. ␣ is a blank.
+
+**1.** A Turing machine starts in q0 on the first letter of 1, and qf is the final state. Its rules are: q0, 1 → q0, 1, R; q0, blank → qf, 1, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]1 ⊢ 1[q0]␣ ⊢ 11[qf]␣
+- It adds one 1 at the end.
+- **Accepted** after 2 steps, tape: 11
+
+</details>
+
+**2.** A Turing machine starts in q0 on the first letter of 1011, and qf is the final state. Its rules are: q0, 0 → q0, 0, R; q0, 1 → q0, 1, R; q0, blank → q1, blank, L; q1, 1 → q1, 0, L; q1, 0 → qf, 1, R; q1, blank → qf, 1, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]1011 ⊢ 1[q0]011 ⊢ 10[q0]11 ⊢ 101[q0]1 ⊢ 1011[q0]␣ ⊢ 101[q1]1 ⊢ 10[q1]10 ⊢ 1[q1]000 ⊢ 11[qf]00
+- It adds 1 to a binary number.
+- **Accepted** after 8 steps, tape: 1100
+
+</details>
+
+**3.** A Turing machine starts in q0 on the first letter of 10, and qf is the final state. Its rules are: q0, 0 → q0, 1, R; q0, 1 → q0, 0, R; q0, blank → qf, blank, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]10 ⊢ 0[q0]0 ⊢ 01[q0]␣ ⊢ 01␣[qf]␣
+- It turns over every bit.
+- **Accepted** after 3 steps, tape: 01
+
+</details>
+
+**4.** A Turing machine starts in q0 on the first letter of 11111, and qf is the final state. Its rules are: q0, 1 → q1, 1, R; q1, 1 → q0, 1, R; q0, blank → qf, blank, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]11111 ⊢ 1[q1]1111 ⊢ 11[q0]111 ⊢ 111[q1]11 ⊢ 1111[q0]1 ⊢ 11111[q1]␣
+- It accepts an even number of 1s.
+- **Rejected: there is no rule, so it stops in q1** after 5 steps, tape: 11111
+
+</details>
+
+**5.** A Turing machine starts in q0 on the first letter of 11001, and qf is the final state. Its rules are: q0, 0 → q0, 1, R; q0, 1 → q0, 0, R; q0, blank → qf, blank, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]11001 ⊢ 0[q0]1001 ⊢ 00[q0]001 ⊢ 001[q0]01 ⊢ 0011[q0]1 ⊢ 00110[q0]␣ ⊢ 00110␣[qf]␣
+- It turns over every bit.
+- **Accepted** after 6 steps, tape: 00110
+
+</details>
+
+**6.** A Turing machine starts in q0 on the first letter of 11, and qf is the final state. Its rules are: q0, 1 → q0, 1, R; q0, blank → qf, 1, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]11 ⊢ 1[q0]1 ⊢ 11[q0]␣ ⊢ 111[qf]␣
+- It adds one 1 at the end.
+- **Accepted** after 3 steps, tape: 111
+
+</details>
+
+**7.** A Turing machine starts in q0 on the first letter of 111111, and qf is the final state. Its rules are: q0, 1 → q1, 1, R; q1, 1 → q0, 1, R; q0, blank → qf, blank, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]111111 ⊢ 1[q1]11111 ⊢ 11[q0]1111 ⊢ 111[q1]111 ⊢ 1111[q0]11 ⊢ 11111[q1]1 ⊢ 111111[q0]␣ ⊢ 111111␣[qf]␣
+- It accepts an even number of 1s.
+- **Accepted** after 7 steps, tape: 111111
+
+</details>
+
+**8.** A Turing machine starts in q0 on the first letter of 1001, and qf is the final state. Its rules are: q0, 0 → q0, 0, R; q0, 1 → q0, 1, R; q0, blank → q1, blank, L; q1, 1 → q1, 0, L; q1, 0 → qf, 1, R; q1, blank → qf, 1, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]1001 ⊢ 1[q0]001 ⊢ 10[q0]01 ⊢ 100[q0]1 ⊢ 1001[q0]␣ ⊢ 100[q1]1 ⊢ 10[q1]00 ⊢ 101[qf]0
+- It adds 1 to a binary number.
+- **Accepted** after 7 steps, tape: 1010
+
+</details>
+
+**9.** A Turing machine starts in q0 on the first letter of 10001, and qf is the final state. Its rules are: q0, 0 → q0, 1, R; q0, 1 → q0, 0, R; q0, blank → qf, blank, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]10001 ⊢ 0[q0]0001 ⊢ 01[q0]001 ⊢ 011[q0]01 ⊢ 0111[q0]1 ⊢ 01110[q0]␣ ⊢ 01110␣[qf]␣
+- It turns over every bit.
+- **Accepted** after 6 steps, tape: 01110
+
+</details>
+
+**10.** A Turing machine starts in q0 on the first letter of 111, and qf is the final state. Its rules are: q0, 1 → q0, 1, R; q0, blank → qf, 1, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]111 ⊢ 1[q0]11 ⊢ 11[q0]1 ⊢ 111[q0]␣ ⊢ 1111[qf]␣
+- It adds one 1 at the end.
+- **Accepted** after 4 steps, tape: 1111
+
+</details>
+
+**11.** A Turing machine starts in q0 on the first letter of 1111, and qf is the final state. Its rules are: q0, 1 → q0, 1, R; q0, blank → qf, 1, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]1111 ⊢ 1[q0]111 ⊢ 11[q0]11 ⊢ 111[q0]1 ⊢ 1111[q0]␣ ⊢ 11111[qf]␣
+- It adds one 1 at the end.
+- **Accepted** after 5 steps, tape: 11111
+
+</details>
+
+**12.** A Turing machine starts in q0 on the first letter of 110, and qf is the final state. Its rules are: q0, 0 → q0, 0, R; q0, 1 → q0, 1, R; q0, blank → q1, blank, L; q1, 1 → q1, 0, L; q1, 0 → qf, 1, R; q1, blank → qf, 1, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]110 ⊢ 1[q0]10 ⊢ 11[q0]0 ⊢ 110[q0]␣ ⊢ 11[q1]0 ⊢ 111[qf]␣
+- It adds 1 to a binary number.
+- **Accepted** after 5 steps, tape: 111
+
+</details>
+
+**13.** A Turing machine starts in q0 on the first letter of 101, and qf is the final state. Its rules are: q0, 0 → q0, 1, R; q0, 1 → q0, 0, R; q0, blank → qf, blank, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]101 ⊢ 0[q0]01 ⊢ 01[q0]1 ⊢ 010[q0]␣ ⊢ 010␣[qf]␣
+- It turns over every bit.
+- **Accepted** after 4 steps, tape: 010
+
+</details>
+
+**14.** A Turing machine starts in q0 on the first letter of 1, and qf is the final state. Its rules are: q0, 1 → q1, 1, R; q1, 1 → q0, 1, R; q0, blank → qf, blank, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]1 ⊢ 1[q1]␣
+- It accepts an even number of 1s.
+- **Rejected: there is no rule, so it stops in q1** after 1 steps, tape: 1
+
+</details>
+
+**15.** A Turing machine starts in q0 on the first letter of 1110, and qf is the final state. Its rules are: q0, 0 → q0, 0, R; q0, 1 → q0, 1, R; q0, blank → q1, blank, L; q1, 1 → q1, 0, L; q1, 0 → qf, 1, R; q1, blank → qf, 1, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]1110 ⊢ 1[q0]110 ⊢ 11[q0]10 ⊢ 111[q0]0 ⊢ 1110[q0]␣ ⊢ 111[q1]0 ⊢ 1111[qf]␣
+- It adds 1 to a binary number.
+- **Accepted** after 6 steps, tape: 1111
+
+</details>
+
+**16.** A Turing machine starts in q0 on the first letter of 111, and qf is the final state. Its rules are: q0, 0 → q0, 1, R; q0, 1 → q0, 0, R; q0, blank → qf, blank, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]111 ⊢ 0[q0]11 ⊢ 00[q0]1 ⊢ 000[q0]␣ ⊢ 000␣[qf]␣
+- It turns over every bit.
+- **Accepted** after 4 steps, tape: 000
+
+</details>
+
+**17.** A Turing machine starts in q0 on the first letter of 1010, and qf is the final state. Its rules are: q0, 0 → q0, 1, R; q0, 1 → q0, 0, R; q0, blank → qf, blank, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]1010 ⊢ 0[q0]010 ⊢ 01[q0]10 ⊢ 010[q0]0 ⊢ 0101[q0]␣ ⊢ 0101␣[qf]␣
+- It turns over every bit.
+- **Accepted** after 5 steps, tape: 0101
+
+</details>
+
+**18.** A Turing machine starts in q0 on the first letter of 111, and qf is the final state. Its rules are: q0, 1 → q1, 1, R; q1, 1 → q0, 1, R; q0, blank → qf, blank, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]111 ⊢ 1[q1]11 ⊢ 11[q0]1 ⊢ 111[q1]␣
+- It accepts an even number of 1s.
+- **Rejected: there is no rule, so it stops in q1** after 3 steps, tape: 111
+
+</details>
+
+**19.** A Turing machine starts in q0 on the first letter of 11110, and qf is the final state. Its rules are: q0, 0 → q0, 1, R; q0, 1 → q0, 0, R; q0, blank → qf, blank, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]11110 ⊢ 0[q0]1110 ⊢ 00[q0]110 ⊢ 000[q0]10 ⊢ 0000[q0]0 ⊢ 00001[q0]␣ ⊢ 00001␣[qf]␣
+- It turns over every bit.
+- **Accepted** after 6 steps, tape: 00001
+
+</details>
+
+**20.** A Turing machine starts in q0 on the first letter of 1100, and qf is the final state. Its rules are: q0, 0 → q0, 0, R; q0, 1 → q0, 1, R; q0, blank → q1, blank, L; q1, 1 → q1, 0, L; q1, 0 → qf, 1, R; q1, blank → qf, 1, R. What happens?
+
+<details><summary>Show the working</summary>
+
+- [q0]1100 ⊢ 1[q0]100 ⊢ 11[q0]00 ⊢ 110[q0]0 ⊢ 1100[q0]␣ ⊢ 110[q1]0 ⊢ 1101[qf]␣
+- It adds 1 to a binary number.
+- **Accepted** after 6 steps, tape: 1101
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

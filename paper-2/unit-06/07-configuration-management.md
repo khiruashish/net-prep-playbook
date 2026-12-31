@@ -274,6 +274,194 @@ So **open source does not mean that selling is forbidden.** **Freeware** costs n
 
 **Asked in:** [December 2022, Shift II](../../previous-papers/2022.md?id=december-2022-shift-ii) Q55.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Name the configuration idea
+
+Versions, baselines, change control and maintenance.
+
+**1.** An agreed version that can change only by a formal process.
+
+<details><summary>Show the working</summary>
+
+- It is a fixed point to build on.
+- **Baseline**
+
+</details>
+
+**2.** The SRS, the code and the test plan are each put under control.
+
+<details><summary>Show the working</summary>
+
+- Anything that can change and matters.
+- **Software configuration items (SCI)**
+
+</details>
+
+**3.** The group that says yes or no to a change.
+
+<details><summary>Show the working</summary>
+
+- It looks at the cost and effect.
+- **Change control board (CCB)**
+
+</details>
+
+**4.** You take a file out, change it, and put it back.
+
+<details><summary>Show the working</summary>
+
+- Others then get the new version.
+- **Check-out and check-in**
+
+</details>
+
+**5.** Two people changed the same line.
+
+<details><summary>Show the working</summary>
+
+- A person must choose.
+- **Merge conflict**
+
+</details>
+
+**6.** A separate line of work for a new feature.
+
+<details><summary>Show the working</summary>
+
+- The main line stays safe.
+- **Branch**
+
+</details>
+
+**7.** The version that is given to customers.
+
+<details><summary>Show the working</summary>
+
+- Not every version is a release.
+- **Release**
+
+</details>
+
+**8.** The same product is made for Windows and for Linux.
+
+<details><summary>Show the working</summary>
+
+- They exist at the same time.
+- **Variants**
+
+</details>
+
+**9.** Version 1.1 follows version 1.0.
+
+<details><summary>Show the working</summary>
+
+- It replaces the older one.
+- **Revision**
+
+</details>
+
+**10.** Someone checks that the change was made as agreed.
+
+<details><summary>Show the working</summary>
+
+- It comes after the change.
+- **Configuration audit**
+
+</details>
+
+**11.** A report tells who changed what and when.
+
+<details><summary>Show the working</summary>
+
+- It keeps the history.
+- **Status accounting (status reporting)**
+
+</details>
+
+**12.** In version 2.4.1, a small fix is made. What is the next number in semantic versioning?
+
+<details><summary>Show the working</summary>
+
+- Only the last part (patch) grows.
+- **2.4.2**
+
+</details>
+
+**13.** In version 2.4.1, a new feature is added, and old programs still work.
+
+<details><summary>Show the working</summary>
+
+- The middle part (minor) grows, and the patch goes to 0.
+- **2.5.0**
+
+</details>
+
+**14.** In version 2.4.1, a change breaks old programs.
+
+<details><summary>Show the working</summary>
+
+- The first part (major) grows.
+- **3.0.0**
+
+</details>
+
+**15.** A bug found by a user is repaired.
+
+<details><summary>Show the working</summary>
+
+- It fixes a fault.
+- **Corrective maintenance**
+
+</details>
+
+**16.** The program is changed to work on a new operating system.
+
+<details><summary>Show the working</summary>
+
+- The surroundings changed.
+- **Adaptive maintenance**
+
+</details>
+
+**17.** A new report is added because users asked for it.
+
+<details><summary>Show the working</summary>
+
+- It improves the product.
+- **Perfective maintenance**
+
+</details>
+
+**18.** Code is cleaned so that later problems do not come.
+
+<details><summary>Show the working</summary>
+
+- It acts before a fault.
+- **Preventive maintenance**
+
+</details>
+
+**19.** The design is found again from the old code.
+
+<details><summary>Show the working</summary>
+
+- From low level to high level.
+- **Reverse engineering**
+
+</details>
+
+**20.** The code is made cleaner, but its behaviour stays the same.
+
+<details><summary>Show the working</summary>
+
+- Users see no difference.
+- **Refactoring (restructuring)**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

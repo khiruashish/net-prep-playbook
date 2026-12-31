@@ -241,6 +241,194 @@ flowchart TD
 
 **Benefits:** separation, several systems on one machine, easy copies (**snapshots**), and **live migration** to another machine while running.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Name the threat, defence or machine
+
+Read what the program or person does.
+
+**1.** A free game secretly sends your files to someone.
+
+<details><summary>Show the working</summary>
+
+- It looks useful but does harm.
+- **Trojan horse**
+
+</details>
+
+**2.** Bad code joins itself to other programs and spreads when they run.
+
+<details><summary>Show the working</summary>
+
+- It needs a host program.
+- **Virus**
+
+</details>
+
+**3.** A program copies itself over the network without help.
+
+<details><summary>Show the working</summary>
+
+- It needs no host program.
+- **Worm**
+
+</details>
+
+**4.** Harmful code waits for a certain date.
+
+<details><summary>Show the working</summary>
+
+- It starts when a condition becomes true.
+- **Logic bomb**
+
+</details>
+
+**5.** The programmer left a secret way to enter.
+
+<details><summary>Show the working</summary>
+
+- It goes round the normal checks.
+- **Trap door (back door)**
+
+</details>
+
+**6.** Too much input runs over the end of an array and changes the return address.
+
+<details><summary>Show the working</summary>
+
+- The program must check the length of input.
+- **Buffer overflow attack**
+
+</details>
+
+**7.** Thousands of machines flood one server.
+
+<details><summary>Show the working</summary>
+
+- It attacks availability.
+- **Distributed denial of service (DDoS)**
+
+</details>
+
+**8.** A false bank page asks for your password.
+
+<details><summary>Show the working</summary>
+
+- It tricks the person, not the machine.
+- **Phishing**
+
+</details>
+
+**9.** Someone acts as another user.
+
+<details><summary>Show the working</summary>
+
+- It breaks authentication.
+- **Masquerading**
+
+</details>
+
+**10.** An old valid message is sent again to repeat a payment.
+
+<details><summary>Show the working</summary>
+
+- Time stamps or one-time numbers stop it.
+- **Replay attack**
+
+</details>
+
+**11.** Password and then a code on your phone.
+
+<details><summary>Show the working</summary>
+
+- Something you know and something you have.
+- **Two-factor authentication**
+
+</details>
+
+**12.** Random text is added to a password before hashing.
+
+<details><summary>Show the working</summary>
+
+- Two equal passwords then have different hashes.
+- **Salt**
+
+</details>
+
+**13.** Each program gets only the rights it needs.
+
+<details><summary>Show the working</summary>
+
+- Damage stays small.
+- **Principle of least privilege**
+
+</details>
+
+**14.** Rows are users, columns are files, and cells are rights.
+
+<details><summary>Show the working</summary>
+
+- It is a picture of all the rights.
+- **Access matrix**
+
+</details>
+
+**15.** Each file has a list of who may do what.
+
+<details><summary>Show the working</summary>
+
+- It is one column of the matrix.
+- **Access control list (ACL)**
+
+</details>
+
+**16.** Each user holds tickets that say what they may do.
+
+<details><summary>Show the working</summary>
+
+- It is one row of the matrix.
+- **Capability list**
+
+</details>
+
+**17.** A VM manager runs straight on the hardware.
+
+<details><summary>Show the working</summary>
+
+- Examples are VMware ESXi and Xen.
+- **Type 1 hypervisor**
+
+</details>
+
+**18.** A VM manager runs as a program on Windows.
+
+<details><summary>Show the working</summary>
+
+- VirtualBox is an example.
+- **Type 2 hypervisor**
+
+</details>
+
+**19.** The guest OS is changed to work with the VM manager.
+
+<details><summary>Show the working</summary>
+
+- The guest knows that it is a guest.
+- **Paravirtualisation**
+
+</details>
+
+**20.** A running VM moves to another server without stopping.
+
+<details><summary>Show the working</summary>
+
+- Memory pages are copied while it works.
+- **Live migration**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

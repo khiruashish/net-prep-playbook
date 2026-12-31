@@ -381,6 +381,194 @@ Test it with real users: can they do the task without help?
 
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q21; [December 2024](../../previous-papers/2024.md?id=december-2024) Q90.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Which cohesion or coupling is it?
+
+Cohesion is inside one module (high is good). Coupling is between modules (low is good).
+
+**1.** A module only finds the square root.
+
+<details><summary>Show the working</summary>
+
+- All parts serve one task.
+- **Functional cohesion (best)**
+
+</details>
+
+**2.** The output of one part is the input of the next: read, then sort, then print.
+
+<details><summary>Show the working</summary>
+
+- Data passes along the parts.
+- **Sequential cohesion**
+
+</details>
+
+**3.** All parts work on the same student record.
+
+<details><summary>Show the working</summary>
+
+- They share the same data.
+- **Communicational cohesion**
+
+</details>
+
+**4.** Parts are together because they are done in a fixed order.
+
+<details><summary>Show the working</summary>
+
+- The order of steps joins them.
+- **Procedural cohesion**
+
+</details>
+
+**5.** A module opens files, clears totals and sets the date at the start.
+
+<details><summary>Show the working</summary>
+
+- They happen at the same time.
+- **Temporal cohesion**
+
+</details>
+
+**6.** A module does all input: from keyboard, file or network, chosen by a flag.
+
+<details><summary>Show the working</summary>
+
+- The jobs are of a similar kind.
+- **Logical cohesion**
+
+</details>
+
+**7.** A module holds unrelated functions put together by chance.
+
+<details><summary>Show the working</summary>
+
+- There is no reason to be together.
+- **Coincidental cohesion (worst)**
+
+</details>
+
+**8.** Modules pass only simple values that are needed.
+
+<details><summary>Show the working</summary>
+
+- Each value is used.
+- **Data coupling (low, good)**
+
+</details>
+
+**9.** A whole record is passed, but only one field is used.
+
+<details><summary>Show the working</summary>
+
+- More is passed than needed.
+- **Stamp coupling**
+
+</details>
+
+**10.** A flag tells the other module what to do.
+
+<details><summary>Show the working</summary>
+
+- One module controls the inside of the other.
+- **Control coupling**
+
+</details>
+
+**11.** Two modules use the same global variable.
+
+<details><summary>Show the working</summary>
+
+- A change by one affects the other.
+- **Common coupling**
+
+</details>
+
+**12.** One module changes the inside data of another directly.
+
+<details><summary>Show the working</summary>
+
+- It breaks information hiding.
+- **Content coupling (worst)**
+
+</details>
+
+**13.** Two modules depend on the same file format from outside.
+
+<details><summary>Show the working</summary>
+
+- A change in the format touches both.
+- **External coupling**
+
+</details>
+
+**14.** A module hides its data and shows only its functions.
+
+<details><summary>Show the working</summary>
+
+- Parnas proposed the idea.
+- **Information hiding**
+
+</details>
+
+**15.** You first write big steps, and then make each one smaller and clearer.
+
+<details><summary>Show the working</summary>
+
+- Wirth proposed it. It goes from top to bottom.
+- **Stepwise refinement**
+
+</details>
+
+**16.** How many modules call this one?
+
+<details><summary>Show the working</summary>
+
+- High fan-in shows good reuse.
+- **Fan-in**
+
+</details>
+
+**17.** How many modules does this one call?
+
+<details><summary>Show the working</summary>
+
+- Very high fan-out makes a module hard to understand.
+- **Fan-out**
+
+</details>
+
+**18.** Model, view and controller are kept apart.
+
+<details><summary>Show the working</summary>
+
+- The look can change without the data.
+- **MVC pattern**
+
+</details>
+
+**19.** Data passes through a row of filters, as in a compiler.
+
+<details><summary>Show the working</summary>
+
+- Each filter changes the data a little.
+- **Pipe-and-filter architecture**
+
+</details>
+
+**20.** Which pair is wanted in a good design?
+
+<details><summary>Show the working</summary>
+
+- Modules are then easy to change and reuse.
+- **High cohesion and low coupling**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

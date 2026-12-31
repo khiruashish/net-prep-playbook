@@ -283,6 +283,194 @@ sequenceDiagram
   Sites->>Coordinator: Done
 ```
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Which kind of database fits?
+
+Look at what is special in the data.
+
+**1.** A map system asks for all hospitals within 5 km.
+
+<details><summary>Show the working</summary>
+
+- It searches by place, often with an R-tree.
+- **Spatial database**
+
+</details>
+
+**2.** An R-tree is used here in place of a B⁺ tree. Why?
+
+<details><summary>Show the working</summary>
+
+- A B⁺ tree orders along one line only.
+- **Data has two or more dimensions**
+
+</details>
+
+**3.** An office wants the salary that was true on 1 May 2020.
+
+<details><summary>Show the working</summary>
+
+- Valid time is when the fact is true in the real world.
+- **Temporal database, valid time**
+
+</details>
+
+**4.** An auditor asks what the system believed on 1 May 2020.
+
+<details><summary>Show the working</summary>
+
+- It is when the fact was stored in the database.
+- **Transaction time**
+
+</details>
+
+**5.** A table keeps both kinds of time.
+
+<details><summary>Show the working</summary>
+
+- Valid time and transaction time together.
+- **Bitemporal table**
+
+</details>
+
+**6.** A police system searches for pictures like this one.
+
+<details><summary>Show the working</summary>
+
+- It compares colour, shape and texture.
+- **Multimedia database, content-based search**
+
+</details>
+
+**7.** Rows can hold types and methods made by the user, and SQL still works.
+
+<details><summary>Show the working</summary>
+
+- It adds object ideas to tables.
+- **Object-relational database**
+
+</details>
+
+**8.** Java objects are stored as they are, with their links.
+
+<details><summary>Show the working</summary>
+
+- No change into tables is needed.
+- **Object-oriented database**
+
+</details>
+
+**9.** An object keeps one identity even if all its values change.
+
+<details><summary>Show the working</summary>
+
+- It is not the same as a key.
+- **Object identifier (OID)**
+
+</details>
+
+**10.** ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).
+
+<details><summary>Show the working</summary>
+
+- New facts come from rules, also by recursion.
+- **Deductive database (Datalog)**
+
+</details>
+
+**11.** parent(ravi, asha). in Datalog.
+
+<details><summary>Show the working</summary>
+
+- It has no body and is always true.
+- **Fact**
+
+</details>
+
+**12.** "When stock goes below 10, order more" runs by itself.
+
+<details><summary>Show the working</summary>
+
+- Event, condition, action.
+- **Active database (trigger)**
+
+</details>
+
+**13.** Tags such as &lt;name>Asha&lt;/name> describe the data.
+
+<details><summary>Show the working</summary>
+
+- The structure travels with the data.
+- **XML, semi-structured data**
+
+</details>
+
+**14.** You want all book titles from an XML file.
+
+<details><summary>Show the working</summary>
+
+- They search inside XML trees.
+- **XPath or XQuery**
+
+</details>
+
+**15.** The rows of a table are split between Delhi and Pune by city.
+
+<details><summary>Show the working</summary>
+
+- Each part has some rows. Join them again with union.
+- **Horizontal fragmentation**
+
+</details>
+
+**16.** Some columns are at one site and the rest at another, both with the key.
+
+<details><summary>Show the working</summary>
+
+- Join them again on the key.
+- **Vertical fragmentation**
+
+</details>
+
+**17.** The same table is kept at three sites.
+
+<details><summary>Show the working</summary>
+
+- Reading is quick, but each update must reach all copies.
+- **Replication**
+
+</details>
+
+**18.** Users do not know where the data is kept.
+
+<details><summary>Show the working</summary>
+
+- The query is the same as for one database.
+- **Location transparency**
+
+</details>
+
+**19.** All sites must agree to commit, in two steps.
+
+<details><summary>Show the working</summary>
+
+- First vote, then decide.
+- **Two-phase commit**
+
+</details>
+
+**20.** A phone works without a network and sends its changes later.
+
+<details><summary>Show the working</summary>
+
+- It needs a local copy and later synchronisation.
+- **Mobile database**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

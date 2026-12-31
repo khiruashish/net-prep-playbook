@@ -224,6 +224,48 @@ Writing threads by hand is hard, so tools do it.
 - **Signals:** which thread receives it?
 - **Thread-local storage:** private data for each thread.
 
+### Life of a thread
+
+```mermaid
+flowchart LR
+  N[New] -->|start| R[Ready]
+  R -->|gets the CPU| U[Running]
+  U -->|time is over| R
+  U -->|waits for disk or lock| W[Waiting]
+  W -->|event comes| R
+  U -->|work is done| T[Ended]
+```
+
+The states are the same as for a process. A switch between two threads of **one** process is quicker, because the memory map stays the same. Only the registers, the program counter and the stack pointer change.
+
+### Race condition, step by step
+
+Threads share data, and that can go wrong. Two threads each add 1 to **count**, which is 5. The answer should be 7.
+
+One line, count++, is really three steps: **read, add, write**.
+
+| Step | Thread A | Thread B | count |
+|---|---|---|---|
+| 1 | reads 5 | | 5 |
+| 2 | | reads 5 | 5 |
+| 3 | makes 6 | makes 6 | 5 |
+| 4 | writes 6 | | 6 |
+| 5 | | writes 6 | **6** |
+
+One addition is lost. The result depends on who runs when, so this is called a **race condition**.
+
+**The cure:** a **lock** (mutex) round the shared line, so that only one thread is inside at a time.
+
+```c
+pthread_mutex_lock(&m);
+count++;                  // critical section
+pthread_mutex_unlock(&m);
+```
+
+**Advantages of threads:** quick answer to the user, easy sharing, less memory, use of many cores.
+
+**Disadvantages of threads:** races and deadlocks, hard to test, and one bad thread can end the whole process.
+
 ## Examples
 
 Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.

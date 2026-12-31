@@ -346,6 +346,493 @@ Horizontal is wide but quick. Vertical is narrow but needs decoders.
 
 **Asked in:** [December 2019](../../previous-papers/2019.md?id=december-2019) Q11; [September 2022](../../previous-papers/2022.md?id=september-2022) Q100.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Two passes of the assembler
+
+ORG gives the first address in hexadecimal. Each line takes one word. DEC gives a decimal number. LDA = 2, ADD = 1, STA = 3, CMA = 7200, INC = 7020, HLT = 7001.
+
+**1.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 180
+LDA X
+ADD X
+ADD Y
+STA Z
+HLT
+X, DEC 61
+Y, DEC 27
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 185, Y = 186, Z = 187
+- Pass 2, machine code: 180: 2185, 181: 1185, 182: 1186, 183: 3187, 184: 7001
+- It finds 2X + Y.
+- **Z = 149**
+
+</details>
+
+**2.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 100
+LDA Y
+CMA
+INC
+ADD X
+STA Z
+HLT
+X, DEC 61
+Y, DEC 49
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 106, Y = 107, Z = 108
+- Pass 2, machine code: 100: 2107, 101: 7200, 102: 7020, 103: 1106, 104: 3108, 105: 7001
+- It finds X − Y, because CMA and INC make −Y in 2’s complement.
+- **Z = 12**
+
+</details>
+
+**3.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 4C0
+LDA X
+ADD X
+ADD Y
+STA Z
+HLT
+X, DEC 54
+Y, DEC 29
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 4C5, Y = 4C6, Z = 4C7
+- Pass 2, machine code: 4C0: 24C5, 4C1: 14C5, 4C2: 14C6, 4C3: 34C7, 4C4: 7001
+- It finds 2X + Y.
+- **Z = 137**
+
+</details>
+
+**4.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 4D0
+LDA X
+ADD X
+ADD Y
+STA Z
+HLT
+X, DEC 98
+Y, DEC 31
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 4D5, Y = 4D6, Z = 4D7
+- Pass 2, machine code: 4D0: 24D5, 4D1: 14D5, 4D2: 14D6, 4D3: 34D7, 4D4: 7001
+- It finds 2X + Y.
+- **Z = 227**
+
+</details>
+
+**5.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 210
+LDA X
+ADD X
+ADD Y
+STA Z
+HLT
+X, DEC 81
+Y, DEC 4
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 215, Y = 216, Z = 217
+- Pass 2, machine code: 210: 2215, 211: 1215, 212: 1216, 213: 3217, 214: 7001
+- It finds 2X + Y.
+- **Z = 166**
+
+</details>
+
+**6.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 2D0
+LDA X
+ADD Y
+STA Z
+HLT
+X, DEC 44
+Y, DEC 1
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 2D4, Y = 2D5, Z = 2D6
+- Pass 2, machine code: 2D0: 22D4, 2D1: 12D5, 2D2: 32D6, 2D3: 7001
+- It finds X + Y.
+- **Z = 45**
+
+</details>
+
+**7.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 360
+LDA X
+ADD Y
+STA Z
+HLT
+X, DEC 50
+Y, DEC 36
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 364, Y = 365, Z = 366
+- Pass 2, machine code: 360: 2364, 361: 1365, 362: 3366, 363: 7001
+- It finds X + Y.
+- **Z = 86**
+
+</details>
+
+**8.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 320
+LDA X
+ADD Y
+STA Z
+HLT
+X, DEC 81
+Y, DEC 43
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 324, Y = 325, Z = 326
+- Pass 2, machine code: 320: 2324, 321: 1325, 322: 3326, 323: 7001
+- It finds X + Y.
+- **Z = 124**
+
+</details>
+
+**9.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 130
+LDA X
+ADD X
+ADD Y
+STA Z
+HLT
+X, DEC 29
+Y, DEC 49
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 135, Y = 136, Z = 137
+- Pass 2, machine code: 130: 2135, 131: 1135, 132: 1136, 133: 3137, 134: 7001
+- It finds 2X + Y.
+- **Z = 107**
+
+</details>
+
+**10.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 440
+LDA X
+ADD X
+ADD Y
+STA Z
+HLT
+X, DEC 88
+Y, DEC 54
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 445, Y = 446, Z = 447
+- Pass 2, machine code: 440: 2445, 441: 1445, 442: 1446, 443: 3447, 444: 7001
+- It finds 2X + Y.
+- **Z = 230**
+
+</details>
+
+**11.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 350
+LDA Y
+CMA
+INC
+ADD X
+STA Z
+HLT
+X, DEC 32
+Y, DEC 49
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 356, Y = 357, Z = 358
+- Pass 2, machine code: 350: 2357, 351: 7200, 352: 7020, 353: 1356, 354: 3358, 355: 7001
+- It finds X − Y, because CMA and INC make −Y in 2’s complement.
+- **Z = −17**
+
+</details>
+
+**12.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 370
+LDA X
+ADD X
+ADD Y
+STA Z
+HLT
+X, DEC 64
+Y, DEC 58
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 375, Y = 376, Z = 377
+- Pass 2, machine code: 370: 2375, 371: 1375, 372: 1376, 373: 3377, 374: 7001
+- It finds 2X + Y.
+- **Z = 186**
+
+</details>
+
+**13.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 400
+LDA X
+ADD Y
+STA Z
+HLT
+X, DEC 23
+Y, DEC 27
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 404, Y = 405, Z = 406
+- Pass 2, machine code: 400: 2404, 401: 1405, 402: 3406, 403: 7001
+- It finds X + Y.
+- **Z = 50**
+
+</details>
+
+**14.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 480
+LDA X
+ADD X
+ADD Y
+STA Z
+HLT
+X, DEC 25
+Y, DEC 27
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 485, Y = 486, Z = 487
+- Pass 2, machine code: 480: 2485, 481: 1485, 482: 1486, 483: 3487, 484: 7001
+- It finds 2X + Y.
+- **Z = 77**
+
+</details>
+
+**15.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 320
+LDA X
+ADD Y
+STA Z
+HLT
+X, DEC 45
+Y, DEC 27
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 324, Y = 325, Z = 326
+- Pass 2, machine code: 320: 2324, 321: 1325, 322: 3326, 323: 7001
+- It finds X + Y.
+- **Z = 72**
+
+</details>
+
+**16.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 210
+LDA X
+ADD X
+ADD Y
+STA Z
+HLT
+X, DEC 51
+Y, DEC 33
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 215, Y = 216, Z = 217
+- Pass 2, machine code: 210: 2215, 211: 1215, 212: 1216, 213: 3217, 214: 7001
+- It finds 2X + Y.
+- **Z = 135**
+
+</details>
+
+**17.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 110
+LDA Y
+CMA
+INC
+ADD X
+STA Z
+HLT
+X, DEC 95
+Y, DEC 41
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 116, Y = 117, Z = 118
+- Pass 2, machine code: 110: 2117, 111: 7200, 112: 7020, 113: 1116, 114: 3118, 115: 7001
+- It finds X − Y, because CMA and INC make −Y in 2’s complement.
+- **Z = 54**
+
+</details>
+
+**18.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 380
+LDA X
+ADD Y
+STA Z
+HLT
+X, DEC 54
+Y, DEC 22
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 384, Y = 385, Z = 386
+- Pass 2, machine code: 380: 2384, 381: 1385, 382: 3386, 383: 7001
+- It finds X + Y.
+- **Z = 76**
+
+</details>
+
+**19.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 280
+LDA Y
+CMA
+INC
+ADD X
+STA Z
+HLT
+X, DEC 95
+Y, DEC 3
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 286, Y = 287, Z = 288
+- Pass 2, machine code: 280: 2287, 281: 7200, 282: 7020, 283: 1286, 284: 3288, 285: 7001
+- It finds X − Y, because CMA and INC make −Y in 2’s complement.
+- **Z = 92**
+
+</details>
+
+**20.** Assemble this program and say what it leaves in Z.
+
+```text
+ORG 270
+LDA Y
+CMA
+INC
+ADD X
+STA Z
+HLT
+X, DEC 75
+Y, DEC 38
+Z, DEC 0
+END
+```
+
+<details><summary>Show the working</summary>
+
+- Pass 1, symbol table: X = 276, Y = 277, Z = 278
+- Pass 2, machine code: 270: 2277, 271: 7200, 272: 7020, 273: 1276, 274: 3278, 275: 7001
+- It finds X − Y, because CMA and INC make −Y in 2’s complement.
+- **Z = 37**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

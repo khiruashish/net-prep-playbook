@@ -212,6 +212,265 @@ flowchart TD
 
 **Asked in:** [December 2022, Shift I](../../previous-papers/2022.md?id=december-2022-shift-i) Q60.
 
+### Symbol table and scope
+
+The compiler needs to remember every name that it has seen. It writes them in the **symbol table**, like a class register.
+
+```c
+int x = 1;            // outer x
+int main() {
+    float x = 2.5;    // a new x, inside main
+    { char x = 'a'; } // another x, only in this small block
+}
+```
+
+| Name | Type | Scope level | Alive in |
+|---|---|---|---|
+| x | int | 0 | the whole file |
+| x | float | 1 | main |
+| x | char | 2 | the inner block |
+
+- **Enter a block:** open a new, empty level.
+- **Declare a name:** put it in the present level. If it is already in this level, it is an error.
+- **Use a name:** look in the present level first, then go outwards one level at a time. The first match wins.
+- **Leave a block:** throw its level away.
+
+A **hash table** for each level makes the search quick. If no level has the name, the message is "x is not declared".
+
+### Which phase finds the error?
+
+The same line can be wrong in different ways. Each phase of the compiler can see only its own kind of mistake.
+
+| Code | What is wrong | Found by |
+|---|---|---|
+| int 2x; | A name cannot begin with a number | Lexical or syntax analysis |
+| x = (a + b; | The closing bracket is missing | Syntax analysis |
+| x = y + 1; with no y | y is not declared | Semantic analysis |
+| int x; int x; in one block | Declared twice | Semantic analysis |
+| f(1, 2) when f takes one value | Wrong number of arguments | Semantic analysis |
+| break; outside a loop | Nothing to leave | Semantic analysis |
+| x = 1 / n; with n = 0 | Division by zero | Only at run time |
+| Using + in place of − | A mistake of logic | Never found by the compiler |
+
+**Remember:** a grammar cannot say "declare before use", because it does not remember names. That is why a separate semantic phase is needed.
+
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Attributes and types
+
+Going up the tree is synthesised. Coming from the parent or a sibling is inherited.
+
+**1.** In A → B C there is the rule B.x = C.y. Is this attribute synthesised or inherited, and is the rule allowed in an L-attributed definition?
+
+<details><summary>Show the working</summary>
+
+- It uses a sibling on the right.
+- **Inherited, and not allowed**
+
+</details>
+
+**2.** L → L B {L.val = 2 × L₁.val + B.val}, L → B, B → 0 or 1. Find L.val for 1100.
+
+<details><summary>Show the working</summary>
+
+- Read the bits from left to right.
+- L.val = 1
+- 1 × 2 + 1 = 3
+- 3 × 2 + 0 = 6
+- 6 × 2 + 0 = 12
+- **12**
+
+</details>
+
+**3.** In A → B there is the rule A.s = B.s. Is this attribute synthesised or inherited, and is the rule allowed in an L-attributed definition?
+
+<details><summary>Show the working</summary>
+
+- The parent’s value is found from the children.
+- **Synthesised, and allowed**
+
+</details>
+
+**4.** In C, a is float, y is float and b is int. What is the type of y + b, and is a = y + b; allowed?
+
+<details><summary>Show the working</summary>
+
+- char becomes int before adding, and int becomes float if the other one is float.
+- float + int gives **float**
+- **Allowed**. No change is needed.
+
+</details>
+
+**5.** In A → B C D there is the rule D.x = A.x. Is this attribute synthesised or inherited, and is the rule allowed in an L-attributed definition?
+
+<details><summary>Show the working</summary>
+
+- It uses only the parent or a sibling on the left.
+- **Inherited, and allowed**
+
+</details>
+
+**6.** In C, b is float, z is int and y is int. What is the type of z + y, and is b = z + y; allowed?
+
+<details><summary>Show the working</summary>
+
+- char becomes int before adding, and int becomes float if the other one is float.
+- int + int gives **int**
+- **Allowed**. The result is changed from int to float.
+
+</details>
+
+**7.** L → L B {L.val = 2 × L₁.val + B.val}, L → B, B → 0 or 1. Find L.val for 10111.
+
+<details><summary>Show the working</summary>
+
+- Read the bits from left to right.
+- L.val = 1
+- 1 × 2 + 0 = 2
+- 2 × 2 + 1 = 5
+- 5 × 2 + 1 = 11
+- 11 × 2 + 1 = 23
+- **23**
+
+</details>
+
+**8.** In A → B C D there is the rule B.x = D.s. Is this attribute synthesised or inherited, and is the rule allowed in an L-attributed definition?
+
+<details><summary>Show the working</summary>
+
+- It uses a sibling on the right.
+- **Inherited, and not allowed**
+
+</details>
+
+**9.** L → L B {L.val = 2 × L₁.val + B.val}, L → B, B → 0 or 1. Find L.val for 11000.
+
+<details><summary>Show the working</summary>
+
+- Read the bits from left to right.
+- L.val = 1
+- 1 × 2 + 1 = 3
+- 3 × 2 + 0 = 6
+- 6 × 2 + 0 = 12
+- 12 × 2 + 0 = 24
+- **24**
+
+</details>
+
+**10.** In C, b is int, x is char and a is char. What is the type of x + a, and is b = x + a; allowed?
+
+<details><summary>Show the working</summary>
+
+- char becomes int before adding, and int becomes float if the other one is float.
+- char + char gives **int**
+- **Allowed**. No change is needed.
+
+</details>
+
+**11.** In A → B C there is the rule A.s = B.s + C.s. Is this attribute synthesised or inherited, and is the rule allowed in an L-attributed definition?
+
+<details><summary>Show the working</summary>
+
+- The parent’s value is found from the children.
+- **Synthesised, and allowed**
+
+</details>
+
+**12.** E → E + T, T → T × F, F → (E) or a digit, and each val is found from the children. Find the value at the root for 9 + 9 × 7.
+
+<details><summary>Show the working</summary>
+
+- T.val = 9 × 7 = 63
+- E.val = 9 + 63
+- **72**, a synthesised attribute
+
+</details>
+
+**13.** In A → B C D there is the rule D.x = B.y + C.y. Is this attribute synthesised or inherited, and is the rule allowed in an L-attributed definition?
+
+<details><summary>Show the working</summary>
+
+- It uses only the parent or a sibling on the left.
+- **Inherited, and allowed**
+
+</details>
+
+**14.** E → E + T, T → T × F, F → (E) or a digit, and each val is found from the children. Find the value at the root for (9 + 4) × 9.
+
+<details><summary>Show the working</summary>
+
+- In the brackets, E.val = 9 + 4 = 13, and F.val gets this value
+- T.val = 13 × 9
+- **117**, a synthesised attribute
+
+</details>
+
+**15.** In C, z is char, x is float and a is int. What is the type of x + a, and is z = x + a; allowed?
+
+<details><summary>Show the working</summary>
+
+- char becomes int before adding, and int becomes float if the other one is float.
+- float + int gives **float**
+- **Allowed**. The result is changed from float to char, and part of the value may be lost.
+
+</details>
+
+**16.** E → E + T, T → T × F, F → (E) or a digit, and each val is found from the children. Find the value at the root for 4 × 9 + 2.
+
+<details><summary>Show the working</summary>
+
+- T.val = 4 × 9 = 36
+- E.val = 36 + 2
+- **38**, a synthesised attribute
+
+</details>
+
+**17.** In C, c is char, z is int and x is float. What is the type of z + x, and is c = z + x; allowed?
+
+<details><summary>Show the working</summary>
+
+- char becomes int before adding, and int becomes float if the other one is float.
+- int + float gives **float**
+- **Allowed**. The result is changed from float to char, and part of the value may be lost.
+
+</details>
+
+**18.** In C, y is float, c is float and z is int. What is the type of c + z, and is y = c + z; allowed?
+
+<details><summary>Show the working</summary>
+
+- char becomes int before adding, and int becomes float if the other one is float.
+- float + int gives **float**
+- **Allowed**. No change is needed.
+
+</details>
+
+**19.** L → L B {L.val = 2 × L₁.val + B.val}, L → B, B → 0 or 1. Find L.val for 100110.
+
+<details><summary>Show the working</summary>
+
+- Read the bits from left to right.
+- L.val = 1
+- 1 × 2 + 0 = 2
+- 2 × 2 + 0 = 4
+- 4 × 2 + 1 = 9
+- 9 × 2 + 1 = 19
+- 19 × 2 + 0 = 38
+- **38**
+
+</details>
+
+**20.** In A → B C D there is the rule C.x = D.y. Is this attribute synthesised or inherited, and is the rule allowed in an L-attributed definition?
+
+<details><summary>Show the working</summary>
+
+- It uses a sibling on the right.
+- **Inherited, and not allowed**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

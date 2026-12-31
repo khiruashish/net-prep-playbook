@@ -257,6 +257,194 @@ They **are** autonomous, act on their own, and interact with each other and the 
 
 **Asked in:** [December 2025 (held January 2026)](../../previous-papers/2025.md?id=december-2025-held-january-2026) Q125.
 
+## Examples
+
+Try each one on paper first, then tap **Show the working**. 20 examples in 1 set. They are original, not from past papers.
+
+### 20 examples: Name the agent idea
+
+Features of agents, how they talk and how they agree.
+
+**1.** An agent works without being told each step.
+
+<details><summary>Show the working</summary>
+
+- It controls its own actions.
+- **Autonomy**
+
+</details>
+
+**2.** An agent notices a change and answers in time.
+
+<details><summary>Show the working</summary>
+
+- It responds to its surroundings.
+- **Reactivity**
+
+</details>
+
+**3.** An agent acts first to reach its goal.
+
+<details><summary>Show the working</summary>
+
+- It does not only wait.
+- **Pro-activeness**
+
+</details>
+
+**4.** An agent talks and works with other agents.
+
+<details><summary>Show the working</summary>
+
+- It uses a common language.
+- **Social ability**
+
+</details>
+
+**5.** An agent moves from one computer to another with its state.
+
+<details><summary>Show the working</summary>
+
+- It can save network traffic.
+- **Mobile agent**
+
+</details>
+
+**6.** What do B, D and I stand for in a BDI agent?
+
+<details><summary>Show the working</summary>
+
+- What it knows, what it wants, and what it has decided to do.
+- **Belief, desire and intention**
+
+</details>
+
+**7.** "The road is blocked", inside a BDI agent.
+
+<details><summary>Show the working</summary>
+
+- It is information about the world.
+- **Belief**
+
+</details>
+
+**8.** "I will take the bridge", chosen by a BDI agent.
+
+<details><summary>Show the working</summary>
+
+- It has decided on this plan.
+- **Intention**
+
+</details>
+
+**9.** A manager agent announces a task, others bid, and the best one gets it.
+
+<details><summary>Show the working</summary>
+
+- Announce, bid, award.
+- **Contract net protocol**
+
+</details>
+
+**10.** Price starts low, and the highest bid wins.
+
+<details><summary>Show the working</summary>
+
+- Everybody hears the bids.
+- **English auction**
+
+</details>
+
+**11.** Price starts high and falls until someone says yes.
+
+<details><summary>Show the working</summary>
+
+- It is quick.
+- **Dutch auction**
+
+</details>
+
+**12.** Bids are secret, and the winner pays the second highest bid.
+
+<details><summary>Show the working</summary>
+
+- Telling your true value is the best plan.
+- **Vickrey auction**
+
+</details>
+
+**13.** In a Vickrey auction the bids are 50, 70 and 65. Who wins, and at what price?
+
+<details><summary>Show the working</summary>
+
+- The price is the second highest bid.
+- **The bidder of 70, who pays 65**
+
+</details>
+
+**14.** In a first-price sealed auction the bids are 50, 70 and 65. What is the price?
+
+<details><summary>Show the working</summary>
+
+- The winner pays the winning bid.
+- **70**
+
+</details>
+
+**15.** What does an agent write in the performative of an FIPA ACL message?
+
+<details><summary>Show the working</summary>
+
+- It says what the message is for.
+- **The kind of act, such as inform or request**
+
+</details>
+
+**16.** "inform", "request" and "propose".
+
+<details><summary>Show the working</summary>
+
+- Each is a kind of speech act.
+- **Performatives**
+
+</details>
+
+**17.** A shared description of words and their meaning for all agents.
+
+<details><summary>Show the working</summary>
+
+- Both sides then mean the same thing.
+- **Ontology**
+
+</details>
+
+**18.** Agents write partial answers on a common board.
+
+<details><summary>Show the working</summary>
+
+- They talk through shared data.
+- **Blackboard system**
+
+</details>
+
+**19.** Agents share a goal and help each other.
+
+<details><summary>Show the working</summary>
+
+- Their aims are the same.
+- **Cooperation**
+
+</details>
+
+**20.** Agents have different aims and look for an agreement.
+
+<details><summary>Show the working</summary>
+
+- Each gives up something.
+- **Negotiation**
+
+</details>
+
 ## Exam notes
 
 A shorter, denser version of the topic with rules, tables and traps. Read it after the lesson, and again when you revise.

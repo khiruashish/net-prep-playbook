@@ -1,7 +1,7 @@
 """Writes the Examples part of the topic pages. Run: python3 tools/examples/build.py, then python3 tools/build_site.py"""
 import os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.dont_write_bytecode = True
-import core, a_boolean, b_arch, c_math, d_os, e_ds, f_db_net, g_net_ai, h_prog, i_se_gfx, j_p1
+import core, a_boolean, b_arch, c_math, d_os, e_ds, f_db_net, g_net_ai, h_prog, i_se_gfx, j_p1, k_rest
 R = os.path.join(H, '..', '..')
 def esc(t):
     out = []
@@ -24,7 +24,7 @@ for page, sets in core.SETS.items():
     k = next(x for x in ('\n## Exam notes\n', '\n## Practice\n') if x in s)
     s = s.replace(k, '\n' + '\n'.join(o) + k, 1); open(path, 'w', encoding='utf-8').write(s); idx[page] = (s.split('\n')[0][2:], [t for t, *_ in sets])
 slug = lambda t: re.sub(r'\s', '-', re.sub(r'[^\w\s-]', '', ('20 examples: ' + t).lower()))
-o = ['# Worked examples', '', '[Back to index](README.md)', '', f'{n:,} original examples in {n//20} sets, always 20 in a set. Each one has hidden working. The answers were worked out by code, not by hand.', '']
+o = ['# Worked examples', '', '[Back to index](README.md)', '', f'{n:,} original examples in {n//20} sets, always 20 in a set. Each one has hidden working. Answers to calculated examples were worked out by code. Answers to "name the idea" examples were written by hand.', '']
 for p in '12':
     o += [f'## Paper {p}', '']; u = None
     for page in sorted(k for k in idx if k[0] == p):
