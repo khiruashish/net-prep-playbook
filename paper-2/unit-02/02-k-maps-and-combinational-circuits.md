@@ -635,6 +635,516 @@ A decoder with an **enable** input works as a demultiplexer: send the data to th
 
 **Asked in:** [July 2018](../../previous-papers/july-2018-paper-2.md) Q93; [September 2022](../../previous-papers/2022.md?id=september-2022) Q7.
 
+### Practise: 20 maps and circuits with full solutions
+
+**For a map (1 to 10)**
+
+1. **Look at the picture.** The small number in each cell is the row of the truth table. X is a don't care.
+2. **Circle the groups** of 1, 2, 4 or 8, biggest first. The edges touch.
+3. **Keep the letters that stay the same** in a group. Drop the letters that change.
+4. **Open the solution.** Compare your groups, your answer and your circuit.
+
+**For a circuit (11 to 20)**
+
+1. **Write the result beside each block**, from the inputs to the output.
+2. **Write F and simplify it**, with one law beside each line.
+3. **Say in words what the circuit does.** This is what the exam often asks.
+
+**Why a letter drops out.** A pair such as A′BC + ABC is (A′ + A)BC. The complement law makes A′ + A = 1, so BC is left. A group of 4 does this twice, and a group of 8 three times.
+
+#### K-maps: easy
+
+**Practice 1**
+
+![Practice 1: a two-variable K-map to solve](../../assets/diagrams/kmap-practice-01.svg)
+
+**In words:** A two-letter map with 1s in cells 1, 2 and 3.
+
+<details><summary>Show the solution</summary>
+
+![Answer to practice 1: the two-variable K-map with its groups](../../assets/diagrams/kmap-practice-01-groups.svg)
+
+| Group (cells) | Letters that change | Letters that stay | Term |
+|---|---|---|---|
+| 2, 3 | B | A = 1 | A |
+| 1, 3 | A | B = 1 | B |
+
+The lower row is one pair and the right column is another. They share cell 3, and that is allowed.
+
+**F = A + B**
+
+![Answer to practice 1: the simplified circuit](../../assets/diagrams/kmap-practice-01-answer.svg)
+
+**Learn from it:** Do not stop at one pair and one single cell. Always make each group as big as it can be, even when it uses a 1 again.
+
+</details>
+
+**Practice 2**
+
+![Practice 2: a three-variable K-map to solve](../../assets/diagrams/kmap-practice-02.svg)
+
+**In words:** F(A, B, C) = Σ(0, 2, 4, 6).
+
+<details><summary>Show the solution</summary>
+
+![Answer to practice 2: the three-variable K-map with its groups](../../assets/diagrams/kmap-practice-02-groups.svg)
+
+| Group (cells) | Letters that change | Letters that stay | Term |
+|---|---|---|---|
+| 0, 2, 4, 6 | A, B | C = 0 | C′ |
+
+The column 00 and the column 10 are neighbours, because the left edge touches the right edge. So all four 1s form one group.
+
+**F = C′**
+
+![Answer to practice 2: the simplified circuit](../../assets/diagrams/kmap-practice-02-answer.svg)
+
+**Learn from it:** The ring looks cut in two, but it is one group of 4.
+
+</details>
+
+**Practice 3**
+
+![Practice 3: a three-variable K-map to solve](../../assets/diagrams/kmap-practice-03.svg)
+
+**In words:** F(A, B, C) = Σ(1, 2, 3, 6, 7).
+
+<details><summary>Show the solution</summary>
+
+![Answer to practice 3: the three-variable K-map with its groups](../../assets/diagrams/kmap-practice-03-groups.svg)
+
+| Group (cells) | Letters that change | Letters that stay | Term |
+|---|---|---|---|
+| 2, 3, 6, 7 | A, C | B = 1 | B |
+| 1, 3 | B | A = 0, C = 1 | A′C |
+
+The four 1s in the columns 11 and 10 come first. Cell 1 is left, and its only neighbour with a 1 is cell 3.
+
+**F = B + A′C**
+
+![Answer to practice 3: the simplified circuit](../../assets/diagrams/kmap-practice-03-answer.svg)
+
+**Learn from it:** Take the biggest group first, then look for the 1s that are still alone.
+
+</details>
+
+**Practice 4**
+
+![Practice 4: three AND gates feed an OR gate](../../assets/diagrams/kmap-practice-04.svg)
+
+**In words:** Three AND gates feed an OR gate. Write F, fill a map, and draw a smaller circuit.
+
+<details><summary>Show the solution</summary>
+
+![Answer to practice 4: the three-variable K-map with its groups](../../assets/diagrams/kmap-practice-04-groups.svg)
+
+| Group (cells) | Letters that change | Letters that stay | Term |
+|---|---|---|---|
+| 0, 2 | B | A = 0, C = 0 | A′C′ |
+| 6, 7 | C | A = 1, B = 1 | AB |
+
+The three gates give A′B′C′, A′BC′ and AB, so the 1s are in the cells 0, 2, 6 and 7. Cells 2 and 6 also make a pair, BC′. Do not circle it: both of its 1s are already covered.
+
+**F = A′C′ + AB**
+
+![Answer to practice 4: the simplified circuit](../../assets/diagrams/kmap-practice-04-answer.svg)
+
+**Learn from it:** The old circuit has 3 AND gates, one OR gate and 5 NOT gates as drawn. The new one has 2 AND gates, one OR gate and 2 NOT gates.
+
+</details>
+
+#### K-maps: middle
+
+**Practice 5**
+
+![Practice 5: a three-variable K-map to solve](../../assets/diagrams/kmap-practice-05.svg)
+
+**In words:** F(A, B, C) = Σ(1, 3, 4, 5, 7). Give the answer as a **product of sums**.
+
+<details><summary>Show the solution</summary>
+
+![Answer to practice 5: the three-variable K-map with its groups](../../assets/diagrams/kmap-practice-05-groups.svg)
+
+| Group (cells) | Letters that change | Letters that stay | Term |
+|---|---|---|---|
+| 0, 2 | B | A = 0, C = 0 | (A + C) |
+| 2, 6 | A | B = 1, C = 0 | (B′ + C) |
+
+Group the 0s, not the 1s. In a sum, a letter that is 0 is written plain and a letter that is 1 gets a bar.
+
+**F = (A + C)(B′ + C)**
+
+![Answer to practice 5: the simplified circuit](../../assets/diagrams/kmap-practice-05-answer.svg)
+
+**Learn from it:** With the second distributive law, (C + A)(C + B′) = C + AB′. That is what the 1s would give. Both answers are correct; the question says which form to write.
+
+</details>
+
+**Practice 6**
+
+![Practice 6: a four-variable K-map to solve](../../assets/diagrams/kmap-practice-06.svg)
+
+**In words:** F(A, B, C, D) = Σ(0, 2, 5, 7, 8, 10).
+
+<details><summary>Show the solution</summary>
+
+![Answer to practice 6: the four-variable K-map with its groups](../../assets/diagrams/kmap-practice-06-groups.svg)
+
+| Group (cells) | Letters that change | Letters that stay | Term |
+|---|---|---|---|
+| 0, 2, 8, 10 | A, C | B = 0, D = 0 | B′D′ |
+| 5, 7 | C | A = 0, B = 1, D = 1 | A′BD |
+
+The four corners are one group, because the top touches the bottom and the left touches the right. Cells 5 and 7 are the pair that is left.
+
+**F = B′D′ + A′BD**
+
+![Answer to practice 6: the simplified circuit](../../assets/diagrams/kmap-practice-06-answer.svg)
+
+**Learn from it:** Look at the four corners first in every four-letter map. Many exam questions hide a group there.
+
+</details>
+
+#### K-maps: expert
+
+**Practice 7**
+
+![Practice 7: a four-variable K-map to solve](../../assets/diagrams/kmap-practice-07.svg)
+
+**In words:** F(A, B, C, D) = Σ(1, 3, 5, 7, 9, 11, 12, 13).
+
+<details><summary>Show the solution</summary>
+
+![Answer to practice 7: the four-variable K-map with its groups](../../assets/diagrams/kmap-practice-07-groups.svg)
+
+| Group (cells) | Letters that change | Letters that stay | Term |
+|---|---|---|---|
+| 1, 3, 5, 7 | B, C | A = 0, D = 1 | A′D |
+| 1, 3, 9, 11 | A, C | B = 0, D = 1 | B′D |
+| 12, 13 | D | A = 1, B = 1, C = 0 | ABC′ |
+
+Cell 7 can only be in the group 1, 3, 5, 7. Cell 11 can only be in 1, 3, 9, 11. Cell 12 has only one neighbour, 13. So these three groups are **essential**.
+
+**F = A′D + B′D + ABC′**
+
+![Answer to practice 7: the simplified circuit](../../assets/diagrams/kmap-practice-07-answer.svg)
+
+**Learn from it:** The cells 1, 5, 9, 13 are also a group of four, C′D. It is a prime implicant, but every 1 in it is already covered, so leave it out. "How many prime implicants?" gives 4 here, and "how many are essential?" gives 3.
+
+</details>
+
+**Practice 8**
+
+![Practice 8: a four-variable K-map to solve](../../assets/diagrams/kmap-practice-08.svg)
+
+**In words:** The input is one decimal digit in BCD. F is 1 when the digit is **5 or more**. The cells 10 to 15 never happen, so they hold X.
+
+<details><summary>Show the solution</summary>
+
+![Answer to practice 8: the four-variable K-map with its groups](../../assets/diagrams/kmap-practice-08-groups.svg)
+
+| Group (cells) | Letters that change | Letters that stay | Term |
+|---|---|---|---|
+| 8, 9, 10, 11, 12, 13, 14, 15 | B, C, D | A = 1 | A |
+| 5, 7, 13, 15 | A, C | B = 1, D = 1 | BD |
+| 6, 7, 14, 15 | A, D | B = 1, C = 1 | BC |
+
+Use an X as 1 only when it makes a group bigger. Here all six help.
+
+**F = A + BD + BC**
+
+![Answer to practice 8: the simplified circuit](../../assets/diagrams/kmap-practice-08-answer.svg)
+
+**Learn from it:** Without the X cells the answer would be A′BD + A′BC + AB′C′, which has 9 letters. With them it has 5.
+
+</details>
+
+**Practice 9**
+
+![Practice 9: a four-variable K-map to solve](../../assets/diagrams/kmap-practice-09.svg)
+
+**In words:** F(A, B, C, D) = Π(3, 7, 8, 9, 10, 11, 15). These are the cells that hold **0**.
+
+<details><summary>Show the solution</summary>
+
+![Answer to practice 9: the four-variable K-map with its groups](../../assets/diagrams/kmap-practice-09-groups.svg)
+
+| Group (cells) | Letters that change | Letters that stay | Term |
+|---|---|---|---|
+| 3, 7, 11, 15 | A, B | C = 1, D = 1 | (C′ + D′) |
+| 8, 9, 10, 11 | C, D | A = 1, B = 0 | (A′ + B) |
+
+The column 11 is one group of 0s, and the row 10 is another.
+
+**F = (C′ + D′)(A′ + B)**
+
+![Answer to practice 9: the simplified circuit](../../assets/diagrams/kmap-practice-09-answer.svg)
+
+**Learn from it:** Seven 0s in two groups of four are quicker than nine 1s. Look at both before you start.
+
+</details>
+
+**Practice 10**
+
+![Practice 10: a three-variable K-map to solve](../../assets/diagrams/kmap-practice-10.svg)
+
+**In words:** F(A, B, C) = Σ(0, 1, 2, 5, 6, 7). Find a shortest sum of products. How many shortest answers are there?
+
+<details><summary>Show the solution</summary>
+
+![Answer to practice 10: the three-variable K-map with its groups](../../assets/diagrams/kmap-practice-10-groups.svg)
+
+| Group (cells) | Letters that change | Letters that stay | Term |
+|---|---|---|---|
+| 0, 1 | C | A = 0, B = 0 | A′B′ |
+| 5, 7 | B | A = 1, C = 1 | AC |
+| 2, 6 | A | B = 1, C = 0 | BC′ |
+
+Each 1 has exactly two neighbours, so the 1s form a ring. No pair is essential. Start with any pair and go round.
+
+**F = A′B′ + AC + BC′**
+
+![Answer to practice 10: the simplified circuit](../../assets/diagrams/kmap-practice-10-answer.svg)
+
+**Learn from it:** There are **two** shortest answers: A′B′ + AC + BC′, and also A′C′ + B′C + AB. In an exam, if your answer is not in the options, look for the other one. This is called a **cyclic map**.
+
+</details>
+
+#### Combinational circuits: easy
+
+**Practice 11**
+
+![Practice 11: a 2-to-1 multiplexer with B on input 0, inverted B on input 1 and A on the select line](../../assets/diagrams/kmap-practice-11.svg)
+
+**In words:** A 2-to-1 multiplexer with the select line A. I₀ = B and I₁ = B′.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | A′·B + A·B′ | Rule of a 2-to-1 multiplexer: select′·I₀ + select·I₁ |
+| 2 | **A ⊕ B** | Definition of XOR |
+
+**What it does:** It is an XOR gate. When A = 0, B passes. When A = 1, B is flipped. This is the controlled inverter again.
+
+</details>
+
+**Practice 12**
+
+![Practice 12: two XOR gates in a row](../../assets/diagrams/kmap-practice-12.svg)
+
+**In words:** A and B enter an XOR gate. Its result and C enter a second XOR gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | (A ⊕ B) ⊕ C | The two gates |
+| 2 | (A ⊕ B)·C′ + (A ⊕ B)′·C | Definition of XOR, with P = A ⊕ B |
+| 3 | (A′B + AB′)·C′ + (AB + A′B′)·C | Definition of XOR and XNOR |
+| 4 | **A′BC′ + AB′C′ + ABC + A′B′C** | Distributive, twice |
+
+**What it does:** F is 1 when the number of 1s is **odd**. It is a parity generator, and also the sum of a full adder. On a K-map the 1s look like a chessboard. No two of them touch, so nothing can be grouped.
+
+</details>
+
+**Practice 13**
+
+![Practice 13: a 2-to-4 decoder; outputs 0 and 3 feed an OR gate](../../assets/diagrams/kmap-practice-13.svg)
+
+**In words:** A 2-to-4 decoder with A as the high bit. Outputs 0 and 3 feed an OR gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | A′B′ + AB | Output 0 of the decoder is A′B′, and output 3 is AB |
+| 2 | **A ⊙ B** | Definition of XNOR |
+
+**What it does:** F is 1 when A and B are equal. A decoder makes every minterm, so an OR gate can build any function from it.
+
+</details>
+
+#### Combinational circuits: middle
+
+**Practice 14**
+
+![Practice 14: two XNOR gates feed an AND gate](../../assets/diagrams/kmap-practice-14.svg)
+
+**In words:** AB is a 2-bit number, and CD is another. A and C enter one XNOR gate, B and D enter another, and an AND gate joins them.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | (A ⊙ C)·(B ⊙ D) | The three gates |
+| 2 | (AC + A′C′)·(BD + B′D′) | Definition of XNOR, twice |
+| 3 | **ABCD + AB′CD′ + A′BC′D + A′B′C′D′** | Distributive, then commutative |
+
+**What it does:** It is an equality comparator: F = 1 when AB = CD. Four of the 16 rows give 1: 00 with 00, 01 with 01, 10 with 10 and 11 with 11. The first line is the best form to build.
+
+</details>
+
+**Practice 15**
+
+![Practice 15: a full adder whose carry input is the constant 1](../../assets/diagrams/kmap-practice-15.svg)
+
+**In words:** A full adder. Its carry input is always 1.
+
+<details><summary>Show the solution</summary>
+
+**S**
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | A ⊕ B ⊕ 1 | Sum of a full adder, with Cin = 1 |
+| 2 | (A ⊕ B)′ | P ⊕ 1 = P′ |
+| 3 | **A ⊙ B** | XNOR is XOR with a bar |
+
+**Cout**
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | AB + 1·(A ⊕ B) | Carry of a full adder: AB + Cin(A ⊕ B) |
+| 2 | AB + A′B + AB′ | Identity, then definition of XOR |
+| 3 | A(B + B′) + A′B | Commutative, then distributive |
+| 4 | A + A′B | Complement, then identity |
+| 5 | **A + B** | Redundant literal: P + P′Q = P + Q |
+
+**What it does:** One full adder works as an XNOR gate and an OR gate together. Check with A = B = 1: 1 + 1 + 1 = 3, which is 11, so S = 1 and Cout = 1.
+
+</details>
+
+**Practice 16**
+
+![Practice 16: a 2-to-1 multiplexer feeds input 1 of a second one](../../assets/diagrams/kmap-practice-16.svg)
+
+**In words:** The first multiplexer has the select line B, with C and 1 on its inputs. Its output goes to input 1 of a second multiplexer. The second one has the select line A, and 0 on input 0.
+
+<details><summary>Show the solution</summary>
+
+**The first multiplexer**
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | B′·C + B·1 | Rule of a 2-to-1 multiplexer: select′·I₀ + select·I₁ |
+| 2 | B′C + B | Identity: B·1 = B |
+| 3 | **B + C** | Redundant literal: P + P′Q = P + Q |
+
+**F**
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | A′·0 + A·(B + C) | The same rule for the second multiplexer |
+| 2 | 0 + A(B + C) | Domination: P·0 = 0 |
+| 3 | **A(B + C)** | Identity: 0 + P = P |
+
+**What it does:** Two multiplexers built an OR gate and an AND gate, with no other gate. A 0 on an input blocks, and a 1 forces.
+
+</details>
+
+#### Combinational circuits: expert
+
+**Practice 17**
+
+![Practice 17: a 4-to-1 multiplexer with 0, C, C and 1 on its inputs and A, B on the select lines](../../assets/diagrams/kmap-practice-17.svg)
+
+**In words:** A 4-to-1 multiplexer. A is S₁ and B is S₀. The inputs I₀ to I₃ are 0, C, C and 1.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | A′B′·0 + A′B·C + AB′·C + AB·1 | Rule of a 4-to-1 multiplexer: each input has its own select pattern |
+| 2 | A′BC + AB′C + AB | Domination and identity |
+| 3 | A′BC + A(B′C + B) | Distributive: take A out |
+| 4 | A′BC + A(B + C) | Redundant literal: P + P′Q = P + Q |
+| 5 | A′BC + AB + AC | Distributive: open the bracket |
+| 6 | B(A′C + A) + AC | Commutative, then distributive: take B out |
+| 7 | B(A + C) + AC | Redundant literal: P + P′Q = P + Q |
+| 8 | **AB + BC + AC** | Distributive, then commutative |
+
+**What it does:** It is the **majority** circuit: F = 1 when at least two inputs are 1. It is also the carry of a full adder.
+
+</details>
+
+**Practice 18**
+
+![Practice 18: a 3-to-8 decoder; outputs 0 and 7 feed a NOR gate](../../assets/diagrams/kmap-practice-18.svg)
+
+**In words:** A 3-to-8 decoder with A as the high bit. Outputs 0 and 7 feed a **NOR** gate.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | (A′B′C′ + ABC)′ | Output 0 is A′B′C′, output 7 is ABC, and the gate is NOR |
+| 2 | (A′B′C′)′·(ABC)′ | De Morgan: break the bar, change the sign |
+| 3 | (A + B + C)(A′ + B′ + C′) | De Morgan on both brackets, then involution |
+| 4 | AA′ + AB′ + AC′ + A′B + BB′ + BC′ + A′C + B′C + CC′ | Distributive: every letter with every letter |
+| 5 | AB′ + AC′ + A′B + BC′ + A′C + B′C | Complement: AA′ = BB′ = CC′ = 0 |
+| 6 | **AB′ + BC′ + A′C** | Consensus, three times: AC′, A′B and B′C are not needed |
+
+**What it does:** F is 1 when the three inputs are **not all equal**. The NOR gate removes rows, so F = Σ(1, 2, 3, 4, 5, 6). Two outputs with NOR are cheaper than six outputs with OR.
+
+</details>
+
+**Practice 19**
+
+![Practice 19: an XNOR gate, two AND gates and an OR gate](../../assets/diagrams/kmap-practice-19.svg)
+
+**In words:** AB is a 2-bit number, and CD is another. One AND gate has A and C′. The other has A ⊙ C, B and D′. An OR gate joins them.
+
+<details><summary>Show the solution</summary>
+
+| Step | Expression | Law, and why |
+|---|---|---|
+| 1 | AC′ + (A ⊙ C)·B·D′ | The gates |
+| 2 | AC′ + (AC + A′C′)·BD′ | Definition of XNOR |
+| 3 | AC′ + ABCD′ + A′BC′D′ | Distributive, then commutative |
+| 4 | A(C′ + CBD′) + A′BC′D′ | Distributive: take A out |
+| 5 | A(C′ + BD′) + A′BC′D′ | Redundant literal: P + P′Q = P + Q |
+| 6 | AC′ + ABD′ + A′BC′D′ | Distributive |
+| 7 | C′(A + A′BD′) + ABD′ | Commutative, then distributive: take C′ out |
+| 8 | C′(A + BD′) + ABD′ | Redundant literal: P + P′Q = P + Q |
+| 9 | **AC′ + BC′D′ + ABD′** | Distributive, then commutative |
+
+**What it does:** It is a comparator: F = 1 when AB is **greater than** CD. The first part looks at the high bits. The second part looks at the low bits, but only when the high bits are equal. Six of the 16 rows give 1.
+
+</details>
+
+**Practice 20**
+
+![4-bit adder-subtractor: four full adders, with an XOR gate on each B input and a control line M](../../assets/diagrams/adder-subtractor.svg)
+
+**In words:** The 4-bit adder-subtractor. A₃A₂A₁A₀ = 0101, B₃B₂B₁B₀ = 0111 and M = 1. Find S₃S₂S₁S₀ and the last carry C₄. What do they mean?
+
+<details><summary>Show the solution</summary>
+
+M = 1 does two jobs. The XOR gates flip B, because P ⊕ 1 = P′. M is also the first carry. So the circuit finds A + B′ + 1, which is A − B in 2's complement.
+
+Work from column 0, on the right:
+
+| Column | A | B | B ⊕ 1 | Carry in | Total | S | Carry out |
+|---|---|---|---|---|---|---|---|
+| 0 | 1 | 1 | 0 | 1 | 2 | 0 | 1 |
+| 1 | 0 | 1 | 0 | 1 | 1 | 1 | 0 |
+| 2 | 1 | 1 | 0 | 0 | 1 | 1 | 0 |
+| 3 | 0 | 0 | 1 | 0 | 1 | 1 | 0 |
+
+**S = 1110 and C₄ = 0.**
+
+- The circuit found 5 − 7. As a signed number, 1110 is −8 + 4 + 2 = **−2**, which is right.
+- For unsigned numbers, C₄ = 0 in a subtraction means that a **borrow** was needed: A is smaller than B. C₄ = 1 means that A is equal to B or greater.
+
+**What it does:** the same four full adders add when M = 0 and subtract when M = 1.
+
+</details>
+
+**To become quick:** give a three-letter map 30 seconds and a four-letter map one minute. After each one, put one 1-cell and one 0-cell into your answer. If both agree with the map, go on.
+
+More step-by-step work with gates is in [Practise: 20 circuits with full solutions](01-logic-gates-and-boolean-algebra.md?id=practise-20-circuits-with-full-solutions).
+
 ## Examples
 
 Try each one on paper first, then tap **Show the working**. 100 examples in 5 sets. They are original, not from past papers.

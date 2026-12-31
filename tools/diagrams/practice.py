@@ -1,6 +1,6 @@
 # The 20 practice circuits of "Logic gates and Boolean algebra".
 # A circuit is a tree: ('NOR','A',('NOT','B')). Each letter keeps its own row, so gates never overlap.
-def practice(num,tree,alt,fn):
+def practice(num,tree,alt,fn,name=None):
     leaves=[];rows={};cols={}
     isg=lambda t:isinstance(t,tuple)
     big=lambda t:isg(t) and t[0]!='NOT'
@@ -19,7 +19,7 @@ def practice(num,tree,alt,fn):
     top=58 if rail else 42;x0=(40+25*len(names)+18) if rail else 78
     X=lambda p:x0+(cols[p]-1)*82
     W=X(())+53+62;H=top+y[0]+36
-    d=D(f'practice-circuit-{num:02d}',int(W),int(H),f'Practice circuit {num}: {alt}')
+    d=D(name or f'practice-circuit-{num:02d}',int(W),int(H),alt if name else f'Practice circuit {num}: {alt}')
     rx={n:30+25*i for i,n in enumerate(names)}
     if rail:
         for n in names:
